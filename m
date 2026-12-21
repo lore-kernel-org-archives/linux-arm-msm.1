@@ -1,112 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874556;
-	b=mRgU+4rOx3SS/d8AvWL8PJRJiBHrrDOyqlot0hqUi3yKTW6GhbHmo09E3Gov+cdhXUJV
-	 KPpeIDuLEsKCrYrAD4HnwWGGjQiomX7eAVJA588BgNyetZw/kMfTIsBhs6PkStoWW+bis
-	 aYlZVYnoCnt4acOCJgiccQ4QcfarihlUzIxdcr2sxFrhSbwsGjBTXriGkOmp8UOZSpfS2
-	 riSjq/vJDzfXYX7rm7vyLNqm4L/C7gxio98cnv0Pby+3an7VE/P3xXk5mpcg6I5Wv0tXE
-	 dhgEEYYlNKKV8vJ0aw80b5WOTeiM0kilLkxwFWuzCzS4WC5djACisRkzMO49HCdra/g==
+	t=1797874626;
+	b=nuQGaZaszUTh96qWciEs1PBaQhgIzSPHjuoYUqo2S/POlhK8CZiNvmBTg/aDfK7UlPxc
+	 Yfil9XfLqQgPrdNpVUk1qkhatVB24Y4KpLvYRzGXetEBAh55LzSVqblzjVAckPfcCHhtK
+	 MAdMEfitETSbDLAwaqclFTymnE9VKCy4g2bXxhgAVnxRZ6mrfULJKNgJyq4Om6aDbeYyq
+	 3XtIuGDmF297thoOn+pauosAVNG8t+axhGnC2i0FTlclwCp8d4c3FhvkTxcUcFJSeNzC/
+	 1XznCXgHYZ6LLMLqRlnkFPfVxYFX+uAQrKjmrYQ3lX7TV/+aDZq3uJKVH1MUny28PSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874556;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
-	b=pTIeNv/insjYIQF/xRfxqzU9iKhXsp7KBlJBiP5AbWHLgnKBr4YtobuhiZoBx3D6KBJj
-	 cPVAEcXnG/KVq8SaQSJ/yzc9UWZRyQa4PP4+YEe3AcgJp/T8BJNjpy8ytzoxXr9zgIWIO
-	 l0zlirXNQqCB5ZGAZp9Cl2/zjN1hCNjI1dWPYXEHxNTq0l8XC8mO+HI5Ke5rB+MFz2DcJ
-	 5EQlXv/wXv5ni1dVmjEq4qxjSJh/dGkZ1LUEtSeEoiIIw2zOG67tfTREHK5J6p/X2/9Ni
-	 NzHiqPJxb9eghP96sCvGbA+3gUFIJfBUu7O0ZzwRsCuwSZoI2XcQPSZHjnRBdLRmq1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874626;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
+	b=ZqHVsw78Y8JCeVZcClUHd30V47EyMQdnPyt8qFOWplRMvwWBVCekAyanNDPkCjFVkQg5
+	 KOZ26AinvK5PpfCqugaO+F2+wrrnlABxuVts8GY6WcqVEET2y+N4vRQXRkcvHo+FDjTuU
+	 e0WR6I7K155GX8zHhF7R77N4ZCqiDVQHY9BvWGt2U9vmomdySzyIFLIMas06Pl8nqOIEu
+	 l7rYnLD9SV5SiPqdmXIvoxJbzuWrpa8kRk4FhaXV9eYqr8M2c/POi30E2+ChD0oYrpW0G
+	 YvrjOuQbeAYEkWvNVqi3xMrEYg/rfAaTLNno3KjXzQ/bcxjA1JQg1xzzHoYjlQ8ZRlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="BEKniP/U";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EV0B8DkL;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3F961292E4
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 17:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF3F961292E4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A0A606F9DE;
+	Mon, 21 Dec 2026 17:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BEKniP/U;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EV0B8DkL
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQOWg3824315
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 17:35:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=; b=BEKniP/Uaf0yutfK
-	qW78ub4cdmI9kEjzoBaLbqVj6ESxU2Q3bW2fRTjLPSmLI/SNevLaBfnBTC0PO9CS
-	myAEcl9ot/YMl20IHKibrFS67sbbomadn3IwmO9OeMHu4gbYYr+wE+RsXtHV/DZ2
-	34JqCAHNVMdlu9SULFC+fnV+u7w2QRBjop5MrSulMuHFlcVmy+x8RaLIvopdnCPN
-	fzf9XzdMVl/WkA1qE3B52evdLnHJ+TydVFFmui8HScvV571+DoiLmYMB8B2gCNFq
-	dlD0Q5aXGaIi/rZ0lzKCZ3jsujirFJ8TJ0dtmOmb7Iw0E5PlyEx4llxsPiYjy1LA
-	6hX2mg==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq62prpec-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 17:35:53 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f4d184de76so39916465ad.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 09:35:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797874553; x=1798479353; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
-        b=EV0B8DkLi2Lnx37KkHJMjOGuRrO3FV7XuTOqtjo1gzewEFfoRSCMpoEy5T/9Lmm9Q+
-         S+935rF7w4Gg8V3nk/H120rv/nfP/R9Czcof9g6jHTeZAD8iy8OpXykdnRm02AYNcXtL
-         wsEfEuMsmsd5rJsA+w0I6/5iep5q61wgtkJUz9OD3eWP4QDUfg+4tvvFue1STZUvKTrx
-         wysDiYEO+ZVVHUzDB6OfG17t031QO+R3eE+u0FMyK7teQZltnDdDmk2dcTJOXksLork1
-         1erv3PXKFqRngfQAMXSzhMDPvDNrwbeB2OOo7xvLa8wPooysMsO/09QKdacemgdDnseU
-         wxsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797874553; x=1798479353;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L0kZGs/tDf3LL0kuUOptdJ/dgx3l2NddsE4IxjsrTCI=;
-        b=bsj+BtbyNzgaEiAqAyagmKd98bwsbVWdr8XmQR9WbqsGaW1FOEzUUDmiM4CvpnBMQR
-         NxANpmzVQk/pYTAwz2GB7xGLxQs0bOrfLqBOBo6cc9f9imv2Ztpt8o98eQs5M34hnOIq
-         BEoVh8ARtBz7REHynZq/3TCzmuWDMQILxdDls98+xwcpTDEcVnXA0mh0regzCdp6clbl
-         CJc3OZURA2jHZ4C61JfcSFbpzQCppL5ZA5KhQL8QbF8G0ywquBougjjLnDeDQsz8wdU3
-         a2bSoFs1fBllxYnCrspnWSIV1TLOhpVIzZdelnWW93wh0BmEvmv57W8nnFtMLqbzDDJm
-         zLug==
-X-Forwarded-Encrypted: i=1; AL+hErFjGz76S89O/L9XEt71KbmDRdBrpKxOGe64GoiCJuP2i6brHIMjbZfcMHxwNHFf1jQn6teXJXgBwXtfUIJ6@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7I0u0tYooS5Hg0guiWG3Pb26nPMJDL6pkFtgdylUqYYRr8Uwf
-	2tSvp+AFssGv5aisxO3Mxergh7pugaV78Uy54fi8uR/jSbD7oV9mYqBGwNsifYvNOE5QXngDtkX
-	/2pLpCItGLP56N1UZLajYnPp9I6XPOs8+QONGe6DX7PSxtl5vg260FGnxI1P9V2zj2E/B
-X-Gm-Gg: AZFdTZd8BJAmGQo0WG5GWXmo/5pGX3sc2IJApLo+5V0tFYKGNdJ5rnVJYxHDQYnayiH
-	H8WpyKGAHhqBAqYXPSVOT8LveYJvwXojKTSvWK9pHuZ9Ff63SRDoEsdEsy39Cnwf3AOksJi9/B6
-	Iep6fgMao29RlhGTCuXzu3SDZq7EPKueCDQuFhFCzegj8ZS+ri/GGZC1TziESCie6/a2XqT4oQ/
-	sE9Z17gDUjiCH1+eqDYlN0BPIngQc4zodUTk/9fDyzpaujLWU7Bm2RxulcsXqyMuy3vYmQEpSUl
-	hTxNuc2jEyvbDHBwsxJPIZAEr8osw0Dq2v+oAPdREscUwieldOBk6yRdmIC+A77iXHvXCvApkFl
-	eLXKwa5K2qb5uS+zFJ8OnHuqs/lg13x7pELs9YDF1XkoSn8XnuWhyXO5IVI7KdDW5Iow+OtHxer
-	ACmmz8F7gAR+3FZQ==
-X-Received: by 2002:a17:902:f689:b0:2dd:ad73:5b68 with SMTP id d9443c01a7336-2f58cfdade6mr62235195ad.24.1797874552350;
-        Mon, 21 Dec 2026 09:35:52 -0800 (PST)
-X-Received: by 2002:a17:902:f689:b0:2dd:ad73:5b68 with SMTP id d9443c01a7336-2f58cfdade6mr62234915ad.24.1797874551701;
-        Mon, 21 Dec 2026 09:35:51 -0800 (PST)
-Received: from [192.168.0.195] ([124.123.199.249])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51b5f8sm50448485ad.65.2026.12.21.09.35.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 09:35:51 -0800 (PST)
-Message-ID: <356eec44-77b0-474f-ab70-56ac01c3ecec@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 23:05:44 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908BE1F000DE;
+	Mon, 21 Dec 2026 17:37:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874626;
+	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YWcwR2d9dehx57rJYhmufXKhlfbX1GJVLBMIADYyn/HmHi7Th4Ys6W/6ajbldfvHC
+	 h1tPrLyb3erWRkyLcuuQEccnKuyZQCOwRPLXCzaTND+GKaC5s0MslROP7zW/tUNYIT
+	 P9/enK+8BQMMfUbofKzsLlDg5Y7B+z/CY1o9iVpakhRJe1k7PREaTkucyZJrdxDUcn
+	 DxlfCPFGb4A0wfMQIiYyNefdilcLaS2xXkW+Ug4tFEf3JEU7bhFQ3kZ8DJDNRxYDVH
+	 VHpIXHz17GKze337YQfVyHGr+PnG66aW37O15etrHnanrf/W18oP2KQLA2DzDEOrzd
+	 G9TKL4FyZVmbA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Erikas Bitovtas <xerikasxx@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Andr=C3=A9=20Apitzsch?= <git@apitzsch.eu>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	agross@kernel.org,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] clk: qcom: gcc-msm8939: mark Venus core GDSCs as hardware controlled
+Date: Mon, 21 Dec 2026 12:01:26 -0500
+Message-ID: <20261221171316.1184659-771-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,902 +70,370 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] pwm: qcom: add Shikra PWM controller support
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-        Imran Shaik <imran.shaik@oss.qualcomm.com>,
-        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261116-pwm_qcom_shikra-v1-0-67ee4553adc5@oss.qualcomm.com>
- <20261116-pwm_qcom_shikra-v1-2-67ee4553adc5@oss.qualcomm.com>
- <avxh7fQliDF_wCms@monoceros>
-Content-Language: en-US
-From: Taniya Das <taniya.das@oss.qualcomm.com>
-In-Reply-To: <avxh7fQliDF_wCms@monoceros>
 Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Bzpob9d9FM2KiZuiB8_l9PjuDI82uF1y
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX6Fj892B4WTbG
- yHf0wCI9BsXHdrJaNsFwRAYjvGdapfyJ3L7XJZkETXvGTr8qbcVcqVvqBI4NYObXkZOmwmIIcfO
- 6MPHmPAyCMSLdxaJ8GWWNzEz41gkrMk=
-X-Proofpoint-ORIG-GUID: Bzpob9d9FM2KiZuiB8_l9PjuDI82uF1y
-X-Authority-Analysis: v=2.4 cv=efqo7LEH c=1 sm=1 tr=0 ts=6b296379 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=/P2AzGli5I2Ihnb2EUehgg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=y9X9Ilh9IBI5kIyrxWEA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXzTAfMr35jTxG
- +Y6YAeZkCaoc3xTKtAOa8cGb2TwO1bf1p3LecBAKJ4DfpTodPTJGDDJ2G09NOKaGqbQrbrTLKrO
- zTf5IDVNJ+639/HBh5IZ5PQnrOEjJCwZ+E0VOO2wt+5G6kO0jRqdpVr6324wQ3ZylL66Ct/4KY1
- gVRaXRX+6Pp2+JapsdUAYPhpIcPxnrkrZGnOFbrW2TBqtQxzADVQeHpa6zVuEP0Uic5tQPtYF3K
- daIK6OE4rLbPqHa8QLk8QtEM5EXNdOzm2eCy/63JeS7d2750C7PjT/cRsqu72o0ibwIx6GNWYQC
- PU6TRnlrKOdpa8JqtCoCoCrOBiPDlkKqi97Pu/f82FjPxHFQdX4E6MCzWw8OkIVH7dwwol4+r5Z
- 1qVR21fJPX2x9RNaqdG91daLyYXhoQxT3S5BDf8Zb7Mxs3LBZ5DNbupsMFqR7p4kp6WuFIrxjHr
- auFIvkMA7fCxCWkddSg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015 spamscore=0
- priorityscore=1501 adultscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
+From: Erikas Bitovtas <xerikasxx@gmail.com>
 
+[ Upstream commit 5666238d25f1bfd8edfd679ffcb8777aacdbecff ]
 
-On 11/17/2026 8:14 PM, Uwe Kleine-König wrote:
-> On Mon, Nov 16, 2026 at 12:29:49PM +0530, Taniya Das wrote:
->> Add support for the Pulse Width Modulation (PWM) controller on Qualcomm
->> Shikra SoCs.
->>
->> The controller has a shared output-enable register and up to ten frame
->> blocks with independent configuration registers. Model each available
->> frame from its DT child node, and retain the shared AHB and PWM core
->> clocks while an output is active.
->>
->> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
->> ---
->>  drivers/pwm/Kconfig    |  13 +
->>  drivers/pwm/Makefile   |   1 +
->>  drivers/pwm/pwm-qcom.c | 685 +++++++++++++++++++++++++++++++++++++++++++++++++
->>  3 files changed, 699 insertions(+)
->>
->> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
->> index aacd800687e7c98b2272ddb01447356349425032..ae229e922521e97d88610887da5ccb0f7433fbd3 100644
->> --- a/drivers/pwm/Kconfig
->> +++ b/drivers/pwm/Kconfig
->> @@ -566,6 +566,19 @@ config PWM_PXA
->>  	  To compile this driver as a module, choose M here: the module
->>  	  will be called pwm-pxa.
->>  
->> +config PWM_QCOM
->> +	tristate "Qualcomm PWM support"
->> +	depends on ARCH_QCOM || COMPILE_TEST
->> +	depends on COMMON_CLK && HAS_IOMEM && OF
->> +	select REGMAP_MMIO
->> +	help
->> +	  PWM framework driver for the PWM block found on Qualcomm SoCs,
->> +	  which supports multiple PWM frames. Each frame can be
->> +	  configured independently of the others.
->> +
->> +	  To compile this driver as a module, choose M here: the module will
->> +	  be called pwm-qcom.
->> +
->>  config PWM_RASPBERRYPI_POE
->>  	tristate "Raspberry Pi Firmware PoE Hat PWM support"
->>  	# Make sure not 'y' when RASPBERRYPI_FIRMWARE is 'm'. This can only
->> diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
->> index 7e2c34cc4f6a955b04edcdd08721264d0d477f2e..a7e0095b573448cb643b19f4da2e6f02ada4bc39 100644
->> --- a/drivers/pwm/Makefile
->> +++ b/drivers/pwm/Makefile
->> @@ -50,6 +50,7 @@ obj-$(CONFIG_PWM_NTXEC)		+= pwm-ntxec.o
->>  obj-$(CONFIG_PWM_OMAP_DMTIMER)	+= pwm-omap-dmtimer.o
->>  obj-$(CONFIG_PWM_PCA9685)	+= pwm-pca9685.o
->>  obj-$(CONFIG_PWM_PXA)		+= pwm-pxa.o
->> +obj-$(CONFIG_PWM_QCOM)		+= pwm-qcom.o
->>  obj-$(CONFIG_PWM_RASPBERRYPI_POE)	+= pwm-raspberrypi-poe.o
->>  obj-$(CONFIG_PWM_RENESAS_RCAR)	+= pwm-rcar.o
->>  obj-$(CONFIG_PWM_RENESAS_RZG2L_GPT)	+= pwm-rzg2l-gpt.o
->> diff --git a/drivers/pwm/pwm-qcom.c b/drivers/pwm/pwm-qcom.c
->> new file mode 100644
->> index 0000000000000000000000000000000000000000..9b15cdcaa5c76a3f2a9d7871b4e12d52cf89610a
->> --- /dev/null
->> +++ b/drivers/pwm/pwm-qcom.c
->> @@ -0,0 +1,685 @@
->> +// SPDX-License-Identifier: GPL-2.0-only
->> +/*
->> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->> + *
->> + */
-> 
-> Please describe the general hardware properties in a "Limitations"
-> paragraph. Look at other drivers for the format and what to mention
-> there.
-> 
+Allow Venus core GDSCs to have their control passed to hardware, so they
+can be powered on by Venus firmware and explicitly state that the vcodec
+clocks' halt bit should be checked.
 
-Sure, will update in the next patch.
+Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+[André: Update commit message]
+Signed-off-by: André Apitzsch <git@apitzsch.eu>
+Link: https://lore.kernel.org/r/20260731-msm8939-venus-rfc-v10-1-9ac503250fc7@apitzsch.eu
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
->> +
->> +#include <linux/bitops.h>
->> +#include <linux/clk.h>
->> +#include <linux/math64.h>
->> +#include <linux/mod_devicetable.h>
-> 
-> Don't include <linux/mod_devicetable.h>. <linux/platform_device.h>
-> already gives you of_device_id, so just drop it.
-> 
+LLM Generated explanations, may be completely bogus:
 
-Sure, will drop it.
+**Backport `5666238d25f1b` to the checked-out v7.3.6 tree.** Its MSM8939
+Venus driver already asks the clock controller to hand two codec power
+domains to firmware. The controller lacks the callbacks, and the driver
+silently accepts the resulting `-EOPNOTSUPP`. The author observed that
+the cores would not power up without the handoff. The patch supplies it
+with two flags. The other two added lines preserve existing clock
+behavior. [Local Venus power sequence](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/pm_helpers.c:396) · [Author’s
+hardware
+findings](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/03331.html)
 
->> +#include <linux/module.h>
->> +#include <linux/mutex.h>
->> +#include <linux/of.h>
->> +#include <linux/of_address.h>
->> +#include <linux/platform_device.h>
->> +#include <linux/pwm.h>
->> +#include <linux/regmap.h>
->> +
->> +/* Offsets */
->> +#define PWM_TOPCTL0			0x0
->> +
->> +/* offsets per frame */
->> +#define PWM_CTL0			0x0
->> +#define PWM_CTL1			0x4
->> +#define PWM_CTL2			0x8
->> +#define PWM_CYC_CFG			0xc
->> +#define PWM_UPDATE			0x10
->> +#define PWM_RESET			0x18
->> +
->> +#define PWM_FRAME_POLARITY_BIT		BIT(0)
->> +#define PWM_FRAME_ROLLOVER_CNT_BIT	BIT(4)
->> +#define PWM_FRAME_RESET_BIT		BIT(0)
-> 
-> Please add a proper prefix to these defintions. "PWM_UPDATE" sounds much
-> more generic than it is.
-> 
-> Also ideally the bit defintions start with the register name.
-> 
+The practical limit is the device tree. None of this checkout’s board
+DTs enables MSM8939 Venus. A boot-supplied DT can nevertheless describe
+the device using the binding already shipped in v7.3.6. The backport
+fixes that supported configuration independently of the companion board
+patches. [MSM8939 binding and example](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/media/qcom,msm8939-venus.yaml:57)
+· [arm64 DT boot protocol](/home/sasha/linux-
+cve/Documentation/arch/arm64/booting.rst:165)
 
-Will update the next patch.
+### Phase 1 · Commit message
 
->> +/* All per-frame 16-bit value fields (CYC_CFG, CTL1, CTL2). */
->> +#define PWM_FRAME_VAL_MASK		GENMASK(15, 0)
->> +
->> +/*
->> + * struct qcom_pwm_priv_data - per-compatible hardware description
->> + * @max_channels: number of frames supported by this hardware variant.
->> + * @pwm_reset_support: whether PWM_RESET is implemented, allowing the period
->> + *	to be changed after it has already been set once.
->> + * @pwm_cnt_rollover: whether PWM_FRAME_ROLLOVER_CNT_BIT is implemented,
->> + *	needed so period changes don't get stuck waiting on the counter.
->> + */
->> +struct qcom_pwm_priv_data {
->> +	unsigned int max_channels;
->> +	bool pwm_reset_support;
->> +	bool pwm_cnt_rollover;
->> +};
->> +
->> +/*
->> + * struct qcom_pwm_frames - Information regarding per PWM frame
->> + * @frame_id: Id number associated with each frame.
->> + * @polarity: Current polarity of the particular frame.
->> + * @regmap: regmap covering this frame's own register block. Each frame now
->> + *	owns its own "reg" range in DT, so registers are accessed at their
->> + *	plain offsets within this regmap instead of as an offset into a
->> + *	shared parent regmap.
->> + * @current_period_ns: Current period of the particular frame.
->> + * @current_duty_ns: Current duty cycle of the particular frame.
->> + * @current_freq: Current frequency of frame.
->> + * @freq_set: This bool flag is responsible for setting period once per frame.
->> + * @frame_lock: mutex lock per frame.
->> + * @cnt_rollover_en: This bool flag is used to set rollover bit per frame.
->> + */
->> +struct qcom_pwm_frames {
->> +	u32	frame_id;
->> +	u32	polarity;
->> +	struct regmap *regmap;
->> +	u64	current_period_ns;
->> +	u64	current_duty_ns;
->> +	unsigned long current_freq;
->> +	bool	is_enabled;
->> +	bool	freq_set;
->> +	struct mutex frame_lock; /* PWM per frame lock */
->> +	bool cnt_rollover_en;
-> 
-> Only a single space between type name and member name.
-> 
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `clk: qcom: gcc-msm8939`. Verb `mark`. The stated
+intent is to let Venus firmware control the two codec-core power
+domains. |
+| 1.2 | `Signed-off-by` Erikas Bitovtas `<xerikasxx@gmail.com>`, André
+Apitzsch `<git@apitzsch.eu>`, and Bjorn Andersson
+`<andersson@kernel.org>`. `Reviewed-by` Konrad Dybcio
+`<konrad.dybcio@oss.qualcomm.com>` and Bryan O'Donoghue
+`<bryan.odonoghue@linaro.org>`. André’s bracketed note records a message
+edit. The sole `Link` points to the [v10
+submission](https://lore.kernel.org/r/20260731-msm8939-venus-
+rfc-v10-1-9ac503250fc7@apitzsch.eu). There are no `Fixes`, `Reported-
+by`, `Tested-by`, `Acked-by`, or `Cc` trailers. |
+| 1.3 | The body explains the missing firmware handoff and the intent to
+make clock halt checking explicit. It gives no affected version, trace,
+or user-visible symptom. The core power-up failure is documented in the
+series correspondence. |
+| 1.4 | The subject understates the fix for this checkout. The local
+media driver already requests the handoff, so the missing provider
+capability has a concrete consumer. |
 
-Sure, will take care in the next patch.
+### Phase 2 · Diff
 
->> +};
->> +
->> +/*
->> + * struct qcom_pwm_chip - Information regarding per PWM block
->> + * @regmap: regmap of the shared PWM_TOPCTL0 enable register.
->> + * @frames: structure for all frames of each PWM block.
->> + * @priv_data: per-compatible hardware description.
->> + * @ahb: AHB clock providing access to the PWM block.
->> + * @core: shared clock providing the PWM frame rate.
->> + * @lock: mutex lock per chip (enable/disable path).
->> + * @num_frames: number of frames in each PWM block.
->> + */
->> +struct qcom_pwm_chip {
->> +	struct regmap		*regmap;
->> +	struct qcom_pwm_frames	*frames;
->> +	const struct qcom_pwm_priv_data	*priv_data;
->> +	struct clk		*ahb;
->> +	struct clk		*core;
->> +	/* This lock to be used for Enable/Disable as it is per PWM channel */
->> +	struct mutex		lock;
->> +	u32			num_frames;
->> +};
->> +
->> +static inline struct qcom_pwm_chip *to_qcom_pwm_chip(struct pwm_chip *chip)
-> 
-> If you rename that to qcome_pwm_from_chip it also has the common
-> function prefix.
-> 
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/clk/qcom/gcc-msm8939.c`, **+4/−0**. Four
+static initializers change. No function changes. |
+| 2.2 | Hunks 1 and 2 set `halt_check = BRANCH_HALT` on
+`gcc_venus0_core0_vcodec0_clk` and `gcc_venus0_core1_vcodec0_clk`.
+`BRANCH_HALT` equals zero, the previous implicit value of both fields.
+Hunks 3 and 4 set `HW_CTRL_TRIGGER` on `venus_core0_gdsc` and
+`venus_core1_gdsc`, enabling hardware-mode callbacks for each domain. |
+| 2.3 | Hardware power-control bug. Without a setter,
+`dev_pm_genpd_set_hwmode()` returns `-EOPNOTSUPP`.
+`vcodec_domains_set_hw()` explicitly tolerates that error and continues.
+With the flag, the existing GDSC setter updates `HW_CONTROL_MASK` in the
+requested core’s register. |
+| 2.4 | The change is surgical. It uses existing clock and power-domain
+operations. Regression exposure is confined to mode transitions on the
+two MSM8939 domains. The local driver already enables the clocks before
+handing control to firmware and requests software control before
+disabling them. |
 
-Will take care in the next patch.
+[Clock halt definition](/home/sasha/linux-cve/drivers/clk/qcom/clk-
+branch.h:31) · [Generic PM-domain return path](/home/sasha/linux-
+cve/drivers/pmdomain/core.c:691) · [GDSC callback
+installation](/home/sasha/linux-cve/drivers/clk/qcom/gdsc.c:520)
 
->> +{
->> +	return pwmchip_get_drvdata(chip);
->> +}
->> +
->> +static int qcom_pwm_clks_enable(struct qcom_pwm_chip *chip)
->> +{
->> +	int ret;
->> +
->> +	ret = clk_prepare_enable(chip->ahb);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret = clk_prepare_enable(chip->core);
->> +	if (ret)
->> +		clk_disable_unprepare(chip->ahb);
->> +
->> +	return ret;
->> +}
->> +
->> +static void qcom_pwm_clks_disable(struct qcom_pwm_chip *chip)
->> +{
->> +	clk_disable_unprepare(chip->core);
->> +	clk_disable_unprepare(chip->ahb);
->> +}
->> +
->> +static int qcom_pwm_calc_frequency(struct qcom_pwm_chip *chip,
->> +				   u64 period_ns, unsigned long rate, u32 hw_idx)
->> +{
->> +	struct regmap *frame_regmap = chip->frames[hw_idx].regmap;
->> +	u64 cycles;
->> +	int ret;
->> +
->> +	/*
->> +	 * PWM client can set the period only once if the HW version does
->> +	 * not support reset functionality.
->> +	 */
->> +	if (chip->frames[hw_idx].freq_set && !chip->priv_data->pwm_reset_support)
->> +		return 0;
->> +
->> +	/*
->> +	 * Number of core-clock cycles in one PWM period. Round down so the
->> +	 * implemented period never exceeds the requested one, as the PWM API
->> +	 * requires. PWM_CYC_CFG holds (cycles - 1) in its low 16 bits, so
->> +	 * cycles is bounded to [2, 65536], i.e. an output frequency from
->> +	 * rate / 2 down to rate / 65536.
->> +	 */
->> +	cycles = mul_u64_u64_div_u64(period_ns, rate, NSEC_PER_SEC);
->> +	if (cycles < 2 || cycles > 65536) {
->> +		dev_dbg(regmap_get_device(frame_regmap),
->> +			"period %llu ns out of range for rate %lu Hz\n",
->> +			period_ns, rate);
->> +		return -ERANGE;
->> +	}
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_CYC_CFG,
->> +				 PWM_FRAME_VAL_MASK, cycles - 1);
->> +	if (ret)
->> +		return ret;
->> +
->> +	chip->frames[hw_idx].current_freq = div64_ul(rate, cycles);
->> +	chip->frames[hw_idx].freq_set = true;
->> +	chip->frames[hw_idx].current_period_ns = period_ns;
->> +
->> +	return 0;
->> +}
->> +
->> +static int qcom_pwm_get_state(struct pwm_chip *pwm_chip, struct pwm_device *pwm,
->> +			      struct pwm_state *state)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
->> +	struct qcom_pwm_frames *frame = &chip->frames[pwm->hwpwm];
->> +	unsigned long rate;
->> +	u32 topctl, ctl0, ctl1, cyc_cfg, cycles;
->> +	int ret;
->> +
->> +	if (!frame->regmap)
->> +		return -ENODEV;
->> +
->> +	/* Both clocks are needed for register access. */
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret)
->> +		return ret;
->> +
->> +	rate = clk_get_rate(chip->core);
->> +	if (!rate) {
->> +		ret = -EINVAL;
->> +		goto err_clks;
->> +	}
->> +
->> +	mutex_lock(&frame->frame_lock);
->> +
->> +	ret = regmap_read(chip->regmap, PWM_TOPCTL0, &topctl);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_read(frame->regmap, PWM_CTL0, &ctl0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_read(frame->regmap, PWM_CTL1, &ctl1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_read(frame->regmap, PWM_CYC_CFG, &cyc_cfg);
->> +	if (ret)
->> +		goto out;
->> +
->> +	cycles = (cyc_cfg & PWM_FRAME_VAL_MASK) + 1;
->> +	state->enabled = !!(topctl & BIT(frame->frame_id));
->> +	state->polarity = (ctl0 & PWM_FRAME_POLARITY_BIT) ?
->> +			  PWM_POLARITY_INVERSED : PWM_POLARITY_NORMAL;
->> +	/*
->> +	 * Round up so re-applying the returned state reproduces the same
->> +	 * register values, since qcom_pwm_config() rounds the period and duty
->> +	 * cycle down.
->> +	 */
->> +	state->period = DIV_ROUND_UP_ULL((u64)cycles * NSEC_PER_SEC, rate);
->> +	state->duty_cycle = DIV_ROUND_UP_ULL((u64)(ctl1 & PWM_FRAME_VAL_MASK) *
->> +					     NSEC_PER_SEC, rate);
->> +out:
->> +	mutex_unlock(&frame->frame_lock);
->> +err_clks:
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	return ret;
->> +}
->> +
->> +static int qcom_pwm_config(struct qcom_pwm_chip *chip,
->> +			   u32 hw_idx, u64 duty_ns, u64 period_ns, int polarity)
->> +{
->> +	struct regmap *frame_regmap = chip->frames[hw_idx].regmap;
->> +	u64 ctl1, duty_percent;
->> +	unsigned long rate;
->> +	u64 current_period = period_ns;
->> +	bool clks_enabled = false;
->> +	int ret;
->> +	u32 cyc_cfg;
->> +
->> +	mutex_lock(&chip->frames[hw_idx].frame_lock);
->> +
->> +	if (!chip->frames[hw_idx].is_enabled) {
->> +		ret = qcom_pwm_clks_enable(chip);
->> +		if (ret)
->> +			goto err_unlock;
->> +		clks_enabled = true;
->> +	}
->> +
->> +	rate = clk_get_rate(chip->core);
->> +	if (!rate) {
->> +		ret = -EINVAL;
->> +		goto out;
->> +	}
->> +
->> +	/*
->> +	 * Set the counter rollover enable bit, so that counter doesn't get stuck
->> +	 * in period change configuration.
->> +	 */
->> +	if (chip->priv_data->pwm_cnt_rollover && !chip->frames[hw_idx].cnt_rollover_en) {
->> +		ret = regmap_update_bits(frame_regmap, PWM_CTL0,
->> +					 PWM_FRAME_ROLLOVER_CNT_BIT,
->> +					 PWM_FRAME_ROLLOVER_CNT_BIT);
->> +		if (ret)
->> +			goto out;
->> +
->> +		chip->frames[hw_idx].cnt_rollover_en = true;
->> +	}
->> +
->> +	if (chip->frames[hw_idx].freq_set &&
->> +	    chip->frames[hw_idx].current_period_ns != period_ns) {
->> +		if (chip->priv_data->pwm_reset_support) {
->> +			ret = regmap_update_bits(frame_regmap, PWM_RESET,
->> +						 PWM_FRAME_RESET_BIT,
->> +						 PWM_FRAME_RESET_BIT);
->> +			if (ret)
->> +				goto out;
->> +		} else {
->> +			ret = -EINVAL;
->> +			goto out;
->> +		}
->> +	}
->> +
->> +	ret = qcom_pwm_calc_frequency(chip, current_period, rate, hw_idx);
->> +	if (ret)
->> +		goto out;
->> +
->> +	if (chip->frames[hw_idx].polarity != polarity) {
->> +		ret = regmap_update_bits(frame_regmap, PWM_CTL0,
->> +					 PWM_FRAME_POLARITY_BIT, polarity);
->> +		if (ret)
->> +			goto out;
->> +
->> +		chip->frames[hw_idx].polarity = polarity;
->> +	}
->> +
->> +	ctl1 = DIV_ROUND_CLOSEST(rate, chip->frames[hw_idx].current_freq);
->> +	duty_percent = mul_u64_add_u64_div_u64(duty_ns, 100, current_period / 2, current_period);
->> +	ctl1 = mul_u64_add_u64_div_u64(ctl1, duty_percent, 50, 100);
->> +
->> +	ret = regmap_read(frame_regmap, PWM_CYC_CFG, &cyc_cfg);
->> +	if (ret)
->> +		goto out;
->> +
->> +	if ((ctl1 > cyc_cfg || ctl1 == 0) && duty_ns != 0) {
->> +		dev_err(regmap_get_device(frame_regmap),
->> +			"duty cycle out of valid range\n");
->> +		ret = -ERANGE;
->> +		goto out;
->> +	}
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_CTL2, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_CTL1, PWM_FRAME_VAL_MASK, ctl1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame_regmap, PWM_UPDATE, BIT(0), 1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	chip->frames[hw_idx].current_duty_ns = duty_ns;
->> +out:
->> +	if (clks_enabled)
->> +		qcom_pwm_clks_disable(chip);
->> +err_unlock:
->> +	mutex_unlock(&chip->frames[hw_idx].frame_lock);
->> +
->> +	return ret;
->> +}
->> +
->> +static int qcom_pwm_enable(struct qcom_pwm_chip *chip,
->> +			   struct pwm_device *pwm)
->> +{
->> +	struct device *dev = regmap_get_device(chip->regmap);
->> +	int ret;
->> +	u32 val, hw_idx = pwm->hwpwm;
->> +
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret)
->> +		return ret;
->> +
->> +	mutex_lock(&chip->lock);
->> +
->> +	dev_dbg(dev, "enable: hw_idx=%u frame_id=%u\n",
->> +		hw_idx, chip->frames[hw_idx].frame_id);
->> +
->> +	val = BIT(chip->frames[hw_idx].frame_id);
->> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0, val, val);
->> +	if (!ret)
->> +		chip->frames[hw_idx].is_enabled = true;
->> +
->> +	mutex_unlock(&chip->lock);
->> +
->> +	if (ret)
->> +		goto err_clks;
->> +
->> +	return 0;
->> +
->> +err_clks:
->> +	qcom_pwm_clks_disable(chip);
->> +	return ret;
->> +}
->> +
->> +static int qcom_pwm_disable(struct qcom_pwm_chip *chip,
->> +			    struct pwm_device *pwm)
->> +{
->> +	struct device *dev = regmap_get_device(chip->regmap);
->> +	u32 val, hw_idx = pwm->hwpwm;
->> +	int ret;
->> +
->> +	mutex_lock(&chip->lock);
->> +
->> +	dev_dbg(dev, "disable: hw_idx=%u\n", hw_idx);
->> +
->> +	val = BIT(chip->frames[hw_idx].frame_id);
->> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0, val, 0);
->> +	if (!ret)
->> +		chip->frames[hw_idx].is_enabled = false;
->> +
->> +	mutex_unlock(&chip->lock);
->> +
->> +	if (ret)
->> +		return ret;
->> +
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	return 0;
->> +}
->> +
->> +static int qcom_pwm_apply(struct pwm_chip *pwm_chip, struct pwm_device *pwm,
->> +			  const struct pwm_state *state)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
->> +	struct pwm_state curr_state;
->> +	u32 hw_idx = pwm->hwpwm;
->> +	int ret;
->> +
->> +	pwm_get_state(pwm, &curr_state);
-> 
-> Don't call PWM functions from callbacks. pwm_get_state() doesn't take
-> the chip lock, but that's an implementation detail that you shouldn't
-> rely on.
-> 
+### Phase 3 · Git history
 
-Sure will remove this code.
+| Step | Record: |
+|---|---|
+| 3.1 | Line blame attributes all four descriptors to Bryan O’Donoghue’s
+`1664014e46792`, first released in v5.8. The relevant consumer arrived
+later. `197789c60a11e` added the MSM8939 Venus resource table and
+compatible, first released in v7.2. That is when the provider omission
+became relevant to this upstream driver. |
+| 3.2 | No `Fixes` target to follow. I checked the provider and consumer
+origins directly. Both are ancestors of local `HEAD`. |
+| 3.3 | The earlier local Venus GCC fix `680b86da10a23` corrected clock
+frequencies. It did not implement hardware-mode switching. The candidate
+is patch 1 of a four-patch series. |
+| 3.4 | Erikas Bitovtas co-maintains the MSM8939 Venus binding and
+authored the local Venus power-domain implementation, `86a366c02ddbe`.
+Bjorn Andersson is the listed Qualcomm clock maintainer. Bryan authored
+the original GCC driver. |
+| 3.5 | The GDSC callback implementation `f7ccdaad612a0`, Venus power
+sequence `86a366c02ddbe`, MSM8939 resources `197789c60a11e`, and DT
+binding `e49686fff1f11` are all ancestors of `HEAD`. The candidate has
+no missing C prerequisite. |
 
->> +
->> +	if (state->period &&
->> +	    (state->period != curr_state.period ||
->> +	     state->duty_cycle != curr_state.duty_cycle ||
->> +	     state->polarity != curr_state.polarity)) {
-> 
-> Don't do these checks, the PWM core already handles stuff like that.
-> 
+### Phase 4 · Mailing-list investigation
 
-Sure, will take care.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the patch by patch ID. `-a` found v1 through
+v10, with v10 the latest match. In v8, Taniya Das and Bryan questioned
+handing control to hardware before enabling clocks. The author corrected
+the order in v9. Konrad explained that `BRANCH_HALT` was already the
+default and requested the wording reflected in v10. The reviewed v9 and
+v10 threads contain no outstanding objection to this patch. [Sequencing
+review](https://lore.kernel.org/r/d4473a79-0629-4a62-bb59-
+a7b7a917594b@oss.qualcomm.com) · [Konrad’s review](https://lore.kernel.o
+rg/r/4cd6248a-04e0-4056-b72e-00b860624dae@oss.qualcomm.com) |
+| 4.2 | `b4 dig -w` confirmed recipients included Bjorn Andersson,
+Konrad Dybcio, Venus maintainer Vikash Garodia, and the clock, media,
+ARM MSM, and DT lists. Bryan and Konrad each supplied an explicit
+review. [Bryan’s review](https://lore.kernel.org/r/607a69d1-cc2e-4543-
+9dc9-a63f83a1ee0b@kernel.org) |
+| 4.3 | The author reported that the cores failed to power up without
+the flag and handoff. An earlier clock warning came from an Asus ZenFone
+2 Laser/Selfie running a development revision with different sequencing.
+The published series tests achieved successful decodes but also recorded
+failures, including a power-collapse timeout. There is no independent
+affected-user count or isolated v7.3.6 hardware test. [Hardware report](
+https://lore.kernel.org/r/01f9a303-846a-4048-8115-
+c94b9b78078a@gmail.com) · [Series test
+report](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
+| 4.4 | The three v10 companion patches add the SoC Venus node and
+enable it on the Longcheer L9100 and Asus Z00T. They supply in-tree
+board descriptions. The local driver can already bind to the same
+compatible supplied at boot. [v10
+series](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
+| 4.5 | The stable archive returned no matches for the exact subject or
+the combined MSM8939/Venus subject search. A control query for a known
+release returned results. I found no stable nomination or stable-
+specific objection in the discussions examined. |
 
->> +		ret = qcom_pwm_config(chip, hw_idx, state->duty_cycle,
->> +				      state->period, state->polarity);
->> +		if (ret) {
->> +			dev_err(pwmchip_parent(pwm_chip),
->> +				"failed to update PWM configuration\n");
->> +			return ret;
->> +		}
->> +	}
->> +
->> +	if (state->enabled != curr_state.enabled) {
->> +		if (state->enabled)
->> +			return qcom_pwm_enable(chip, pwm);
->> +
->> +		ret = qcom_pwm_disable(chip, pwm);
->> +		if (ret)
->> +			return ret;
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->> +static int qcom_pwm_request(struct pwm_chip *pwm_chip, struct pwm_device *pwm)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
->> +
->> +	if (!chip->frames[pwm->hwpwm].regmap)
->> +		return -ENODEV;
->> +
->> +	return 0;
->> +}
->> +
->> +/*
->> + * Reset the software state and the frame's own registers (the same
->> + * PWM_CTL0/PWM_CTL1/PWM_CYC_CFG registers qcom_pwm_get_state() reads back)
->> + * to their power-on defaults, and disable an active PWM frame.
->> + */
->> +static void qcom_pwm_free(struct pwm_chip *pwm_chip, struct pwm_device *pwm)
->> +{
->> +	struct qcom_pwm_chip *chip = to_qcom_pwm_chip(pwm_chip);
-> 
-> The variable name "chip" is reserved for variables of type pwm_chip. So
-> please use "chip" instead of "pwm_chip" and something else for the
-> struct qcom_pwm_chip variables.
-> 
+### Phase 5 · Code semantics and reachability
 
-Will update the variable name.
+| Step | Record: |
+|---|---|
+| 5.1 | All four changes are data declarations. The relevant executing
+functions are `gdsc_init()`, `gdsc_set_hwmode()`, `core_power_v1()`, and
+`vcodec_domains_set_hw()`. |
+| 5.2 | `gcc_msm8939_probe()` passes the descriptor tables to
+`qcom_cc_really_probe()`. `gdsc_register()` calls `gdsc_init()` for the
+domains. On the consumer side, MSM8939 selects HFI 1xx power operations,
+and `venus_runtime_resume()` calls `core_power_v1()`. |
+| 5.3 | On power-up, `core_power_v1()` enables domains and clocks, then
+requests hardware mode. The GDSC setter updates the control bit. When
+switching back to software mode, it polls for power-on. The clock enable
+and disable paths retain their existing halt check. |
+| 5.4 | `venus_probe()` requests runtime PM before booting firmware. A
+decoder output-queue stream start also calls `vdec_pm_get()`, which
+resumes the decoder device and can resume its Venus parent. Userspace
+reachability therefore requires a bound device and access to its V4L2
+node. Probe itself needs no userspace video operation. |
+| 5.5 | The local SM8250 video clock driver uses `HW_CTRL_TRIGGER` on
+both of its video domains. The MSM8939 patch reuses that existing
+mechanism. |
 
->> +	struct qcom_pwm_frames *frame = &chip->frames[pwm->hwpwm];
->> +	bool enabled;
->> +	int ret;
->> +
->> +	mutex_lock(&chip->lock);
->> +	enabled = frame->is_enabled;
->> +	mutex_unlock(&chip->lock);
->> +
->> +	if (enabled) {
->> +		ret = qcom_pwm_disable(chip, pwm);
->> +		if (ret) {
->> +			dev_err(pwmchip_parent(pwm_chip),
->> +				"failed to disable PWM on free\n");
->> +			return;
->> +		}
->> +	}
->> +
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret) {
->> +		dev_err(pwmchip_parent(pwm_chip),
->> +			"failed to enable clocks on free\n");
->> +		return;
->> +	}
->> +
->> +	mutex_lock(&frame->frame_lock);
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CTL0,
->> +				 PWM_FRAME_POLARITY_BIT | PWM_FRAME_ROLLOVER_CNT_BIT, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CTL1, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CTL2, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_CYC_CFG, PWM_FRAME_VAL_MASK, 0);
->> +	if (ret)
->> +		goto out;
->> +
->> +	ret = regmap_update_bits(frame->regmap, PWM_UPDATE, BIT(0), 1);
->> +	if (ret)
->> +		goto out;
->> +
->> +	if (chip->priv_data->pwm_reset_support) {
->> +		ret = regmap_update_bits(frame->regmap, PWM_RESET,
->> +					 PWM_FRAME_RESET_BIT, PWM_FRAME_RESET_BIT);
->> +		if (ret)
->> +			goto out;
->> +	}
->> +
->> +	frame->freq_set = false;
->> +	frame->current_period_ns = 0;
->> +	frame->current_duty_ns = 0;
->> +	frame->current_freq = 0;
->> +	frame->polarity = 0;
->> +	frame->cnt_rollover_en = false;
->> +out:
->> +	mutex_unlock(&frame->frame_lock);
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	if (ret)
->> +		dev_err(pwmchip_parent(pwm_chip),
->> +			"failed to reset PWM registers on free\n");
->> +}
->> +
->> +static const struct pwm_ops qcom_pwm_ops = {
->> +	.request = qcom_pwm_request,
->> +	.apply = qcom_pwm_apply,
->> +	.free = qcom_pwm_free,
->> +	.get_state = qcom_pwm_get_state,
-> 
-> I don't accept new drivers with .apply() and .get_state(). Please use
-> the waveform callbacks instead.
+[Provider probe](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
+msm8939.c:4101) · [Venus probe](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/core.c:511) · [Decoder stream
+start](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/vdec.c:1185) · [Sibling
+implementation](/home/sasha/linux-cve/drivers/clk/qcom/videocc-
+sm8250.c:291)
 
-Will move to use the waveform callbacks in the next patch.
+### Phase 6 · Local applicability
 
->> +};
->> +
->> +static const struct regmap_config pwm_regmap_config = {
->> +	.reg_bits   = 32,
->> +	.reg_stride = 4,
->> +	.val_bits   = 32,
->> +	.fast_io    = true,
->> +};
->> +
->> +static int qcom_pwm_parse_dt(struct platform_device *pdev,
->> +			     struct pwm_chip *pwm_chip,
->> +			     struct qcom_pwm_chip *chip)
->> +{
->> +	struct device *dev = pwmchip_parent(pwm_chip);
->> +	struct device_node *np = pdev->dev.of_node;
->> +	struct device_node *frame_node;
->> +	void __iomem *base;
->> +	unsigned long frame_ids = 0;
->> +	int ret;
->> +
->> +	base = devm_platform_ioremap_resource(pdev, 0);
->> +	if (IS_ERR(base))
->> +		return PTR_ERR(base);
->> +
->> +	chip->regmap = devm_regmap_init_mmio(dev, base, &pwm_regmap_config);
->> +	if (IS_ERR(chip->regmap))
->> +		return dev_err_probe(dev, PTR_ERR(chip->regmap),
->> +				"failed to initialise regmap\n");
->> +
->> +	chip->ahb = devm_clk_get(dev, "ahb");
->> +	if (IS_ERR(chip->ahb))
->> +		return dev_err_probe(dev, PTR_ERR(chip->ahb),
->> +				"failed to get ahb clock\n");
->> +
->> +	chip->core = devm_clk_get(dev, "core");
->> +	if (IS_ERR(chip->core))
->> +		return dev_err_probe(dev, PTR_ERR(chip->core),
->> +				"failed to get core clock\n");
->> +
->> +	chip->frames = devm_kcalloc(dev, chip->num_frames,
->> +				    sizeof(*chip->frames), GFP_KERNEL);
-> 
-> I think devm_kzalloc_objs is the right function to use here.
-> 
+| Step | Record: |
+|---|---|
+| 6.1 | `HEAD` is `1a0388846138e`, tag **v7.3.6**. Both core-domain
+descriptors lack the flag. The Venus resource table names `venus`,
+`vcodec0`, and `vcodec1`, and the local binding maps those names to the
+GCC domains. A search of `arch/` found no DTS with `qcom,msm8939-venus`.
+|
+| 6.2 | **Clean apply.** The local GCC file and the candidate’s parent
+have the same full Git blob ID. `git apply --check` succeeded without
+offsets or edits. |
+| 6.3 | The local descriptors, generic callback registration, and file
+history show no equivalent fix. The earlier frequency-table correction
+addresses a separate issue. |
 
-Okay, will update in the next patch.
+[Local domain definitions](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
+msm8939.c:3752) · [Local MSM8939 resource table](/home/sasha/linux-
+cve/drivers/media/platform/qcom/venus/core.c:771)
 
->> +	if (!chip->frames)
->> +		return -ENOMEM;
->> +
->> +	for_each_available_child_of_node(np, frame_node) {
->> +		u32 n;
->> +		struct resource res;
->> +
->> +		if (of_property_read_u32(frame_node, "qcom,frame-index", &n)) {
->> +			of_node_put(frame_node);
-> 
-> If you use for_each_available_child_of_node_scoped you don't need to
-> care about the of_node_put() calls for earch error path.
-> 
+### Phase 7 · Subsystem context
 
-Will remove this implementation.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** in scope. The affected provider is the MSM8939
+global clock controller, specifically its two Venus codec-core domains.
+|
+| 7.2 | Qualcomm clock development is active. The latest 20 local
+subsystem commits include register-offset, power-domain, and clock-
+enable corrections. The affected MSM8939 descriptors themselves still
+blame to the original driver. |
 
->> +			return dev_err_probe(dev, -EINVAL,
->> +					"missing qcom,frame-index property in DT node\n");
->> +		}
->> +
->> +		if (n >= chip->priv_data->max_channels) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, -EINVAL,
->> +					"invalid qcom,frame-index %u\n", n);
->> +		}
->> +
->> +		if (test_and_set_bit(n, &frame_ids)) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, -EINVAL,
->> +					"duplicate qcom,frame-index %u\n", n);
->> +		}
->> +
->> +		chip->frames[n].frame_id = n;
->> +
->> +		ret = of_address_to_resource(frame_node, 0, &res);
->> +		if (ret) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, ret,
->> +					"failed to get frame-%u resource\n", n);
->> +		}
->> +
->> +		base = devm_ioremap_resource(dev, &res);
->> +		if (IS_ERR(base)) {
->> +			of_node_put(frame_node);
->> +			return PTR_ERR(base);
->> +		}
->> +
->> +		chip->frames[n].regmap =
->> +			devm_regmap_init_mmio(dev, base, &pwm_regmap_config);
->> +		if (IS_ERR(chip->frames[n].regmap)) {
->> +			of_node_put(frame_node);
->> +			return dev_err_probe(dev, PTR_ERR(chip->frames[n].regmap),
->> +						 "failed to initialise frame regmap\n");
->> +		}
->> +
->> +		mutex_init(&chip->frames[n].frame_lock);
->> +	}
->> +
->> +	/* The hardware requires all PWM outputs to be disabled at probe. */
->> +	ret = qcom_pwm_clks_enable(chip);
->> +	if (ret)
->> +		return ret;
->> +
->> +	ret = regmap_update_bits(chip->regmap, PWM_TOPCTL0,
->> +				 GENMASK(chip->priv_data->max_channels - 1, 0), 0);
->> +
->> +	qcom_pwm_clks_disable(chip);
->> +
->> +	return ret;
->> +}
->> +
->> +static const struct qcom_pwm_priv_data shikra_pwm_data = {
->> +	.max_channels = 10,
->> +};
-> 
-> As long as there is only a single variant, just hardcode the info here.
-> 
+### Phase 8 · Impact and risk
 
-Sure, will hardcode it.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users have MSM8939 hardware, the GCC and Venus drivers,
+and an enabled Venus node in the boot DT. Machines using the unmodified
+board DTs in this checkout see no codec benefit from this patch alone. |
+| 8.2 | The trigger is normal Venus power-up on a matching device. It is
+deterministic at the callback level. An application with video-device
+access can exercise runtime PM. Deployment prevalence is unverified. |
+| 8.3 | **HIGH for the affected device function.** The author found that
+the two required cores would not power up for decoding. The evidence
+establishes loss of hardware video functionality. It does not establish
+a system crash, corruption, or security impact. |
+| 8.4 | **High benefit on affected devices, low regression risk.** Two
+functional lines let the existing driver complete the documented
+handoff. The limited DT population narrows the benefit. Series-level
+power-management failures limit what can be claimed about overall codec
+reliability. |
 
->> +static const struct of_device_id qcom_pwm_of_match[] = {
->> +	{ .compatible = "qcom,shikra-pwm", .data = &shikra_pwm_data },
->> +	{ },
-> 
-> Drop the trailing comma after the list terminator.
-> 
+### Phase 9 · Synthesis
 
-Will take care.
+**9.1 Record:** The case for backporting is the combination of a real
+hardware observation, an existing local consumer that silently loses its
+handoff, reviewed sequencing, and a clean four-line patch. The
+counterevidence is limited reach with the shipped DTs and incomplete
+codec test success. Unverified items are deployment count, isolated
+before-and-after testing on this exact kernel, and the cause of the
+other power-collapse failures.
 
->> +};
->> +MODULE_DEVICE_TABLE(of, qcom_pwm_of_match);
->> +
->> +static int qcom_pwm_probe(struct platform_device *pdev)
->> +{
->> +	struct pwm_chip *pwm_chip;
->> +	struct qcom_pwm_chip *chip;
->> +	const struct qcom_pwm_priv_data *priv;
->> +	struct device_node *np = pdev->dev.of_node;
->> +	u32 child_count;
->> +	int rc;
->> +
->> +	priv = of_device_get_match_data(&pdev->dev);
->> +	if (!priv)
->> +		return -EINVAL;
->> +
->> +	/* At least one available frame resource must be described. */
->> +	child_count = of_get_available_child_count(np);
->> +	if (!child_count)
->> +		return dev_err_probe(&pdev->dev, -EINVAL,
->> +				"at least one PWM frame must be described\n");
-> 
-> Error messages start with a capital letter.
-> 
+**9.2 Record:**
 
-will take care.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** for the handoff. The callback
+path and ordering match hardware review, and the author exercised the
+series on hardware. Exact-tree runtime validation remains unverified. |
+| Fixes a real user-affecting bug | **PASS** — firmware cannot take
+control of the two domains that the local media driver hands over. The
+author observed failure to power the cores. |
+| Important issue | **PASS** — loss of hardware video decoding on an
+affected configuration. |
+| Small and contained | **PASS** — four lines in one SoC driver, two
+with runtime effect. |
+| No new feature or API | **PASS** — satisfies a request already made by
+the existing driver through an existing API. |
+| Applies to this checkout | **PASS** — identical preimage and
+successful patch application check. |
 
->> +	pwm_chip = devm_pwmchip_alloc(&pdev->dev, priv->max_channels, sizeof(*chip));
->> +	if (IS_ERR(pwm_chip))
->> +		return PTR_ERR(pwm_chip);
->> +
->> +	chip = to_qcom_pwm_chip(pwm_chip);
->> +	chip->priv_data  = priv;
-> 
-> Single space before = please
-> 
+**9.3 Record:** SoC-specific hardware power-control correction for an
+existing driver. It qualifies on its demonstrated functional effect.
 
-Will take care.
+**9.4 Record:** The driver, binding, and power sequencing are already in
+v7.3.6. Supplying the missing GCC callbacks is independently worthwhile
+for a machine that describes Venus through that binding.
 
->> +	chip->num_frames = priv->max_channels;
->> +	mutex_init(&chip->lock);
->> +
->> +	pwm_chip->ops = &qcom_pwm_ops;
->> +
->> +	rc = qcom_pwm_parse_dt(pdev, pwm_chip, chip);
->> +	if (rc)
->> +		return rc;
->> +
->> +	rc = devm_pwmchip_add(&pdev->dev, pwm_chip);
->> +	if (rc)
->> +		return rc;
->> +
->> +	return 0;
->> +}
->> +
->> +static struct platform_driver qcom_pwm_driver = {
->> +	.driver		= {
->> +		.name		= "qcom-pwm",
->> +		.of_match_table	= qcom_pwm_of_match,
->> +	},
->> +	.probe		= qcom_pwm_probe,
-> 
-> Please use a single space before =.
-> 
+### Verification
 
-will take care.
+- **Phase 1.** Checked `git describe HEAD`, Makefile version fields,
+  candidate metadata, full message, and trailers. The initial sandbox
+  startup failed because `/tmp` had exhausted its inodes. The read-only
+  checks succeeded on retry. The matching project directory had no
+  memory index.
+- **Phase 2.** Read the complete upstream diff and `--numstat`, then
+  checked the branch constant, halt polling, GDSC flag, register mask,
+  and callback implementation.
+- **Phase 3.** Ran bounded line blame, file and author history, commit
+  inspection, and named-release ancestry checks. Verified the original
+  descriptors, first release of the consumer, all four implementation
+  prerequisites, and the separate frequency fix.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and read the v8–v10 mailboxes.
+  Direct web access to lore failed, but b4 retrieved the discussions.
+  Mailbox-format bug and stable searches succeeded. Raw test logs showed
+  18/135 H.264, 26/147 HEVC, and 6/61 VP8 cases passing, 38/48 V4L2
+  compliance checks passing, and a power-collapse timeout. These are
+  series results. [H.264](https://pastebin.com/C15qeq5W) ·
+  [HEVC](https://pastebin.com/WDsnxvuk) ·
+  [VP8](https://pastebin.com/egAgEm15) ·
+  [V4L2](https://pastebin.com/VpBhEFc1) · [Timeout
+  log](https://pastebin.com/rTivMcpK)
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function reads to trace GCC registration, genpd dispatch, Venus probe
+  and runtime PM, decoder stream start, parent resume, and the sibling
+  SM8250 descriptors.
+- **Phase 6.** Compared Git blobs, searched local DTS sources and scoped
+  fix history, checked the companion commits’ ancestry, and ran `git
+  apply --check`. Host GCC syntax checks passed on both source versions
+  with the checkout’s x86 headers. The first invocation omitted the
+  kernel’s anonymous-struct compiler option and failed on both versions.
+  No arm64 build or hardware run was performed here.
+- **Phase 7.** Checked `MAINTAINERS`, the binding maintainers, and the
+  latest 20 file-scoped and subsystem-scoped commits.
+- **Phase 8.** Checked driver Kconfig and Makefiles, the arm64 boot
+  protocol, the binding example, runtime-PM ordering, the author’s
+  hardware observations, and the test logs. The affected population and
+  severity assessment are limited to that evidence.
+- **Phase 9.** Compared the findings with the [local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8). The verdict rests on the verified provider/consumer
+  mismatch and observed loss of function. Deployment prevalence and
+  complete codec reliability remain unverified.
 
+**YES**
 
+ drivers/clk/qcom/gcc-msm8939.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/clk/qcom/gcc-msm8939.c b/drivers/clk/qcom/gcc-msm8939.c
+index ffd7f14fcbaf8..3900a06189ff9 100644
+--- a/drivers/clk/qcom/gcc-msm8939.c
++++ b/drivers/clk/qcom/gcc-msm8939.c
+@@ -3665,6 +3665,7 @@ static struct clk_branch gcc_venus0_vcodec0_clk = {
+ 
+ static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
+ 	.halt_reg = 0x4c02c,
++	.halt_check = BRANCH_HALT,
+ 	.clkr = {
+ 		.enable_reg = 0x4c02c,
+ 		.enable_mask = BIT(0),
+@@ -3682,6 +3683,7 @@ static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
+ 
+ static struct clk_branch gcc_venus0_core1_vcodec0_clk = {
+ 	.halt_reg = 0x4c034,
++	.halt_check = BRANCH_HALT,
+ 	.clkr = {
+ 		.enable_reg = 0x4c034,
+ 		.enable_mask = BIT(0),
+@@ -3754,6 +3756,7 @@ static struct gdsc venus_core0_gdsc = {
+ 	.pd = {
+ 		.name = "venus_core0",
+ 	},
++	.flags = HW_CTRL_TRIGGER,
+ 	.pwrsts = PWRSTS_OFF_ON,
+ };
+ 
+@@ -3762,6 +3765,7 @@ static struct gdsc venus_core1_gdsc = {
+ 	.pd = {
+ 		.name = "venus_core1",
+ 	},
++	.flags = HW_CTRL_TRIGGER,
+ 	.pwrsts = PWRSTS_OFF_ON,
+ };
+ 
 -- 
-Thanks,
-Taniya Das
+2.53.0
 
