@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797861836;
-	b=TThzU69nm+JUBVUT9u/YpAjUTQErj3G8UcbDS/WJtGm1uuELmPSBw+twoQfUt3RQ9C01
-	 XiFCDQg2gVnzBe5PQg4W8fBorh5JbHYWqrwQMrmtVAhvPYR3kEPbrJcX2JM9HV0S9zZug
-	 aZ9oeIok1Dic1CMTjuQ6PsAi7huES7VDpIPKMmYLIE6s8IFSHxnhRpyA4wOXu7VNW34kC
-	 LviRDPH+gnB3pp59CdCgh8sECtJLJMkZydkmi3jpDBOmh73fJ9OIgUS36IoXJPVj4Gxn9
-	 Iy08ytXIKcdS2n1niBvLH/cg80ZIiE2TGrVNZD6nRfELZHzScpDQc9PmD5FKEvuJFkg==
+	b=P3rxT2fvXWdwfNLmDlf1G/wteQSDBV1pQVMwPsEEmtxC2ku8ss9tCn4j5NCCACNU24tg
+	 U3MvdC57wQyHhUQqIzZdqu3OdeXad4YYX+8MjfGoOTSuY0HWn/mUWmZSl7XdBATzctydW
+	 785vyN0S7PMx5k8fNLcD0tvk2FtrbjrgjJGU4o9HYfcCr+hLNwHyasx7IaMQ9UCYPQ/mR
+	 DcAS7oPg6SL1ZxjnyHHJ/MFyX/dnnHO0pvTTLvALNsey+jmIKKyl+ZlKFCdK626n3BWVS
+	 kOUz6FS7RX8Csudktk+z5mwAJyOWgJXBQyqsrpimbZUi7fJSUlsezK6j5WRxtnqfMTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797861836;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
@@ -13,100 +13,101 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=Us4fItCFLtraHWGGr6W9QBsxH9Bzda1GM3wBj7xJVU4=;
-	b=uDW9uQCpX31ZgNbQ/LzRW0YsPTQZHLcWiFb3vGrZdEeobrTXPIXIRY6Kb9ng9fpYYkRv
-	 6rXmzDM/9uN+ThFtxy2rp/fnNpGpyVv0rplhA2o5daeHlgmuzvxEZQlTuK5A3CZ05MRJX
-	 b55PKO1duziFDN8nIlASBNKEeGRdTwNRg9nemrGePKG449LOjVDemd1PJSNCmTYpEX9We
-	 RI1KV9e/ikYtXHGkSVj5k89BE6EKEnbkQfr4eg+u0BziN055HYZEMjpULaYyoPNSb2wDb
-	 8WkH5U5zYE8kZdSHmhoRTxtzu1fBz/zseZeTxLS9Ge8FAeINXY30Myg5cvj+kDlrgRA==
+	bh=2iv/z6Ny3ohd1ei635E760e0p/w5ahZ+31D1rfsAyKI=;
+	b=rRyGBrywlwWzotk/AMqj2FDYjg/6qmvkGfe1Zewu7GYPMIMc170OTSzexDOe9xJFuPxK
+	 2NLxaNrvT9VoCbq/u9818N6xq2g38nkmJp7s0ZnF7rJ990S8BAE7KozeEfrlzapNvmzfp
+	 aV2VHoPAKwFSlpK6eLNwkhzdgakoScDDxqTnitxzrTqrqsJqepvKvPWqy5cRQUlJvwKi6
+	 PhGHiE1GP6A+vRmTiErl+SigYBK4ycu+TDi+fTpM6lYI9Z8UkyUkEpkxmwDbhoHfJ5d/5
+	 Iwykpz2kXJZU+k66U/PYZAk/tUjTddoA30iXyjhpfzz9Spx/CgsVbN0hhoTvAKFSNqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bCLCj7Fn;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X2D2A7UP;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FsH7G9+l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="gB/w97rJ";
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED839606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42FC606A688
 	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 14:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED839606A68B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42FC606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bCLCj7Fn;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X2D2A7UP
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVFS91289425
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FsH7G9+l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gB/w97rJ
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBUqen344863
 	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 14:03:55 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Us4fItCFLtraHWGGr6W9QBsxH9Bzda1GM3wBj7xJVU4=; b=bCLCj7FnwO/TIqM7
-	41ME0fPmWU4XTXxCdIFfvZ9DL/v4vnJ0/yt03au6Ec8JU7HoHm4eGwkbnVZMhvZL
-	2CWX7N+Pe3xEoNclFCVT8WrJ2KfQtVbFRLeoaHZLO+6zKx+yQdFGrKuMjaD0+YWD
-	ercz84IHig/H5ngpL8b5VjduxyXDKdwPxQXz2rPSrtsZnuMih2fztFPEdZz3bdlg
-	UR7ImqA+fIoGhfXDWyL2sepOSrRW+tcEHVhzG4WQJqph/+wAGwUyW6aQtxVFTBMT
-	NG4Uy3m9OL7vsS6yXKLelTIZjxCIXJtdnYyDnNV/lHXIsRMW2Jw82z+1AcG8QUur
-	ju1/rA==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq0vx91pr-1
+	2iv/z6Ny3ohd1ei635E760e0p/w5ahZ+31D1rfsAyKI=; b=FsH7G9+lsQSIxT9A
+	v/ksW/vBpl6ZJoJsjsZEQAUKgY71BuabRlGbx1Z35w15abVidrT/SuhTBm977VGk
+	rmOi0oFqvrmse87fZxtzoDsujKEZIPCeMy/dpruAn9iRvQL7I2Clalgp5mW/ry3a
+	BJaWoDQB69zRXLEqGuWr/OzVBl3NUooMIp5rU3ARaEtRyvd1s7aYq+oSJyYzp4Q5
+	3Ua0igK0WSRpppohWA9sDpktrX5uEBw/IkFkrXAwx06f0CAQURUGB84ki78iTlFY
+	wGj1agdA3iJqtuGi1tuBrmxdmFOvyGhPYR+imsrJUo/r6nOWKZIJp2ae9vDDdDPb
+	w4T5jg==
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2nu0kk7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 14:03:55 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7db196d1845so3301300137.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:03:55 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 14:03:54 +0000 (GMT)
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8255327a28fso5313340a34.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:03:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=oss.qualcomm.com; s=google; t=1797861834; x=1798466634; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Us4fItCFLtraHWGGr6W9QBsxH9Bzda1GM3wBj7xJVU4=;
-        b=X2D2A7UPeR2JUJHtWe3su08BmYqmMbKu/dUloo2aQ0+W6N5nrFeEGWTQ3bM1PFWR6+
-         FYLLJ69jj0TXhbMFwVQOfH2th91qsDlgIqzueQQkiFif27fglrIZq60DdjbEyVn7QWa+
-         wLk3r/pAliBqjpPEKkJHRQ5b8WdcitZKyYaDYR/7dmJevYGpmMNgBSOurQUo+MA9IeU/
-         TxZ1YsfxFa/tFXLMtK9wiqiLIEIu8mHa6ywb3MDn7KSC8NUT1QWMIRNv3P6JUAdjiANV
-         vnErqt4Nd912ueBzkBibd72dVNapMzVPkzhkBoJdIBHPVFkomdtvrBIxI3E5nZ9SNXZ1
-         hLFg==
+        bh=2iv/z6Ny3ohd1ei635E760e0p/w5ahZ+31D1rfsAyKI=;
+        b=gB/w97rJXg928V2vxnNZOIpHyuSuI+ipsxyOd4YR7OeR32HUnFxo1XcaeZfv5QbzKb
+         f2v8vQtRXN/TLpVxuBTysFIeeA1629Z/2nwt/ZNGG1tN8CIOpEqUguHW1Nnmazk4xU/2
+         uupzkKLffylmWgK97Cw6HzOxp/ogvk5yxvCbbbbY7iU+UGddlD4ZOwfw5RjNYuYIqvGf
+         4+CjFaPAdkoM3b3N+3xj/ddjJ1mJh0M1GeuAKEn8LCnGl0r9jgrG5oB7EWZAMM+/vyCo
+         BYolndzXXJlAPyoXqxAZz2zZM1HY5947rohXKKf87SEJ2VtHr2xQSgtugkEYHoDQjOLx
+         S/ug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797861834; x=1798466634;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Us4fItCFLtraHWGGr6W9QBsxH9Bzda1GM3wBj7xJVU4=;
-        b=MDNIF7Gw+4rQo872xfaW/V+R6fNb8dgOXSWjrnO22q13iOrTdNx3fzzwotq1ScyziO
-         B4ws0W53NLoK2vQDpS5bqRxpWzu8EpjBwTBpGWgB58QRRa4aEPRqFUGjARpEb6gQhkQ2
-         0A9B953oDPvHeQ/db5nu/IZuqyYR7ouELzS2XHbH0rO9ZWCbmw+UyXGO70aw/bhhRREu
-         DneNJfJctBXu6e1d1erc0ojhNjjSUj/D5GZWQ78uaYVqsqF5zpOVId2vDNrjAsiqG4xb
-         esP8+j0GJgfugfZ7gexph/ypuFL7OCwjEIomcZM1JC+DQEqHfE5XA8gBdflFdj9bbV0Q
-         vmGA==
-X-Forwarded-Encrypted: i=1; AL+hErGU5RcJbXxciEfOpFWf4Fr7p9cO27Etx1/+slqP3J5UFrJ8ciui2f4r+q9kum0r6crcIAgnNWvqpNjo4uDE@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHnT94GZaSahTwfGpOI8PsTcL9Rx7n1UOI0UXTOb4UQqqPI5Er
-	UW/vqMsSe4TZezfDeq/OINVoi74RUkwVJWqzk3mgnM7FHnFyNDDKfjtxUtKLElAK65dV6/LZJTW
-	79txYZwMTZBTvItFyG4UbL8O7Bp+qj3lhJkqWdzR4tuNT//kho6OvQofFZHY4Hs2wgXlD
-X-Gm-Gg: AZFdTZdC81uXyG4gt5JvrGf8mKe96rL8B9a1D75D/a/p303YLKYgucowIeuxJSZ21Nk
-	uFda+g+EiBF5yqNhy/+XL26Ecl/6VDMRSN4QII/KVS6O4ZyAe3sSwswqITP74rXj8FFDQ4ADqIh
-	vmgtElJNxwxNou5i8Q8CTwWQzJf7M7rup9npPS3Gc72NVW3jh5rQQh+AaxhagqgDisKHqJXpsj4
-	/AjvQ/omEWz+B1ndnCCFzLPyLc9K87bH/3V/LLDSp7a962jp671c4tc2txGZkoM2z+fUzUq1yan
-	F68fh+QkhzKIOgAg6UKxs/M/1vYRD8l4UA0tEontc22ydlVg48bQOcFJJR4Ycb/wvfQZYUs3QnC
-	+8AFA4IvoQfpy0PJWiO94uFa17hgPvBzcfl/CoEkediI0OszBgy8HVxauZwjoMBlaNcjhUJ5qDT
-	0qLnD0Sw==
-X-Received: by 2002:a05:6102:2921:b0:79e:373e:8216 with SMTP id ada2fe7eead31-7dd901a7b0dmr2156823137.0.1797861834089;
-        Mon, 21 Dec 2026 06:03:54 -0800 (PST)
-X-Received: by 2002:a05:6102:2921:b0:79e:373e:8216 with SMTP id ada2fe7eead31-7dd901a7b0dmr2156742137.0.1797861833359;
+        bh=2iv/z6Ny3ohd1ei635E760e0p/w5ahZ+31D1rfsAyKI=;
+        b=Jzmf5vNHB58RKzoMP8WOE64Pseu7a3n2idmumo3CniBX2zy2qsf5ZGAazUSItVvYKm
+         TyLQFnH+MkCfbrLcNqUAHEXnJbrsYNplZasx1hyOdYvZEzYmUWakT6C5PwJvDQbc2gtj
+         HK57rBEdAtYJbjpDcfYaUBPdwOug3j7Gf6G93BKyh2LHn40uEWUavaURbU0hRZFTHJO4
+         Cr38Rglb7s3y2OT0OiFQrQehw0/dNCIKGBU5aSX4Ah5nBJHc88inNNTK1KIKFKiufMjc
+         hWlVBr3EB0LM+nDpZmkAazkGhowOhSpCff3CbdNKm5gUlj7JqO0zGAbVyDfXRJu5vPV0
+         vkjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGA98ndZ7hLv6iqi5DBCJGrZSDd4i/RT2Rub1cha8ipj/JthcB08wTRouum4Vr97OiPpdHuT5PTBi/a2Wb@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWdis/qAR6buObijj5oLP6jBwvLoQb2G5SmPllYKPRinAVgkMZ
+	ByMkSnj110lMfWRbVtk0cZG+kxjxVXSRZepxg1ULT2l5ZJQc3K1kgI4Q6LKRbH2ypfMDZB/aZeW
+	oNlNCaj5T5TcnUXddC5jh1RHh3h2eAZwhvdPzsybhIDp6V42RFP+0Cd0f0pj+tEfcYPON
+X-Gm-Gg: AZFdTZeztgfB5XjxfFCjWbeI/+f+3XqQCBynSnfcVkVrEfdc6cTMzUd5XbicDeTOIZz
+	mjQTbX2y61BqjTiCE/qNkAmuF/tXSIFtrBBMIp1o6oPDzerrYi7AuPuDW/vcgQa6zMvj0/mJbg2
+	voXNmy1p1OrBHEOUz5n2ZfQ537aOrYyDXegypXTqcTeq9yqdNaDPttiNbLmtCbBusaPRO/icAq/
+	hHHDn5m4qiLOY7yz21UXspO97iiIv+FhWloxxuNg8Gcn8D8zu1GiYrKkQ6fmIeQTDv4xW1dght7
+	e9a8rfl9ZmY9q0v530y0vWTQyzv0tHEflMLWpRFDoNA6xUFxv5uBJ8KtEK5Ha3bxFdQXPKq18q6
+	A6hFDwIjOaGF6hcZeWdeh8XjtoojNriglbvOMwfnY6i8Mmul3MY7bU3Atrawem3cLjqYh5U3/lh
+	UrLerKIw==
+X-Received: by 2002:a05:6808:5389:b0:588:840a:e3dd with SMTP id 5614622812f47-588840ae5dbmr1068148b6e.2.1797861833171;
         Mon, 21 Dec 2026 06:03:53 -0800 (PST)
+X-Received: by 2002:a05:6808:5389:b0:588:840a:e3dd with SMTP id 5614622812f47-588840ae5dbmr1068054b6e.2.1797861832393;
+        Mon, 21 Dec 2026 06:03:52 -0800 (PST)
 Received: from localhost ([2a02:2a40:7e76:200:de8f:de25:7769:b324])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d077ef6f15sm939442a12.26.2026.12.21.06.03.50
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60b14sm1998395a12.10.2026.12.21.06.03.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 21 Dec 2026 06:03:51 -0800 (PST)
 From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 15:03:26 +0100
-Subject: [PATCH v3 1/9] dt-bindings: display/msm: hdmi: Add Eliza HDMI TX
+Date: Mon, 21 Dec 2026 15:03:32 +0100
+Subject: [PATCH v3 7/9] drm/msm/hdmi_phy_eliza: Add support for
+ Synopsys-based HDMI phy on Eliza
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-drm-msm-hdmi-eliza-v3-1-cc003c7f5175@oss.qualcomm.com>
+Message-Id: <20261221-drm-msm-hdmi-eliza-v3-7-cc003c7f5175@oss.qualcomm.com>
 References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
 In-Reply-To: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -143,331 +144,1177 @@ Cc: Krzysztof Kozlowski <krzk@kernel.org>, linux-arm-msm@vger.kernel.org,
         Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
         linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8533;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=40177;
  i=krzysztof.kozlowski@oss.qualcomm.com; h=from:subject:message-id;
- bh=i83taTxliXAVuJXfbymli7c8Ek7KRJutCAeR04XA3HE=;
- b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrKTG+deJcfRT+3cOs0h8ZfC4vsIc8a126Dx6PN
- 6LfE6Q+5W2JAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaykxvgAKCRDBN2bmhouD
- 186mEACPU92mcc79qlu7CT1VaP2UZfD3mpJA0T0nz7yCv8qOvSPxyxzSnJYx91ZCSpB2ywqAcR9
- DkGgkBKbOJ+ETcPBKHNWKj5PfbHfzgX0E3LlmzXOSj6d6cLEU69kjZ9wxNGlBNHJ6zKxXyy3s37
- 6ufiZImwc/L0JtVFsPbN5x+kAoUzCH1OFVr9vWP9Y3Gdl7APaCvhOZnGEo6PJ9x627aFhYft8dm
- WJmC8rfwSKYsk+JPvpc+OGbkTytyJa17MzKYXuwbkKZp1E+DEAbnk6E/a1+H5fTyqZcwgwwJpMV
- ChcxyZVUkRK+7qUu8BFw+A17rDvnMGRAm3fdQJaTLt71RZGbOGx40tq8Lp/JNCBv+dpwYBBAC8o
- UkviJsBZJFP3AF5PbiA8fz7WWd6iWdL23Ifi2CymOnprjrbBCNiTC0nXQ80QdO5sf2wIa7bi7hc
- fynuAyCB7wlmz+5wlJ5ZF5Oe1Zr0pDmtRF7P7sNwYmok9ADJ4+tOtKCkKn7pX8n1NQ4MiVv7v3Y
- v0mx7A33UqQAIidO9z2z5Tdd6SE8Fue2y14gO4+xPP+ib2EViZy1WC81LY4ng+oRDkH/adjUYDt
- T/bWKPASVx2lB0AvwWzDeTCREx6REcRo4hDRoP4fxPxFa4dZN1GBnmuua60J0oSXEGFaExqiBxL
- QpmAxPr2quijB5A==
+ bh=hxG8OQtk7F1MMmOWSuEAL9MRngS+guAACRNDkQf6FR0=;
+ b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrKTHDdxwqDXtvliZjrlocgwhaB+MSY1ZmdLGEB
+ VSkIshL5LiJAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCaykxwwAKCRDBN2bmhouD
+ 189+D/9bJwtbljJYQXVKfYSpE0aQAyxdnmWJJD/A9Bux7YNIoSFdZPdJuVx+wUoxfFRcWmb7n4Q
+ MTakgwjo8pMl4J08lJZn9MbZ37ykrJ7X1yd9a/DPecr6Qv1zAc6hO6mXvZ6bVTUtE2x0jDpzQjI
+ sePKjwZp/mTZP2ALJBWfHyK4x1giowuQS+lKc9030pONAYtzxSL9K2Zzvo1IO2yuHNl835hI+YM
+ LPslSfIDq2lOxzXZyyiSgnAOUV50fIKA65HB3tJUm9IcC4OHpWmN7i6BDUB6xVkU29zWprZ5oJe
+ 9NWyu2Fy1LcANTDZg8edn9jclNVvZkGu7b0EIIjeALIyPp00goaRQkUWZoqhULTOhtkZx2YHopX
+ 0gaeCCk1rb1WhJMd6a2Bn/6f7iQ8npn4/34mjNdJnGY7Wbcmucn9ZAImTgQi37LgPSLi9dgM++1
+ t35pFx7Ej0YdBg9l14pY2Z3U5dWy0zxEQQGtWju8+w151M/qdeWIgV3eH5dS9AY6PSqVvezNHdt
+ CM2A29HWJ8nj9Z2awowo5/3K9hMKlLTsiRrMWpmyRkUY0/ZjO656RxfiQr2M9kMI/7Bt3JwMpvn
+ shwIBuYw7j8+EzoUwMkUg3gtdKyxoWhrwtCGP+fp1tbtLqWuN+pjT0ymqY73dUSYXSMyjKaW7a9
+ RXQi5ovF25z2BmQ==
 X-Developer-Key: i=krzysztof.kozlowski@oss.qualcomm.com; a=openpgp;
  fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfXzErqfe01uha3
- kEUv05499bPHHUSGW69pJFNyCHGg/Qc1xmpDy1ogM/UU2pCuUBO66Cv5B2TZYCY9qrwzBIyiVIB
- 9N1T0vDVGEAqFvcUC+Tm+53lJ7JcT10=
-X-Authority-Analysis: v=2.4 cv=a6qlZkSF c=1 sm=1 tr=0 ts=6b2931cb cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX0NW01pfx77lr
+ uKu4uLFUzq8vtaRdT3W6rBBxPHRyZmCCgDsPRr+/hrZNFBwZSCOjpHrDWXHy5Aau+BZfAE++T3b
+ zHqULVOt8EgBPKTCfj3mEMqvK6JEHYE7ePbXjSdWFztEkeBb/1CEx/G5k8iyOsDtsffNmUnwgDG
+ yVrkGUU/gtzBPstaWdSjuOlxan98Co5ks6l2spysgTbWJdk1hgcvPSif3NV2yBUQZHBkxJsTS7L
+ p+nLrXP4TiMq7ImWZlBmKmrVkHw8xby3GTNX/rrJIt7t62XpBy9GaJxPuJkOVTVdjQgFs7BKfYM
+ Uf9ppwXVWbfiAh6MXMmuFwJTviiTzKRjI03t+UD+7q9Bl34MxeZEODgpBc0tiFvkOD4hnyTv6Hs
+ M2a+MFaLAeWJHR8fl8IT/za1aikhw+NHMpkvX0XEtdNm3D6igbe8weht03l8YEdGxdFEJRliFhu
+ zKbme3aHHGjKBtKhxlg==
+X-Proofpoint-ORIG-GUID: lsy9Ap7lyYmPwGcCTxKFRnWkCOCMmQy8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX6lwZwMngOwWN
+ HF/hfzd3Y3e3QcsbLieftHGwlxcamARn2VT/qJ2hK2P4mMz1rXdYcf7AyerPrSthZ0JWPDd0mLQ
+ B7bv1qbwg8uFzHusfitXiNO28Q6scOY=
+X-Authority-Analysis: v=2.4 cv=XaccX455 c=1 sm=1 tr=0 ts=6b2931ca cx=c_pps
+ a=z9lCQkyTxNhZyzAvolXo/A==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=Of2u6yHCujnh1AVMifkA:9 a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-GUID: nwILq7E0mY-vD2RTJ__ndNOMfFtndT_V
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMyBTYWx0ZWRfX23cIHX2jThYq
- b9BAAEOiEtAt5TPJCfu3Eb0RFnJQDUT/ftN8z8oLt/8aca8pjXKE4lpoWU+Q6z6ccm5k8ghHVpW
- GLRqU7qeVTPAPMVnykyIRp7tK6uWvagFg7kTcgnyV6w1vy6lrvWtmEdqmieEchS4jEIXnIb8vxY
- oLnolxLWhj2i6asWtB6lV+H8f/9pTsTCPPDNztuUfPSR0jQN5b8edPRuvCF25dX5Yz2NMJU40Yn
- 8r5AJOQdWvB7OAtF+ovKHkZRbHN6fMAjkvSgVm/0BmT1ZCjr2vOr6g8q8MZi1MQX3UQzVaUUGl9
- fkI8giPOaU9EcgDzXIAklh1Or/MoQLAWTYhboirT6Pn5bL0cCLG6cuKCd6GbNpw73l/hp1TWg/1
- 3/5gYJv+fYgkTcjCXXL7R5KDGjTjn+ba6iAS47GLVtfUMwxRjtr+cvhAvnYI9HtBelbiJW7pc9V
- wiBvhZmBOyGxCy4wEfQ==
-X-Proofpoint-ORIG-GUID: nwILq7E0mY-vD2RTJ__ndNOMfFtndT_V
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=e5mUnYsNAAAA:8
+ a=EUspDBNiAAAA:8 a=ysn4XIukeyKc-E4U7BcA:9 a=QEXdDO2ut3YA:10
+ a=EyFUmsFV_t8cxB2kMr4A:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-GUID: lsy9Ap7lyYmPwGcCTxKFRnWkCOCMmQy8
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 clxscore=1015 phishscore=0 impostorscore=0
+ adultscore=0 priorityscore=1501 spamscore=0 phishscore=0 suspectscore=0
+ malwarescore=0 lowpriorityscore=0 bulkscore=0 clxscore=1015 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210033
 
-Qualcomm Eliza SoC comes with HDMI IP block, built on top of one
-previously present in MSM8998.  There are just a few differences in
-hardware, mostly about handling clock reparenting, but more notable the
-old binding looked incomplete, thus devices could not be considered
-compatible.  The QFPROM MMIO space is not really part of HDMI, thus do
-not include it in the new device support.
+Add driver for HDMI phy block from Synopsys used on Eliza SoC.  There is
+no similarity regarding older HDMI phys.
 
-Document also VDD IO supply, which is providing power to external 5V
-elements, like HPD pull ups.  This is not a suuply for internal HDMI
-elements, thus it is valid for older variants as well.
+Core parts for handling HDMI phy is different than older variants,
+because according to programming sequence:
+1. The HDMI PHY should be initialized before preparing its PLL.  Eliza
+   PHY driver is the first using introduced init() callback for this
+   purpose.
+2. Final power up - enabling the TX lanes - should be performed after
+   PLL is prepared.
 
 Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- .../devicetree/bindings/display/msm/hdmi.yaml      |  67 ++++++++++++-
- .../bindings/display/msm/qcom,eliza-mdss.yaml      | 109 ++++++++++++++++++++-
- 2 files changed, 171 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/msm/Makefile                   |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi.h                |  20 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy.c            |  15 +-
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8960.c       |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8996.c       |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8998.c       |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8x60.c       |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_8x74.c       |   1 +
+ drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c      | 757 +++++++++++++++++++++++++
+ drivers/gpu/drm/msm/registers/display/hdmi.xml | 140 +++++
+ 10 files changed, 935 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/msm/hdmi.yaml b/Documentation/devicetree/bindings/display/msm/hdmi.yaml
-index 02d27ccad024..9042d093469f 100644
---- a/Documentation/devicetree/bindings/display/msm/hdmi.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/hdmi.yaml
-@@ -20,6 +20,7 @@ properties:
-       - qcom,hdmi-tx-8994
-       - qcom,hdmi-tx-8996
-       - qcom,hdmi-tx-8998
-+      - qcom,eliza-hdmi-tx
+diff --git a/drivers/gpu/drm/msm/Makefile b/drivers/gpu/drm/msm/Makefile
+index 042fd8fd3f57..0b9eafe64eea 100644
+--- a/drivers/gpu/drm/msm/Makefile
++++ b/drivers/gpu/drm/msm/Makefile
+@@ -47,6 +47,7 @@ msm-display-$(CONFIG_DRM_MSM_HDMI) += \
+ 	hdmi/hdmi_phy_8998.o \
+ 	hdmi/hdmi_phy_8x60.o \
+ 	hdmi/hdmi_phy_8x74.o \
++	hdmi/hdmi_phy_eliza.o \
+ 	hdmi/hdmi_pll_8960.o \
  
-   clocks:
-     minItems: 1
-@@ -35,10 +36,7 @@ properties:
+ msm-display-$(CONFIG_DRM_MSM_MDP4) += \
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.h b/drivers/gpu/drm/msm/hdmi/hdmi.h
+index 95348eb21256..99a4fff1e286 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi.h
++++ b/drivers/gpu/drm/msm/hdmi/hdmi.h
+@@ -149,6 +149,7 @@ enum hdmi_phy_type {
+ 	MSM_HDMI_PHY_8x74,
+ 	MSM_HDMI_PHY_8996,
+ 	MSM_HDMI_PHY_8998,
++	MSM_HDMI_PHY_ELIZA,
+ 	MSM_HDMI_PHY_MAX,
+ };
  
-   reg-names:
-     minItems: 1
--    items:
--      - const: core_physical
--      - const: qfprom_physical
--      - const: hdcp_physical
-+    maxItems: 3
+@@ -162,6 +163,7 @@ struct hdmi_phy_cfg {
+ 	int num_regs;
+ 	const char * const *clk_names;
+ 	int num_clks;
++	int num_mmio;
+ };
  
-   interrupts:
-     maxItems: 1
-@@ -62,10 +60,21 @@ properties:
-   core-vcc-supply:
-     description: phandle to VCC supply regulator
+ extern const struct hdmi_phy_cfg msm_hdmi_phy_8x60_cfg;
+@@ -169,6 +171,7 @@ extern const struct hdmi_phy_cfg msm_hdmi_phy_8960_cfg;
+ extern const struct hdmi_phy_cfg msm_hdmi_phy_8x74_cfg;
+ extern const struct hdmi_phy_cfg msm_hdmi_phy_8996_cfg;
+ extern const struct hdmi_phy_cfg msm_hdmi_phy_8998_cfg;
++extern const struct hdmi_phy_cfg msm_hdmi_phy_eliza_cfg;
  
-+  vddio-supply:
-+    description: IO (e.g. HPD) supply
-+
-   hpd-gpios:
-     maxItems: 1
-     description: hpd pin
+ struct hdmi_phy {
+ 	struct platform_device *pdev;
+@@ -177,6 +180,7 @@ struct hdmi_phy {
+ 	const struct hdmi_phy_funcs *funcs;
+ 	struct regulator_bulk_data *regs;
+ 	struct clk **clks;
++	struct clk_hw *pll_hw;
+ };
  
-+  operating-points-v2: true
-+
-+  opp-table:
-+    type: object
-+
-+  power-domains:
-+    maxItems: 1
-+
-   '#sound-dai-cells':
-     const: 1
+ static inline void hdmi_phy_write(struct hdmi_phy *phy, u32 reg, u32 data)
+@@ -189,6 +193,16 @@ static inline u32 hdmi_phy_read(struct hdmi_phy *phy, u32 reg)
+ 	return readl(phy->mmio + reg);
+ }
  
-@@ -113,6 +122,12 @@ allOf:
-             - const: core
-             - const: master_iface
-             - const: slave_iface
-+        reg-names:
-+          minItems: 1
-+          items:
-+            - const: core_physical
-+            - const: qfprom_physical
-+            - const: hdcp_physical
-         core-vcc-supply: false
++static inline void hdmi_phy_update_bits(struct hdmi_phy *phy, u32 reg, u32 mask, u32 data)
++{
++	u32 val;
++
++	val = hdmi_phy_read(phy, reg);
++	val &= ~mask;
++	val |= data & mask;
++	hdmi_phy_write(phy, reg, val);
++}
++
+ int msm_hdmi_phy_resource_enable(struct hdmi_phy *phy);
+ void msm_hdmi_phy_resource_disable(struct hdmi_phy *phy);
+ void msm_hdmi_phy_init(struct hdmi_phy *phy, unsigned long pixclock);
+@@ -202,6 +216,7 @@ void __exit msm_hdmi_phy_driver_unregister(void);
+ int msm_hdmi_pll_8960_init(struct platform_device *pdev);
+ int msm_hdmi_pll_8996_init(struct platform_device *pdev);
+ int msm_hdmi_pll_8998_init(struct platform_device *pdev);
++int msm_hdmi_pll_eliza_init(struct platform_device *pdev);
+ #else
+ static inline int msm_hdmi_pll_8960_init(struct platform_device *pdev)
+ {
+@@ -217,6 +232,11 @@ static inline int msm_hdmi_pll_8998_init(struct platform_device *pdev)
+ {
+ 	return -ENODEV;
+ }
++
++static inline int msm_hdmi_pll_eliza_init(struct platform_device *pdev)
++{
++	return -ENODEV;
++}
+ #endif
  
-   - if:
-@@ -136,6 +151,12 @@ allOf:
-             - const: core
-             - const: alt_iface
-             - const: extp
-+        reg-names:
-+          minItems: 1
-+          items:
-+            - const: core_physical
-+            - const: qfprom_physical
-+            - const: hdcp_physical
-         hdmi-mux-supply: false
+ /*
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
+index 416df0c11f0b..fc46f958c98b 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy.c
+@@ -151,6 +151,9 @@ static int msm_hdmi_phy_pll_init(struct platform_device *pdev,
+ 	case MSM_HDMI_PHY_8998:
+ 		ret = msm_hdmi_pll_8998_init(pdev);
+ 		break;
++	case MSM_HDMI_PHY_ELIZA:
++		ret = msm_hdmi_pll_eliza_init(pdev);
++		break;
+ 	/*
+ 	 * we don't have PLL support for these, don't report an error for now
+ 	 */
+@@ -178,7 +181,10 @@ static int msm_hdmi_phy_probe(struct platform_device *pdev)
+ 	if (!phy->cfg)
+ 		return -ENODEV;
  
-   - if:
-@@ -159,6 +180,44 @@ allOf:
-             - const: bus
-             - const: mnoc
-             - const: iface_mmss
-+        reg-names:
-+          minItems: 1
-+          items:
-+            - const: core_physical
-+            - const: qfprom_physical
-+            - const: hdcp_physical
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,eliza-hdmi-tx
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 6
-+          maxItems: 6
-+        clock-names:
-+          items:
-+            - const: iface
-+            - const: core
-+            - const: extp
-+            - const: phy_iface
-+            - const: pll
-+            - const: pixel_src
-+        reg:
-+          minItems: 2
-+          maxItems: 2
-+        reg-names:
-+          items:
-+            - const: core_physical
-+            - const: hdcp_physical
-+        hdmi-mux-supply: false
-+
-+      required:
-+        - core-vcc-supply
-+        - core-vdda-supply
+-	phy->mmio = msm_ioremap(pdev, "hdmi_phy");
++	if (phy->cfg->num_mmio > 1)
++		phy->mmio = msm_ioremap(pdev, "hdmi_phy");
++	else
++		phy->mmio = msm_ioremap(pdev, NULL);
+ 	if (IS_ERR(phy->mmio)) {
+ 		DRM_DEV_ERROR(dev, "%s: failed to map phy base\n", __func__);
+ 		return -ENOMEM;
+@@ -197,6 +203,9 @@ static int msm_hdmi_phy_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto err_pm_disable;
  
- additionalProperties: false
++	/* PLL clock ops need drvdata, including during clock registration */
++	platform_set_drvdata(pdev, phy);
++
+ 	ret = msm_hdmi_phy_pll_init(pdev, phy->cfg->type);
+ 	if (ret) {
+ 		DRM_DEV_ERROR(dev, "couldn't init PLL\n");
+@@ -206,8 +215,6 @@ static int msm_hdmi_phy_probe(struct platform_device *pdev)
  
-diff --git a/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
-index bd4ba91a171f..df2e8143fc1b 100644
---- a/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
-+++ b/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
-@@ -63,13 +63,22 @@ patternProperties:
-         contains:
-           const: qcom,eliza-dsi-ctrl
+ 	msm_hdmi_phy_resource_disable(phy);
  
-+  "^hdmi@[0-9a-f]+$":
-+    type: object
-+    additionalProperties: true
-+    properties:
-+      compatible:
-+        const: qcom,eliza-hdmi-tx
-+
-   "^phy@[0-9a-f]+$":
-     type: object
-     additionalProperties: true
-     properties:
-       compatible:
-         contains:
--          const: qcom,eliza-dsi-phy-4nm
-+          enum:
-+            - qcom,eliza-dsi-phy-4nm
-+            - qcom,eliza-hdmi-phy
+-	platform_set_drvdata(pdev, phy);
+-
+ 	return 0;
  
- required:
-   - compatible
-@@ -79,6 +88,7 @@ unevaluatedProperties: false
- examples:
-   - |
-     #include <dt-bindings/clock/qcom,dsi-phy-28nm.h>
-+    #include <dt-bindings/clock/qcom,eliza-tcsr.h>
-     #include <dt-bindings/clock/qcom,rpmh.h>
-     #include <dt-bindings/interconnect/qcom,icc.h>
-     #include <dt-bindings/interrupt-controller/arm-gic.h>
-@@ -170,6 +180,14 @@ examples:
-                         remote-endpoint = <&mdss_dp0_in>;
-                     };
-                 };
+ err_pm_disable:
+@@ -233,6 +240,8 @@ static const struct of_device_id msm_hdmi_phy_dt_match[] = {
+ 	  .data = &msm_hdmi_phy_8996_cfg },
+ 	{ .compatible = "qcom,hdmi-phy-8998",
+ 	  .data = &msm_hdmi_phy_8998_cfg },
++	{ .compatible = "qcom,eliza-hdmi-phy",
++	  .data = &msm_hdmi_phy_eliza_cfg },
+ 	{}
+ };
+ MODULE_DEVICE_TABLE(of, msm_hdmi_phy_dt_match);
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8960.c b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8960.c
+index cfa8fc494199..10bd7d62df47 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8960.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8960.c
+@@ -48,4 +48,5 @@ const struct hdmi_phy_cfg msm_hdmi_phy_8960_cfg = {
+ 	.num_regs = ARRAY_SIZE(hdmi_phy_8960_reg_names),
+ 	.clk_names = hdmi_phy_8960_clk_names,
+ 	.num_clks = ARRAY_SIZE(hdmi_phy_8960_clk_names),
++	.num_mmio = 2,
+ };
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8996.c b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8996.c
+index 44d509bf5db3..fad9c2e447bf 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8996.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8996.c
+@@ -756,4 +756,5 @@ const struct hdmi_phy_cfg msm_hdmi_phy_8996_cfg = {
+ 	.num_regs = ARRAY_SIZE(hdmi_phy_8996_reg_names),
+ 	.clk_names = hdmi_phy_8996_clk_names,
+ 	.num_clks = ARRAY_SIZE(hdmi_phy_8996_clk_names),
++	.num_mmio = 6,
+ };
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8998.c b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8998.c
+index 19642e0dfc93..cafd8c530b89 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8998.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8998.c
+@@ -760,4 +760,5 @@ const struct hdmi_phy_cfg msm_hdmi_phy_8998_cfg = {
+ 	.num_regs = ARRAY_SIZE(hdmi_phy_8998_reg_names),
+ 	.clk_names = hdmi_phy_8998_clk_names,
+ 	.num_clks = ARRAY_SIZE(hdmi_phy_8998_clk_names),
++	.num_mmio = 6,
+ };
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8x60.c b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8x60.c
+index 10ee91818364..5cf25af760a1 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8x60.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8x60.c
+@@ -138,4 +138,5 @@ const struct hdmi_phy_cfg msm_hdmi_phy_8x60_cfg = {
+ 	.num_regs = ARRAY_SIZE(hdmi_phy_8x60_reg_names),
+ 	.clk_names = hdmi_phy_8x60_clk_names,
+ 	.num_clks = ARRAY_SIZE(hdmi_phy_8x60_clk_names),
++	.num_mmio = 2,
+ };
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8x74.c b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8x74.c
+index 6f40820d9071..a6ee354b441c 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi_phy_8x74.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy_8x74.c
+@@ -41,4 +41,5 @@ const struct hdmi_phy_cfg msm_hdmi_phy_8x74_cfg = {
+ 	.num_regs = ARRAY_SIZE(hdmi_phy_8x74_reg_names),
+ 	.clk_names = hdmi_phy_8x74_clk_names,
+ 	.num_clks = ARRAY_SIZE(hdmi_phy_8x74_clk_names),
++	.num_mmio = 2,
+ };
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c b/drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c
+new file mode 100644
+index 000000000000..17a94d990d79
+--- /dev/null
++++ b/drivers/gpu/drm/msm/hdmi/hdmi_phy_eliza.c
+@@ -0,0 +1,757 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +
-+                port@3 {
-+                    reg = <3>;
++#include <linux/array_size.h>
++#include <linux/bitfield.h>
++#include <linux/clk-provider.h>
++#include <linux/delay.h>
++#include <linux/device.h>
++#include <linux/gcd.h>
++#include <linux/iopoll.h>
++#include <linux/math.h>
++#include <linux/minmax.h>
++#include <linux/types.h>
 +
-+                    dpu_intf4_out: endpoint {
-+                        remote-endpoint = <&mdss_hdmi_in>;
-+                    };
-+                };
-             };
++#include "hdmi.h"
++
++#define REF_CLK_HZ				38400000 /* 38.4 MHz */
++#define HDMI_PLL_MAX_FREQ			600000000 /* 600 MHz */
++/* Unscrambled clock freq threshold */
++#define HDMI_PLL_HIGH_FREQ			340000000 /* 340 Mhz */
++#define HDMI_PLL_MIN_FREQ			25000000
++
++#define HDMI_PHY_MAX_BIT_RATE			2500000000 /* 2.5 Gbps */
++
++/* Number of TX lanes */
++#define HDMI_PHY_TXN_CONTROL			4
++
++#define MPLL(mul, qut, rem, den, clkd, vcof, pat, rxv, in, prop) \
++	.multiplier = (mul), \
++	.quotient = (qut), \
++	.remainder = (rem), \
++	.denominator = (den), \
++	.tx_clk_div = (clkd), \
++	.vco_freq = (vcof), \
++	.clk_pat = (pat), \
++	.rxvcosel = (rxv), \
++	.cp_int_holder = (in), \
++	.cp_prop_holder = (prop)
++
++struct hdmi_eliza_phy_pll_reg_cfg {
++	u32 vco_freq;
++	u32 rxvcosel;
++	u32 tx_clk_div;
++	u32 cp_int_holder;
++	u32 cp_prop_holder;
++	u32 quotient;
++	u32 remainder;
++	u32 multiplier;
++	u32 denominator;
++	u32 clk_pat;
++};
++
++struct hdmi_pll_eliza {
++	struct device *dev;
++	struct clk_hw clk_hw;
++	unsigned long rate;
++};
++
++
++struct hdmi_pll_eliza_mpll {
++	unsigned long rate;
++	struct hdmi_eliza_phy_pll_reg_cfg cfg;
++};
++
++static const struct hdmi_pll_eliza_mpll mpll_lut[] = {
++	{ 25200000, { MPLL(0xb0, 0xe525, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
++	{ 27000000, { MPLL(0xc0, 0x8000, 0, 1, 5, 2, 0, 3, 0xc, 0x11) }, },
++	{ 27027000, { MPLL(0xc0, 0x9ccc, 4, 1, 5, 2, 0, 3, 0xb, 0x12) }, },
++	{ 54000000, { MPLL(0xc0, 0x8000, 0, 1, 4, 2, 0, 3, 0xb, 0x11) }, },
++	{ 59400000, { MPLL(0xd6, 0xc000, 0, 1, 4, 2, 0, 3, 0xb, 0x12) }, },
++	{ 72000000, { MPLL(0x76, 0x0000, 0, 1, 3, 3, 0, 4, 0xc, 0x10) }, },
++	{ 74250000, { MPLL(0x7a, 0x5800, 0, 1, 3, 3, 0, 4, 0xb, 0x12) }, },
++	{ 82500000, { MPLL(0x8a, 0xf000, 0, 1, 3, 3, 0, 4, 0xb, 0x11) }, },
++	{ 90000000, { MPLL(0x9a, 0xc000, 0, 1, 3, 2, 0, 4, 0xd, 0x11) }, },
++	{ 99000000, { MPLL(0xae, 0x2000, 0, 1, 3, 2, 0, 4, 0xc, 0x11) }, },
++	{ 108000000, { MPLL(0xc0, 0x8000, 0, 1, 3, 2, 0, 3, 0xb, 0x11) }, },
++	{ 118800000, { MPLL(0xd6, 0xc000, 0, 1, 3, 2, 0, 3, 0xb, 0x12) }, },
++	{ 148500000, { MPLL(0x7a, 0x5800, 0, 1, 2, 3, 0, 4, 0xc, 0x11) }, },
++	{ 165000000, { MPLL(0x8a, 0xf000, 0, 1, 2, 3, 0, 4, 0xb, 0x11) }, },
++	{ 185625000, { MPLL(0xa0, 0xae00, 0, 1, 2, 2, 0, 4, 0xc, 0x11) }, },
++	{ 198000000, { MPLL(0xae, 0x2000, 0, 1, 2, 2, 0, 4, 0xc, 0x11) }, },
++	{ 297000000, { MPLL(0x7a, 0x5800, 0, 1, 1, 3, 0, 4, 0xc, 0x11) }, },
++	{ 371250000, { MPLL(0xa0, 0xae00, 0, 1, 1, 2, 1, 4, 0xc, 0x11) }, },
++	{ 396000000, { MPLL(0xae, 0x2000, 0, 1, 1, 2, 1, 4, 0xc, 0x11) }, },
++	{ 495000000, { MPLL(0xe0, 0xe800, 0, 1, 1, 2, 1, 3, 0xb, 0x12) }, },
++	{ 594000000, { MPLL(0x7a, 0x5800, 0, 1, 0, 3, 1, 4, 0xc, 0x11) }, },
++};
++
++#define hw_clk_to_pll(x) container_of(x, struct hdmi_pll_eliza, clk_hw)
++
++static struct hdmi_phy *pll_get_phy(struct hdmi_pll_eliza *pll)
++{
++	return dev_get_drvdata(pll->dev);
++}
++
++static const struct hdmi_eliza_phy_pll_reg_cfg *
++hdmi_pll_eliza_mpll_lut_decoder(unsigned long rate)
++{
++	const struct hdmi_eliza_phy_pll_reg_cfg *cfg = NULL;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(mpll_lut); i++) {
++		if (rate == mpll_lut[i].rate) {
++			cfg = &mpll_lut[i].cfg;
++			break;
++		}
++	}
++
++	return cfg;
++}
++
++static int hdmi_eliza_pll_calculator(struct hdmi_pll_eliza *pll,
++				     unsigned long rate,
++				     unsigned long parent_rate,
++				     struct hdmi_eliza_phy_pll_reg_cfg *cfg)
++{
++	const s64 bit_rate_multiplier = 1000;
++	const s64 bit_rate_divider = 1000;
++	const s64 cp_int_param[3] = {4524, -679588, 30860643};
++	const s64 cp_prop_param[3] = {8023, -1160252, 51717042};
++	const u64 gmult = 1e4;
++	s64 expon, base_rate, bit_rate;
++	s64 ref_clk_int, ref_clk_div;
++	u64 aux0, aux1, aux2, vco_freq;
++	u64 utemp, utemp2, multiplier, f_rx_vco;
++	s64 stemp, stemp2, stemp3;
++	s32 choice1, ref_ana_mpll_div;
++	u32 precision3 = 1e3;
++	u32 precision6 = 1e6;
++
++	if (rate > HDMI_PLL_HIGH_FREQ)
++		cfg->clk_pat = 1;
++	else
++		cfg->clk_pat = 0;
++
++	/*
++	 * base_rate = clock_khz  * bit_rate_multiplier / 1000
++	 * Division by 1000, nullifies the conversion from KHz to Hz.
++	 */
++	base_rate = rate / 1000 * gmult;
++
++	/* bit_rate = clock_khz * bit_rate_multiplier/bit_rate_divider. */
++	utemp = DIV_ROUND_UP_ULL(bit_rate_multiplier, bit_rate_divider);
++
++	bit_rate = base_rate * utemp;
++
++	/*
++	 * REF_CLK_HZ: 38.4 MHz
++	 * min_ref_clk: 50
++	 * choice1 = floor(log2(REF_CLK_HZ/min_ref_clk))
++	 * choice1 = floor(-0.38)
++	 */
++	choice1 = -1;
++	ref_ana_mpll_div = max_t(s32, choice1, 0);
++
++	/* ref_clk_div = 2**ref_ana_mpll_div; */
++	ref_clk_div = 1UL << ref_ana_mpll_div;
++	ref_clk_int = DIV_ROUND_UP(REF_CLK_HZ, ref_clk_div);
++
++	/* expon = floor(log2(4.999999e9/base_rate)) */
++	utemp = 4.999999e9;
++
++	utemp = div64_u64(utemp, base_rate);
++	expon = fls64(utemp) - 1;
++	if (expon >= 0)
++		vco_freq = base_rate * (1UL << expon);
++	else
++		vco_freq = base_rate >> 1;
++
++	/* multiplier = 2*(floor(bit_rate * 2**expon / ref_clk_int) - 16) */
++	multiplier = div_u64(vco_freq, ref_clk_int);
++	multiplier = 2 * (multiplier - 16);
++	cfg->multiplier = multiplier;
++
++	/* f_rx_vco = bit_rate * 2**floor(log2(6e9/bit_rate)); */
++	utemp = 6e9;
++	f_rx_vco = DIV64_U64_ROUND_UP(utemp, bit_rate);
++	f_rx_vco = ilog2(f_rx_vco);
++	f_rx_vco = bit_rate * (1UL << f_rx_vco);
++
++	utemp = 4e9;
++	if (f_rx_vco < utemp)
++		f_rx_vco *= 2;
++
++	utemp = 5e9;
++	if (f_rx_vco > utemp)
++		cfg->rxvcosel = 4;
++	else
++		cfg->rxvcosel = 3;
++
++	/*
++	 * aux0 = (bit_rate * 2**expon / ref_clk_int - (multiplier/2 + 16);
++	 * aux0 = aux0 * 2** 16;
++	 */
++	if (expon >= 0)
++		utemp = bit_rate * (1UL << expon);
++	else
++		utemp = bit_rate >> 1;
++
++	/*
++	 * Need to store the floating-point values as they are
++	 * essential for precise computations; thus, increasing
++	 * the precision by 10^6.
++	 */
++
++	utemp *= precision6;
++	utemp = DIV_ROUND_UP_ULL(utemp, ref_clk_int);
++	aux0 = utemp - (((multiplier >> 1) + 16)) * precision6;
++	aux0 *= (1UL << 16);
++	do_div(aux0, precision6);
++	cfg->quotient = aux0;
++
++	/* aux1 = ref_clk_int * bit_rate_divider */
++	aux1 = ref_clk_int * bit_rate_divider;
++
++	/*
++	 * aux2 = bit_rate * bit_rate_divider * 2**expon;
++	 * aux2 = aux2 - ((multiplier/2 + 16) * aux1 * 2**16);
++	 * aux2 = aux2 - aux1 *aux0;
++	 */
++
++	if (expon >= 0)
++		aux2 = bit_rate * (1UL << expon);
++	else
++		aux2 = bit_rate >> 1;
++
++	aux2 *= bit_rate_divider;
++	utemp = ((multiplier >> 1) + 16) * aux1;
++	aux2 = ((aux2 - utemp) * (1UL << 16)) - (cfg->quotient * aux1);
++
++	if (aux2 == 0) {
++		cfg->remainder = 0;
++		cfg->denominator = 1;
++	} else {
++		cfg->remainder = DIV_ROUND_UP_ULL(aux2, gcd(aux1, aux2));
++		cfg->denominator = DIV_ROUND_UP_ULL(aux1, gcd(aux1, aux2));
++	}
++
++	/* tx_clk_div = log2(round(vco_freq/base_rate) * 2) */
++	utemp = DIV64_U64_ROUND_UP(vco_freq, base_rate);
++	cfg->tx_clk_div = ilog2(utemp * 2);
++
++	/*
++	 * FIXME: For rate 198000000, LUT has vco_freq 2 but calculator gives 3
++	 * FIXME: For rate 198000000 and many others, LUT has cp_prop_holder 11,
++	 * but calculator gives 12
++	 */
++	utemp = 3.389e9;
++	utemp2 = 5e9;
++	if (vco_freq <= utemp) {
++		cfg->vco_freq = 2;
++	} else if (vco_freq < utemp2) {
++		cfg->vco_freq = 3;
++	} else {
++		DRM_DEV_ERROR(pll->dev, "bit_rate and vco_freq combination not supported: %llu",
++			      vco_freq);
++		return -EINVAL;
++	}
++
++	/* stemp = (REF_CLK_MHZ/2**ref_ana_mpll_div) */
++	stemp = REF_CLK_HZ / (1000000 / precision3);
++	stemp = DIV_ROUND_CLOSEST(stemp, 1UL << ref_ana_mpll_div);
++
++	/* stemp2 = cp_int_param[0] * stemp**2; */
++	stemp2 = stemp * stemp * cp_int_param[0];
++	stemp2 = DIV_S64_ROUND_CLOSEST(stemp2, precision6);
++
++	/* stemp3 = cp_int_param[1] * stemp; */
++	stemp3 = div_s64(stemp * cp_int_param[1], precision3);
++
++	/*
++	 * cp_int_holder = floor(cp_int_param[0]*(stemp)**2
++	 *                      + cp_int_param[1] * stemp
++	 *                      + cp_int_param[2])
++	 */
++	stemp3 += cp_int_param[2];
++	stemp3 += stemp2;
++
++	cfg->cp_int_holder = DIV_S64_ROUND_CLOSEST(stemp3, precision6);
++
++	/* stemp2 = cp_prop_param[0] * stemp**2; */
++	stemp2 = stemp * stemp * cp_prop_param[0];
++	stemp2 = DIV_S64_ROUND_CLOSEST(stemp2, precision6);
++
++	/* stemp3 = cp_prop_param[1] * stemp; */
++	stemp3 = div_s64(stemp * cp_prop_param[1], precision3);
++
++	/*
++	 * cp_int_holder = floor(cp_prop_param[0]*(stemp)**2
++	 *                      + cp_prop_param[1] * stemp
++	 *                      + cp_prop_param[2])
++	 */
++	stemp3 += stemp2 + cp_prop_param[2];
++
++	cfg->cp_prop_holder = DIV_S64_ROUND_CLOSEST(stemp3, precision6) - 1;
++
++	return 0;
++}
++
++static int hdmi_eliza_pll_configure_pll(struct hdmi_pll_eliza *pll,
++					unsigned long rate,
++					unsigned long parent_rate)
++{
++	struct hdmi_phy *phy = pll_get_phy(pll);
++	const struct hdmi_eliza_phy_pll_reg_cfg *cfg;
++	struct hdmi_eliza_phy_pll_reg_cfg cfg_calc = {};
++	int ret;
++	u32 val;
++
++	cfg = hdmi_pll_eliza_mpll_lut_decoder(rate);
++	if (!cfg) {
++		DRM_INFO("no valid mpll entry fall back to calculator");
++
++		ret = hdmi_eliza_pll_calculator(pll, rate, parent_rate, &cfg_calc);
++		if (ret) {
++			DRM_ERROR("PLL calculation failed for rate %lu\n", rate);
++			return ret;
++		}
++		cfg = &cfg_calc;
++	}
++
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_CLOCK_PATTERN_CONFIG_0, BIT(0), cfg->clk_pat);
++
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_2, GENMASK(6, 4), cfg->rxvcosel << 4);
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_1, GENMASK(7, 2), 0x11 << 2);
++
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_0, 0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_10,
++		       cfg->cp_int_holder & 0xff);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_12,
++		       cfg->cp_prop_holder & 0xff);
++
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_0, BIT(0), BIT(0));
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_2,
++		       cfg->multiplier & 0xff);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_3,
++		       (cfg->multiplier >> 8) & 0xff);
++
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_0, BIT(2), BIT(2));
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_6, cfg->quotient & 0xff);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_7,
++		       (cfg->quotient >> 8) & 0xff);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_8, cfg->remainder & 0xff);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_9,
++		       (cfg->remainder >> 8) & 0xff);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_4, cfg->denominator & 0xff);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_5,
++		       (cfg->denominator >> 8) & 0xff);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_1,
++		       cfg->tx_clk_div & 0x7);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_14, 0x82);
++
++	val = hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_0);
++	val &= ~BIT(6);
++	val &= ~(0x3 << 3);
++	val |= (cfg->vco_freq & 0x3) << 3;
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_0, val);
++
++	/*
++	 * Ensure that vco configuration gets flushed to hardware before
++	 * enabling the PLL
++	 */
++	wmb();
++
++	pll->rate = rate;
++
++	return 0;
++}
++
++static int hdmi_eliza_pll_set_clk_rate(struct clk_hw *hw, unsigned long rate,
++				       unsigned long parent_rate)
++{
++	struct hdmi_pll_eliza *pll = hw_clk_to_pll(hw);
++
++	return hdmi_eliza_pll_configure_pll(pll, rate, parent_rate);
++};
++
++static int hdmi_eliza_pll_prepare(struct clk_hw *hw)
++{
++	struct hdmi_pll_eliza *pll = hw_clk_to_pll(hw);
++	struct hdmi_phy *phy = pll_get_phy(pll);
++	unsigned long rate;
++	int ret;
++
++	/* PHY deinit/init resets the PLL registers and invalidates pll->rate */
++	if (!pll->rate) {
++		rate = clk_hw_get_rate(hw);
++		if (rate) {
++			ret = hdmi_eliza_pll_configure_pll(pll, rate,
++							   clk_hw_get_rate(clk_hw_get_parent(hw)));
++			if (ret)
++				return ret;
++		}
++	}
++
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_CLOCK_PATTERN_CONFIG_0, BIT(1), BIT(1));
++
++	/*
++	 * This Synopsys PLL does not have a PLL lock-like register, thus there
++	 * is no way to tell when the PLL actually locked.
++	 * Returning now, would lead to stuck pclk or iface RCG clocks at off
++	 * (disp_cc_mdss_hdmi_pclk_clk status stuck at 'off'),
++	 * thus obviously the professional solution is to delay.
++	 * 8 ms was figured out during tests, not based on any datasheet.
++	 */
++	msleep(8);
++
++	return 0;
++}
++
++static int hdmi_eliza_pll_determine_rate(struct clk_hw *hw,
++					struct clk_rate_request *req)
++{
++	req->rate = clamp_t(unsigned long, req->rate, HDMI_PLL_MIN_FREQ, HDMI_PLL_MAX_FREQ);
++
++	return 0;
++}
++
++static u64 hdmi_eliza_pll_vco_freq(u64 ref_clk_hz, u32 multiplier, u32 frac_quot,
++				   u32 frac_rem, u32 frac_den)
++{
++	u64 num;
++	u64 den;
++
++	num = 32ULL * 65536ULL * frac_den +
++		(u64)multiplier * 65536ULL * frac_den +
++		2ULL * ((u64)frac_quot * frac_den + frac_rem);
++
++	den = 2ULL * 65536ULL * frac_den;
++
++	return mul_u64_u64_div_u64(ref_clk_hz, num, den);
++}
++
++static u32 hdmi_eliza_pll_read_u16(struct hdmi_phy *phy, u32 reg_lsb, u32 reg_msb)
++{
++	return (hdmi_phy_read(phy, reg_msb) & 0xff) << 8 |
++	       (hdmi_phy_read(phy, reg_lsb) & 0xff);
++}
++
++static unsigned long hdmi_eliza_pll_recalc_rate(struct clk_hw *hw,
++					       unsigned long parent_rate)
++{
++	struct hdmi_pll_eliza *pll = hw_clk_to_pll(hw);
++	struct hdmi_phy *phy = pll_get_phy(pll);
++	u32 multiplier, quotient, remainder, denominator, tx_clk_div;
++	u64 rate;
++
++	multiplier = hdmi_eliza_pll_read_u16(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_2,
++					     REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_3);
++	quotient = hdmi_eliza_pll_read_u16(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_6,
++					   REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_7);
++	remainder = hdmi_eliza_pll_read_u16(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_8,
++					    REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_9);
++	denominator = hdmi_eliza_pll_read_u16(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_4,
++					      REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_5);
++	tx_clk_div = hdmi_phy_read(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_1) & 0x7;
++
++	if (!denominator)
++		return 0;
++
++	rate = hdmi_eliza_pll_vco_freq(REF_CLK_HZ, multiplier, quotient,
++				       remainder, denominator);
++
++	/* rate = vco_freq * 2 / (10 * 2^tx_clk_div) */
++	rate *= 2;
++	do_div(rate, 10);
++	rate >>= tx_clk_div;
++
++	return rate;
++}
++
++static void hdmi_eliza_pll_unprepare(struct clk_hw *hw)
++{
++	struct hdmi_pll_eliza *pll = hw_clk_to_pll(hw);
++	struct hdmi_phy *phy = pll_get_phy(pll);
++
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_CLOCK_PATTERN_CONFIG_0, BIT(1), 0);
++}
++
++static const struct clk_ops hdmi_eliza_pll_ops = {
++	.set_rate = hdmi_eliza_pll_set_clk_rate,
++	.determine_rate = hdmi_eliza_pll_determine_rate,
++	.recalc_rate = hdmi_eliza_pll_recalc_rate,
++	.prepare = hdmi_eliza_pll_prepare,
++	.unprepare = hdmi_eliza_pll_unprepare,
++};
++
++static const struct clk_init_data pll_init = {
++	.name = "hdmipll",
++	.ops = &hdmi_eliza_pll_ops,
++	.parent_data = (const struct clk_parent_data[]) {
++		{ .fw_name = "xo", .name = "xo_board" },
++	},
++	.num_parents = 1,
++};
++
++int msm_hdmi_pll_eliza_init(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct hdmi_phy *phy = platform_get_drvdata(pdev);
++	struct hdmi_pll_eliza *pll;
++	int ret;
++
++	pll = devm_kzalloc(dev, sizeof(*pll), GFP_KERNEL);
++	if (!pll)
++		return -ENOMEM;
++
++	pll->dev = dev;
++	pll->clk_hw.init = &pll_init;
++	phy->pll_hw = &pll->clk_hw;
++
++	ret = devm_clk_hw_register(dev, &pll->clk_hw);
++	if (ret) {
++		DRM_DEV_ERROR(dev, "failed to register pll clock\n");
++		return ret;
++	}
++
++	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &pll->clk_hw);
++	if (ret) {
++		DRM_DEV_ERROR(dev, "failed to register clk provider: %d\n", ret);
++		return ret;
++	}
++
++	return 0;
++}
++
++static const char * const hdmi_phy_eliza_clk_names[] = {
++	"iface",
++	"ref",
++	"xo",
++};
++
++static void hdmi_eliza_phy_txn_write(struct hdmi_phy *phy, u32 reg, u32 value)
++{
++	const int phy_txn_offset = REG_HDMI_ELIZA_PHY_TX1_CONTROL_0 - REG_HDMI_ELIZA_PHY_TX0_CONTROL_0;
++	int i;
++
++	for (i = 0; i < HDMI_PHY_TXN_CONTROL; i++)
++		hdmi_phy_write(phy, reg + i * phy_txn_offset, value);
++}
++
++static void hdmi_eliza_phy_txn_update(struct hdmi_phy *phy, u32 reg, u32 mask, u32 value)
++{
++	const int phy_txn_offset = REG_HDMI_ELIZA_PHY_TX1_CONTROL_0 - REG_HDMI_ELIZA_PHY_TX0_CONTROL_0;
++	int i;
++
++	for (i = 0; i < HDMI_PHY_TXN_CONTROL; i++)
++		hdmi_phy_update_bits(phy, reg + i * phy_txn_offset, mask, value);
++}
++
++static void hdmi_eliza_phy_configure(struct hdmi_phy *phy)
++{
++	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_8, BIT(2), BIT(2));
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_TX_COMMON_CONTROL_0, BIT(0), BIT(0));
++
++	usleep_range(5, 5000);
++
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_REFCLK_CONTROL_0, BIT(0), BIT(0));
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_REFCLK_CONTROL_1, GENMASK(2, 0), 0x1);
++	/* Select MPLLB */
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_3, BIT(0), 0);
++
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_11, 0x18);
++	/*
++	 * MPLLB_CONTROL_12: missing in programming sequence, but present in
++	 * downstream
++	 */
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_12, 0x12);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_13, 0x18);
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MPLLB_CONTROL_16, BIT(1), BIT(1));
++	/*
++	 * MISC_CONTROL_2: missing in programming sequence, but present in
++	 * downstream
++	 */
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_2, 0x4d);
++}
++
++static void hdmi_eliza_phy_tx_lane_config(struct hdmi_phy *phy,
++					  unsigned long pixclock)
++{
++	const unsigned int bpp = 24;
++
++	/* Set BIT(3) for MPLLB and clear BIT(0) */
++	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_8, BIT(0) | BIT(3), BIT(3));
++	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_9, BIT(0) | BIT(1) | BIT(2), 0);
++	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_10, BIT(4) | BIT(5), BIT(4) | BIT(5));
++
++	hdmi_eliza_phy_txn_write(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_7, 0);
++	hdmi_eliza_phy_txn_write(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_6, 0);
++	hdmi_eliza_phy_txn_write(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_5, 0x3e);
++
++	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_10, BIT(3), 0);
++
++	if ((u64)pixclock * bpp >= HDMI_PHY_MAX_BIT_RATE)
++		hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_TX_COMMON_CONTROL_0, BIT(2), 0);
++	else
++		hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_TX_COMMON_CONTROL_0, BIT(2), BIT(2));
++
++	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_9, BIT(3) | BIT(4), BIT(3) | BIT(4));
++}
++
++static void hdmi_eliza_phy_disable_hstx_reset(struct hdmi_phy *phy)
++{
++	hdmi_eliza_phy_txn_write(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_0, 0);
++
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_RX1_CONFIG_15, 0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_RX2_CONFIG_15, 0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_REXT_CONTROL_2, 0);
++}
++
++static int hdmi_eliza_phy_ready_poll(struct hdmi_phy *phy, u32 reg, u32 mask, u32 val)
++{
++	u32 state;
++	const u32 sleep_us = 2000;
++	const u32 timeout_us = 3000000;
++
++	if (readl_poll_timeout((phy->mmio + reg), state, ((state & mask) == val),
++			       sleep_us, timeout_us)) {
++		DRM_ERROR("poll timeout, reg: 0x%x status=0x%x", reg, state);
++
++		return -ETIMEDOUT;
++	}
++
++	return 0;
++}
++
++static int hdmi_eliza_phy_tx_ready_poll(struct hdmi_phy *phy)
++{
++	const int phy_txn_offset = REG_HDMI_ELIZA_PHY_TX1_CONTROL_0 - REG_HDMI_ELIZA_PHY_TX0_CONTROL_0;
++	int ret = 0;
++
++	/* Poll until TXn_ACK==0, downstream is wrong here */
++	for (int i = 0; i < HDMI_PHY_TXN_CONTROL; i++) {
++		ret |= hdmi_eliza_phy_ready_poll(phy,
++						 REG_HDMI_ELIZA_PHY_TX0_CONTROL_2 + i * phy_txn_offset,
++						 BIT(0), 0x0);
++		if (ret)
++			break;
++	}
++
++	return ret;
++}
++
++static int hdmi_eliza_phy_sram_init(struct hdmi_phy *phy)
++{
++	int ret;
++
++	ret = hdmi_eliza_phy_ready_poll(phy, REG_HDMI_ELIZA_PHY_SRAM_CONTROL_1, BIT(0), BIT(0));
++	if (ret)
++		return ret;
++
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ADDRESS_LSB, 0x3);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ADDRESS_MSB, 0xe0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_WRDATA_LSB, 0x18);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_WRDATA_MSB, 0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ACCESS_CMD, 0x3);
++	ndelay(400);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ACCESS_CMD, 0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ADDRESS_LSB, 0x5);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ADDRESS_MSB, 0x90);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_WRDATA_LSB, 0xc);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_WRDATA_MSB, 0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ACCESS_CMD, 0x3);
++	ndelay(400);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ACCESS_CMD, 0x0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_0, 0x7);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ADDRESS_LSB, 0x1a);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ADDRESS_MSB, 0xe0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_WRDATA_LSB, 0xa0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_WRDATA_MSB, 0);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ACCESS_CMD, 0x3);
++	ndelay(400);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_CR_ACCESS_CMD, 0);
++
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_SRAM_CONTROL_0,
++			     BIT(1), BIT(1));
++
++	return 0;
++}
++
++static void hdmi_eliza_phy_init(struct hdmi_phy *phy,
++				   unsigned long pixclock)
++{
++
++	/* pa_iso_disable() */
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_3,
++			     BIT(1) | BIT(2) | BIT(3), 0);
++
++	/* sw_reset() */
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_RESET_CONTROL_0, 0x1);
++
++	/* assert_tx_lane_reset() */
++	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_9, BIT(5), BIT(5));
++
++	/* phy_init_config() */
++	hdmi_eliza_phy_configure(phy);
++
++	hdmi_eliza_phy_tx_lane_config(phy, pixclock);
++
++	/* sram_mode() (with SRAM init) */
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_SRAM_CONTROL_0,
++			     BIT(0) | BIT(1), 0);
++	/* qcsram_init() */
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_QCSRAM_CONFIG_3, BIT(0));
++	usleep_range(5, 5000);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_QCSRAM_CONFIG_3, 0);
++
++	/* deassert_tx_lane_reset() */
++	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_9, BIT(5), 0);
++
++	hdmi_eliza_phy_disable_hstx_reset(phy);
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_RESET_CONTROL_0, 0);
++
++	if (hdmi_eliza_phy_sram_init(phy))
++		return;
++
++	if (hdmi_eliza_phy_tx_ready_poll(phy))
++		return;
++};
++
++static void hdmi_eliza_phy_powerup(struct hdmi_phy *phy,
++				   unsigned long pixclock)
++{
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_TX_COMMON_CONTROL_0, BIT(1), BIT(1));
++}
++
++static void hdmi_eliza_phy_deinit(struct hdmi_phy *phy)
++{
++	struct hdmi_pll_eliza *pll = hw_clk_to_pll(phy->pll_hw);
++
++	/* PLL registers will be lost, so force re-programming them in prepare */
++	pll->rate = 0;
++
++	/* sw_reset() */
++	hdmi_phy_write(phy, REG_HDMI_ELIZA_PHY_RESET_CONTROL_0, 1);
++	hdmi_eliza_phy_txn_write(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_0, 1);
++	/* assert_tx_lane_reset() */
++	hdmi_eliza_phy_txn_update(phy, REG_HDMI_ELIZA_PHY_TX0_CONTROL_9, BIT(5), BIT(5));
++	/* pa_iso_enable() */
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_MISC_CONTROL_3,
++			     BIT(1) | BIT(2) | BIT(3), BIT(1) | BIT(2) | BIT(3));
++}
++
++static void hdmi_eliza_phy_powerdown(struct hdmi_phy *phy)
++{
++	hdmi_phy_update_bits(phy, REG_HDMI_ELIZA_PHY_TX_COMMON_CONTROL_0, BIT(1), 0);
++}
++
++const struct hdmi_phy_cfg msm_hdmi_phy_eliza_cfg = {
++	.type = MSM_HDMI_PHY_ELIZA,
++	.init = hdmi_eliza_phy_init,
++	.deinit = hdmi_eliza_phy_deinit,
++	.powerup = hdmi_eliza_phy_powerup,
++	.powerdown = hdmi_eliza_phy_powerdown,
++	.clk_names = hdmi_phy_eliza_clk_names,
++	.num_clks = ARRAY_SIZE(hdmi_phy_eliza_clk_names),
++	.num_mmio = 1,
++};
+diff --git a/drivers/gpu/drm/msm/registers/display/hdmi.xml b/drivers/gpu/drm/msm/registers/display/hdmi.xml
+index 0ebb96297dae..4afc36fef172 100644
+--- a/drivers/gpu/drm/msm/registers/display/hdmi.xml
++++ b/drivers/gpu/drm/msm/registers/display/hdmi.xml
+@@ -1101,4 +1101,144 @@ xsi:schemaLocation="https://gitlab.freedesktop.org/freedreno/ rules-fd.xsd">
+ 	<reg32 offset="0x002C" name="LANE_MODE"/>
+ </domain>
  
-             mdp_opp_table: opp-table {
-@@ -405,6 +423,95 @@ examples:
-             vdds-supply = <&vreg_l2b>;
-         };
- 
-+        hdmi@aea0000 {
-+            compatible = "qcom,eliza-hdmi-tx";
-+            reg = <0x0aea0000 0x1000>,
-+                  <0x0aee0000 0x1000>;
-+            reg-names = "core_physical",
-+                        "hdcp_physical";
++<domain name="HDMI_ELIZA_PHY" width="32">
++	<reg32 offset="0x0014" name="RESET_CONTROL_0"/>
++	<reg32 offset="0x0018" name="MISC_CONTROL_0"/>
++	<reg32 offset="0x001c" name="MISC_CONTROL_1"/>
++	<reg32 offset="0x0020" name="MISC_CONTROL_2"/>
++	<reg32 offset="0x0024" name="MISC_CONTROL_3"/>
++	<reg32 offset="0x0028" name="SRAM_CONTROL_0"/>
++	<reg32 offset="0x002c" name="SRAM_CONTROL_1"/>
++	<reg32 offset="0x0038" name="CR_ACCESS_CMD"/>
++	<reg32 offset="0x0040" name="CR_ADDRESS_LSB"/>
++	<reg32 offset="0x0044" name="CR_ADDRESS_MSB"/>
++	<reg32 offset="0x0048" name="CR_WRDATA_LSB"/>
++	<reg32 offset="0x004c" name="CR_WRDATA_MSB"/>
 +
-+            clocks = <&disp_cc_mdss_hdmi_ahbm_clk>,
-+                     <&disp_cc_mdss_hdmi_app_clk>,
-+                     <&disp_cc_mdss_hdmi_pclk_clk>,
-+                     <&disp_cc_mdss_hdmi_intf_clk>,
-+                     <&mdss_hdmi_phy>,
-+                     <&disp_cc_mdss_hdmi_pclk_clk_src>;
-+            clock-names = "iface",
-+                          "core",
-+                          "extp",
-+                          "phy_iface",
-+                          "pll",
-+                          "pixel_src";
++	<reg32 offset="0x0060" name="REXT_CONTROL_2"/>
++	<reg32 offset="0x006c" name="REFCLK_CONTROL_0"/>
++	<reg32 offset="0x0070" name="REFCLK_CONTROL_1"/>
++	<reg32 offset="0x0074" name="REFCLK_CONTROL_2"/>
 +
-+            interrupts-extended = <&mdss 8>;
++	<reg32 offset="0x0078" name="MPLLA_CONTROL_0"/>
++	<reg32 offset="0x007c" name="MPLLA_CONTROL_1"/>
++	<reg32 offset="0x0080" name="MPLLA_CONTROL_2"/>
++	<reg32 offset="0x0084" name="MPLLA_CONTROL_3"/>
++	<reg32 offset="0x0088" name="MPLLA_CONTROL_4"/>
++	<reg32 offset="0x008c" name="MPLLA_CONTROL_5"/>
++	<reg32 offset="0x0090" name="MPLLA_CONTROL_6"/>
++	<reg32 offset="0x0094" name="MPLLA_CONTROL_7"/>
++	<reg32 offset="0x0098" name="MPLLA_CONTROL_8"/>
++	<reg32 offset="0x009c" name="MPLLA_CONTROL_9"/>
++	<reg32 offset="0x00a0" name="MPLLA_CONTROL_10"/>
++	<reg32 offset="0x00a4" name="MPLLA_CONTROL_11"/>
++	<reg32 offset="0x00a8" name="MPLLA_CONTROL_12"/>
++	<reg32 offset="0x00ac" name="MPLLA_CONTROL_13"/>
++	<reg32 offset="0x00b0" name="MPLLA_CONTROL_14"/>
++	<reg32 offset="0x00b4" name="MPLLA_CONTROL_15"/>
++	<reg32 offset="0x00b8" name="MPLLA_CONTROL_16"/>
++	<reg32 offset="0x00bc" name="MPLLA_CONTROL_17"/>
++	<reg32 offset="0x00c0" name="MPLLA_CONTROL_18"/>
++	<reg32 offset="0x00c4" name="MPLLA_CONTROL_19"/>
++	<reg32 offset="0x00c8" name="MPLLA_CONTROL_20"/>
++	<reg32 offset="0x00cc" name="MPLLA_CONTROL_21"/>
++	<reg32 offset="0x00d0" name="MPLLA_CONTROL_22"/>
++	<reg32 offset="0x00d4" name="MPLLA_CONTROL_23"/>
++	<reg32 offset="0x00d8" name="MPLLA_CONTROL_24"/>
 +
-+            operating-points-v2 = <&mdss_hdmi_opp_table>;
++	<reg32 offset="0x00dc" name="MPLLB_CONTROL_0"/>
++	<reg32 offset="0x00e0" name="MPLLB_CONTROL_1"/>
++	<reg32 offset="0x00e4" name="MPLLB_CONTROL_2"/>
++	<reg32 offset="0x00e8" name="MPLLB_CONTROL_3"/>
++	<reg32 offset="0x00ec" name="MPLLB_CONTROL_4"/>
++	<reg32 offset="0x00f0" name="MPLLB_CONTROL_5"/>
++	<reg32 offset="0x00f4" name="MPLLB_CONTROL_6"/>
++	<reg32 offset="0x00f8" name="MPLLB_CONTROL_7"/>
++	<reg32 offset="0x00fc" name="MPLLB_CONTROL_8"/>
++	<reg32 offset="0x0100" name="MPLLB_CONTROL_9"/>
++	<reg32 offset="0x0104" name="MPLLB_CONTROL_10"/>
++	<reg32 offset="0x0108" name="MPLLB_CONTROL_11"/>
++	<reg32 offset="0x010c" name="MPLLB_CONTROL_12"/>
++	<reg32 offset="0x0110" name="MPLLB_CONTROL_13"/>
++	<reg32 offset="0x0114" name="MPLLB_CONTROL_14"/>
++	<reg32 offset="0x0118" name="MPLLB_CONTROL_15"/>
++	<reg32 offset="0x011c" name="MPLLB_CONTROL_16"/>
++	<reg32 offset="0x0120" name="MPLLB_CONTROL_17"/>
++	<reg32 offset="0x0124" name="MPLLB_CONTROL_18"/>
++	<reg32 offset="0x0128" name="MPLLB_CONTROL_19"/>
++	<reg32 offset="0x012c" name="MPLLB_CONTROL_20"/>
++	<reg32 offset="0x0130" name="MPLLB_CONTROL_21"/>
++	<reg32 offset="0x0134" name="MPLLB_CONTROL_22"/>
++	<reg32 offset="0x0138" name="MPLLB_CONTROL_23"/>
++	<reg32 offset="0x013c" name="MPLLB_CONTROL_24"/>
 +
-+            phys = <&mdss_hdmi_phy>;
-+            power-domains = <&rpmhpd RPMHPD_CX>;
-+            #sound-dai-cells = <1>;
++	<reg32 offset="0x0140" name="TX_COMMON_CONTROL_0"/>
++	<reg32 offset="0x0144" name="TX_COMMON_CONTROL_1"/>
 +
-+            core-vcc-supply = <&vreg_l2b>;
-+            core-vdda-supply = <&vreg_l4b>;
-+            vddio-supply = <&hdmi_5p0_reg>;
++	<reg32 offset="0x0148" name="TX0_CONTROL_0"/>
++	<reg32 offset="0x014c" name="TX0_CONTROL_1"/>
++	<reg32 offset="0x0150" name="TX0_CONTROL_2"/>
++	<reg32 offset="0x0154" name="TX0_CONTROL_3"/>
++	<reg32 offset="0x0158" name="TX0_CONTROL_4"/>
++	<reg32 offset="0x015c" name="TX0_CONTROL_5"/>
++	<reg32 offset="0x0160" name="TX0_CONTROL_6"/>
++	<reg32 offset="0x0164" name="TX0_CONTROL_7"/>
++	<reg32 offset="0x0168" name="TX0_CONTROL_8"/>
++	<reg32 offset="0x016c" name="TX0_CONTROL_9"/>
++	<reg32 offset="0x0170" name="TX0_CONTROL_10"/>
++	<reg32 offset="0x0174" name="TX0_CONTROL_11"/>
++	<reg32 offset="0x0178" name="TX0_CONTROL_12"/>
 +
-+            mdss_hdmi_opp_table: opp-table {
-+                compatible = "operating-points-v2";
++	<reg32 offset="0x017c" name="TX1_CONTROL_0"/>
++	<reg32 offset="0x0180" name="TX1_CONTROL_1"/>
++	<reg32 offset="0x0184" name="TX1_CONTROL_2"/>
++	<reg32 offset="0x0188" name="TX1_CONTROL_3"/>
++	<reg32 offset="0x018c" name="TX1_CONTROL_4"/>
++	<reg32 offset="0x0190" name="TX1_CONTROL_5"/>
++	<reg32 offset="0x0194" name="TX1_CONTROL_6"/>
++	<reg32 offset="0x0198" name="TX1_CONTROL_7"/>
++	<reg32 offset="0x019c" name="TX1_CONTROL_8"/>
++	<reg32 offset="0x01a0" name="TX1_CONTROL_9"/>
++	<reg32 offset="0x01a4" name="TX1_CONTROL_10"/>
++	<reg32 offset="0x01a8" name="TX1_CONTROL_11"/>
++	<reg32 offset="0x01ac" name="TX1_CONTROL_12"/>
 +
-+                opp-150000000 {
-+                    opp-hz = /bits/ 64 <150000000>;
-+                    required-opps = <&rpmhpd_opp_low_svs_d1>;
-+                };
++	<reg32 offset="0x01b0" name="TX2_CONTROL_0"/>
++	<reg32 offset="0x01b4" name="TX2_CONTROL_1"/>
++	<reg32 offset="0x01b8" name="TX2_CONTROL_2"/>
++	<reg32 offset="0x01bc" name="TX2_CONTROL_3"/>
++	<reg32 offset="0x01c0" name="TX2_CONTROL_4"/>
++	<reg32 offset="0x01c4" name="TX2_CONTROL_5"/>
++	<reg32 offset="0x01c8" name="TX2_CONTROL_6"/>
++	<reg32 offset="0x01cc" name="TX2_CONTROL_7"/>
++	<reg32 offset="0x01d0" name="TX2_CONTROL_8"/>
++	<reg32 offset="0x01d4" name="TX2_CONTROL_9"/>
++	<reg32 offset="0x01d8" name="TX2_CONTROL_10"/>
++	<reg32 offset="0x01dc" name="TX2_CONTROL_11"/>
++	<reg32 offset="0x01e0" name="TX2_CONTROL_12"/>
 +
-+                opp-300000000 {
-+                    opp-hz = /bits/ 64 <300000000>;
-+                    required-opps = <&rpmhpd_opp_svs>;
-+                };
++	<reg32 offset="0x01e4" name="TX3_CONTROL_0"/>
++	<reg32 offset="0x01e8" name="TX3_CONTROL_1"/>
++	<reg32 offset="0x01ec" name="TX3_CONTROL_2"/>
++	<reg32 offset="0x01f0" name="TX3_CONTROL_3"/>
++	<reg32 offset="0x01f4" name="TX3_CONTROL_4"/>
++	<reg32 offset="0x01f8" name="TX3_CONTROL_5"/>
++	<reg32 offset="0x01fc" name="TX3_CONTROL_6"/>
++	<reg32 offset="0x0200" name="TX3_CONTROL_7"/>
++	<reg32 offset="0x0204" name="TX3_CONTROL_8"/>
++	<reg32 offset="0x0208" name="TX3_CONTROL_9"/>
++	<reg32 offset="0x020c" name="TX3_CONTROL_10"/>
++	<reg32 offset="0x0210" name="TX3_CONTROL_11"/>
++	<reg32 offset="0x0214" name="TX3_CONTROL_12"/>
 +
-+                opp-600000000 {
-+                    opp-hz = /bits/ 64 <600000000>;
-+                    required-opps = <&rpmhpd_opp_nom>;
-+                };
-+            };
++	<reg32 offset="0x0218" name="QCSRAM_CONFIG_0"/>
++	<reg32 offset="0x021c" name="QCSRAM_CONFIG_1"/>
++	<reg32 offset="0x0220" name="QCSRAM_CONFIG_2"/>
++	<reg32 offset="0x0224" name="QCSRAM_CONFIG_3"/>
++	<reg32 offset="0x0228" name="CLOCK_PATTERN_CONFIG_0"/>
 +
-+            ports {
-+                #address-cells = <1>;
-+                #size-cells = <0>;
++	<reg32 offset="0x0270" name="RX1_CONFIG_15"/>
++	<reg32 offset="0x02b4" name="RX2_CONFIG_15"/>
++</domain>
 +
-+                port@0 {
-+                    reg = <0>;
-+
-+                    mdss_hdmi_in: endpoint {
-+                        remote-endpoint = <&dpu_intf4_out>;
-+                    };
-+                };
-+
-+                port@1 {
-+                    reg = <1>;
-+
-+                    mdss_hdmi_out: endpoint {
-+                        remote-endpoint = <&hdmi_0_connector_in>;
-+                    };
-+                };
-+            };
-+        };
-+
-+        mdss_hdmi_phy: phy@aea1000 {
-+            compatible = "qcom,eliza-hdmi-phy";
-+            reg = <0x0aea1000 0x1000>;
-+
-+            #clock-cells = <0>;
-+            clocks = <&disp_cc_mdss_ahb_clk>,
-+                     <&tcsr TCSR_HDMI_CLKREF_EN>,
-+                     <&bi_tcxo_div2>;
-+            clock-names = "iface",
-+                          "ref",
-+                          "xo";
-+
-+            #phy-cells = <0>;
-+            power-domains = <&rpmhpd RPMHPD_CX>;
-+        };
-+
-         displayport-controller@af54000 {
-             compatible = "qcom,eliza-dp", "qcom,sm8650-dp";
-             reg = <0x0af54000 0x200>,
+ </database>
 
 -- 
 2.53.0
