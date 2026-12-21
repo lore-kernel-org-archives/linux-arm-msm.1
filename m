@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797890311;
-	b=UkuMVUDkZM0k3VmcFeOOBzIvkmL2Dgd/O9J++59tc+2H3EYezCj7WGrlydHCOSbFCaTM
-	 JpdGhpF/PMw9kgwBO3oT0y8gZagWJb3PEmsTHSinEg7haskCO99xmUdJn8iz24OG6OfB3
-	 yB9JIp86rctE67YKIZjI8W28cqQQdSPzMaQuZY6+TTCd2lfZ/ujgv9shDrJHI7PQOU5+o
-	 qLR1p2jilEZpQbZwi/cocZJzqaYTfS7HPF3veswFM5KbQJ+uKIdTh/HfZffyZdGwvpEtE
-	 /4afzOz108bIyliIDpx+NNf3RdSXEiEtHFr8CQgNsBaNN9iV0sN3oIihh9/nZ4TLp0Q==
+	t=1797890385;
+	b=E+3OYueVDOgvZoicPMb9ZwZ4dYURoEOHxNQc00a5j2Gld4KmRAAaczPQ2SCyRekimoV1
+	 +lR9R/xf43Jm0s7ihpbs2i9pGlIPWprXvPEJBhAr/3k24qUPj1Ontw9o9JBK1MCS1n3oS
+	 22eSl9aOdjl6koOMz1bwat5hDk99WBh+HomaEKRYWfOJ+5M7EclxN80CwnjI+US57/pKn
+	 ow9hnIdQYZ6zexd44OqHxLQPAZ1DvBfMGYbWtvUeGEZL2q7gke6AH7/pyYhLQ4etUBEHg
+	 dUi3l5Op4RN8ocubQsgJ+q7K5/xacCoA1DUV7XJl+j32pCrwSeAuZ4vdeJeGebZoGDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890385;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=HckJi/mEmCUDHc5KIgAx6YTXggroy92zPx8Aqa+Pii0=;
-	b=mqRVwCtqVeH7SiNteEHehJdxSbwpCW2NyT6/7YHCPTcuQXdiOx3/oNJuK2+PHw4Qzyug
-	 F99TzSS9cM4dolMmyjWkfspCqgSqLAWXlk0nRJSAStIPZPB5QRClgzfnraHC85ucb+aFt
-	 Ku5IlSylYqtyj9JfUbcpAoTu1xilV+XxWICTL7FfoY5I4ruk9RyneMpNI8jYx4qlhN0dN
-	 aa4XD4URZ+AzmqQS03V1ZcNppGEhQeozEBMk1ODuyVXk42ookUyvjgWTYAiKdzeuqPQmY
-	 5Vv2soSL/AbsVci1qEuDxXZhqfkQfTArHJCOJVhqdccUoTKWQE+TXgkCLUC3mumuDoA==
+	bh=lqoiakvRu0E66i4udE+HeNy1ogQZ6Bjk0EW2Fid7PFI=;
+	b=uXwqU+uD+JZtZs8c0chgcoVRtO2AT3spufEjvhYJonCQafmo3LcWpHbiWIW/RGRWOZPN
+	 I0HtyOzJ6gNjGM2Gq1yK1+yVIWr4LdSB1xXy7wWggm4ZlGGnZILCvLPfyD07lsPIUjodE
+	 1dlqRxpT25BBLKfg8X1m6B4MBDfmsBg2T8P/xhL8kleQf5nwmi8WTWZZTJ8lP1IHylLyh
+	 NctC4TWQtdwbCU18KdEB39ZaDa3iUTqel0zz9Jp2NZT8Xfnax9FDzEe0RJ4dCHy5UZqa1
+	 TR7SrLAZyeiEdel7/04DJFaSaUD+LtanQmzxXhKIujxAGS48+Hkdu0sBhtj1fDIRAsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqX36nsB;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xQWm169F;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FEFF606A333
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 21:58:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FEFF606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1D8606A31A
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 21:59:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC1D8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqX36nsB
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc56e6f2bso23855e9.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:58:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xQWm169F
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efa726c156so15182f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:59:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797890309; x=1798495109; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797890383; x=1798495183; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HckJi/mEmCUDHc5KIgAx6YTXggroy92zPx8Aqa+Pii0=;
-        b=nqX36nsBGNTRNqgcocpwbMsOGdEHI2pxyT2pc+B4p2uzT+kQvBoMVjzCuE2iZ8rnry
-         CeYT/R92Lee5wMHv3NZOSsi6HqsQKXRv5HdwjNZ95T2x+7QH1xbIhQFZV0pNp9SX89XJ
-         iaUu0wXpFu3JnFnlXQpZCABNOXQkQSV084N+lMeMHRX52tjF3wFM6bV9uYjwvqrc8ryZ
-         VHSOVv7eVzRWF32NFF3Lx1cafGX7pM/loraSpLPXZUGAFp6w9TGHDl1nAxDWAyntx7OK
-         lqfxLEPHiMbMtF93PjDyQE+rhEkoKNvTfYfuLiM6JXcOESVI/jc2c3ue+Y4HpGGmrOs/
-         MVQQ==
+        bh=lqoiakvRu0E66i4udE+HeNy1ogQZ6Bjk0EW2Fid7PFI=;
+        b=xQWm169F99mLCKQqtm2jpR5R3VQHmSbPG42K710D6hdDLx6RqUkY5Ft0zm17s2rxBL
+         7j2QKZtSyUDNYK6SXUvavtz7naBFdnyeWNePVxQ/a+XPFxjmPlnDeaECxSWAlfYJChFc
+         Y/+jdKAzW2uWUSQ77XHE8lDLapObVuWpIZvqywMKmgbzcJm9OSbAu83jK74nQeeO08iX
+         T5om/RrtfiuS/NcPSyrMAS6eErZ1ox0XqDU8y/hv2OiMDtGXTioxjoWG7aDnYuLjv0OJ
+         kbSNBgCVZnuB1w4JBHUgoJfDv1IRE/G8vngmfgDT8bZbaVOl8v0tFkF7VrlEyftTo+Qk
+         dVdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797890309; x=1798495109;
+        d=1e100.net; s=20260707; t=1797890383; x=1798495183;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HckJi/mEmCUDHc5KIgAx6YTXggroy92zPx8Aqa+Pii0=;
-        b=rF6mMTV4zpIfLsi5dwL7V74JkjQqfAgT7FEWGp28VZBrhvRsrbb1pTtEbOShpVbPbR
-         RZThZbZ289Owxmqf2vDmUcAgG2IYXps77bxlo5ogsZH8sQm149S6Q/R1FAo2fZtSCwsQ
-         nLT+YufjDHwbvNgcFXXdsiUyhtiXnvh1bXKRF5pogSw+/HEd8Jz1AKG3JZ5KfT4tagqK
-         0K1K9NL17dyGK0M+kkmSua/02cnt+yFk4ayLHVTpBOfaWesYcV5KR9/Uf3FwfJBjOJA/
-         0StsrzAvG1rO9AWlgvmZJgOuFlHx8UFG2cIzJOpSSTT6I1ZuOOvI8qSE9htv+umqo10e
-         w8JQ==
-X-Forwarded-Encrypted: i=1; AL+hErFTblH44opJS39fAhB1XfOH0V2rmkgWerJaZPXi5Qxq9H29r1jI7H8+J0dD5/mRCzsUS72vAf0Vzs6jRRjq@vger.kernel.org
-X-Gm-Message-State: AB4q+uGy7TRFnVe5zu42EL4o2hB0q3lPF2VSp+2qRMtIKkanFwFG/fQ+
-	wusj9NPVaPjgV1JeUnJKrFumE3UE/Z1Gv4vJsRvNnQWbELrjrFIEr+lM
-X-Gm-Gg: AZFdTZfo62H1AzWmT6NHd+oWzDsiUg3Op8udcVQ6+BPXrmyA029sq3+bsYhO0avuzB/
-	62jxzerIWL8A15GuBuyVXhlrV+NYKsZhHMPcdccESK07a1LmGZBG5aPnIrlyTV11s8B3xigElct
-	jWgSoE9AOeHTMn1yZBb6vbGTe9vzA9DP5oYrghNRHgmugnsWw/jmY6XQVo7MY6eMso5M8K5AaBo
-	3Rk1h1GaF+aURDfQeyh8KrDLHXAfuuej+r/KzBjJnmGVTyyU5HM3mxkMULxM9InvYTuRo9Miwzh
-	ftchIlEjeke4julx2Fg6rTSVUpbrvRzDwIWAB069/9wpvgMAOQr1lPlHMfl4S4LAdQO4rPN1ZGT
-	aBvYAb8V2eFTp002F1K4RARb5M7K4yrm+JG8WOjyJMFcyFck3uXqDzMV9Gze7SzO0xsNTP7GIj6
-	hiBXj2lOiagxFcQ3fEy7wIAX4NHzyeCRm2c6ZPsdkzRWAOEiDNGavhL1aN4pt6wJLAngnibZO3O
-	6nY+ghd4z0w/Emqb4p7+CGrYXXE/GnWBsDK7V2Iogl1qFWd5XIJPIZtaGeZ1P1MEsKPFB7V4I9T
-	4jzhukfJwb7XUOHjo+hkKggjL6PmF1sXjSJvo49g9AfEiIoy9WtEyZpKwFu2IY37wL0z5yDXm1Q
-	oJzH33f2F8z04WDpbUPTEg4rkJAiZElgqY94=
-X-Received: by 2002:a05:600c:8b74:b0:4bc:3a46:f6fc with SMTP id 5b1f17b1804b1-4bdcf88d743mr2276835e9.1.1797890308682;
-        Mon, 21 Dec 2026 13:58:28 -0800 (PST)
+        bh=lqoiakvRu0E66i4udE+HeNy1ogQZ6Bjk0EW2Fid7PFI=;
+        b=fRa47qNVNTNq1loR+7hdI3gIRFhuxsdrmr1Ei/h09aWWL+Ez3Ox7FgzPyqFcrh9n4v
+         6bkQAwFgpM11WnNQ0EZz4Em+2vWvz7csAU9sUWfh8hejyxyybpCzCKl9eZSBDG9oXGFD
+         D3cD/BmQcz54StdR1ImuvBY6FmyAyay3ve5c4XB4uag0w5579o8b39pHNNt3VHRj2FNO
+         qFvg+6V6oR6nUszBmM1MHaNdSCSA9/Jt35tttf/gOSHaevISzKnhvISeTXHj+ryNECcc
+         yiQx3DNnQx0Mz9elWJXf0hQSge9VoSy4vtRh3xY41rMCQ2npJSnMNtyaiMsCAXtxPPij
+         XfQg==
+X-Forwarded-Encrypted: i=1; AL+hErFCqX3rUJMNDmKylP38qYXdhP9ZassjPsSGYsqYeIyUSN7/y4wK46E/rcP/OvQTctWxcT5Pv0+kIIBHBSr4@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6dTIMhMEfaylUCGb/ibLmopQbErpyGRiSnKTzHmMHuFT7rtS0
+	uvowN3UoxkUZDRNwaVck5zvdElv5dyf40AuwBDzT8GpO4fV+syw9mNwGojeRsA==
+X-Gm-Gg: AZFdTZf163l8+3PancPEsuYt4Af9B4HdtgpP3NJbpBkXEYRovQrgjlE1oq/3rWTZtvt
+	prLoPz5lF06ImSar8B0IpM8qWio1lztjxQbRGuvtEimFvBbngiNMSS4sANGsbHWM+e+mUQEUn/S
+	24zLWtfnv9NOwIHEjXTDu2x/VEZbDWWavWWKWGpFTOTRyM2JX1QI3TePPWTNZyf36mL1iXwJuAv
+	b8nzIM5euAvbqxUbz1K8QAvEcsBYTYbEXDZA8PZvA3/a0fMaVFoVBaewSBXuJEgLIghTb8TTxnQ
+	C3/ac3fmZdV6AlRs4JZO13DYwyBeBMXyhjAqPfYnOx8zl7XvOKHQBxV5qI1/wipc362hviiN21A
+	r9WjKmstE6F165QRxtQq0T9dujXR0qSG5iMq4qpKXYKWiULOMxvdpGe/bY9n2r+m8Vjgdb3QXDd
+	iN7SLJANxm/iEx6NipV/+402/lc+0lNu9CzL5e9uKwkEswdNEddS2AQSiV3hteONadhNl+/YFC9
+	aSyVSl49aAF1Z3P/78Ox9QjqZ6pGxFLNx4rHPshmPrpqY8AMNd7Nen6O+0nukeqaVP+SqPSv5zP
+	3v2V3yfGZhlQmujch9+xiUjd/5n61/7SpYfkUeHLWZhvJuxdNXt/vsdMLqNPLSrDnEAQnyObdam
+	/GtpfrOaLIxmc8/HXe2d80ghAAGPLaVorlA0=
+X-Received: by 2002:a05:6000:26c1:b0:4ef:dfb5:d650 with SMTP id ffacd0b85a97d-4effbb95867mr68459f8f.2.1797890383205;
+        Mon, 21 Dec 2026 13:59:43 -0800 (PST)
 Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm250750465e9.5.2026.12.21.13.58.27
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effb00e476sm265070f8f.41.2026.12.21.13.59.42
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 13:58:28 -0800 (PST)
-Message-ID: <38cd6264-ead5-4fd9-bbe2-1bae1f1ca055@gmail.com>
-Date: Mon, 21 Dec 2026 23:58:27 +0200
+        Mon, 21 Dec 2026 13:59:42 -0800 (PST)
+Message-ID: <677752c3-6b9a-4c9e-a232-82d39c91be31@gmail.com>
+Date: Mon, 21 Dec 2026 23:59:41 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -94,45 +94,20 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] power: supply: qcom_battmgr: set mAh unit for SM8350
- and SM8550
-To: Sebastian Reichel <sebastian.reichel@collabora.com>,
- alex.andries.aa@gmail.com
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
- <20261119-upstream-qcom-battmgr-fixes-v1-v1-1-ca83700c08c1@gmail.com>
- <aw-B3ZCYplTAPd1U@venus>
+Subject: Re: [PATCH] power: supply: qcom_battmgr: Report charge capacity on
+ SM8350 and SM8550
+To: Sebastian Reichel <sre@kernel.org>, Bjorn Andersson
+ <andersson@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org
+References: <20261220-fix-battmgr-units-v1-1-91214a32205f@gmail.com>
 Content-Language: en-US
 From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <aw-B3ZCYplTAPd1U@venus>
+In-Reply-To: <20261220-fix-battmgr-units-v1-1-91214a32205f@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026, Sebastian Reichel wrote:
-> You just change the default to uAh API. While this might work for
-> your device, it could break other devices using SM8350/SM8550 with
-> mWh instead (IDK if that exists).
+This duplicates an earlier patch by Alexandru Andrieș, which I missed:
+https://lore.kernel.org/r/20261119-upstream-qcom-battmgr-fixes-v1-v1-1-ca83700c08c1@gmail.com
 
-A second data point: a Motorola Edge 50 Pro (SM7550, which uses the
-SM8550 variant of the driver) behaves the same way. Without the unit
-set, charge_full and charge_full_design fail with -ENODATA. With it set
-to mAh at probe, both report 4365000 uAh.
-
-So the firmware reports uAh on one SM8350 phone and on one phone using
-the SM8550 variant. I cannot say whether any device of that generation
-reports mWh.
-
-I ran into this independently and posted an equivalent change on
-Dec 20 without noticing this series; please ignore mine:
-https://lore.kernel.org/r/20261220-fix-battmgr-units-v1-1-91214a32205f@gmail.com
-
-Tested on v7.4-rc5 plus SM7550 support that is not upstream yet.
-
-Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
-
-Andrei
+Please ignore this one. I replied there with my test result.
