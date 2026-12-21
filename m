@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874626;
-	b=nuQGaZaszUTh96qWciEs1PBaQhgIzSPHjuoYUqo2S/POlhK8CZiNvmBTg/aDfK7UlPxc
-	 Yfil9XfLqQgPrdNpVUk1qkhatVB24Y4KpLvYRzGXetEBAh55LzSVqblzjVAckPfcCHhtK
-	 MAdMEfitETSbDLAwaqclFTymnE9VKCy4g2bXxhgAVnxRZ6mrfULJKNgJyq4Om6aDbeYyq
-	 3XtIuGDmF297thoOn+pauosAVNG8t+axhGnC2i0FTlclwCp8d4c3FhvkTxcUcFJSeNzC/
-	 1XznCXgHYZ6LLMLqRlnkFPfVxYFX+uAQrKjmrYQ3lX7TV/+aDZq3uJKVH1MUny28PSA==
+	t=1797874642;
+	b=CzadTZabe9dCpwN6bT3CnZIeGnUPJqwO2CMQnL9yuL7KjsDkrUOCJ+k399OWta2ZZfhS
+	 RBdXBuPYXhuMFERAABwP8BPEujSv12HfJd+zcvHQk7NmeUCgNATuLKUySqsSfBkR4TTeV
+	 SyUJhm4vawCyUtXlji9cXeSRW6F5FpGENmYIhRtU3WlXhVq84HBJblWAPLuy7ooMPeRRk
+	 VHvNWHSV4Bdhms6qtQiRmr4TNCN3ETZSjqx+8vNeB5tGXcSnJb9ri7X+ZeoRPVjz84X1X
+	 gqrH+XL/HW8dOk7uBUA5+bOyfKD4I4vcNmq8+8VRCO2/mgKhl9W1EjyieaUFFcGT/GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
-	b=ZqHVsw78Y8JCeVZcClUHd30V47EyMQdnPyt8qFOWplRMvwWBVCekAyanNDPkCjFVkQg5
-	 KOZ26AinvK5PpfCqugaO+F2+wrrnlABxuVts8GY6WcqVEET2y+N4vRQXRkcvHo+FDjTuU
-	 e0WR6I7K155GX8zHhF7R77N4ZCqiDVQHY9BvWGt2U9vmomdySzyIFLIMas06Pl8nqOIEu
-	 l7rYnLD9SV5SiPqdmXIvoxJbzuWrpa8kRk4FhaXV9eYqr8M2c/POi30E2+ChD0oYrpW0G
-	 YvrjOuQbeAYEkWvNVqi3xMrEYg/rfAaTLNno3KjXzQ/bcxjA1JQg1xzzHoYjlQ8ZRlA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=qB8ueWkUNInxPSVXQwoor3ZsRiCGsr9RkJNkcM9uJMY=;
+	b=ozdK9H6mG588WyjeduO9pSblIxNBIcoHQLfhK7/gNrKG2kc2vozZwy2lJnt5u7VFOr1k
+	 TkzkYU50pca8NLuFaBH5jmT3By0Vfi+SjltpARAisKa3YUa6E+CIQXTw6dkgS/Tjsl0Uz
+	 RVdl9A1mPGwtW4WTKO/0y47hYmiVfpYTDyn23bMzG0uCM1MBLS4npmpEI5jpgGrEIuwu2
+	 VlMUh0sxv6gwE7VLtPUJvToaBteUxXUJ9ZsdlKsti/32ySNXVJ97e66cdhkgytWUEy6Zt
+	 OLE1lu3iCKX8voUd7d+3uWbMYtf57nlkTGbbyclLvFs8vc5ooHXoNoFYjuA9VMolLNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIvBDbAF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A0A606F9DE;
-	Mon, 21 Dec 2026 17:37:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34896135D3A;
+	Mon, 21 Dec 2026 17:37:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWcwR2d9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 908BE1F000DE;
-	Mon, 21 Dec 2026 17:37:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIvBDbAF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E881F000E8;
+	Mon, 21 Dec 2026 17:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874626;
-	bh=9dZ9q1vfOxCcFYBX14un/+FcMVTjxzw5EbXTXIRqKFo=;
+	s=k20260515; t=1797874641;
+	bh=qB8ueWkUNInxPSVXQwoor3ZsRiCGsr9RkJNkcM9uJMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YWcwR2d9dehx57rJYhmufXKhlfbX1GJVLBMIADYyn/HmHi7Th4Ys6W/6ajbldfvHC
-	 h1tPrLyb3erWRkyLcuuQEccnKuyZQCOwRPLXCzaTND+GKaC5s0MslROP7zW/tUNYIT
-	 P9/enK+8BQMMfUbofKzsLlDg5Y7B+z/CY1o9iVpakhRJe1k7PREaTkucyZJrdxDUcn
-	 DxlfCPFGb4A0wfMQIiYyNefdilcLaS2xXkW+Ug4tFEf3JEU7bhFQ3kZ8DJDNRxYDVH
-	 VHpIXHz17GKze337YQfVyHGr+PnG66aW37O15etrHnanrf/W18oP2KQLA2DzDEOrzd
-	 G9TKL4FyZVmbA==
+	b=GIvBDbAFymIUpYEUOmCPRpT+rcNLjyRQq420L4QGCVn3azTw/sDX+SsH66wQP39pI
+	 GCFbYJtVluLMIyD1AOMLOFiBNDl1MPo81WeaQGK3m3x2Xcz1AGU+pfWYQHMoV9yaBd
+	 bwJtOGh5cw7DcpKOYDHhQKQMk1PsA62aRg2m7bR/8ts/4tKWRJ48qkD6w9Lw5VubBI
+	 9m9Cd9IIldhhxv7/m0H4QO8O1F6ZojkKPO061yTOZuXs+FGbo06GJLdfHcjR6Mf7bD
+	 jLBUYOvCxJNTia4xOuWTbM8EqC6O2cFd3Dcwy9vbOw16kUIbJlZ1xM28XbTHLiEEzQ
+	 RNsaaW55M/ZHg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Erikas Bitovtas <xerikasxx@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	=?UTF-8?q?Andr=C3=A9=20Apitzsch?= <git@apitzsch.eu>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	agross@kernel.org,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
+	andersson@kernel.org,
+	yung-chuan.liao@linux.intel.com,
 	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] clk: qcom: gcc-msm8939: mark Venus core GDSCs as hardware controlled
-Date: Mon, 21 Dec 2026 12:01:26 -0500
-Message-ID: <20261221171316.1184659-771-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soundwire: qcom: cache SCP_ADDRPAGE1/2 to preserve MBQ atomicity
+Date: Mon, 21 Dec 2026 12:01:35 -0500
+Message-ID: <20261221171316.1184659-780-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,370 +68,434 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Erikas Bitovtas <xerikasxx@gmail.com>
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-[ Upstream commit 5666238d25f1bfd8edfd679ffcb8777aacdbecff ]
+[ Upstream commit eb9ea1a0fa28abe7a511cb67363a0cc835a02f04 ]
 
-Allow Venus core GDSCs to have their control passed to hardware, so they
-can be powered on by Venus firmware and explicitly state that the vcodec
-clocks' halt bit should be checked.
+qcom_swrm_xfer_msg() reprograms SCP_ADDRPAGE1/2 before every paged
+transfer, even when the paging window hasn't changed. Besides the
+wasted bus transactions, this breaks the atomicity that SoundWire
+Classic Multi-Byte Quantity (MBQ) writes rely on: the kernel's MBQ
+regmap emits an MBQ pair as two sdw_write_no_pm() calls to bit-13
+aliases sharing the same page, and the intervening PAGE writes
+invalidate the MBQ high-byte staging on Peripherals that observe
+them.  On WCD9378 FU42 Q7.8 Channel Volume this drops the MSB byte
+silently.
 
-Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-[André: Update commit message]
-Signed-off-by: André Apitzsch <git@apitzsch.eu>
-Link: https://lore.kernel.org/r/20260731-msm8939-venus-rfc-v10-1-9ac503250fc7@apitzsch.eu
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Per SDCA v1.1 sections 12.2.5 and 12.2.8.2.1, MBQ pairs are expected
+to be atomic on the wire.  Cache the last-programmed page values per
+Slave, skip the FIFO write when they match, and invalidate on
+re-attach since SCP_ADDRPAGE1/2 reset to defaults on re-enumeration.
+
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5666238d25f1b` to the checked-out v7.3.6 tree.** Its MSM8939
-Venus driver already asks the clock controller to hand two codec power
-domains to firmware. The controller lacks the callbacks, and the driver
-silently accepts the resulting `-EOPNOTSUPP`. The author observed that
-the cores would not power up without the handoff. The patch supplies it
-with two flags. The other two added lines preserve existing clock
-behavior. [Local Venus power sequence](/home/sasha/linux-
-cve/drivers/media/platform/qcom/venus/pm_helpers.c:396) · [Author’s
-hardware
-findings](https://lkml.iu.edu/hypermail/linux/kernel/2605.3/03331.html)
+The Qualcomm SoundWire paging path in this 7.3.6 tree rewrites
+`SCP_ADDRPAGE1/2` on every paged transfer. That inserts bus writes
+between the two halves of a Multi-Byte Quantity (MBQ) update and drops
+the high byte. The cache fix is already the form Vinod Koul applied
+upstream, and it applies cleanly here.
 
-The practical limit is the device tree. None of this checkout’s board
-DTs enables MSM8939 Venus. A boot-supplied DT can nevertheless describe
-the device using the binding already shipped in v7.3.6. The backport
-fixes that supported configuration independently of the companion board
-patches. [MSM8939 binding and example](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/media/qcom,msm8939-venus.yaml:57)
-· [arm64 DT boot protocol](/home/sasha/linux-
-cve/Documentation/arch/arm64/booting.rst:165)
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-### Phase 1 · Commit message
+**Step 1.1:** Record: [soundwire: qcom] [cache] [keep SCP_ADDRPAGE1/2
+programmed only when the page changes, so MBQ pairs stay atomic on the
+wire]
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `clk: qcom: gcc-msm8939`. Verb `mark`. The stated
-intent is to let Venus firmware control the two codec-core power
-domains. |
-| 1.2 | `Signed-off-by` Erikas Bitovtas `<xerikasxx@gmail.com>`, André
-Apitzsch `<git@apitzsch.eu>`, and Bjorn Andersson
-`<andersson@kernel.org>`. `Reviewed-by` Konrad Dybcio
-`<konrad.dybcio@oss.qualcomm.com>` and Bryan O'Donoghue
-`<bryan.odonoghue@linaro.org>`. André’s bracketed note records a message
-edit. The sole `Link` points to the [v10
-submission](https://lore.kernel.org/r/20260731-msm8939-venus-
-rfc-v10-1-9ac503250fc7@apitzsch.eu). There are no `Fixes`, `Reported-
-by`, `Tested-by`, `Acked-by`, or `Cc` trailers. |
-| 1.3 | The body explains the missing firmware handoff and the intent to
-make clock halt checking explicit. It gives no affected version, trace,
-or user-visible symptom. The core power-up failure is documented in the
-series correspondence. |
-| 1.4 | The subject understates the fix for this checkout. The local
-media driver already requests the handoff, so the missing provider
-capability has a concrete consumer. |
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Srinivas Kandagatla
+  <srinivas.kandagatla@oss.qualcomm.com> (author; Qualcomm SoundWire
+  maintainer)
+- Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
+- Link: https://patch.msgid.link/20260902112838.1369446-1-
+  srinivas.kandagatla@oss.qualcomm.com
+- Signed-off-by: Vinod Koul <vkoul@kernel.org> (SoundWire maintainer,
+  applied the patch)
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+  stable. Absence of Fixes/Cc stable is expected for this review.
 
-### Phase 2 · Diff
+**Step 1.3:** Record: `qcom_swrm_xfer_msg()` programs `SCP_ADDRPAGE1`
+and `SCP_ADDRPAGE2` before every paged message. The MBQ regmap sends one
+logical multi-byte write as two `sdw_write_no_pm()` calls to the same
+page (the data register and its bit-13 alias). The page writes that the
+second call emits land between those two bytes. Peripherals that treat
+an MBQ pair as atomic drop the staged high byte. On WCD9378 function
+unit 42, control Q7.8 Channel Volume, the MSB disappears with no error.
+SDCA v1.1 §§12.2.5 and 12.2.8.2.1 require that pair to be atomic on the
+wire. The fix caches the last page per slave, skips the FIFO write when
+it matches, and clears the cache on re-attach because those registers
+return to their defaults on re-enumeration.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/clk/qcom/gcc-msm8939.c`, **+4/−0**. Four
-static initializers change. No function changes. |
-| 2.2 | Hunks 1 and 2 set `halt_check = BRANCH_HALT` on
-`gcc_venus0_core0_vcodec0_clk` and `gcc_venus0_core1_vcodec0_clk`.
-`BRANCH_HALT` equals zero, the previous implicit value of both fields.
-Hunks 3 and 4 set `HW_CTRL_TRIGGER` on `venus_core0_gdsc` and
-`venus_core1_gdsc`, enabling hardware-mode callbacks for each domain. |
-| 2.3 | Hardware power-control bug. Without a setter,
-`dev_pm_genpd_set_hwmode()` returns `-EOPNOTSUPP`.
-`vcodec_domains_set_hw()` explicitly tolerates that error and continues.
-With the flag, the existing GDSC setter updates `HW_CONTROL_MASK` in the
-requested core’s register. |
-| 2.4 | The change is surgical. It uses existing clock and power-domain
-operations. Regression exposure is confined to mode transitions on the
-two MSM8939 domains. The local driver already enables the clocks before
-handing control to firmware and requests software control before
-disabling them. |
+**Step 1.4:** Record: This is an explicit protocol bug fix, not a
+cleanup. The "wasted bus transactions" sentence is secondary. The
+failure is a silent wrong register value.
 
-[Clock halt definition](/home/sasha/linux-cve/drivers/clk/qcom/clk-
-branch.h:31) · [Generic PM-domain return path](/home/sasha/linux-
-cve/drivers/pmdomain/core.c:691) · [GDSC callback
-installation](/home/sasha/linux-cve/drivers/clk/qcom/gdsc.c:520)
+## PHASE 2: DIFF ANALYSIS
 
-### Phase 3 · Git history
+**Step 2.1:** Record: `drivers/soundwire/qcom.c` only. Lore patch:
++28/−10. Functions touched: `qcom_swrm_ctrl` (two `s16` cache arrays),
+`qcom_swrm_set_slave_dev_num()`, `qcom_swrm_xfer_msg()`,
+`qcom_swrm_probe()`. Single-file surgical change.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Line blame attributes all four descriptors to Bryan O’Donoghue’s
-`1664014e46792`, first released in v5.8. The relevant consumer arrived
-later. `197789c60a11e` added the MSM8939 Venus resource table and
-compatible, first released in v7.2. That is when the provider omission
-became relevant to this upstream driver. |
-| 3.2 | No `Fixes` target to follow. I checked the provider and consumer
-origins directly. Both are ancestors of local `HEAD`. |
-| 3.3 | The earlier local Venus GCC fix `680b86da10a23` corrected clock
-frequencies. It did not implement hardware-mode switching. The candidate
-is patch 1 of a four-patch series. |
-| 3.4 | Erikas Bitovtas co-maintains the MSM8939 Venus binding and
-authored the local Venus power-domain implementation, `86a366c02ddbe`.
-Bjorn Andersson is the listed Qualcomm clock maintainer. Bryan authored
-the original GCC driver. |
-| 3.5 | The GDSC callback implementation `f7ccdaad612a0`, Venus power
-sequence `86a366c02ddbe`, MSM8939 resources `197789c60a11e`, and DT
-binding `e49686fff1f11` are all ancestors of `HEAD`. The candidate has
-no missing C prerequisite. |
+**Step 2.2:** Record:
+- Struct: add `page1_cache[]` / `page2_cache[]`, indexed like the
+  existing `status[]` (`SDW_MAX_DEVICES + 1`), sentinel −1 = unknown.
+- Probe: after `devm_kzalloc()`, `memset` both arrays to `0xff` so each
+  `s16` is −1. `kzalloc` would leave 0, which is a valid page and would
+  skip the first program of page 0.
+- `qcom_swrm_xfer_msg()`: when `msg->page` is set, write `SCP_ADDRPAGE1`
+  only if `page1_cache[dev_num] != addr_page1`, then store the new
+  value; same for page 2. A failed FIFO write returns before the cache
+  update.
+- `qcom_swrm_set_slave_dev_num()`: on `SDW_SLAVE_ATTACHED`, set both
+  cache slots for that device number to −1.
 
-### Phase 4 · Mailing-list investigation
+**Step 2.3:** Record: Logic/correctness fix on the bus command path. MBQ
+high and low bytes share page bits. `SDW_SDCA_MBQ_CTL(reg)` is `reg |
+BIT(13)`. Page 1 is bits 30:23 and page 2 is bits 22:15
+(`SDW_SCP_ADDRPAGE1_MASK` / `SDW_SCP_ADDRPAGE2_MASK`), so bit 13 does
+not change the page. Both `sdw_write_no_pm()` calls still set
+`msg->page`. Today each call pushes both page registers onto the command
+FIFO before the payload, so the second call's page writes sit between
+the MSB and the LSB. Skipping them when the page is unchanged leaves the
+pair as two data bytes back to back.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch by patch ID. `-a` found v1 through
-v10, with v10 the latest match. In v8, Taniya Das and Bryan questioned
-handing control to hardware before enabling clocks. The author corrected
-the order in v9. Konrad explained that `BRANCH_HALT` was already the
-default and requested the wording reflected in v10. The reviewed v9 and
-v10 threads contain no outstanding objection to this patch. [Sequencing
-review](https://lore.kernel.org/r/d4473a79-0629-4a62-bb59-
-a7b7a917594b@oss.qualcomm.com) · [Konrad’s review](https://lore.kernel.o
-rg/r/4cd6248a-04e0-4056-b72e-00b860624dae@oss.qualcomm.com) |
-| 4.2 | `b4 dig -w` confirmed recipients included Bjorn Andersson,
-Konrad Dybcio, Venus maintainer Vikash Garodia, and the clock, media,
-ARM MSM, and DT lists. Bryan and Konrad each supplied an explicit
-review. [Bryan’s review](https://lore.kernel.org/r/607a69d1-cc2e-4543-
-9dc9-a63f83a1ee0b@kernel.org) |
-| 4.3 | The author reported that the cores failed to power up without
-the flag and handoff. An earlier clock warning came from an Asus ZenFone
-2 Laser/Selfie running a development revision with different sequencing.
-The published series tests achieved successful decodes but also recorded
-failures, including a power-collapse timeout. There is no independent
-affected-user count or isolated v7.3.6 hardware test. [Hardware report](
-https://lore.kernel.org/r/01f9a303-846a-4048-8115-
-c94b9b78078a@gmail.com) · [Series test
-report](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
-| 4.4 | The three v10 companion patches add the SoC Venus node and
-enable it on the Longcheer L9100 and Asus Z00T. They supply in-tree
-board descriptions. The local driver can already bind to the same
-compatible supplied at boot. [v10
-series](https://lkml.iu.edu/hypermail/linux/kernel/2607.3/16776.html) |
-| 4.5 | The stable archive returned no matches for the exact subject or
-the combined MSM8939/Venus subject search. A control query for a known
-release returned results. I found no stable nomination or stable-
-specific objection in the discussions examined. |
+**Step 2.4:** Record: The fix matches the failure. Cache is updated only
+after a successful FIFO write, so a failed page-2 program is retried and
+a successful page-1 program is not repeated. `addr_page1`/`addr_page2`
+are `u8`; the `s16` sentinel −1 matches no page value. Scope is the
+paged branch only. Non-paged transfers never read the cache. Regression
+risk is low: a stale cache would mis-direct later paged accesses, and
+the only invalidation is re-attach. That matches the author's reset
+claim, and the attach path is the one this driver already uses to assign
+device numbers.
 
-### Phase 5 · Code semantics and reachability
+## PHASE 3: GIT HISTORY
 
-| Step | Record: |
-|---|---|
-| 5.1 | All four changes are data declarations. The relevant executing
-functions are `gdsc_init()`, `gdsc_set_hwmode()`, `core_power_v1()`, and
-`vcodec_domains_set_hw()`. |
-| 5.2 | `gcc_msm8939_probe()` passes the descriptor tables to
-`qcom_cc_really_probe()`. `gdsc_register()` calls `gdsc_init()` for the
-domains. On the consumer side, MSM8939 selects HFI 1xx power operations,
-and `venus_runtime_resume()` calls `core_power_v1()`. |
-| 5.3 | On power-up, `core_power_v1()` enables domains and clocks, then
-requests hardware mode. The GDSC setter updates the control bit. When
-switching back to software mode, it polls for power-on. The clock enable
-and disable paths retain their existing halt check. |
-| 5.4 | `venus_probe()` requests runtime PM before booting firmware. A
-decoder output-queue stream start also calls `vdec_pm_get()`, which
-resumes the decoder device and can resume its Venus parent. Userspace
-reachability therefore requires a bound device and access to its V4L2
-node. Probe itself needs no userspace video operation. |
-| 5.5 | The local SM8250 video clock driver uses `HW_CTRL_TRIGGER` on
-both of its video domains. The MSM8939 patch reuses that existing
-mechanism. |
+**Step 3.1:** Record: `git blame` on `qcom_swrm_xfer_msg()` lines
+978–990 attributes the unconditional page writes to `999f80904763f`
+("soundwire: qcom: add SCP address paging support", Jorijn van der
+Graaf, committed 2026-07-14). The function itself dates to
+`02efb49aa805c` (2020). The bug appeared with paging support, which is
+in this tree (`git merge-base --is-ancestor` exit 0). `name-rev` places
+that commit in `next-20260715`, and it is contained in v7.3
+(2026-10-18).
 
-[Provider probe](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
-msm8939.c:4101) · [Venus probe](/home/sasha/linux-
-cve/drivers/media/platform/qcom/venus/core.c:511) · [Decoder stream
-start](/home/sasha/linux-
-cve/drivers/media/platform/qcom/venus/vdec.c:1185) · [Sibling
-implementation](/home/sasha/linux-cve/drivers/clk/qcom/videocc-
-sm8250.c:291)
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`999f80904763f`. Its message says pages are programmed on every paged
+message "rather than cached per device" and calls a cache a possible
+follow-up. It also says no mainline peripheral on a Qualcomm bus set
+`paging_support` yet, and names WCD9378 as the first user, verified on a
+Fairphone 6. That follow-up is this patch, and it is a correctness fix,
+not only a traffic cut.
 
-### Phase 6 · Local applicability
+**Step 3.3:** Record: Recent history of `drivers/soundwire/qcom.c` is
+unrelated (mclk property, dynamic `sruntime`, port-exhaustion fix, v3.1
+support). No "patch X/Y". Standalone.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `HEAD` is `1a0388846138e`, tag **v7.3.6**. Both core-domain
-descriptors lack the flag. The Venus resource table names `venus`,
-`vcodec0`, and `vcodec1`, and the local binding maps those names to the
-GCC domains. A search of `arch/` found no DTS with `qcom,msm8939-venus`.
-|
-| 6.2 | **Clean apply.** The local GCC file and the candidate’s parent
-have the same full Git blob ID. `git apply --check` succeeded without
-offsets or edits. |
-| 6.3 | The local descriptors, generic callback registration, and file
-history show no equivalent fix. The earlier frequency-table correction
-addresses a separate issue. |
+**Step 3.4:** Record: Srinivas Kandagatla wrote `qcom_swrm_xfer_msg()`
+and is the Qualcomm SoundWire author. Nearby commits from him on this
+driver are controller fixes and version support. Vinod Koul applied this
+patch.
 
-[Local domain definitions](/home/sasha/linux-cve/drivers/clk/qcom/gcc-
-msm8939.c:3752) · [Local MSM8939 resource table](/home/sasha/linux-
-cve/drivers/media/platform/qcom/venus/core.c:771)
+**Step 3.5:** Record: Depends only on the paging block from
+`999f80904763f`, which is already in this checkout. `msg->page`,
+`addr_page1`, and `addr_page2` exist. No other commit is required.
+Upstream commit `eb9ea1a0fa28` is not an ancestor of HEAD.
 
-### Phase 7 · Subsystem context
+## PHASE 4: MAILING LIST
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** in scope. The affected provider is the MSM8939
-global clock controller, specifically its two Venus codec-core domains.
-|
-| 7.2 | Qualcomm clock development is active. The latest 20 local
-subsystem commits include register-offset, power-domain, and clock-
-enable corrections. The affected MSM8939 descriptors themselves still
-blame to the original driver. |
+**Step 4.1:** Record: Lore thread https://lore.kernel.org/all/2026090211
+2838.1369446-1-srinivas.kandagatla@oss.qualcomm.com/ (linux-sound,
+2026-09-02). One revision. The author noted the same reprogram-every-
+time pattern in the Cadence and AMD masters and deferred a core-wide
+cache. Vinod Koul replied "Applied, thanks!" and recorded commit
+`eb9ea1a0fa28abe7a511cb67363a0cc835a02f04`. No NAK, no requested
+changes, no Cc: stable from reviewers.
 
-### Phase 8 · Impact and risk
+**Step 4.2:** Record: To: Vinod Koul. Cc: Srini, Yung-Chuan Liao,
+Pierre-Louis Bossart, linux-arm-msm, linux-sound, linux-kernel, Faiz
+Nabi Kuchay. The SoundWire maintainer both received and applied it.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users have MSM8939 hardware, the GCC and Venus drivers,
-and an enabled Venus node in the boot DT. Machines using the unmodified
-board DTs in this checkout see no codec benefit from this patch alone. |
-| 8.2 | The trigger is normal Venus power-up on a matching device. It is
-deterministic at the callback level. An application with video-device
-access can exercise runtime PM. Deployment prevalence is unverified. |
-| 8.3 | **HIGH for the affected device function.** The author found that
-the two required cores would not power up for decoding. The evidence
-establishes loss of hardware video functionality. It does not establish
-a system crash, corruption, or security impact. |
-| 8.4 | **High benefit on affected devices, low regression risk.** Two
-functional lines let the existing driver complete the documented
-handoff. The limited DT population narrows the benefit. Series-level
-power-management failures limit what can be claimed about overall codec
-reliability. |
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The
+reproduction is in the commit text: WCD9378 FU42 Q7.8 Channel Volume
+loses its MSB.
 
-### Phase 9 · Synthesis
+**Step 4.4:** Record: Single patch, not a series. The Cadence/AMD remark
+is explicitly out of scope.
 
-**9.1 Record:** The case for backporting is the combination of a real
-hardware observation, an existing local consumer that silently loses its
-handoff, reviewed sequencing, and a clean four-line patch. The
-counterevidence is limited reach with the shipped DTs and incomplete
-codec test success. Unverified items are deployment count, isolated
-before-and-after testing on this exact kernel, and the cause of the
-other power-collapse failures.
+**Step 4.5:** Record: The thread has no stable discussion. No reason is
+given for keeping it out of stable.
 
-**9.2 Record:**
+## PHASE 5: CODE SEMANTIC ANALYSIS
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** for the handoff. The callback
-path and ordering match hardware review, and the author exercised the
-series on hardware. Exact-tree runtime validation remains unverified. |
-| Fixes a real user-affecting bug | **PASS** — firmware cannot take
-control of the two domains that the local media driver hands over. The
-author observed failure to power the cores. |
-| Important issue | **PASS** — loss of hardware video decoding on an
-affected configuration. |
-| Small and contained | **PASS** — four lines in one SoC driver, two
-with runtime effect. |
-| No new feature or API | **PASS** — satisfies a request already made by
-the existing driver through an existing API. |
-| Applies to this checkout | **PASS** — identical preimage and
-successful patch application check. |
+**Step 5.1:** Record: `qcom_swrm_xfer_msg`,
+`qcom_swrm_set_slave_dev_num`, `qcom_swrm_probe`.
 
-**9.3 Record:** SoC-specific hardware power-control correction for an
-existing driver. It qualifies on its demonstrated functional effect.
+**Step 5.2:** Record: `qcom_swrm_xfer_msg` is `sdw_master_ops.xfer_msg`.
+Callers reach it through `sdw_transfer()` / `sdw_transfer_unlocked()` in
+`drivers/soundwire/bus.c`. Normal slave I/O, including
+`sdw_write_no_pm()`, takes `bus->msg_lock` first.
+`qcom_swrm_set_slave_dev_num()` runs from `qcom_swrm_enumerate()`, which
+the IRQ handler calls on `NEW_SLAVE_ATTACHED` and
+`CHANGE_ENUM_SLAVE_STATUS`.
 
-**9.4 Record:** The driver, binding, and power sequencing are already in
-v7.3.6. Supplying the missing GCC callbacks is independently worthwhile
-for a machine that describes Venus through that binding.
+**Step 5.3:** Record: The paged branch calls
+`qcom_swrm_cmd_fifo_wr_cmd()` (`u8` data, device number,
+`SDW_SCP_ADDRPAGE1` 0x48 / `SDW_SCP_ADDRPAGE2` 0x49). MBQ regmap
+(`regmap_sdw_mbq_write_impl`) issues two separate `sdw_write_no_pm()`
+calls, so each takes and drops `msg_lock`. The page commands of the
+second call are what break the pair. The cache removes those commands
+when the page is unchanged. It does not add a lock across the pair; the
+breakage fixed here is the controller's own inserted writes, which
+happen on every MBQ update, not only under concurrency.
 
-### Verification
+**Step 5.4:** Record: Reachable from any slave register write whose
+address is paged. `sdw_fill_msg()` sets `msg->page` for addresses at or
+above `SDW_REG_OPTIONAL_PAGE` (0x10000) when `paging_support` is set.
+SDCA space extends to `SDW_SDCA_MAX_REGISTER` (0x47FFFFFF). Userspace
+volume and mixer controls on such a codec hit this on every MBQ write.
+In this tree, no Qualcomm codec driver sets `paging_support`
+(`wcd937x`/`wcd938x`/`wcd939x` use `devm_regmap_init_sdw` and do not).
+Paging-capable MBQ codecs that do exist (Realtek SDCA, es9356, and
+others) are not wired to `qcom,soundwire` in `arch/arm64/boot/dts/qcom`.
+The reported WCD9378 driver is not in this tree. The controller path is
+live; the in-tree board DTs do not exercise it. Downstream Qualcomm
+codec drivers on this controller do.
 
-- **Phase 1.** Checked `git describe HEAD`, Makefile version fields,
-  candidate metadata, full message, and trailers. The initial sandbox
-  startup failed because `/tmp` had exhausted its inodes. The read-only
-  checks succeeded on retry. The matching project directory had no
-  memory index.
-- **Phase 2.** Read the complete upstream diff and `--numstat`, then
-  checked the branch constant, halt polling, GDSC flag, register mask,
-  and callback implementation.
-- **Phase 3.** Ran bounded line blame, file and author history, commit
-  inspection, and named-release ancestry checks. Verified the original
-  descriptors, first release of the consumer, all four implementation
-  prerequisites, and the separate frequency fix.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and read the v8–v10 mailboxes.
-  Direct web access to lore failed, but b4 retrieved the discussions.
-  Mailbox-format bug and stable searches succeeded. Raw test logs showed
-  18/135 H.264, 26/147 HEVC, and 6/61 VP8 cases passing, 38/48 V4L2
-  compliance checks passing, and a power-collapse timeout. These are
-  series results. [H.264](https://pastebin.com/C15qeq5W) ·
-  [HEVC](https://pastebin.com/WDsnxvuk) ·
-  [VP8](https://pastebin.com/egAgEm15) ·
-  [V4L2](https://pastebin.com/VpBhEFc1) · [Timeout
-  log](https://pastebin.com/rTivMcpK)
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function reads to trace GCC registration, genpd dispatch, Venus probe
-  and runtime PM, decoder stream start, parent resume, and the sibling
-  SM8250 descriptors.
-- **Phase 6.** Compared Git blobs, searched local DTS sources and scoped
-  fix history, checked the companion commits’ ancestry, and ran `git
-  apply --check`. Host GCC syntax checks passed on both source versions
-  with the checkout’s x86 headers. The first invocation omitted the
-  kernel’s anonymous-struct compiler option and failed on both versions.
-  No arm64 build or hardware run was performed here.
-- **Phase 7.** Checked `MAINTAINERS`, the binding maintainers, and the
-  latest 20 file-scoped and subsystem-scoped commits.
-- **Phase 8.** Checked driver Kconfig and Makefiles, the arm64 boot
-  protocol, the binding example, runtime-PM ordering, the author’s
-  hardware observations, and the test logs. The affected population and
-  severity assessment are limited to that evidence.
-- **Phase 9.** Compared the findings with the [local stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8). The verdict rests on the verified provider/consumer
-  mismatch and observed loss of function. Deployment prevalence and
-  complete codec reliability remain unverified.
+**Step 5.5:** Record: Cadence (`cdns_program_scp_addr`) and AMD
+(`amd_program_scp_addr`) also program the page on every paged message.
+This patch does not change them. Group device numbers 12–14 are not used
+as transfer targets anywhere in the tree. `sdw_fill_msg()` rejects
+paging for device 0 and 15. Slave numbers used here are
+1..`SDW_MAX_DEVICES` (11), which fits `page1_cache[SDW_MAX_DEVICES +
+1]`.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1:** Record: Tree is Linux 7.3.6 (`Makefile`
+VERSION/PATCHLEVEL/SUBLEVEL, `git describe` → `v7.3.6`, HEAD
+`1a0388846138e`, 2026-11-23). The buggy block is present at
+`drivers/soundwire/qcom.c` lines 978–990. Introduced 2026-07-14, inside
+the 7.3 series (v7.3 tagged 2026-10-18). `page1_cache` is absent.
+
+**Step 6.2:** Record: Clean apply. The blob of
+`drivers/soundwire/qcom.c` at HEAD is
+`55678a30cd4a1eeea7439ee403d236f0f74eb109`, the patch's preimage. `git
+apply --check` on the lore mbox succeeded.
+
+**Step 6.3:** Record: `git log --grep` on this file finds no earlier
+page-cache or MBQ-atomicity fix. Upstream `eb9ea1a0fa28` is not in HEAD.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1:** Record: `drivers/soundwire/` — Qualcomm SoundWire master.
+Criticality IMPORTANT for Snapdragon audio (every recent qcom
+laptop/phone with this controller), PERIPHERAL relative to the whole
+kernel. The bug is confined to paged transactions.
+
+**Step 7.2:** Record: The file is actively maintained through 2026 (v3.1
+support, paging, port allocation fixes). Paging itself is new in this
+series, which is why the MBQ interaction showed up now.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1:** Record: Driver-specific. Qualcomm SoundWire masters, and
+only slaves that both advertise paging and issue MBQ (or any other back-
+to-back paged pair that must be atomic). Current in-tree qcom codecs do
+not set `paging_support`, so their traffic does not enter the changed
+branch.
+
+**Step 8.2:** Record: Every MBQ write to a paged register. That is the
+normal path for an SDCA volume/gain control, not an error path. An
+unprivileged user who can change the mixer can hit it. It is not timing-
+dependent: the page writes are inserted on every second half of the
+pair.
+
+**Step 8.3:** Record: Silent wrong peripheral register value (high byte
+discarded). No oops, hang, or host-memory corruption. For a channel-
+volume control that is a mis-programmed gain. Severity HIGH for machines
+that actually do paged MBQ on this controller, and not user-visible on
+the in-tree qcom codecs that never page.
+
+**Step 8.4:** Record: Benefit is high on the paging path this series
+just added: volume and other multi-byte SDCA controls keep both bytes.
+Benefit is nil for non-paging codecs, and their behavior stays the same
+because `msg->page` stays false. Risk is low: about 20 lines, no new
+API, no lock-order change, error returns unchanged, clean apply onto
+this exact file. A stale cache after a reset that did not go through
+`qcom_swrm_set_slave_dev_num()` would be worse than the original bug.
+The attach IRQ and the `clock_stop_not_supported` resume path both run
+`qcom_swrm_enumerate()` (resume waits on `ctrl->enumeration`, which that
+function completes). Clock-stop that keeps the slave context leaves the
+page registers intact, so the cache stays valid.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1:** Record:
+- For: reproduced silent MSB loss; mechanism matches
+  `regmap_sdw_mbq_write_impl()` plus `qcom_swrm_xfer_msg()`; small;
+  maintainer-applied; paging support that introduced it is in 7.3.6;
+  patch applies with no fuzz; non-paging codecs do not execute the new
+  branch.
+- Against: no in-tree qcom codec sets `paging_support`, and WCD9378
+  itself is not in this tree, so a stock 7.3.6 userspace on in-tree DTs
+  does not hit it. No Fixes: or stable tag (not a reason to reject).
+  Cadence/AMD are left unchanged on purpose.
+- Unresolved: none that affect the verdict. The SDCA section citations
+  were not re-read from the MIPI PDF; the kernel MBQ sequence and the
+  qcom page writes were.
+
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. The control flow is local and
+   matches the stated wire sequence. The author hit it on WCD9378
+   volume. Vinod Koul applied it unchanged.
+2. Fixes a real bug that affects users? PASS. Paged MBQ writes on this
+   controller lose the high byte. The paging feature those writes need
+   was merged into this tree for that class of codec.
+3. Important? PASS. Silent corruption of codec control values (channel
+   volume), not a crash. Serious for any device that uses the path;
+   harmless when paging is off.
+4. Small and contained? PASS. One file, +28/−10.
+5. No new features or APIs? PASS. Same `xfer_msg` behavior, fewer FIFO
+   commands when the page is unchanged.
+6. Applies to this tree? PASS. `git apply --check` succeeded; preimage
+   blob matches.
+
+**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a contained correctness fix.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The broken page
+reprogramming is already shipped here, the repair does not depend on
+anything missing, and devices that never page keep the old command
+stream.
+
+## Verification
+
+- [Phase 1] Parsed the supplied message and the lore original: subject,
+  SOB Kandagatla, Cc Kuchay, Link msgid
+  `20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com`, SOB
+  Vinod Koul. No Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is one file. Confirmed `SDW_SDCA_MBQ_CTL` is `reg |
+  BIT(13)` (`sdw_registers.h:352`), page masks are bits 30:23 and 22:15,
+  and `regmap_sdw_mbq_write_impl()` is two `sdw_write_no_pm()` calls
+  (`regmap-sdw-mbq.c:82-91`). Current `qcom_swrm_xfer_msg()` always
+  writes both page registers when `msg->page` is set (lines 978–990).
+- [Phase 3] `git blame -L 972,990 -- drivers/soundwire/qcom.c` →
+  `999f80904763f`. `git merge-base --is-ancestor 999f80904763f HEAD`
+  exit 0. `git merge-base --is-ancestor eb9ea1a0fa28 HEAD` exit 1. `git
+  show 999f80904763f` describes the uncached page program and names
+  WCD9378 as not yet in mainline.
+- [Phase 4] `curl` of the lore raw message and `t.mbox.gz`: single v1,
+  Vinod Koul "Applied" as `eb9ea1a0fa28`. No other replies.
+- [Phase 5] `xfer_msg` is the only qcom master op (`qcom.c:1148`).
+  `sdw_transfer()` holds `msg_lock` (`bus.c:298`). `paging_support`
+  grep: set by non-qcom codecs and by DisCo `mipi-sdw-paging-supported`;
+  not set in `wcd937x-sdw.c`, `wcd938x-sdw.c`, or `wcd939x-sdw.c`. No
+  `wcd9378` / `WCD9378` driver in the tree. `SDW_MAX_DEVICES` is 11.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `VERSION = 7`,
+  `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `git rev-parse
+  HEAD:drivers/soundwire/qcom.c` → `55678a30cd4a1…`, matching the patch
+  index. `git apply --check` on the mbox printed `Checking patch
+  drivers/soundwire/qcom.c` and exited 0.
+- [Phase 7] Subsystem path `drivers/soundwire/qcom.c`; recent log
+  includes paging, v3.1, and port fixes.
+- [Phase 8] Failure mode taken from the commit and matched to the two-
+  write MBQ sequence. Attach invalidation is in the enumerate path used
+  by the slave-status IRQ (`qcom.c:745-754`) and by the reset resume
+  path that waits on `enumeration`.
+- UNVERIFIED: MIPI SDCA PDF text for §§12.2.5 and 12.2.8.2.1 was not
+  fetched. The kernel sequence that inserts page writes between the MBQ
+  bytes was verified in-tree.
 
 **YES**
 
- drivers/clk/qcom/gcc-msm8939.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/soundwire/qcom.c | 38 ++++++++++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/clk/qcom/gcc-msm8939.c b/drivers/clk/qcom/gcc-msm8939.c
-index ffd7f14fcbaf8..3900a06189ff9 100644
---- a/drivers/clk/qcom/gcc-msm8939.c
-+++ b/drivers/clk/qcom/gcc-msm8939.c
-@@ -3665,6 +3665,7 @@ static struct clk_branch gcc_venus0_vcodec0_clk = {
- 
- static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
- 	.halt_reg = 0x4c02c,
-+	.halt_check = BRANCH_HALT,
- 	.clkr = {
- 		.enable_reg = 0x4c02c,
- 		.enable_mask = BIT(0),
-@@ -3682,6 +3683,7 @@ static struct clk_branch gcc_venus0_core0_vcodec0_clk = {
- 
- static struct clk_branch gcc_venus0_core1_vcodec0_clk = {
- 	.halt_reg = 0x4c034,
-+	.halt_check = BRANCH_HALT,
- 	.clkr = {
- 		.enable_reg = 0x4c034,
- 		.enable_mask = BIT(0),
-@@ -3754,6 +3756,7 @@ static struct gdsc venus_core0_gdsc = {
- 	.pd = {
- 		.name = "venus_core0",
- 	},
-+	.flags = HW_CTRL_TRIGGER,
- 	.pwrsts = PWRSTS_OFF_ON,
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index c5e48e8a84429..3ee64a7496364 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -221,6 +221,9 @@ struct qcom_swrm_ctrl {
+ 	u32 slave_status;
+ 	u32 wr_fifo_depth;
+ 	bool clock_stop_not_supported;
++	/* Per-Slave SCP_ADDRPAGE1/2 shadow; -1 = unknown. */
++	s16 page1_cache[SDW_MAX_DEVICES + 1];
++	s16 page2_cache[SDW_MAX_DEVICES + 1];
  };
  
-@@ -3762,6 +3765,7 @@ static struct gdsc venus_core1_gdsc = {
- 	.pd = {
- 		.name = "venus_core1",
- 	},
-+	.flags = HW_CTRL_TRIGGER,
- 	.pwrsts = PWRSTS_OFF_ON,
- };
+ struct qcom_swrm_data {
+@@ -630,6 +633,10 @@ static void qcom_swrm_set_slave_dev_num(struct sdw_bus *bus,
+ 		mutex_lock(&bus->bus_lock);
+ 		set_bit(devnum, bus->assigned);
+ 		mutex_unlock(&bus->bus_lock);
++
++		/* Re-attach resets SCP_ADDRPAGE1/2 to defaults; invalidate. */
++		ctrl->page1_cache[devnum] = -1;
++		ctrl->page2_cache[devnum] = -1;
+ 	}
+ }
  
+@@ -976,17 +983,25 @@ static enum sdw_command_response qcom_swrm_xfer_msg(struct sdw_bus *bus,
+ 	int ret, i, len;
+ 
+ 	if (msg->page) {
+-		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
+-						msg->dev_num,
+-						SDW_SCP_ADDRPAGE1);
+-		if (ret)
+-			return ret;
++		if (ctrl->page1_cache[msg->dev_num] != msg->addr_page1) {
++			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
++							msg->dev_num,
++							SDW_SCP_ADDRPAGE1);
++			if (ret)
++				return ret;
+ 
+-		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
+-						msg->dev_num,
+-						SDW_SCP_ADDRPAGE2);
+-		if (ret)
+-			return ret;
++			ctrl->page1_cache[msg->dev_num] = msg->addr_page1;
++		}
++
++		if (ctrl->page2_cache[msg->dev_num] != msg->addr_page2) {
++			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
++							msg->dev_num,
++							SDW_SCP_ADDRPAGE2);
++			if (ret)
++				return ret;
++
++			ctrl->page2_cache[msg->dev_num] = msg->addr_page2;
++		}
+ 	}
+ 
+ 	if (msg->flags == SDW_MSG_FLAG_READ) {
+@@ -1561,6 +1576,9 @@ static int qcom_swrm_probe(struct platform_device *pdev)
+ 	if (!ctrl)
+ 		return -ENOMEM;
+ 
++	memset(ctrl->page1_cache, 0xff, sizeof(ctrl->page1_cache));
++	memset(ctrl->page2_cache, 0xff, sizeof(ctrl->page2_cache));
++
+ 	data = of_device_get_match_data(dev);
+ 	ctrl->max_reg = data->max_reg;
+ 	ctrl->reg_layout = data->reg_layout;
 -- 
 2.53.0
 
