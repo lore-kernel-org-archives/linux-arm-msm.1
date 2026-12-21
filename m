@@ -1,62 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875336;
-	b=Psx9vmmopIcmD1DCN4QGJpfvUqWjXrPDbRJiCKoQxhjL/hScYtIIF1SVmvtcBFijzIjj
-	 bPE+Az1UWRKRyH24lDuhqa3lU4IxU3ewRy9/KrUBgwFrwArYpG9cTUB6IJW3P1PcQUU8j
-	 kXscDYFhwMX6b5teoZ8nUWhnG+zmaIRTz25GIB1CeGdX5jbQxojCo0wEKA60kYOmYn7kb
-	 oQTBepT7/+s6d2CGB/l8izTzjDuNsDOWDTQyCfTkDFtqDy45FI7WWz73Z2FqmYJsMdG3B
-	 g8t4KSSl5AjkCRIHlnsJ2uCyXlybyw5OUYXhrRoEeyqg/xgH/P1ObW1awZJvCNovnnA==
+	t=1797876263;
+	b=A4X+CqvgYJ3/fwUcsu+O8EsBFNcMEaelvVE1TKqnfAL9m7CTJOgiiB1LBi4TfwaSo8wC
+	 2RJXxQNG1Oziok9cRYoWHIG3k2X2kVE8iSp2a69UXwZVrw0RmmM6kEgqGmkyV4FqJ2Z8G
+	 F8U6bS6YpKBxssaSH6VYRvmnh+I7A6sOlwV8SlgSARszMBxpWm4AHMtg+1L2bQijG8TIJ
+	 kA6B25V3FrHoJcECRd7ez/gurpnlUCyEvFatSyYzxlprFYncG7NIcGdILmRrDPTEm6Fg4
+	 Rwr7mIB+GCFJce/gcgTxtu0RvTPumn3rjeybBmQwN7Tlg/P81IvDOZ3/+YhNCnK4VSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875336;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6WmzX5OqtNRcpC8Xng3lVJMhP0RF16MSxXyz4FQU620=;
-	b=0ke+M/Rep3JC/nI4zQJjIdBBA31wWe/2MCO1pninKyQwJyud89R2pYw3jr94mSFanD/w
-	 a4N/WHftkAfDJs+d6dkYLSXoD+ijFXF7fGPMGxy1qn/MKDGJjBvYZH9JokSv1iJiz0ei7
-	 KZ1cgy0vpipGa51YfV9p+3pnwAygPfEznl7qctKAGB8tB9OXRSWJ4QXMiRKMSVCqB76OA
-	 lInbYCBF0h2CXZeLPc67Ku0EBwW5NpApkSUmQubCIRXKBFruqplCoCAm8uvJ/x85i2Trp
-	 DsWnARkD/tGsZiuK3Mg3RYyiarpQSh24+NDCc+EVu9CSB7Z6u2/YJA50QzM6eHdEoSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876263;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=WLvAqD5Jy0LmYbQm/7Dw5prX2NI2xi4JM90pXFnEtdM=;
+	b=mMhZH9TOLGSdC04FTdxr7QZrI2vxJ62/l5UKfa8fhOtveexVRgnZ0VjBIseKg90g/GsF
+	 bn/9+Qe5bf33GBN+V3/DPQPNO9rye7upOn5HhIfMcLXD81uxZxUaEEELRNUawa0cmpoYH
+	 R2lStliiI/e0pWyN1dE6vnm9aUgpzakE/XutqW3PrRJIweaErw2pe+JVzXnntWaWF43Cn
+	 sn8O9YjdOUjQn6Hyxif9cQOiXgyWCm8XHNUe3RWrDYzxfV2vckB9QQDg+VoDlLXqTKC4x
+	 tzn++asD6UM/nXN7QOg4to3dthBG73AkNgtSMBKSEmPFl7PwaIfHCnmrT0Hvjy6fTXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2ccQXKj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m7nyvYRB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bR9BZ8S7;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE65A61A39EB;
-	Mon, 21 Dec 2026 17:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A9DD606A642
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 18:04:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A9DD606A642
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2ccQXKj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89B231F000DB;
-	Mon, 21 Dec 2026 17:48:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875336;
-	bh=6WmzX5OqtNRcpC8Xng3lVJMhP0RF16MSxXyz4FQU620=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a2ccQXKjBs7pMZn3+DVHv9ujBB+JzWjnKeYO246dUbtvqYeewVvYPgqEdMlQWb4Vi
-	 QYmL3m3DOUzybD3f7Xki2f9oDYp1rnAl4pMewtyH/Ohi1+IgqyMHTn805T6FWgtd2G
-	 EnqgXE6huwFWtx/r+Cctm89INE2gcjNVF3QhtT/PlOQ+jWtk0m+qoI7JEg27bUxWLS
-	 OEV1bxuPDNqcevryzCvuiWRUywcRQdQ0mlKNbt6Z68gFcq8KWCScgvvT6mnTE66swl
-	 /K3Z2Z0q/x7N4D9/Y85XMCLx2FuKIhfPmpXBz7IrdXR7Z+ulBaN06uahebsFyRLDYV
-	 i1dIkfnH5729w==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] soc: qcom: ubwc: Add Kalambo UBWC config
-Date: Mon, 21 Dec 2026 12:07:59 -0500
-Message-ID: <20261221171316.1184659-1164-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m7nyvYRB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bR9BZ8S7
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQWCq876713
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 18:04:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=WLvAqD5Jy0LmYbQm/7Dw5p
+	rX2NI2xi4JM90pXFnEtdM=; b=m7nyvYRBA5sNcHXl4fpmUT/AiSeGmeZTaDxJKn
+	YEOyvu9us7EJpbACeO7La6DoZYZtvl+MfRfBiuAMisIMiN9kl1Rt7oHFscsukTwK
+	zHBMDaFG/r0/ACcN1PzwxJi4WPz2ZjmldSTH91HJXySmmkNA36M1PkAUDJO2ZX0w
+	wD3Mjh5BEK+2WER6LwkqFZLqTyeWG97Ht0Czd9C4ulJIZYY8GGThsgmACyEXHJK5
+	k+GHS9btTbguitA6evG5XV5lpZUE6++kCCRxgnfTPWTXyV0Wyk6O2rGVmOALWmdm
+	chwv92WCZTZmFQ8Z6dWZB1oC6L2N8+UA4dSf5KPXq7jBU+AQ==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2nu1h7a-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 18:04:21 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f596583959so332935ad.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 10:04:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797876261; x=1798481061; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=WLvAqD5Jy0LmYbQm/7Dw5prX2NI2xi4JM90pXFnEtdM=;
+        b=bR9BZ8S7fueHKxGDf71K9IeibKySeTi9KUNcwNKIOq7Ll8U8dtljHEra/4A99i0FqN
+         MGbz1PyzmtZkrjKwsgu+MZbM7Dlg7a1mGWLYCQ7JEk+PxbXjSznDlyg/tQo/1PT/lC/Q
+         I4dvNo/gWu9msBBrPZDQ550Hat4JpZeMJdsPqIj25fhv+GiGg6mlOQhNLkRerYrzHw5r
+         AUes1BALkX0qJjuUlSiFSjBvqrwOGSuq2duZ2iRAIZaYsUGOX71ObQBIOhfu0psY/+vA
+         xnnVu23XefCpXO64paEv+hEZWqD9r6TZLPoxsIdqW5mwCfZ0Y4NmzvBLAiRjPs/GDbOT
+         RCmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797876261; x=1798481061;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WLvAqD5Jy0LmYbQm/7Dw5prX2NI2xi4JM90pXFnEtdM=;
+        b=l4/hqsAKj9GNpiL4kM8rUbNDFhr/y01dzRnWtapWWOHmnNqHvlyefFOaKmPi0L2xjs
+         WHosIcNa/fSix13hwfiKqsQj3TlQgitiE2Xzv7Lg7anfpNqcBunMpV38N5iIttzZ4J3J
+         5DcXLtZHhgZjKY9bCt4vus5zrsz4P0mmllPPUMHWHk+/BbMLTUHeOER3S01x14BXL1fx
+         wJHPt7kXTBpFc/XRG7WF+O5vSeMCSvIJxvgqW3iP80f5mPI2KNfprVD018Ou9CQ4OHW+
+         cBn9sTi8S9UNoR/zo2zO7e/707we2auAU14xIpX2SR6VAgY3Ag4ylZUUtfycrOkCCBp8
+         zGEw==
+X-Forwarded-Encrypted: i=1; AL+hErGdpYEYjzxzj3EMSnmXlnPXpySYJRPzsdwIsK7PXMS49xj355QwYvlEH5oNXGUsOozNWPzCXtAKIDenc43T@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSMdm845VDQfDL7fQZp14IzomcrXw++mSLmHRmt0tKrusNfPHx
+	KaQgQKGseD7EXjOIzw1A9M6P7uM9sTQPhv6UAc9ckMXT6DWnBRYMR49hnOBrDHX2ledH3rdVuwh
+	2ra2Hpjiky17k6U1WJC/N4/du/BsT2if6QErzjN4Jwv9d/qgrGCEd9nHI52fq9pPIYdWf
+X-Gm-Gg: AZFdTZfibI9b+9Nl0JGFm+rE222rZPSmgpWElj1L5XdslpDQkleQKYRvTzHJ8uxRPrj
+	HtSpD4T05UC/Qv07y9tl7Bp1ab+AsAMEZ2oeZbP9dnq3cKhBphkaVad+QDf1Re7+WnovOsamOQH
+	JhuZ/N8SF3tH2WzgjQgxdkDCYLvvsv+hG3nAKz1Y/IhsyCKmohG7atcL8QZ9i/bKbootxs/7x15
+	BbB/EMItNetuHpkxerQSBF12puWcxzSAI5+BOtElpNLOZ/zrGvjwPXhyMxB3Qp/hYyXDosvJCqQ
+	fQDp5uXw+TqS43jPyXfwvXPW4z+XlqxL8ik1y11dKOOG3JIRWTizVkMlX4Xr9ans64JkZCalxn1
+	TUIq5WG0fQj3xe+t4Ha7vR/y+lxO2vwLuH0/BSoKKq61y+tiE+8rRUe4ibFi2iisGxeV5JjXlFe
+	9r9fUwShL2
+X-Received: by 2002:a17:902:c403:b0:2f3:c6cb:2484 with SMTP id d9443c01a7336-2f590d75ad8mr63117315ad.27.1797876260550;
+        Mon, 21 Dec 2026 10:04:20 -0800 (PST)
+X-Received: by 2002:a17:902:c403:b0:2f3:c6cb:2484 with SMTP id d9443c01a7336-2f590d75ad8mr63117185ad.27.1797876260026;
+        Mon, 21 Dec 2026 10:04:20 -0800 (PST)
+Received: from hu-tdas-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm50245655ad.21.2026.12.21.10.04.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 10:04:19 -0800 (PST)
+From: Taniya Das <taniya.das@oss.qualcomm.com>
+Subject: [PATCH v2 0/4] pwm: qcom: add Shikra PWM controller
+Date: Mon, 21 Dec 2026 23:34:10 +0530
+Message-Id: <20261221-pwm_qcom_shikra-v2-0-128cf98b2ad6@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,282 +114,112 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIABpqKWsC/3WNTQ6CMBCFr0JmbQkttkZX3MMQUmGQiZZCR6uGc
+ Hcrezcv+V7ezwKMgZDhlC0QMBKTHxOoXQbtYMcrCuoSgyqUkVIaMb1cM7feNTzQLVhhTamVufS
+ 2U0dIrSlgT+9t8VwnHogfPny2gyh/7v+tKEUhzAFxr3Vpu1ZXnjmfn/aeQi5PAvW6rl8ctXf2t
+ QAAAA==
+X-Change-ID: 20261116-pwm_qcom_shikra-a63526bfad29
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15-dev-aa3f6
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX0ZO0JdS256oo
+ Rhdx5QN+Xjeq439QS0W/eOdOLHGrtA9NOXUdknBa04h7NSxG+WkWcaBFU99DCs1sw2K9aFV4TQk
+ KyiPHJ18qaQiSCkSzmzBK5vmudTR9ckzIvVcj93XNVJs1Pd8dxVhLbo1hKRBxiK37kfVoFgFea1
+ ik9j9MQUs/iK2KQ6r3ziry+g8Lzo+MxsufjKDd4KWaV/1i6w72rw2xbNmQB3pElJvVvoU0mqeFs
+ kkPprM2DI/f325vp0KI+W888a45W8O4JBHs9XxDA/ih0z8WbJEAm/5tlyC9kXWj+fMMRWPfYQd2
+ nrL6nu2s88a+bhOd/0aa/jUsHRVVCxPC1IZNJdEY3GKpd732DX12A52TzPi/tvMK6vj57ZdEbXB
+ ke1DJGjwSG/UzigwO6oiB2S+ctcB70+5Ot6OgMzfLcbrF+mLZ/oB/stEqSXc9PB0d8zlsWlh1HY
+ vopuMEfwCYg/kiTjyNA==
+X-Proofpoint-ORIG-GUID: Bw5-DPlf0EEO66FRK2p4c4v0pk9dJzNW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXzd6/EhaOK8y0
+ mSJA1a6+JNID2S+ce2abFmFc/+qTdLglVBNI76PO+nds6kYVdBF7zC1em+wjxtWZ+81zaS4TWES
+ fM6M9nBjyVL0/p3ezhrcNz5+llKa6Jg=
+X-Authority-Analysis: v=2.4 cv=XaccX455 c=1 sm=1 tr=0 ts=6b296a25 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ZxpAdfkLfICkaxKmuEYA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-GUID: Bw5-DPlf0EEO66FRK2p4c4v0pk9dJzNW
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 priorityscore=1501 spamscore=0 phishscore=0 suspectscore=0
+ malwarescore=0 lowpriorityscore=0 bulkscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Add support for the Pulse Width Modulation (PWM) controller found on
+Qualcomm Shikra SoCs.
 
-[ Upstream commit 1337776a5388a0641c4ad12c30c8da7381971f37 ]
+The controller exposes a shared output-enable register and ten PWM
+frames in one MMIO region. The driver derives each frame's register
+offset from its PWM channel number and retains the shared AHB and PWM
+core clocks while any output is active.
 
-Qualcomm Kalambo is a derivative of the Mahua SoC and shares the same
-Universal Bandwidth Compression (UBWC) configuration. Add the Kalambo
-compatible to the UBWC configuration table to enable support.
+The series adds the Devicetree binding, waveform API driver and Shikra
+SoC PWM node. It also enables the driver as a module in arm64 defconfig.
+The SoC node remains disabled until a board enables it.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260909-b4-kalambo-crd-v7-5-f5685804478a@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The series is based on linux-next 20261218, which already includes the
+GCC PWM XO512 divider and allows the PWM core clock to run at 9.6 MHz.
+
+The generated arm64 defconfig was checked for CONFIG_PWM_QCOM=m, and
+pwm-qcom.o was cross-compiled successfully. GPT-6.2 Sol assisted with
+the binding, driver and DTS revisions in response to review.
+
+Changes in v2:
+- Use one MMIO range for the controller and all ten frames. Drop frame
+  child nodes and qcom,frame-index; use the channel in the PWM specifier
+  and the fixed frame stride (Krzysztof Kozlowski).
+- Remove the unused pwm: label (Sashiko). Remove ranges and the child
+  address and size cells now that there are no frame child nodes.
+- Replace .apply() and .get_state() with waveform callbacks and drop the
+  callback-side pwm_get_state() call (Uwe Kleine-König).
+- Document the hardware limitations and use fixed Shikra frame geometry
+  (Uwe Kleine-König).
+- Drop <linux/mod_devicetable.h>, use devm_kzalloc_objs() for the frame
+  array, and clean up register and bit names, driver identifiers, error
+  message capitalization and the OF match-table terminator
+  (Uwe Kleine-König).
+- Enable CONFIG_PWM_QCOM=m in arm64 defconfig.
+- Rebase onto linux-next 20261218, which includes the GCC PWM clock
+  changes, and drop the separate prerequisite.
+- Link to v1: https://lore.kernel.org/r/20261116-pwm_qcom_shikra-v1-0-67ee4553adc5@oss.qualcomm.com
+
 ---
+Taniya Das (4):
+      dt-bindings: pwm: Add Qualcomm Shikra PWM controller
+      pwm: qcom: Add support for Shikra PWM controller
+      arm64: dts: qcom: shikra: Add PWM controller node
+      arm64: defconfig: Enable the Qualcomm PWM driver
 
-LLM Generated explanations, may be completely bogus:
+ .../devicetree/bindings/pwm/qcom,shikra-pwm.yaml   |  79 +++
+ arch/arm64/boot/dts/qcom/shikra.dtsi               |  12 +
+ arch/arm64/configs/defconfig                       |   1 +
+ drivers/pwm/Kconfig                                |  13 +
+ drivers/pwm/Makefile                               |   1 +
+ drivers/pwm/pwm-qcom.c                             | 541 +++++++++++++++++++++
+ 6 files changed, 647 insertions(+)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261116-pwm_qcom_shikra-a63526bfad29
 
-**Backport `1337776a5388` to the checked-out v7.3.6 tree.** The Kalambo
-reference board enables a display controller that this kernel
-recognizes, but its device-tree root has no match in the local UBWC
-table. The display probe propagates that lookup failure. One entry
-selects the same configuration already used for Mahua. I verified the
-lookup before and after the change, and the original commit applies
-cleanly with a three-way merge.
-
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `soc: qcom: ubwc`, action `Add`. Register Kalambo in the
-Qualcomm Universal Bandwidth Compression configuration table. |
-| 1.2 Tags | `Reviewed-by: Konrad Dybcio
-<konrad.dybcio@oss.qualcomm.com>` and `Reviewed-by: Dmitry Baryshkov
-<dmitry.baryshkov@oss.qualcomm.com>`. `Signed-off-by: Gopikrishna
-Garmidi <gopikrishna.garmidi@oss.qualcomm.com>` and `Signed-off-by:
-Bjorn Andersson <andersson@kernel.org>`. The sole `Link` points to the
-[v7 submission](https://patch.msgid.link/20260909-b4-kalambo-
-crd-v7-5-f5685804478a@oss.qualcomm.com). No other trailers appear. |
-| 1.3 Body | The author identifies Kalambo as a Mahua derivative with
-the same UBWC configuration. The message gives no affected release,
-crash trace, reproducer, or observed user symptom. |
-| 1.4 Hidden fix | The stated purpose is hardware enablement. The
-concrete consequence of the missing ID is visible in the local code: a
-consumer requesting the configuration can fail initialization. |
-
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/soc/qcom/ubwc_config.c`, **+1/−0**. The only
-hunk changes the `qcom_ubwc_configs[]` initializer. It modifies no
-function. |
-| 2.2 Before and after | The submitted board advertises `qcom,kalambo-
-crd` and `qcom,kalambo`. Both miss the original table. The added SoC ID
-matches `glymur_data`, the exact object used by `qcom,mahua`. |
-| 2.3 Mechanism | This is a missing Open Firmware device ID on the
-normal initialization path. Once SMEM is available, an unmatched machine
-causes `qcom_ubwc_config_get_data()` to return `ERR_PTR(-EINVAL)`. |
-| 2.4 Quality | The change reuses the existing profile without copying
-hardware settings. I checked all 60 previous compatible-to-profile
-mappings against the patched table. Each retained its original value.
-[Local UBWC table and lookup](/home/sasha/linux-
-cve/drivers/soc/qcom/ubwc_config.c:108) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `1924272b9ce1` introduced the provider. `9b21c3bd2480`
-introduced `glymur_data` for v6.19, and `85adc680c60b` added the Mahua
-mapping for v7.1. Both prerequisites are ancestors of local `HEAD`. The
-evidence identifies a previously unsupported ID rather than a commit
-that broke Kalambo support. |
-| 3.2 `Fixes` target | No `Fixes` trailer appears. There is no nominated
-culprit to trace. |
-| 3.3 File history | Local history includes table deduplication, other
-SoC IDs, and `1b445022d1d0`, which reads the highest bank bit from SMEM.
-Upstream also has nearby Hawi and Maili entries. Those entries account
-for the textual patch conflict. |
-| 3.4 Author | Gopikrishna Garmidi also authored the local Mahua UBWC
-entry and a Qualcomm SMEM fix. Local `MAINTAINERS` lists Bjorn Andersson
-and reviewer Konrad Dybcio for ARM/Qualcomm. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:3432) |
-| 3.5 Dependencies | The C change needs only the table and
-`glymur_data`. Both exist locally. A board must supply the Kalambo
-compatible at boot to use the entry. |
-
-### Phase 4 — Mailing lists
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the commit by patch ID
-to **v7 5/5**. It found v1 through v7. Konrad Dybcio and Dmitry
-Baryshkov reviewed the same one-line mapping in v1. I found no objection
-or stable nomination concerning that mapping in the retrieved
-discussion. [Original review
-thread](https://lore.kernel.org/all/20260718-b4-kalambo-
-crd-v1-5-a1069b5a2757@oss.qualcomm.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed both Qualcomm maintainers and
-the `linux-arm-msm`, `devicetree`, and `linux-kernel` lists were
-included. The two `Reviewed-by` replies independently establish who
-reviewed the change. |
-| 4.3 Bug report | The message links to the submission. A targeted
-archive search found no separate Kalambo UBWC failure report. An
-affected-user count and an on-device test result remain unverified. |
-| 4.4 Series | The other patches covered the binding, SoC DTS, board
-DTS, and QSEECOM. Review raised a bandwidth-monitor question on the SoC
-DTS. The later two-patch revision retained only the device trees and
-omitted UBWC. The author clarified that its v9 label meant v8. [v7 cover
-letter](https://lists.openwall.net/linux-kernel/2026/09/09/591) · [Later
-series](https://lists.openwall.net/linux-kernel/2026/10/16/1313) ·
-[Author’s correction](https://lists.openwall.net/linux-
-kernel/2026/10/16/1377) |
-| 4.5 Stable discussion | Two targeted stable-list searches returned no
-results. I found no stable-specific technical objection or nomination. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The direct reader of the modified table
-is `qcom_ubwc_config_get_data()`. |
-| 5.2 Callers | The five local consumers are `msm_mdss_init()`,
-`dpu_kms_hw_init()`, `a5xx_gpu_init()`, `a6xx_gpu_init()`, and
-`iris_probe()`. Each checks the returned error during probe or hardware
-initialization. |
-| 5.3 Callees | The getter takes `cfg_mutex`, checks its cache and SMEM
-availability, then calls `of_machine_get_match_data()`. That helper
-matches the **root** DT node. After a successful match, the existing
-SMEM logic can override the profile’s highest bank bit. [OF root
-matching](/home/sasha/linux-cve/drivers/of/base.c:483) · [UBWC
-getter](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:180) |
-| 5.4 Reachability | For the reference board, the verified path is
-`mdss_probe()` → `msm_mdss_init()` → UBWC lookup. The board DT enables
-`qcom,glymur-mdss`, which the local driver recognizes. A lookup error
-returns from probe before `of_platform_populate()` creates the display
-children. This is a device-probe trigger with no direct userspace call
-required. [Display probe](/home/sasha/linux-
-cve/drivers/gpu/drm/msm/msm_mdss.c:469) |
-| 5.5 Similar patterns | The local Glymur and Mahua IDs already point to
-`glymur_data`. The candidate follows that exact pattern. [Existing
-mappings](/home/sasha/linux-cve/drivers/soc/qcom/ubwc_config.c:114) |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local state | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The provider, profile, and display driver exist. The
-checkout lacks the Kalambo ID and board DTS. Arm64 accepts a DTB
-supplied at boot, so a separately supplied board DT can exercise the
-local driver. [Arm64 boot protocol](/home/sasha/linux-
-cve/Documentation/arch/arm64/booting.rst:165) |
-| 6.2 Apply test | Plain `git apply --check` failed on the surrounding
-Hawi and Maili context. **`git apply --3way --index` succeeded** against
-the exact local file in an isolated repository. The result differed from
-`HEAD` by precisely the requested line. The v1 submission also passed
-plain `git apply --check`. |
-| 6.3 Equivalent fix | The local table contains neither compatible
-advertised by the board. A path-limited history search found no
-alternative Kalambo mapping, and the before-patch lookup confirmed the
-miss. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Scope | **PERIPHERAL**, Qualcomm SoC configuration. The provider
-serves multiple multimedia drivers, but the new match is specific to
-machines advertising `qcom,kalambo`. |
-| 7.2 Activity | The last 20 local `drivers/soc/qcom/` commits show
-active maintenance, including November SMEM and probe fixes. The UBWC
-file history also shows comparable single-SoC additions. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Kalambo systems using a matching DTB, a configured
-UBWC provider, and a consumer such as MSM display. |
-| 8.2 Trigger | With SMEM available, the first configuration lookup
-during display probe deterministically misses on the submitted board DT.
-The root compatible comes from the boot DTB. I found no unprivileged
-operation that selects it. |
-| 8.3 Severity | **MEDIUM** functional impact: the missing configuration
-can prevent display-subsystem probe. The error propagation is verified
-in source. An observed display outage on physical hardware is
-unverified. |
-| 8.4 Trade-off | The benefit is concrete for systems supplying the
-board DTB and limited for users of only the DTBs shipped in v7.3.6.
-Regression risk is very low: one new match selects a reviewed, existing
-profile. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** existing provider and profile, a verified
-board match and display-probe path, two reviews, and a successful three-
-way application. **Against:** the checkout does not ship the board DTB.
-**Unresolved:** physical-board operation and deployed-user count. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS** for the table
-change: two reviews and a before/after lookup test using the published
-board compatibles. **2. Real functional issue — PASS**: those
-compatibles miss and the display probe propagates the error. **3.
-Serious failure — FAIL**: the evidence establishes probe failure, with
-no crash, corruption, or security impact shown. **4. Small and contained
-— PASS**: one line in one table. **5. No new feature or API beyond the
-ID — PASS**. **6. Applies locally — PASS** by verified three-way
-application. |
-| 9.3 Exception | **Device ID addition to an existing driver.** The
-checked-out stable rules expressly allow a device ID addition
-independently of the serious-bug criterion. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) |
-| 9.4 Decision | Include the one-line OF match in v7.3.6. It removes a
-verified obstacle to display probe for the published Kalambo DTB and
-requires no additional driver backport. |
-
-### Verification
-
-- **Phase 1:** Located the exact subject on `origin/master`, read the
-  full message and trailers, and checked the candidate’s blob IDs
-  against the supplied diff.
-- **Phase 2:** `git show --numstat --patch` confirmed one insertion.
-  Reading the surrounding initializer and getter established the
-  selected profile and missing-match error.
-- **Phase 3:** Ran range-limited blame, file and author logs, path-
-  limited subject searches, commit inspection, and `merge-base --is-
-  ancestor` checks against release tags and `HEAD`. Read the local
-  maintainer entry.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the v1 review
-  replies, v7 mailbox, and follow-up cover letter. Direct web access to
-  lore failed. The archive’s mailbox interface worked and returned
-  explicit empty results for the stable and failure-report queries.
-- **Phase 5:** Searched local caller references, read all five error
-  paths, and traced OF root matching and MDSS probe through child
-  population. Read the provider Kconfig and consumer selections.
-- **Phase 6:** Verified the tag and Makefile version, local file
-  contents, DT inventory, relevant history, and both patch-application
-  methods. A temporary before/after table check changed the board result
-  from no match to `glymur_data` and preserved all 60 existing mappings.
-- **Phase 7:** Inspected the last 20 subsystem commits and the UBWC
-  file’s recent history.
-- **Phase 8:** Applied the published v7 board-source changes to
-  temporary copies of local DTS files and compiled the DTB. The compiler
-  emitted duplicate-unit-address warnings. Reading back the blob
-  confirmed both Kalambo root compatibles and an enabled `qcom,glymur-
-  mdss` node. **Unverified:** a physical-board boot and display output.
-- **Phase 9:** Checked the decision against the local stable rules,
-  including the explicit device-ID exception.
-
-**YES**
-
- drivers/soc/qcom/ubwc_config.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/soc/qcom/ubwc_config.c b/drivers/soc/qcom/ubwc_config.c
-index 0090ce2d4a7f4..9444cfc8f6611 100644
---- a/drivers/soc/qcom/ubwc_config.c
-+++ b/drivers/soc/qcom/ubwc_config.c
-@@ -113,6 +113,7 @@ static const struct of_device_id qcom_ubwc_configs[] __maybe_unused = {
- 	{ .compatible = "qcom,eliza", .data = &ubwc_5_0_hbb15 },
- 	{ .compatible = "qcom,glymur", .data = &glymur_data},
- 	{ .compatible = "qcom,kaanapali", .data = &ubwc_6_0_hbb16 },
-+	{ .compatible = "qcom,kalambo", .data = &glymur_data },
- 	{ .compatible = "qcom,mahua", .data = &glymur_data },
- 	{ .compatible = "qcom,milos", .data = &milos_data },
- 	{ .compatible = "qcom,msm8226", .data = &no_ubwc_data },
+Best regards,
 -- 
-2.53.0
+Taniya Das <taniya.das@oss.qualcomm.com>
 
