@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874335;
-	b=MQJifWbp+69avW3OuUJe/DGM19jckoGNK1eTc8pA/U83WXDUnpsEmyWZPTbotFgXR8aQ
-	 KLY/9CCFCxFdLN/i/6+nzvW2XeQDuydUm+sUx+37wEhIDXufv7tVIk+eNhOzpQQ68MakX
-	 aDnKOQ3SdMHqqMg4s0TvK+IiZbVsMZrJlqrmY7GsL550bC1oiHspgewDL4iF8ILfAanew
-	 a+bSxWyd88MD9K8HHvlY9KbXgnV6jFw+QXmw7HZ8kyxWxav1H4WxtkPmhBKM2IDiCPLml
-	 TRZYptE53S14G1xGHLl7dGq2vy4D/qx7AMxdPqtroodhfxa9VyN1GKwkQfsgx0zzguw==
+	t=1797874340;
+	b=ElBf6Lw725Um9+OyxqnLBupoOkEPl2EE5dH6cOZGQDJ7A8HpX+TA6lWxyHK6ntPuxjRy
+	 c2wP4h4AI422mVz1U3ZpH+wWg0cGM0HAKdpJIrIbjw1X4zWUxEkENXRbPrrrl8ANIOtu4
+	 QEhLmMMkFYIdS/SLFHVBdSrxLanc0s1l1RRespPpVziPkgUYsge1+2F5XZXNit1Pr/CP3
+	 gBTobVuCZWFkXFjupfRl59Zjnvqio798qJPKoekGO7fzfZD/OM+mfdCSgg3RiYkYuGAVt
+	 to3brAyYiAHgFWkFVVmFNtmP10164WhLIFOxc3VrXVhEwt6fzIb+Lvjj6vn3JrCDIwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874335;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4tziA80OdGKW2ugGBBCM2hNwbT6twYqIY5J4ErGDn3o=;
-	b=n46mtHrgBNsiR0f2DuS3sWlw8MLQ6lFEkulyZoYZO8y33ob017BJu0+9ry2cgCLH7QxA
-	 kDRS7d9aFI2weLoeGYzkZp8wJ/8UmgqA8mOuO2VqtVLimH9FxQfkUg8JyxLhS3vX/irnS
-	 CZDpvqojU7oNlJZW58m9/pncJnOcrcdQDDKoUH7C7k14stLEWjsncW/oCebz21ESE1NXr
-	 lHuERwXNUhTr1xoFhs/FfsSpKp7H9effsfOPWUCkXYQWu+/gX8Orjbw/aQ2KdXqsOVxUS
-	 JUTQW1Cq2YYAAqHpPdP0XliY/ohOnNoYPvrQA3Qy0CwyvFq6TwnbMleeW/DgIcI0pug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874340;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=yAJosSX1MJFOkQzfy/+NVqSdl17SkjjzvIhIpU+2fX0=;
+	b=ejjWGoRj7TvMpBV5I7Tw4AP1Ocm1uRRdsiXrzJU5Dj/K/iP+O7Mfini2exzHjXHLxM2K
+	 fGnZfkGHhl/dic9+uqM4E2CoiIU3i5qwo4hgl8k3ybbVPwxlTiN8QykqEwdWv60VByFgD
+	 g8SqiadqV9hdDJsCr0EbX/4WLrGlmpQoEuzD9AOxnXLqeJ7agb4VWGeBfwiVebGnzlBW6
+	 72YaaIwLEsGFvCYBQOtY68S6kb7uik1zVj55CuUYtHnZHZXTuIJc7ZiBKngGDWAqmDEx9
+	 LzJQNw4GKdivA0CThAAweI6ipR5qhsnPuyoAQHjsJmYsWRuVsDeN59YIOaaouqYSNcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lD3X8YwX;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCEBMs80;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334AD609BFD5
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 17:32:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334AD609BFD5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D180A609BFE7;
+	Mon, 21 Dec 2026 17:32:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lD3X8YwX
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-49d05d51553so45595e9.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 09:32:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797874332; x=1798479132; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4tziA80OdGKW2ugGBBCM2hNwbT6twYqIY5J4ErGDn3o=;
-        b=lD3X8YwXX5JhJnbr5spX6J/XlYfyCCMpjxtzkqBtiHx5jSCeNb9MW+nD23kdweBSVD
-         IWMenMuvstIxnVCCPNv6Jhir7Ej5lD8wPtHCBHp7ZPrpWxRPA407QQXan4QrGm755KVX
-         dS0a7DFpMClHTvPFGTwFqdVXlk+P220V48uWp8lrj0n819q80VpVOxooDBDEi+/9qbND
-         kEs0btbAlxe9+f/xH2hZPb0D3TIUJtcmDwQY6OkcILPEOlDdh8Ihhro5yx/a7XBIdny8
-         9m3NDZe+OQeGCLXBsxgLjg2WLkDnee9bDsA72mtc7HTKHtAgT4Lb/qFUZeAxOx0p40uG
-         fcJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797874332; x=1798479132;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4tziA80OdGKW2ugGBBCM2hNwbT6twYqIY5J4ErGDn3o=;
-        b=Wpf+O+CltYcSZiAOKhsBbyro20ZnduxY2lWQTH06erj1MUxMMuF/TViAvBdb9AlxI/
-         bswDwgOG0LO9Jdbvu/Df7fRnWjE/GpAsBSIh1xV+TL44CV7Gkvvbx9vdLQikrqL5R7MG
-         TuOwqR9FWFBQJn5ttEMPLE2R7mAByPursEnVNGO3fiVFp8poDYDDBmkRKRgCblCVS0Ct
-         DdZ6mzm7n3wrw6FGtIiL0mhJcSyDr+fkRI76CmHU/5m/1q1vp8mQ8pmwsXNdv3HiaRaC
-         idG/3zjxAs3NdgbNwXqmpk+hVUCizyclkHj4tAs6KPx0p/9+25XyTlZRgNEOhPchK9VI
-         SsbQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFVnRy12UccgpvlwG5/x0Qj88iVP3BuoBLE7WYmchW5rdLV0gUV5Z7svKcBXH6+ielfoAV1Z5PZZ8TAFRD@vger.kernel.org
-X-Gm-Message-State: AB4q+uEArcpMzcDfPo4mY0FAMbf/X3mOAR4qOnkLHI8Ze/NaO3R4JN7Z
-	52CI9ahzZLmWyY53E6Xk8VGDeXRPIYqKvNqZv00XA5jE5L4xX8ihVohVkW5bEYf2UOwxEpf2/44
-	=
-X-Gm-Gg: AZFdTZdt8R479qtv9gv//g1O8yRfFNnVHqBetFEeEHHj0Murm++a/X0SbMSD0eas9t+
-	p7dZVgTIV6x6t6LjcG88SGaaiu4xorvxxJ+S29AEYK0XOKzKMAYLOqSGOWKz5mzorRSIJP6JF57
-	CpQOtu+YB+Jrp2cBZrADvxCaC/Rb3rBBPgZdXDBs4LhB13ck3iqOQt5a/YZkKP/Bs4Dh/Y9E4Xp
-	4sj6F1au9Yv++sXZWZBeZH+l5YOMl/ViJ3IUmpXCZ3lJhzgtabzFcaQrLlHAnK7xgVVIbnbChj3
-	3Hb/AWVjMqjfNO12y7YdAIgcvToKk2XbSe/cm5sbV0bVjf5NABOJs/weG9BTF0htjL4rA/dNZsg
-	FfFt37N0iZ8wRlAXL7fDqdrsVKTYNXNwwS17YUlF4NY7/61cfcTftiG0vc0E53BeduVB8slicgK
-	DP2ZUfd16skaVgAc96N5x66ulXzr6Dqbq6ZcZbnwbB832NgRPQJgH8TURQV3TrdKp6+HrQYSjJ/
-	0duhW4tBb0lNmHInwFpGL+OA/dIdd1duv0+o9Io2YHnUuMTMrmDIuhdn/10SYz668N+x5IGUcV7
-	hW25UWwxe0pF5CjkjGEvzN46a72nRTgaz+o5rsLq+u/FbGcqoGkhDx+AGQgFmPN1NiM1SweiF3g
-	x+IGaZdsAc8hxV3/dQyVQYxg+cKwa/MdAkfD9FaY=
-X-Received: by 2002:a05:600c:698c:b0:4bd:b787:3d6c with SMTP id 5b1f17b1804b1-4bdb7873e21mr106277585e9.12.1797874332265;
-        Mon, 21 Dec 2026 09:32:12 -0800 (PST)
-Received: from JakeStone ([72.251.215.29])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm902153f8f.26.2026.12.21.09.32.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:32:11 -0800 (PST)
-From: JakeStone594 <bsnmyt594@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Chris Lew <christopher.lew@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	JakeStone594 <bsnmyt594@gmail.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCEBMs80
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EFF1F008B4;
+	Mon, 21 Dec 2026 17:32:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874340;
+	bh=yAJosSX1MJFOkQzfy/+NVqSdl17SkjjzvIhIpU+2fX0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=aCEBMs801wN7uh3PZ5P1j00z6rgWR/2ToQF3rNxaMbmszqEt0kNL7VHZ0gNM9RhYy
+	 +Acu3MGI7q6+WQr9xIw++7VydT/wzP4UCS8wVBg1UtI+K6BzCacdsPs294RR7ER7jE
+	 fMo69RQZ+zseywbxNp/HzDM1mqkmwbMphW+eBKtjDGq3yLCLKYfw9u8TF/UkXJNtUy
+	 9aQ8wqDy7F6ovbXA1RV21uma0Df3d5ajdhp0yTfoxKJp1Tvtyy2ztCy98yVbmLY7D7
+	 JuDKS/Iw03Gwk/t+Qh9F/gr3Nbqfh2+pxeO4m8yrs3pXTyVr/JG6yldGTl9IbrURGA
+	 twdbQP/QKKn9g==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH] soc: qcom: qmi_encdec: bound decoder reads by the remaining input
-Date: Mon, 21 Dec 2026 19:30:15 +0200
-Message-ID: <20261221173015.381607-1-bsnmyt594@gmail.com>
+Cc: Yuho Choi <oss.patchbox@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>,
+	mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] bus: mhi: ep: Use IRQF_NO_AUTOEN flag in request_irq()
+Date: Mon, 21 Dec 2026 11:58:43 -0500
+Message-ID: <20261221171316.1184659-608-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -100,279 +64,315 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qmi_decode() walks the receiving driver's element table and reads what
-the table and the lengths found in the message dictate. It does not
-check each read against how much of the message is left. The loop
-condition guarantees one byte. A pass of the loop may then read a
-three-byte TLV header, a one- or two-byte array length, the basic
-elements themselves (their count times elem_size bytes), or a struct or
-a string out of tlv_len bytes, where at the top level tlv_len comes
-from the message and is not compared with the input. A message that
-ends early can be read past its end, and what is found there is then
-copied into the decoded structure handed to the client driver.
+From: Yuho Choi <oss.patchbox@gmail.com>
 
-Bound each read where it is made:
+[ Upstream commit 3ae2c076ed38afe76b4c223fbc2e87738a5b44dd ]
 
- - qmi_decode_basic_elem() takes the number of input bytes left and
-   returns -EFAULT if the read does not fit; all its callers pass it;
- - a TLV header is only read when three bytes are left;
- - a struct or a string is refused when its tlv_len exceeds the input
-   left, which also covers "tlv_len -= data_len_sz" wrapping when a TLV
-   is shorter than its own array length field;
- - the characters of a string are bounded by tlv_len less its length
-   prefix;
- - qmi_decode_message() refuses a buffer shorter than a QMI header.
-   qmi_handle_message() already drops such packets, so this only
-   protects other users of the exported function, of which the tree
-   has none.
+mhi_ep_register_controller() sets IRQ_NOAUTOEN on the doorbell IRQ
+descriptor before request_irq(), and the flag is never cleared on the
+error paths or in mhi_ep_unregister_controller(), so it stays on the
+descriptor after the IRQ is freed.
 
-The length of a top-level TLV is deliberately not compared with the
-input for basic elements. The existing code decodes messages whose TLV
-length does not match the element it carries, and this change keeps
-decoding every message that was decoded from within its buffer, with
-the same result. A message the old code read past is now refused, with
-one of the new rate-limited messages and the existing "failed to decode
-incoming message" line: a transaction waiting for it completes with the
-error, and a message meant for a handler is dropped without the handler
-being called. Some messages that already failed now fail with -EFAULT
-instead of another error code.
+Pass IRQF_NO_AUTOEN to request_irq() instead. It keeps the IRQ disabled
+until mhi_ep_power_up() enables it, without leaving state behind on the
+descriptor.
 
-Qualcomm's downstream msm-4.14 kernel has carried similar bounds since
-2023 ("soc: qcom: qmi_encdec: out of bound check for input buffer").
-
-Kernels up to v6.19 need adjustments. Older kernels lack more of this
-file's history; in v6.17 to v6.19 it lacks exactly these three commits:
-
-  commit 5a6d033c4905 ("soc: qcom: check QMI basic element error codes")
-  commit d9c83903be08 ("soc: qcom: fix QMI encoding/decoding for basic
-  elements")
-  commit fe099c387e06 ("soc: qcom: preserve CPU endianness for
-  QMI_DATA_LEN")
-
-The first added the error checks after the basic-element reads, which
-the new -EFAULT return of qmi_decode_basic_elem() relies on; the other
-two rewrote lines that this patch changes or carries as context. The
-third also makes the encoder read a 32-bit length from the client's
-structure, so a kernel that takes these three also needs
-commit da994db94e60 ("remoteproc: sysmon: Correct subsys_name_len type
-in QMI request"), which changed sysmon's 8-bit length field to match.
-
-Testing: on UML x86_64 with generic KASAN, a KUnit test that decodes a
-short message from an exact-size buffer reports a slab-out-of-bounds
-read in qmi_decode_basic_elem() without this change and passes with it.
-In userspace, the file was compiled unchanged, before and after this
-change, against stub headers and run on 21.9 million generated messages
-(well-formed, truncated, with a byte or a TLV length altered, with bytes
-removed or inserted, with an unknown TLV added, with TLVs duplicated or
-swapped, and random), each message and each destination placed against
-an inaccessible page. Where the old code succeeded without reading past
-the message (14.3 million) the new code returns the same value and the
-same decoded structure; where the old code returned an error (4.7
-million) or read past the message (2.9 million) the new code returns an
-error. The new code never faulted, and a build of it under
-AddressSanitizer, run on 4.9 million of these messages in exact-size
-buffers, reported nothing. The element tables were written for the test,
-not taken from in-tree drivers, and the host was little-endian.
-Compile-tested with W=1 on x86_64 and i386 (COMPILE_TEST), on arm64
-(defconfig) and on UML x86_64.
-
-The problem was found with the help of an AI assistant (Anthropic's
-Claude), and Claude Mythos 5.1 and 5.2 wrote this patch, its
-description and the tests.
-
-Fixes: 9b8a11e82615 ("soc: qcom: Introduce QMI encoder/decoder")
-Cc: stable@vger.kernel.org # see patch description, needs adjustments for <= 6.19
-Signed-off-by: JakeStone594 <bsnmyt594@gmail.com>
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260923235430.703236-1-oss.patchbox@gmail.com
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-The file is the same in v7.0, v7.1, v7.2, v7.3, v7.4-rc7 and v7.4, and
-in the stable releases 7.0.14, 7.1.13, 7.2.15 and 7.3.7, so this
-applies to them as it is. On v6.17, v6.18 and v6.19, and on 6.18.66,
-the three commits listed above, applied in that order, give that same
-file, and this patch then applies there too. That was tried by applying
-the patches; nothing was built or run on those kernels except v7.4-rc7,
-and stable releases newer than these were not looked at. linux-6.18.y
-has had the backport of da994db94e60 since 6.18.19. linux-6.12.y,
-6.6.y, 6.1.y, 5.15.y and 5.10.y have other versions of the file. For
-them, or if the three commits are not wanted in 6.18.y, I can send a
-backport.
 
-The KUnit test and the userspace reproducer are not posted:
-Documentation/process/security-bugs.rst asks that reproducers are not
-shared publicly. They go to the maintainers in a separate message.
+LLM Generated explanations, may be completely bogus:
 
-The tests ran on x86_64 only. For arm64 the patch was compiled, not run,
-and nothing was run on Qualcomm hardware.
+Backport `3ae2c076ed38` to the checked-out **v7.3.6** tree. MHI sets
+`IRQ_NOAUTOEN` on the doorbell IRQ descriptor before it knows whether
+`request_irq()` will succeed. That setting survives both failed
+registration and normal teardown. If a later owner requests the same
+still-allocated descriptor and relies on automatic startup, the IRQ core
+leaves its interrupt disabled. The patch fixes that specific failure
+while preserving MHI’s explicit enable at power-up. It applies unchanged
+and passed a local compile check. [MHI registration](/home/sasha/linux-
+cve/drivers/bus/mhi/ep/main.c:1537) · [IRQ startup
+decision](/home/sasha/linux-cve/kernel/irq/manage.c:1771) · [MHI power-
+up](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1182)
 
- drivers/soc/qcom/qmi_encdec.c | 71 +++++++++++++++++++++++++++++------
- 1 file changed, 60 insertions(+), 11 deletions(-)
+### Phase 1 — Commit message
 
-diff --git a/drivers/soc/qcom/qmi_encdec.c b/drivers/soc/qcom/qmi_encdec.c
-index 28ce6f130b6ac..a605face83a5b 100644
---- a/drivers/soc/qcom/qmi_encdec.c
-+++ b/drivers/soc/qcom/qmi_encdec.c
-@@ -508,6 +508,7 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
-  * @buf_src: Buffer containing the elements in QMI wire format.
-  * @elem_len: Number of elements to be decoded.
-  * @elem_size: Size of a single instance of the element to be decoded.
-+ * @src_len: Number of bytes of wire format available at @buf_src.
-  *
-  * This function decodes the "elem_len" number of elements in QMI wire format,
-  * each of size "elem_size" bytes from the source buffer "buf_src" and stores
-@@ -516,13 +517,24 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
-  * function returns the number of bytes of decoded information.
-  *
-  * Return: The total size of the decoded data elements, in bytes, on success or
-- * negative errno on error.
-+ * negative errno on error. -EFAULT if @src_len is less than
-+ * @elem_len * @elem_size.
-  */
- static int qmi_decode_basic_elem(void *buf_dst, const void *buf_src,
--				 u32 elem_len, u32 elem_size)
-+				 u32 elem_len, u32 elem_size, u32 src_len)
- {
- 	u32 i, rc = 0;
- 
-+	/*
-+	 * elem_len is a table constant or a count taken from the message and
-+	 * elem_size a table constant. Neither says how much input is left.
-+	 */
-+	if ((u64)elem_len * elem_size > src_len) {
-+		pr_err_ratelimited("%s: %u element(s) of %u byte(s), %u byte(s) of input left\n",
-+				   __func__, elem_len, elem_size, src_len);
-+		return -EFAULT;
-+	}
-+
- 	for (i = 0; i < elem_len; i++) {
- 		switch (elem_size) {
- 		case sizeof(u8):
-@@ -632,13 +644,13 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
- 				sizeof(u8) : sizeof(u16);
- 		if (string_len_sz == sizeof(u8)) {
- 			rc = qmi_decode_basic_elem(&val8, buf_src,
--						   1, string_len_sz);
-+						   1, string_len_sz, tlv_len);
- 			if (rc < 0)
- 				return rc;
- 			string_len = (u32)val8;
- 		} else {
- 			rc = qmi_decode_basic_elem(&val16, buf_src,
--						   1, string_len_sz);
-+						   1, string_len_sz, tlv_len);
- 			if (rc < 0)
- 				return rc;
- 			string_len = (u32)val16;
-@@ -656,8 +668,10 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
- 		return -EFAULT;
- 	}
- 
-+	/* string_len fits tlv_len, but behind a length prefix there is less */
- 	rc = qmi_decode_basic_elem(buf_dst, buf_src + decoded_bytes,
--				   string_len, temp_ei->elem_size);
-+				   string_len, temp_ei->elem_size,
-+				   tlv_len - decoded_bytes);
- 	if (rc < 0)
- 		return rc;
- 	*((char *)buf_dst + string_len) = '\0';
-@@ -726,6 +740,17 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 			return decoded_bytes;
- 
- 		if (dec_level == 1) {
-+			/*
-+			 * The loop test promises one byte, a TLV header
-+			 * is three.
-+			 */
-+			if (in_buf_len - decoded_bytes <
-+			    TLV_TYPE_SIZE + TLV_LEN_SIZE) {
-+				pr_err_ratelimited("%s: TLV header, %u byte(s) of input left\n",
-+						   __func__,
-+						   in_buf_len - decoded_bytes);
-+				return -EFAULT;
-+			}
- 			tlv_pointer = buf_src;
- 			QMI_ENCDEC_DECODE_TLV(&tlv_type,
- 					      &tlv_len, tlv_pointer);
-@@ -756,17 +781,19 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 		}
- 
- 		if (temp_ei->data_type == QMI_DATA_LEN) {
-+			u32 left = in_buf_len - decoded_bytes;
-+
- 			data_len_sz = temp_ei->elem_size == sizeof(u8) ?
- 					sizeof(u8) : sizeof(u16);
- 			if (data_len_sz == sizeof(u8)) {
--				rc = qmi_decode_basic_elem(&val8, buf_src,
--							   1, data_len_sz);
-+				rc = qmi_decode_basic_elem(&val8, buf_src, 1,
-+							   data_len_sz, left);
- 				if (rc < 0)
- 					return rc;
- 				data_len_value = (u32)val8;
- 			} else {
--				rc = qmi_decode_basic_elem(&val16, buf_src,
--							   1, data_len_sz);
-+				rc = qmi_decode_basic_elem(&val16, buf_src, 1,
-+							   data_len_sz, left);
- 				if (rc < 0)
- 					return rc;
- 				data_len_value = (u32)val16;
-@@ -774,6 +801,13 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 			memcpy(buf_dst, &data_len_value, sizeof(u32));
- 			temp_ei = temp_ei + 1;
- 			buf_dst = out_c_struct + temp_ei->offset;
-+			/*
-+			 * At the top level tlv_len is the sender's figure and
-+			 * may be smaller than the size of the length field just
-+			 * read, in which case this wraps. Basic elements do not
-+			 * use it; a struct or a string does and is refused
-+			 * below.
-+			 */
- 			tlv_len -= data_len_sz;
- 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
- 		}
-@@ -788,6 +822,20 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 			return -ETOOSMALL;
- 		}
- 
-+		/*
-+		 * A struct or a string is decoded out of the tlv_len bytes at
-+		 * buf_src. At the top level that is the length from the TLV
-+		 * header, which nothing has compared with the input yet.
-+		 */
-+		if ((temp_ei->data_type == QMI_STRUCT ||
-+		     temp_ei->data_type == QMI_STRING) &&
-+		    tlv_len > in_buf_len - decoded_bytes) {
-+			pr_err_ratelimited("%s: element 0x%x of %u byte(s), %u byte(s) of input left\n",
-+					   __func__, temp_ei->tlv_type, tlv_len,
-+					   in_buf_len - decoded_bytes);
-+			return -EFAULT;
-+		}
-+
- 		switch (temp_ei->data_type) {
- 		case QMI_UNSIGNED_1_BYTE:
- 		case QMI_UNSIGNED_2_BYTE:
-@@ -797,7 +845,8 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 		case QMI_SIGNED_4_BYTE_ENUM:
- 			rc = qmi_decode_basic_elem(buf_dst, buf_src,
- 						   data_len_value,
--						   temp_ei->elem_size);
-+						   temp_ei->elem_size,
-+						   in_buf_len - decoded_bytes);
- 			if (rc < 0)
- 				return rc;
- 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
-@@ -901,7 +950,7 @@ int qmi_decode_message(const void *buf, size_t len,
- 	if (!ei)
- 		return -EINVAL;
- 
--	if (!c_struct || !buf || !len)
-+	if (!c_struct || !buf || len < sizeof(struct qmi_header))
- 		return -EINVAL;
- 
- 	return qmi_decode(ei, c_struct, buf + sizeof(struct qmi_header),
+- **1.1 Record:** Subsystem `bus: mhi: ep`. Verb `Use`. The stated
+  intent is to defer doorbell IRQ startup using a flag owned by the IRQ
+  request.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Yuho Choi
+  <oss.patchbox@gmail.com>`, `Signed-off-by: Manivannan Sadhasivam
+  <manivannan.sadhasivam@oss.qualcomm.com>`, `Reviewed-by: Manivannan
+  Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>`, and the `Link`
+  below. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
+  stable `Cc` trailer. [Commit’s Link trailer](https://patch.msgid.link/
+  20260923235430.703236-1-oss.patchbox@gmail.com)
+- **1.3 Record:** The author identifies the root cause as descriptor
+  state that MHI sets and never clears. The message gives no affected
+  version, field incident, crash trace, or reproducer.
+- **1.4 Record:** This is a correctness fix despite the neutral subject.
+  The choice of flag determines whether one IRQ owner changes startup
+  behavior for the next.
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+### Phase 2 — Diff and IRQ semantics
+
+- **2.1 Record:** One hunk in `mhi_ep_register_controller()` in
+  `drivers/bus/mhi/ep/main.c`, with two lines added and two removed.
+- **2.2 Record:** Previously, registration set the descriptor bit and
+  then requested a high-level IRQ. A request failure jumped directly to
+  `err_ida_free`. Later initialization failures and normal unregister
+  called `free_irq()`. None cleared the bit. The patch instead passes
+  `IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN` in the request. [Registration and
+  unwind](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1537) ·
+  [Unregister](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1595)
+- **2.3 Record:** This is an IRQ configuration lifetime bug.
+  `__setup_irq()` starts the first handler’s IRQ only if the action
+  permits startup **and** the descriptor permits it. Otherwise, for this
+  IRQ, it sets disable depth to one. `free_irq()` removes and frees the
+  action while leaving the descriptor’s `IRQ_NOAUTOEN` setting intact.
+  [Descriptor test](/home/sasha/linux-cve/kernel/irq/settings.h:146) ·
+  [Startup decision](/home/sasha/linux-cve/kernel/irq/manage.c:1771) ·
+  [Action teardown](/home/sasha/linux-cve/kernel/irq/manage.c:1873)
+- **2.4 Record:** The replacement selects the same deferred-start branch
+  for MHI. The doorbell request is non-shared, retains its trigger and
+  handler, and still reaches `enable_irq()` after successful endpoint
+  initialization. Regression risk is low. [Request
+  flags](/home/sasha/linux-cve/include/linux/interrupt.h:66) · [Explicit
+  enable](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1182)
+
+### Phase 3 — Git history
+
+- **3.1 Record:** Blame and the introducing diff identify
+  `4799e71b08261`, *bus: mhi: ep: Add support for processing MHI
+  endpoint interrupts*. It introduced the descriptor write, request, and
+  free paths together. Ancestry checks place it in v5.19-rc1 and v5.19,
+  outside v5.18, and in local `HEAD`. The first mainline release
+  containing it was v5.19.
+- **3.2 Record:** There is no `Fixes` trailer to follow. The independent
+  blame result establishes that the introducing commit is in this
+  checkout.
+- **3.3 Record:** Recent file history includes `5993e10b82a4b` for async
+  disconnect handling and `6f12862600bb7` for a device reference leak.
+  The candidate changes neither path. Its original submission was a
+  single patch.
+- **3.4 Record:** Yuho Choi previously authored both `6f12862600bb7` in
+  the endpoint and `0d5b9e66591d4` in the host driver. The listed MHI
+  maintainer is Manivannan Sadhasivam, who reviewed this change. [MHI
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:17644)
+- **3.5 Record:** No prerequisite was identified. The local header
+  defines the flag, the IRQ core implements it, and the local file
+  matches the candidate’s entire preimage. The other registration fix
+  found by function-name search, `27711860c54cc`, corrects a slab-cache
+  pointer check.
+
+### Phase 4 — Mailing-list evidence
+
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found only v1.
+  The three-message thread contains the submission, the maintainer’s
+  review, and his application acknowledgment. There was no objection,
+  revision request, or stable nomination in the thread. [Submission](htt
+  ps://lore.kernel.org/r/20260923235430.703236-1-oss.patchbox@gmail.com)
+  · [Maintainer review](https://lore.kernel.org/r/higpepbcvcvrninh44qnsz
+  4m25i6qbfi2ewf3r7diur6uj24wo@vwk66v6hqqoo)
+- **4.2 Record:** Original recipients included MHI maintainer Manivannan
+  Sadhasivam, designated reviewer Jeff Hugo, and the MHI, Linux ARM MSM,
+  and Linux kernel lists. Manivannan supplied the review.
+- **4.3 Record:** The commit link leads to the patch submission. Below
+  the commit-message separator, the author reported compile testing on
+  **x86-64 and arm64**, using defconfig plus `CONFIG_MHI_BUS_EP=m` and
+  `W=1`. No independent hardware test, bug report, or affected-user
+  count surfaced. [Original test statement](https://lore.kernel.org/r/20
+  260923235430.703236-1-oss.patchbox@gmail.com)
+- **4.4 Record:** The acknowledgment identifies the patch as `1/1`. An
+  author-and-subsystem archive search returned the same thread. The
+  maintainer’s later pull request independently describes the stale
+  descriptor flag. [Acknowledgment](https://lore.kernel.org/r/1790422730
+  52.239868.1261675349569927282.b4-ty@b4) · [MHI pull request](https://l
+  ore.kernel.org/r/ctnmebhstfosmpc2togw2xeiqrcj2f2ffdmfqgragsuizlftmk@kr
+  dvivv7lqjv)
+- **4.5 Record:** Stable-archive searches by subject and by function
+  plus flag found no matching discussion. A control query retrieved the
+  v7.3.6 announcement from that archive. This establishes the search
+  result, not the absence of every possible discussion.
+
+### Phase 5 — Call paths
+
+- **5.1 Record:** `mhi_ep_register_controller()` is the only modified
+  function.
+- **5.2 Record:** The sole in-tree direct caller found was
+  `pci_epf_mhi_link_up()`. It registers the controller on PCI endpoint
+  link-up. Link-down, controller deinitialization, unbind, and the bus-
+  master-enable error path can unregister it. [Endpoint
+  callbacks](/home/sasha/linux-cve/drivers/pci/endpoint/functions/pci-
+  epf-mhi.c:779)
+- **5.3 Record:** Registration initializes channels and work items,
+  programs MMIO, allocates a controller ID, requests the IRQ, then
+  creates the controller device. This ordering matters because device
+  creation can still fail after IRQ acquisition. [Registration
+  function](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1463)
+- **5.4 Record:** On the Qualcomm path, the threaded controller IRQ
+  reports link-up through `dw_pcie_ep_linkup()` and `pci_epc_linkup()`
+  to the MHI callback. Bus-master enable subsequently calls
+  `mhi_ep_power_up()`. This verifies hardware-event reachability. I
+  found no direct unprivileged userspace trigger. [Qualcomm event
+  handler](/home/sasha/linux-cve/drivers/pci/controller/dwc/pcie-qcom-
+  ep.c:686) · [Endpoint dispatch](/home/sasha/linux-
+  cve/drivers/pci/endpoint/pci-epc-core.c:881)
+- **5.5 Record:** The doorbell request is the sole descriptor
+  `IRQ_NOAUTOEN` write in MHI endpoint code. The MHI host code documents
+  its separate shared-IRQ handling. The neighboring Qualcomm controller
+  also sets `IRQ_NOAUTOEN` on its PERST IRQ, a different interrupt.
+  [Host handling](/home/sasha/linux-cve/drivers/bus/mhi/host/init.c:210)
+  · [PERST request](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pcie-qcom-ep.c:783)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138e`. The buggy write is present at line 1537. [Local
+  source](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1537)
+- **6.2 Record:** `git apply --check --index` passed. Applying the patch
+  to a temporary copy produced `da498570113a3`, the exact upstream
+  postimage. The patched composite `mhi_ep.o` compiled locally for
+  x86-64 with `W=1`. No backport edits were necessary.
+- **6.3 Record:** The local file blob is `db7ee6547eefa`, the exact
+  upstream preimage. Inspection of MHI cleanup and generic IRQ teardown
+  found no equivalent fix elsewhere in those paths.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL** in exposure. The change affects the MHI
+  endpoint bus driver. The existing PCI endpoint function depends on
+  `PCI_ENDPOINT && MHI_BUS_EP`; its ID table includes SA8775P, SDX55,
+  and SM8450. [Kconfig](/home/sasha/linux-
+  cve/drivers/pci/endpoint/functions/Kconfig:42) · [Function
+  IDs](/home/sasha/linux-cve/drivers/pci/endpoint/functions/pci-epf-
+  mhi.c:952)
+- **7.2 Record:** The endpoint subsystem is actively maintained. Its
+  recent history includes transfer, reference-counting, and state-lock
+  fixes in 2026. Blame dates this particular IRQ setup to 2022.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is device- and configuration-specific. A
+  subsequent IRQ consumer is affected only if it receives the same
+  surviving descriptor and expects default automatic startup.
+- **8.2 Record:** The stale bit is left by ordinary MHI teardown or by
+  registration failure after the descriptor write. No race is required.
+  MHI’s own next power-up explicitly enables its IRQ. How often a
+  different consumer inherits this descriptor on deployed hardware is
+  unverified.
+- **8.3 Record:** **MEDIUM overall.** For a later consumer that relies
+  on automatic startup, the IRQ request can succeed while interrupt
+  delivery remains disabled. That is a functional device failure. The
+  evidence does not establish a system crash, corruption, or security
+  impact.
+- **8.4 Record:** Benefit is meaningful within that narrow exposure.
+  Risk is low because the patch preserves MHI’s startup timing, uses an
+  existing IRQ facility, and changes one non-shared request. The balance
+  favors backporting.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** Evidence in favor includes the verified persistent
+  bit, the IRQ core’s startup decision, exact local applicability,
+  maintainer review, and compile coverage. The limiting evidence is the
+  lack of a documented hardware incident, a runtime test, or a measured
+  frequency of descriptor reuse.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Both flag forms defer MHI
+startup. Author-reported two-architecture compile tests and an
+independent local object build passed. |
+| Fixes a real bug | PASS | The driver writes descriptor state that
+survives its ownership. |
+| Important issue | PASS | A later default request can succeed with its
+interrupt disabled. |
+| Small and contained | PASS | One function, one hunk, `+2/−2`. |
+| No new feature or API | PASS | Uses the existing `IRQF_NO_AUTOEN`
+request flag. |
+| Applies to this tree | PASS | Index applicability check, exact
+postimage, and local compile succeeded. |
+
+- **9.3 Record:** No exception category is needed. This is a driver
+  correctness fix.
+- **9.4 Record:** Take the upstream change unchanged for the checked-out
+  v7.3.6 tree.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, `HEAD`, Makefile version, and matching
+project-memory location. The project had no memory directory. A path-
+limited subject lookup found the candidate on `origin/master`; the older
+local `master` lookup returned no match. `git show` confirmed the body
+and all trailers. |
+| 2 | Read the full candidate diff and numstat, local registration and
+unwind paths, the IRQ flag definitions, `request_threaded_irq()`,
+`__setup_irq()`, `__free_irq()`, `free_irq()`, and `irq_shutdown()`.
+These establish where each flag lives and which one survives teardown. |
+| 3 | Ran line-range blame, inspected the introducing diff, and checked
+ancestry against `HEAD` and release tags. Path-limited file, function,
+and author histories identified the neighboring changes. Author-name
+lookup found earlier MHI contributions under a different email. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes, then read all
+three archived messages. An initial combined `-a -w` invocation was
+rejected because the options are exclusive. Direct web access failed,
+including HTTP 403 from `curl`. The configured Lore archive supplied the
+thread and searches; direct `liblore` queries also recovered after a
+standalone b4 cache-configuration error. Stable-specific queries
+returned no matches, and the control query succeeded. |
+| 5 | Semcode was unavailable. `git grep`, repository-wide C-source
+search, and direct function reads established the caller, event
+dispatch, power-up, teardown, and sibling IRQ patterns. |
+| 6 | Verified tag and Makefile version, compared Git blob IDs, ran the
+index apply check, applied the patch in a temporary directory, and built
+the patched endpoint object. `file` identified an x86-64 relocatable
+object. |
+| 7 | Read `MAINTAINERS`, both relevant Kconfig entries, the endpoint ID
+table, and the last 20 path-limited endpoint history entries. |
+| 8 | Cross-checked request failure, post-request unwind, normal
+unregister, explicit enable, and first-handler startup. **Unverified:**
+hardware runtime behavior, a deployed second consumer, trigger
+frequency, user count, and a direct unprivileged trigger. |
+| 9 | Compared the findings against the checkout’s stable rules and each
+requested criterion. The decision rests on the verified state leak and
+startup semantics. |
+
+**YES**
+
+ drivers/bus/mhi/ep/main.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/bus/mhi/ep/main.c b/drivers/bus/mhi/ep/main.c
+index db7ee6547eefa..da498570113a3 100644
+--- a/drivers/bus/mhi/ep/main.c
++++ b/drivers/bus/mhi/ep/main.c
+@@ -1534,8 +1534,8 @@ int mhi_ep_register_controller(struct mhi_ep_cntrl *mhi_cntrl,
+ 
+ 	mhi_cntrl->index = ret;
+ 
+-	irq_set_status_flags(mhi_cntrl->irq, IRQ_NOAUTOEN);
+-	ret = request_irq(mhi_cntrl->irq, mhi_ep_irq, IRQF_TRIGGER_HIGH,
++	ret = request_irq(mhi_cntrl->irq, mhi_ep_irq,
++			  IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN,
+ 			  "doorbell_irq", mhi_cntrl);
+ 	if (ret) {
+ 		dev_err(mhi_cntrl->cntrl_dev, "Failed to request Doorbell IRQ\n");
 -- 
 2.53.0
 
