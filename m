@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797833724;
-	b=5Xg/R5d0/yCY89JSKDYg4/14sDbqXq3gwcuckrHceWz2nbN5zC6aIF/rUhVGhWu0tBD8
-	 stmmKtUI0PUaoj+NLzM6CEpCz9bPH4heSaExdhsRb+z5AdVF+yoXSuu8KOVWGS63srtme
-	 xNgPcuCTpRT8StVs9/zhWtDQR2DFg/IetNbZxwtK2P+z00sXNqBlVlX/p7Z2OVnzvIOsU
-	 A4/9mycR2LcXT4keYjPVwBpKwmhLtKth6astkc5+DV5g2jGx9sL4xgW4hZ+tbpOyWrO0V
-	 KOrSNoGDbHccUWQXzRDSx9VwwGE0+985Fz1N6npRDRzajkRpD+A/TpPLCeKIS0p4JtQ==
+	t=1797833732;
+	b=cd0wJg0RSKgSCLzBm5eFb6TiMlJ6P8gyXU0Apj6AYu05Nmq1ZTYWpPH72Jeo+77ISHSr
+	 fDw30374Zap3rN5+FwgggLtkJSJIK7FUeHXbHfW9TvXd5ls1g+uXLFY9SdARe2OFIwa6q
+	 iXDTsPMoknLEM8aWz8Mi99OZMqsy9SY12VQ18OJjS+YVTPc9sZvIjJcnMysM2SUbpUGDt
+	 hp2LqaN7reqHMLa+nH4uIk1DQMez744jUkJbRVSUtHxxDVx6X/pJo7xnjGj8m4KGsyYKf
+	 e0eEuOy9IZZrtdgDzs4CL7X6DWLrwe9Qkk5EgHdqcdjRylVDmKrnG3QVEFlXINWAMXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797833724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797833732;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=FA8c6bcxRW5IW0XSWLOMI+GMQ/cJmbLTIXn7e25TlpM=;
-	b=dZS/7MiNqGFudsPKBC0RHmu9tEQwV9+4C5E8b/Z0s3+NEBYJe6avK8KBzXnk8U4PALJW
-	 TEJn4DUuCUGrZ+YV9AgRdPFnWixLugh/gOwyJUr9WNsDZINCKRVuWoJAk1ElxeDa1W/1M
-	 vWOII6zFlw3pf4fEgAkPX2ZHswifZ3MLlAGf9QB4ikjHLzhtwCidrDOv0HIU58whQwUOs
-	 +uE2vofJROorpyEHFr8T8a2SWq0RgSFXCXY0YuAsemaPDrfQY+k6Ei5pca0anAmDTprpl
-	 ymLelMHIujE+Abrz5WM4zHJkZ40pgcopVyyktqjHeXuGsr9XEqXbMEc31B7cJFUJVtA==
+	bh=H5di3KlveVHm6BrD/SufSdNj+xasAKw9ZRL0idQpY5Q=;
+	b=HsxdEx5Vi3jm2K93l3pOH3vjv+Jrm7xE6ILuLnAu6o1cL9sng7MgfOxTz8ZLoz/PMmHG
+	 4JgqUWt9v/KcE72JOl4ilVNii4/WZ+Oh+2HV6WbrekWuioXDHA+wVwQrgWakvNg6fKuXZ
+	 O/V4+c7eYlM0rOjnuxKY0EyBbaJJYJgJQBWBwwhqqLQEy9xXy8hDt7sm/guU5aUqRx7d3
+	 ZD/5zKIxW1J9JiSWlp6Q7u/uC6b8S7gYINuCpBbK+JZZSdiRI4dPE+x7QVNE6Z4rIVfyU
+	 jwK2qH+aAfLGbDcRwjkpnnudIxx3VuLCN8yIyxzGT9VNx/L1IsW295+8b2wxgjVoEVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VOSQcdqK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jBK+QH6y;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TQELsQSq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jy5ZNub9;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FC4606A335
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:15:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57FC4606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34BED606A681
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:15:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34BED606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VOSQcdqK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jBK+QH6y
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4anxm2355586
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:15:23 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TQELsQSq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jy5ZNub9
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL62E4f3319148
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:15:31 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	FA8c6bcxRW5IW0XSWLOMI+GMQ/cJmbLTIXn7e25TlpM=; b=VOSQcdqKuMN7SRww
-	FycOmxDsc5HwxkPvctow9/s1ikvR7lX6GiQx3JEOpXmnFNb/TsN7sgmkM1VgqNME
-	UdjoZyaKsHIrYH1vBqHeiMYlvMioqrUsz/33DDypqPwzoOfm3ABh/vuBn9e070iD
-	2tx1m4WGNW8gHrXNb8jnBJFi9PvTcV/eQk1Tb1zxoJaWT51hF6tkbe0+z+NPd8rg
-	BDLMgwawfXiPrNbbRAzxuZJdBhIosYEm+G09i5HyN5s5ET9Ohj2PzxP00mD4KpZY
-	nJrGbYfmAlE32uHstBQ8DhoAukwzsz6QOTP7tWUs03KfmMF4RlAKS/G3Um1PNkwO
-	n1dVeg==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngx6n0s0-1
+	H5di3KlveVHm6BrD/SufSdNj+xasAKw9ZRL0idQpY5Q=; b=TQELsQSqFFiN+h3c
+	F107KH0idyoYat09SAAB7GE1J4kgD+c8oFasZkNxg/OFPtruiuI2/kLF33jIUyiY
+	uNb/hb4kdwvfhwxCXCKG0adGRQCTUFQiSV6iLmZBVxcJZV6IiJa4MlcHtFe/8aQB
+	zP7rJ70EmHTmOMLXrAuECppQAQf1ZA/2A9peNmcOwE3/40YuRqVW/hCpEZ0ZQDYa
+	qNIvQk2bK3GJXJ+lzcx4q0pv5zvl4FPLIfl3RRuUrytJO/mWLZQ5RdUqxz4bzb3N
+	MNrySFpfzIrajw4QQxQ6ed9jFme4XKeHWZR8tdhfTM2zWxXBgJV7C+wU6xZ7pwVZ
+	V5wI7Q==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpxg6r1e7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:15:23 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f55dc6138cso23232325ad.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 22:15:23 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:15:29 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f5319947d3so59872445ad.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 22:15:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797833722; x=1798438522; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797833729; x=1798438529; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FA8c6bcxRW5IW0XSWLOMI+GMQ/cJmbLTIXn7e25TlpM=;
-        b=jBK+QH6ycSP0O2N1FdMn5VlXNk8GjsMkDQuROxKWbdbyvs0F8+mZCdXyP7x3zHfWrK
-         60qHUCW5x9xb0fayW0BD/fjCbtZlLGRir7tqHBKb78GjRcBHmrXAzVgMf4Am0SMtfJbC
-         QXW9oLz2WDeM+xFmGbD9DpbJu1XSVCyPVom7jxqTkIVlsCw2HVpwdNHRYwNESN0IZPfx
-         ok/53BjV80AAJUZy0gw8FIfHC4kguuQsOjtk5AEbHdnrFgxsexmQySk5hFrHq9OIz1ZJ
-         IvLrdR5cvofVtsz++fE74AN1jgmjWCf/mXPJeL708PzbwIckAcVGlM69t8vSpI3sSqvC
-         zSOQ==
+        bh=H5di3KlveVHm6BrD/SufSdNj+xasAKw9ZRL0idQpY5Q=;
+        b=jy5ZNub9o42VZhuxI39YwfGO8NLFLJlP6rKQ5ecTuCnupYZU53erTyTqxjyftIMuhU
+         X4Go4HrDiCnf1A8cG0PA5MasQAxmF9x3h1Y5r4smifAhmQOXsPql3KN2QPsX0pDAWUkG
+         QHoYO4rwfqc4AIKA5lLTcAsnpwmE+skKlMXeK8LInbPyaMqDTytY8buk+Sm3HLEqHSvX
+         IMTyqxg++StNmD7Ff515i0urlBI3DQLJTUPayTVprMbTfG9Rme93Ndb1+JfOYCeZ+cIf
+         7RiU376ACzzHIqAwAFKq0KHcVYuA8kJ/7sgcmY8P+FKbYh+d58wisesvHvdBNktEsXuc
+         gHWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797833722; x=1798438522;
+        d=1e100.net; s=20260707; t=1797833729; x=1798438529;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FA8c6bcxRW5IW0XSWLOMI+GMQ/cJmbLTIXn7e25TlpM=;
-        b=hV6xV3aqC3Ev0XK/0CPm90dxyOLsdL6Jmyn4vXlMikmm//RlqKkf4JiVtvk9Ms4qlz
-         qaDDpDvwuaNSGk9MF8ayPfICKXMNuzr0mooEDNyAYRc+0aQyC7RRzEsq9lSIQOx6OWa8
-         6NcvhWvHJQXmlpsad2IkyqSCCIcgU1rheST7Z9JgY6MjwB9VFQ4sSoIe8/896NsORGkN
-         sSEa16maaSSJlnltbMkLuDodJ3lCg3axy/c25rFPWUDbpns9DORGLRgavxjLl5AQenGb
-         4dQMYmusjIEzBgfVvXjcMtkArnH4PyD7tMsJ0GwAYZ6bGVGHY2SqtiMGnYUd/93SqavB
-         6j8A==
-X-Forwarded-Encrypted: i=1; AL+hErEWXOa9PkKW7Q54x6ABL+rQ9B1+X6Cn/JTS01gPyXEj2MwWMB+te2xGVRC/A3OxSP/xNEzpJORaH7kNIhzK@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5g2ariZyoiaz5zPjBt93AxFMr1LG7bCvyWR2RMRF0bey5ajFX
-	KyKIox4jW5Awt8VFzED3GCA1nULIo5KvhXelNyapJkIxnPcOENYWd4dYidNNK4puwrmXcnokMrT
-	tE4L4w7zC8XEga22b0Aq6ATFOgand/DgcbwwNlqIuZAqUdnWgjkVb5e5uQVlPlkrzOhs46D0776
-	qH
-X-Gm-Gg: AZFdTZc3uPvlqDtEmySZ5cPVQjsbNo8GjfE41UaIldOk5FHVUim8cCeyYbVvoQtpPDG
-	0GjeeV0vr5bCs/q6n9c8k13bZQu5euGIReVdGWZEeo72xssmaxvHp93DyL7Gx9XO9sAA1vIy46+
-	qp6wk1rHiVIOmmii60ydCbt5/p2eE0rOmGukKk8nK46Tq5mbAW3STbKoXg/paxaW4IrdB4kLE+1
-	tx/NYxfgDaY/7O9IOFMuN+49CoyQw+NIZ90DSiYQeH7Spm1hW5W4lAS5c6sBckpyduF02A71rZ4
-	dvswKteUNL/McmB7Dw7lQhX4Le8DSHXmiEgGr05zMcexPpj0BFJH79A6YVUMjCvSzUun68zH5BV
-	jVyVQgwVeDDQ6ClONne3qzshYAcww0V3TZ5GNUKMy19hYe5UopU1AkS7ryZIN4FgcqtUv1zmXj4
-	30hcwkCQpD
-X-Received: by 2002:a17:903:2cf:b0:2f1:3c0f:bafc with SMTP id d9443c01a7336-2f58089195cmr41054445ad.18.1797833722148;
-        Sun, 20 Dec 2026 22:15:22 -0800 (PST)
-X-Received: by 2002:a17:903:2cf:b0:2f1:3c0f:bafc with SMTP id d9443c01a7336-2f58089195cmr41054115ad.18.1797833721597;
-        Sun, 20 Dec 2026 22:15:21 -0800 (PST)
+        bh=H5di3KlveVHm6BrD/SufSdNj+xasAKw9ZRL0idQpY5Q=;
+        b=MOx0HFBtm7snaj2yqs0KX1UA0ZJLffRaUFp71v53G0B9Sl8c//pLkDqHDcfl+R1LGC
+         pXhs1U/QZ98BWYUcvxGnnF0nq2uwyxZv6g3nuD3iERsUtQkrUfMLUDhLOokGWASYk1lD
+         Y0hM2hOo1MUB52f0nuFc0pWD5QFXxzyd3EJcq81f+8ho9aFywI6aKM8pkdmevs8rQrhi
+         mB6HOd4xsJw8NJf/Tw1c72SLFqQqnsdPEJzFRUBrKzJVL/onQA66kNtJQtNWytUSV2ME
+         V6yfEJU2OpMYbNSNE75t10NCVTliKmz4/Agwrbvmk7phLa7elopAC9S4zSY0Brujunwa
+         Vdvg==
+X-Forwarded-Encrypted: i=1; AL+hErFAuYYrw4f0xzmh54CPMt395BSAR8rvCie4zi1IkAqkgwMikDnpd9p6RkZ2E9V4H6TaKAwHU8SfSr2Lf2OL@vger.kernel.org
+X-Gm-Message-State: AB4q+uEn5GASkT70+fQChiOEoWjKXr26c+4+o78nmM2/kajkYwllYFci
+	rMLJ3QdLghC3QgmN32V66WF893AgbIbbxwzA8MuUUbv+/gPWR8bRQy6OFHMQEguCDMiOx82VhDy
+	zjjhfVXkzTigm+VXenq7mCuioAsvlR/R7k7aTX0J/asboeqHbrw0nU4wmainDchPCbx+qCZHA0T
+	ob
+X-Gm-Gg: AZFdTZfvTiDmXKmQB5rJa0OUkRi1xsvhZ2U1gOpNmyZi3W2kXmLpL8G/E192mEPlJWT
+	AYMGyShWgC63a28UonrgFsi/XSIgid1EflOjPyesOhQdrMjq35BolyCADkbZ83zaqU7JwCAt6mu
+	3ScOREDTWsoBiNC0MZvWf6G4M7hruQbDM1v9ce0YdUHVeTSv6cZ+4ctFxygCEXV/EVHaxbCMp8v
+	7BC+my1WVV6+2HkdDzYdyna/s6bNBeWvNMeMCh9K1DBPdwsn+uJTEy01OaIpZxDyzRHY1FqguqO
+	bhK5oXctaPffPc6f1iWT315uCmTf6DG7OyKsQx8AUaRVqp1xEsPtPl5R8zmK7kp1LS61+hahFbL
+	0JNXPJPcPGD5vpl76qfnmUqQYhNj0ur/9AY8Ht6gm8RD6hGt+8bZmLLvupO9/+L4q8/XU0rtiH6
+	0cGTUWkWl9
+X-Received: by 2002:a17:903:1207:b0:2e7:4a2f:68e6 with SMTP id d9443c01a7336-2f58cff95c5mr55005165ad.39.1797833728733;
+        Sun, 20 Dec 2026 22:15:28 -0800 (PST)
+X-Received: by 2002:a17:903:1207:b0:2e7:4a2f:68e6 with SMTP id d9443c01a7336-2f58cff95c5mr55004665ad.39.1797833728057;
+        Sun, 20 Dec 2026 22:15:28 -0800 (PST)
 Received: from hu-tdas-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm37243755ad.19.2026.12.20.22.15.15
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm37243755ad.19.2026.12.20.22.15.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:15:21 -0800 (PST)
+        Sun, 20 Dec 2026 22:15:27 -0800 (PST)
 From: Taniya Das <taniya.das@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 11:45:00 +0530
-Subject: [PATCH v4 02/14] dt-bindings: clock: qcom: Add PDM XO4 divider
- clock IDs
+Date: Mon, 21 Dec 2026 11:45:01 +0530
+Subject: [PATCH v4 03/14] clk: qcom: Add a driver for PDM GP_MN fractional
+ clock divider
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-b4-pdm_clk_gp_mnd_v2-v4-2-48b583f54dd6@oss.qualcomm.com>
+Message-Id: <20261221-b4-pdm_clk_gp_mnd_v2-v4-3-48b583f54dd6@oss.qualcomm.com>
 References: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
 In-Reply-To: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -138,178 +138,418 @@ Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-gpio@vger.kernel.org, netdev@vger.kernel.org,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+        Taniya Das <taniya.das@oss.qualcomm.com>
 X-Mailer: b4 0.15-dev-aa3f6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX9H2ItBpdvFGX
- KrnIxuCl0ymawPz556tj6ZVbM4qrbtiiInmh4OfM6r7wrQwg4KqbU66RNXyF2u69tSXAxORw3By
- rgX2v605qvjvpv1HtN3ncds3b1oDDr8NJ0kGkjuLZpdBnt8yk4K3Ioly3u/vR/B7+h7ZMT+IhPB
- kL1MwhdpWJ3co8v4K9XmQBHhtzMdAl80bKrW6/rbdOE16oVSv/F8/YMTKzbeLNZJL0CuDfBOOKi
- d3h3LfjejEAUWIMrNgxf0oVkRMiDBYrOo6AJ58WNtv4/jPo5HZffZC4Dj3UpD+zMrH/DVJD1AKk
- ve6zNWDdEfIzRDGZJucmoHGo/wA7pOozePBgUpkwm0gwfafcBlVlx2LuHQjcjD8EEjTiPC7XWjb
- DAyByVWoL2pcXfJC/TopYswcfZ5O3DuCdagg/h0eNbBi0+9TH45m7L/7Wc9U9C+cQaW3EH1CTia
- ZR3bl90Nq5nEZMfmq5w==
-X-Authority-Analysis: v=2.4 cv=Crcq4X4D c=1 sm=1 tr=0 ts=6b28c3fb cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX8pQVEDay0Qfs
+ TGX0RolJoIFBS6thKEjhcTuwqMCvEB7zxcq0S963eJz6c/3LhhfSAAB4AWhGO2F/JHlUSjvL0Ld
+ kDbd5ZO4NWGeTbDvfdW/0ZfrpR9FdQY=
+X-Authority-Analysis: v=2.4 cv=Ev5HPicA c=1 sm=1 tr=0 ts=6b28c401 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=thhEltCaV4iCnVXgZfcA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-GUID: jgYSWOG6ajRCCgLcgoSyjkSQEYzlJnY6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfXxe51jtSNhPeb
- ksjfCiHMQrAG5c0oZV6Uw+9FFpBt/nRQoilUt0gaBuZ7Wq7A9WWBOck0hFdd135POzp2+3YOQCe
- J0EBfdasLHdc1sE5ShM9OyRWiSnzBnM=
-X-Proofpoint-ORIG-GUID: jgYSWOG6ajRCCgLcgoSyjkSQEYzlJnY6
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=knmouaU1qqhetKb48BEA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-ORIG-GUID: _rek5w0HD8Aic-JHUSncw-9ihvu1Shae
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX8MiQC23t48Vf
+ q6U1lhozfpUKy48X9TIU9yqJB5wjjC7u221IF4x9jsQXrauR6Q55KW+aALP5cTLaRsjTJxU6C18
+ rQhoiG46dkxZp/NQbHgpXF6yvqNgTKPAl2Z9RiaGOd0ryOoattCeHLyae7gmFGnbt0eD4S32PD9
+ NV5k8KYMbJVENKIJBSJojYkHMMO8HdAmyStfKtPQ0QgSxj04geIZchNbkyAYLItR/fw5IxFgLK2
+ WllbECAFGkRGN0vieHuGTuj/Cfk5mDTD4qFYbRa8Z6dEM3+kX4luM6HLYPmZ2hH0xDetRd27BJI
+ E3SqX8Q5vPEqwWmdD5MONxSqBS7pCGX2BaCKUdDP71awmeQITaPWYF3sfNKbrrNrWd8QoG0dprh
+ FMhlalo7qXDQcTJtdM8OD080XeJANs5AT3XWyr8sRto0OHItSiKXTlhlV12XvEZV6WI0x3n0PVA
+ vFVUkEnr+JEBIJ6kc8Q==
+X-Proofpoint-GUID: _rek5w0HD8Aic-JHUSncw-9ihvu1Shae
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0
- lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
+ adultscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210017
 
-Add clock IDs for the PDM XO4 divider sources on QCS615, QCS8300,
-SA8775P, SC7280, SM8750, Glymur, Hawi, Kaanapali, Hamoa and Shikra.
-The corresponding GCC drivers use these IDs to register the divider
-clocks.
+The PDM (Pulse Density Modulation) hardware block on Qualcomm SoCs
+contains a GP_MN clock divider that produces a fractional output
+frequency from a fixed input clock (typically TCXO4):
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+  Fout = Fin * (M / N)
+
+The hardware encodes the period in the NDIV register as the 1's
+complement of (N - M), and controls the duty cycle via a separate
+DUTY register that counts the number of low-phase native clock
+cycles over the period N.
+
+Add a standalone platform driver for this block that uses
+rational_best_approximation() to find the closest M/N pair within
+the 9-bit M and 13-bit N hardware limits. Reject ratios which cannot
+support a valid duty cycle, and program the MDIV, NDIV, and DUTY
+registers via regmap. Implement determine_rate, set_rate,
+recalc_rate, get_duty_cycle, and set_duty_cycle operations. The PDM
+AHB bus clock is gated around every register access. Configure the
+PDM XO4 parent rate through assigned-clock-rates in DT.
+
 Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
 ---
- include/dt-bindings/clock/qcom,gcc-sc7280.h    | 1 +
- include/dt-bindings/clock/qcom,glymur-gcc.h    | 1 +
- include/dt-bindings/clock/qcom,hawi-gcc.h      | 1 +
- include/dt-bindings/clock/qcom,kaanapali-gcc.h | 1 +
- include/dt-bindings/clock/qcom,qcs615-gcc.h    | 2 ++
- include/dt-bindings/clock/qcom,qcs8300-gcc.h   | 1 +
- include/dt-bindings/clock/qcom,sa8775p-gcc.h   | 1 +
- include/dt-bindings/clock/qcom,shikra-gcc.h    | 1 +
- include/dt-bindings/clock/qcom,sm8750-gcc.h    | 1 +
- include/dt-bindings/clock/qcom,x1e80100-gcc.h  | 1 +
- 10 files changed, 11 insertions(+)
+ drivers/clk/qcom/Kconfig      |  16 +++
+ drivers/clk/qcom/Makefile     |   1 +
+ drivers/clk/qcom/clk-gp-mnd.c | 312 ++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 329 insertions(+)
 
-diff --git a/include/dt-bindings/clock/qcom,gcc-sc7280.h b/include/dt-bindings/clock/qcom,gcc-sc7280.h
-index 3d5724b79bff18a858bdbb5c1654c5174e8cb23b..68dfd6616ce4b1c1e41f11603be639685301129f 100644
---- a/include/dt-bindings/clock/qcom,gcc-sc7280.h
-+++ b/include/dt-bindings/clock/qcom,gcc-sc7280.h
-@@ -192,6 +192,7 @@
- #define GCC_WPSS_RSCP_CLK				182
- #define GCC_EDP_CLKREF_EN				183
- #define GCC_SEC_CTRL_CLK_SRC				184
-+#define GCC_PDM_XO4_DIV_CLK_SRC				185
- 
- /* GCC power domains */
- #define GCC_PCIE_0_GDSC					0
-diff --git a/include/dt-bindings/clock/qcom,glymur-gcc.h b/include/dt-bindings/clock/qcom,glymur-gcc.h
-index 79ab3e35342375f418c8ff9d3c4a7f84f0db97a2..be6572aa71d383fe5f5c3a94aae32d884fc7e356 100644
---- a/include/dt-bindings/clock/qcom,glymur-gcc.h
-+++ b/include/dt-bindings/clock/qcom,glymur-gcc.h
-@@ -451,6 +451,7 @@
- #define GCC_VIDEO_AXI0C_CLK					441
- #define GCC_VIDEO_AXI1_CLK					442
- #define GCC_VIDEO_XO_CLK					443
-+#define GCC_PDM_XO4_DIV_CLK_SRC					444
- 
- /* GCC power domains */
- #define GCC_PCIE_0_TUNNEL_GDSC					0
-diff --git a/include/dt-bindings/clock/qcom,hawi-gcc.h b/include/dt-bindings/clock/qcom,hawi-gcc.h
-index 6cd7fa0884f535efce90b60997662ca90cfb9b7e..e98032596bd62968ac47b3663682982f251c8835 100644
---- a/include/dt-bindings/clock/qcom,hawi-gcc.h
-+++ b/include/dt-bindings/clock/qcom,hawi-gcc.h
-@@ -195,6 +195,7 @@
- #define GCC_VIDEO_AXI0_CLK					185
- #define GCC_VIDEO_AXI0C_CLK					186
- #define GCC_VIDEO_XO_CLK					187
-+#define GCC_PDM_XO4_DIV_CLK_SRC					188
- 
- /* GCC power domains */
- #define GCC_PCIE_0_GDSC						0
-diff --git a/include/dt-bindings/clock/qcom,kaanapali-gcc.h b/include/dt-bindings/clock/qcom,kaanapali-gcc.h
-index 890e48709f09f7b5ff898ffc05264dc80385763b..1b52b83eeb5a7577aad749a6fd66cc9e14c9fd90 100644
---- a/include/dt-bindings/clock/qcom,kaanapali-gcc.h
-+++ b/include/dt-bindings/clock/qcom,kaanapali-gcc.h
-@@ -190,6 +190,7 @@
- #define GCC_QMIP_VIDEO_CVP_AHB_CLK				180
- #define GCC_QMIP_VIDEO_V_CPU_AHB_CLK				181
- #define GCC_DISP_AHB_CLK					182
-+#define GCC_PDM_XO4_DIV_CLK_SRC					183
- 
- /* GCC power domains */
- #define GCC_PCIE_0_GDSC						0
-diff --git a/include/dt-bindings/clock/qcom,qcs615-gcc.h b/include/dt-bindings/clock/qcom,qcs615-gcc.h
-index 9704091636b87108a2a8c5ccc4a6b293829d8272..cddf21466a96a2990f1aaaf7c655fa6a4369ccbd 100644
---- a/include/dt-bindings/clock/qcom,qcs615-gcc.h
-+++ b/include/dt-bindings/clock/qcom,qcs615-gcc.h
-@@ -175,6 +175,8 @@
- #define GCC_UFS_PHY_PHY_AUX_HW_CTL_CLK				165
- #define GCC_UFS_PHY_UNIPRO_CORE_HW_CTL_CLK			166
- 
-+#define GCC_PDM_XO4_DIV_CLK_SRC					167
+diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
+index 677e0edccda2ba7b1b9f71cb9387152bf3a71ea3..6fd5e165f22a9f028b23883ed252ad6109cd2e18 100644
+--- a/drivers/clk/qcom/Kconfig
++++ b/drivers/clk/qcom/Kconfig
+@@ -2279,4 +2279,20 @@ config SM_VIDEOCC_8450
+ 	  SM8450 or SM8475 devices.
+ 	  Say Y if you want to support video devices and functionality such as
+ 	  video encode/decode.
 +
- /* GCC Resets */
- #define GCC_EMAC_BCR                                            0
- #define GCC_QUSB2PHY_PRIM_BCR                                   1
-diff --git a/include/dt-bindings/clock/qcom,qcs8300-gcc.h b/include/dt-bindings/clock/qcom,qcs8300-gcc.h
-index 3c674c7baaba91815b13450e647b41053bd7330d..cee26f50092044f4a0b4cead6f669f0ccf7343c0 100644
---- a/include/dt-bindings/clock/qcom,qcs8300-gcc.h
-+++ b/include/dt-bindings/clock/qcom,qcs8300-gcc.h
-@@ -196,6 +196,7 @@
- #define GCC_TSCSS_CNTR_CLK_SRC					186
- #define GCC_TSCSS_ETU_CLK					187
- #define GCC_TSCSS_GLOBAL_CNTR_CLK				188
-+#define GCC_PDM_XO4_DIV_CLK_SRC				189
- 
- /* GCC power domains */
- #define GCC_EMAC0_GDSC						0
-diff --git a/include/dt-bindings/clock/qcom,sa8775p-gcc.h b/include/dt-bindings/clock/qcom,sa8775p-gcc.h
-index 01f54234963d6a531926103f8658307d4e0662f2..e101c9b565d650495e63f5f97b3458375d0e85ec 100644
---- a/include/dt-bindings/clock/qcom,sa8775p-gcc.h
-+++ b/include/dt-bindings/clock/qcom,sa8775p-gcc.h
-@@ -257,6 +257,7 @@
- #define GCC_UFS_PHY_ICE_CORE_HW_CTL_CLK			246
- #define GCC_UFS_PHY_PHY_AUX_HW_CTL_CLK			247
- #define GCC_UFS_PHY_UNIPRO_CORE_HW_CTL_CLK		248
-+#define GCC_PDM_XO4_DIV_CLK_SRC				249
- 
- /* GCC resets */
- #define GCC_CAMERA_BCR					0
-diff --git a/include/dt-bindings/clock/qcom,shikra-gcc.h b/include/dt-bindings/clock/qcom,shikra-gcc.h
-index b86f122e7a9ba0d10c84aac954626eb9caaf0788..be04ac3099e22e240430db3703733f39664cd8ad 100644
---- a/include/dt-bindings/clock/qcom,shikra-gcc.h
-+++ b/include/dt-bindings/clock/qcom,shikra-gcc.h
-@@ -223,6 +223,7 @@
- #define GCC_VIDEO_VENUS_CTL_CLK					213
- #define GCC_VIDEO_XO_CLK					214
- #define GCC_PWM0_XO512_CLK_SRC					215
-+#define GCC_PDM_XO4_DIV_CLK_SRC					216
- 
- /* GCC power domains */
- #define GCC_CAMSS_TOP_GDSC					0
-diff --git a/include/dt-bindings/clock/qcom,sm8750-gcc.h b/include/dt-bindings/clock/qcom,sm8750-gcc.h
-index e234595d7f42d60291d60d7dcae6c6c8cb9b9925..cb2f40a704cf82d668577836b2a8d5756c1e7642 100644
---- a/include/dt-bindings/clock/qcom,sm8750-gcc.h
-+++ b/include/dt-bindings/clock/qcom,sm8750-gcc.h
-@@ -178,6 +178,7 @@
- #define GCC_VIDEO_AXI0_CLK					168
- #define GCC_VIDEO_AXI1_CLK					169
- #define GCC_VIDEO_XO_CLK					170
-+#define GCC_PDM_XO4_DIV_CLK_SRC					171
- 
- /* GCC power domains */
- #define GCC_PCIE_0_GDSC						0
-diff --git a/include/dt-bindings/clock/qcom,x1e80100-gcc.h b/include/dt-bindings/clock/qcom,x1e80100-gcc.h
-index d905804e64654dc8d01ab20eb1106cebf6e54b0e..015fbf083429b32a1a408d9c42bbbde6f436415b 100644
---- a/include/dt-bindings/clock/qcom,x1e80100-gcc.h
-+++ b/include/dt-bindings/clock/qcom,x1e80100-gcc.h
-@@ -390,6 +390,7 @@
- #define GCC_UFS_PHY_RX_SYMBOL_0_CLK_SRC				380
- #define GCC_UFS_PHY_RX_SYMBOL_1_CLK_SRC				381
- #define GCC_UFS_PHY_TX_SYMBOL_0_CLK_SRC				382
-+#define GCC_PDM_XO4_DIV_CLK_SRC					383
- 
- /* GCC power domains */
- #define GCC_PCIE_0_TUNNEL_GDSC					0
++config QCOM_CLK_GP_MND
++	tristate "Qualcomm PDM GP_MN clock divider"
++	depends on ARM64 || COMPILE_TEST
++	depends on PM_CLK
++	help
++	  Support for the Qualcomm PDM GP_MN clock divider found in PDM
++	  (Pulse Density Modulation) hardware blocks.
++	  Given an input clock of frequency Fin (TCXO4), the output
++	  frequency is Fout = Fin * (M / N).  For every N input cycles
++	  the divider produces M output cycles.  D controls the duty
++	  cycle: it is the number of native clock cycles in which the
++	  GP_MN output is low, counted over 8192 native clock cycles.
++
++	  Say Y or M if you want to support GP_MN-based frequency and
++	  duty-cycle configuration on Qualcomm SoCs.
+ endif
+diff --git a/drivers/clk/qcom/Makefile b/drivers/clk/qcom/Makefile
+index c20a9817974b2e32fbbb37a7c99ce69b71fc965d..48019a4a6c3543df037e433bba503885a15afae8 100644
+--- a/drivers/clk/qcom/Makefile
++++ b/drivers/clk/qcom/Makefile
+@@ -238,6 +238,7 @@ obj-$(CONFIG_SM_VIDEOCC_8550) += videocc-sm8550.o
+ obj-$(CONFIG_SM_VIDEOCC_8750) += videocc-sm8750.o
+ obj-$(CONFIG_SM_VIDEOCC_MILOS) += videocc-milos.o
+ obj-$(CONFIG_SPMI_PMIC_CLKDIV) += clk-spmi-pmic-div.o
++obj-$(CONFIG_QCOM_CLK_GP_MND) += clk-gp-mnd.o
+ obj-$(CONFIG_KPSS_XCC) += kpss-xcc.o
+ obj-$(CONFIG_QCOM_HFPLL) += hfpll.o
+ obj-$(CONFIG_KRAITCC) += krait-cc.o
+diff --git a/drivers/clk/qcom/clk-gp-mnd.c b/drivers/clk/qcom/clk-gp-mnd.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b12b20348f22c56db8721cec6268f3e151520a8
+--- /dev/null
++++ b/drivers/clk/qcom/clk-gp-mnd.c
+@@ -0,0 +1,312 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#include <linux/bitfield.h>
++#include <linux/clk-provider.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/pm_clock.h>
++#include <linux/pm_runtime.h>
++#include <linux/rational.h>
++#include <linux/regmap.h>
++
++/*
++ * PDM GP_MND clock divider register offsets.
++ *
++ * The hardware computes:
++ *   Fout = Fin * (M / N)
++ *
++ * with duty cycle controlled by D, where M < D < (N - M).
++ *
++ * Register encoding:
++ *   MDIV  = M
++ *   NDIV  = ~(N - M)  [1's complement of (N - M), masked to N_REG_WIDTH bits]
++ *   DUTY  = D
++ */
++#define GP_MND_MDIV_REG		0x0
++#define GP_MND_NDIV_REG		0x4
++#define GP_MND_DUTY_REG		0x8
++
++#define GP_MND_MDIV_MASK		GENMASK(8, 0)
++#define GP_MND_NDIV_MASK		GENMASK(12, 0)
++#define GP_MND_DUTY_MASK		GENMASK(12, 0)
++
++/**
++ * struct clk_gp_mnd - GP_MND fractional clock divider
++ * @dev:		device for runtime PM
++ * @regmap:		register map for the PDM block
++ * @hw:			handle between common and hardware-specific interfaces
++ * @m_val:		M value (numerator)
++ * @n_val:		N value (period)
++ */
++struct clk_gp_mnd {
++	struct device		*dev;
++	struct regmap		*regmap;
++	struct clk_hw		hw;
++	unsigned int		m_val;
++	unsigned int		n_val;
++};
++
++#define to_clk_gp_mnd(_hw) container_of(_hw, struct clk_gp_mnd, hw)
++
++static int gp_mnd_clk_determine_rate(struct clk_hw *hw,
++				     struct clk_rate_request *req)
++{
++	unsigned long m = 0, n = 0;
++
++	/* DT configures the PDM XO4 rate; only adjust the M/N ratio. */
++	rational_best_approximation(req->rate, req->best_parent_rate,
++				    FIELD_MAX(GP_MND_MDIV_MASK),
++				    FIELD_MAX(GP_MND_NDIV_MASK),
++				    &m, &n);
++	if (!m || !n)
++		return -EINVAL;
++
++	if (n <= 2 * m + 1)
++		return -EINVAL;
++
++	req->rate = DIV_ROUND_CLOSEST_ULL((u64)req->best_parent_rate * m, n);
++
++	return 0;
++}
++
++static int gp_mnd_clk_set_rate(struct clk_hw *hw, unsigned long rate,
++			       unsigned long parent_rate)
++{
++	struct clk_gp_mnd *gp = to_clk_gp_mnd(hw);
++	unsigned long m = 0, n = 0;
++	unsigned int d_val, n_val;
++	int ret;
++
++	rational_best_approximation(rate, parent_rate,
++				    FIELD_MAX(GP_MND_MDIV_MASK),
++				    FIELD_MAX(GP_MND_NDIV_MASK),
++				    &m, &n);
++	if (!m || !n)
++		return -EINVAL;
++
++	if (n <= 2 * m + 1)
++		return -EINVAL;
++
++	PM_RUNTIME_ACQUIRE_IF_ENABLED(gp->dev, pm);
++	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (ret)
++		return ret;
++
++	ret = regmap_write(gp->regmap, GP_MND_MDIV_REG,
++			   FIELD_PREP(GP_MND_MDIV_MASK, m));
++	if (ret)
++		return ret;
++
++	/* N divider holds the 1's complement of (N - M). */
++	n_val = FIELD_PREP(GP_MND_NDIV_MASK, ~(n - m));
++	ret = regmap_write(gp->regmap, GP_MND_NDIV_REG, n_val);
++	if (ret)
++		return ret;
++
++	/* Program the closest-to-50% duty cycle. */
++	d_val = n / 2;
++	ret = regmap_write(gp->regmap, GP_MND_DUTY_REG,
++			   FIELD_PREP(GP_MND_DUTY_MASK, d_val));
++	if (ret)
++		return ret;
++
++	gp->m_val = m;
++	gp->n_val = n;
++
++	return 0;
++}
++
++static unsigned long gp_mnd_clk_recalc_rate(struct clk_hw *hw,
++					    unsigned long parent_rate)
++{
++	struct clk_gp_mnd *gp = to_clk_gp_mnd(hw);
++	unsigned int m_val, n_val;
++	int ret;
++
++	PM_RUNTIME_ACQUIRE_IF_ENABLED(gp->dev, pm);
++	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (ret)
++		return 0;
++
++	ret = regmap_read(gp->regmap, GP_MND_MDIV_REG, &m_val);
++	if (ret)
++		return 0;
++
++	m_val = FIELD_GET(GP_MND_MDIV_MASK, m_val);
++
++	ret = regmap_read(gp->regmap, GP_MND_NDIV_REG, &n_val);
++	if (ret)
++		return 0;
++
++	/* Reverse the 1's complement encoding: N = ~NDIV_REG + M */
++	n_val = (~FIELD_GET(GP_MND_NDIV_MASK, n_val) &
++		 FIELD_MAX(GP_MND_NDIV_MASK)) + m_val;
++
++	/*
++	 * At power-on the divider registers read back as zero (M = 0), which
++	 * the 1's complement encoding would turn into a bogus N = 8191. Treat
++	 * an unconfigured divider as rate 0 and leave the cached M/N cleared so
++	 * the 50% duty-cycle default path in get_duty_cycle() stays valid.
++	 */
++	if (!m_val || !n_val) {
++		gp->m_val = 0;
++		gp->n_val = 0;
++		return 0;
++	}
++
++	gp->m_val = m_val;
++	gp->n_val = n_val;
++
++	return DIV_ROUND_CLOSEST_ULL((u64)parent_rate * m_val, n_val);
++}
++
++static int gp_mnd_clk_get_duty_cycle(struct clk_hw *hw, struct clk_duty *duty)
++{
++	struct clk_gp_mnd *gp = to_clk_gp_mnd(hw);
++	unsigned int d_val;
++	int ret;
++
++	if (!gp->n_val) {
++		duty->num = 1;
++		duty->den = 2;
++		return 0;
++	}
++
++	PM_RUNTIME_ACQUIRE_IF_ENABLED(gp->dev, pm);
++	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(gp->regmap, GP_MND_DUTY_REG, &d_val);
++	if (ret)
++		return ret;
++
++	d_val = FIELD_GET(GP_MND_DUTY_MASK, d_val);
++	if (d_val >= gp->n_val)
++		return -EINVAL;
++
++	/* DUTY stores the low-phase count; report the high-phase duty cycle. */
++	duty->num = gp->n_val - d_val;
++	duty->den = gp->n_val;
++
++	return 0;
++}
++
++static int gp_mnd_clk_set_duty_cycle(struct clk_hw *hw, struct clk_duty *duty)
++{
++	struct clk_gp_mnd *gp = to_clk_gp_mnd(hw);
++	unsigned int d_val;
++	int ret;
++
++	if (!gp->n_val || !gp->m_val || !duty->den || duty->num > duty->den)
++		return -EINVAL;
++
++	/* D = (1 - duty) * N, giving the low-phase count */
++	d_val = DIV_ROUND_UP_ULL((u64)(duty->den - duty->num) * gp->n_val, duty->den);
++
++	/* Hardware constraint: M < D < (N - M) */
++	if (d_val <= gp->m_val || d_val >= (gp->n_val - gp->m_val))
++		return -EINVAL;
++
++	PM_RUNTIME_ACQUIRE_IF_ENABLED(gp->dev, pm);
++	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (ret)
++		return ret;
++
++	return regmap_write(gp->regmap, GP_MND_DUTY_REG,
++			    FIELD_PREP(GP_MND_DUTY_MASK, d_val));
++}
++
++static const struct clk_ops clk_gp_mnd_ops = {
++	.determine_rate	= gp_mnd_clk_determine_rate,
++	.set_rate	= gp_mnd_clk_set_rate,
++	.recalc_rate	= gp_mnd_clk_recalc_rate,
++	.get_duty_cycle	= gp_mnd_clk_get_duty_cycle,
++	.set_duty_cycle	= gp_mnd_clk_set_duty_cycle,
++};
++
++static const struct regmap_config gp_mnd_regmap_config = {
++	.reg_bits	= 32,
++	.reg_stride	= 4,
++	.val_bits	= 32,
++	.fast_io	= true,
++};
++
++static int clk_gp_mnd_probe(struct platform_device *pdev)
++{
++	struct clk_parent_data parent_data = { .index = 0 };
++	struct clk_init_data init = {
++		.ops		= &clk_gp_mnd_ops,
++		.parent_data	= &parent_data,
++		.num_parents	= 1,
++		.flags		= CLK_GET_RATE_NOCACHE,
++	};
++	struct device *dev = &pdev->dev;
++	struct clk_gp_mnd *gp;
++	void __iomem *base;
++	int ret;
++
++	gp = devm_kzalloc(dev, sizeof(*gp), GFP_KERNEL);
++	if (!gp)
++		return -ENOMEM;
++
++	gp->dev = dev;
++
++	ret = devm_pm_runtime_enable(dev);
++	if (ret)
++		return ret;
++
++	ret = devm_pm_clk_create(dev);
++	if (ret)
++		return ret;
++
++	ret = pm_clk_add(dev, "ahb");
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to get ahb clock\n");
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return dev_err_probe(dev, PTR_ERR(base),
++				     "failed to map PDM registers\n");
++
++	gp->regmap = devm_regmap_init_mmio(dev, base, &gp_mnd_regmap_config);
++	if (IS_ERR(gp->regmap))
++		return dev_err_probe(dev, PTR_ERR(gp->regmap),
++				     "failed to init regmap\n");
++
++	init.name = dev_name(dev);
++	gp->hw.init = &init;
++
++	ret = devm_clk_hw_register(dev, &gp->hw);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to register gp_mnd clock\n");
++
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &gp->hw);
++}
++
++static const struct of_device_id clk_gp_mnd_match_table[] = {
++	{ .compatible = "qcom,sc7280-gp-mnd" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, clk_gp_mnd_match_table);
++
++static const struct dev_pm_ops clk_gp_mnd_pm_ops = {
++	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
++};
++
++static struct platform_driver clk_gp_mnd_driver = {
++	.probe  = clk_gp_mnd_probe,
++	.driver = {
++		.name		= "qcom-clk-gp-mnd",
++		.of_match_table	= clk_gp_mnd_match_table,
++		.pm		= pm_ptr(&clk_gp_mnd_pm_ops),
++	},
++};
++module_platform_driver(clk_gp_mnd_driver);
++
++MODULE_DESCRIPTION("Qualcomm PDM GP_MND clock divider driver");
++MODULE_LICENSE("GPL");
 
 -- 
 2.34.1
