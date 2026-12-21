@@ -1,112 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854691;
-	b=iP0doOhT9QzMWanL/n97iVYqkmu2JYvj1xOkLDro+4gkxLCetSWu3wjENlyLJ4Rhyq3x
-	 EJlq9T29a2aMnH+Zq5yKvlg5EN8TW4NudMKYMiuJf5HZPL1EMSV6rxfUMQiSYpO1ZPSiL
-	 qlU8kBUOD0JtJAfnkDiS8K/A4PELg6L6B2oEphcZtO3POLRkRM02B+HV13tQKWZKc9vDw
-	 crOAkXj38xPKGKKgGuMPkNcHqa4EMrBV3wHhbwdPVsf16noK5nNeijrVITLASA8lKXJoo
-	 v4yyOIjFX1d//x9tzhujcEAqSiQODRXhCN0Teo6v1L+Tk4WqYWahjj1ciLZ1Bv1bT9A==
+	t=1797854742;
+	b=xGhrDVr+L4uiQnVQ/B2X2+H4Qhh9GrcS+BMWS/BNbnKiMDQZpah/NtW7FwkucpbvUUHY
+	 Rd0US84ELCAu+yJG+SqS46QF3DH3rXX5pbMK5lpqBK85uJ7CfVYiwij7b61TVlkY8A6Wp
+	 qiyvF0jTLdY13hCwqGZKemPYKxMUUvFnuLEw4c8jZqt4ZerOrjThG3q0kys6dAvofDytg
+	 r6hP7x/3mNKeziLYcx1KjJOyu9r+t6IPEzumD7qBCFXutAgybThnwHaMEDWWBEmpS95NU
+	 lZFaQmiEEmsTb1Nt/hq9/5A24EUPwoEWtWQJlraZ/Jrt/p7EWQX/qXa2mwajz/FBrHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854742;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:X-Google-Original-From:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=w5+Cv5tl4UUvWrc4eucqxZWCfWLlbETceFChwLbUaKM=;
-	b=JEWg6YT/lzkPtZOeay2KOsbSpcSDsmsSOXc+dHCCh5xP5YpTyDWWzwKAB4+HMAKLQgWT
-	 kcOyCw8pt+WZAky3fafO1ZDzSgulf1e8ScTFOW7QX4Y09v/P9hPkhw9XFPVTWjdQCpCZb
-	 eurAO6eHBoRZhes9WV1sqqLl0z1i1kils4YCnbXL5tZu1eKEelRQsOOSPR5PhMYX91kjD
-	 IikN0mklWvaVaKVD3exK+JW4sJHawJViM/0fvaxf9BGfvw7ODiMjBNW34GR0dtO1Q+wGJ
-	 EOPkRxSOxN05f78w/5pNCuSNQTFxI3SjZFJxyylS6jgb6UZ2XRhIDUFoMkZJG/mncSA==
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=kNOhIKqi1Kpt68hIrYfmdFaKIrwaVaHZUw8T5+F3r5o=;
+	b=Cu5fiMJcNf2FJ46qTZqrIcFjnNTN01w7OEPSbO+oezU65y8ZHfNOawFYae5FEW1TMJef
+	 xTa7FWql//4lA5/oZGHDy45nItvk5t2adWlANykN/nFgmkmpkbcTfq8SKw0L93KBEkbcn
+	 6W2NIHPPrNVCjOELQam0TLbsaFp9QPGh/wKADP7qjVlQy+hgXD99Uuu5kLsuLAfMq4emr
+	 i0tx7sJNabXLYzlcOuo6nUp2kjr989+zNVQtN5UncWHQcAt+yFmkGDoimWyW465bPbDKn
+	 FzNGAW54C9eqy+jq8tio0oNcSDFLF5rrFYfCQTfkIJrimPFsrbEqdWApel63Qt6PBWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="h/5lYMP1";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="hZ6q+c2/";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TgBPi7vN;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="QGg/CxM5";
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FA0606A335
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 12:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24FA0606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7644606A332
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 12:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7644606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h/5lYMP1;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hZ6q+c2/
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TgBPi7vN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QGg/CxM5
 Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVD4q1036874
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 12:04:50 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVFdv1036884
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 12:05:41 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	w5+Cv5tl4UUvWrc4eucqxZWCfWLlbETceFChwLbUaKM=; b=h/5lYMP1n+s2O2l9
-	/K+bbG9vdtOfd7QgWZh/Kia9gqJn8dFGTl6n2fKSCjtoiE7zGLJJpyur3AfkUyTK
-	YrX0R9BC6veXAVLV6+imABTCxfe+rouU9mlREz65EOwGHDS/8n0YWAQR1Q8R/JTX
-	IwDxDAH3Vzk0+cpDB32dwrXmHe9ZiEutXprAE/TB3cM0D8WJgHDd+nNUIBjMyqVK
-	AuHLFskFvyNgwiWn4sQTcViQ3aVkB9eJP3J1/YVcrkPg6A5Np884aEZkr6swQsU0
-	pvcIb9J2d9mf1ch/8lmQIk6bvvurm4rgpfYCftXnjXMwpD1xebEQ5WX1HGZSJSSu
-	vrVKdQ==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rh3k0-1
+	kNOhIKqi1Kpt68hIrYfmdFaKIrwaVaHZUw8T5+F3r5o=; b=TgBPi7vN1P3+4i3T
+	u+OQmUiK7oXIoKCGL+r0HstuPRiEWkCEHcv4s1U8nUBaSo8wvNIPAMB9U4gBFPld
+	nRJJSDpwVA0HX7Likq1uLPdgjXmL3X9TasqTZg/Y03IhYLdysdyzwUGFicQ/WBj2
+	RDHb39WiXrLWYgttAieXba0VyfNI6LWWa1ZaFAcv3mQHSeE7CJ7AR7U8g7btX/lv
+	2wC7PvV9Mee2Hzm4v98r+XWpca8jZ7PquxXBgjekjxtaBLgx/Bwb5DtvHxjhpNBg
+	aOyLoH/JaIyvD4EfaQGanNnyDoXYxhfctmDZUA8w/lCFdeh3IuLte0Oogyx/3dUd
+	eEg73g==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rh3pm-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 12:04:50 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso4003330a91.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 04:04:50 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 12:05:40 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f250928625so1200514b3a.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 04:05:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797854689; x=1798459489; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=w5+Cv5tl4UUvWrc4eucqxZWCfWLlbETceFChwLbUaKM=;
-        b=hZ6q+c2/onCWWiOl6qhLWdgPwtx/8DEHsvIde1PsQ1jDoTwENT/4aNS0f1F/UWJoKy
-         dRdVZDxtbp8Wk63CiUwZdJUlyy/kAm7StJyGg48joWZk/aN3sxc5S1RLnEXRT5pOgT3C
-         5EKxmGZave9lfsVJeOyZeAAKkhsA1VN0fdHZHiOc4KZ/s87KVyguJqSGG0GCTwQZF4QK
-         B/S9yqDWdlSo88u8BbBpKLom84VT9XQOuwtJTnOLKBUWtXqpl3EnSNlmbMJxczrmRHGo
-         zTddbTiRvYjAAGdZ2JAmPRS8Aj8/2kJcX3O3N+fesxBaGJLbpEMJ08tdBhi0vE7OGfyF
-         93wA==
+        d=oss.qualcomm.com; s=google; t=1797854740; x=1798459540; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kNOhIKqi1Kpt68hIrYfmdFaKIrwaVaHZUw8T5+F3r5o=;
+        b=QGg/CxM53RFLvnxzyuuuwRQmzTmuRqrYD0SKFInpRBkn0FARKXp2/riBPdy62LOTcN
+         YRfn3YTVQwSoOQKYotXDwOb6dDiBjbANdLyqe/N/gNtKAZnFq0S7J5Dh+LRictZKxyDC
+         duqltDEYURH985ALk7E5hhX1BJQiPq5yIksWggC9a7do1IMtPuqz5qSFoMnxfYk90KhQ
+         F7FB/YBa4t1is/zCRT5m/Lshn1ZjZ6pkNyipiulsp9pPaAO1JUhXwS95sb9iuK3hccDw
+         2t3f141uft4qYAnFWWy4WTEPwwmKsSDJlsLGI26qvWTXxW+39D5ginccM7mhNBpz+0/L
+         Lrtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854689; x=1798459489;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w5+Cv5tl4UUvWrc4eucqxZWCfWLlbETceFChwLbUaKM=;
-        b=fTN5Co+h4HcuG3dkSOpSQJts6w4KV81x/gM18ObgFQvGdeBauA3VO/Gp51/iNkOAwW
-         WQ5+5NY5Fou4wZXJbt2nYOtj1reFKygGZu171biqwBc5V/7qXjLKaGR1GexDgGzqIjRX
-         3HQeU3JoAc2jnPIajfUqG4oA7ZlrBW0d+jUB+5HjAEe/30WGoxjXWMDo5HykfPPbRo25
-         rEXGYYoMMzVwNaAy6HJj479G8eXTtjN0zkxMSjNN9bcFi/kvsZL2PIpXZQFakj3J7srX
-         j/Ozb3Fc1cT4XRJlCj24KUEpbglbYykT7aVxJkTxu7Pg300vcgeHFqFCXGGuoqyBTgxu
-         1k4Q==
-X-Forwarded-Encrypted: i=1; AL+hErE9bAIriTubeph6Dy3M0A2dBGDlki8V9zEdtX+kWdvKo91dbVOWHVvTmCUYzpu72HBCu/Mvd7s4B2pyzDck@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcZPJGPwbDDrVGX1MADe5dlW5g0dyYc5U8VgNNeDFY+evYSmC8
-	z0dxWtmJRi4yix6riotit5k2Bj8aIW+2A1EIrX7wsGuGPLyNWQMm2hu72H87R7wkrKP/UpRAzaY
-	a+KmhOAOtZ9CL2DkFIR9/30oIJJSNk5Hx+4yG5BH9BXqLJuP1cl9FLQcolKEDRllb074M
-X-Gm-Gg: AZFdTZebtJiIxWNB/jhY0vGvdY8qF2gV4R8gJjJajcasLWWwngkfgCnbES2uDcNIEUk
-	N/u3wSpqQ/hj+1UNnaAmo0KxuCzympJrNqpzNqSqHKVulsQf7D7cg9yF99I1CUefyQHCSfxEXeM
-	R5xiDl/vxrNyJbSU7kXUkThBOwo259gqau23yRBFMtVob1lWzP09mTyJQVDXABh5vroEcnqB84l
-	OmnReob+bLngighzBZwQgs6SGRLZ02fOVyg+ByIC5y5vtp2c6BT70kMe8pShDr2WcuEIZ4Pega2
-	MukbDQ4lUriHrrWFT8LdvtCp4eo7r+T2NwllwDjS5fOV2qP0gllfDreK4QFY0wPji6fPcwxQOzt
-	n5nWOM1ZUtLbDdQzmdvkyssLGQ+jw0G3qaalYFJCAej3XjlJbIRXCR7dwxC4iHaw0i8xH8UbFZo
-	HyS4uULrGgY2u2Ri7WYA==
-X-Received: by 2002:a17:90b:5890:b0:3bb:719a:c085 with SMTP id 98e67ed59e1d1-3bb719ac32bmr3153995a91.27.1797854689122;
-        Mon, 21 Dec 2026 04:04:49 -0800 (PST)
-X-Received: by 2002:a17:90b:5890:b0:3bb:719a:c085 with SMTP id 98e67ed59e1d1-3bb719ac32bmr3153967a91.27.1797854688463;
-        Mon, 21 Dec 2026 04:04:48 -0800 (PST)
-Received: from [10.218.42.145] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb719a2b06sm4142923a91.2.2026.12.21.04.04.43
+        d=1e100.net; s=20260707; t=1797854740; x=1798459540;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=kNOhIKqi1Kpt68hIrYfmdFaKIrwaVaHZUw8T5+F3r5o=;
+        b=QKzZfo2Lym2wnMnEyEEmkBzaKiectW1HvEPJ8VRH9K1GMYhI1FfntcHm8rCSLw6Ej0
+         bMDYD0aFh9ajhCH/+cHhX42nJ9yKchO8tH/enWiha0B4cz5wi7wCrZMBPSEZUKgsa6oU
+         IkqsunX2BvbTmq3jSNnh+5CcBFvJHzRT96rhjUDzbvueg5Q8s4h28sQLlv7sHMe/eTe3
+         +2keKm9dOt/Ua/4uk+MKb9r52+xKrY5kf7rreGdBiHyiV4Ydu+AkOo7NQHWxxXB54W8u
+         kANR66TF4hOaf1O+K+R8ZXKsO6rm4axaZCL/hAtU1bYw2ogf6xC/Hk2Rs2MK11BI98AU
+         NNjQ==
+X-Gm-Message-State: AB4q+uHbmcnyUlU3m359fyUA5PnwIK2npyb6UjEbl9WXu8BiT4ZMIOyv
+	A/dC1rv7+sz/6KTRnBQRP+CMvM/IV7OY3DpPpkn3gErvfJNQQUP6iR8+XRXSVV89/KRgOMO4I7w
+	Gr3fvWn/Kcij4VAsvRYChrVaeSpi0C6Phx6v4di686bKaCEVy+UVHSyK4meiv100UBzDl
+X-Gm-Gg: AZFdTZcHKoxurIcQvRFhyGhs1RkNZktU0pG4NNStEaOpmvU5q+q4FKx6JEweK4E7pun
+	bGBRhjNpGtRwVw4vCujhchWoj1S1w90q3f8SL24BgC5ASGGRjagjwLco2r0PZGR/MCHfeYfrrJ3
+	0VkAvqclCzrRpmLzXzK5WmffZN7XW4W8R6iaDmNHcaFrI5vvgXYZKpHcPMnOUjRi1cXOonEh+ZN
+	4Vopb0RscUhcTYAuWhiNQfwhx55ThLeJIGovsau9PWZ34NbGeHlcvAeYkWnc/8Md4fEyTE49M+e
+	m5ZMKQcstwKQUtTnZ0P8Xaehcls/aFsx3bCH8yMitlBrEo2Uaq1Yry2AqqnBkB2L3a3xoiEqWCl
+	c5y63N3OUP9g8YE3uWXwTSQrVDkP1Wp4MoOAmtN1LC0AKyM6nGw9/t9JaTDPl9u7oOnn+be0Kk+
+	cz3YlaixZBu7BsMj5RZA==
+X-Received: by 2002:a05:6a00:4193:b0:8e0:9b97:67d2 with SMTP id d2e1a72fcca58-8f2460e33e7mr5691658b3a.50.1797854740035;
+        Mon, 21 Dec 2026 04:05:40 -0800 (PST)
+X-Received: by 2002:a05:6a00:4193:b0:8e0:9b97:67d2 with SMTP id d2e1a72fcca58-8f2460e33e7mr5691621b3a.50.1797854739525;
+        Mon, 21 Dec 2026 04:05:39 -0800 (PST)
+Received: from [10.204.79.28] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246098690sm5429605b3a.2.2026.12.21.04.05.34
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 04:04:48 -0800 (PST)
-Message-ID: <eebc1834-56ad-42e0-85f6-e15f91a99a84@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 17:34:42 +0530
+        Mon, 21 Dec 2026 04:05:39 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+X-Google-Original-From: Jayant Shekhar <jshekhar.shekhar@oss.qualcomm.com>
+Message-ID: <a768dfee-fcd9-4c67-892b-19c4f73817ad@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 17:35:33 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,46 +116,45 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/4] dt-bindings: connector: Add PCIe M.2 Mechanical
- Key B connector
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-pci@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org
-References: <20261122-pcie6_fix-v2-0-2e0fe615d90b@oss.qualcomm.com>
- <20261122-pcie6_fix-v2-1-2e0fe615d90b@oss.qualcomm.com>
- <CAKTNdwEFSDn4K_15pVK7=ZEWwanHQ284R4=spWWLCB0UspEMow@mail.gmail.com>
+Subject: Re: [PATCH v4 0/6] drm/msm/dpu: rework layer mixer allocation and
+ mode limits
+To: Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov
+ <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Xilin Wu <sophon@radxa.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+References: <20261008-lm_fixes_final-v4-0-fa986071c3c1@oss.qualcomm.com>
+ <396781e8-8115-4524-87a8-ec989330ce4f@oss.qualcomm.com>
 Content-Language: en-US
-From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-In-Reply-To: <CAKTNdwEFSDn4K_15pVK7=ZEWwanHQ284R4=spWWLCB0UspEMow@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <396781e8-8115-4524-87a8-ec989330ce4f@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX9CZYWnLTa5t2
- tkTwPCc4MgyBLThNq/FkI74sfu40hCeP7qhuoR3lXq/RfAZvfTdw/MYbPuc6fBqaf9UUb97wfJQ
- kQCf9ySozZ8lXreuO0EZKkwbaGkKJ4olorOMy+Dq2XDhBjiig64w6gUfEZjj17ZnI8zA1yYTvuz
- aM2Kanl3s32QJqJ2ml0dofkJbz7K/64slWJlPnDqsI89PCV2y/QpZE3dobguD2lSKylZnBtT2lY
- 6xyCe+fxiJApbu0qSAj+XDe+8o3X6M0H9LO4UW+XTNJAPyxgj+pCNB18IwAFS+64EX4bZqbnmg6
- 2badNxAo/QL5vFx9i5qZy3IMKeBH3U4q39OgHQW7hRWcGE++G0c7miknjX8IubuRNwMiqi0sY2K
- n3Ub0cwhEgmK//vkNvsl0nuJu4VXmnU7s51yFXyAe/R6ux65enno2OfUbvPChD/BxRB8h06Ka7t
- Pc0UjdzRlRKwK+7Y/qA==
-X-Proofpoint-GUID: kwWNbFzD558HCIi0C_C4SZJ57qWAXnrj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX5Tl/RJKSY5ic
- JLAjep9Th4uUDevuOrzNm52Rx0YCa6nbXFvgmtL9MwyesDRcL17AwUTQ5K3jLZFmyH0Ing5bUaB
- uMhWLRTn9Ioedwy+wlgBRfCzebuVr10=
-X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b2915e2 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfXxMulf2FmDedc
+ qwp8y9M5om4nlbKk9Jw4cT3K/49Fx3acQ99w64dno4RZPB59kj7kYgiHuvttQluucnNKMQWLn96
+ SjzvZbP5h89fSwwv9bsH+TdXt6rgeleGRCiYG+4GzQ+KPTAWAJcdE7KGS9IrdZKgrY/6+r2FQAc
+ UvD09hl+7r7XpGGFe9NCij5K/lBtz9WcJ4+2edEfg/pIqjAnEc2EKSGQQjvihwLHRZ3BYSmU74p
+ 72AUq7O1OcEHMhIzB3AqRRejcmMDPrf5Wt7Dzjww6gUSN+LxbvjMmw2OddODUNbiyjKPP/6toNR
+ /NwKwk0uZIdAv6HjGGTl0cKQ3yb2Zn3gDkVD41PSDP3FanOB/O5D7dE9GxDPMi/j7+Wjjr8W6tD
+ xgXnoAXcGJ8XgVFkp38Bujv+xsPBYFpPcoAsrOgNYLB0Aw+Jk991Jcx+1rH+Lffj/17EFnJ9YKF
+ BhGF0KeQFL2pAoqxZ7Q==
+X-Proofpoint-GUID: kFTiCb-qCW-54IUkq_dBWjLxshWJD6pW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX6Fhv8jW0PqSh
+ cytDGcA6QM9xuazPt23hqbIENXUGuZy9i0/3PmR30312ADu+mT8ZWaYfyb8m42Cd7XAa4N+NNAx
+ tJqRJjWWW9J0RHH7afgNYbmW76cdMC8=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b291614 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=H0spR9k-d2aOWSVAV3YA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-ORIG-GUID: kwWNbFzD558HCIi0C_C4SZJ57qWAXnrj
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=tZXA9R64PLuooBCueccA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-ORIG-GUID: kFTiCb-qCW-54IUkq_dBWjLxshWJD6pW
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
@@ -167,321 +165,119 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210030
 
 
-
-On 11/23/2026 3:34 PM, Alexey Charkov wrote:
-> Hi Krishna,
+On 11-10-2026 01:22, Mahadevan P wrote:
+> On 10/8/2026 10:53 PM, Mahadevan P wrote:
 >
-> On Sun, Nov 22, 2026 at 10:46 AM Krishna Chaitanya Chundru
-> <krishna.chundru@oss.qualcomm.com> wrote:
->> Add the devicetree binding for PCIe M.2 Mechanical Key B connector
->> defined in the PCI Express M.2 Specification, r4.2, sec 3.2.19.1. This
->> connector is used to attach WWAN Adapters to the host machine over
->> interfaces such as PCIe, USB3.1 Gen1, SSIC, or USB 2.0. The slot also
->> accepts SATA and PCIe SSD Adapters, which use the same pins.
+>> Currently, the DPU driver bases LM reservation off of the maximum
+>> supported width for the layer mixer and an arbitrary MAX_HDISPLAY_SPLIT.
+>> However, these limits are not hardware limits meaning that a single LM
+>> can support higher resolutions.
 >>
->> Interfaces that share connector pins are described as one graph port
->> per pin group, with the endpoint number selecting between the mutually
->> exclusive interfaces.
+>> Switch to basing LM reservation off of PINGPONG and DSC encoder hardware
+>> limits.
 >>
->> The connector provides a primary power supply of 3.3V/VBAT, along with
->> optional GPIO signals: FULL_CARD_POWER_OFF#, RESET#, W_DISABLE1# and DPR
->> for WWAN Adapters, and DEVSLP, PLN# and SMBus ALERT# for SSD Adapters,
->> plus an I2C parent for the SSD SMBus.
+>> This revision also adds clock-based mixer selection and a source-pipe
+>> width guard for mixers without source split.
+> Hi Dmitry,
+>
+> I missed the ongoing quad-pipe changes 
+> (https://lore.kernel.org/all/20261003-dpu-quad-pipe-fixed-v1-0-6a6a00917b71@oss.qualcomm.com/#t) 
+> when preparing this v4.
+> I’ll rework my changes on top of your series, check the topology 
+> interactions, and resend an updated version.
+>
+> Thanks, Mahadevan
 >>
->> The function of the GPIO_0..GPIO_11 pins depends on the Port
->> Configuration, so they are described by gpioN-gpios properties with the
->> function of each pin per configuration documented in the binding. The
->> Adapter configuration is either sensed through config-gpios
->> (CONFIG_0..3) or fixed with config-state, which defaults to WWAN PCIe.
->>
->> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+
+Hi Mahadevan, Dmitry,
+
+I think the LM refactor series should go in first, since it removes 
+max_mixer_width.
+  The quad-pipe series currently uses max_mixer_width to calculate 
+num_mixers and num_dsc. That logic should be updated on top of the LM 
+refactor series, with the topology interactions checked.
+
+Thanks, Jayant
+
+
+>> Assisted-by: LLM
+>> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 >> ---
->>  .../bindings/connector/pcie-m2-b-connector.yaml    | 332 +++++++++++++++++++++
->>  MAINTAINERS                                        |   1 +
->>  2 files changed, 333 insertions(+)
+>> Changes in v4:
+>> - Rebased on msm-next, resolving conflicts.
+>> - Added clock-based mixer selection and reused the helper in mode
+>>    validation.
+>> - Added a source-pipe width guard for mixers without source split.
+>> - Extended the catalog cleanup to newer platforms.
+>> - Link to v3: 
+>> https://lore.kernel.org/r/20260112-max-mixer-width-v3-0-f98063ea21f5@oss.qualcomm.com
 >>
->> diff --git a/Documentation/devicetree/bindings/connector/pcie-m2-b-connector.yaml b/Documentation/devicetree/bindings/connector/pcie-m2-b-connector.yaml
->> new file mode 100644
->> index 000000000000..4760863ff4f7
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/connector/pcie-m2-b-connector.yaml
->> @@ -0,0 +1,332 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/connector/pcie-m2-b-connector.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: PCIe M.2 Mechanical Key B Connector
->> +
->> +maintainers:
->> +  - Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
->> +
->> +description:
->> +  A PCIe M.2 B connector node represents a physical PCIe M.2 Mechanical Key B
->> +  connector. Mechanical Key B connectors are used to connect WWAN devices to
->> +  the host machine over interfaces like PCIe, USB3.1 Gen1, SSIC, or USB 2.0,
->> +  selected by the Adapter's configuration pins. The slot also accepts SATA and
->> +  PCIe SSD Adapters, which use the same pins as the WWAN interfaces.
->> +
->> +properties:
->> +  compatible:
->> +    const: pcie-m2-b-connector
->> +
->> +  vpcie3v3-supply:
->> +    description: A phandle to the regulator for the 3.3v/VBAT supply.
-> The node name doesn't match what the spec calls it ("pcie" seems
-> redundant). Also, can a module have separate supplies for its 3.3v and
-> VBAT?
-Per sec 3.2.2 the connector has one power source on the same five pins: 3.3 V,
-or VBAT as an alternative for WWAN modules. So it is a single supply. The
-vpcie3v3 name follows the existing M.2 bindings, as Rob said.
->> +  full-card-power-off-gpios:
->> +    description: GPIO output to FULL_CARD_POWER_OFF# signal. This signal is
->> +      used by the host system to turn off the entire Adapter. Refer, PCI
->> +      Express M.2 Specification r4.0, sec 3.2.13.1 for more details.
->> +    maxItems: 1
->> +
->> +  reset-gpios:
->> +    description: GPIO output to RESET# signal. This signal is used by the
->> +      host system to place the WWAN Adapter into a power-on reset condition.
->> +      Refer, PCI Express M.2 Specification r4.0, sec 3.2.13.2 for more
->> +      details.
->> +    maxItems: 1
->> +
->> +  w-disable1-gpios:
->> +    description: GPIO output to W_DISABLE1# signal. This signal is used by
->> +      the host system to disable the WWAN radio on the Adapter. Refer, PCI
->> +      Express M.2 Specification r4.0, sec 3.1.12.3 for more details.
->> +    maxItems: 1
-> Shouldn't we also have w-disable2-gpios? The first one typically
-> controls the WWAN radio, and the second one controls GNSS.
-GPIO_10 is W_DISABLE2# only in Port Config_0..2 and HSIC_STROBE in Config_3,
-so it is described by gpio10-gpios like the other multi-function pins. v3
-points to it from w-disable1-gpios.
-
->> +  dpr-gpios:
->> +    description: GPIO output to the Dynamic Power Reduction (DPR) signal.
->> +      This signal is provided by a host system proximity sensor to the
->> +      Adapter to trigger a reduction in the radio transmit output power to
->> +      meet regulatory SAR requirements. Refer, PCI Express M.2 Specification
->> +      r4.0, sec 3.2.13.4 for more details.
->> +    maxItems: 1
->> +
->> +  alert-gpios:
->> +    description: GPIO input to the SMBus ALERT# signal (pin 44, shared with
->> +      GPIO_2). SSD Adapters assert this signal to indicate to the host that
->> +      the SMBus device requires attention. It is not present on WWAN
->> +      Adapters. Refer, PCI Express M.2 Specification r4.2, sec 3.2.14.2.1
->> +      for more details.
->> +    maxItems: 1
-> It's also GNSS_IRQ in Port Config_0 and Port Config_1, so that should
-> probably be reflected in the description. Or maybe treat all
-> multi-function GPIOs (GPIO_0..GPIO_11) uniformly, and either define
-> all alt functions for each of them, or none? Otherwise, this one looks
-> out of line with the rest.
-ack.
->> +  i2c-parent:
->> +    $ref: /schemas/types.yaml#/definitions/phandle
->> +    description: Phandle to the host I2C controller connected to the SMBus
->> +      pins SMB_CLK and SMB_DATA (pins 40 and 42, shared with GPIO_0 and
->> +      GPIO_1). The SMBus is only present on SSD Adapters. Refer, PCI Express
->> +      M.2 Specification r4.2, sec 3.2.14.2 for more details.
-> It's also GNSS_SCL/GNSS_SDA in Port Config_0 and Port Config_1, so
-> that should probably be reflected in the description.
-I will update the description in v3.
-> On a broader point, I see you've decided to keep the "slow" interfaces
-> and GPIOs out of the ports schema - is that intentional? I'm afraid
-> that would make referencing e.g. the audio interface provider more
-> cumbersome. Maybe we need to define a DAI subnode for it then?
-You are right, and v3 will describe them. HSIC is port@3 and audio is port@4
-(endpoint 0 is I2S, 1 is SLIMbus). The SIM, second SIM, COEX and antenna
-control signals are port@5 to port@8, with the SIM socket, the Socket 1
-connector and the antenna tuner as the remote ends. The GNSS I2C is
-i2c-parent, as it shares the pins with the SMBus, and GNSS_IRQ is gpio2-gpios.
-I will also add an audio subnode with #sound-dai-cells, so that a sound card
-can reference the audio interface as a DAI, and keep port@4 for the pin
-wiring. v3 also adds viocfg-gpios back. Do you prefer only one of the subnode
-and the port for audio?
-
-Let me know if you preffer any other way.
-> Also, should pinctrl groups corresponding to different interface
-> configurations be part of the binding?
-pinctrl-N and pinctrl-names are already accepted on the connector node. So no
-binding change is needed. The state names a driver looks up belong in the
-driver patch that starts selecting them.
->> +  devslp-gpios:
->> +    description: GPIO output to the DEVSLP signal (pin 38). The host asserts
->> +      this signal to tell a SATA SSD to enter the Device Sleep power state.
->> +      It is only present on SATA SSD Adapters. Refer, PCI Express M.2
->> +      Specification r4.2, sec 3.2.10.1 for more details.
->> +    maxItems: 1
->> +
->> +  pln-gpios:
->> +    description: GPIO output to the Power Loss Notification (PLN#) signal
->> +      (pin 8, shared with W_DISABLE1#). The host asserts this signal to
->> +      notify a PCIe SSD that a power loss event is about to occur. WWAN
->> +      boards use w-disable1-gpios for this pin instead. Refer, PCI Express
->> +      M.2 Specification r4.2, sec 3.2.18.1 for more details.
->> +    maxItems: 1
->> +
->> +  config-gpios:
->> +    description: |
->> +      GPIO inputs sensing the four CONFIG_0..3 pins (pins 21, 69, 75 and 1
->> +      respectively, listed in that order in this property). The Adapter
->> +      grounds or leaves unconnected (NC) each of these pins to tell the host
->> +      the Adapter type, the host interface in use and, for WWAN Adapters, the
->> +      active GPIO_0..11 Port Configuration. Boards that only ever use one
->> +      Adapter type should use config-state instead. If both properties are
->> +      present, config-gpios takes precedence. Refer, PCI Express M.2
->> +      Specification r4.2, sec 3.2.15 and Table 3-18 for more details.
-> s/only ever use/only support/ ?
-ack.
-> Shall we enforce that only one of `config-gpios` or `config-state` is
-> present via the schema, and remove the precedence description from the
-> text?
-Agreed. In v3 the schema rejects both together and the precedence text is
-gone. State 2 was only the first WWAN PCIe state, so I will remove the
-default: with neither property the Adapter configuration is simply not
-described. I will not make one of them required, because a board that
-describes only the interfaces it wires through the ports does not have to say
-which  Adapter configuration it uses. If you would still prefer "required", I
-can do that.
->> +      Table 3-18. Socket 2 Add-in Card Configuration:
->> +
->> +        CONFIG_0 CONFIG_1 CONFIG_2 CONFIG_3  Adapter Type / Host Interface   Port Config
->> +        GND      GND      GND      GND       SSD - SATA                       N/A
->> +        GND      NC       GND      GND       SSD - PCIe                       N/A
->> +        GND      GND      NC       GND       WWAN - PCIe                      0
->> +        GND      NC       NC       GND       WWAN - PCIe                      1
->> +        GND      GND      GND      NC        WWAN - PCIe, USB3.1 Gen1         0
->> +        GND      NC       GND      NC        WWAN - PCIe, USB3.1 Gen1         1
->> +        GND      GND      NC       NC        WWAN - PCIe, USB3.1 Gen1         2
->> +        GND      NC       NC       NC        WWAN - PCIe, USB3.1 Gen1         3
->> +        NC       GND      GND      GND       WWAN - SSIC                      0
->> +        NC       NC       GND      GND       WWAN - SSIC                      1
->> +        NC       GND      NC       GND       WWAN - SSIC                      2
->> +        NC       NC       NC       GND       WWAN - SSIC                      3
->> +        NC       GND      GND      NC        WWAN - PCIe                      2
->> +        NC       NC       GND      NC        WWAN - PCIe                      3
->> +        NC       GND      NC       NC        WWAN - PCIe, USB3.1 Gen1         vendor-defined
->> +        NC       NC       NC       NC        No Add-in Card present           N/A
->> +    minItems: 4
->> +    maxItems: 4
->> +
->> +  config-state:
->> +    $ref: /schemas/types.yaml#/definitions/uint32
->> +    description:
->> +      Fixed Adapter configuration for boards that do not sense the CONFIG_0..3
->> +      pins, given as the state number (0-14) of Table 3-18 of the PCI Express
->> +      M.2 Specification r4.2. It selects the Adapter type, the host interface
->> +      and, for WWAN Adapters, the Port Configuration used to interpret the
->> +      gpioN-gpios properties. Ignored if config-gpios is present. If neither
->> +      property is present, state 2 (WWAN - PCIe, Port Config_0) is assumed.
-> Does state 2 follow from the spec? It sounds arbitrary; perhaps
-> mandating either config-gpios or config-state via "required" would be
-> clearer.
->
->> +    minimum: 0
->> +    maximum: 14
->> +    default: 2
->> +
->> +  clocks:
->> +    description: 32.768 KHz Suspend Clock (SUSCLK) input from the host system to
->> +      the M.2 card. Refer, PCI Express M.2 Specification r4.0, sec 3.1.12.1 for
->> +      more details.
->> +    maxItems: 1
->> +
->> +  ports:
->> +    $ref: /schemas/graph.yaml#/properties/ports
->> +    description: OF graph bindings modeling the interfaces exposed on the
->> +      connector. Several interfaces share the same connector pins and are
->> +      selected by the CONFIG_0..3 pins, so each port describes one group of
->> +      pins and its endpoints describe the mutually exclusive interfaces that
->> +      can be present on that group.
->> +
->> +    properties:
->> +      port@0:
->> +        $ref: /schemas/graph.yaml#/properties/port
->> +        description: |
->> +          Pins 41, 43, 47 and 49. The endpoint number selects the interface:
->> +            0 - PCIe lane 0
->> +            1 - SATA
->> +        patternProperties:
->> +          '^endpoint(@[0-9a-f]+)?$':
->> +            type: object
->> +            properties:
->> +              reg:
->> +                enum: [0, 1]
->> +
->> +      port@1:
->> +        $ref: /schemas/graph.yaml#/properties/port
->> +        description: |
->> +          Pins 29, 31, 35 and 37. The endpoint number selects the interface:
->> +            0 - USB3.1 Gen1
->> +            1 - SSIC
->> +            2 - PCIe lane 1
->> +        patternProperties:
->> +          '^endpoint(@[0-9a-f]+)?$':
->> +            type: object
->> +            properties:
->> +              reg:
->> +                enum: [0, 1, 2]
->> +
->> +      port@2:
->> +        $ref: /schemas/graph.yaml#/properties/port
->> +        description: USB 2.0 interface (pins 7 and 9)
->> +
->> +    anyOf:
->> +      - required:
->> +          - port@0
->> +      - required:
->> +          - port@1
-> Can there be a USB 2.0-only host that provides neither port@0 nor port@1?
->
->> +patternProperties:
->> +  '^gpio([0-9]|1[01])-gpios$':
->> +    description: |
->> +      GPIO connected to the GPIO_<N> pin of the connector, where N is the
->> +      number in the property name. The function of these pins depends on the
->> +      Port Configuration selected by config-gpios or config-state (Table 3-15
->> +      of the PCI Express M.2 Specification r4.2, sec 3.2.13.3):
->> +
->> +        GPIO  Pin  Config_0     Config_1     Config_2     Config_3
->> +        0     40   GNSS_SCL     GNSS_SCL     SIM_DETECT2  IPC_0
->> +        1     42   GNSS_SDA     GNSS_SDA     UIM_DATA2    IPC_1
->> +        2     44   GNSS_IRQ     GNSS_IRQ     UIM_CLK2     IPC_2
->> +        3     46   SYSCLK       GNSS_0       UIM_RESET2   IPC_3
->> +        4     48   TX_BLANKING  GNSS_1       UIM_PWR2     IPC_4
->> +        5     20   AUDIO_0      AUDIO_0      RFU          AUDIO_0
->> +        6     22   AUDIO_1      AUDIO_1      RFU          AUDIO_1
->> +        7     24   AUDIO_2      AUDIO_2      RFU          IPC_5/AUDIO_2
->> +        8     28   AUDIO_3      AUDIO_3      PLA_S2#      IPC_6/AUDIO_3
->> +        9     10   LED_1#       LED_1#       LED_1#       DAS/DSS/IPC_7
->> +        10    26   W_DISABLE2#  W_DISABLE2#  W_DISABLE2#  HSIC_STROBE
->> +        11    23   WoWWAN#      WoWWAN#      WoWWAN#      HSIC_DATA
->> +
->> +      The IPC_0..7 functions of Port Config_3 are vendor defined, as are all
->> +      functions in CONFIG state 14.
->> +
->> +      On SSD Adapters (CONFIG states 0 and 1) the same pins are SMB_CLK
->> +      (GPIO_0), SMB_DATA (GPIO_1), ALERT# (GPIO_2), PLA_S2# (GPIO_8), and
->> +      LED_1# or, on SATA, DAS/DSS (GPIO_9).
->> +
->> +      Only list the pins that are wired to a host GPIO. Pins used as a bus
->> +      signal in the selected Port Configuration (I2C, I2S/SLIMbus, HSIC) are
->> +      not GPIOs and are not described by these properties.
-> Should those bus signals be reflected in the binding though?
-Yes, they should, and v3 will do that. The bus functions get their own
-descriptions: HSIC is port@3 and audio is port@4 (endpoint 0 is I2S,  1 is
-SLIMbus). The GNSS I2C is covered by i2c-parent, since it shares the pins with
-the SMBus. GNSS_IRQ is gpio2-gpios.
-
-The gpioN-gpios description will say where each bus function is described, so
-it is clear that those pins are not GPIOs.
-
-- Krishna Chaitanya.
->
-> Best regards,
-> Alexey
-
+>> Changes in v3:
+>> - Rebased on msm-next, fixing conflicts
+>> - Updated commit messages to describe the actual issue.
+>> - Link to v2: 
+>> https://lore.kernel.org/r/20260103-max-mixer-width-v2-0-ef5d3d246709@oss.qualcomm.com
+>>
+>> Changes in v2:
+>> - Dropped PP and DSC encoder width drop the catalog, they are now
+>>    determined in the code by using the DPU programming
+>> - Corrected DSC encoder width for DPUs < 8.x (2048 vs 2560)
+>> - Link to v1: 
+>> https://lore.kernel.org/r/20250514-max-mixer-width-v1-0-c8ba0d9bb858@oss.qualcomm.com
+>>
+>> ---
+>> Jessica Zhang (3):
+>>        drm/msm/dpu: check mode against PINGPONG or DSC max width
+>>        drm/msm/dpu: filter writeback modes using writeback maxlinewidth
+>>        drm/msm/dpu: remove max_mixer_width from catalog
+>>
+>> Mahadevan P (3):
+>>        drm/msm/dpu: split modes a single layer mixer cannot clock
+>>        drm/msm/dpu: do not assume a merged datapath when validating 
+>> mode clock
+>>        drm/msm/dpu: limit the mode width to a pipe if the LM has no 
+>> source split
+>>
+>>   .../drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h    |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h    |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h    |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h   |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h   |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h   |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h    |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h    |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h    |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h    |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h   |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h    |  1 -
+>>   .../gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h   |  1 -
+>>   .../drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h   |  1 -
+>>   drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c           | 82 
+>> +++++++++++++++++++---
+>>   drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |  9 ++-
+>>   drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c      |  9 +--
+>>   36 files changed, 79 insertions(+), 54 deletions(-)
+>> ---
+>> base-commit: aac26bee2287c88af5be5a5ff96d783b19a28790
+>> change-id: 20261008-lm_fixes_final-9b9a8d0d9835
+>>
+>> Best regards,
