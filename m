@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840560;
-	b=KRxLAFYb6DFuXFjLWue0RH1WDxuXl3VGDnh5XyuYu+JtdIpsv1sOLo0fLveBVwJMQboV
-	 +VTscDjS25XP43R5Gu/7cDW1dVwxjPM98aYZj9bbjx9j1jRJpaRj3kuzJBtjGAY4Ng2mh
-	 bGS6twsNUgjYOhkj6DW1ZBETJkJ6d5fA8OX9DTXK0D6fo8kUWjbO0jMbfXSy8xnBxCNS5
-	 ooa2iMzeKt+mqeZtEhY/x1LHOvh2OnzV41EfRfBYl4arletrPwgcoXu3DMpLrmygwZgxV
-	 n1fiwMyZzVwo1Ny79NReRGaQew1ypcIn9g16h3LUO6IR/ITzkbh7nexy8w7JW7j3tAQ==
+	t=1797840563;
+	b=vI8dtgT2daRJ0ZoncFyqIKnEJqe//3WnXuPyijmSitny3D8T5aJKo4ZLQW6s8b0D9eAd
+	 JfSkKlnwr7N9mxhikF2HEC8gLE0bN+0MJnmaHDlE/QPWBk01ePOSYydvSWr+Xh5Lp3LyB
+	 GLq+I2cVvRRKSLJkrlttRuqlFhVPwXn895vef9KQDfAKMkdjvkNoInuVY97UwgKryB0CZ
+	 Ij/ED9rkAlxgZjYdZfJ2s2vOWhRj2jvzlWMWdJvluX0SmGZZChV+bkUFhBbsLXRosTlsI
+	 dA66MYQ53jPRnVqZz9IHTdUu56FkroVsh/A1LO28TVuwFHFihzf9zr2Kd8pL01Yjlqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840563;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sDZDiyBgDNHeEXamKehQqCie8l+AHpBmlqxxNaFi9cg=;
-	b=zwwwfKcaGo52046QGKRBW8rczvt5pLHV94JOxhZltkXxJw2hFpUEH9osAwRRTi5zi4W9
-	 lYspPFFiTlJTSc4iCiCZ+j4FVeLAMB8oFbSZF/BvOatOY4Q+JIfCkc0C0kKUlj0fYbci7
-	 7pX+yhzcjiKpOsN55OZmv7FZ8pSNqmq7WcQ781zqz25dQnfK8QwBmvhwoR6AWtmXTRcTX
-	 rI5/quRGgB3X18PVT7kOpgB6e1drX2YjW2IwJKukDcMD3ltX1X+dLvJXAQ3yIoaQPXtmr
-	 z3DCc1nD08dbA0bm0L6huMxbAl7+Lu+5QsP+ur12F+nHQI9Q3VOA/S2Kol6zJ3MCjUA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=T2Y4lB7ZMtp/zZwC76QpjGl35VsDppwMZRbl0ocnjVA=;
+	b=PceXWU0agUberMKUHz+swY7/ZF8RXkwePi/1fpIvjiZc3PdPiuHuxaVQDBMuBp/IkVFD
+	 CHy2QzvLnT7Yjs/ltcU1L5mjUe+bhSXof2J7wjGX9ZcXQ4HqqiXlXMtz6YoSxwAxsv6+C
+	 c/8yfoBe7/fOZRjJOKUdSjWiQswVuGJknBW4ntaFdC3IHhtbe0n1cJOXEa6gpANVTdE2c
+	 p7Qe07IyFvEtt3KAiNnOpxXP7J+RHhdMxTsG58ex9NhmmGKCRgAIpkSg+oi4bs+L3Fp4J
+	 Ehp5LzSOSgdmNzRYWJTGsRGAK2vskiFhNznchiP6gENpwv1oiC2AmvNFJlr0A2nAw5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asdRA92v;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DYKXGEtX;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17126606A335
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 08:09:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17126606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC1D606A33E
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 08:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC1D606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=asdRA92v
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so29755775e9.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 00:09:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DYKXGEtX
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so35212395e9.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 00:09:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797840558; x=1798445358; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sDZDiyBgDNHeEXamKehQqCie8l+AHpBmlqxxNaFi9cg=;
-        b=asdRA92vY9vmHEeYF9RkOARwt6ir0uUqSYwovZa+Okbj2nmkzwE0AVvHt2TlFAzvkX
-         CGAc7T4uLSnF9HOFjyYk9SxvsWSjrokriuvWop6I/AiavYJWVwQDopwMAIlblowKXzVb
-         iioC1U0RBnD7UapjwnJ3mRi61ZrQXMQfNkOYemo8ggnz5d8U5TUituTQf9Ao7BrtAYTw
-         w/zbmNH0z2AvLkzUrEhYcOzwGtTR0e9Z3gTk2P1hJTPZGR7CEewpC4sCICHbiFNqeYdA
-         6xLIsfLqXsW1U+RqOJm5SZJ3WgnTk6ggRqERv//SliRR0hUme2QkkqSXWy7321JFKVCI
-         +A1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797840558; x=1798445358;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797840562; x=1798445362; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sDZDiyBgDNHeEXamKehQqCie8l+AHpBmlqxxNaFi9cg=;
-        b=SqNl0pr10gtZc3W7r1xml9Yux22v0JDwjycVr3brdSkTp5dMO03Q0Z9Ry+xbNYtXGJ
-         JRPYGns6xTFdkS5WoNKcXoHj18sOvEwngQ+i9vgtVW8AzkmzM6Sua4mDAF0AKVjpB6uI
-         5No0Q/pr8WJrXjohIpx8wEIcNdTklqcikEXI3tGW8voVKpqnB5NNhMS/P9XrPIbzrbvA
-         T8trzUg39JWao6xuF3+I+7BGpT4wnEDjzDDxAd9idjf8VB6SVOGke7kQSHtxMu3+d6BX
-         HCp/KHk97gbFx/q8pNnXRX+IVBrm2SYbfWw5iFQy2U0E9wVLxSNR6ue7PU3xB+DLJtDN
-         JBTA==
-X-Forwarded-Encrypted: i=1; AL+hErG1aDZywqwyRzOXlzHMxtfpzl50cilLhfjm4BAtd3hoi+U9GF+QzxsRd/2dx/VxyaTxzCXqpkcAFH/4qbke@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvHCdUtcL5aqu3fSr2kCA1nPP/AII6hXZ/WmfU7iFEr4HxH6tQ
-	HNblF701pI95hErWlfFMlk1DV/1hrTaOeQesqrNKu/kuWtRs0tQejuYo
-X-Gm-Gg: AZFdTZd8smtx0Za9tSN5VbJtP1O3PHNPWRXkmfcucFhmXIkABC8gNVzO+3vbzhFCfCX
-	Eu500TwsxS6fPu+6KAiLSDN2RQiXsbK0evqzR1qzSEFzUcxVdQUbz4YpN/xHv30rREUT/zeH47+
-	KxnR1QeubcQAovoPhsOguDHs8op3OX0Ft4J3N5kdLttWJdQDQwN76XaFLBT9xqNbITsS/A1dh8y
-	liI9ifusECcI8GyBBVpTMka7EvCDdJETqjG3HJqM18jgQd5kjo7s3vsI+RRmDlz/Bpe/zo8csBq
-	CJSK3UyTKcLzhyXTwJN7dEOuETFsuPVUfnulS3/uCMUPnVLzjOxFtP58DMENPtAqqrqFmguuMZ9
-	OOyMXF/TA9+u3hX+1QmGjVNr5DBO1f7AGz3NWH4vtdOXHRkNy1kyWNFcGCmiUjHjt/KXnDqHAsO
-	XQdniB9VQXpA4ZqNuc2Ufxz2YFXJh5oDxUYLzxYL9yEmu33XtBcwdOFh+RlhsRWsasf3mUkrCk7
-	BF8i4hD9BpjZccMJqU8Lki6gAPKP2eUVfZalCl3zOUTxv8dUNW9Ce5nkWfrdaI/NM9HupmDwib4
-	g7WFi+IMyidTbu4TpaA9sgBUwE/9DNJRT3jiYvxebGYG9zVTIm1ngMl+/jf3pJjdtY9YHwg=
-X-Received: by 2002:a05:600c:a46:b0:4bd:a1a5:451e with SMTP id 5b1f17b1804b1-4bdb26a58d0mr98762315e9.0.1797840558393;
-        Mon, 21 Dec 2026 00:09:18 -0800 (PST)
+        bh=T2Y4lB7ZMtp/zZwC76QpjGl35VsDppwMZRbl0ocnjVA=;
+        b=DYKXGEtXQrmuiu83o9gmspvvS40VPLL9yuvbwUDqSNyfzx+ttGfci93Hu5Jfz0Sg2x
+         qVdoNYKb0nyi2wnTAg+esrO6f2FM66FZ/HH0kejNW625LTNpZq4BAQ8p0M9RFv7fbkuO
+         j8tLsjLjJ3nCLdKidLAVLUBvtrr/TdYCEoLVPGaAyszhyUP0oQWBCP573rlkg/gLj9dQ
+         LLhrCRmXPJJicgr26Fs8enBkrxIVruISnEmIpAO0o+yBC2JYuK5uidHjTQyF98Dh8IWI
+         O7j7wnjr2ErySF6q9JP3KFQESsxQtjR9VHbi8z4S0k+4Fb2suBm3pLPEWIiybKLgBVLX
+         59Iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797840562; x=1798445362;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T2Y4lB7ZMtp/zZwC76QpjGl35VsDppwMZRbl0ocnjVA=;
+        b=ETta870WqJeWl6syRqFmn7/EtFAQc+hLaDMW8iFNbramxDYsoKgDZkH7iOIAsHuEPL
+         xlW0Lbt+K9enuGDQXV0TYrmCsn9olWupHpIVCXHtj7Ax+IU0dEyY0YPdQM5L3y6cqzH0
+         3NS1hBKVslBpGsFbCYuAK1xVTmJNkXoMR3i5ECuX1EtuM5pjRbYc5qolNO4+1vcqZeMj
+         8wecLiTox8uEVnb0sYZlDTnMhSOuHmpri96yzEGU1wMTsjOV/NeICreuVWly7nNOqGBN
+         fv/PDtyrimmKJkfBl/BM0wUlWNUXKtcB+NSq3v3wrX2qrwO4g8E5PVIsXrbSdsQEZ9P1
+         0T2A==
+X-Forwarded-Encrypted: i=1; AL+hErFeb2zI9/p1ocp8kfFsAEn+0fGD7H1cUwDGeOHDe5s+EFT9KPnNalrDx9rOSq5WkFoPnrDuXAE56FprsdF6@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIM3iy3vdisq8/YqzinxN9ONnM9dJ/Np3w6TtRUiUw59J79b9X
+	FVYPJe61zJ/+Sr9bxOvNR9Sh14JPFI6TcfYKotk1KM/CbwEl1qA48qiw
+X-Gm-Gg: AZFdTZfN6+rxpwb2AEp7u0LniSm5xfYtWtNJZ8Xuaa/KZe3fQpvppncN0HNnjVTSmnB
+	caPjz2ecf/PvVq1K+VzmXi/LssCzUrWZMcGARjFWqro7QoUfCZN8R2w/HrlQsLlSIdnE3KCgKEl
+	9XcSMCEBvQ1WfSlt9cZep3QHtS1hhEKhiQuXx9i09UtRgpLeFUWzsampf/be4STfLp9962jHxbo
+	OgPkOZNwkPj7Q4J7zremuBbKhcZWaHLeYSF36ht9WbCJDNt5O+2MwxLBIK5kjr6Q7POmhOhiZY0
+	IE2RPBMtTQIYrttYxbA1RWw/nlVufag7RSEfNQZ8R40+ViK8dVc2QTsuvckUtIGzkBt95o9a9Em
+	qvAbdoklaNxHG4SZtyZrvYEQ3Ara1fQB1J2CV+XwchtFZROdL4zlFfSXDxjHFeTeH+kleRdny47
+	6dZsGn45yC8ehxyouezbNGGBJ1KrgBlsupx8525JZKk40sMS2LwVeLmoQYzlwMHJLxgema3+HXr
+	ucX39X2c0gVHh/UrzNsMrfd8DGwwuPcKrkJgKw3TsExyiqyMorKM8WOSV3HZYvojuk+yVeubLxf
+	uBK6vWBWlCe1UMtQeBb96JVTGS/T1ihXjlziCcnBWYqeF01oFcpdc+696D2GqrN3WiNm6V/w
+X-Received: by 2002:a05:600c:4e54:b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bdb28a93dfmr96703795e9.7.1797840561666;
+        Mon, 21 Dec 2026 00:09:21 -0800 (PST)
 Received: from zzz-VirtualBox.. ([94.243.13.32])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm169693285e9.3.2026.12.21.00.09.15
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm169693285e9.3.2026.12.21.00.09.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:09:17 -0800 (PST)
+        Mon, 21 Dec 2026 00:09:21 -0800 (PST)
 From: zzz4android@gmail.com
 To: Rob Clark <robin.clark@oss.qualcomm.com>
 Cc: Dmitry Baryshkov <lumag@kernel.org>,
@@ -106,10 +107,12 @@ Cc: Dmitry Baryshkov <lumag@kernel.org>,
 	Peter Zmanovsky <zzz4android@gmail.com>,
 	stable@vger.kernel.org,
 	lvc-project@linuxtesting.org
-Subject: [PATCH 0/2] drm/msm/dpu: avoid division by zero from drm_mode_vrefresh()
-Date: Mon, 21 Dec 2026 13:09:12 +0500
-Message-ID: <20261221080914.4731-1-zzz4android@gmail.com>
+Subject: [PATCH 1/2] drm/msm/dpu: avoid division by zero for a zero-vrefresh mode
+Date: Mon, 21 Dec 2026 13:09:13 +0500
+Message-ID: <20261221080914.4731-2-zzz4android@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221080914.4731-1-zzz4android@gmail.com>
+References: <20261221080914.4731-1-zzz4android@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -123,31 +126,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Peter Zmanovsky <zzz4android@gmail.com>
 
-drm_mode_vrefresh() can return 0 in more cases than one might expect: for a
-mode with a zero htotal or vtotal, when the calculation overflows, and when
-the result rounds down to zero because the pixel clock is too low for the
-given totals. Two DPU encoder paths divide by that value, so division by
-zero is possible.
+dpu_encoder_start_frame_done_timer() derives the frame-done timeout from
+drm_mode_vrefresh(). That function returns 0 not only for a mode with a
+zero htotal or vtotal, but also when the calculation overflows and when
+the result rounds down to zero, i.e. when the pixel clock is too low for
+the given totals.
 
-Patch 1 changes the frame-done timer, which is a watchdog, to fall back
-to 60 Hz when the refresh rate is zero instead of dividing by it.
+The frame-done timer is only a watchdog, so fall back to 60 Hz instead of
+dividing by zero.
 
-Patch 2 makes the tearcheck setup take the same early return
-that already exists for an invalid vsync clock, which leaves the tearcheck
-disabled rather than programming it with a bogus value.
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
 
-The two patches are independent and can be applied in either order.
+Fixes: 6117f8620272 ("drm/msm: Use drm_mode_vrefresh instead of mode->vrefresh")
+Signed-off-by: Peter Zmanovsky <zzz4android@gmail.com>
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-Peter Zmanovsky (2):
-  drm/msm/dpu: avoid division by zero for a zero-vrefresh mode
-  drm/msm/dpu: avoid division by zero in command-mode tearcheck
-
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c    | 18 ++++++++++++++++--
- .../drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c   | 10 ++++++++--
- 2 files changed, 24 insertions(+), 4 deletions(-)
-
-
-base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+index 0a6be69a3e83..49850f8d1bb9 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -2133,10 +2133,24 @@ void dpu_encoder_start_frame_done_timer(struct drm_encoder *drm_enc)
+ {
+ 	struct dpu_encoder_virt *dpu_enc;
+ 	unsigned long timeout_ms;
++	unsigned int vrefresh;
+ 
+ 	dpu_enc = to_dpu_encoder_virt(drm_enc);
+-	timeout_ms = DPU_ENCODER_FRAME_DONE_TIMEOUT_FRAMES * 1000 /
+-			drm_mode_vrefresh(&drm_enc->crtc->state->adjusted_mode);
++	/*
++	 * The mode is not required to be one of the modes advertised by the
++	 * connector, and drm_mode_vrefresh() returns 0 for a degenerate mode
++	 * (e.g. a clock too low for the given totals). The timeout is only a
++	 * watchdog, so fall back to a sane value instead of dividing by zero.
++	 */
++	vrefresh = drm_mode_vrefresh(&drm_enc->crtc->state->adjusted_mode);
++	if (!vrefresh) {
++		DPU_ERROR("enc%d invalid vrefresh for mode %s\n",
++			  drm_enc->base.id,
++			  drm_enc->crtc->state->adjusted_mode.name);
++		vrefresh = 60;
++	}
++
++	timeout_ms = DPU_ENCODER_FRAME_DONE_TIMEOUT_FRAMES * 1000 / vrefresh;
+ 
+ 	atomic_set(&dpu_enc->frame_done_timeout_ms, timeout_ms);
+ 	mod_timer(&dpu_enc->frame_done_timer,
 -- 
 2.43.0
 
