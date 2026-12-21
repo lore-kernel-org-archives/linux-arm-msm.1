@@ -1,118 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840567;
-	b=L/7pYZnWmrooqJ15Hu/BHwofAyJeO1NNCSgFzzuy/ydFigOmcNSiaOgWhuuq+ZVWX0VA
-	 UXiGAXFqaUyySpenRaJedD2X2ro0zO85OCpV6LaLd03e1N7No41PRqKcEfHXhyYkW61Ao
-	 EvXmNCYVkLx/VqEHHeqVqekb+UcZqTsLb9En06J2OUWckWpkfQsJn1cSSpSV6nLQzqoLN
-	 f3AInZl8U0b7Fn22QMkZM0eYI/LG5lfsxiX5KD85E2GUgWYxJsO4KTrfU4YYIoSnogOJD
-	 KHqiOmC3BazYTUYmjhcogsgtnxBQoJfdmjSXkjZdHY6sYm0FrO7wTPgEeaFYMtqzmKQ==
+	t=1797840841;
+	b=HGq04vhCbSeog7Xmy4BhOEHqdEGcoaAmMg0K1VUF2hDgLyrsxPEVlxDxiRztud/PXKA7
+	 yU3Pl1w4z3cpK8AY+mH8zZMt//YE7zw6Yl88tIYR2toPNyAgZl1bIbpUCmTx5f5oYBpeQ
+	 39XFdhF3yIo+SJzYoQstGOxi8adX8Bmlcrgdsv3XYAiX3SGOwHv0JMxzL0cAt4E1YRFJh
+	 diP1AG+vgozIhNH0geFUzSKZB2S1xffkrRnxgtDEmA2wTdPRhLFkArDZ1X8P4lpdGAeBd
+	 BGmSgA6vjS3CeidKWiVuPStHH8hjrM67ReTdUoURNNK9ORC85DMRCUdIOGBXXCF5Z8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840567;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=64baLq1biAVgNUaVNhMduJBsQCRmpWL9VLgrlOX4xbc=;
-	b=qUFJYjTzp74LtSpQOjUB7KECqPhcYBTVbbv5nllKVE2gLGEvWhoTrSsx82fJqWThnqWj
-	 ruXVvq3/gXkot5evuOGzirS7BxpEOcPo+OFgPhMX3VVwKkVP3Xc9Yi7doBT2mSbc16ZtL
-	 8/17pqbcOZJoj+a/tDflilN76d/SjnCIUUiyuSU28cUro2qJvS+Zj/BYpo3JWipqVGg1e
-	 xtlPeRrlNkZnFKKF4A7XkCIek52grrvaroSN5IRxYDjdH8SRBJy/AlqL0WGeKVXoP3R07
-	 1lqpSCOXxypjQtdjQtLiKSc+z9ugyulhZ7qnM6VtVLTBUs2fNcFPLjEU0cSdAmXSTfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840841;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3/VpqMH3IYk6rquS0ru+jDn8LCJVPdKmysBHkgVr8fI=;
+	b=oizzKFN7l8BcwQDzrJ1viguChc4eIQsYglv34vIbY5RU6ZYK9bEl7YjXpeQ6yiwLrUaD
+	 ks+FMnIGdBit4ZwHi1VQ/JcKAxYNCclVxsQ9YBGGQ2zsRCyeQflNYAs8o9EB/1mwMDy4c
+	 d/7dj0SKSM8Xighp6Xcs84wbnwdQm8os0L4XqORO3NjdB/3pQ4bFMKTfMIRjYpaeWYJPK
+	 7cQfwdftl02WNzwwD/4QTDmIOFxudr/nPGBZWXq+VJY+tLb2pdec+q8Y9MPC9iTjtR7D5
+	 nutLwCxkpdIiW2IjMuD8zhlNMRnpQN0XK6hnCDaveuxO2GbePlHGmV/kMKpUPee8xuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HTEqenHn;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CD2606A336
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 08:09:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95CD2606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="a/MMfwAb";
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70BC1606A31A;
+	Mon, 21 Dec 2026 08:13:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BC1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HTEqenHn
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so6669575e9.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 00:09:26 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=a/MMfwAb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797840565; x=1798445365; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=64baLq1biAVgNUaVNhMduJBsQCRmpWL9VLgrlOX4xbc=;
-        b=HTEqenHnG3NpRi3x26+DHQSaNJSJs/VovsUnqmdVK5hElN9W+O/Phd/79CC7SUrBVE
-         RsxiM13MuLMLAw5Ui6sLzc6pwrLGzSCACCogDwYGEPyu0FE6Xrwu+Uyj5IzT0Klf5OpO
-         o9XH8K4Cso7a2IhsAc+6PUzvhqspkSpl7RJbu5xAmNK327bMGuim8A5u3sBd9J8NwUeL
-         Fr+ipcVjdb5fTCwAUVlOmW2EqPJqL+h5GxkOEbzEZzVc6bSYANRIBil/iQf/b5pYIiwQ
-         WYCGEa03PpEdsW6g5lTwAqGSOAlV/HIkiDnwhnA+WbblFUjx66h3IALqOveY9gcUdEky
-         /opA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797840565; x=1798445365;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=64baLq1biAVgNUaVNhMduJBsQCRmpWL9VLgrlOX4xbc=;
-        b=D2uz0/qJtRu8RD8ULrnbSQ0D+4VD8xMa/SwDppN9A6ut02dT+jXnfdCR8R6+8CbVxN
-         +qvegv8y5JRYq1EhmCi/yPpMMyNfK2i+YksOBpNSkHG/5KonghCNWIDHaCxvODMTbqOe
-         WPpztXCDo/H4pw4Zvav5wnpEsvxSyqgXDylyrYBswmANkA+MKx1A3TNYAkSr86P/S1y2
-         /gW80bvZBUL3eXL8gEUvC7DbVj6BXHJNGorVT3oVkMYRH7MYwuFiV25QzBBrpiU6llRE
-         /gCZq4DsrsuybLvFrv/U1Ba/zcpyYEcmFCXckAPwlBxLRSxSD7cFc2k5z8VZBjGI6RbI
-         Y7lg==
-X-Forwarded-Encrypted: i=1; AL+hErH69fDRMMbNoCKLYD8J769wcOYvYbnvgneH/lpWOjT3kyEq8BewOSLE1b48hqJ2tNqfXh1fahPOGIirbKrF@vger.kernel.org
-X-Gm-Message-State: AB4q+uGkkAdCgZ1H0DohAsBrYkwGgKPJWhV9E3a03mq2ACOrW/DqQ405
-	KghrdqCa6O0HO68Qoncv9QNk4JrZ5InL9SEm0YE9wtmMSXOLOu+Xvk46
-X-Gm-Gg: AZFdTZelRYZyuujGo9vGf28i5UnLJCXr5dMQRl/+eA7oLldrX9+GPR73scosLi+VQE9
-	+BeBr4I3gRW3VMWEVY0cJMLcf0jdOrEG2EcQFXMTeWwjLAxRroWB4YDu1QpEoIFYkqV8VE8Asn3
-	MrbJHPfVt0HHEaETbiMrhYN22kv14YgC+icnjHHyRWwZWfmz0gD8wUyzZFt86qPfIao6ozVzHPD
-	3jIuapFDpf9DIU+5MZBQ1TX+VlryRtVfT9xjWpHK+mH0VvSWnfkuaXBKOeh5+z0iDbCUquGZqi9
-	PglLJJ7thMv4Hh5ck94lOhDE0Vg+LVKGkCrk8KHgW/eCWBeafhZ02jN5J7DIXTC8MtheKqdPIiE
-	+Q9uCNZVURqiTTGYdwtRgvCVTYXKe9S6T8W3v9O+Ohmn9eyEgAsEM/1r1hbqPd+J8cIXRKPqR6U
-	Sz8Z4b1Z44UMwt3golcg2Dj7zlt01M4FgI5bbd+kN4UY/24V2vzLJBUrjANG2dt0kcm2Ng8j5z+
-	vR6Pg2G23WtVjF4WSm+msxoAt19+chTHBFNiWXd8fNdJ5hsKAYTQInmSP5F2eV2mtHVVWzakEVa
-	ORJqUqKxjBokkFb5HDmbAc24f5S3ybSBAJim2cIqBbXqNjM4/BOAubWlkFwdpGWCeQ15Qsw=
-X-Received: by 2002:a05:600c:a41:b0:4bc:307f:e98e with SMTP id 5b1f17b1804b1-4bdb25402f3mr98512905e9.10.1797840564876;
-        Mon, 21 Dec 2026 00:09:24 -0800 (PST)
-Received: from zzz-VirtualBox.. ([94.243.13.32])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm169693285e9.3.2026.12.21.00.09.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:09:24 -0800 (PST)
-From: zzz4android@gmail.com
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Sean Paul <sean@poorly.run>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	Joonhoe Kim <26rote@gmail.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Teguh Sobirin <teguh@sobir.in>,
-	Abhinav Kumar <quic_abhinavk@quicinc.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	=?UTF-8?q?C=C3=A9dric=20Bellegarde?= <cedric.bellegarde@adishatz.org>,
-	Rajesh Yadav <ryadav@codeaurora.org>,
-	Sean Paul <seanpaul@chromium.org>,
-	Jeykumar Sankaran <jsanka@codeaurora.org>,
-	Chandan Uddaraju <chandanu@codeaurora.org>,
-	Sravanthi Kollukuduru <skolluku@codeaurora.org>,
-	Jordan Crouse <jordan@cosmicpenguin.net>,
-	Archit Taneja <architt@codeaurora.org>,
-	Jani Nikula <jani.nikula@intel.com>,
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=3/VpqMH3IY
+	k6rquS0ru+jDn8LCJVPdKmysBHkgVr8fI=; b=a/MMfwAbyMGOkSGEL5FX2qxXai
+	WtDlcV0a/cmj36ZtYOr2hqCp86vZtiKnPKX1Zcv2pN50bTUK1jaiCvv50+DCQ+OG
+	P68l8R3lI+cUejaaucm5d0Xjh8mdzYaA0qRCQtHC4dxvD1L5JimKbmUkeRs2IXBv
+	xPzVSYeSMREhgLFmg=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAnqz++3yhrYAKFAQ--.4111S2;
+	Mon, 21 Dec 2026 16:13:50 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	Peter Zmanovsky <zzz4android@gmail.com>,
-	stable@vger.kernel.org,
-	lvc-project@linuxtesting.org
-Subject: [PATCH 2/2] drm/msm/dpu: avoid division by zero in tearcheck
-Date: Mon, 21 Dec 2026 13:09:14 +0500
-Message-ID: <20261221080914.4731-3-zzz4android@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221080914.4731-1-zzz4android@gmail.com>
-References: <20261221080914.4731-1-zzz4android@gmail.com>
+	linux-kernel@vger.kernel.org,
+	abelvesa@kernel.org
+Subject: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
+Date: Mon, 21 Dec 2026 16:13:50 +0800
+Message-ID: <20261221081350.822168-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -123,54 +64,59 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAnqz++3yhrYAKFAQ--.4111S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7urWkWw1UZr18Cr4xXr45trb_yoW8Jw1Dp3
+	ZrAr4xGw4kGF18J3srt34093sxuan5GrW3Cr1DA342krW3Ar9Ygr1ftws2kF4jya93Gw4S
+	gFsxXr9Iya1kA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCF
+	04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r
+	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
+	r41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr
+	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8fpnPUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREIB2soZSZcOwAEs8
 
-From: Peter Zmanovsky <zzz4android@gmail.com>
+The iris codec is wired on this board and the signed firmware
+(vpu35_p4.mbn) is available from the stock firmware, so enable the node
+like sm8750-mtp.dts does.  No firmware-name override is needed as the
+driver default name matches.
 
-dpu_encoder_phys_cmd_tearcheck_config() computes the tearcheck vsync
-count as vsync_hz / (mode->vtotal * drm_mode_vrefresh(mode)).
-drm_mode_vrefresh() returns 0 in some cases, so division by zero is
-possible.
+The GMU keeps the sm8750.dtsi form (gmu@3d6c000, reg 0x03d6c000/0x32000)
+with no board override: the a6xx gmu driver derives its mmio offset from
+the GPU base, so both the vendor 0x3d37000/0x68000 and the upstream
+mappings are functional, and the upstream one is kept.
 
-Bail out of the tearcheck setup with the same early return already used
-for an invalid vsync clock, leaving the tearcheck disabled rather than
-programming it with a bogus count.
-
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
-
-Fixes: 25fdd5933e4c ("drm/msm: Add SDM845 DPU support")
-Signed-off-by: Peter Zmanovsky <zzz4android@gmail.com>
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  I
+reviewed every line, checked every quoted claim against the tree, and
+take responsibility for the content.
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c
-index 45079ee59cf6..248b6cb2dfc2 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c
-@@ -348,6 +348,7 @@ static void dpu_encoder_phys_cmd_tearcheck_config(
- 	struct drm_display_mode *mode;
- 	bool tc_enable = true;
- 	unsigned long vsync_hz;
-+	int vrefresh;
- 	struct dpu_kms *dpu_kms;
+ arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 73f4452f46120..c462ec82a76c5 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -61,6 +61,10 @@ &gpi_dma2 {
+ 	status = "okay";
+ };
  
- 	/*
-@@ -384,8 +385,13 @@ static void dpu_encoder_phys_cmd_tearcheck_config(
- 		return;
- 	}
- 
--	tc_cfg.vsync_count = vsync_hz /
--				(mode->vtotal * drm_mode_vrefresh(mode));
-+	vrefresh = drm_mode_vrefresh(mode);
-+	if (!vrefresh) {
-+		DPU_DEBUG_CMDENC(cmd_enc, "invalid - vrefresh is 0\n");
-+		return;
-+	}
++&iris {
++	status = "okay";
++};
 +
-+	tc_cfg.vsync_count = vsync_hz / (mode->vtotal * vrefresh);
- 
- 	/*
- 	 * Set the sync_cfg_height to twice vtotal so that if we lose a
+ &qupv3_2 {
+ 	status = "okay";
+ };
 -- 
-2.43.0
+2.53.0
 
