@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874841;
-	b=nzA+LILb+Vs7AmUBTqheVx/I07ycug+7Og//4UG32cTSAAyl7hdMrve1P7+HUBTAgPzV
-	 VJC53ZUnsBvXN6o2BUrch1ODRv+z+rQ2WS13vtpvhBehKmGLePpao6cdK+BAZd5ShfB8F
-	 dYDnJ73tC1sDK6OMqnpNrT72YwAWy+Fh2RoE1jcodoBoC4HFzV9TZDj0bDqhaXqA2TdqC
-	 dJ4GF85ZnkYH3XgbaO3f7Xr7jxp+hSvk4OuQS8Zjb8+DBX037bQuKM1I578fGP8STE6hr
-	 sr/HiIOX3mdmPFjDtwx/z0apTWqE3dNZpgPonWmpo+xT2Jz7vMR66h8JR5hfxHaZW3w==
+	t=1797874866;
+	b=icExmm8SvBS/iYBIFjR8vLuGGG3lFIUYkuZ7Miwe5LGnQ62bir23oD0o17FtS8tD8ceo
+	 siZLXp8CTOAb8FZFOaNX3Ra9V5F8XOflgLqxmSZHmjAasVhrg1cnszlsBbW86vUFM8dvn
+	 B+e/0VoUNK4E/Bi0zVsoKkanEMZ78vTNd+dyJ82mIwfesqHRFghLqzU8GcrBm8DdusmLg
+	 /3FAuAU46DPRw/XcYwnbas9GoMepKna6SFnVOJz8JsExRJK7qAZEmD4oqvvMAei/NbsAQ
+	 Xk/eXTVuLMAxZ9FZim+nYu5s350IIQX3DmqxHBxqO1jBkWCQHQGWN4Q+ER1XP2w7qxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DZENVvLkyxlBYk8axRL06wKmdaEDTZKN+Iawg6mUD+8=;
-	b=uixYiLWgCdnpEj0XLGqATD+js5Equ3AJxNTm4qiHehLv24Yg6W7vg2hNDdP6Vlit58ST
-	 sRmKD4A9/FoKPs+LQ5qQBN5/QY/phOvG8ILxwI7xelqJFcO7OkTrCMurFpP24eXekGq6j
-	 orXujsH7cRlsh6E6Yx1E0Mo7jlP+8VPOz3mn6DRTvLxWHfxGjj6UGvv1tn7X7y8N0hxrB
-	 /kK5jXohw/HJCLE0mTbAFPTYeueI7NbUPCdMlNcuxN0w+urYBgcPXSXtEAmfWlkrQyrXP
-	 DvcdhlBPECuCjzPUBc3rbAW1JNU0SeXiy/w7TNNmA/lmafjeKFb+bNIgIRv23t22XHQ==
+	bh=OFcXYzzUyox32GPxW9JneXX0C5Fa/tquoV/UhTmZxI4=;
+	b=yb5o3J8NBZxFFcas3k4g/5DJv+38ont2T47MuSuOhYzsa6YQ4FfTJWlv9/wdLTWAOIwp
+	 q6K8bgO62uoULObQaj14rl20YUiS3y1ix47whxyVtVv9geZLeWFDeqIbKlLP+jPsbO55j
+	 cv3P8K0MjEom9yVTPHC6Hz6fkSbLFvju7p3pHUbERYti4w6E1yzl76wdG0hXxQd2uQlPN
+	 4lJvDuaMmzl31NPUJqHJT1z1cbDMnOltbr+TTonVLbBwWPML5TQD/rGBNgixlQTt+OJnn
+	 a63fkvmtuoA8IzWj4OoybuuXv0Gj/oz+WaQrgagn/+xSP92FP8LnJEWPhb8S/TmbRLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbPmR5Z9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjFPNNe5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C1A615311D;
-	Mon, 21 Dec 2026 17:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025B06157C30;
+	Mon, 21 Dec 2026 17:41:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbPmR5Z9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B89E1F000E7;
-	Mon, 21 Dec 2026 17:40:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjFPNNe5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5481F000DA;
+	Mon, 21 Dec 2026 17:41:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874841;
-	bh=DZENVvLkyxlBYk8axRL06wKmdaEDTZKN+Iawg6mUD+8=;
+	s=k20260515; t=1797874865;
+	bh=OFcXYzzUyox32GPxW9JneXX0C5Fa/tquoV/UhTmZxI4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kbPmR5Z913AykbUQGPGxcT2Sz9FGwWfZ+rkiFI2IeSTTsuq/4Af1UB1eSlBeaR0Jd
-	 pPtH6UqEziow9+dxaLePlTNFFrfZgl6c9OqqBZOmRVRXgWN/mo7wPeyFRHHL9GCFAE
-	 auW09jr7WWFsclh8/QHiKNqRpPR1+H8vUCiYVIchNGMPmfRFejyQF7PhTz3E7jSH90
-	 JHGhfhgZ6m0gPkpkGrvjsAYPcXvNuTPIVnfdSvzuDUUmtSdODT2vO5I6tT5W+1OJDE
-	 P5I8ToaLkDlA8gJHUg5R78yZwqjih+pj/00m58IoFWiQulegjzi0vf9Atyr/2N701d
-	 gimydN6OG2UqQ==
+	b=CjFPNNe5C4Pw/8qkBxE1RZgOEu/J4g25z1afVOSTkoLuTZqb8CkD8YlIslrvUOVn7
+	 yVKXbp8OoZ1jqTNvb7KLhniU3ZxsCJLz9z0KQVUqhktsBSLfy5FmWoJ+pVngtWrJcV
+	 mhrRio27LAftvXBCmK4CFyTi1sU3GkUf3zLAeq2w3H1JNyFPxAG9tbSnjqBeQ9kL8+
+	 Qst8YTxzVlXd7wI/phkQhPMYtpcEJWuY4TPRatfZxpCtuVFOU/VT0VqldXBBHD+XiT
+	 osHdkW3Modisn3ClRu9Hxd5WO+n6tukTGDZkaabytLT/PIYCLH2l7o9v4cOD72OSqx
+	 Fr64nYegO94sA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	agross@kernel.org,
-	andersson@kernel.org,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
 	linux-arm-msm@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] scsi: ufs: ufs-qcom: Enable only lane clocks in lane clock APIs
-Date: Mon, 21 Dec 2026 12:03:26 -0500
-Message-ID: <20261221171316.1184659-891-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] firmware: qcom: scm: Allow QSEECOM on Asus Zenbook A14 (UX3407NA)
+Date: Mon, 21 Dec 2026 12:03:41 -0500
+Message-ID: <20261221171316.1184659-906-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,411 +72,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
+From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 
-[ Upstream commit f07317a8d57f382ec505597816271dd72ffa20c7 ]
+[ Upstream commit d3bacfccd82c974a541398a5ce310de7546b525f ]
 
-ufs_qcom_enable_lane_clks() and ufs_qcom_disable_lane_clks() currently
-use clk_bulk_prepare_enable()/clk_bulk_disable_unprepare() on the entire
-host->clks array obtained from devm_clk_bulk_get_all(). This array
-contains all device clocks, not just lane symbol clocks.
+In line with other Glymur-based machines, the Asus Zenbook A14
+(UX3407NA) exposes EFI variables through the "uefisecapp". Add it to the
+QSEECOM allowlist to enable this access.
 
-Since the UFS core framework already manages the non-lane clocks via the
-setup_clocks callback, the bulk enable/disable in the lane clock APIs
-resulted in duplicate reference count increments on those shared
-clocks. The extra enable counts were never balanced by a corresponding
-disable from the framework's clock gating path, preventing the clock
-reference counts from reaching zero and ultimately blocking CXO shutdown
-during low-power states.
-
-Fix this by restricting the lane clock APIs to only prepare/enable and
-disable/unprepare the three lane symbol clocks (tx_lane0_sync_clk,
-rx_lane0_sync_clk, rx_lane1_sync_clk), leaving the handling of all other
-clocks to the UFS core framework. The lane clocks are now acquired
-individually via devm_clk_get() instead of being looked up in the bulk
-clock array.
-
-Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://lore.kernel.org/r/20260915-zenbook-dts-v2-3-41de8669a7a8@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f07317a8d57f` to the checked-out v7.3.6 tree.** On this
-tree, resuming from an off link can enable the same clocks twice through
-the Qualcomm driver. Its Boolean flag records only one enable, so a
-later disable can leave a reference outstanding even after the UFS core
-releases its own. The author reports that this prevents CXO shutdown.
-The patch applies cleanly, the patched driver builds for ARM64, and a
-focused test reproduced the reference imbalance before the fix and
-verified the corrected behavior. [Qualcomm clock
-helpers](/home/sasha/linux-cve/drivers/ufs/host/ufs-qcom.c:345) · [UFS
-resume path](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:10514) ·
-[Original submission](https://lore.kernel.org/linux-
-scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
+**Backport `87802d4dc485` to the checked-out Linux v7.3.6 tree.** Its
+Qualcomm firmware driver already supports EFI variable access through
+QSEECOM. The missing piece is one machine ID. I checked the UX3407NA’s
+two device-tree compatible strings against the local allowlist. Neither
+matches today. With the patch, exactly the board-specific string
+matches. A retail UX3407NA owner independently confirmed that this
+firmware path provided EFI variables on a 7.3-rc3-based kernel. [Local
+allowlist](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2312)
+· [Hardware report](https://lore.kernel.org/all/20261001055029.1960743-
+1-zeroknots@protonmail.com/)
 
-### Phase 1 — Commit message
+The qualification is that v7.3.6 does **not** ship the UX3407NA board
+DTB. This backport benefits systems that supply a matching DTB at boot.
+That is a supported arm64 boot arrangement, and the driver checks the
+live device-tree root. The separate upstream board-description commit is
+therefore not a prerequisite for the driver change. [arm64 boot
+protocol](/home/sasha/linux-
+cve/Documentation/arch/arm64/booting.rst:165) · [Root-node
+matching](/home/sasha/linux-cve/drivers/of/base.c:488)
 
-- **1.1 Record:** Subsystem `scsi: ufs: ufs-qcom`. Action verb `Enable`.
-  The stated intent is to restrict the Qualcomm lane-clock helpers to
-  lane symbol clocks.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Nitin Rawat
-  <nitin.rawat@oss.qualcomm.com>`, `Reviewed-by: Manivannan Sadhasivam
-  <manivannan.sadhasivam@oss.qualcomm.com>`, `Link: https://patch.msgid.
-  link/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com`, and
-  `Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`. There
-  is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. [Upstream
-  commit](https://git.kernel.org/mkp/scsi/c/f07317a8d57f)
-- **1.3 Record:** The author reports that extra enable references on
-  shared clocks block CXO shutdown during low-power states. The message
-  gives the mechanism and symptom, with no affected release, board,
-  power measurement, crash trace, or reproduction procedure.
-  [Submission](https://lore.kernel.org/linux-
-  scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
-- **1.4 Record:** Despite the subject’s use of “Enable,” this is a clock
-  reference-counting fix. The diff also restores the missing guard
-  against repeated enables.
+## Phase 1 — Commit message
 
-### Phase 2 — Diff analysis
+- **1.1 Record:** Subsystem `firmware: qcom: scm`. Action `Allow`. The
+  stated intent is to enable the existing QSEECOM interface on the Asus
+  Zenbook A14 UX3407NA.
+- **1.2 Record:** The complete trailers, in order, are `Reviewed-by:
+  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`, `Signed-off-by:
+  Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>`, `Reviewed-by:
+  Abel Vesa <abel.vesa@oss.qualcomm.com>`, the `Link:` to v2 patch 3,
+  and `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There are
+  no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers.
+  [Submission](https://lore.kernel.org/r/20260915-zenbook-
+  dts-v2-3-41de8669a7a8@oss.qualcomm.com)
+- **1.3 Record:** The author says the machine exposes EFI variables
+  through `uefisecapp` and needs an allowlist entry to access them. The
+  message gives no affected kernel version, crash trace, or reproduction
+  procedure.
+- **1.4 Record:** This is explicit hardware enablement. The concrete
+  omission is a board ID in an existing driver.
 
-- **2.1 Record:** `drivers/ufs/host/ufs-qcom.c` changes by **+39/−8**
-  and `drivers/ufs/host/ufs-qcom.h` by **+3/−2**. The scope is three
-  static functions and one private host structure.
-- **2.2 Record:** `ufs_qcom_init_lane_clks()` switches from bulk
-  acquisition to named lookups for TX0 and RX0, plus RX1 when
-  `lanes_per_direction > 1`. Lookup errors propagate through
-  `dev_err_probe()`. `ufs_qcom_enable_lane_clks()` now returns
-  immediately when already enabled, enables those clocks in order, and
-  unwinds earlier successes on failure. `ufs_qcom_disable_lane_clks()`
-  releases them in reverse order. The header replaces the bulk array and
-  count with three clock pointers. [Candidate
-  diff](https://git.kernel.org/mkp/scsi/c/f07317a8d57f)
-- **2.3 Record:** The local UFS core tracks its own enable for each
-  clock in `clk_list_head`. The Qualcomm bulk helper independently
-  increments those same clocks, including non-lane clocks. Two
-  successful Qualcomm enables followed by one Qualcomm disable leave an
-  extra reference. The common clock framework skips hardware disable
-  while the count remains positive. [Core clock
-  management](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:9853) ·
-  [Clock reference counting](/home/sasha/linux-
-  cve/drivers/clk/clk.c:1251)
-- **2.4 Record:** The unwind matches each successful enable. Single-lane
-  and ACPI paths can leave clock pointers `NULL`, which the clock APIs
-  accept. The main compatibility risk is stricter lookup during probe.
-  All 25 Qualcomm ARM64 UFS controller nodes examined in this checkout
-  had the names required for their lane count. [Clock
-  API](/home/sasha/linux-cve/include/linux/clk.h:1188) · [Single-lane
-  example](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/sm6115.dtsi:1206)
+## Phase 2 — Diff
 
-### Phase 3 — Git history
+- **2.1 Record:** One file, `drivers/firmware/qcom/qcom_scm.c`, with **1
+  insertion and 0 deletions**. The only changed object is
+  `qcom_scm_qseecom_allowlist[]`. No function body changes.
+- **2.2 Record:** There is one hunk. On the normal SCM probe path, a
+  successful QSEECOM version query is followed by the machine check.
+  Before the change, the UX3407NA root matches neither entry and
+  initialization returns success after logging `qseecom: untested
+  machine, skipping`. With the new ID, initialization can proceed to
+  register the QSEECOM device. [Probe logic](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2376)
+- **2.3 Record:** The mechanism is an omitted device match. The existing
+  QA and RA entries identify different Zenbook A14 variants. The Glymur
+  reference-board entry is also board-specific and does not match the
+  generic `qcom,glymur` string.
+- **2.4 Record:** The new string agrees exactly with the upstream
+  UX3407NA board description. Regression risk is low. The version check
+  and secure-application lookup still run, and the patch adds no SoC-
+  wide match. The driver’s documented limitation on re-entrant QSEECOM
+  calls is the reason to keep the match this narrow. [Allowlist
+  rationale](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2308)
 
-- **3.1 Record:** Blame attributes bulk acquisition, both bulk
-  operations, and the private bulk fields to `9caef8568831`, “Use
-  clk_bulk APIs for managing lane clocks.” Its diff also removed the
-  already-enabled guard. It first appeared in the v6.8 development cycle
-  and is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. I inspected
-  `9caef8568831` directly. Its stated purpose was to simplify handling
-  and rely on firmware to describe the clocks.
-- **3.3 Record:** `c1553fc105df` subsequently added lane-clock handling
-  during Hibern8 gating. The more recent local `7e7bd62d6dc7` changes
-  the Milos suspend policy. Both leave the bulk operations in place.
-- **3.4 Record:** Nitin Rawat is a recurring Qualcomm UFS contributor.
-  His related changes include `5127be409c6c` on UFS power-down and
-  `720fa0cb59e4` on `ufs_qcom_setup_clocks()`. Reviewer Manivannan
-  Sadhasivam is the listed Qualcomm UFS maintainer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:28105)
-- **3.5 Record:** The patch uses existing clock APIs, the existing lane
-  count, and the existing enable flag. I found no prerequisite commit.
-  The clean application and ARM64 object build independently confirm
-  source compatibility.
+## Phase 3 — Git history
 
-### Phase 4 — Mailing-list review
+- **3.1 Record:** Blame traced the two-stage validation to
+  `00b1248606ba3`, first present in v6.7. Commit `56c8edc6eeaa1` added
+  the adjacent QA and RA entries. The UX3407NA omission has no
+  identifiable regression commit. Upstream introduced its board
+  description separately in `7e38885d78f7b`.
+- **3.2 Record:** There is no `Fixes:` target to investigate.
+- **3.3 Record:** Local file history includes equivalent additions for
+  the Glymur CRD (`87a1698cb8065`) and Zenbook A16 (`ca8c96d3187a1`).
+  The candidate was patch 3 of a three-patch board series.
+- **3.4 Record:** Local `MAINTAINERS` lists author Bjorn Andersson as a
+  Qualcomm maintainer covering `drivers/firmware/qcom/`. His path-
+  limited history includes another QSEECOM board-ID addition,
+  `a31ad9339eff4`, and earlier `uefisecapp` support. [Maintainers
+  entry](/home/sasha/linux-cve/MAINTAINERS:3432)
+- **3.5 Record:** All driver-side dependencies exist locally. Series
+  patches 1 and 2 document the compatible and build the board DTB.
+  Neither introduces a symbol or interface used by patch 3. A matching
+  DTB is a **runtime** requirement.
 
-- **4.1 Record:** `b4 dig` found V1 dated July 13, 2026 and V2 dated
-  September 9, 2026. Konrad Dybcio asked for direct clock acquisition
-  and raised the downstream disable order. Rawat responded that the
-  controller was suspended and adopted direct lookup in V2. V2 was the
-  latest revision found, and its normalized patch ID matches the commit.
-  [V1 discussion](https://lore.kernel.org/linux-
-  scsi/20260713173434.883386-1-nitin.rawat@oss.qualcomm.com/) · [V2
-  discussion](https://lore.kernel.org/linux-
-  scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
-- **4.2 Record:** Original recipients included Sadhasivam, Dybcio, James
-  Bottomley, Martin Petersen, `linux-scsi`, `linux-arm-msm`, and LKML.
-  Sadhasivam gave `Reviewed-by` and suggested a future cleanup to
-  balance the callers directly. He accepted the guard in this fix.
-  [Maintainer review](https://lore.kernel.org/linux-
-  scsi/ogl5cq5updw4u3iy4tpnijozpengmkvskfuozxvfamgehtoobi@yb4a65wbuvbw/)
-- **4.3 Record:** The `Link:` leads to the patch and review. The author
-  describes the CXO symptom there. I found no independent hardware
-  report, measurement, or affected-user count in either thread.
-- **4.4 Record:** The maintainer’s application notice identifies V2 as
-  **1/1**. The two submissions were revisions of one standalone patch.
-  [Application notice](https://lore.kernel.org/linux-
-  scsi/178952247944.2757716.10567000988538089004.b4-ty@b4/)
-- **4.5 Record:** Neither recovered thread contains a stable nomination
-  or NAK. Separate stable-archive searches returned HTTP 403, so
-  discussion elsewhere on that list remains unverified.
+## Phase 4 — Mailing-list evidence
 
-### Phase 5 — Code semantics and reachability
+- **4.1 Record:** `b4 dig` found an exact patch-ID match. It identified
+  v1 from June 23 and v2 from September 15, 2026. The committed patch
+  matches v2, the latest revision found. Dmitry reviewed v1 and Abel
+  reviewed v2. I found no objection or stable nomination for the
+  allowlist entry in either thread. [v1
+  thread](https://lore.kernel.org/all/20260623-zenbook-
+  dts-v1-3-3f80f680381d@oss.qualcomm.com/) · [v2
+  thread](https://lore.kernel.org/all/20260915-zenbook-
+  dts-v2-3-41de8669a7a8@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Qualcomm maintainers Bjorn
+  Andersson and Konrad Dybcio were included, along with Abel Vesa,
+  Dmitry Baryshkov, DT maintainers, `linux-arm-msm`, `devicetree`, and
+  `linux-kernel`. The two reviewers recorded on this patch are Dmitry
+  and Abel.
+- **4.3 Record:** An independent owner measured a retail UX3407NA
+  running BIOS `UX3407NA.315`. On a 7.3-rc3-based kernel,
+  `qcom.tz.uefisecapp` was found as app ID 7 and provided EFI variables.
+  The alternative QTEE UEFI service was absent on that firmware. This
+  verifies the user-visible function on one machine. The report does not
+  identify the exact patch hash or establish a broader affected-user
+  count. [Hardware report](https://lore.kernel.org/all/20261001055029.19
+  60743-1-zeroknots@protonmail.com/)
+- **4.4 Record:** Patch 1 added the binding. Patch 2 added the board DTS
+  and DTB build entry. Patch 3 added the SCM match. The cover letter
+  identifies an eDP dependency for board bring-up. The SCM diff has no
+  display dependency. [Series cover
+  letter](https://lore.kernel.org/all/20260915-zenbook-
+  dts-v2-0-41de8669a7a8@oss.qualcomm.com/)
+- **4.5 Record:** Stable-list searches for `UX3407NA` and the QSEECOM
+  subject found no matching discussion. A control search found the
+  v7.3.6 announcement in the same archive.
 
-- **5.1 Record:** The modified functions are
-  `ufs_qcom_init_lane_clks()`, `ufs_qcom_enable_lane_clks()`, and
-  `ufs_qcom_disable_lane_clks()`.
-- **5.2 Record:** `ufs_qcom_init()` calls the lookup helper. HCE enable
-  notification, resume, and clock setup call the enable helper. Suspend,
-  clock setup, and driver exit call the disable helper. These are the
-  normal Qualcomm variant’s registered callbacks. [Variant
-  operations](/home/sasha/linux-cve/drivers/ufs/host/ufs-qcom.c:2919)
-- **5.3 Record:** The relevant callees change from bulk
-  get/enable/disable to `devm_clk_get()`, `clk_prepare_enable()`, and
-  `clk_disable_unprepare()`. The core still manages its own clock list.
-  The SM8150 device tree gives a concrete example where `ref_clk` maps
-  to `RPMH_CXO_CLK` alongside the lane clocks. [SM8150
-  controller](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/sm8150.dtsi:2072)
-- **5.4 Record:** On link-off resume, `__ufshcd_wl_resume()` first
-  invokes the Qualcomm resume callback, which enables lane clocks. It
-  then calls `ufshcd_reset_and_restore()`. Host restoration reaches
-  `ufshcd_hba_enable()`, whose pre-change notification enables lane
-  clocks again. Separately, ordinary SCSI I/O completion can release the
-  last request and queue the idle-gating worker. These are reachable PM
-  and storage paths. [Resume](/home/sasha/linux-
-  cve/drivers/ufs/core/ufshcd.c:10514) · [Host
-  restoration](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:8245) ·
-  [Idle gating](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:2107)
-- **5.5 Record:** The nearby Rockchip UFS driver also acquires clocks in
-  bulk, using `devm_clk_bulk_get_all_enabled()`. The search found no
-  second Qualcomm-style lane helper in the host drivers examined.
-  [Rockchip usage](/home/sasha/linux-cve/drivers/ufs/host/ufs-
-  rockchip.c:182)
+## Phase 5 — Code semantics
 
-### Phase 6 — Applicability to the checkout
+- **5.1 Record:** No function changes. `qcom_scm_qseecom_init()`
+  consumes the modified table.
+- **5.2 Record:** The table has one executable use, in
+  `qcom_scm_qseecom_init()`. Its caller is `qcom_scm_probe()`, the
+  platform driver’s probe callback. The machine check runs during device
+  initialization. [SCM probe call site](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_scm.c:2945)
+- **5.3 Record:** Initialization calls `qcom_scm_qseecom_get_version()`
+  and `of_machine_device_match()` before allocating and adding the
+  `qcom_qseecom` platform device. Its driver looks up
+  `qcom.tz.uefisecapp` and registers an auxiliary device when the
+  application is present. [Client registration](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_qseecom.c:38)
+- **5.4 Record:** The auxiliary driver’s `qcom_uefisecapp_probe()`
+  registers EFI variable operations for reading, writing, and
+  enumeration. Userspace can then use the existing `efivarfs` interface.
+  An ordinary userspace request does not initiate the board match. [EFI
+  operations](/home/sasha/linux-
+  cve/drivers/firmware/qcom/qcom_qseecom_uefisecapp.c:794) · [efivarfs
+  operations](/home/sasha/linux-cve/fs/efivarfs/file.c:151)
+- **5.5 Record:** The local Glymur CRD and Asus Zenbook A16 use the same
+  per-machine pattern. Neither entry admits the UX3407NA.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The local file contains all three bulk operations and
-  lacks the enable guard. [Local driver](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-qcom.c:345)
-- **6.2 Record:** The upstream diff passed `git apply --check --index`
-  against both files. I applied it to an isolated copy of the local
-  source and cross-compiled `ufs-qcom.o` with ARM64 defconfig and
-  `CONFIG_SCSI_UFS_QCOM=m`. No backport edits were needed.
-- **6.3 Record:** Path-limited history and direct source inspection
-  found no equivalent fix in this checkout. The Hibern8 change adds
-  another caller while retaining the faulty helper.
+## Phase 6 — Applicability to this checkout
 
-### Phase 7 — Subsystem context
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The local driver, allowlist, secure-app client, and
+  Glymur SCM description are present. The local arm64 defconfig enables
+  both QSEECOM options. The checkout lacks the UX3407NA entry, DTS, and
+  DTB build target. [Configuration](/home/sasha/linux-
+  cve/arch/arm64/configs/defconfig:276) · [Local Glymur DTB
+  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/Makefile:19)
+- **6.2 Record:** `git apply --check --verbose` succeeded against the
+  local file at a ten-line offset. No backport adjustment is needed.
+- **6.3 Record:** Path-limited history and direct table inspection found
+  no equivalent fix. Against the upstream board root, the current table
+  produced zero matches and the proposed table produced exactly one,
+  `asus,zenbook-a14-ux3407na`.
 
-- **7.1 Record:** **IMPORTANT** — Qualcomm UFS host-controller power
-  management. The affected code is hardware-specific and participates in
-  storage-controller initialization, suspend, resume, and idle gating.
-  [Driver configuration](/home/sasha/linux-
-  cve/drivers/ufs/host/Kconfig:57)
-- **7.2 Record:** The local UFS subsystem is active. Its latest 20 path-
-  limited commits include clock-scaling, Hibern8, error-handling, and
-  Qualcomm suspend fixes. Blame dates this particular defect to the
-  earlier bulk-clock conversion.
+## Phase 7 — Subsystem context
 
-### Phase 8 — Impact and risk
+- **7.1 Record:** Qualcomm platform firmware, **PERIPHERAL** in scope
+  for this change. Only the identified machine gains a match.
+- **7.2 Record:** The latest 20 local Qualcomm firmware commits show
+  active maintenance, including SCM probe fixes, firmware memory-
+  management work, and other machine-ID additions.
 
-- **8.1 Record:** The affected population is Qualcomm UFS systems using
-  the driver-managed clock path. ACPI skips lane lookup. The firmware-
-  managed SA8255P variant has separate init, HCE, and PM callbacks.
-  [Firmware-managed operations](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-qcom.c:2948)
-- **8.2 Record:** A link-off resume provides a concrete repeated-enable
-  sequence. Normal I/O and platform PM reach clock gating without a
-  special userspace interface. An unprivileged process’s ability to
-  force a particular platform power state, and the frequency of the
-  failure in deployments, remain unverified.
-- **8.3 Record:** **MEDIUM** — a retained clock reference can defeat
-  low-power operation. The reference imbalance is verified in code and
-  in the focused test. CXO shutdown failure is author-reported. The
-  available evidence gives no measured power delta.
-- **8.4 Record:** **Meaningful benefit, low regression risk.** The fix
-  removes a reproducible accounting error in a normal PM path. The
-  principal risk is probe failure with firmware missing a newly
-  mandatory clock name. The in-tree device descriptions, maintainer
-  review, successful build, and error-path tests support backporting.
+## Phase 8 — Impact and risk
 
-### Phase 9 — Synthesis
+- **8.1 Record:** The affected population is UX3407NA users booting with
+  a matching DTB and the QSEECOM EFI client enabled.
+- **8.2 Record:** The trigger is deterministic at SCM probe after a
+  successful QSEECOM version query. No timing window or unprivileged
+  action is required.
+- **8.3 Record:** **MEDIUM** severity. The user loses EFI variable
+  access through the firmware interface verified on this model. Neither
+  the patch nor the hardware report describes a crash, corruption, or
+  security failure.
+- **8.4 Record:** The benefit is concrete for affected machines, and the
+  regression risk is low. A boot using only the DTBs shipped by this
+  checkout cannot exercise the new entry. A boot supplying the UX3407NA
+  DTB can use the existing driver without further SCM changes.
 
-- **9.1 Record:** Evidence for backporting includes the locally
-  reachable imbalance, successful before/after test, matching device-
-  tree names, maintainer review, clean application, and ARM64 build. The
-  remaining uncertainties are hardware power measurements, deployed
-  firmware outside the checkout, and separate stable-list discussion.
-- **9.2 Record:** The six requested checks give the following results.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+## Phase 9 — Stable decision
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Reference accounting and
-  unwind verified with the actual helper bodies and mocked clocks. ARM64
-  object built. |
-  | Fixes a real user-affecting bug | PASS | Reachable duplicate enable,
-  retained reference, and author-reported CXO shutdown failure. |
-  | Important issue | PASS | A normal PM transition can leave hardware
-  clocked during low-power operation. |
-  | Small and contained | PASS | +42/−10 across one driver and its
-  private header. |
-  | No new features or APIs | PASS | Existing clock APIs and existing
-  driver entry points. |
-  | Applies to this tree | PASS | Exact patch applied and compiled on
-  v7.3.6. |
+**9.1 Record:** The exact compatible match, independent hardware
+evidence, two reviews, existing local driver, and clean application
+favor backporting. The missing in-tree DTB limits coverage. I did not
+verify a boot of this exact patched v7.3.6 checkout or establish which
+DTB the hardware reporter used.
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver bug fix.
-- **9.4 Record:** Backport the upstream commit as written to this
-  checkout.
+**9.2 Record:**
 
-### Verification
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | PASS | Exact board string, two
+reviews, independent on-device confirmation of the EFI path, and a
+build-success report for the exact upstream commit. [Build
+report](https://lore.kernel.org/all/202610150930.M2ZkLsPE-
+lkp@intel.com/) |
+| 2. Fixes a real user issue | PASS | Local probe logic skips the model.
+Retail hardware uses this interface for EFI variables. |
+| 3. Severe crash, security, corruption, or deadlock | FAIL | The
+established impact is loss of firmware functionality. The device-ID
+exception applies independently. |
+| 4. Small and contained | PASS | One added table entry in one file. |
+| 5. No new feature or API | PASS | Reuses the existing firmware client
+and EFI variable operations. |
+| 6. Applies to this checkout | PASS | The unmodified patch passed `git
+apply --check`. |
+
+- **9.3 Record:** The applicable exception is **adding a device ID to an
+  existing driver**. The local stable rules explicitly accept this
+  category. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:16)
+- **9.4 Record:** Backport the single SCM entry to v7.3.6. It enables a
+  verified firmware service whenever the boot-supplied device tree
+  identifies this model.
+
+## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the commit object and trailers. Confirmed the subject,
-author, reviewer, sign-offs, link, and reported symptom. |
-| 2 | Inspected every diff hunk and `git show --numstat`. Checked NULL-
-clock behavior, reference counting, rollback order, lane-count parsing,
-bindings, and 25 local DT controller definitions. All five single-lane
-and 20 dual-lane definitions examined contained the required names. |
-| 3 | Ran line-limited blame on both files, inspected the introducing
-commit, and used ancestry checks against `HEAD` and release tags. It is
-absent from v6.7 and present in v6.8-rc1. Path-limited file, author, and
-function history identified the related changes above. |
-| 4 | Ran `b4 dig` with the default, `-a`, `-w`, and `-m` modes. Its
-remote patch-ID search errored, but author/subject lookup recovered the
-thread. Read both revision mboxes and independently matched V2’s
-normalized patch ID, `3a560368f8dc`. Direct web viewing failed. Separate
-stable-list queries returned 403. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace the variant callbacks, link-off resume, HCE re-enable,
-I/O completion, idle worker, core clock loop, and sibling bulk-clock
-usage. |
-| 6 | Verified the tag, Makefile version, local source, ancestry, clean
-patch application, and successful AArch64 object build. The two reviewed
-files in the working tree remained unchanged. |
-| 7 | Read Kconfig, `MAINTAINERS`, and the latest 20 local UFS commits.
-Confirmed driver scope, reviewer role, and subsystem activity. |
-| 8 | Ran the original and patched helper bodies against counted mock
-clocks. The original retained one non-lane reference after two enables
-and the corresponding lane and core releases. The patch passed single-
-lane, dual-lane, ACPI, repeated-call, lookup-error, enable-error,
-unwind, and retry cases. Physical CXO behavior was not independently
-measured. |
-| 9 | Compared the verified results with the checkout’s stable rules.
-The decision rests on the local defect, reachable call sequence, and
-tested correction. |
+| 1 | Checked the Makefile version, `git describe HEAD`, and HEAD SHA. A
+search of the local `master` ref found no candidate. A path-limited
+search of `v7.4-rc1` located `87802d4dc485`. `git show` verified its
+subject, body, author, and all five trailers. |
+| 2 | Compared the supplied before/after Git blobs, then checked the
+commit diff and numstat. Both showed the same single insertion. |
+| 3 | Blamed the table and initialization code, checked release
+ancestry, searched the file and author histories, read `MAINTAINERS`,
+and inspected the binding and DTS commits. `git merge-base --is-
+ancestor` confirmed that neither companion commit is in HEAD. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. The combined `-a -w` invocation was
+rejected, so I ran each separately. Direct web access and some raw-
+message requests failed, and `lei` could not allocate a temporary file.
+Lore thread mboxes and public-inbox queries recovered the discussions,
+hardware measurements, build report, and stable-list search results. |
+| 5 | Semcode was unavailable. Used source searches and function bodies
+to trace the SCM probe, live-root match, platform and auxiliary
+registration, EFI operations, and `efivarfs` access. |
+| 6 | Checked local DTS files, bindings, Makefile targets, config, and
+path-limited history. Compared the actual board root with the local
+table before and after the change. Verified the target file matched HEAD
+and ran the read-only patch application check. |
+| 7 | Read the local Qualcomm maintainer entry and the last 20 commits
+under `drivers/firmware/qcom/`. |
+| 8 | Cross-checked probe conditions against the driver, arm64 boot
+documentation, and retail hardware report. Severity and risk are
+assessments based on those findings. |
+| 9 | Read the checked-out stable rules and verified upstream ancestry.
+Initial sandbox startup failed because `/tmp` had exhausted its inodes.
+The read-only repository checks succeeded on retry. Exact-checkout
+hardware testing remains unverified. |
 
 **YES**
 
- drivers/ufs/host/ufs-qcom.c | 47 ++++++++++++++++++++++++++++++-------
- drivers/ufs/host/ufs-qcom.h |  5 ++--
- 2 files changed, 42 insertions(+), 10 deletions(-)
+ drivers/firmware/qcom/qcom_scm.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-index e013d96213c49..4d7e651bc749e 100644
---- a/drivers/ufs/host/ufs-qcom.c
-+++ b/drivers/ufs/host/ufs-qcom.c
-@@ -347,7 +347,9 @@ static void ufs_qcom_disable_lane_clks(struct ufs_qcom_host *host)
- 	if (!host->is_lane_clks_enabled)
- 		return;
- 
--	clk_bulk_disable_unprepare(host->num_clks, host->clks);
-+	clk_disable_unprepare(host->rx_lane1_sync_clk);
-+	clk_disable_unprepare(host->rx_lane0_sync_clk);
-+	clk_disable_unprepare(host->tx_lane0_sync_clk);
- 
- 	host->is_lane_clks_enabled = false;
- }
-@@ -356,28 +358,57 @@ static int ufs_qcom_enable_lane_clks(struct ufs_qcom_host *host)
- {
- 	int err;
- 
--	err = clk_bulk_prepare_enable(host->num_clks, host->clks);
-+	if (host->is_lane_clks_enabled)
-+		return 0;
-+
-+	err = clk_prepare_enable(host->tx_lane0_sync_clk);
- 	if (err)
--		return err;
-+		goto out;
-+
-+	err = clk_prepare_enable(host->rx_lane0_sync_clk);
-+	if (err)
-+		goto out_disable_tx_lane0;
-+
-+	err = clk_prepare_enable(host->rx_lane1_sync_clk);
-+	if (err)
-+		goto out_disable_rx_lane0;
- 
- 	host->is_lane_clks_enabled = true;
- 
- 	return 0;
-+
-+out_disable_rx_lane0:
-+	clk_disable_unprepare(host->rx_lane0_sync_clk);
-+out_disable_tx_lane0:
-+	clk_disable_unprepare(host->tx_lane0_sync_clk);
-+out:
-+	return err;
- }
- 
- static int ufs_qcom_init_lane_clks(struct ufs_qcom_host *host)
- {
--	int err;
- 	struct device *dev = host->hba->dev;
- 
- 	if (has_acpi_companion(dev))
- 		return 0;
- 
--	err = devm_clk_bulk_get_all(dev, &host->clks);
--	if (err <= 0)
--		return err;
-+	host->tx_lane0_sync_clk = devm_clk_get(dev, "tx_lane0_sync_clk");
-+	if (IS_ERR(host->tx_lane0_sync_clk))
-+		return dev_err_probe(dev, PTR_ERR(host->tx_lane0_sync_clk),
-+				     "failed to get tx_lane0_sync_clk\n");
-+
-+	host->rx_lane0_sync_clk = devm_clk_get(dev, "rx_lane0_sync_clk");
-+	if (IS_ERR(host->rx_lane0_sync_clk))
-+		return dev_err_probe(dev, PTR_ERR(host->rx_lane0_sync_clk),
-+				     "failed to get rx_lane0_sync_clk\n");
- 
--	host->num_clks = err;
-+	/* In case of single lane per direction, don't read lane1 clocks */
-+	if (host->hba->lanes_per_direction > 1) {
-+		host->rx_lane1_sync_clk = devm_clk_get(dev, "rx_lane1_sync_clk");
-+		if (IS_ERR(host->rx_lane1_sync_clk))
-+			return dev_err_probe(dev, PTR_ERR(host->rx_lane1_sync_clk),
-+					     "failed to get rx_lane1_sync_clk\n");
-+	}
- 
- 	return 0;
- }
-diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
-index 1a20e007a546e..d2647695abe3a 100644
---- a/drivers/ufs/host/ufs-qcom.h
-+++ b/drivers/ufs/host/ufs-qcom.h
-@@ -331,8 +331,9 @@ struct ufs_qcom_host {
- 	struct phy *generic_phy;
- 	struct ufs_hba *hba;
- 	struct ufs_pa_layer_attr dev_req_params;
--	struct clk_bulk_data *clks;
--	u32 num_clks;
-+	struct clk *tx_lane0_sync_clk;
-+	struct clk *rx_lane0_sync_clk;
-+	struct clk *rx_lane1_sync_clk;
- 	bool is_lane_clks_enabled;
- 
- 	struct icc_path *icc_ddr;
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index af8400e956c3d..120b525ad82be 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -2312,6 +2312,7 @@ EXPORT_SYMBOL_GPL(qcom_scm_qseecom_app_send);
+ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
+ 	{ .compatible = "asus,vivobook-s15" },
+ 	{ .compatible = "asus,vivobook-s15-x1p4" },
++	{ .compatible = "asus,zenbook-a14-ux3407na" },
+ 	{ .compatible = "asus,zenbook-a14-ux3407qa" },
+ 	{ .compatible = "asus,zenbook-a14-ux3407ra" },
+ 	{ .compatible = "asus,zenbook-a16-ux3607oa" },
 -- 
 2.53.0
 
