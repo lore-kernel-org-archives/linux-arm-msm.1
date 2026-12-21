@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797816232;
-	b=AD6Po8SPCzfn4ZiG6qD3Hu0tkO/4Vh/CrlZ4ZK2Ksnu5fE4v1O07nx0NHGI/oQEFf59I
-	 Tghxai2RsAE3bKqXvoRv6UGLAgDnw1mYTbWjEKMaM4Qy7dXgzI/wCWkQoRD9FxSfchG7j
-	 diZj1S8l4ZO57ZaHUNX/yDfRxM+deS4H23HIqALSkgLFKQsx/X60S0Oi89YqCgdpiyy8q
-	 N65RLRYLgsUv0GLlVJ/g2JbNiNmmRKFZEnteJlooepFb3LbFdpj70+qlf3dn20n+ATh66
-	 PDzS1PURvsMTjW3M4eMwksR4ryMhyjcHt5xQdUcyJuOq4dSKHhGr4IHvGijBj2bnH3Q==
+	b=WcNuKTERWD28NuKNI0H9BLi20d1PTCzeoG54seU9e2dQewOM6T8AABLTy6iJRUfJ+3/y
+	 4L3WCLJzwv7IzlAegYX35TyMPjX8Ae2oOesJrg8Ip2Vb+u5FI9z9BtYtyN79+OgvbbWfu
+	 dvPeGvJKUz6A7KD0U13cVnMPLpF9RalsXL6MZHU3lRVHjHli3h7C1b5xj3a7YVH9Duc15
+	 btVY13y/YpuhOYkv7/h6lOBa/LWzjab5lJlaIFv4RppflTDv0pcn7+6rPyE0b/KVc8fue
+	 NZ7H57ifOYskaNfue1A1YG+RDppbGkFyYIqAwhZDSOU7tXbqYhHwT2HatZ1gYKGhNOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797816232;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eUpDLVkXoLLwPdZOzdL0tXwNX44czrL63TtIkpbPtKo=;
-	b=js74YCY7L6Iq3Y26Q6+omQoWURRPPH+sDf3Sr3HQFTvws+HMGDTZG1BzxRIkERl6MeOF
-	 O3okpgm7dmXX7eTQO4vIzMY5JDkK4h9p+HvkZ3dVJ1xmrroUPpNTK6MyhI0hRXO3wZzT4
-	 AnHQVAtkzAn07j9z/g3yHkTsTbAXw3dfPDvQeXhCIJjvzvc5Qw2nZWZ09qOFlP3q4iqo2
-	 T1CbEeE6KcXSZNrLFRn95hJE52dkpHobYBDMCNJ5rvIJAprtmNrLQc/fJnt12Nv9HJhxp
-	 AwiD43jlbxNINhm++FvdzWUuiE9ShCV+aSgjlnZt//Ryv7Tp7PBjld5hpSil438JOgA==
+	bh=4NU17JMV68mN+3v9n6TTwipE+deMbDc/vwdcRZsfLoo=;
+	b=LUedp5gbmb1/TMfqAmzllEpaLGVGGi3wyloSRUsGwI2AnrlG+gmnMCkMeKbGJN8GegSu
+	 vKcERgz7/SwhR+otHFu898I2bLyrqfF0ASUkgYhAvBt3gAnZ2znBQET3mPj1FtlM1liIW
+	 5GjZEkmu7vmapvq9d2LnBhk91ikk7YLDW1x4ug3v7GLK/5wKayuEE5lVbTp2uFe41xggl
+	 pja9a5Dw/DcKYEKFmuDhJPjAvfuWaPcAviOSroxi2h5AidwBcktcfZmERXf1mQNIpyz3x
+	 UB5uAhS6rl+NOonfow4Hcv3Dnl1aBE3nPqIQFezQ2QsaV64fWe8FxdOLxh0x4c2eJdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lY4raAsE;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMisrIyr;
+	arc=none smtp.remote-ip=209.85.219.47
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC37F606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5470A606A32F
 	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 01:23:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC37F606A336
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5470A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lY4raAsE
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-921d253bb28so36168666d6.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZMisrIyr
+Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9247e3a4c23so7625776d6.0
         for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 17:23:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816231; x=1798421031; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797816230; x=1798421030; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eUpDLVkXoLLwPdZOzdL0tXwNX44czrL63TtIkpbPtKo=;
-        b=lY4raAsE4NSLJdGAU6c79MmEBpQplnx1f/yOkl/rcPZVlCzhNKebcWGykydyuJwlXD
-         2C8kJg5SIvlyJNvm5V0P0IJ3PEBQu1JdrXXCWQ14X8BU9puxKGS6KJq1tFSU7nd9pFyr
-         lg1CIYF3eDc9Gm9hbSEDhVLgYA8WBIp4DtaMqPx5yOn0YweP6NQX4KN9Stp1d0zNGAcu
-         zMixeyNFwS/tSYxw5+b1EZbZh9W38fLCYWn22OnRTMGSQozr72ypvcPWvX8zE7+FWAmN
-         KUZk+ni8vjQUTC0Def3obL5+9252fM8N2x0xQcmbofNU6blTBRAodL3u1y//R7I2B5gk
-         MVTA==
+        bh=4NU17JMV68mN+3v9n6TTwipE+deMbDc/vwdcRZsfLoo=;
+        b=ZMisrIyrXX27lNm5kgs6AJ4zoC+yKl2W2cpJXgazJVVYcVz/9NZQher/vu31SnLIpV
+         5eBvRShN0Rgain05U0hIhygCWrGtHxkkOdCBf/F1bIhyBeGOLiCa8mdCy+Z4gmUdQKlr
+         7SQg9SoZsQGBTXIBM1DY4iDf2w9Xnx3ve0RfSRm8Wqu1xXjUJ3hBxbrjJLB5dY3mXP43
+         YN3cGBYaQS0l2KximfJVjmhQ8X6MAEpU7k8jplu3ezJooDqR/ESm0s+MjhWyAe1lGSC4
+         VuNdq9J024dGP/jDcpBlHt//Hxo/EjOglTWG5VEMDCmv9q01IRSzoBB0H4IiCQAsdHU1
+         25wQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816231; x=1798421031;
+        d=1e100.net; s=20260707; t=1797816230; x=1798421030;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eUpDLVkXoLLwPdZOzdL0tXwNX44czrL63TtIkpbPtKo=;
-        b=NMQdogC2IZULIt5vIRQoXAy/GijMIA6epwFQ98KwJGdc3eNIETbbONrk2yluYcr3xG
-         0sK/8Ytouyti073ESTVzr6R6lV0h7BfB6ajN8J6JsutYDOEkK6brc8SCHkMirwdhd1tE
-         svXYVDDg19dXcZ1y6CWsz5LYCQ0VRfsa4D0ijUY24YFfVXJRuKMgj7KZHj2eLP/Ssaya
-         kPVdDe6UCWbW+VSZkcPld4tGUTAJ7aq6nd6YFhtoHI/pAN8c1cJeAWf4tTCJZSFNKnA9
-         WOP16IzvXaUx0iYSSXkPQ8sLP+Zen11lp7GlUvMCQiWppedj7KkK2bseV/GTf2yDiNwC
-         ogrw==
-X-Gm-Message-State: AB4q+uELpc7d8FhG3+XP/hKl2PfpFSUq0ISExywrkDXM+QxRh+G/bl7U
-	nm2dRFTfrpab1nB5SQDWZNtoF66C5WYAJIvgyzpN5zTZbrYtxvRJWvNLdQoZcA==
-X-Gm-Gg: AZFdTZd37brYMIRpNqsuOi1oyBE9drOoLNLHH5+HxRDS2WG90gWXah+NBRIwYGA9OvI
-	Hmv5udZ1ll+rcH2j0t6K7eSD5lxIlsIa3HxqIjG7nzrsRzpdvfKxGO0/x9hrFGqAC73HkIpBEAd
-	dF6s7q8DnVJ/c02SFVM5g+Akf5kyf3aHSlI2VZ4y/77We3eZgvVE03XeuiRP5TRkgDb1vmqMyRP
-	RfZNIYXHGmtwac1CdOCJEeulpBTHfdWn6T7E0U7z93a2kA4H9ewYPWQ+ynM6VQGcCYvbJ1kR4uy
-	47T5gugPEZS9i/qf17MeUEj7GnMscMlePx8RBk+CuVLOr0bpvgB7HwZuaaKhzNYn0msfIa5Ep5r
-	ODdsRMhbCN2py1YPyHiCBRIIpY/CScPi/7BQ5l7FlsgCiAlUDugd/7T3V0qpoy7k+t3G7Y5EgIu
-	6OABt3ZC0uIBBt89ajbM2EtCFyc5RNc3t3l4UfIEmbm3Msf9y7cLC6FfAVHgRbbBCPtviG/uaM1
-	wnV+N9x0Dx1Tih39MPf1I9PDaxU4zf8tfYJ1YElunCQceiHSueH6ozOeyOYF+0+8rZp8IAOIyd0
-	J9jNXtGulkxUD6A34Yk4uClZbGCDzj6TP3LMYv7KHEAvxTU3dYAwJHyFr2oZJdHpyQ3Vg7vUKE+
-	afhNdoIudwCGF2CPDnrIyjR/5xS5sNQ==
-X-Received: by 2002:a05:6214:8627:b0:921:7f60:d54f with SMTP id 6a1803df08f44-9246eb9f4a6mr105459756d6.25.1797816230980;
+        bh=4NU17JMV68mN+3v9n6TTwipE+deMbDc/vwdcRZsfLoo=;
+        b=YxCURuNEa5/uKudE4nx1x0T2dKhKCuWll+mwiEzke8PcM/QGajA8T7Begic2j/7T7j
+         IE40raJqnlMxT8GXzdChrSXQB5tHm1ezp9fyGRHqv4wk+k9/+y57kCrVWeG1h4L7Jfv1
+         bzpUYh1LwQ/wOTTPaJSIMRIdr74tUqHRjktnyyz1akPjzTyfqEOoeFi+Mur4DfZGPylv
+         V+GvhKxWeh5Gir/EdBmtDcloUvyblp7+vLgSVPfF8yCOhuvgnJ2ApLsTz5cuKwMyhA4S
+         mTiaIn90X2rP8HC/3IttezJJu0P/Q5fcKEIuWp7Qr2n9wVVUtRdQMmXK0yJXi2gRF27K
+         keZg==
+X-Gm-Message-State: AB4q+uGcGvN25dfpSiCqVxnkLTPoMfhJY7VM044lWJnCn4its7AZqU8u
+	pCXe80jPpocxtqlJDIgi8eYKeLJLITWWo9bcPe1f8KKCmUBQMDhBrlc3GxanKw==
+X-Gm-Gg: AZFdTZdLIQyMz6lx1mTPyLHWp30Sq6trW3jx1WdpumItkCvhwh58XsVsDRznmkBeJLc
+	VPj5ObmNkwEh+6Eci8zEAS7tfIxSJQtGktGExW8PdNO8MOEkHDJkkgN2TfJWpji9I6iQJPiNsoI
+	67x/tJ4k0OvqwqQpWE486/5YBc93TKr7Tbhxri1DwatsfNMgF+uJn6q1IG0AXg/uh3vV6jB+j3p
+	tvVfArzUUDhPZNANhMCU9cZFKtfVliVgvxCyNQTA7oqugD86xXwVLUt50OCEVErx58kpWyH9Kfn
+	+oqBgQ/s671AyPFeVe5syZSISJgbdJHftbXqvoJh7I3A/YCOYDrz908P5W7H8JMp7F99msKAaSR
+	/OuH3kxzJ+c/RqL1kYaNsUIMpzI1GsVDRZ5qCWAypJ1VXXEP0c2veAKp9FDPbA5gIQqL4Km4nh/
+	PGSm9fUamGfI7D/vcOyUUS3rGi+KBOWak1k5PSHRLgt0+tlOFLuDtF1A0Bp1EQ2x464cAquMlWJ
+	WEm3D5Gbf/W/lqxQdi16rObwrayAyc6KFFbw9eMjPuiniXkvsA8N0mFUvTqlpcF84gHQfe9uLji
+	fVfw3a9S/ql3IYBGURmQjywLpvbAC4/iV4FSztPl0JzkFKBjvifxS4INMV42Ig76cVZmzEd3h9h
+	Qb5pZ0+NYbxAP8E70gQTd0ms7lXo96LF++68i2MNRWw4F0o5hDdw=
+X-Received: by 2002:a05:6214:3202:b0:924:948e:9dcd with SMTP id 6a1803df08f44-924948eaaf0mr9695486d6.31.1797816230475;
         Sun, 20 Dec 2026 17:23:50 -0800 (PST)
 Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
         by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5b2bsm42546856d6.3.2026.12.20.17.23.50
@@ -82,10 +82,11 @@ From: Yifei Gao <gyf161023@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org,
 	linux-sound@vger.kernel.org,
-	Yifei Gao <gyf161023@gmail.com>
-Subject: [PATCH 3/5] slimbus: qcom-ngd-ctrl: Disable the interrupt before removing the NGD
-Date: Mon, 21 Dec 2026 01:23:35 +0000
-Message-ID: <20261221012340.24138-4-gyf161023@gmail.com>
+	Yifei Gao <gyf161023@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/5] slimbus: qcom-ngd-ctrl: Cancel ngd_up_work before removing the NGD
+Date: Mon, 21 Dec 2026 01:23:34 +0000
+Message-ID: <20261221012340.24138-3-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221012340.24138-1-gyf161023@gmail.com>
 References: <20261221012340.24138-1-gyf161023@gmail.com>
@@ -100,55 +101,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The controller interrupt is a devm resource of the controller device,
-so it is only freed after qcom_slim_ngd_ctrl_remove() has removed the
-NGD device and thereby freed ctrl->ngd. qcom_slim_ngd_interrupt()
-dereferences ctrl->ngd first thing, so an interrupt in this window
-causes a NULL pointer dereference.
+ngd_up_work is never cancelled, so qcom_slim_ngd_up_worker() can still
+run after qcom_slim_ngd_ctrl_remove() has removed the NGD device, which
+frees ctrl->ngd, and after ctrl itself or the module is gone. The probe
+error path also removes the NGD device before releasing the PDR handle,
+so a PDR callback can still run against it.
 
-Disable the interrupt before removing the NGD device.
+Cancel the work once the notifiers are unregistered. In the probe error
+path, release the PDR handle and cancel the work before removing the
+NGD device.
 
 Found by static analysis.
 
-Fixes: 917809e2280b ("slimbus: ngd: Add qcom SLIMBus NGD driver")
+Fixes: a899d324863a ("slimbus: qcom-ngd-ctrl: add Sub System Restart support")
+Fixes: 2a9d50e9ea40 ("slimbus: qcom-ngd-ctrl: Register callbacks after creating the ngd")
+Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yifei Gao <gyf161023@gmail.com>
 ---
 Based on linux-next.
 Compile-tested only.
 
- drivers/slimbus/qcom-ngd-ctrl.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/slimbus/qcom-ngd-ctrl.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-ctrl.c
-index 1f07d49bd..e34db60d4 100644
+index bfd7084c8..1f07d49bd 100644
 --- a/drivers/slimbus/qcom-ngd-ctrl.c
 +++ b/drivers/slimbus/qcom-ngd-ctrl.c
-@@ -157,6 +157,7 @@ struct qcom_slim_ngd_ctrl {
- 	struct qcom_slim_ngd *ngd;
- 	struct device *dev;
- 	void __iomem *base;
-+	int irq;
- 	struct dma_chan *dma_rx_channel;
- 	struct dma_chan	*dma_tx_channel;
- 	struct qcom_slim_ngd_dma_desc rx_desc[QCOM_SLIM_NGD_DESC_NUM];
-@@ -1695,6 +1696,7 @@ static int qcom_slim_ngd_ctrl_probe(struct platform_device *pdev)
- 	irq = platform_get_irq(pdev, 0);
- 	if (irq < 0)
- 		return irq;
-+	ctrl->irq = irq;
+@@ -1758,7 +1758,11 @@ static int qcom_slim_ngd_ctrl_probe(struct platform_device *pdev)
+ 	return 0;
  
- 	ret = devm_request_irq(dev, irq, qcom_slim_ngd_interrupt,
- 			       IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN,
-@@ -1779,6 +1781,8 @@ static void qcom_slim_ngd_ctrl_remove(struct platform_device *pdev)
+ err_unregister_ngd:
++	/* PDR callbacks may already be running and use the NGD */
++	pdr_handle_release(ctrl->pdr);
++	cancel_work_sync(&ctrl->ngd_up_work);
+ 	qcom_slim_ngd_unregister(ctrl);
++	goto err_destroy_mwq;
+ err_pdr_release:
+ 	pdr_handle_release(ctrl->pdr);
+ err_destroy_mwq:
+@@ -1773,6 +1777,7 @@ static void qcom_slim_ngd_ctrl_remove(struct platform_device *pdev)
+ 
+ 	pdr_handle_release(ctrl->pdr);
  	qcom_unregister_ssr_notifier(ctrl->notifier, &ctrl->nb);
- 	cancel_work_sync(&ctrl->ngd_up_work);
++	cancel_work_sync(&ctrl->ngd_up_work);
  
-+	/* The interrupt handler dereferences ctrl->ngd */
-+	disable_irq(ctrl->irq);
  	qcom_slim_ngd_unregister(ctrl);
  
- 	destroy_workqueue(ctrl->mwq);
 -- 
 2.34.1
 
