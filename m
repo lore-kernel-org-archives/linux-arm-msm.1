@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837697;
-	b=aHot7OcK68n6nTJE7qUC8zxy1Vq9w7EhpLuIjftgq6LmkfxBjHDBWT1EfWugqTNXu2oI
-	 QNtx/kbGntYwOCOd9O3yxW1PdUzdeH/Bm8BQttYswMHYzuUEcMQlIJL7fb/8NWWonVeKF
-	 llf2Xtsz9AdqR6hlFfC8DHS5LDzbFcLHTgs8+KACgBgJ0RiuMyQxv1C5Tz0c1AV1Cz1+T
-	 /8repB5htlMapQ3Ny9pwb58K0Mo+PwcSSDzFs8h4NeO4p6s557xFJPMuL1JobEyyQ/1Ge
-	 rkdkXYrotyoWU5i60DAiCUUZZWdg9EkPbcrp/WKcEAPX6DSWrSqrh3dHM1Ro9mlJYSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837697;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vauEjiZj7pB754CELn7gxU2Bjy3fOOT+GEtB1bNTVlU=;
-	b=HqE0WdMpeDt4oYfUHNW/sUikUfFSBpkI7WxkIBkBvFDSqHZQSeRyymEBMBi2jNbwTDqo
-	 ehsc8hjvWBOr2NHldkktJVXbf2aCdfIV9ywhU7xlL0fx0Koi74EXF3McDgV49KLgf82bW
-	 FPO8Pms6dVTCDvjpFlE2pC8ABA3uuBLMdO+tG2LoXuw2D5Sbq5NM2FZ6SG4IscHpXYV6Q
-	 mpZh6v7ghVlE68582xU9R0KvmW2/3Z8UnoCNX4hpAZji2q62XBwmPln6nzJeKh0ZjWNDm
-	 N/YMYHublQRabTQb3/kN1sD4dnu/+Gv+hfvApUtwax1fgrH5jCxN6bwgDbShpKo5DWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOwE7PtN;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797839267;
+	b=wG92kcdI3K+N7G9ypeLs1X3n3XXIuOPLWk5DcOgNlQ0yhyQSLEaZa/sPhD6VAQfa1yXQ
+	 PeKpDjEW3p3dHvVPVBg0M5scXwONdAJjk36Tx3uSdifOUxpJ50yH1U6yNrWJd0cJY/fY6
+	 d9e8gUbl7I6K4T3yddSK1pOYcQK3gSq7cRDbJR/6ioNYE3NjvvUDkQBdo0IAnGXuxy+In
+	 f/SD+3RBGOYm9EyuYSklJ1Moma8gIhJzk4/f2rlRbCqghERUkaepIBL92sB/QwMyvcxdb
+	 kUOSM/c3LaJDgbhwlBkeOTVPnY1yevitvR1jm6JBAY1W6AkqFTK0W7/8NDL3HjmUplg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839267;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2epumVwnIZSCNE9fIXRBt09rFaftQ2o+EKQIekhimSg=;
+	b=BMImBzzgd1ch6a0SCwF3dBKSaGuN1g+0D5CEkXWDFTGzvDaCSClZfNHbMmoJ327wtGzH
+	 R6hLp7gxStpW5tuPSYFTceX23Gkdi6X178xEAaXLKd7x0YXCe0Wxpmn4fC8yB7Xf7iXXu
+	 KNb5c/KKos9KyQA9oBswXROSTaNUCmwbNjQqQYEa+pSH/QnElYpaDbZVuG3oAfi9Caeug
+	 YNnvnKJLI0dhixQJH6CDPcXRQiDpQ2Tw+iwb7/Yl38TgkPeksFGGalM4Qf1siZYaU8iNC
+	 r9aWCq18EZIy42dE3sCwIE2vlyIbe1AW7QmOH7IP7B4RBoscoAcSsQus1Rjw3hY5dzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjxQl3rX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7853A606A31A;
-	Mon, 21 Dec 2026 07:21:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E880606A31A;
+	Mon, 21 Dec 2026 07:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOwE7PtN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D37821F000D9;
-	Mon, 21 Dec 2026 07:21:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjxQl3rX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797839266;
+	b=YdgPITjD4OASBm/Xn4rpgYHShHQ5ClgTzyssVrhj8bbLMpuno0BlENtQLzDE6zZOBo7k
+	 U5YmrNW2LquXyktT/k0e/BZhZntYdqVr7LIkLUfTalA2PuCjxj21UBt/AsBQ+snoR5nqC
+	 Mzfoakvn4mxl5I8mmVdsDf0yzfOn6BMlIf7bZNv5eokFSor0uKFPnP42hdwcC8TXm4SmA
+	 Pfq5Dncw5XxoqSV70WkLc/nEtuPOTkQaqj+nGhHVqUDbI2BAZcxL0EKodU+paGHUsmQL3
+	 cbCkFV+TgE8xt+hhyjp1FzwcQHS/VLXaF/uHiAnKgVt/yhW/XoKFF/jatEVfsZebNNQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797839266;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2epumVwnIZSCNE9fIXRBt09rFaftQ2o+EKQIekhimSg=;
+	b=r+2U/PGbM7zSgrjalilApR8RPR1EeePHm5EZAH1IpohBUPI7LI7XZ+ogZ/Ht4EXfBUPX
+	 zGFKT5WwoCwOkGM5VpCvYnz4tuOLjUC9OLlSQ/+GFyDgSxH1ELTaH4R3p0C+1MZjnqaRl
+	 jPBh6NHskmB3w+NCcQWQqYzqNmUDkYIwgMYfrhqEefJJ68Tm+0vko3w4Q7/Z6Z9AxccFP
+	 XRZrWngZVHhJWjOz4G1+wdN/q9G2g/HjsW5OE+PwZRQWSd2yVtsTtwRbAcg10YwK6YNWn
+	 Dxqgz5ZUa4+1LfhpC9Z9bbiZNLXsaQMktzJQs+GGkj78OydjMAIibHlKz8EqA5E7XGQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5716B1F000D9;
+	Mon, 21 Dec 2026 07:47:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797837697;
-	bh=vauEjiZj7pB754CELn7gxU2Bjy3fOOT+GEtB1bNTVlU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jOwE7PtNAYsueKHonZCa8LBjskCB3b3TZztlEUM7KHTKXbt9ev96wgBx/szYzmSqa
-	 Rl24AgzDnnLDtAhcAyJ5QfgviuzsViOzpWTh8evEGK3Ku/fGhsXlLsVy4TRst1oZ/m
-	 6NvHy8X+Q+PzHnkbLU9VdRui7DlMudj0vmePX/M9o9xhVVTP+SrnI1mKK0ybVJLXlY
-	 /bYcGbzhf2VVJCfSV8u6yo80bw+pp/JMdHZG02NItZ71W96COKoZrlXZ9cgV7DjaCn
-	 PbEOBu8ZmS/mUnHHd6//KvYnqURDA634XvXRIEUKBzpBsT7UMX0KfW39vWLMk6xtgO
-	 T1MONjtAAJJrQ==
-Message-ID: <5155b05f-5d5b-441f-9ee6-0169941c0791@kernel.org>
-Date: Mon, 21 Dec 2026 08:21:23 +0100
+	s=k20260515; t=1797839266;
+	bh=2epumVwnIZSCNE9fIXRBt09rFaftQ2o+EKQIekhimSg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WjxQl3rX3cSUtlA3JPK10KC2k8SwZrz/UKMThygSsOQ2quH7pd4nDqTbDXCaYFE56
+	 wIHCrQFp8h2tcISAo9px6qfj9V7oRAeUQM877BuSvZ9p10sgmFAiEi4RYdP4d/j5VV
+	 5BlmPaQKOx3a4z+/wJXc97Pp4PEHYdTOmlzjdgRucEeQhmAQZq5XqblFmdc0Gu/j4y
+	 y5h3LEZyFVE7RSuBFf3GgOFNPGMPGrjWlRK0f8coQMJoiyIzgyRL+Hts4szv+unavi
+	 SZwZ8Lv0os+IJXNUq4peJ7TL8boVdkvcc2wuGPXIKY8aRs7dXqn7xEXh3avlZRXgyi
+	 ZSOuyuvRpubFg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E007F55FFC;
+	Mon, 21 Dec 2026 07:47:45 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Mon, 21 Dec 2026 07:47:12 +0000
+Subject: [PATCH] clk: qcom: camcc-sm8250: Keep the GDSC clock on without
+ registering it
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,141 +83,124 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 14/22] dt-bindings: usb: qcom,snps-dwc3: Add Camano
- compatible
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
- <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
- Guru Das Srinagesh <linux@gurudas.dev>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Georgi Djakov <djakov@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org,
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- iommu@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org,
- dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-14-05cf157bf454@inferno0230.in>
- <20261218-cobra-of-therapeutic-chivalry-51d71e@quoll>
- <ayUCca1J2XC93gQS@inferno0230.in>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <ayUCca1J2XC93gQS@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-camcc-sm8250-gdsc-clk-v1-1-999d287f8fe5@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOTQ6CMBCFr0K6diJtKBCvYly0wwBVKaZTDYb07
+ rYal9/L+9sFU3DE4lTtItDLsVt9BnmoBM7GTwRuyCxUrVqpZA+2ATQLIvDSK13DNDAC3m8gu8b
+ qdtTYKRQ5/gg0uu1bfb78mJ/2ShhLX3FYwwQ2GI9zkQoePW0R/mPFNDuOa3iXgymlD+DMqPOwA
+ AAA
+X-Change-ID: 20261218-b4-camcc-sm8250-gdsc-clk-174b56f5c72c
+To: Bjorn Andersson <andersson@kernel.org>, Stephen Boyd <sboyd@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Atanas Filipov <atanas.filipov@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839265; l=3289;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=CMr2JU8n/U01m2eDMAUEm4L483UlrlrHJuuQb8PBN1I=;
+ b=WYMiZ3dLUA86U088ZLhB0xmc9k7z8fIev376Sv3xRa9wHP2BHdY9WhZzxrPHbhMqjfhAaG3lL
+ YQTYC8U0rBNDIpQ6hF/KzoC+qYPjJi3vQzPdrhn65d64Of/sfuhu5mN
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
 Content-Transfer-Encoding: 7bit
 
-On 18/12/2026 10:52, Aditya Choudhury wrote:
-> On Fri, Dec 18, 2026 at 09:46:37AM +0100, Krzysztof Kozlowski wrote:
->> On Mon, Dec 14, 2026 at 11:06:32AM +0000, Aditya Choudhury wrote:
->>> Document the Camano dwc3 compatible.
->>>
->>> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
->>> ---
->>>  Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml | 3 +++
->>>  1 file changed, 3 insertions(+)
->>>
->>> diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
->>> index dcc60562c585..a12eba900895 100644
->>> --- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
->>> +++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
->>> @@ -24,6 +24,7 @@ properties:
->>>    compatible:
->>>      items:
->>>        - enum:
->>> +          - qcom,camano-dwc3
->>>            - qcom,eliza-dwc3
->>>            - qcom,glymur-dwc3
->>>            - qcom,glymur-dwc3-mp
->>> @@ -364,6 +365,7 @@ allOf:
->>>          compatible:
->>>            contains:
->>>              enum:
->>> +              - qcom,camano-dwc3
->>>                - qcom,eliza-dwc3
->>>                - qcom,milos-dwc3
->>>                - qcom,nord-dwc3
->>> @@ -550,6 +552,7 @@ allOf:
->>>          compatible:
->>>            contains:
->>>              enum:
->>> +              - qcom,camano-dwc3
->>>                - qcom,glymur-dwc3
->>
->> You have more instances with difference in interrupts?
->>
-> I'm not sure I get the question. If you mean other USB instances with
-> different interrupts (like the USB 2.0 only ones this block was
-> relaxed for), then no, Camano only has the one controller. It's a
-> USB 3 capable one, the Nord CE 4 just doesn't wire up the SS lanes,
-> so the board caps it at high-speed.
-> 
-> I put it here because its interrupts are the same as Milos: dwc_usb3,
-> pwr_event, dp_hs_phy_irq, dm_hs_phy_irq and ss_phy_irq. Downstream
-> has no hs_phy_irq for it, so the sm8550 block didn't fit.
+From: Erik Peterson <emcp@enser.io>
 
+cam_cc_gdsc_clk is registered as a CLK_IS_CRITICAL branch of
+cam_cc_xo_clk_src, so the clock framework keeps that RCG enabled for as
+long as the system runs, whether or not a camera is in use. That holds
+the camera clock controller's bi_tcxo vote, which keeps CXO from being
+released in system suspend.
 
-This if:then: block, IIUC, has variable interrupt number, so in your
-case you should find stricter one or create a new if:then: section.
+The other camera clock controllers of this generation (sm8150, sc8180x,
+sm8450, sm8550) do not register the GDSC clock. They list it in
+clk_cbcrs, so qcom_branch_set_clk_en() turns it on once at probe and
+nothing holds its parent. Do the same here.
+
+Tested on a Samsung Galaxy Tab S7+ (SM8250). With the cameras off,
+cam_cc_gdsc_clk is gone from clk_summary and cam_cc_xo_clk_src is no
+longer enabled. With the cameras on, all three sensors bind, and the
+rear and front cameras each captured 20 of 20 frames with no camss, CCI
+or GDSC errors.
+
+The code and this changelog were prepared with the help of an AI coding
+assistant. The submitter has reviewed both and takes responsibility for
+them.
+
+Signed-off-by: Erik Peterson <emcp@enser.io>
+---
+---
+ drivers/clk/qcom/camcc-sm8250.c | 29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/clk/qcom/camcc-sm8250.c b/drivers/clk/qcom/camcc-sm8250.c
+index 21e942367621..f04991e753c2 100644
+--- a/drivers/clk/qcom/camcc-sm8250.c
++++ b/drivers/clk/qcom/camcc-sm8250.c
+@@ -1448,24 +1448,6 @@ static struct clk_branch cam_cc_fd_core_uar_clk = {
+ 	},
+ };
+ 
+-static struct clk_branch cam_cc_gdsc_clk = {
+-	.halt_reg = 0xc16c,
+-	.halt_check = BRANCH_HALT,
+-	.clkr = {
+-		.enable_reg = 0xc16c,
+-		.enable_mask = BIT(0),
+-		.hw.init = &(struct clk_init_data){
+-			.name = "cam_cc_gdsc_clk",
+-			.parent_hws = (const struct clk_hw*[]){
+-				&cam_cc_xo_clk_src.clkr.hw
+-			},
+-			.num_parents = 1,
+-			.flags = CLK_IS_CRITICAL | CLK_SET_RATE_PARENT,
+-			.ops = &clk_branch2_ops,
+-		},
+-	},
+-};
+-
+ static struct clk_branch cam_cc_icp_ahb_clk = {
+ 	.halt_reg = 0xc094,
+ 	.halt_check = BRANCH_HALT,
+@@ -2303,7 +2285,6 @@ static struct clk_regmap *cam_cc_sm8250_clocks[] = {
+ 	[CAM_CC_FD_CORE_CLK] = &cam_cc_fd_core_clk.clkr,
+ 	[CAM_CC_FD_CORE_CLK_SRC] = &cam_cc_fd_core_clk_src.clkr,
+ 	[CAM_CC_FD_CORE_UAR_CLK] = &cam_cc_fd_core_uar_clk.clkr,
+-	[CAM_CC_GDSC_CLK] = &cam_cc_gdsc_clk.clkr,
+ 	[CAM_CC_ICP_AHB_CLK] = &cam_cc_icp_ahb_clk.clkr,
+ 	[CAM_CC_ICP_CLK] = &cam_cc_icp_clk.clkr,
+ 	[CAM_CC_ICP_CLK_SRC] = &cam_cc_icp_clk_src.clkr,
+@@ -2405,7 +2386,17 @@ static const struct regmap_config cam_cc_sm8250_regmap_config = {
+ 	.fast_io = true,
+ };
+ 
++static const u32 cam_cc_sm8250_critical_cbcrs[] = {
++	0xc16c, /* CAM_CC_GDSC_CLK */
++};
++
++static const struct qcom_cc_driver_data cam_cc_sm8250_driver_data = {
++	.clk_cbcrs = cam_cc_sm8250_critical_cbcrs,
++	.num_clk_cbcrs = ARRAY_SIZE(cam_cc_sm8250_critical_cbcrs),
++};
++
+ static const struct qcom_cc_desc cam_cc_sm8250_desc = {
++	.driver_data = &cam_cc_sm8250_driver_data,
+ 	.config = &cam_cc_sm8250_regmap_config,
+ 	.clks = cam_cc_sm8250_clocks,
+ 	.num_clks = ARRAY_SIZE(cam_cc_sm8250_clocks),
+
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261218-b4-camcc-sm8250-gdsc-clk-174b56f5c72c
 
 Best regards,
-Krzysztof
+--  
+Erik Peterson <emcp@enser.io>
+
+
