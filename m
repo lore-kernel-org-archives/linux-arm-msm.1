@@ -1,83 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832503;
-	b=zfwfaKuMDKe2ES2g3aN/lEGaQPnmWAs9JMfkmbpo7PQCIRqv4KjYgd07kzpt0FRlhA8X
-	 3hgnkdTi5P+hJCwechAifwF80FKfK8T22Z/oll6H/ixNWczLFj/RQrSRuTF0rWQES+/yE
-	 YCVjeg4X6FJ+c+KZHNa7GNkFDKxczuiP6Ar7/9QHJdFG5kDiWzpKmOaMPt8+dnVuhJLza
-	 gI4wQ0FMmw+dCd6P3SGEXlqJgrQDtam0NPHGzfqOe88RpCcr9Citdck1gJv2SvPCytycq
-	 tw+wFVA2DL5nOcTEOS8NExihirgQStglLK2Qq5AEQ+BEugu59xJMkOMVZ/FbAPRIIDg==
+	t=1797832989;
+	b=yfgzIr6MNTeADJyf5cg0NLeF+RiQnqQK0xvh9v4j+ifVghWCKBR4gKZrGJJ2cI3kiRQC
+	 DBHae5NhQ1P38UKUmJHpvdzgKRCKTbXVLDbcEe51CmBOivf9m5F8A78j9DC+YNQb8b929
+	 p/RwPBQvqT68W3Rw4h2RjwD0j0nbxyzgwL0iXo5nTI5LB4pXPSPHNZGb+8CQXQdOMY5Zd
+	 5dQPZiLY1l6q4aXVn+jxYQ6ojYaufG6tYiYZm7IfsLlLBBZhf4qp/prymSC7j7vL8a7+K
+	 CuYC96M9wRLnG5QeV0BUYow27q9Vj4qy00+OZzd4CflgN9gBBcfFOg+dfhdU8Z4sm+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832503;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=jmI/+QXIbympAoquGujpBDdUQFekZ71WTaai1q/B+Sc=;
-	b=OVI23u9vCbjlInInj9nPxkT6LzeAQO9/lgsP047oxBbOj8jCO/1o/791iCNbCWKeYbC/
-	 DmhslgMfY/NLg71/CeUJV+G/In3h0gUHujl3IToNFttockx8rwXr9sr1JRAFnQ8moLvrk
-	 AdgSInw/BYph4kZ7CfekW0EY5kye/wg4xmNAg0T3PdSMzsgKmym3Z1stR3ztc2AaOCTP2
-	 NENvzNKYrNljP29euYcH2UL94OXpHBEdy3IiAPGpfFwvcyTI90gdpOFsdu8EX3jy6Fntk
-	 qjmM8yGuGNMiZf7W/1dCEJe1DNxwLfGANqEbFLdw0Dt5a+ZR8pbv/cyC5+Wb4vDTJjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832989;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ppBD7sHI6ETnCz+J9LDh0TCkBwlOe2bYysezCHZKcTo=;
+	b=z9njfqB1gndYja0p4YA421GG6sp4ng4DVTnq836p5NviPfRp94/spM+zwCjQdgdFh9dD
+	 tg50okBnlyDLvUR4JKIpfIMvZvWxH3ug2IAT3iqmYxihkOQ2FGVq92O6GbPLIvqkWdE7Z
+	 4KDpLJ6uEkhLEJOhkDH/XW5jGqQT5KVZYj8rCywR9FWeAolF9F7gAp4DmkOzs0XVNftpZ
+	 Ik1Gwt879vjZUypZv/z51ecAVO/fDAU2krAfX+t0c2SCOPtIH8P69oUy3UU4y9WevM9vE
+	 QI6Xzf37VxuADVOZlO3ot3KqI/O5n2sK21yT7I77nJGC4o2hWoP0XgQcOCiVdcpTPvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="E1/wCPCL";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cSWz30JU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=csvjiFHt;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D34E606A333;
-	Mon, 21 Dec 2026 05:55:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D34E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA77606A31A
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABA77606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=E1/wCPCL
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cSWz30JU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=csvjiFHt
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4aoEp951680
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:03:07 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ppBD7sHI6ETnCz+J9LDh0TCkBwlOe2bYysezCHZKcTo=; b=cSWz30JUSi9tAUQ6
+	7oP17pT39fg3rGII3Ksfe0NQZfKT76PLJa6BGb9AHuFFJqVU48pQr1aqa/zsQdPg
+	pwOi3iXzQ35qmg3QcXv2js0NfLTdmifs6P+co6paYfj1aoQdRzY976gkX03Q/aQi
+	W6uXUexyZ1p5fL13ojQKfnwA9TvRE5nkdSwtVWZIm3nOTirxwntqXdcpWKxHYHy+
+	jg1A+9QEKrv/sR7IkdLqarrzW30T6/i81IA98eWvJH7IA0UBXZ826lP/6/OHnZ5F
+	cQT7xCdqkoUyDdO7KIlscNasPI9agFhc+yRQq5cyGZ3S1Orx9wjwdGG3czHvT/yO
+	cf+iIA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnja8mrds-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 06:03:07 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b99151950fso3698178a91.2
+        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 22:03:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797832502; x=1829368502;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=jmI/+QXIbympAoquGujpBDdUQFekZ71WTaai1q/B+Sc=;
-  b=E1/wCPCLnmzTL2R2aCJE95dJczUU7Hz6sfW4Cxkjr3bRKX9XcsPQvLC2
-   BWsKTArBV6xGdOCHKFmgVff/KJoboUjPpChvPog5/h/8eFhCc0Mve2fAq
-   6vDdn6RuZR0c3+MTBkMwMDIwR79AsgAypFPoZeyKNxjTMHmy7tCiOITMg
-   OkUemLvHsgnBvjhJjqKlN0/TgLEc9u2mBUBGeCORz8DIfrQfCJts35j0P
-   RSwDmSmTxkX+DUVZPuSTA4zWK0duAnCb7HobmbdacXbmeL4TVayq/SgE3
-   HAdOKqgGIDSgvFMzwgfqtkRLk/JtWq5Pl4NqY7iF6v/Em+5AXZ9c3XYkV
-   Q==;
-X-CSE-ConnectionGUID: 4adOi+SATAWUux5apMnVqg==
-X-CSE-MsgGUID: 9WZfw6mtRjeljY5SAWlTgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6871504"
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6871504"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 21:55:02 -0800
-X-CSE-ConnectionGUID: pxjOtzWVSaGYwkk88F3kxQ==
-X-CSE-MsgGUID: otSsyoM6QCGKxOjGuGlaEQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18921230"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa007.fm.intel.com with ESMTP; 20 Dec 2026 21:54:59 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xfWML-000000000KZ-0NnI;
-	Mon, 21 Dec 2026 05:54:57 +0000
-Date: Mon, 21 Dec 2026 06:54:09 +0100
-From: kernel test robot <lkp@intel.com>
-To: =?iso-8859-1?Q?Ram=F3n_Jes=FAs?= Miranda <ramonjesusmiranda@gmail.com>,
-	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
-Cc: oe-kbuild-all@lists.linux.dev, "Rafael J . Wysocki" <rafael@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-Subject: Re: [PATCH 1/2] nvme-pci: do not shut the controller down before a
- hibernation restore
-Message-ID: <20261221065023.sb0P3e8h-lkp@intel.com>
-References: <20261220075435.1269722-2-ramonjesusmiranda@gmail.com>
+        d=oss.qualcomm.com; s=google; t=1797832986; x=1798437786; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ppBD7sHI6ETnCz+J9LDh0TCkBwlOe2bYysezCHZKcTo=;
+        b=csvjiFHtyAj2ynLxrxj8BALFF8nieWwBjTwRvP+pXPvuv2XY1zipX3n1W8UNCiAOJd
+         LZV/VzCJy9Fxh1Sg5he9RijnBviGssxTgjATb6AVaWyrm0pApIhfVmzcOvXuV+P0RuS9
+         PwN0eklwte78LHUaLCbTUDeHboSVlGK8qoi6rR1wbR4jbDx6Oi33JABIK5Hz+Z3QD02l
+         1p3I1LvDN1FR8UraopjV9SF4SFjsLIxbi1KYdWguI8atfe7tVZMU8wYagb1+M7heXljp
+         Atn3dBAgnQeCv7eHE7LyvIYAKg4GcOzknrZpBMGSwc/zRvq6M9rogBTAI22bzZncyBbh
+         EPug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797832986; x=1798437786;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ppBD7sHI6ETnCz+J9LDh0TCkBwlOe2bYysezCHZKcTo=;
+        b=nPlWcW9v81nwTOvj5KS177E04tuIlMLMHkYw9qm8dU//5B6heK3USGP6Nyqu1cBCtJ
+         Gq6xTS31FuMQ8vfJEG0zU8QDaLJzeJu0YbrhS4B19aYOcksQecRpKbozwXqFtvdAnKUR
+         xMoSh4T1R7S1RrgVzMeqv5YkFKFnjqInx/WfIqu0Ddt2Kq8zvorCx6ZR456yd41Wn1Fv
+         QcSCtJh48lbPZ4VfrGo6fQxaMmob6zJeSS1nhICAR1gqPOOj8CyniHvC/tB62G2fJgJ6
+         d3R3WbkLYgi9l+iQ0/UwclOLQTVAcCfkuvI9yAJAPYKB96y7q430NMEIIoKxU2lbrEhl
+         1WUw==
+X-Forwarded-Encrypted: i=1; AL+hErEQqkJZ1ddyqjRsbygYmxEY8VoLsM3wXeg++xbHN+NYjo4jSDO0UnBB37MULPWPazVVeb8rBn4VOgO8SntI@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6dgOnrv1JYNVVN7sCcYbzOM+fwBYnW3gkbCLbKZ097iob9GDj
+	Q8N+3XrfiyvjNVsvvPOYKcy4lpdhnjnqGCMGm9kKdyTA89npDzjOps276SiBPbS88LEszsG5lXl
+	c49aVxXraiipDlskIlnNl4v7QRW3pZ4Eo8MNNhcquotgPw07l5G18p8rfJp/WVcjnYk7G
+X-Gm-Gg: AZFdTZdcNtMNFNPQ7D4syjiX6QmzGx0uJvqF00GJWDsv47zpFY6egMouSjc/0PIl+iO
+	TYi4KViSGBQn1MWh2g133m1VAi8iVk4Q9pAaHzTrYFn7s4JKpquRcMI8BL9VRw2GHICAW7Z4QCq
+	oPipW3RN4N2gp5ySd23dqsrpDmXyJBpv46Uro/nww4vV1IkJ7dYMpfaIgzhWY0OlTZBYA9E3JZX
+	aglk6U255Dbf2Ble4XB8VgAiD5Lo8UAGpcnr3ybRUpDGlnwpt64L9nKFdVutmRINLwsN3kGeFT2
+	/iqkc1pC4hwVkQvfG29zKEWh/b3xs+OkY4s0Cs++llXNSlXac5I/gyuto6MA+0q28dVgRbEJGjN
+	yNVWlryE8ebP51rfHtHKjFEIlMytstnYRwEskpXXKcNspkLrhj++Novz7Efa63sm6OrWs5srjly
+	cfUXjFyR9LYuk=
+X-Received: by 2002:a17:90b:39af:b0:3b9:be4b:9850 with SMTP id 98e67ed59e1d1-3b9be4ba3c4mr4228247a91.14.1797832986225;
+        Sun, 20 Dec 2026 22:03:06 -0800 (PST)
+X-Received: by 2002:a17:90b:39af:b0:3b9:be4b:9850 with SMTP id 98e67ed59e1d1-3b9be4ba3c4mr4228223a91.14.1797832985740;
+        Sun, 20 Dec 2026 22:03:05 -0800 (PST)
+Received: from [10.217.216.99] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm3307387a91.15.2026.12.20.22.02.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 22:03:05 -0800 (PST)
+Message-ID: <b8083abc-18f1-4509-86cd-2b3dff354918@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 11:32:57 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -87,54 +116,199 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261220075435.1269722-2-ramonjesusmiranda@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 03/10] clk: qcom: Add a driver for PDM GP_MN fractional
+ clock divider
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Linus Walleij <linusw@kernel.org>,
+        Richard Cochran
+ <richardcochran@gmail.com>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
+        Imran Shaik <imran.shaik@oss.qualcomm.com>,
+        Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-gpio@vger.kernel.org, netdev@vger.kernel.org
+References: <20261124-b4-pdm_clk_gp_mnd_v2-v3-0-98db26a87500@oss.qualcomm.com>
+ <20261124-b4-pdm_clk_gp_mnd_v2-v3-3-98db26a87500@oss.qualcomm.com>
+ <640bd0cd-5a44-40fc-bd22-4d0e9ff153ec@oss.qualcomm.com>
+Content-Language: en-US
+From: Taniya Das <taniya.das@oss.qualcomm.com>
+In-Reply-To: <640bd0cd-5a44-40fc-bd22-4d0e9ff153ec@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: U723ElPUg0h5UBwtkooW3awy4ru04xWe
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNiBTYWx0ZWRfX8KTXTCzL5XNf
+ eBTagO9evPjLG4KOCySk3fBNaNJSUsmScq02x6cxFT5XBHPFgrnfiuByzfpARdK3TphDcSglaU6
+ uEVrrt49fvhDtqoAB6/MWP6MnKspzy4=
+X-Authority-Analysis: v=2.4 cv=cu4OAF4i c=1 sm=1 tr=0 ts=6b28c11b cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=vzxzzSuvkxf35BCqmGkA:9 a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-GUID: U723ElPUg0h5UBwtkooW3awy4ru04xWe
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNiBTYWx0ZWRfXzEcngDrFIXI1
+ wXnYgs1qEohcJfqQ593LWz22WoeTEochUDpIwvlB8A4R7DTnVxFAEWHw6nd82eKIsAY4ulGKRvm
+ Qhrk91OvUUlFTbE2zXnn7JQP2ru5TZfWuvUisjzohKRhxU5zBoENM8PBfH/EAnUPHlL3Xv0tKjl
+ lpFjkECTo245Taa2OiLEOwrmRNnSu3Yve5KYkneX+JP9SwI3eGeooZ2pGOZB8vXOpfZ77PQ9m+D
+ 6lqZHSlSDyw4GTQYplLNP0xEH+8XCBT3MXxOq0mRIO787B+GknKGmn+tIi3RJnPUOsZLtz7Wplv
+ HA0Mq820EinJMRePaZFmBziOr1mDMvv3i1+9OScO2X18L9GYVm+u6xq95JOZ54wbIaxddRUY9Qh
+ CLL9n7iuOb+2Nzufgd6uXnh5myqnkTlLw9H4HGeRLgFmF3T0smHSIFRGYngpS6HJg47hyEpltv1
+ 25ckFNbaxcFa/1XkP7Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 adultscore=0 suspectscore=0 lowpriorityscore=0
+ malwarescore=0 priorityscore=1501 phishscore=0 impostorscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210016
 
-Hi Ramón,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on next-20261218]
-[also build test WARNING on linus/master v7.4]
-[cannot apply to linux-nvme/for-next v7.4-rc7 v7.4-rc6 v7.4-rc5]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Ram-n-Jes-s-Miranda/nvme-pci-do-not-shut-the-controller-down-before-a-hibernation-restore/20261220-075434
-base:   next-20261218
-patch link:    https://lore.kernel.org/r/20261220075435.1269722-2-ramonjesusmiranda%40gmail.com
-patch subject: [PATCH 1/2] nvme-pci: do not shut the controller down before a hibernation restore
-config: i386-randconfig-2200-20261221 (https://download.01.org/0day-ci/archive/20261221/20261221065023.sb0P3e8h-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221065023.sb0P3e8h-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261221065023.sb0P3e8h-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> drivers/nvme/host/pci.c:4187:13: warning: variable 'nvme_pm_restoring' set but not used [-Wunused-but-set-global]
-    4187 | static bool nvme_pm_restoring;
-         |             ^
-   1 warning generated.
 
 
-vim +/nvme_pm_restoring +4187 drivers/nvme/host/pci.c
+On 12/2/2026 5:25 PM, Konrad Dybcio wrote:
+> On 11/23/26 8:51 PM, Taniya Das wrote:
+>> The PDM (Pulse Density Modulation) hardware block on Qualcomm SoCs
+>> contains a GP_MN clock divider that produces a fractional output
+>> frequency from a fixed input clock (typically TCXO4):
+> 
+> [...]
+> 
+>> +static int gp_mnd_clk_runtime_resume(struct clk_gp_mnd *gp)
+>> +{
+>> +	return pm_runtime_resume_and_get(gp->dev);
+>> +}
+>> +
+>> +static void gp_mnd_clk_runtime_put(struct clk_gp_mnd *gp)
+>> +{
+>> +	pm_runtime_put(gp->dev);
+>> +}
+> 
+> These wrappers are totally unnecessary and confusing, just call
+> pm_runtime_... directly
+> 
 
-  4182	
-  4183	/*
-  4184	 * Set between PM_RESTORE_PREPARE and PM_POST_RESTORE, i.e. while the boot
-  4185	 * kernel quiesces devices before jumping to the hibernation image.
-  4186	 */
-> 4187	static bool nvme_pm_restoring;
-  4188	
+Sure, will fix it.
+
+> 
+>> +static int gp_mnd_clk_set_rate(struct clk_hw *hw, unsigned long rate,
+>> +			       unsigned long parent_rate)
+>> +{
+>> +	struct clk_gp_mnd *gp = to_clk_gp_mnd(hw);
+>> +	unsigned long m = 0, n = 0;
+>> +	unsigned int d_val, n_val;
+>> +	int ret;
+>> +
+>> +	rational_best_approximation(rate, parent_rate,
+>> +				    (unsigned long)GP_MND_MAX_M,
+>> +				    (unsigned long)GP_MND_MAX_N,
+>> +				    &m, &n);
+>> +	if (!m || !n)
+>> +		return -EINVAL;
+>> +
+>> +	if (n <= 2 * m + 1)
+>> +		return -EINVAL;
+>> +
+>> +	ret = gp_mnd_clk_runtime_resume(gp);
+>> +	if (ret)
+>> +		return ret;
+> 
+> Use PM_RUNTIME_ACQUIRE_IF_ENABLED() to shed all the gotos
+> 
+
+Will take care.
+
+>> +
+>> +	ret = regmap_write(gp->regmap, GP_MND_MDIV_REG, m);
+>> +	if (ret)
+>> +		goto err_runtime_put;
+>> +
+>> +	/* N divider holds the 1's complement of (N - M), N_WIDTH bits wide */
+>> +	n_val = ~(n - m) & GP_MND_MAX_N;
+> 
+> FIELD_PREP, please
+> 
+> 
+
+Will take care.
+
+> 
+>> +static unsigned long gp_mnd_clk_recalc_rate(struct clk_hw *hw,
+>> +					    unsigned long parent_rate)
+>> +{
+>> +	struct clk_gp_mnd *gp = to_clk_gp_mnd(hw);
+>> +	unsigned int m_val, n_val;
+>> +	int ret;
+>> +
+>> +	ret = gp_mnd_clk_runtime_resume(gp);
+>> +	if (ret)
+>> +		return 0;
+>> +
+>> +	ret = regmap_read(gp->regmap, GP_MND_MDIV_REG, &m_val);
+>> +	if (ret)
+>> +		goto out_runtime_put;
+>> +
+>> +	m_val &= GP_MND_MAX_M;
+> 
+> Likewise, FIELD_GET and ACQUIRE
+> 
+
+Will fix it in the next patch.
+
+> [...]
+> 
+>> +static int clk_gp_mnd_probe(struct platform_device *pdev)
+>> +{
+>> +	struct clk_parent_data parent_data = { .index = 0 };
+>> +	struct clk_init_data init = {
+>> +		.name		= "gp_mn_clk",
+> 
+> Is there always at most one instance?
+> 
+
+Yes, it is one instance.
+
+>> +		.ops		= &clk_gp_mnd_ops,
+>> +		.parent_data	= &parent_data,
+>> +		.num_parents	= 1,
+>> +		.flags		= CLK_GET_RATE_NOCACHE,
+> 
+> Is this really necessary? i.e. do we expect the rate to change
+> without Linux knowing?
+> 
+
+The intent is to let DT configure the PDM XO4 output rate without
+retuning GP_MN's parent clock.
+
+In v4, I will remove the probe-time clk_set_rate() call and
+CLK_SET_RATE_PARENT from GP_MN. E.g. DT now requests 4.8 MHz for
+GCC_PDM_XO4_CLK, which CCF propagates through the GCC branch to its
+divider. GP_MN uses the existing parent rate and adjusts only its M/N
+ratio to achieve the requested output rate.
+
+>> +	};
+>> +	struct device *dev = &pdev->dev;
+>> +	struct clk_gp_mnd *gp;
+>> +	struct clk *clk;
+>> +	void __iomem *base;
+>> +	int ret;
+> 
+> nit: please keep a reverse-Christmas-tree sorting
+> 
+
+Sure.
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Taniya Das
+
