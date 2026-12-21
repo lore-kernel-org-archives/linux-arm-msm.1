@@ -1,112 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859096;
-	b=Q71OMF0j7J+JEqyW+9b0Jwt+sItmLxO3Yn1aw/lUntpGt3wvUqcYh+CgnYpBYWBY0I+C
-	 6qToomm66MVAcZ+jm7/rUGPCbTOcv3eyRo3gsGDTHDuV9RhCNM45ngAx1sSNH1QX4I2az
-	 dYWYt56WXvOdR68g2Eh3Hai4suGEjcJ8CBD4gy7aZs3b8EkxnsfvGYpxaJl6hkbJjIKs6
-	 QMh29YqUwTMUme44jTNOOz0WI0X1y4zSMxH4bx0yXCHuQJH7rBHNF6Cq80l81MckcXiV8
-	 JPrZqYgJqgZY+T4bKkX+cTdbJeUlWQB2LFY/hZmBAGyXRdX2bF8MuzqrHr4lNFSDQdQ==
+	t=1797859188;
+	b=kbsGQwov1Zw9w94pAoqt+Wxl27IcYtWzAyqbo380+A06kR9fpXnDz4Eq1n81aDawMqdP
+	 i1abesFcx5CKXNxIm7p1LmbFnEwozhqmLk32wNVBZMSwCPguOuIu0yARmcy9ffrr+B3Io
+	 vkE/jpU/RRMFZm6aar3RxZTBKLgRfQbZyJgyPszMojS2NLS8uzIFcCuE0QTTZpmHsmEU+
+	 yyCY+KfEZL2hd5L2CfF4fsBWvioUSGFpxOrPHg5YyrJmF9GEXmb+tWMAhkvbau/Vpaxpu
+	 KYXHYjSS/0xZZlnm0hGlHN47pyjzkB12ZsdfLvu6f5HVrKTUZBpiP4aXRDyGlvkT1fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859188;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=PwZP8p2rnhnb02NMHbX5AsPD7025l1j1nghskCQBZGA=;
-	b=Nu+B0GxMCS/XawMLjGJ3frwLRWI6y/YPL/EvQq+E+8aZuP8zbN4O6vwPj/+B5bDAYkYw
-	 qMCTgRjoPriViEs8rloxSSz1f8in1TqlLO3gX4MV1v7u53CKhDQwBaRxhecFziwqmrS0K
-	 yw5pN+KOF2yWCTlHtaW+pORQNCVbIedzk4IcoWhioNgj7f8rQBFlAPG5tba+UifIg15KD
-	 GdYIa1Re19DqUItnf72bAPkg0wFVHXcrM4hAX3mH6aJyhxxb8CCf1Yjj151pBAa+cIljF
-	 2x9ACF06+Q+Ycsg60ceg602V7lIgycEaiTxGIuCvaxM4r3tnnfmWNQbIxzm5aU7j60A==
+	bh=re6Kq7dxiJiq5GPjQ701hGq56xnYokLuWY0lfS/iyDs=;
+	b=ICMW4wYQf4CtiLuwvltTyb2WsErpAVqNWXjH7G32IOiuIAFPgsY3xQgQ8PidOCDCifL9
+	 g7KDdjf4aCiRlvNKyNxqO1s+3gt7+QkX9XIECXJiHCpGUAvj+hHbnfrKf9njz7eefrMHC
+	 TT8I8XI5qUpfs77f9SS6LJEnyl2wXHJBH4brM/ejZwNzywZR0BvTCvxAAYj4iS9qWWZFW
+	 skgUYKDzs39cyKLJfD/VeqdHUJMDB0uIUtZ0Q4Rej/Mp1kkGdmqTdSnDplW1EtNxaBg5I
+	 fkC4d4/yD/0ELHIB1xGUH+2rq8ATWNXqv1BrymmnqaIHPuL0BIszGeRqANjF6FlKowg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gvqNxPF4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gnUB0nM7;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OvBRxcJK;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OtuOfjW8;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E34606A336
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17E34606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9ACC606A335
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:19:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9ACC606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gvqNxPF4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gnUB0nM7
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OvBRxcJK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OtuOfjW8
 Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVAE01036799
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:18:15 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBV9V51036794
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:19:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	PwZP8p2rnhnb02NMHbX5AsPD7025l1j1nghskCQBZGA=; b=gvqNxPF4kBdxlkWm
-	ueujidJbITLhH5QgfvkKlM9C56OU+AiTLy61nnoJmLBnDSBp03CRW0sugiMW/5DZ
-	pPiRlXg3rV2uvPC2Ql+xV7w6h+cyFa7R+PYYxIg/E20W1q7RuLl5G7FiRupKqp8l
-	QfzChHc/NHM3OsE+zjGcHgmTGT9Qd29e+o+D/eCBPmfCpu3lIxiQpiFO1PagBpFD
-	glhaWu4ndNin+FuaqL6huNK/w8MJlC71BT9x8weUaZaOiWPiEpJ1CwFiaxprZoJQ
-	wmIo7tVkbCsQp9zUKzLMetE30W+Xp5TePhOi1CrW710grCkyMsgTxffTiglYX9w4
-	CmavzA==
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rha02-1
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=re6Kq7dxiJiq5GPjQ701hG
+	q56xnYokLuWY0lfS/iyDs=; b=OvBRxcJKpfeH7+iNs35H10tkDX1vp+vI0rRWfw
+	7uRkmzNNGYIAFvXPqd4gQFq89p9x9OMymdmFLRjarIyYEFmscp46Sp81F7AUa4Dq
+	7fArhwdJnM8seHff0zkWBil/gjr+IzZkvqZPi8494EZPZBkLJ0fFWLp+e2TnF8+J
+	+OKlFDUDoQR2U62N/+yOiV025X9Z1GCBeE6wrcGRkEOONgWdK7JA3ezZlyrJUDAP
+	GdflljyTS055lTCqH7+y7F8unZA0Hd57JyZvz9spg9f5fPAwf92z6fNLBedxNqlI
+	RARlEfpIzub9KGRxBOv/aSjJjp42ua/Q/RaYGacW+Pxcdprg==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rha51-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:18:15 +0000 (GMT)
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f1210f6638so220808e0c.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 05:18:15 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:19:45 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bb9ad93808so110785a91.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 05:19:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797859094; x=1798463894; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PwZP8p2rnhnb02NMHbX5AsPD7025l1j1nghskCQBZGA=;
-        b=gnUB0nM7ZXtq1Is7NA90QxPlbQuwZKLlNIVHy/f/kcwD9WP8aGPVC8hzhlYfLe67NF
-         H8cYPt/x4QunxELiA7aiAFfxDocfUxigZrDzA249ikjS0/N0kK7eGsQ/BYrisL0R+oCr
-         yEcguuqF2UkLd86z3wXzpAEf4iSwGVgQVWRf+Dn6E0MtZWGsW/DRV+g9EQevuV7J8Q4D
-         bDjNBhb9ZyNGTsnbf8jvF2q552KbThtaSEH3R7E0O/7WD+G4nZBPI+aK9X5Oq5oy1jZl
-         /M9Zh3BfAaK5Nv/r4xVFUhHJKOJtK2Oer9cZvdComSflUaLIHM7sYxuJFUDG6EOhF63w
-         E2mQ==
+        d=oss.qualcomm.com; s=google; t=1797859185; x=1798463985; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=re6Kq7dxiJiq5GPjQ701hGq56xnYokLuWY0lfS/iyDs=;
+        b=OtuOfjW8U+QUa8QOOHdRmtQcPe/HQENtv3qQOyObE0p4sRIeNP6BrvEa4A2/mZzKrd
+         XeuBcASylIC5rpSStGCcd8PZlYXP2IQ/ihH946Su3ipPsjNuWJqXQ6a5KcrfjajGns5o
+         h84Lw+E/pFR5cttAKTNdQMS9J4NOVi0VQVZPrPE3rqgFfi1Wiyylc1etmnrzvoxlqeSk
+         Tmx9LVlZfAmtV3xgOOyU4HF3cT80RMjvB3lIzkrhvn6zniWMKJosctI1YKhp4r3GOICz
+         9/KeRIDEUc88R2iE2uwkLJHEWaAeHpA/86qVU26AzlpC/68phHAJB6T1+/Gf7qwPU6sN
+         tlmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797859094; x=1798463894;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PwZP8p2rnhnb02NMHbX5AsPD7025l1j1nghskCQBZGA=;
-        b=2niBy5/qU4EU98gj8Pp01MpE0iKkt69wICEK/ph00Qi1Pp3OrqORdnJF2uMqi2TMSd
-         gSEiYAOuOo7Anoksn4IFP1gQegoiNRBzvsSm8mJZjEGRQyL3kaFgXPXzXz17ikXvAg+o
-         5/LpeHIQL/QVEUNlgwzgnSfg2Xc6ryu5V+bGHdpqecfeTYLRz05rvvduymKmXJZqxH4m
-         TM3wgwXVFSlIsSbETGU8ozUdDZ5T6o7gvAPtNnba2xuEawO12iJGW2xaIN2qN/17r5/f
-         JiYiccUHCsTGndSRY+0sdceOi1uWk1NQ7MIETMt6UNh5TI6qZRmmRCZNUht/F7FNbdOb
-         V1ZA==
-X-Forwarded-Encrypted: i=1; AL+hErEt0R/mQrNMp1fZUWEDxP+bTuzIYjc9TN3PCUNKJc6innGzU08MkMqfpgL0/V/RF1V7I0kf0sf6tjrE581Q@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVK/dAdAP9DLoVffgoga2MyYBy+PH4SVZzV/sIxBvMwQ+G72xu
-	ApxgNO9VYXfo+87QcqTXujk9TGIJWyb1r+qtKI/6TnUIdIq1EtKYMPhZVxZTeelKX5uqH/co14J
-	7R3+r7WhKOr0KPblPPR8XH7N26fvjqDsG5A+diLTTnSmoj5t4SHg6YfXecJd/lbnlnVKF
-X-Gm-Gg: AZFdTZchzFw0OQ0jtHHASQqj1cunz1tM9344AIqEdTGm+Za5EgYWGrvZBYSBiYTJcsd
-	5Gk8iMGyiuBQmjXIkKUb26W6S2Zk63nM/zqVllH0i6HRV66/81oBe9WxtHGuMrQDMmAQSA2EtwW
-	2sm4yuxws7thVTGOEtKbjVoGfx2rGL91gqxLOk8yeEX6pH3sr18BxfFMmjp6reyKjCrOUCTCGDk
-	39oRLxL/QZ2I4cH7+2hHrGMhUXz//ikOS5Tc4kXlvr8yGTZoP9DLHxP2WvHyVqFrZCmOLCX42Em
-	nrCuwfc9in03CPMvo5ldRwlLtHiMuHcV+0enMCbYxmaCUHA5wi1UYz77HYy+YpL5cAxMntEEvNs
-	gBxOi8o0UmTmzaxffIPdvk+VMI8+tjRzX2TWnYjTssKNtLrWIUuE1fHtRTZPbG6Png0Q6fHwEuf
-	bZmUjfTA==
-X-Received: by 2002:ac5:c5a9:0:b0:5f1:be08:f35c with SMTP id 71dfb90a1353d-5f1d886dc46mr1761362e0c.1.1797859094127;
-        Mon, 21 Dec 2026 05:18:14 -0800 (PST)
-X-Received: by 2002:ac5:c5a9:0:b0:5f1:be08:f35c with SMTP id 71dfb90a1353d-5f1d886dc46mr1761330e0c.1.1797859093602;
-        Mon, 21 Dec 2026 05:18:13 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c59d2ab1ae7sm38806666b.56.2026.12.21.05.18.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 05:18:12 -0800 (PST)
-Message-ID: <b8f28524-c1aa-4de9-8c58-0b25d416409d@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 14:18:09 +0100
+        d=1e100.net; s=20260707; t=1797859185; x=1798463985;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=re6Kq7dxiJiq5GPjQ701hGq56xnYokLuWY0lfS/iyDs=;
+        b=n6E0Pd3Ube00Dsq/LHaRhjEuLVnRuhAJWzjhGYLrGfEaLQ1/09EVjspgXFBFoRuurS
+         bjPGAIAdBT8Aoh492dUHtvyol/ArSx0iASih5YxbUDJfC93mIVhUoKpBMER/X+j2/tYJ
+         uX2WdNAGzcq2KsPyFCkfmB2xEZwphkEKB05N5HjCit9ddvQ9daweEbU8WufXsxj0j8ae
+         QupqjWq9O1GBR9O6rrf38pUBkykDCic9OxZq/9pbZXSkOglK7e27d99hMb75yHQ0vqNQ
+         Go/gCBK7YAuce6RGRO9rnZ2A/ap1nxi/M1p/39Ry1Kwk4wVtrZ6NDb8dqWcjEPtVLRr6
+         xH4Q==
+X-Forwarded-Encrypted: i=1; AL+hErEocOg+6RfwI5XGBy6d6EPTpE0mQgq3N4Z/FUpvXf0JIMR7+xL0NElnd7Z5TOG7k0qjRPisbRKTlTxDz3H5@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSCHJ6MFarBIvZyKE+R/xCwOnZrw25StDcvWT44pfXXz7DFoYa
+	kwOAgzZeZnrdxCOlwOByd0Y+Y1Qc6IKiTIgvblAI4GIDbFcHFe9WagUesZ84wvsscbw2FSqLLxn
+	dKE810mBN8iumCgl7gQUu/vfUPNfS4ArakqybDhBvxN/iGZ5nlE0uiFTGJqVFidlNHkDJ
+X-Gm-Gg: AZFdTZdb1JsDD/q5CdUI89YgQs4kAEDLIQeGzfxSPSBDu7EgGxz/LAqmCs56V4CVezu
+	LsATHbThr7iQ2KPO/Vj+5FZg91yatSsrw3OAUjNcxBeGHEe22/hGZZhrne7CLmwNBETN3h0L1jo
+	k+ZCurfVkZa8ilXMsrk61qOWoX/0U6GVDaEw6MAIgL1Z6w6XoQeLAJMuvv+MQRQnweFs3esTNmA
+	uMIQQkWwv4EIWigo13o1Cn1MlaZkbNX3HhigCH2yyH++prB5wZfbTwOsIWFRmsz8Sb4sleWKzm9
+	DYoHsYXYBKZXEX3LdHdURL+1VQ0Y2kR1IY6yU2MzRjDuTfx0zFeASS9koXJSPznBcmgQGlXJNRK
+	BXihp9C/W53SSARbUXCTl+6xwhq+xO52RgT69nU9qymsaRepacSv8ik22zqkbDnw1MTOwv3nGyo
+	jugw73jyp0KubdeFRbAZSk
+X-Received: by 2002:a17:90b:4ac5:b0:3ae:3e9b:5265 with SMTP id 98e67ed59e1d1-3b9b41c7325mr3766027a91.26.1797859184941;
+        Mon, 21 Dec 2026 05:19:44 -0800 (PST)
+X-Received: by 2002:a17:90b:4ac5:b0:3ae:3e9b:5265 with SMTP id 98e67ed59e1d1-3b9b41c7325mr3765999a91.26.1797859184296;
+        Mon, 21 Dec 2026 05:19:44 -0800 (PST)
+Received: from hu-vdadhani-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm11905064a91.6.2026.12.21.05.19.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:19:43 -0800 (PST)
+From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+Subject: [PATCH v8 0/3] Add Qualcomm i3c controller driver support
+Date: Mon, 21 Dec 2026 18:49:28 +0530
+Message-Id: <20261221-i3c-qcom-geni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,41 +115,52 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] pinctrl: qcom: lpass-lpi: Restore pin configuration
- after LPASS power collapse
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Bartosz Golaszewski <brgl@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAGAnKWsC/yXNQQ6CMBBA0auQWTtJaY2oVzEsbDvimNDWGTAmh
+ LtTcfk2/y+gJEwK12YBoQ8r51RxPjQQnvc0EHKsBmvsqbWtQXYB3yGPOFBi1Cg45kiocylZJuw
+ oeNe5o3fmAjVShB783Qe3/m+d/YvC9KvCum5KBHkKggAAAA==
+X-Change-ID: 20261210-i3c-qcom-geni-sdr-mode-support-7ecb3734b309
+To: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+        Alexandre Belloni <alexandre.belloni@bootlin.com>,
+        Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
         Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261216131607.242430-1-shengchao.guo@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261216131607.242430-1-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX1t+Y8qwX6cJv
- LImpHRp/gfKHOVum6UpLnJ/NRsh4srG+EaCzU6TBmNHahGji8lxhzShtd+srbndaZOF2kS6ya++
- v5z6iiYnqkVnTyNsjnFloSjXOXkhjnKW5O/ELxng3vmuqc6DiW8VRByyF6KSExyfmL5M/mHcNUc
- wlKXRo6kaa34xeLnbiyXavtmq5715FYJxh3qh6JLnWvAXh/Xvs/zyemzyMAGCzVPAzGXwwWnM16
- sTXMtu2JgOo5yQnMyK4Jm5DfcVF86KZhz3JnWQhtXfgzVaAPtUZYvenx7o7luPoSTGTQ5gt7Mwr
- I8WY3GsaGkCeakoSg9zmsa8D4uTS19H06PIRR/yYZQ3L9+iGZNeHxYYRvAmUTncMxJx/lIysU1X
- wThDnkxhonfIZ9Jk3/HaDbufZb7m2tMbjEvYiJyiZ+DI0qBJYAiJci+xn0Hc/64YGDlEJligeY3
- b3BYH2juejif8pK8ShQ==
-X-Proofpoint-GUID: yWqEbKYchkXT4jABSptcpjnwruD6UeOi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX5AKHVu/dSU+Y
- HyKNuZgt+47mid+RooMlApIgxU/eAzg4R5aY7oWuTx7fAQW752NXduEkF5R08RZXA1DfDNF3UdG
- eLYoKg8Pc+Z0tiUUDIpWeOKKXtbXWuU=
-X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b292717 cx=c_pps
- a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+        Abel Vesa <abelvesa@kernel.org>
+Cc: mukesh.savaliya@oss.qualcomm.com, linux-i3c@lists.infradead.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859179; l=14399;
+ i=viken.dadhaniya@oss.qualcomm.com; s=20260324; h=from:subject:message-id;
+ bh=yfIa3+alL0vP9peNfoEN80PhVWqrJ7PyROURx9cBQCM=;
+ b=vO5pg1X5BzBvhnc0UIM6TeOi6+eodq+UP+M1Tawv3zFNfO6En6kn9M3IPG0SvrQux3QVjMxX0
+ 3rWzqM4vb/bCmkDP3DXEhhKnSCuB5qHwioKGjAcD2N+pNrIh50UUetb
+X-Developer-Key: i=viken.dadhaniya@oss.qualcomm.com; a=ed25519;
+ pk=C39f+LOIGhh/02LQpT46TsUSXRvBn9qXC8Xb26KJ44Y=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX2FG7p7bExwNF
+ Yph+vU0+edjSDWedl7UolAXYhdshTVSMHevJKTFMmEiHL5eIb3eXEL+qoxeJRTyWKBcah/XL+ZW
+ fUsZCIHPmXJUNJUM/8XFkqwe5ZpkVDwLEsRaMt+f/gEtdwkTTd8aYKdiInbgalLk8hY7RiGWx6e
+ c8Nh9i3io0TVpv8f+jHZVE9H95+lSqGUH/vlPFQIYP/0WsFnTyvuLaRruNCxsN9p5eNoZHU2pld
+ cZaeni+vi2/kSDiCOUfOwtaSX2Z68pB2v2sXJJC/MGOM9qplV41VG91nLoXdmNRT7xQ7wk2Xe6w
+ aK0ZwX6h66TSbAJkgVl5mdzCAfJCULglkon9/NJMTKrwyaxlMBGqRYw0bWscn1PK3LsqP+zy0Um
+ IxuQFfVktXgtbvpA62/QassOxymdQaOttvHjiyWLiWk7+H5iOcLg2SXNG0+OXasCnnS9DhgKvAV
+ Kaj70zzIqCQhpvhbWkw==
+X-Proofpoint-GUID: dS9GV2GbBWu4snsptLQs136KA6X6dHfv
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX4JZU1OOrxPwb
+ IQWPG6bfKq8sImyHoXE//astcosIrJYeF+wbEDCHJCLell0sLv4jRQRtw9iwU58RVwu5VomaIiC
+ 6BBT0xxaOIBxGnlfZO7/C3qIWgzJv+Y=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b292772 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=4jDCy1W9mg1DQbjohmcA:9 a=QEXdDO2ut3YA:10
- a=XD7yVLdPMpWraOa8Un9W:22
-X-Proofpoint-ORIG-GUID: yWqEbKYchkXT4jABSptcpjnwruD6UeOi
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8 a=P-IC7800AAAA:8
+ a=8AirrxEcAAAA:8 a=JfrnYn6hAAAA:8 a=uGeBCsqDftBCGbEDgNQA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22 a=TjNXssC_j7lpFel5tvFf:22 a=d3PnA9EDa4IxuAV0gXij:22
+ a=ST-jHhOKWsTCqRlWije3:22 a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-ORIG-GUID: dS9GV2GbBWu4snsptLQs136KA6X6dHfv
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
@@ -160,46 +170,233 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210031
 
-On 12/16/26 2:16 PM, Shawn Guo wrote:
-> The LPASS LPI pin controller loses its register contents when the LPASS
-> is power collapsed, which happens whenever the audio DSP is stopped or
-> restarted, whether audio is playing or not. The driver never programs
-> the pins again, so after an ADSP restart every pin is left in its reset
-> state: an input with a pull down, muxed to function 0. On the Lenovo
-> Yoga Slim 7x, this disconnects the clock and data pins of both speaker
-> SoundWire buses and drives the SD_N lines of the four WSA884x amplifiers
-> low. The amplifiers never attach again and playback stays silent.
-> 
-> Keep a copy of the values written to the pin configuration, pin value
-> and slew rate registers, and write them back when the registers no
-> longer match the copy. Write the value registers before the
-> configuration registers, as lpi_config_set() does, so that outputs
-> don't glitch. Also keep the value of a pin that lpi_gpio_set_mux()
-> leaves driving as it was without writing it. The separate slew rate
-> registers are shared between pins, so only compare and restore the
-> fields set through this driver.
-> 
-> Check this on runtime resume. The consumers of the pin controller resume
-> it through their device links before they resume themselves, so the
-> pins are restored before the SoundWire controllers restart their links.
-> A pin controller that stays runtime active across an ADSP restart, as
-> during playback, isn't resumed, so also register for the LPASS SSR
-> notifications and check an active pin controller once the DSP is back.
-> The pin registers stay accessible while the DSP is down, they only lose
-> their contents.
-> 
-> Since the runtime resume callback now takes the lock, initialize it
-> with devm_mutex_init() before enabling runtime PM, so that it stays
-> valid until devres has disabled runtime PM.
-> 
-> Tested on the Lenovo Yoga Slim 7x by stopping and starting the ADSP
-> through the remoteproc sysfs interface during playback and while audio
-> was idle.
-> 
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> ---
-> Changes in v2:
+This patchset adds i3c controller support for the qualcomm's QUPV3 based
+Serial engine (SE) hardware controller.
 
-Sashiko still has a couple of grumpy points
+The I3C SE(Serial Engine) controller implements I3C master functionality
+as defined in the MIPI Specifications for I3C, Version 1.0.
 
-Konrad
+This patchset was tested on kaanapali MTP device and data transfer has been
+tested in I3C SDR mode.
+
+Features tested and supported:
+  Standard CCC commands.
+  I3C SDR mode private transfers in PIO mode.
+  I2C transfers in PIO mode.
+
+Signed-off-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Signed-off-by: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+
+----
+Changes in v8:
+- Take over posting and maintaining this series from Mukesh Savaliya.
+- Update the MAINTAINERS and DT binding contact to Viken Dadhaniya.
+- Initialize the IBI_C block required for I3C SDR address-phase operation on
+  QUPv3.
+- Update the DT binding to describe the required IBI_C register region and
+  manager interrupt.
+- Restrict private transfers to SDR mode, reject unsupported HDR modes, and
+  remove the unsupported HDR capability advertisement.
+- Fix kernel test robot build failures, including missing MMIO/bitfield headers
+  and updated geni_icc_get() API usage.
+- Clean up unused headers and macros, improve naming/comments, and address
+  strict checkpatch formatting issues.
+- Improve FIFO-depth validation and transfer error handling: complete on GENI
+  or DMA callback errors and abort only while a GENI command remains active.
+- Use GENI resource activate/deactivate helpers; make cleanup safe for
+  runtime-suspended devices, cover both PM-enabled and PM-disabled builds,
+  and fail probe if initial deactivation fails.
+- Update the DT binding example to place I3C below its GENI QUP wrapper and
+  use the correct two-address/two-size-cell reg format.
+- Serialize transfer-buffer teardown with irq_lock to avoid races with RX FIFO
+  IRQ handling.
+- Report actual byte counts for successful private SDR reads, including
+  T-bit-terminated short reads.
+- Register targets that accepted an address before a later DAA failure while
+  preserving the original DAA error.
+- Link to v7: https://lore.kernel.org/all/20261104122155.3789346-1-mukesh.savaliya@oss.qualcomm.com/
+
+v6->v7 :
+ - Removed inline functions from i3c-qcom-geni.c where unnecessary and changed relevant
+   helpers to return error values instead of void so failures can be propagated to callers.
+ - Changed priv_xfers() to i3c_xfers() as part of i3c_master_controller_ops latest update.
+ - Replaced set_new_addr_slot() and clear_new_addr_slot() with direct set_bit()/clear_bit().
+ - Removed unused io.h, of.h, and of_platform.h header files as suggested by Krzysztof.
+ - Moved invalid address validation to the caller and made invalid addresses a hard error.
+ - Used the tx_depth structure member instead of hard-coding half the FIFO size as 32 bytes.
+ - Removed explicit 0 and 1 assignments from enum i3c_bus_phase since they are the default
+   enum values.
+ - geni_i3c_irq(): Replaced manual FIFO accesses with i3c_readl_fifo() and i3c_writel_fifo().
+ - geni_i3c_irq(): Replaced spin_lock() with scoped_guard() and removed the runtime-PM
+   mutex lock/unlock helpers in favor of scoped_guard(mutex) at callers.
+ - geni_i3c_irq(): Removed goto usage so register clearing and completion handling remain
+   outside the scoped lock.
+ - geni_i3c_irq(): Kept IRQ clearance after the required interrupt handling instead of
+   moving it immediately after reading IRQ status.
+ - geni_i3c_perform_daa(): Changed USE_7E handling so it is sent only for the first device.
+ - Replaced pm_runtime_enable() with devm_pm_runtime_enable() for device-managed runtime PM.
+ - geni_i3c_master_i2c_xfers(): Corrected I2C transfers to use OPEN_DRAIN_MODE instead of
+   PUSH_PULL_MODE.
+ - Removed attach()/detach() framework callbacks and the unused geni_i3c_i2c_dev_data structure.
+ - Kept I3C_ADDR_MASK within the I3C address range instead of the I2C address range definitions.
+ - Declared loop variables directly in the for statements.
+ - Combined separate bit test and clear operations using __test_and_clear_bit().
+ - Removed explicit pm_runtime_mark_last_busy() calls before pm_runtime_put_autosuspend().
+ - Removed unnecessary fallthrough statements from the CCC switch in senc_ccc_cmd().
+ - Removed explicit NULL initializers and retained only implemented callbacks.
+ - Replaced mutex_init() with devm_mutex_init() and propagated its return value.
+ - Simplified the probe resource-on/resource-off flow around geni_i3c_hw_init().
+ - Used devm_add_action_or_reset() with a helper to unregister the I3C master during probe
+   cleanup, allowing geni_i3c_remove() to be removed.
+ - Replaced SET_RUNTIME_PM_OPS() with the newer DEFINE_RUNTIME_DEV_PM_OPS() runtime-PM macro.
+ - Updated [PATCH v6 2/3] commit log to clarify that the driver does not currently support IBI.
+ - dt-bindings: Fixed the unevaluated-properties validation error caused by the unexpected
+   clock-names property.
+ - dt-bindings: Simplified the commit message and clarified the Qualcomm I3C controller
+   description.
+ - dt-bindings: Updated qcom,geni-se.yaml to document the Qualcomm I3C controller as a
+   valid GENI SE child node.
+ - dt-bindings: Added IBI controller/hardware details to complete the hardware description.
+ - dt-bindings: Removed Rob's Reviewed-by tag due to above binding changes.
+Link to v6: https://lore.kernel.org/lkml/20250701071852.2107800-1-mukesh.savaliya@oss.qualcomm.com/
+
+v5->v6 :
+ - Cleaned up with the alignment and Addressed comments from Alok.
+ - Kconfig change - Do not Depends on I3C. Follow same as other i3c controller drivers.
+ - Probe : Do not set PM to active state as controller is not initialized yet.
+ - Updated email domain from quicinc.com to oss.qualcomm.com.
+Link to v5: https://lore.kernel.org/all/20250420081530.2708238-1-quic_msavaliy@quicinc.com/
+
+v4->v5:
+ - Define macros value in lower case hex.
+ - Removed unused macro SLV_ADDR_SHFT.
+ - Used FIELD_PREP to write command into M_PARAM and removed CCC_HDR_CMD_SHFT macro.
+ - Include units.h headerfile and use xHZ macros instead of local defined macro.
+ - Changed PACKING_BYTES_PW to PACKING_BYTES_PER_WORD.
+ - I3C_ADDR_MASK : Use I2C_ADDR_MASK instead of local define and maintain i3c purpose.
+ - geni_i3c_clk_map: converted array initializations for frequency mapping as per C99 standard.
+ - Removed bus NULL pointer check from geni_i3c_clk_map_idx() as it's not possible to NULL there.
+ - inline functions set_new_addr_slot(), clear_new_addr_slot() and is_new_addr_slot_set().
+ - geni_i3c_handle_err() : Added line space after each condition and removed %s from string print.
+ - geni_i3c_irq() : Used hardcoded value 4 for sizeof(u32 val).
+ - geni_i3c_irq() : simplified condition check and alignment with new variable fifo_read_status.
+ - _i3c_geni_execute_command() : Reversed if and else block for natural positive look.
+ - geni_i3c_perform_daa() : DCR, BCR, PID - used GENMASK and FIELD_PREP instead of manual shift.
+ - geni_i3c_perform_daa() : Used parity8() function to simplify and add a comment for readability.
+Link to v4: https://lore.kernel.org/all/20250411113516.87958-1-quic_msavaliy@quicinc.com/
+
+v3->v4:
+ - Dropped "clock-names" property from dt-bindings as suggested by krzysztof.
+ - Makefile: Correct order sequence for i3c-qcom-geni.c.
+ - Indentation corrected around print statement.
+ - geni_i3c_probe() : Exit with return 0 instead of ret for success.
+ - Added sparse annotations around i3c_geni_runtime_get_mutex_lock()/_unlock().
+Link to v3: https://lore.kernel.org/lkml/20250403134644.3935983-1-quic_msavaliy@quicinc.com/T/
+
+v2 -> v3:
+ - Removed "master" word from compatible and dt-bindings filename.
+ - Changed compatible qcom,i3c-master to qcom,geni-i3c.
+ - Renamed qcom,i3c-master.yaml to qcom,geni-i3c.yaml matchin to compatible name.
+ - Removed const from compatible property from yaml.
+ - Changed driver file name from qcom-i3c-master.c to i3c-qcom-geni.c.
+ - Changed Kconfig and Makefile accordingly as per driver filename changes.
+ - Changed se-clk to se inside devm_clk_get(&pdev->dev, "se-clk").
+ - Removed "se-clock-frequency" read from DTSI and fixed frequency within driver.
+Link to v2: https://patchwork.kernel.org/project/linux-arm-msm/cover/20250326141641.3471906-1-quic_msavaliy@quicinc.com/
+
+v1-> v2 :
+ - Removed bindings word from subject title of dt-bindings patch.
+ - Use Controller name instead of Master as per MIPI alliance guidance and updated title.
+ - Added description field for the i3c master into dt-bindings.
+ - Changed title to "Qualcomm Geni based QUP I3C Controller".
+ - Changed compatible to "qcom,i3c-master" matching dt-binding file and driver.
+ - Changed "interrupts-extended" property to "interrupts" as suggested by krzysztof.
+ - Dropped reg, clock minItems and added maxItems similar to other dt-bindings.
+ - Removed clock-names property from dt-bindings suggested by Krzysztof, Bjorn.
+ - Set "se-clock-frequency"  set it within drivers as suggested by Rob.
+ - Removed "dfs-index" property and manage it within driver as suggested by Rob.
+ - Removed "interrupts" maxItems as we need only 1 interrupt in this change.
+ - Added comment for mutex lock mentioning purpose in sruct geni_i3c_dev .
+ - Return with dev_err_probe() instead of error log and then return -ENXIO from probe().
+ - Removed dev_dbg(&pdev->dev, "Geni I3C probed\n") print log as suggested by krzysztof.
+ - Removed CONFIG_PM and else part around runtime PM operations following other drivers.
+ - Removed Module alias MODULE_ALIAS("platform:geni_i3c_master").
+ - Replaced MASTER with GENI in the Title of MAINTAINER file.
+ - Removed duplications from the commit log and removed unwanted statement.
+ - Formatted license and copyright similar to other files.
+ - Removed SLV_ADDR_MSK and used FIELD_PREP/FIELD_GET instead of local bit shifting operations.
+ - Used direct bit positions for each internal Error bit of DM_I3C_CB_ERR.
+ - Removed Unused SLV_ADDR_MSK and added SLAVE_ADDR_MASK as GENMASK(15,9).
+ - Renamed spinlock as irq_lock.
+ - Removed dfs_idx from geni_i3c_dev and made it local inside qcom_geni_i3c_conf().
+ - Use boolean cur_is_write instead of enum i3c_trans_dir/gi3c->cur_rnw.
+ - Used DECLARE_BITMAP and related set/clear_bit APIs instead of manual operation.
+ - Inline the error messages from geni_i3c_err_log directly to improve readability
+   and avoid unnecessary jumps caused by the geni_i3c_err_code enum.
+ - Converted clk_src_freq of struct geni_i3c_clk_settings to HZ.
+ - Removed unwanted debug logs from geni_i3c_clk_map_idx().
+ - clk_od_fld and itr renamed to clk_od_idx and clk_idx respectively to map actual usage.
+ - Added se-clock-frequency to be read from DTSI, if none, then default to 100MHz source.
+ - Changed Error log during bus_init() if OD and PP mode frequencies avaiable or not.
+ - Used FIELD_PREP and standard BIT operations inside qcom_geni_i3c_conf() instead manual shifting.
+ - Removed unnecessary parentheses from geni_i3c_irq().
+ - Moved geni_se_abort_m_cmd() implementation to a new helper function geni_i3c_abort_xfer().
+ - Removed unwanted reinitialization of cur_len, cur_idx, cur_rnw from _i3c_geni_execute_command().
+ - Removed dev_dbg logs which were meant for developmental debug purpose.
+ - Removed unnecessary check nxfers <= 0 from geni_i3c_master_priv_xfers().
+ - Replaced devm_kzalloc() by kzalloc() inside geni_i3c_master_attach_i2c_dev() to use
+   kfree() from counter function geni_i3c_master_detach_i2c_dev().
+ - Replaced devm_kzalloc() by kzalloc() inside geni_i3c_master_attach_i3c_dev() to use
+   kfree() from counter function geni_i3c_master_detach_i3c_dev().
+ - Removed geni_i3c_master_reattach_i3c_dev() function as default returns 0.
+ - Removed goto label from geni_i3c_master_bus_init() by reorganizing internal code.
+   Also used i3c_geni_runtime_get_mutex_lock()/unlock() instead of get_sync() similar to other places.
+ - Added indent to fallthrough for switch cases inside geni_i3c_master_supports_ccc_cmd().
+ - Renamed i3c_geni_rsrcs_init() to i3c_geni_resources_init().
+ - Changed devm_ioremap_resource() to devm_platform_ioremap_resource(), removed platform_get_resource().
+ - Replaced dev_err() with dev_err_probe() for core clock named se-clk.
+ - Removed development debug prints for votings from gi3c->se.icc_paths.
+ - Probe(): Changed all dev_err() to dev_error_probe() with proper log messages.
+ - Probe(): Moved static resource allocation immediately after gi3c object allocation.
+ - Probe(): Disabled PM if i3c master registration fails during probe().
+ - Remove(): Unregister master first and then added Disable of PM as opposite to probe().
+ - Removed I3C_CCC_ENTHDR support as it's not supported.
+Link to v1: https://lore.kernel.org/lkml/20250205143109.2955321-1-quic_msavaliy@quicinc.com/
+
+---
+To: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Frank Li <Frank.Li@nxp.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: mukesh.savaliya@oss.qualcomm.com
+Cc: linux-i3c@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Mukesh Kumar Savaliya (3):
+      dt-bindings: i3c: Add support for Qualcomm I3C controller
+      i3c: master: Add Qualcomm I3C controller driver
+      MAINTAINERS: Add maintainer for Qualcomm's I3C controller driver
+
+ .../devicetree/bindings/i3c/qcom,geni-i3c.yaml     |  120 ++
+ .../devicetree/bindings/soc/qcom/qcom,geni-se.yaml |    6 +
+ MAINTAINERS                                        |    8 +
+ drivers/i3c/master/Kconfig                         |   12 +
+ drivers/i3c/master/Makefile                        |    1 +
+ drivers/i3c/master/i3c-qcom-geni.c                 | 1267 ++++++++++++++++++++
+ 6 files changed, 1414 insertions(+)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261210-i3c-qcom-geni-sdr-mode-support-7ecb3734b309
+
+Best regards,
+--  
+Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+
