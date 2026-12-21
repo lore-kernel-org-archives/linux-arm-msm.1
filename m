@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858808;
-	b=g/61RlkqmKtY4JlJkZHczEehYm2w4V7YuqdLk/vfq/jY5xNQDJ3alUu9RmuCbtwpC823
-	 M1acRBXZU6MRdFxLYycXE6UytS//t5DprrLqSjQzPrbcepMbbBSx6WBKGPJS0asLUeXpl
-	 E71RrNCXITdYDTrdNSElH7GrOEnSPbD3hDXwetu7QCw7eY2CeHTQsF9XlgA7ZweS31KZY
-	 xofxb+CdKBw2YS0PL4I487UHyBl+9A2EWivKeBAWZNM4k+CJ4PBwjrkNgQQzP3A+yoMaz
-	 CqOkZSkNLESKxVnYlpqVMEhStR1S3PoRKs5SQObAk5PjETkbBk7GRAdRya8ZmCiAWfQ==
+	t=1797859051;
+	b=Cs+YUD2W3EpI29I3sEY3lN7eflXmv3OZM2yYu/I5vj2M8s9HkLy6xrwJykv3bSnZrxBF
+	 vGrApQhhEeVY9SJ1d5Cpr06QFZQgJJLaL0b1dl4QQ8NNr9jucOUVZz4js0CFIgCte/vvw
+	 9usvrIymbOYHf6+opZhtQoX5+fIqneoJ1fmWLWvwIiVY+q4bG01izfsztcRwZKPPk9a5K
+	 n0NZlej7jJ15m7p8M75L4S0bHBcTH4tsUo33RLsGsXPiuvMD7cfOjofeS6JnrTAE/HIkX
+	 F5A5Zl4scPMbrnRbd+5CxGFOqMCcC8nMbmSTlt9pU4NAc0/ZUfDpNqcO4/7UMEjrQXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858808;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=O5vOOOz34RL+UfwiYi28MClHy+lmb7+inJgz2fN2Trs=;
-	b=qJEJ3tqRc7pcqniOq7UjLoZzfHmh8WY54GZKoiTStiQA742V8KwUs7pn2moOWmW8mg88
-	 h17eu/rnu+ZiyPOOoIle+i8ICAhns/AzJBFmf3kxIg2FAPFQCehhmNM50jSmIbjHgPlA3
-	 f+NUY4NUVITk6rdyUHtk4SB5eWVXQsrQKd9yUfoxb34iX/QiUCy8jgzzn8ivDL1dRDIsS
-	 Wuc+sHV2Z4J9BEAqzOU1ysMViHwkSAY7kfd/9kJsvt1/6dskTi86qKVi25uScoQ7dBY6s
-	 +7+YBID8njapP05ydg55gAEBQUXg7omUlUk0k8mjOKyThwyHmlOiNbVNORb6bsiQ0qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859051;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=eAtPjup6ODKVsYCh87SBwuTs6BNdZo6yIWUk2G/z8Uk=;
+	b=kdG3uUcPYF3chnOb/5VH7XVQN0G9I4hdhy7fxgz53V9IXVnkYly8cSnC1EnurVc3jYNF
+	 LBgI6eWhXZVwk56PK7tcttBdfbwE84F4+wGkJPI5tq+2JAoq+hKk1cqGa5so6kJkshUKT
+	 EVJO3NUnpyFk6wTCbAKdUBXrygzNJOm8HQW6LGxCyiCfog4y3LRFWcCWJIcR09KvSvavE
+	 ofO8MjkhRfqo2jgKJ9eZR+H3QGhJXr/+vxp1osb4qPb9pNCsB7ycW0WOo8L/lkQ3IyuY3
+	 c8PKr+fXtB+zj3Ep2IFE+DLNAB6IheceKydiwyhH2x1rCpbJDCE1X37OZQJwC4uXl3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeWObsqM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBKHKaun;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3ECA606A31A;
-	Mon, 21 Dec 2026 13:13:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A307D606A31A;
+	Mon, 21 Dec 2026 13:17:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A307D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeWObsqM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDAD51F000D9;
-	Mon, 21 Dec 2026 13:13:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797858807;
-	bh=O5vOOOz34RL+UfwiYi28MClHy+lmb7+inJgz2fN2Trs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YeWObsqMGjkO1G63vQeqmLCfGMrqJf1Z4OaIeLhco7To8PB7er2BI8BXF6dbo3LVx
-	 pkznbZ4SOg68IThs9KZBQ19lXaO05/ukWLpEV6o89SVBdH05dXRcihfEhYSvUpmVdx
-	 eSd8eP4kVKlqIlZdv1YznNkmAyW5sGgiHpVc+krDfFAUxosycP+tCPjgtQwrFi3HRi
-	 r4FJ7qqb3K6ro/4L8vE2JR7CiBtHtv+tuTjfr+sxU+cWhPm3SaST0eg1HjqcLjZiXA
-	 bQ8r7j/wOjTrO8Cb9YtGQSYYOkbM7feGhMjK1p9aZZUKnIoNkYsrVAO5AJPLfRJ7Y+
-	 EkvrL2oUKQuHQ==
-Subject:
- Re: [PATCH net] net: qrtr: don't flow control messages to the control port
-From: netdev-bot+sashiko@kernel.org
-To: hyeonjunhong330@gmail.com
-Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
- linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 21 Dec 2026 13:13:26 +0000
-Message-ID: <179785880640.3147.8365705346873875690@kernel.org>
-In-Reply-To: <20261217123439.2226605-1-hyeonjunhong330@gmail.com>
-References: <20261217123439.2226605-1-hyeonjunhong330@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SBKHKaun
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797859051; x=1829395051;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=msgR55AZZFWBqrbGRjZjdvDXksKWGLxI/olxlqdzDp8=;
+  b=SBKHKaunas69Qvvh2pAVDeqdENyvEZ/zSPxu1im1MljlGW95Uzxptbw3
+   RLArupSYBUL/h2YtlmgIeb+EstMynCCbrPvTG/KaMheuDxgpCLevclVoq
+   k2FVqzTTCkrNi+isUj0Q/Xo+VZu6JAJcFagE7hsaIi1W957FAbqGScDXW
+   tjoy3nlttOKlwC9FYB+e/4vUQ1AanNmc7YDkKqp95aWg7DmJt99CYXjI6
+   dos4giCN8zRsh4By99ruiCrMggOBnAVpEDoaXF92PEhP5MwEbw9P8gy3F
+   iN0+kR4AI3qXwlOu77P9aV0RVXqEHPE9oeKir68tWoxe4bi52xoiqvvsL
+   g==;
+X-CSE-ConnectionGUID: 82FHjZgERba1LDhXY+H71w==
+X-CSE-MsgGUID: SZICBRBXTn+63YYyoWrdIQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="958363"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="958363"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:17:30 -0800
+X-CSE-ConnectionGUID: Z1qU9W+sSOOleAI/35qWiQ==
+X-CSE-MsgGUID: 4Jgeu9dXQSKqk0g42gdqdw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18811431"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa005.fm.intel.com with ESMTP; 21 Dec 2026 05:17:28 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 07DB799; Mon, 21 Dec 2026 14:17:27 +0100 (CET)
+Date: Mon, 21 Dec 2026 14:17:27 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Mingxuan Guo <gmx472@qq.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [RFC PATCH] usb: typec: ucsi: Reconcile partner state with
+ CONNECTED
+Message-ID: <aykm57Xg35gnhf2z@black.igk.intel.com>
+References: <tencent_B99B5439BBCD2BA5DC4A3D23FDB420D09C07@qq.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,124 +81,72 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_B99B5439BBCD2BA5DC4A3D23FDB420D09C07@qq.com>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 11:36:56PM +0800, Mingxuan Guo wrote:
+> After resume, a Xiaomi Pad 6 Pro (SM8475) was charging but
+> /sys/class/typec/port0-partner was missing.
+> GET_CONNECTOR_STATUS reported CONNECTED with a change mask of
+> 0x0a44. CONNECT_CHANGE (bit 14) was clear.
+> 
+> Without that bit, ucsi_handle_connector_change() skips partner
+> registration. The delayed connection check cannot recover this
+> case either because ucsi_partner_task() skips ports with no partner.
+> 
+> Run the existing connect or disconnect path when CONNECTED disagrees
+> with the presence of con->partner. Keep handling explicit connection
+> changes even when the two already agree.
+> 
+> Signed-off-by: Mingxuan Guo <gmx472@qq.com>
+> ---
+> I plugged in the charger during a suspend/resume cycle on a
+> 7.4-rc7-based kernel using ucsi_glink. In our downstream tree,
+> connector work runs on a freezable workqueue. The trace shows
+> the worker reading port status after resume.
+> 
+>     GET_CONNECTOR_STATUS -> OK (err=0)
+>     port0 status: change=0a44, opmode=3, connected=1, sourcing=0
+> 
+> I replayed 16 combinations of partner presence, CONNECTED and change
+> mask against the 7.4-rc7 worker with mocked dependencies. With just
+> this patch, state mismatches fell from four to zero. I haven't
+> retested physical cable insertion or removal with this patch alone.
+> 
+> One consequence showed up when I made partner registration fail.
+> An unrelated status notification triggered another attempt. Is
+> that retry desirable, or should we distinguish a missed attach
+> from a failed registration?
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+My guess is that your glue driver does not call ucsi_resume() in this
+case. Pleas correct me if I'm wrong.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks,
 
-- [Medium] The new early return in qrtr_tx_wait()
-  (net/qrtr/af_qrtr.c:283-284, `if (dest_port == QRTR_PORT_CTRL) return…
-- [Medium] The fix is incomplete for the legacy alias of the control
-  port.
-
---
-
-net: qrtr: don't flow control messages to the control port
-
-This patch makes qrtr_tx_wait() skip outgoing flow control when the
-destination port is QRTR_PORT_CTRL. Without it, broadcasts to the control
-port can pile up pending counts that no RESUME_TX ever matches, and the
-sender then sleeps while holding qrtr_node_lock. Control messages sent by
-the name service were already exempt because they are not QRTR_TYPE_DATA.
-
-> diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
-> index 45cb8e8c36ca2..a3c5917150a8f 100644
-> --- a/net/qrtr/af_qrtr.c
-> +++ b/net/qrtr/af_qrtr.c
-> @@ -275,6 +275,14 @@ static int qrtr_tx_wait(struct qrtr_node *node, int dest_node, int dest_port,
->  	if (type != QRTR_TYPE_DATA)
->  		return 0;
+>  drivers/usb/typec/ucsi/ucsi.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> index c605501..a9e8715 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -1492,7 +1492,13 @@ static void ucsi_handle_connector_change(struct work_struct *work)
+>  			complete(&con->complete);
+>  	}
 >  
-> +	/* The control port is not flow controlled. The header carries the
-> +	 * node's own id as the destination, so a RESUME_TX from the remote
-> +	 * could never be matched to a flow keyed by what the sender asked for,
-> +	 * and broadcasts get here with qrtr_node_lock held.
+> -	if (change & UCSI_CONSTAT_CONNECT_CHANGE) {
+> +	/*
+> +	 * The PPM may report a connected port without setting
+> +	 * CONNECT_CHANGE. Reconcile the partner state with the
+> +	 * current connection status in that case.
 > +	 */
-> +	if (dest_port == QRTR_PORT_CTRL)
-> +		return 0;
-
-[Severity: Medium]
-Is this exemption broader than the key mismatch it is meant to fix?
-
-The comment says a RESUME_TX "could never be matched". That holds for
-broadcasts and for unicast to a bridged nid. Is it also true for unicast
-DATA to a directly connected neighbour's control port, {X, QRTR_PORT_CTRL}
-with node->nid == X?
-
-In that case qrtr_tx_wait() keys the flow as (X << 32 | QRTR_PORT_CTRL).
-The header rewrite in qrtr_node_enqueue() then writes the same value back:
-
-    if (to->sq_port == QRTR_PORT_CTRL) {
-        hdr->dst_node_id = cpu_to_le32(READ_ONCE(node->nid));
-        hdr->dst_port_id = cpu_to_le32(QRTR_PORT_CTRL);
-
-On the remote side, qrtr_recvmsg()->qrtr_send_resume_tx() echoes that
-header destination:
-
-    pkt->client.node = cpu_to_le32(cb->dst_node);
-    pkt->client.port = cpu_to_le32(cb->dst_port);
-
-Back on the sender, qrtr_tx_resume() builds the same key:
-
-    key = remote_node << 32 | remote_port;
-
-So before this patch, flow control for direct unicast to a neighbour's
-control port appears to have worked. Senders were throttled at
-QRTR_TX_FLOW_HIGH and woken by RESUME_TX.
-
-After the patch, any local socket can send DATA to {X, QRTR_PORT_CTRL}
-with no backpressure, and confirm_rx is never set. The commit message
-only mentions testing ordinary ports before and after, not this case.
-
-Could the check be narrowed to cases where the keys really differ, for
-example when to->sq_node != node->nid? Another option is to key the flow
-on the effective header destination. If the wider exemption is intended,
-could the comment and commit message say so?
-
-[Severity: Medium]
-Should QRTR_PORT_CTRL_LEGACY (0xffff) also be covered here? The comment
-says "The control port is not flow controlled", but the receive path
-treats 0xffff as the control port too.
-
-A local socket can sendto() {remote_nid, 0xffff} with QRTR_TYPE_DATA.
-That send does not hit this check, so qrtr_tx_wait() keys the flow as
-(remote_nid << 32 | 0xffff) and increments pending. qrtr_node_enqueue()
-does not rewrite the header because to->sq_port != QRTR_PORT_CTRL.
-
-On a Linux receiver, qrtr_endpoint_post() normalises the port before
-delivering the packet to the ns socket:
-
-    if (cb->dst_port == QRTR_PORT_CTRL_LEGACY)
-        cb->dst_port = QRTR_PORT_CTRL;
-
-The RESUME_TX sent by qrtr_send_resume_tx() then carries
-client.port = QRTR_PORT_CTRL. On the sender, qrtr_tx_resume() looks up
-(remote_nid << 32 | QRTR_PORT_CTRL) and never resets the 0xffff flow.
-
-After QRTR_TX_FLOW_HIGH sends, would every sender to {remote_nid, 0xffff}
-sleep in wait_event_interruptible_locked_irq() until it gets a signal or
-the endpoint is unregistered? The flow is per destination, not per
-sender, so one user could stall all other users of that destination.
-
-Broadcast to 0xffff is rejected in qrtr_sendmsg() because qrtr_local_nid
-is not QRTR_NODE_BCAST. So this case is unicast only, and qrtr_node_lock
-is not held during the wait. This also assumes the remote normalises
-0xffff the same way Linux does.
-
-Would treating QRTR_PORT_CTRL_LEGACY the same as QRTR_PORT_CTRL here, or
-normalising it on transmit, close this gap?
-
-> +
->  	mutex_lock(&node->qrtr_tx_lock);
->  	flow = xa_load(&node->qrtr_tx_flow, key);
->  	if (!flow) {
+> +	if ((change & UCSI_CONSTAT_CONNECT_CHANGE) ||
+> +	    !!con->partner != UCSI_CONSTAT(con, CONNECTED)) {
+>  		typec_set_pwr_role(con->port, role);
+>  		ucsi_port_psy_changed(con);
+>  		ucsi_partner_change(con);
+> 
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217123439.2226605-1-hyeonjunhong330%40gmail.com
+heikki
