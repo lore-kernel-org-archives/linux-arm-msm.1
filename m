@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816232;
-	b=1dQjG5c6XN7iOK5VmtbRRN++HTzZK7Moi4P9rydwXAhn+9wMe299pGT2tAiUPWzLtMv/
-	 nMJPVfsBNWVJVFRZGtxGe9bRPXlXDxlCF/8GbIoutgushGuEEWOAMpAERSzNF1++gsqPC
-	 YkWHG06pVt71QEmeeu+qyapTt/QTL0FbG6u6biRBb8IcVsVLpM80T4+uivNiNqrqMgb/v
-	 ialuWkiOdZrDAcFtGhZAtsrCaEseTHa53pKXyp82NmRUCRkrvgWgNhvGPtLBskgFacDpo
-	 h9DRL8LM7uyNRD7LiCYUCqGn8DcG8N/x/IJ6QoLuqem/c+zywHiNERdtf3R9khkXvzQ==
+	t=1797816233;
+	b=SaWxF3VU3iCgd99p8zrBUnUl7rU/KmXTGica5TD4nW5TnPpM64LfV89jWfm42qmk8TTB
+	 QlCNB2QsIzofdvveDsZ7tZ9MN9iowNuzraQKECs3Tf+neSk5L5WMG5aYAb79LiT8jtfQY
+	 xJx36fNPYKj3qBf/c1xYY5Z9QuwmIg1oJx+14iC6LyY7fGyLqW31Vdon+ZiuByaTEDENX
+	 8hb0x74sxBPeSugfs/SBTea4kkf+qRsfNapltKEIVQVDApx8GGscaz+zH5+L2ZwQ8qoW3
+	 w5Ux6Cp3m0BXd7c9+a6bToH005XPL0NIRBJ+kfgP7NbwaO0FTjV955QgoCkMHjfVzrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797816233;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=M3mTcg0cZOfAx8OmW7OfQn3iY8QY/iEzE3vVNliK2yU=;
-	b=2C61V5J30mcKxt03OSWSvVI6NVLLopEqnZEHohQi2qcei6fgfNTyaGGzGI6D51ULzBD5
-	 NLB5gPMcCwjOPw6Xq29fd3a7QK7bfq845ApvSISchweeJnFF8Uao9gYNUpZK0jymlmg4K
-	 T2TA6pyE2OjcXnXNKaO9omTpOv87aJJ/SD8ANtzrEEi8ExyVZ8vEMW1Wojhz5AMnGFRMB
-	 Fjdt4plq5S0mSCB2E7fRKgyBiozdhVLgfuNY9vEMPbq34+u/EKtMyDj1RshvRtThK+i+c
-	 PzugC3Atgtwmh/F1bXqv6zLrbIc8NTQyvty47nvbxy8fA9C554vlkHf5icre6Or9P/g==
+	bh=7UAQuTqlznbdpwCzHoAk9ApP4nmcLjQS5zltGIDYmk0=;
+	b=MQnwvsk0ZdaUrExgTDUEJKQBDGPRsNmL7UU9EvPorJitMZqgnkmBOA3gwalDKuNE2vwe
+	 JY5vkOr88rnUH6ginFXVaRasvXL/9aVnYYRTA5F7R13QdXxC37nUVxsCLvHEmg8KiFG3L
+	 cZbSPzbG+eJ1LiuKyVZtWzc42cEbZtShDub3td8FSnzt9vAhLevYNg8gZVNjbDIXA7/v6
+	 qLf4wp6dYakJeo4CZ963/6ix0uouAYTvsrxtU7OkR1o7Yln7HRqE3U7oG7InP6zndeG5d
+	 Dcoh9u5Skr20Xhpib3ICECL4PUTqfV8WnH6ECu2agisXkJnDKX2iusObu2JHC4xDCNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r48XAuDN;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DS5fbpWn;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963D3606A68B
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 01:23:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 963D3606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C938606A691
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 01:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C938606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r48XAuDN
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-56078cd1033so8880831cf.3
-        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 17:23:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DS5fbpWn
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92478ee798fso12266396d6.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 17:23:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816231; x=1798421031; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797816232; x=1798421032; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=M3mTcg0cZOfAx8OmW7OfQn3iY8QY/iEzE3vVNliK2yU=;
-        b=r48XAuDNfjZuzXX50IJ81g2rR7dJNLYC3UjlnDaPO8RWfQ415DwItc0zj8XklZug1K
-         UYYZoKUHqzypWIlcD1h+cLcA3uRcshb3WvsHNp4B9Xp4qYTzoOOwhzgdY73roQAcHeFn
-         dBXlJRaeUCV9njDfVCaFQ7QX4Diaw02bgSWcScp7drl4CN82OMWSBPQbL0qEcYq64L1y
-         1F8oOwaZnYLYc3HmHFK9LMr6l7njkY0iyPiKXSyWRBbaJQa2EuYrpSviUb29Y0iXkG3W
-         +u4Ovi1MuJlBHV/dd4+meXTqBV1ePEg9U85oh85GJvX3sDdc4N8kAKtJvO2U/6kfzvMq
-         +DRg==
+        bh=7UAQuTqlznbdpwCzHoAk9ApP4nmcLjQS5zltGIDYmk0=;
+        b=DS5fbpWnCBILDaZfS8nXayMxaTRt0XKfhb53WXYml6V0VVkOgDA+muGjjYdNrxa+2D
+         wuwflcAOl/13vx2d4Ix6HIhx7qT12vvmu5X4lXiIpHTF6m1/LrTLbXg5EHJnMZw7ArJm
+         wrnT1c5hxnRAQ9aDxQoo0YpHxEz0K+M0svk4bai/ktsqRGJyiQtfVsnD6QQW9T1Q6iOZ
+         DxwJ25GzpUuKTzoK3jQv+/P+SyrJ21TEwNz69+5O/IUFA/5Tdi2/yZjXEk1zeC49pI0r
+         xg9pYMp7wAjv1kuOTau1GoTWsqJ7VCk30RqtG8H1nkd3CZyZM6x1fs0J+iUOb0z7DrdP
+         xRLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816231; x=1798421031;
+        d=1e100.net; s=20260707; t=1797816232; x=1798421032;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M3mTcg0cZOfAx8OmW7OfQn3iY8QY/iEzE3vVNliK2yU=;
-        b=zc54bsipLyYX7pg6VDKEsfr1PMrVXsN73Jl/RYeV6z9QVSrNw3n1gizj6UhbwlKL+K
-         wiJOU3WW3WSKfDnCXRKGi1Vhlf3VJQlLiecHMjkun2IeStQ7X/N7gGrJnEOCMsMezSmF
-         EiDc+5OiV05CA9r84jtlbxPL6E04dlt12Cgx/lVn9TfA2W48Q6tsgi5i3649jb3DYoTr
-         3G2Hajc/bTMLIBWnKtY602MOREtlPkVpQF3UjHsfk+26Y5cgzkX+pVktqCCBrB0xCBWw
-         UYDRdrhSukAmULFof9w/B1tVGwoY+hvBXpb11SDc3xf1WJDl2XNp3hiLO3OHKcnGWiLN
-         LM6Q==
-X-Gm-Message-State: AB4q+uF/idnEJ7XtJcHYMPA8x/1kgir9eNzHkK49NjSW+Th/wEARHgXu
-	HLFNDdOiTN84IzDKXPcFwKacrIoWgC4QuhNW9BRhudnXQScWUGLPRafU
-X-Gm-Gg: AZFdTZck/0wgtjv6IdDdgPjl9sNzKI0YObnd16z6LeEuQJke2yx0STYW+vv0avYPAE9
-	9lZg/6GDCOEP4lZ2OYDzzA6Vj/FqOURyQcjHO3JHR24XuwSNaQTUEgL2UbKwwjfOw4qJw1zX5lI
-	/UFCMmh69wmzver6t0XJOBRqoOeLKMbBMpwlRYOPw8WI0SdKG1yGhzv9u2FG3lkXhN8v+Bp+WzT
-	sGIapNWywaGCITyZ+EwF8YhoY8uACiRaYDdrkEHvf2H9FJCJq3wcVtQuykgDtBfn6JqDAtZNdHS
-	YRcaqwXC+g4I2SyvP0pdSyBEzt6MvufzLuneQeh05YVP6SmKcYODvhvcZX8Ogw3FDsAKNMNwysO
-	XEgKTvzarU4b2KrRPpqeBfBOYl8VBBhn3lwSZPKX+gtlBiSeTt3u0AL4b9boCJ3g2Qs9+lOythE
-	7lk0zWG6shCJfOQFusZCty1IWW8dtc74k+lmbPY+J2JjIPKrj8qOaeuwY63DDStxrstKldJHmCO
-	voa/lnTmVav3VQIpCDr9dEoo8KYa639hFsvQA66i+4O2qfyEFre0oeGKq88yAUqBnmju0ZdvsQB
-	E+4yyckA/g6JfZZgYJsVvlcBN9TvyOuBilmBMUCsDd2om1USWBXjLSuegRld3PGZ48z2bTsj2x8
-	6iRkPibZADYW5y8qOd3pnQXJkPWtnh5s1F+781TkE7vSHOin9pkQ=
-X-Received: by 2002:a05:622a:13cd:b0:560:7442:4c8d with SMTP id d75a77b69052e-56074424e42mr72088251cf.7.1797816231644;
-        Sun, 20 Dec 2026 17:23:51 -0800 (PST)
+        bh=7UAQuTqlznbdpwCzHoAk9ApP4nmcLjQS5zltGIDYmk0=;
+        b=uUBeJ9lofFtPuRSh9keZ/oTenrM5PvUQuXQt3nq97j6KFaE9IK1TMbaU1eEjZNsfti
+         FAsnv9/BQol5gckZObXCvPLlqxFueToXe3w9cIFWhyGGZpgulPMHs3CW5pNXMG5oWj9n
+         kDUl2o66ZlfmEcL/gJTRwLIU0+lv8IWTZu1v5glSnGh0zdiaZ1qoyCBUZW67kYEDpYgK
+         YQnY0O8wrsORne/NxusmAzj9HhIaBA2PwI1FY0FhXz+riqtmVeX3dfDuPfyJoL1evcfv
+         4iG+RXoa4WXDT+ZdjnXd/94gtNjA4oDfkXuBt5JYS7IHf+/a1Q4Mw7GQ4z5pXQyETnS4
+         p0Cg==
+X-Gm-Message-State: AB4q+uGtZbHWlyMu6gcTXhuropfQNNduIwY/zF2Frzpo0IK5EdN+bI79
+	g89btmeTVbKvp0v+gfICffigxdUIEdZ/eMmr/s7qTikwJTU3ewyFdjLffqtTww==
+X-Gm-Gg: AZFdTZeWO4IHQ8lev0oKS00xOPSQL0c3DY4+w/Y3KPgxImg/GbScTfQa1xthY9KDOoi
+	0a6Zv6neXSyUeVyDqX5vFiveEZEhG9LRev+9MttsKSaSaZN4nMUB3zBptcbxvs3u5cf9pLeBYIc
+	Y9S5oJPEuR6/d90a7JU8IZYi33T7Fv/sSIvTZz+KPzvtf17fcISk7ECnW3r6vwHl2GDYfcIv1w0
+	pDhLwZM5xXRhU7hfVN5sdk3JvDr6YxyjRgl9mitmrsIp8PD676Ngx9atxbUugLA3eFw+6fHEjBv
+	XReBPGo1XbfHMdU5WXK/k7sIuy5MdSc3jFj6Zi7ED72Pqq711E2E0WPDcNM2+Zytfzn/hPd6HC/
+	KTMWfDQYd6z2BuT7mO/dWFF8Z0wwmUu5SHfs/wPw9F2adyiq+XCzeTpbe0mRBqhSQhWWYh83383
+	GqmyyYnlyIYvFn83Rcldr0aOH7YuTXzWOoB9XD+Wq8MfMatuoAE9iNvLx0GQugUYzAYHj/NV6FZ
+	m5lV0Bh5GJovZxfXg+gKTmJJr4IhfdJ7oWqfGDTklmJwRwmzKOWwejuP5MAbj4XGDZBGoa5cwXv
+	+r95QRKBmbBfit+1RXyHyQX4oX8Abcj10FDOoApBGBOZ6IzCoNtKI7EIIlnVJrlKXbxtS2U2wxi
+	Tem7hNUMFrfozgYzVltCRtVSt1blb9hKyDqyAFgX8+nv8mFeRspo=
+X-Received: by 2002:ad4:5c8b:0:b0:924:81f0:39c3 with SMTP id 6a1803df08f44-92481f03ac5mr70042706d6.47.1797816232150;
+        Sun, 20 Dec 2026 17:23:52 -0800 (PST)
 Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
         by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5b2bsm42546856d6.3.2026.12.20.17.23.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -82,11 +82,10 @@ From: Yifei Gao <gyf161023@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org,
 	linux-sound@vger.kernel.org,
-	Yifei Gao <gyf161023@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 4/5] slimbus: qcom-ngd-ctrl: Serialize SSR/PDR down with runtime PM
-Date: Mon, 21 Dec 2026 01:23:36 +0000
-Message-ID: <20261221012340.24138-5-gyf161023@gmail.com>
+	Yifei Gao <gyf161023@gmail.com>
+Subject: [PATCH 5/5] slimbus: qcom-ngd-ctrl: Serialize system sleep with SSR/PDR handling
+Date: Mon, 21 Dec 2026 01:23:37 +0000
+Message-ID: <20261221012340.24138-6-gyf161023@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221012340.24138-1-gyf161023@gmail.com>
 References: <20261221012340.24138-1-gyf161023@gmail.com>
@@ -101,69 +100,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On an SSR/PDR "down" notification, pm_runtime_get_noresume() does not
-wait for a runtime suspend or resume that is already running, and
-ngd_up_work calls qcom_slim_ngd_runtime_resume() directly. Only
-qcom_slim_ngd_down() takes ssr_lock; the DOWN state update and
-qcom_slim_ngd_exit_dma() are done outside it. A concurrent callback
-can then use the freed QMI handle, release the DMA channels a second
-time, or overwrite DOWN, so the next "down" notification repeats the
-teardown.
+The system sleep callbacks call the runtime PM callbacks directly
+through pm_runtime_force_suspend() and pm_runtime_force_resume(), and
+take no driver lock. ngd_up_work runs on the non-freezable system
+workqueue and, once runtime PM is disabled, calls
+qcom_slim_ngd_runtime_resume() directly, so it can power the controller
+up during system suspend while runtime PM considers it suspended. The
+SSR/PDR "down" teardown can also run concurrently with the sleep
+callbacks and release the DMA channels twice.
 
-Wait for running runtime PM callbacks with pm_runtime_barrier(), and do
-the state check, the state update and the whole teardown under
-ssr_lock.
+Queue ngd_up_work on system_freezable_wq, and take ssr_lock in the
+system sleep callbacks.
 
 Found by static analysis.
 
 Fixes: a899d324863a ("slimbus: qcom-ngd-ctrl: add Sub System Restart support")
-Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yifei Gao <gyf161023@gmail.com>
 ---
 Based on linux-next.
 Compile-tested only.
 
- drivers/slimbus/qcom-ngd-ctrl.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ drivers/slimbus/qcom-ngd-ctrl.c | 30 +++++++++++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-ctrl.c
-index e34db60d4..317473c1a 100644
+index 317473c1a..ea72f29a4 100644
 --- a/drivers/slimbus/qcom-ngd-ctrl.c
 +++ b/drivers/slimbus/qcom-ngd-ctrl.c
-@@ -1528,9 +1528,18 @@ MODULE_DEVICE_TABLE(of, qcom_slim_ngd_dt_match);
- static void qcom_slim_ngd_down(struct qcom_slim_ngd_ctrl *ctrl)
- {
- 	mutex_lock(&ctrl->ssr_lock);
-+	if (ctrl->state == QCOM_SLIM_NGD_CTRL_DOWN)
-+		goto out;
-+
-+	pm_runtime_get_noresume(ctrl->ctrl.dev);
-+	/* Wait for runtime PM callbacks running through the PM core */
-+	pm_runtime_barrier(ctrl->ctrl.dev);
-+	ctrl->state = QCOM_SLIM_NGD_CTRL_DOWN;
- 	device_for_each_child(ctrl->ctrl.dev, NULL,
- 			      qcom_slim_ngd_update_device_status);
- 	qcom_slim_ngd_enable(ctrl, false);
-+	qcom_slim_ngd_exit_dma(ctrl);
-+out:
- 	mutex_unlock(&ctrl->ssr_lock);
- }
- 
-@@ -1558,12 +1567,7 @@ static int qcom_slim_ngd_ssr_pdr_notify(struct qcom_slim_ngd_ctrl *ctrl,
- 	switch (action) {
- 	case QCOM_SSR_BEFORE_SHUTDOWN:
- 	case SERVREG_SERVICE_STATE_DOWN:
--		if (ctrl->state != QCOM_SLIM_NGD_CTRL_DOWN) {
--			pm_runtime_get_noresume(ctrl->ctrl.dev);
--			ctrl->state = QCOM_SLIM_NGD_CTRL_DOWN;
--			qcom_slim_ngd_down(ctrl);
--			qcom_slim_ngd_exit_dma(ctrl);
--		}
-+		qcom_slim_ngd_down(ctrl);
+@@ -1571,7 +1571,7 @@ static int qcom_slim_ngd_ssr_pdr_notify(struct qcom_slim_ngd_ctrl *ctrl,
  		break;
  	case QCOM_SSR_AFTER_POWERUP:
  	case SERVREG_SERVICE_STATE_UP:
+-		schedule_work(&ctrl->ngd_up_work);
++		queue_work(system_freezable_wq, &ctrl->ngd_up_work);
+ 		break;
+ 	default:
+ 		break;
+@@ -1834,9 +1834,33 @@ static int __maybe_unused qcom_slim_ngd_runtime_suspend(struct device *dev)
+ 	return ret;
+ }
+ 
++static int __maybe_unused qcom_slim_ngd_suspend(struct device *dev)
++{
++	struct qcom_slim_ngd_ctrl *ctrl = dev_get_drvdata(dev);
++	int ret;
++
++	/* Serialize against the SSR/PDR down teardown */
++	mutex_lock(&ctrl->ssr_lock);
++	ret = pm_runtime_force_suspend(dev);
++	mutex_unlock(&ctrl->ssr_lock);
++
++	return ret;
++}
++
++static int __maybe_unused qcom_slim_ngd_resume(struct device *dev)
++{
++	struct qcom_slim_ngd_ctrl *ctrl = dev_get_drvdata(dev);
++	int ret;
++
++	mutex_lock(&ctrl->ssr_lock);
++	ret = pm_runtime_force_resume(dev);
++	mutex_unlock(&ctrl->ssr_lock);
++
++	return ret;
++}
++
+ static const struct dev_pm_ops qcom_slim_ngd_dev_pm_ops = {
+-	SET_SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend,
+-				pm_runtime_force_resume)
++	SET_SYSTEM_SLEEP_PM_OPS(qcom_slim_ngd_suspend, qcom_slim_ngd_resume)
+ 	SET_RUNTIME_PM_OPS(
+ 		qcom_slim_ngd_runtime_suspend,
+ 		qcom_slim_ngd_runtime_resume,
 -- 
 2.34.1
 
