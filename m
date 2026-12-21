@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840841;
-	b=HGq04vhCbSeog7Xmy4BhOEHqdEGcoaAmMg0K1VUF2hDgLyrsxPEVlxDxiRztud/PXKA7
-	 yU3Pl1w4z3cpK8AY+mH8zZMt//YE7zw6Yl88tIYR2toPNyAgZl1bIbpUCmTx5f5oYBpeQ
-	 39XFdhF3yIo+SJzYoQstGOxi8adX8Bmlcrgdsv3XYAiX3SGOwHv0JMxzL0cAt4E1YRFJh
-	 diP1AG+vgozIhNH0geFUzSKZB2S1xffkrRnxgtDEmA2wTdPRhLFkArDZ1X8P4lpdGAeBd
-	 BGmSgA6vjS3CeidKWiVuPStHH8hjrM67ReTdUoURNNK9ORC85DMRCUdIOGBXXCF5Z8Q==
+	t=1797841362;
+	b=3f2t3lZApr1YdHJxc2+FEkmR64VKb32TZqHAVtrYhuTJ7vpQ8VAJujlTqlybcWgZZlZE
+	 lu0v5zh4nkoYgUR5n4Rn7iZD3QDj9Jl6L1jfLvaTCAJ5m9Mkuk/K8Y3rNs18N7OMnWgAn
+	 pFb83Ss2rrqlbgrhEc4sSJz4fp6rc0uWImKvF22iaTURr22/C00vFvUHn8hTIgtmScPJM
+	 ddhfgGWSA2ELVdwNHuL5m/cigvA0DtomDBB6J/zPduKQTtvAuuUNMG2cojkicbh1vmsuJ
+	 wHtzYB2vqF+oPBSk9xAPIkjXRm4pjOF0kuW/TYG17r+wcKoPUA9eD1ANM/VVEE6PA4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840841;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=3/VpqMH3IYk6rquS0ru+jDn8LCJVPdKmysBHkgVr8fI=;
-	b=oizzKFN7l8BcwQDzrJ1viguChc4eIQsYglv34vIbY5RU6ZYK9bEl7YjXpeQ6yiwLrUaD
-	 ks+FMnIGdBit4ZwHi1VQ/JcKAxYNCclVxsQ9YBGGQ2zsRCyeQflNYAs8o9EB/1mwMDy4c
-	 d/7dj0SKSM8Xighp6Xcs84wbnwdQm8os0L4XqORO3NjdB/3pQ4bFMKTfMIRjYpaeWYJPK
-	 7cQfwdftl02WNzwwD/4QTDmIOFxudr/nPGBZWXq+VJY+tLb2pdec+q8Y9MPC9iTjtR7D5
-	 nutLwCxkpdIiW2IjMuD8zhlNMRnpQN0XK6hnCDaveuxO2GbePlHGmV/kMKpUPee8xuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841362;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
+	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=kvBSts03iJJ+hqWAHEk/CtnIk6X/buipqxECGWXn2c0=;
+	b=Lw5oXJCcYdsZ840FKeplityb+CNHcwgliF3yc57djTNIF6Ujfkifn6UqbS2JJY/aNY+n
+	 dNRfdHK4Yd+x3suQQ4EF2Ny9WJFe1+KxgrdnIHW5opv2HjaETdwKJXYqrYhdLcxSSC4aS
+	 vJH5dKxNcXvY5upYprSuFaso78C9k5zELwsXTR49dxx16PoH/KlakQnn/IfJlS2KKsmgN
+	 KIlETkaEJEI7m/GtCzmnELG/tUV0z21XGN3AWO8b8pNlq+SFCNoO4RQrgmH7ABscZ0XQ+
+	 UTTmz3J0/x1wM4Lp+BQp+L50Q/4d6g0wVLFT9d2mluJtOu1+MzvRNTPjikUwju6FTSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="a/MMfwAb";
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 70BC1606A31A;
-	Mon, 21 Dec 2026 08:13:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BC1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jmNwUWY4;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B032A606A334
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 08:22:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B032A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=a/MMfwAb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=3/VpqMH3IY
-	k6rquS0ru+jDn8LCJVPdKmysBHkgVr8fI=; b=a/MMfwAbyMGOkSGEL5FX2qxXai
-	WtDlcV0a/cmj36ZtYOr2hqCp86vZtiKnPKX1Zcv2pN50bTUK1jaiCvv50+DCQ+OG
-	P68l8R3lI+cUejaaucm5d0Xjh8mdzYaA0qRCQtHC4dxvD1L5JimKbmUkeRs2IXBv
-	xPzVSYeSMREhgLFmg=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.182.109])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAnqz++3yhrYAKFAQ--.4111S2;
-	Mon, 21 Dec 2026 16:13:50 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	abelvesa@kernel.org
-Subject: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
-Date: Mon, 21 Dec 2026 16:13:50 +0800
-Message-ID: <20261221081350.822168-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jmNwUWY4
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 93264C10B70;
+	Mon, 21 Dec 2026 08:22:51 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5889760360;
+	Mon, 21 Dec 2026 08:22:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5CBE4103C10DB;
+	Mon, 21 Dec 2026 09:22:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797841351; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=kvBSts03iJJ+hqWAHEk/CtnIk6X/buipqxECGWXn2c0=;
+	b=jmNwUWY4lbkis/iYEXCsFlWHvI6vS5wiJ+tDqwGk87CqKaHoGmWKO81N65vITtNnki3HIo
+	nQf59CsafpJnivaR1hM4DDcvOEljyeX+ry/QKKve7zgkK+H416qK+7HVhqBvdm5lto9htr
+	+yCSDLxFi7I30YSLM8AoEXrxDgCvuSzH1RtZJcj/OiY202erxA1ejie7EbXN4rVJxAzdSc
+	XmlFZQO9I+iTAr9lDMhSdWA16nA6R7vUt7Et5Bd/GSYVZ7Jxoui9AKVrlh4jDgQphOA2gL
+	B3Rc/x4Zb2cNE2T7+0buxzj5oaEtgKYZqYdWuVwAJcWL0luhD2KniFLbNHWg1A==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,61 +58,52 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAnqz++3yhrYAKFAQ--.4111S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7urWkWw1UZr18Cr4xXr45trb_yoW8Jw1Dp3
-	ZrAr4xGw4kGF18J3srt34093sxuan5GrW3Cr1DA342krW3Ar9Ygr1ftws2kF4jya93Gw4S
-	gFsxXr9Iya1kA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7AKxVWUtVW8ZwCF
-	04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r
-	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
-	r41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr
-	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8fpnPUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREIB2soZSZcOwAEs8
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 21 Dec 2026 09:22:21 +0100
+Message-Id: <DNQ9KEH35J42.19ZQXBZFDX08X@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH] drm/bridge: lt9611: Don't override ADDR strap when
+ strapped low
+Cc: "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil Armstrong"
+ <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>, "Laurent
+ Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
+ <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "Sam Ravnborg"
+ <sam@ravnborg.org>, "Srinivas Kandagatla" <srini@kernel.org>, "Vinod Koul"
+ <vkoul@kernel.org>, "Bjorn Andersson" <andersson@kernel.org>, "Hongyang
+ Zhao" <hongyang.zhao@thundersoft.com>
+To: "Marek Szyprowski" <m.szyprowski@samsung.com>, "open list:DRM DRIVERS"
+ <dri-devel@lists.freedesktop.org>, <linux-arm-msm@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <CGME20261030074534eucas1p152cccb0576c7a59dc713845077353904@eucas1p1.samsung.com> <20261030074518.516993-1-m.szyprowski@samsung.com>
+In-Reply-To: <20261030074518.516993-1-m.szyprowski@samsung.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-The iris codec is wired on this board and the signed firmware
-(vpu35_p4.mbn) is available from the stock firmware, so enable the node
-like sm8750-mtp.dts does.  No firmware-name override is needed as the
-driver default name matches.
+On Fri Oct 30, 2026 at 8:45 AM CET, Marek Szyprowski wrote:
+> lt9611_sleep_setup() writes 0x8023 =3D 0x01, which overrides the ADDR
+> strap and moves the chip to I2C address 0x3b, and then configures the
+> ADDR pin as an output (0x8157/0x8149). On boards where the pin is
+> strapped low (address 0x39, e.g. Thundercomm RUBIK Pi 3) the chip
+> becomes unreachable as soon as the bridge is disabled: all further
+> register accesses NACK and on resume the bridge fails with "power on
+> failed", leaving HDMI dead until reboot.
+>
+> Skip the address override and ADDR pin setup when the device sits at
+> the low-strap address.
+>
+> While touching this driver, also fix the misleading error messages in
+> atomic disable path.
+>
+> Fixes: 23278bf54afe ("drm/bridge: Introduce LT9611 DSI to HDMI bridge")
+> Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 
-The GMU keeps the sm8750.dtsi form (gmu@3d6c000, reg 0x03d6c000/0x32000)
-with no board override: the a6xx gmu driver derives its mmio offset from
-the GPU base, so both the vendor 0x3d37000/0x68000 and the upstream
-mappings are functional, and the upstream one is kept.
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  I
-reviewed every line, checked every quoted claim against the tree, and
-take responsibility for the content.
-
- arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-index 73f4452f46120..c462ec82a76c5 100644
---- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-@@ -61,6 +61,10 @@ &gpi_dma2 {
- 	status = "okay";
- };
- 
-+&iris {
-+	status = "okay";
-+};
-+
- &qupv3_2 {
- 	status = "okay";
- };
--- 
-2.53.0
-
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
