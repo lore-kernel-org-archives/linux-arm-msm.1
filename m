@@ -1,67 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874122;
-	b=4d8uF9h/HPPE5lBn5HivfJ95uDdIRYcRZOPn13m/bFyf6fKSk9w36+YDoPvUv57FKYHH
-	 /QgmE2rtyy2+VbIMQO4ZKjwHx1Sp30eljrcZhinHRWsF81fdNIZufmKdQSzZo6HM0ISAp
-	 BTdRtvj0tD/+Xl9rhEr9hvjUNB5Xui8SGFySb+prskO/gCIZKcSTyNcXYMsqQAxp0NHpD
-	 unWF0yWTOOAuGA/3ANw5MoJJWllRN4V2i+9BDNAZc53j7RPt/8J8m40aZqITTJLPuaPmq
-	 rbKBpzFYrid6jvtbeYoPi0PGJ0WlexLPhIWxluR8II/wynYdssJYGWsqOXLF0t7XfgQ==
+	t=1797874335;
+	b=MQJifWbp+69avW3OuUJe/DGM19jckoGNK1eTc8pA/U83WXDUnpsEmyWZPTbotFgXR8aQ
+	 KLY/9CCFCxFdLN/i/6+nzvW2XeQDuydUm+sUx+37wEhIDXufv7tVIk+eNhOzpQQ68MakX
+	 aDnKOQ3SdMHqqMg4s0TvK+IiZbVsMZrJlqrmY7GsL550bC1oiHspgewDL4iF8ILfAanew
+	 a+bSxWyd88MD9K8HHvlY9KbXgnV6jFw+QXmw7HZ8kyxWxav1H4WxtkPmhBKM2IDiCPLml
+	 TRZYptE53S14G1xGHLl7dGq2vy4D/qx7AMxdPqtroodhfxa9VyN1GKwkQfsgx0zzguw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874122;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gBS2CPBGMaeHZkKEboOnRCRQlrkqfTNzt97MiEuBt6I=;
-	b=wyWUQWVMfilQjxUdfjDMNs/qB5WeGGL3m7YOq90F+L8/2dhBRfC2Wp8evntXBpZInMPC
-	 Tm0yHRorONqslX1+M83CwCHDqxtdvZaF7v2T52El8X3lP1b8Yv4CHSAev4XizbVWssdlb
-	 8jqCGVNWjOWh3QSUvM8/JZ2lN/g8P4lhv5sQ6VaG4xBor02kQh9abghEUSH3rdnwlUhvp
-	 SmTDYln6JEstR8eLwscRlmdEDy41+IUU5TRgxlFsnuUBKOYNFs1ikdf7KwNI5vWK9dO6z
-	 dHD4vts+l1BbXZmuzkLQ6rKEljNV5DazV7NrpXINM66Gyfwz0bJb0FWSliYG1ZMnYmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874335;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4tziA80OdGKW2ugGBBCM2hNwbT6twYqIY5J4ErGDn3o=;
+	b=n46mtHrgBNsiR0f2DuS3sWlw8MLQ6lFEkulyZoYZO8y33ob017BJu0+9ry2cgCLH7QxA
+	 kDRS7d9aFI2weLoeGYzkZp8wJ/8UmgqA8mOuO2VqtVLimH9FxQfkUg8JyxLhS3vX/irnS
+	 CZDpvqojU7oNlJZW58m9/pncJnOcrcdQDDKoUH7C7k14stLEWjsncW/oCebz21ESE1NXr
+	 lHuERwXNUhTr1xoFhs/FfsSpKp7H9effsfOPWUCkXYQWu+/gX8Orjbw/aQ2KdXqsOVxUS
+	 JUTQW1Cq2YYAAqHpPdP0XliY/ohOnNoYPvrQA3Qy0CwyvFq6TwnbMleeW/DgIcI0pug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxt7xh6j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lD3X8YwX;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FCF60E8D05;
-	Mon, 21 Dec 2026 17:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334AD609BFD5
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 17:32:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334AD609BFD5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxt7xh6j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1411F000DB;
-	Mon, 21 Dec 2026 17:28:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874122;
-	bh=gBS2CPBGMaeHZkKEboOnRCRQlrkqfTNzt97MiEuBt6I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cxt7xh6jbo/OWUvyu5ZpIXugzlsdBvMzj5oJ3F7VuhnD2obM3ph4NqaDLUBcAtO2M
-	 +LVDn0+ITaHVh85/JgeqX9pgNt0wLLwYN5KfyG60B+0eUZS6d7MRTA7nCp2By0lRaV
-	 T50oLkFrDOFbejy1LX1Qm6ckRzevhpqaHHaLVUEx8iNj6AIig930o9zrzhIZidnKDI
-	 9Y5gpZX3CCZvkV1g5Ne0w0faDKRXRm8hpAy+0sTyAVUeXdHPkgNRH0brtTt6yl8Ooe
-	 yJ/usHMqUr7+iTDt4lvcU8HJ76aWLUqSeNdx0D5RgKwlY3xiqA89QK42jaTtN7eDEb
-	 5hURkwRRHAA3Q==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Connor Abbott <cwabbott0@gmail.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>,
-	robdclark@gmail.com,
-	quic_abhinavk@quicinc.com,
-	dmitry.baryshkov@linaro.org,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lD3X8YwX
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-49d05d51553so45595e9.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 09:32:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797874332; x=1798479132; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4tziA80OdGKW2ugGBBCM2hNwbT6twYqIY5J4ErGDn3o=;
+        b=lD3X8YwXX5JhJnbr5spX6J/XlYfyCCMpjxtzkqBtiHx5jSCeNb9MW+nD23kdweBSVD
+         IWMenMuvstIxnVCCPNv6Jhir7Ej5lD8wPtHCBHp7ZPrpWxRPA407QQXan4QrGm755KVX
+         dS0a7DFpMClHTvPFGTwFqdVXlk+P220V48uWp8lrj0n819q80VpVOxooDBDEi+/9qbND
+         kEs0btbAlxe9+f/xH2hZPb0D3TIUJtcmDwQY6OkcILPEOlDdh8Ihhro5yx/a7XBIdny8
+         9m3NDZe+OQeGCLXBsxgLjg2WLkDnee9bDsA72mtc7HTKHtAgT4Lb/qFUZeAxOx0p40uG
+         fcJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797874332; x=1798479132;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4tziA80OdGKW2ugGBBCM2hNwbT6twYqIY5J4ErGDn3o=;
+        b=Wpf+O+CltYcSZiAOKhsBbyro20ZnduxY2lWQTH06erj1MUxMMuF/TViAvBdb9AlxI/
+         bswDwgOG0LO9Jdbvu/Df7fRnWjE/GpAsBSIh1xV+TL44CV7Gkvvbx9vdLQikrqL5R7MG
+         TuOwqR9FWFBQJn5ttEMPLE2R7mAByPursEnVNGO3fiVFp8poDYDDBmkRKRgCblCVS0Ct
+         DdZ6mzm7n3wrw6FGtIiL0mhJcSyDr+fkRI76CmHU/5m/1q1vp8mQ8pmwsXNdv3HiaRaC
+         idG/3zjxAs3NdgbNwXqmpk+hVUCizyclkHj4tAs6KPx0p/9+25XyTlZRgNEOhPchK9VI
+         SsbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEFVnRy12UccgpvlwG5/x0Qj88iVP3BuoBLE7WYmchW5rdLV0gUV5Z7svKcBXH6+ielfoAV1Z5PZZ8TAFRD@vger.kernel.org
+X-Gm-Message-State: AB4q+uEArcpMzcDfPo4mY0FAMbf/X3mOAR4qOnkLHI8Ze/NaO3R4JN7Z
+	52CI9ahzZLmWyY53E6Xk8VGDeXRPIYqKvNqZv00XA5jE5L4xX8ihVohVkW5bEYf2UOwxEpf2/44
+	=
+X-Gm-Gg: AZFdTZdt8R479qtv9gv//g1O8yRfFNnVHqBetFEeEHHj0Murm++a/X0SbMSD0eas9t+
+	p7dZVgTIV6x6t6LjcG88SGaaiu4xorvxxJ+S29AEYK0XOKzKMAYLOqSGOWKz5mzorRSIJP6JF57
+	CpQOtu+YB+Jrp2cBZrADvxCaC/Rb3rBBPgZdXDBs4LhB13ck3iqOQt5a/YZkKP/Bs4Dh/Y9E4Xp
+	4sj6F1au9Yv++sXZWZBeZH+l5YOMl/ViJ3IUmpXCZ3lJhzgtabzFcaQrLlHAnK7xgVVIbnbChj3
+	3Hb/AWVjMqjfNO12y7YdAIgcvToKk2XbSe/cm5sbV0bVjf5NABOJs/weG9BTF0htjL4rA/dNZsg
+	FfFt37N0iZ8wRlAXL7fDqdrsVKTYNXNwwS17YUlF4NY7/61cfcTftiG0vc0E53BeduVB8slicgK
+	DP2ZUfd16skaVgAc96N5x66ulXzr6Dqbq6ZcZbnwbB832NgRPQJgH8TURQV3TrdKp6+HrQYSjJ/
+	0duhW4tBb0lNmHInwFpGL+OA/dIdd1duv0+o9Io2YHnUuMTMrmDIuhdn/10SYz668N+x5IGUcV7
+	hW25UWwxe0pF5CjkjGEvzN46a72nRTgaz+o5rsLq+u/FbGcqoGkhDx+AGQgFmPN1NiM1SweiF3g
+	x+IGaZdsAc8hxV3/dQyVQYxg+cKwa/MdAkfD9FaY=
+X-Received: by 2002:a05:600c:698c:b0:4bd:b787:3d6c with SMTP id 5b1f17b1804b1-4bdb7873e21mr106277585e9.12.1797874332265;
+        Mon, 21 Dec 2026 09:32:12 -0800 (PST)
+Received: from JakeStone ([72.251.215.29])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm902153f8f.26.2026.12.21.09.32.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 09:32:11 -0800 (PST)
+From: JakeStone594 <bsnmyt594@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Chris Lew <christopher.lew@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/msm/dpu: Fix GAMMA LUT for sm8750 related DPUs
-Date: Mon, 21 Dec 2026 11:56:47 -0500
-Message-ID: <20261221171316.1184659-492-sashal@kernel.org>
+	JakeStone594 <bsnmyt594@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] soc: qcom: qmi_encdec: bound decoder reads by the remaining input
+Date: Mon, 21 Dec 2026 19:30:15 +0200
+Message-ID: <20261221173015.381607-1-bsnmyt594@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -71,203 +100,279 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rob Clark <robin.clark@oss.qualcomm.com>
+qmi_decode() walks the receiving driver's element table and reads what
+the table and the lengths found in the message dictate. It does not
+check each read against how much of the message is left. The loop
+condition guarantees one byte. A pass of the loop may then read a
+three-byte TLV header, a one- or two-byte array length, the basic
+elements themselves (their count times elem_size bytes), or a struct or
+a string out of tlv_len bytes, where at the top level tlv_len comes
+from the message and is not compared with the input. A message that
+ends early can be read past its end, and what is found there is then
+copied into the decoded structure handed to the client driver.
 
-[ Upstream commit 3389406e6a032b92c4770380c4aeec8dbf38cfae ]
+Bound each read where it is made:
 
-Add missing GC block.  Fixes GAMMA LUT on glymur/knp/etc.
+ - qmi_decode_basic_elem() takes the number of input bytes left and
+   returns -EFAULT if the read does not fit; all its callers pass it;
+ - a TLV header is only read when three bytes are left;
+ - a struct or a string is refused when its tlv_len exceeds the input
+   left, which also covers "tlv_len -= data_len_sz" wrapping when a TLV
+   is shorter than its own array length field;
+ - the characters of a string are bounded by tlv_len less its length
+   prefix;
+ - qmi_decode_message() refuses a buffer shorter than a QMI header.
+   qmi_handle_message() already drops such packets, so this only
+   protects other users of the exported function, of which the tree
+   has none.
 
-Reported-by: Connor Abbott <cwabbott0@gmail.com>
-Suggested-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/757345/
-Link: https://lore.kernel.org/r/20260930152645.22194-1-robin.clark@oss.qualcomm.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The length of a top-level TLV is deliberately not compared with the
+input for basic elements. The existing code decodes messages whose TLV
+length does not match the element it carries, and this change keeps
+decoding every message that was decoded from within its buffer, with
+the same result. A message the old code read past is now refused, with
+one of the new rate-limited messages and the existing "failed to decode
+incoming message" line: a transaction waiting for it completes with the
+error, and a message meant for a handler is dropped without the handler
+being called. Some messages that already failed now fail with -EFAULT
+instead of another error code.
+
+Qualcomm's downstream msm-4.14 kernel has carried similar bounds since
+2023 ("soc: qcom: qmi_encdec: out of bound check for input buffer").
+
+Kernels up to v6.19 need adjustments. Older kernels lack more of this
+file's history; in v6.17 to v6.19 it lacks exactly these three commits:
+
+  commit 5a6d033c4905 ("soc: qcom: check QMI basic element error codes")
+  commit d9c83903be08 ("soc: qcom: fix QMI encoding/decoding for basic
+  elements")
+  commit fe099c387e06 ("soc: qcom: preserve CPU endianness for
+  QMI_DATA_LEN")
+
+The first added the error checks after the basic-element reads, which
+the new -EFAULT return of qmi_decode_basic_elem() relies on; the other
+two rewrote lines that this patch changes or carries as context. The
+third also makes the encoder read a 32-bit length from the client's
+structure, so a kernel that takes these three also needs
+commit da994db94e60 ("remoteproc: sysmon: Correct subsys_name_len type
+in QMI request"), which changed sysmon's 8-bit length field to match.
+
+Testing: on UML x86_64 with generic KASAN, a KUnit test that decodes a
+short message from an exact-size buffer reports a slab-out-of-bounds
+read in qmi_decode_basic_elem() without this change and passes with it.
+In userspace, the file was compiled unchanged, before and after this
+change, against stub headers and run on 21.9 million generated messages
+(well-formed, truncated, with a byte or a TLV length altered, with bytes
+removed or inserted, with an unknown TLV added, with TLVs duplicated or
+swapped, and random), each message and each destination placed against
+an inaccessible page. Where the old code succeeded without reading past
+the message (14.3 million) the new code returns the same value and the
+same decoded structure; where the old code returned an error (4.7
+million) or read past the message (2.9 million) the new code returns an
+error. The new code never faulted, and a build of it under
+AddressSanitizer, run on 4.9 million of these messages in exact-size
+buffers, reported nothing. The element tables were written for the test,
+not taken from in-tree drivers, and the host was little-endian.
+Compile-tested with W=1 on x86_64 and i386 (COMPILE_TEST), on arm64
+(defconfig) and on UML x86_64.
+
+The problem was found with the help of an AI assistant (Anthropic's
+Claude), and Claude Mythos 5.1 and 5.2 wrote this patch, its
+description and the tests.
+
+Fixes: 9b8a11e82615 ("soc: qcom: Introduce QMI encoder/decoder")
+Cc: stable@vger.kernel.org # see patch description, needs adjustments for <= 6.19
+Signed-off-by: JakeStone594 <bsnmyt594@gmail.com>
 ---
+The file is the same in v7.0, v7.1, v7.2, v7.3, v7.4-rc7 and v7.4, and
+in the stable releases 7.0.14, 7.1.13, 7.2.15 and 7.3.7, so this
+applies to them as it is. On v6.17, v6.18 and v6.19, and on 6.18.66,
+the three commits listed above, applied in that order, give that same
+file, and this patch then applies there too. That was tried by applying
+the patches; nothing was built or run on those kernels except v7.4-rc7,
+and stable releases newer than these were not looked at. linux-6.18.y
+has had the backport of da994db94e60 since 6.18.19. linux-6.12.y,
+6.6.y, 6.1.y, 5.15.y and 5.10.y have other versions of the file. For
+them, or if the three commits are not wanted in 6.18.y, I can send a
+backport.
 
-LLM Generated explanations, may be completely bogus:
+The KUnit test and the userspace reproducer are not posted:
+Documentation/process/security-bugs.rst asks that reproducers are not
+shared publicly. They go to the maintainers in a separate message.
 
-## Analysis: drm/msm/dpu: Fix GAMMA LUT for sm8750 related DPUs
-(mainline 3389406e6a032, v7.4-rc1)
+The tests ran on x86_64 only. For arm64 the patch was compiled, not run,
+and nothing was run on Qualcomm hardware.
 
-The patch adds two missing lines of hardware description. They let the
-gamma LUT, which already works on every other DSPP-capable DPU since
-v7.0, work on the four SoCs that share `sm8750_dspp_sblk`. In this tree
-the bug is real: those SoCs never expose `GAMMA_LUT`. The fix is data
-only and touches nothing outside those SoCs. My verdict is a borderline
-YES.
+ drivers/soc/qcom/qmi_encdec.c | 71 +++++++++++++++++++++++++++++------
+ 1 file changed, 60 insertions(+), 11 deletions(-)
 
-### Phase 1: Commit message
-- **1.1** Subsystem `drm/msm/dpu`. Verb "Fix". It adds the missing GC
-  (gamma correction) sub-block to `sm8750_dspp_sblk`.
-- **1.2** Tags:
-  - Reported-by: Connor Abbott
-  - Suggested-by and Reviewed-by: Dmitry Baryshkov, the DPU maintainer,
-    who also committed it
-  - Author: Rob Clark (msm maintainer)
-  - Patchwork and Link present
-  - No Fixes:, no Cc: stable, no syzbot
-- **1.3** "Add missing GC block. Fixes GAMMA LUT on glymur/knp/etc." No
-  trace. The symptom is that gamma LUT does not work on these DPUs.
-- **1.4** Not a hidden fix: it is labelled a fix outright. It is an
-  omission in the hardware catalog.
-
-### Phase 2: Diff
-- **2.1** One file, `dpu_hw_catalog.c`, +2 lines, inside the static
-  const `sm8750_dspp_sblk`. A surgical data change.
-- **2.2** Before: `sm8750_dspp_sblk` has only PCC, so `gc.base == 0`.
-  After: GC at 0x17c0, len 0x40, version 0x10008. These values are
-  identical to `sdm845_dspp_sblk`.
-- **2.3** It is a hardware-description bug. In this tree:
-  - `dpu_crtc_init()` (`dpu_crtc.c:1918`) attaches `GAMMA_LUT` and sets
-    the gamma size only when `dspp[0].sblk->gc.base` is non-zero.
-  - `dpu_hw_dspp.c:147` installs `setup_gc` only when `gc.base` is set.
-  - So on SM8750, Glymur (Snapdragon X2 Elite laptops), Kaanapali and
-    Eliza, `GAMMA_LUT` is never exposed. Night light and colour
-    calibration do not work there.
-- **2.4** Obviously correct as data: same offset and version as the
-  sdm845 GC block, and a Qualcomm developer wrote it at the maintainer's
-  suggestion. The only regression risk is a wrong offset on DPU 12/13.
-  Both the author and the maintainer come from Qualcomm, which makes
-  that unlikely.
-
-### Phase 3: Git history
-- **3.1** `sm8750_dspp_sblk` came in with c2577fc1740d3, "Add support
-  for SM8750", in drm-next-2025-07-30. At that point no DSPP sblk had a
-  GC entry.
-- **3.2** The real origin is 39a750ff5fc9c, "Add DSPP GC driver to
-  provide GAMMA_LUT DRM property" (drm-next-2026-02-11, v7.0). It added
-  `.gc` to `msm8998_dspp_sblk` and `sdm845_dspp_sblk` but missed
-  `sm8750_dspp_sblk`. Both commits are in v7.3.6.
-- **3.3** The other users of `sm8750_dspp_sblk` arrived with
-  e2aeb8deddae7 (Glymur), 83fe2cd56b1dd (Kaanapali) and 0eb707bbc7fc0
-  (Eliza). All are in this tree. The fix is a standalone single patch,
-  not part of a series.
-- **3.4** The author is the msm DRM maintainer, and the DPU maintainer
-  suggested and applied it.
-- **3.5** No prerequisites. The GC driver, the `DPU_DSPP_GC` flush in
-  `dpu_hw_ctl.c:403` and `DPU_GAMMA_LUT_SIZE` are all already in 7.3.6.
-
-### Phase 4: Mailing list
-- **4.1** `b4 dig` could not resolve the msgid; I used `lei` instead.
-  The thread has three messages: the v1 patch (30 Sep 2026), Dmitry's
-  Reviewed-by, and Dmitry's "Applied" reply. No NAKs, no other
-  revisions, no discussion of stable.
-- **4.2** The DPU maintainer reviewed it.
-- **4.3** A `lei` search for Connor Abbott's original report found
-  nothing, so the reporter's own context is unverified.
-- **4.4** Standalone, `[PATCH]` with no numbering.
-- **4.5** No stable discussion found.
-
-### Phase 5: Code semantics
-- **5.1** Only static catalog data changes. The behaviour it affects
-  lives in `dpu_crtc_init()`, `dpu_hw_dspp_create()` and
-  `_dpu_crtc_setup_cp_blocks()`.
-- **5.2–5.4** The CRTC is set up at probe time. GC registers are written
-  only from the atomic commit path, and only when userspace sets
-  `GAMMA_LUT` or CTM. Userspace reaches it through compositors
-  (GNOME/KDE night light) and the legacy SETGAMMA ioctl.
-- **5.5** `sm8750_dspp_sblk` is the only DSPP sblk without GC. msm8998
-  and sdm845 both have it.
-
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. Line 428 lacks `.gc`. All four affected
-  SoCs are in the `dpu_kms.c` match table (lines 1483–1515).
-- **6.2** `git apply --check` on the mainline patch passes cleanly.
-- **6.3** No equivalent fix is in v7.3..v7.3.6. The DPU backports there
-  are unrelated. No follow-ups or reverts in mainline through v7.4-rc4.
-
-### Phase 7: Subsystem
-- **7.1** msm display driver: IMPORTANT for Snapdragon phones and the
-  new X2 Elite (Glymur) laptops, PERIPHERAL otherwise.
-- **7.2** The subsystem is under active development.
-
-### Phase 8: Impact and risk
-- **8.1** Affects users of SM8750, Glymur, Kaanapali and Eliza only.
-- **8.2** Any compositor that uses `GAMMA_LUT` (night light, ICC
-  calibration) runs into it.
-- **8.3** Failure mode: no gamma or night light, since the property is
-  missing. No crash or corruption. Severity is LOW–MEDIUM: a functional
-  gap on real hardware.
-- **8.4** Benefit is moderate: a hardware feature that works on every
-  other DPU since v7.0 starts working here. Risk is very low: 2 lines of
-  static data, effective only on 4 SoCs, and only when userspace sets
-  gamma.
-
-### Phase 9: Synthesis
-- **For:**
-  - It is a real hardware-description omission, user-reported.
-  - Two maintainers, the author and the reviewer, called it a fix.
-  - It is tiny, applies cleanly, and needs nothing else.
-  - The GC infrastructure is fully present in 7.3.
-  - It is the same kind of change as a DT hardware-description fix.
-- **Against:**
-  - The effect is enabling gamma rather than fixing a crash.
-  - Exposing `GAMMA_LUT` makes compositors allocate DSPPs. That is the
-    same behaviour other DPUs have had since v7.0.
-- **Stable rules:**
-  1. Correct and tested: PASS (in mainline since v7.4-rc1, values match
-     the sdm845 GC block, reviewed by the maintainer).
-  2. Real bug: PASS (reported).
-  3. Important: borderline. It is a functional gap, not a crash.
-  4. Small: PASS (+2 lines).
-  5. No new APIs: PASS (it uses the existing `GAMMA_LUT` property).
-  6. Applies: PASS.
-- **Exception category:** hardware description fix for existing
-  hardware.
-
-### Verification
-- [Phase 1] Read the commit message and tags. Reported-by is Connor
-  Abbott; Reviewed-by and Suggested-by are Dmitry Baryshkov.
-- [Phase 2] Read the diff: +2 lines adding `.gc` to `sm8750_dspp_sblk`,
-  identical to `sdm845_dspp_sblk`.
-- [Phase 2] Read the code paths: `dpu_crtc.c:1918` gates `GAMMA_LUT` on
-  `gc.base`, and `dpu_hw_dspp.c:147` gates `setup_gc`.
-- [Phase 3] `git log -S sm8750_dspp_sblk` shows the struct and its users
-  came from c2577fc1740d3, e2aeb8deddae7, 83fe2cd56b1dd and
-  0eb707bbc7fc0.
-- [Phase 3] `git show 39a750ff5fc9c` confirms the GC driver added `.gc`
-  to msm8998/sdm845 only. That commit is in v7.0 and in this tree.
-- [Phase 3] `git describe --contains` and `merge-base`: the candidate is
-  in v7.4-rc1. There are no later GC or DSPP fixes through v7.4-rc4.
-- [Phase 4] `b4 dig` failed to resolve. `lei q` on the msgid found the
-  3-message thread (patch, Reviewed-by, applied); no NAKs, no stable
-  comments.
-- [Phase 4] The search for Connor's report returned 0 hits. UNVERIFIED:
-  the original report's details.
-- [Phase 5] `dpu_hw_ctl.c:403` handles `DPU_DSPP_GC` flushes, so the
-  infrastructure is present in 7.3.6.
-- [Phase 6] `git describe` gives v7.3.6. `dpu_kms.c` matches all four
-  SoCs. `git apply --check` applies cleanly.
-- UNVERIFIED: hardware documentation for the GC offset on DPU 12.x/13.x.
-  I relied on the Qualcomm author and the maintainer.
-
-**YES**
-
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-index 9a993cdfab856..107150a8553fe 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-@@ -428,6 +428,8 @@ static const struct dpu_dspp_sub_blks sdm845_dspp_sblk = {
- static const struct dpu_dspp_sub_blks sm8750_dspp_sblk = {
- 	.pcc = {.name = "pcc", .base = 0x1700,
- 		.len = 0x90, .version = 0x60000},
-+	.gc = {.name = "gc", .base = 0x17c0,
-+		.len = 0x40, .version = 0x10008},
- };
+diff --git a/drivers/soc/qcom/qmi_encdec.c b/drivers/soc/qcom/qmi_encdec.c
+index 28ce6f130b6ac..a605face83a5b 100644
+--- a/drivers/soc/qcom/qmi_encdec.c
++++ b/drivers/soc/qcom/qmi_encdec.c
+@@ -508,6 +508,7 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
+  * @buf_src: Buffer containing the elements in QMI wire format.
+  * @elem_len: Number of elements to be decoded.
+  * @elem_size: Size of a single instance of the element to be decoded.
++ * @src_len: Number of bytes of wire format available at @buf_src.
+  *
+  * This function decodes the "elem_len" number of elements in QMI wire format,
+  * each of size "elem_size" bytes from the source buffer "buf_src" and stores
+@@ -516,13 +517,24 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
+  * function returns the number of bytes of decoded information.
+  *
+  * Return: The total size of the decoded data elements, in bytes, on success or
+- * negative errno on error.
++ * negative errno on error. -EFAULT if @src_len is less than
++ * @elem_len * @elem_size.
+  */
+ static int qmi_decode_basic_elem(void *buf_dst, const void *buf_src,
+-				 u32 elem_len, u32 elem_size)
++				 u32 elem_len, u32 elem_size, u32 src_len)
+ {
+ 	u32 i, rc = 0;
  
- /*************************************************************
++	/*
++	 * elem_len is a table constant or a count taken from the message and
++	 * elem_size a table constant. Neither says how much input is left.
++	 */
++	if ((u64)elem_len * elem_size > src_len) {
++		pr_err_ratelimited("%s: %u element(s) of %u byte(s), %u byte(s) of input left\n",
++				   __func__, elem_len, elem_size, src_len);
++		return -EFAULT;
++	}
++
+ 	for (i = 0; i < elem_len; i++) {
+ 		switch (elem_size) {
+ 		case sizeof(u8):
+@@ -632,13 +644,13 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
+ 				sizeof(u8) : sizeof(u16);
+ 		if (string_len_sz == sizeof(u8)) {
+ 			rc = qmi_decode_basic_elem(&val8, buf_src,
+-						   1, string_len_sz);
++						   1, string_len_sz, tlv_len);
+ 			if (rc < 0)
+ 				return rc;
+ 			string_len = (u32)val8;
+ 		} else {
+ 			rc = qmi_decode_basic_elem(&val16, buf_src,
+-						   1, string_len_sz);
++						   1, string_len_sz, tlv_len);
+ 			if (rc < 0)
+ 				return rc;
+ 			string_len = (u32)val16;
+@@ -656,8 +668,10 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
+ 		return -EFAULT;
+ 	}
+ 
++	/* string_len fits tlv_len, but behind a length prefix there is less */
+ 	rc = qmi_decode_basic_elem(buf_dst, buf_src + decoded_bytes,
+-				   string_len, temp_ei->elem_size);
++				   string_len, temp_ei->elem_size,
++				   tlv_len - decoded_bytes);
+ 	if (rc < 0)
+ 		return rc;
+ 	*((char *)buf_dst + string_len) = '\0';
+@@ -726,6 +740,17 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 			return decoded_bytes;
+ 
+ 		if (dec_level == 1) {
++			/*
++			 * The loop test promises one byte, a TLV header
++			 * is three.
++			 */
++			if (in_buf_len - decoded_bytes <
++			    TLV_TYPE_SIZE + TLV_LEN_SIZE) {
++				pr_err_ratelimited("%s: TLV header, %u byte(s) of input left\n",
++						   __func__,
++						   in_buf_len - decoded_bytes);
++				return -EFAULT;
++			}
+ 			tlv_pointer = buf_src;
+ 			QMI_ENCDEC_DECODE_TLV(&tlv_type,
+ 					      &tlv_len, tlv_pointer);
+@@ -756,17 +781,19 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 		}
+ 
+ 		if (temp_ei->data_type == QMI_DATA_LEN) {
++			u32 left = in_buf_len - decoded_bytes;
++
+ 			data_len_sz = temp_ei->elem_size == sizeof(u8) ?
+ 					sizeof(u8) : sizeof(u16);
+ 			if (data_len_sz == sizeof(u8)) {
+-				rc = qmi_decode_basic_elem(&val8, buf_src,
+-							   1, data_len_sz);
++				rc = qmi_decode_basic_elem(&val8, buf_src, 1,
++							   data_len_sz, left);
+ 				if (rc < 0)
+ 					return rc;
+ 				data_len_value = (u32)val8;
+ 			} else {
+-				rc = qmi_decode_basic_elem(&val16, buf_src,
+-							   1, data_len_sz);
++				rc = qmi_decode_basic_elem(&val16, buf_src, 1,
++							   data_len_sz, left);
+ 				if (rc < 0)
+ 					return rc;
+ 				data_len_value = (u32)val16;
+@@ -774,6 +801,13 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 			memcpy(buf_dst, &data_len_value, sizeof(u32));
+ 			temp_ei = temp_ei + 1;
+ 			buf_dst = out_c_struct + temp_ei->offset;
++			/*
++			 * At the top level tlv_len is the sender's figure and
++			 * may be smaller than the size of the length field just
++			 * read, in which case this wraps. Basic elements do not
++			 * use it; a struct or a string does and is refused
++			 * below.
++			 */
+ 			tlv_len -= data_len_sz;
+ 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
+ 		}
+@@ -788,6 +822,20 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 			return -ETOOSMALL;
+ 		}
+ 
++		/*
++		 * A struct or a string is decoded out of the tlv_len bytes at
++		 * buf_src. At the top level that is the length from the TLV
++		 * header, which nothing has compared with the input yet.
++		 */
++		if ((temp_ei->data_type == QMI_STRUCT ||
++		     temp_ei->data_type == QMI_STRING) &&
++		    tlv_len > in_buf_len - decoded_bytes) {
++			pr_err_ratelimited("%s: element 0x%x of %u byte(s), %u byte(s) of input left\n",
++					   __func__, temp_ei->tlv_type, tlv_len,
++					   in_buf_len - decoded_bytes);
++			return -EFAULT;
++		}
++
+ 		switch (temp_ei->data_type) {
+ 		case QMI_UNSIGNED_1_BYTE:
+ 		case QMI_UNSIGNED_2_BYTE:
+@@ -797,7 +845,8 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 		case QMI_SIGNED_4_BYTE_ENUM:
+ 			rc = qmi_decode_basic_elem(buf_dst, buf_src,
+ 						   data_len_value,
+-						   temp_ei->elem_size);
++						   temp_ei->elem_size,
++						   in_buf_len - decoded_bytes);
+ 			if (rc < 0)
+ 				return rc;
+ 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
+@@ -901,7 +950,7 @@ int qmi_decode_message(const void *buf, size_t len,
+ 	if (!ei)
+ 		return -EINVAL;
+ 
+-	if (!c_struct || !buf || !len)
++	if (!c_struct || !buf || len < sizeof(struct qmi_header))
+ 		return -EINVAL;
+ 
+ 	return qmi_decode(ei, c_struct, buf + sizeof(struct qmi_header),
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
 2.53.0
 
