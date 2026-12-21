@@ -1,113 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859201;
-	b=kyV7sbC2Vzz+cS2zuQUEyR8bjv+c0V927qYuQ9BC4dCZ8txXydyj3ERDOdxCSglqpIZb
-	 KIdMkXjLF5DE6u82jIennFYShydT7WSdSaYq6APcnoMsRerXvy3IjrjjH98B1lS78ohnU
-	 sWbtA+KQ74Ysi9/Vrysn4UEB5stA8zZBC53LQ8UoRfpANEbMoILdvAKR+pkYC9WbneWZS
-	 bIVvG1RyleLJGjWM+KToddLTRo4eZxKfKphd2/E8KYID/2BEpfh32d2n1+8t092rhoumK
-	 oRERhjVjooo4giaHiM+fVpDGgHgzmHXDikR91nFG5FBBJ9druCs0B/168y4lfPEH3NA==
+	t=1797859198;
+	b=1VzQAOS04zeqrTl7INfFlU3tkKW/S95mDXOfTtKFi2H+Q6ixD6s8fPOV4402Y7/FcBZx
+	 p6QunC7doRHDrea+RFtuZZiGbUcoqRG7IIDOuWqeZyefszlD2wput3PoSL1pS9kTJ9uJH
+	 YLLEl6+iQGivQUbf9OxJu9cygknXvWqgxDKYIEvMIRXLZez06SgHJ8YZnUqckfyx6xvpo
+	 abXGkWy/DSS3JfwSv1UZTJIY3eACY0y3JiNwQ1fIwD09CUHndaJJlnyGo2wWPYybWlMtm
+	 6E+fc3Hfp/okOuzYx6wywFiPyqWYkYzIoeSzKG5+A95qZJ07xLILKH4mlPgUwXk5PuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859198;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=/sQ2okXlZbwjiUahUDAspcXi/OTwxBUsEEoNs+Gr/KE=;
-	b=ikandtIdAVYAVL7dEPiswjj2fpicKTooDVhmgMyYenLYZnWw6PHCmXfwztnc961xuyu0
-	 rmdE18n8xOZwPRURW5PCSbIUQ3bppH2puNAAxHbwFF1jF+ldpGjfyg0Dz1fruGCgyiH8b
-	 COer0pLRJRnB6inYzDNflG9ysNH6TxkHy8pTVBhFozOwG4ohbx4T+V9ToMjSancSINq2i
-	 FuaNdji/v3bKgh2D3kuv7Lu5xev+/k+gh3pNefNA5IGTbpYSD3klBLAlGWyj1hl6QSoQh
-	 zxQ/fgadcGic+Ee3kSd8J3cHoFIofWXwy5X0SSzNpkLcW2EWLbSxd8QRAefpqh7TLbQ==
+	bh=UzPcEwDxkrMkbl48B4Z6p8Eao+CwVUhPAshfz0EWMZ8=;
+	b=ZYeOeVx4xr5ILV3YXwXFyo1KVvgh0cSchEACQMIRQwvwJOMbjKzCWE63XVgTpWSqmWsl
+	 z1ZhD92fz5Q5nNIXMe8GW96IADGf9bi9wglwoRvD5qOe5zEsV18yadgL6Hpicc+l0ESAG
+	 bPUxL9EFnAj4U9JgN8+qsppvjLroY3b5fMQMQS2QWz/fvtzREHN/xCIjhvOFZ/kDYIl85
+	 zkaMdctEUAh25bOjKVVtaVi5Jc1p9LwwG/sv5uNcjT1VTvY/wC5xpAU3LSoda0YY4f5zj
+	 5VbYF137ulEI8pNF1hQ7CDouHE3amQ3Bhd6AkZ3clsnxnf2kzrrbKyV8105/C4kTLhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dxPm0adR;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WzTufR0y;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b5D6ao0b;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WS71pWhg;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA50606A336
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:19:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBA50606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18B0606A6A0
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:19:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A18B0606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dxPm0adR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WzTufR0y
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBV98i1036785
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:19:59 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b5D6ao0b;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WS71pWhg
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVAVA3464478
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:19:56 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/sQ2okXlZbwjiUahUDAspcXi/OTwxBUsEEoNs+Gr/KE=; b=dxPm0adRnpBA0SrU
-	mg7EzzDsycwsMExEGzh1XvNGXzuFwMyMpOcbKLbdLkUx0Rz5KPDlxtwHRrLOO6gI
-	g6j6a7cz+NMHblN1gvIi/oai/F+P2CLmsF77zFqKuEjWeNIkI4CkZ5CriHfcZeqr
-	o70arrUJDRAUtRSrNIuNkutkstEtQVBxBPuueGTy+3KfPDYvOwI10Va6nOkV6K83
-	8oZMjtlFrj+yUWtfHnTg3djsxMHF35yUNre9wS/TtCWTJ7+VANe1c6+Trqs2bfVj
-	597O1jPUHGKb3oFKTdtchCtEUH+0FCgdCHTk7zmaFHiz9r9zLxtdvL0J2GJpk3OQ
-	HFYcqA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rha5u-1
+	UzPcEwDxkrMkbl48B4Z6p8Eao+CwVUhPAshfz0EWMZ8=; b=b5D6ao0byClvh+Pi
+	WMQylQA27sqS7AFHWGcrKYpYgy9ILFTjsVYKkdUe/9JpMhfIBxHDCcBnKU4ejRcY
+	dJ8AZCoPxzKMxPeWGxLAIkEKvDNdZk2uYsh2OVK25MwBmYpnjp9PBpkojARg4Plm
+	ae1o50cTKDJAgnnpQWbUWAcoaRMivxEtSnT7FcqPs0W672VnfvUkZyjgiTB4c4ak
+	bg7WcX69DdtqAGPaqIAG10FyTF02P/HLtlRr93TG2xAArZ6f5+u77LD7s5mde/y4
+	qy15XYdrf04/2F2ctbPpsOgJsRDreSA/FWPYHPFnCLAm189JcXKF4uAfNjk+V7UA
+	QVu6qw==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2wygcvq-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:19:59 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso4055015a91.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 05:19:59 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:19:56 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b9c4f48b8aso1949761a91.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 05:19:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797859198; x=1798463998; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797859195; x=1798463995; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/sQ2okXlZbwjiUahUDAspcXi/OTwxBUsEEoNs+Gr/KE=;
-        b=WzTufR0yv686ugaduHGl/R8NQNyUQ4Hlh8iOoWFq7KtZWWJyC6J0t+njOkT3T5kIYD
-         NmEoyqSS5UYd4eNh7HaA35dVh3JyyyarYATM4jmRRsrtLfSSHqm1k3P8bHQ8LGg6XbuA
-         XK3sT2LQ/dGeszqhtxaU/DcS1evYS1wssmQZljOMnD7zgLBnHAD+5Dqq5VD8jgC03hOL
-         FsBedNklRQosXNdczcaagN1AFWaKiSX0SiJp1ur4azF/jJtpj06xu3wyyEDZ6wu/2Ah6
-         K18jmUhlnC5251dehP7TUWLNQS/BEL37s9YJxaOQFV4l4jSdGqoxmTrgzso71Xw32qi7
-         e7Kg==
+        bh=UzPcEwDxkrMkbl48B4Z6p8Eao+CwVUhPAshfz0EWMZ8=;
+        b=WS71pWhg2L8GFrGgPw2zD0SX5My28w1cmAWMavcbg8KSoy3AvSHVQ/2pz0esBq1/it
+         CSI6bR8bfQDUA0Jvep6vHfUD/Ene3plB44Cx/3ihnZlPaAh4zYNJWjL7l5ypH/XXsJFY
+         QYw5pTRPn/8OpBou22QmXjj+AmIFaA/6x96H/9oQ+LU3SHs+M915IIGguME8tDTjOgnb
+         hgf2E6LUiHPFiZj6Qk41fnDRPQB8OgakVSuYSBkiiGJ7qDfTk4TSMSVc0cWiyvsMUTp5
+         P5uOfNDDqCF5n/n9UjzGPdAhiqPt2q/vxgBkX5eexrFfipbbsAYfitpm0na6MmIg5WC4
+         q+SA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797859198; x=1798463998;
+        d=1e100.net; s=20260707; t=1797859195; x=1798463995;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/sQ2okXlZbwjiUahUDAspcXi/OTwxBUsEEoNs+Gr/KE=;
-        b=I6EcCiTCqCes7Y6wFOI0WIfJpD1OtpNxS+D9DdiaL44lCLZb0Ph7xNWU7bsqavrR2d
-         kp3wfuQd8sGHitqPm00/ppQKPpir32chuRxfI7CjvB4uZxzHqNEFGUKr6C0yP7bmbAhB
-         hv8pDk66Kk0q5/vobLkU+bdsrTDXV9GLul7i8ZF9DI6udpLo4FjN50uIWPqV+QrjQvHl
-         bKmrWsk5dRXqUY7BdQAtjxw4yRBSHMJSX0L+BDac2J58OrMhOzLlbY0cnJoKQ9ntpdCK
-         b71/T49BAzuy3F9ydrETzdcGxbJl51074LI1i9P7vYG3DDqazjWnmLpBd0QjWW2vMsUM
-         deIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGiJ8LlK4DvdrBGfa3KgVm6TmFLrpUp6Zrmm9Kvk9bGN2NaCysi+wYh3WyRBPGInpWr5XVGX1relstKyNoK@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCiMe7eyLhN2pk6wRYAuRfVfo0XOMS3rYDTTgf2Mn4tyPLgWlR
-	UGmwMMa8buS3olUNvb346aS8CeMLLhWqsAtIT6R/wzmY2a20+IFbrAFW4EEbXM9fnZhHUg0cuNY
-	NpDH2gWhFgv8Jz1ChGOgdfs+sqswpZNj+neL75Wx0MmVp01vP/KLGs1wlWgrq7VinARMe
-X-Gm-Gg: AZFdTZeVhjFeLqEQ9x/NNwYCpyADxuElzKHEl2iWXLcIgkFPCtCLE8jsU10U+tu4xWT
-	rdcWPeMty4GVTuFNN6026esWx/CZHWveRayKIm41KZsA4k7OB1flRH519dZGHlUhBELnawfPd54
-	XdTvZFNOQd9lHqCluTNNkY3XERiypG8eW675Ut5yk0J7Tnzh9yAlb06vRGbFdPvh8ULvOPl4woS
-	/d+nYhAqV2T1GTlE1VUUh68wwGCxr2hyQnE12KRFRobIgCLKSVgYtkzx7TOkYh7qHKskxQTVUq+
-	7MBUH+ul9UhqWlsFtwDwsl96fkztsqk0fJKWqaCDQwyEywvRDciEEQVZNVblv02slDLEl0kzczn
-	cYR6uo18hMmYeDnHV0QOGMF4kNIl9rT5DAWIr7S+dZBvbuojntthWinzTBv1ZA0n0ZDGZYalSje
-	EUCgwLbno4NAan1pepD6Fl
-X-Received: by 2002:a17:90b:3887:b0:3bb:8bdf:e2fb with SMTP id 98e67ed59e1d1-3bb8bdfe527mr1974595a91.13.1797859198435;
-        Mon, 21 Dec 2026 05:19:58 -0800 (PST)
-X-Received: by 2002:a17:90b:3887:b0:3bb:8bdf:e2fb with SMTP id 98e67ed59e1d1-3bb8bdfe527mr1974564a91.13.1797859197963;
-        Mon, 21 Dec 2026 05:19:57 -0800 (PST)
+        bh=UzPcEwDxkrMkbl48B4Z6p8Eao+CwVUhPAshfz0EWMZ8=;
+        b=z1Dyc9jDaI7y5XpBeJmGjqBVgU4LgK36R4kztracupHgoEZ5r+F1eWx+Hj4Ez0zpHv
+         tRtWHrQNl9obFnbrE95/w/mYJuQqwAiTh/j67VdnxDO+dxM3KVPcjLzReJqX2j49aR1K
+         R+yWa+Xt6fSFr4fCc9e0+2FwKTRye69nHeM/uh/qV5C9Ha76NrHEgkrWw3p7kPm5qtf5
+         NKiSD36xMdFpOe1HFDod5XwrFXcQfFvyD6+8RhQ6Oet2y14Zm1RinabfD+Lnvl5LGwdP
+         U9E99xKjG7U6FZIWJqSVMPdwvozdIbbn0oX3Zzhm7m/Egkf4uyWW7Ps13s+scFafCxcr
+         h4qg==
+X-Forwarded-Encrypted: i=1; AL+hErGqMf2I3wABDHfW+5LfNfMdAv5DFTnVWu9Vobxa3XylKa5bcqdNYEecitqtpNHm2Reu0nv5/ejoXHeHKEUs@vger.kernel.org
+X-Gm-Message-State: AB4q+uFO8PdkLkcCft8X+ZyjsgevDUcCMlaQacXOzNMcyP29GrLyP9gz
+	N7L/3aEiAh5tr8T1ledtNbHDoDaoUk05FqifAwcyoHeot5/vTtkv79aXvcEWiz8tbX2mTcd0hwF
+	b8kKf81X0NBulob2qsvlDk1LvpTn4kgOUa4CXUdK2XlBdu4e/7iosYdbRXMMNoNs1m0NL
+X-Gm-Gg: AZFdTZdDmDXko/GCKCjfO5UOM76nBNql1NjitETrvaaP23ddrUV12jMJpGUhhk6dRIZ
+	kK461xDm3pziMpzu0lBAcaPsEvhZZipWswNUpCYNR/rIVijPQbMLruUPO5YGq1coxqdHIwXybEl
+	UP2qCzEPOsVetsnfUig5SFq5aZpDqU/2ScbucpfDF6vS31uRkENE6UFWLZy5smCgyD81OpNY2aT
+	OcHl2OgggfpFmUgziQudTq1tcRleFQxPiLiADF3vmXb2VnmZ0q1DyKjr7rSYJBs2iz8detzR55j
+	mPpoB/gJ7ASQJsalpbih+ikAp7faQjXOsiX/MAESkvtcOn+gEWJ6OtZlozBvBPIVTya7PYkXUvM
+	D1mygEMtoEgSpOt6GGjl5J1VKVYPWnmia9ojhNIeL9iNbkJAwE8JEmMp/QDJuiXtybj83qlPV+S
+	bzf21XQQiw5XIYW51VqSTc
+X-Received: by 2002:a17:90b:4fc4:b0:3bb:96e5:4cc5 with SMTP id 98e67ed59e1d1-3bb96e55997mr1583245a91.45.1797859194297;
+        Mon, 21 Dec 2026 05:19:54 -0800 (PST)
+X-Received: by 2002:a17:90b:4fc4:b0:3bb:96e5:4cc5 with SMTP id 98e67ed59e1d1-3bb96e55997mr1583218a91.45.1797859193541;
+        Mon, 21 Dec 2026 05:19:53 -0800 (PST)
 Received: from hu-vdadhani-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm11905064a91.6.2026.12.21.05.19.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060bc78sm11905064a91.6.2026.12.21.05.19.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:19:57 -0800 (PST)
+        Mon, 21 Dec 2026 05:19:53 -0800 (PST)
 From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 18:49:31 +0530
-Subject: [PATCH v8 3/3] MAINTAINERS: Add maintainer for Qualcomm's I3C
- controller driver
+Date: Mon, 21 Dec 2026 18:49:30 +0530
+Subject: [PATCH v8 2/3] i3c: master: Add Qualcomm I3C controller driver
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-i3c-qcom-geni-sdr-mode-support-v8-3-592e26a7bb26@oss.qualcomm.com>
+Message-Id: <20261221-i3c-qcom-geni-sdr-mode-support-v8-2-592e26a7bb26@oss.qualcomm.com>
 References: <20261221-i3c-qcom-geni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com>
 In-Reply-To: <20261221-i3c-qcom-geni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com>
 To: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
@@ -134,73 +133,1369 @@ Cc: mukesh.savaliya@oss.qualcomm.com, linux-i3c@lists.infradead.org,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859179; l=1160;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859179; l=39721;
  i=viken.dadhaniya@oss.qualcomm.com; s=20260324; h=from:subject:message-id;
- bh=HI8C5XfkRlKeQAqMnrZVxsKQPmAwF+zm7gTnExYrX64=;
- b=h5+dN30RkFmk1kYycjl8miAy0FZfBPvsJxuAWxbUEGMyx1nkuxcgtp9IIONxSOLP6jU8g6wII
- I0Hd8TaplW6DYvKS+8eMdGQUkp8gGHXh4K0wm3yL91Z/+t5cjEt1Woo
+ bh=pFayirvqIo+iBVYABiI0Y29lekdc8b+GfJQTh1EWAH8=;
+ b=+c6FN8Ni7kowSuW0ZnKH1nEdx1woX/kY/Q47k7nSUU/nuCJJgRN93fC0+IIq5ZY5NXPPXosM1
+ nbMXy956OuHAyyTyO+GnqcXyKt8ks2UmmaHXR0gvAghGGnGBQQOrbcs
 X-Developer-Key: i=viken.dadhaniya@oss.qualcomm.com; a=ed25519;
  pk=C39f+LOIGhh/02LQpT46TsUSXRvBn9qXC8Xb26KJ44Y=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX4IuZijvlvr2B
- LzTTNdz7Cmp3DmW8sFykVgyhEE9JJIvdDoJ0Y1xyTvnjsIk+pUBe4VBRR5c6MI5eOdRzh1AvQ5B
- GDzPzSYHXxnx2+6HfXNb0+6dmIdq/GchqPxHmKPZigMian8svnDkjTYv0iOq+KhsR3O736tTMvU
- gVswOkgjQ2RJ9NA3nLzWhIau4Mykj8vsAJwMtbSiDrhvZS+oDdnZgRZWFMCPp7q/gq+SynSo6lD
- KcxThmRYM4wk8nRmWFKANu3aU8bZR05U5A30iC6bAbFfFRas4VsnMu3XhRc4p0BeKcGSNoeC6bR
- JB4qQxZCtcCM5+R3rx9nTmpYUFX4SCWnQLBwcQ0FccCKYV3KO46XokGHA1o56kvsW3HElefke30
- KyayMynVWo2DIO/pYM8XVajXy+ZqJtTfggMkNUJzqqs6GWS2CG1uKd1YXOV8m1RgCRJYfC7MB0w
- XHGIeP2KHQE3nu4ZUTw==
-X-Proofpoint-GUID: e0L6m3iOqlnwWxWR8EgxsIYaAWBXd8Cn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfXzvp0D6g2xRBM
- LxAWYWXeeCYqNO9KQtmxzPB/y2DrM6tREg98WRLHI29P0YW3C9iZU5oqna3PE3QucH5es9AP76q
- KCYYEEubt4wZ6SQuIOmaOogrkcFJYFg=
-X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b29277f cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX9JM84/pKsuAW
+ wvrNMDZ2Hng+s+8LdUIgcWU+6AMH02uPI0UbxyeihVrlU3cgPD7BiKPodqNfM3J+ZAcZ4TcQHPl
+ wm8wodR1RpGGbtW1J+6JBG/rXl1blxk=
+X-Proofpoint-GUID: L-U_spLL5Yo_JMXHTfxLO61zw7qrW84T
+X-Authority-Analysis: v=2.4 cv=Wre+otfv c=1 sm=1 tr=0 ts=6b29277c cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=JfrnYn6hAAAA:8 a=VwQbUJbxAAAA:8 a=LDBv8-xUAAAA:8
- a=yC-0_ovQAAAA:8 a=tiOelxa7q5ZmzYUgxBwA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22 a=1CNFftbPRP8L7MoqJWF3:22 a=DZeXCJrVpAJBw65Qk4Ds:22
-X-Proofpoint-ORIG-GUID: e0L6m3iOqlnwWxWR8EgxsIYaAWBXd8Cn
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=znNNOHVkf0L1h7CUfe8A:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMSBTYWx0ZWRfX5WfSN0wyhL2S
+ hBtPt4+KnCi686sFz/XiRn4ehXscRAD49n4dxi/AczTrdYbx2diIEMFtsj6YhyXdYHOpxbKzKt7
+ MatmJYgdbyBoZ5cU9maRbufhrM9L27Ow+a9gteDrcGh46pVumIGUrztHWwji+BMwOizNTppDjj3
+ BDfuj6M1fRXA6tjXc1VdF7twd/fGS0GPHS+NX13dH0gHH/S3K+4wMopP1L10JcreB7erW7sVS9J
+ j32VvDMLQ/mn9WIyOiItsfLpYuJfhzi8BKHdw0rGhUOyiytbYVx1fpAJzFqAhIvQ7+ITQnE2KV9
+ 4+Y5T7k44flt5jhDz1ZDoIzL3qVKn2IyoQBs1ThPnCl88GkdFhLPmGMVR4oTZzxkK9k+o9qnW9o
+ g3zBiyibAR14kEMEu2mNreBcInpCF70yaEz+LhcgVI7lyi79qk+hJ/RbXkM9Jfle8i0IlOL1JMt
+ oJa32gKRUwRV7+QPEZg==
+X-Proofpoint-ORIG-GUID: L-U_spLL5Yo_JMXHTfxLO61zw7qrW84T
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
- malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 spamscore=0
+ priorityscore=1501 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210031
 
 From: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
 
-Add a new entry for the I3C QCOM GENI driver to the MAINTAINERS file.
-This entry includes the maintainer's name and contact information,
-ensuring proper maintainership and communication for the new driver.
+Add support for the Qualcomm I3C controller driver, which implements
+I3C master functionality as defined in the MIPI Alliance Specification
+for I3C, Version 1.0.
+
+This driver supports master role in SDR mode. It initializes the IBI_C
+block required by QUPv3 GENI firmware for I3C address-phase operation.
+
+Unlike some other I3C master controllers, this implementation does not
+support In-Band Interrupts (IBI) and Hot-join requests.
 
 Signed-off-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
 Signed-off-by: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
 ---
- MAINTAINERS | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/i3c/master/Kconfig         |   12 +
+ drivers/i3c/master/Makefile        |    1 +
+ drivers/i3c/master/i3c-qcom-geni.c | 1267 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 1280 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 006c0f8075d1..34f072e03182 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12904,6 +12904,14 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/i3c/cdns,i3c-master.yaml
- F:	drivers/i3c/master/i3c-master-cdns.c
+diff --git a/drivers/i3c/master/Kconfig b/drivers/i3c/master/Kconfig
+index ac7d246c2792..46a6881754ea 100644
+--- a/drivers/i3c/master/Kconfig
++++ b/drivers/i3c/master/Kconfig
+@@ -53,6 +53,18 @@ config SVC_I3C_MASTER
+ 	help
+ 	  Support for Silvaco I3C Dual-Role Master Controller.
  
-+I3C DRIVER FOR QUALCOMM GENI CONTROLLER IP
-+M:	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-+L:	linux-i3c@lists.infradead.org (moderated for non-subscribers)
-+L:	linux-arm-msm@vger.kernel.org
-+S:	Supported
-+F:	Documentation/devicetree/bindings/i3c/qcom,geni-i3c.yaml
-+F:	drivers/i3c/master/i3c-qcom-geni.c
++config I3C_QCOM_GENI
++	tristate "Qualcomm Technologies Inc's I3C controller driver"
++	depends on QCOM_GENI_SE
++	help
++	  This driver supports QUPV3 GENI based I3C controller in master
++	  mode on the Qualcomm Technologies Inc's SoCs. If you say yes to
++	  this option, support will be included for the built-in I3C interface
++	  on the Qualcomm Technologies Inc's SoCs.
 +
- I3C DRIVER FOR RENESAS
- M:	Wolfram Sang <wsa+renesas@sang-engineering.com>
- M:	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
++	  This driver can also be built as a module.  If so, the module
++	  will be called i3c-qcom-geni.
++
+ config MIPI_I3C_HCI
+ 	tristate "MIPI I3C Host Controller Interface driver (EXPERIMENTAL)"
+ 	depends on HAS_IOMEM
+diff --git a/drivers/i3c/master/Makefile b/drivers/i3c/master/Makefile
+index 8d82196dcf83..5d02569f5051 100644
+--- a/drivers/i3c/master/Makefile
++++ b/drivers/i3c/master/Makefile
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_ADI_I3C_MASTER)		+= adi-i3c-master.o
+ obj-$(CONFIG_CDNS_I3C_MASTER)		+= i3c-master-cdns.o
++obj-$(CONFIG_I3C_QCOM_GENI)		+= i3c-qcom-geni.o
+ obj-$(CONFIG_DW_I3C_MASTER)		+= dw-i3c-master.o
+ obj-$(CONFIG_AST2600_I3C_MASTER)	+= ast2600-i3c-master.o
+ obj-$(CONFIG_SVC_I3C_MASTER)		+= svc-i3c-master.o
+diff --git a/drivers/i3c/master/i3c-qcom-geni.c b/drivers/i3c/master/i3c-qcom-geni.c
+new file mode 100644
+index 000000000000..1f7dd41aea15
+--- /dev/null
++++ b/drivers/i3c/master/i3c-qcom-geni.c
+@@ -0,0 +1,1267 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (c) Qualcomm Innovation Center, Inc. All rights reserved.
++ *
++ * Author: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
++ */
++
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/cleanup.h>
++#include <linux/clk.h>
++#include <linux/err.h>
++#include <linux/i2c.h>
++#include <linux/i3c/master.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
++#include <linux/slab.h>
++#include <linux/soc/qcom/geni-se.h>
++#include <linux/unaligned.h>
++#include <linux/units.h>
++
++#include "../internals.h"
++
++#define SE_I3C_SCL_HIGH                 0x268
++#define SE_I3C_TX_TRANS_LEN             0x26c
++#define SE_I3C_RX_TRANS_LEN             0x270
++#define SE_I2C_SCL_COUNTERS             0x278
++#define SE_I3C_SCL_CYCLE                0x27c
++#define SE_GENI_HW_IRQ_EN               0x920
++#define SE_GENI_HW_IRQ_IGNORE_ON_ACTIVE 0x924
++#define SE_GENI_HW_IRQ_CMD_PARAM_0      0x930
++
++/* IBI controller registers */
++#define IBI_GEN_CONFIG			0x0000
++#define IBI_SCL_OD_TYPE			0x0004
++#define IBI_SCL_PP_TIMING_CONFIG	0x0008
++#define IBI_GEN_IRQ_STATUS		0x0010
++#define IBI_GEN_IRQ_EN			0x0014
++#define IBI_GEN_IRQ_CLR			0x0018
++#define IBI_SCL_OD_TYPE_100KHZ		0x5fd74322
++#define IBI_SCL_PP_TIMING_CONFIG_DEFAULT	0x57
++
++/* HW I3C IBI interrupt enable */
++#define M_IBI_IRQ_EN			BIT(0)
++
++/* M_IBI_IRQ_IGNORE */
++#define M_IBI_IRQ_IGNORE		BIT(0)
++
++/* SE_GENI_M_CLK_CFG field shifts */
++#define	CLK_DIV_VALUE_MASK		GENMASK(23, 4)
++
++/* SE_GENI_HW_IRQ_CMD_PARAM_0 field bits */
++#define M_IBI_IRQ_PARAM_7E		BIT(0)
++#define M_IBI_IRQ_PARAM_STOP_STALL	BIT(1)
++
++/* SE_HW_PARAM_0 field bits */
++#define GEN_I3C_IBI_CTRL		BIT(7)
++
++/* IBI_GEN_IRQ_EN field bits */
++#define ENABLE_CHANGE_IRQ_EN		BIT(0)
++
++/* IBI_GEN_CONFIG field bits */
++#define IBI_C_ENABLE			BIT(0)
++
++/* SE_I2C_SCL_COUNTERS field shifts */
++#define I2C_SCL_HIGH_COUNTER_MASK	GENMASK(29, 20)
++#define I2C_SCL_LOW_COUNTER_MASK	GENMASK(19, 10)
++#define I2C_SCL_CYCLE_COUNTER_MASK	GENMASK(9, 0)
++
++#define SE_I3C_ERR  (M_CMD_OVERRUN_EN | M_ILLEGAL_CMD_EN | M_CMD_FAILURE_EN |\
++	M_CMD_ABORT_EN | M_GP_IRQ_1_EN | M_GP_IRQ_2_EN | \
++	M_GP_IRQ_3_EN | M_GP_IRQ_4_EN | M_GP_IRQ_5_EN)
++
++/* M_CMD OP codes for I2C/I3C */
++#define I2C_WRITE                1
++#define I2C_READ                 2
++#define I3C_PRIVATE_WRITE        9
++#define I3C_PRIVATE_READ         10
++#define I3C_DIRECT_CCC_ADDR_ONLY 13
++#define I3C_BCAST_CCC_ADDR_ONLY  14
++#define I3C_BCAST_CCC_WRITE      16
++#define I3C_DIRECT_CCC_WRITE     17
++#define I3C_DIRECT_CCC_READ      18
++
++/* M_CMD params for I3C */
++#define STOP_STRETCH		BIT(2)
++#define CONTINUOUS_MODE_DAA	BIT(8)
++
++#define SLAVE_ADDR_MASK		GENMASK(15, 9)
++
++#define CCC_HDR_CMD_MSK		GENMASK(23, 16)
++#define IBI_NACK_TBL_CTRL	BIT(24)
++#define USE_7E			BIT(25)
++#define BYPASS_ADDR_PHASE	BIT(26)
++
++#define DM_I3C_CB_ERR		GENMASK(10, 5)
++
++#define I3C_AUTO_SUSPEND_DELAY	250
++#define PACKING_BYTES_PER_WORD	4
++#define XFER_TIMEOUT		msecs_to_jiffies(250)
++
++enum geni_i3c_bus_phase {
++	GENI_I3C_OPEN_DRAIN,
++	GENI_I3C_PUSH_PULL,
++};
++
++struct geni_i3c_clk_config {
++	u32 clk_freq_out;
++	u32 clk_src_freq;
++	u8  clk_div;
++	u8  i2c_t_high_cnt;
++	u8  i2c_t_low_cnt;
++	u8  i3c_t_high_cnt;
++	u8  i3c_t_cycle_cnt;
++	u8  i2c_t_cycle_cnt;
++};
++
++struct geni_i3c_dev {
++	struct geni_se se;
++	unsigned int tx_wm;
++	unsigned int tx_depth;
++	int irq;
++	int err;
++	struct i3c_master_controller ctrlr;
++	struct completion done;
++	struct completion abort_done;
++	struct completion tx_reset_done;
++	struct completion rx_reset_done;
++	/* Serializes controller transfers and CCC commands. */
++	struct mutex lock;
++	/* Protects transfer state shared with the IRQ handler. */
++	spinlock_t irq_lock;
++	u8 *cur_buf;
++	u8 last_addr;
++	bool cur_is_write;
++	int cur_len;
++	int cur_idx;
++	DECLARE_BITMAP(new_addr_slots, I3C_MAX_ADDR + 1);
++
++	const struct geni_i3c_clk_config *clk_pp_cfg;
++	const struct geni_i3c_clk_config *clk_od_cfg;
++	void __iomem *ibi_base;
++	int ibi_mgr_irq;
++	struct completion ibi_enable_done;
++};
++
++struct geni_i3c_xfer {
++	enum geni_se_xfer_mode mode;
++	u32 m_cmd;
++	u32 m_param;
++};
++
++static struct geni_i3c_dev *to_geni_i3c_master(struct i3c_master_controller *master)
++{
++	return container_of(master, struct geni_i3c_dev, ctrlr);
++}
++
++/*
++ * SCL timing is derived from the source clock and serial-clock divider.
++ * Firmware adds cycles not represented by the counters below; the table
++ * values account for those cycles and meet the I2C/I3C timing limits.
++ *
++ * I2C tHIGH  = (i2c_t_high_cnt * clk_div) / source_clock
++ * I2C tLOW   = (i2c_t_low_cnt * clk_div) / source_clock
++ * I2C tSCL   = (i2c_t_cycle_cnt * clk_div) / source_clock
++ *
++ * I3C tHIGH  = (i3c_t_high_cnt * clk_div) / source_clock
++ * I3C tSCL   = (i3c_t_cycle_cnt * clk_div) / source_clock
++ */
++static const struct geni_i3c_clk_config geni_i3c_clk_map[] = {
++	{
++		.clk_freq_out = 100 * HZ_PER_KHZ,
++		.clk_src_freq = 19200 * HZ_PER_KHZ,
++		.clk_div = 1,
++		.i2c_t_high_cnt = 76,
++		.i2c_t_low_cnt = 90,
++		.i3c_t_high_cnt = 7,
++		.i3c_t_cycle_cnt = 8,
++		.i2c_t_cycle_cnt = 192,
++	},
++	{
++		.clk_freq_out = 400 * HZ_PER_KHZ,
++		.clk_src_freq = 19200 * HZ_PER_KHZ,
++		.clk_div = 1,
++		.i2c_t_high_cnt = 12,
++		.i2c_t_low_cnt = 24,
++		.i3c_t_high_cnt = 7,
++		.i3c_t_cycle_cnt = 8,
++		.i2c_t_cycle_cnt = 48
++	},
++	{
++		.clk_freq_out = 1000 * HZ_PER_KHZ,
++		.clk_src_freq = 19200 * HZ_PER_KHZ,
++		.clk_div = 1,
++		.i2c_t_high_cnt = 4,
++		.i2c_t_low_cnt = 9,
++		.i3c_t_high_cnt = 7,
++		.i3c_t_cycle_cnt = 0,
++		.i2c_t_cycle_cnt = 19
++	},
++	{
++		.clk_freq_out = 12500 * HZ_PER_KHZ,
++		.clk_src_freq = 100000 * HZ_PER_KHZ,
++		.clk_div = 1,
++		.i2c_t_high_cnt = 45,
++		.i2c_t_low_cnt = 63,
++		.i3c_t_high_cnt = 6,
++		.i3c_t_cycle_cnt = 7,
++		.i2c_t_cycle_cnt = 110
++	}
++};
++
++static int geni_i3c_init_clk_configs(struct geni_i3c_dev *gi3c)
++{
++	const struct geni_i3c_clk_config *clk_cfg = geni_i3c_clk_map;
++	struct i3c_bus *bus = i3c_master_get_bus(&gi3c->ctrlr);
++	unsigned long od_scl_rate = bus->scl_rate.i2c;
++
++	/* Use the default I2C FM+ rate for open-drain transfers on pure I3C buses. */
++	if (!od_scl_rate)
++		od_scl_rate = I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE;
++
++	gi3c->clk_pp_cfg = NULL;
++	gi3c->clk_od_cfg = NULL;
++
++	for (int i = 0; i < ARRAY_SIZE(geni_i3c_clk_map); i++, clk_cfg++) {
++		if (clk_cfg->clk_freq_out == bus->scl_rate.i3c)
++			gi3c->clk_pp_cfg = clk_cfg;
++
++		if (clk_cfg->clk_freq_out == od_scl_rate)
++			gi3c->clk_od_cfg = clk_cfg;
++	}
++
++	if (!gi3c->clk_pp_cfg || !gi3c->clk_od_cfg)
++		return -EINVAL;
++
++	return 0;
++}
++
++static int qcom_geni_i3c_conf(struct geni_i3c_dev *gi3c,
++			      enum geni_i3c_bus_phase bus_phase)
++{
++	const struct geni_i3c_clk_config *clk_cfg = gi3c->clk_pp_cfg;
++	unsigned long freq;
++	u32 val, dfs_idx;
++	int ret;
++
++	if (bus_phase == GENI_I3C_OPEN_DRAIN)
++		clk_cfg = gi3c->clk_od_cfg;
++
++	ret = geni_se_clk_freq_match(&gi3c->se, clk_cfg->clk_src_freq, &dfs_idx, &freq, true);
++	if (ret) {
++		dev_err(gi3c->se.dev, "Failed to find SE source clock %u Hz: %d\n",
++			clk_cfg->clk_src_freq, ret);
++		return ret;
++}
++
++	if (freq != clk_cfg->clk_src_freq) {
++		dev_err(gi3c->se.dev,
++			"Unsupported SE source clock %lu Hz, expected %u Hz\n",
++			freq, clk_cfg->clk_src_freq);
++		return -EINVAL;
++}
++
++	writel_relaxed(dfs_idx, gi3c->se.base + SE_GENI_CLK_SEL);
++
++	val = FIELD_PREP(CLK_DIV_VALUE_MASK, clk_cfg->clk_div);
++	val |= SER_CLK_EN;
++	writel_relaxed(val, gi3c->se.base + GENI_SER_M_CLK_CFG);
++
++	val = FIELD_PREP(I2C_SCL_HIGH_COUNTER_MASK, clk_cfg->i2c_t_high_cnt);
++	val |= FIELD_PREP(I2C_SCL_LOW_COUNTER_MASK, clk_cfg->i2c_t_low_cnt);
++	val |= FIELD_PREP(I2C_SCL_CYCLE_COUNTER_MASK, clk_cfg->i2c_t_cycle_cnt);
++	writel_relaxed(val, gi3c->se.base + SE_I2C_SCL_COUNTERS);
++
++	writel_relaxed(clk_cfg->i3c_t_cycle_cnt, gi3c->se.base + SE_I3C_SCL_CYCLE);
++	writel_relaxed(clk_cfg->i3c_t_high_cnt, gi3c->se.base + SE_I3C_SCL_HIGH);
++
++	writel_relaxed(M_IBI_IRQ_IGNORE, gi3c->se.base + SE_GENI_HW_IRQ_IGNORE_ON_ACTIVE);
++
++	val = M_IBI_IRQ_PARAM_STOP_STALL | M_IBI_IRQ_PARAM_7E;
++	writel_relaxed(val, gi3c->se.base + SE_GENI_HW_IRQ_CMD_PARAM_0);
++
++	writel_relaxed(M_IBI_IRQ_EN, gi3c->se.base + SE_GENI_HW_IRQ_EN);
++
++	return 0;
++}
++
++static void geni_i3c_set_err(struct geni_i3c_dev *gi3c, int err, const char *msg)
++{
++	/* Preserve the first, most specific error. */
++	if (gi3c->err)
++		return;
++
++	gi3c->err = err;
++	dev_dbg(gi3c->se.dev, "%s\n", msg);
++}
++
++static void geni_i3c_set_timeout(struct geni_i3c_dev *gi3c)
++{
++	geni_i3c_set_err(gi3c, -ETIMEDOUT, "I3C transaction timed out");
++}
++
++static void geni_i3c_handle_err(struct geni_i3c_dev *gi3c, u32 status)
++{
++	dev_dbg(gi3c->se.dev, "%s transfer of %d bytes failed: status %#x\n",
++		gi3c->cur_is_write ? "write" : "read", gi3c->cur_len, status);
++
++	if (status & M_GP_IRQ_1_EN)
++		geni_i3c_set_err(gi3c, -ENOTCONN, "target NACK");
++
++	if (status & M_GP_IRQ_2_EN)
++		geni_i3c_set_err(gi3c, -EINVAL, "CRC or parity error");
++
++	if (status & M_GP_IRQ_3_EN)
++		geni_i3c_set_err(gi3c, -EPROTO, "bus protocol error");
++
++	if (status & M_GP_IRQ_4_EN)
++		geni_i3c_set_err(gi3c, -EBUSY, "7e address NACK");
++
++	if (status & M_GP_IRQ_5_EN)
++		geni_i3c_set_err(gi3c, -EINVAL, "IBI NACK");
++
++	if (status & M_CMD_OVERRUN_EN)
++		geni_i3c_set_err(gi3c, -EIO, "command overrun");
++
++	if (status & M_ILLEGAL_CMD_EN)
++		geni_i3c_set_err(gi3c, -EILSEQ, "illegal command");
++
++	if (status & M_CMD_FAILURE_EN)
++		geni_i3c_set_err(gi3c, -EIO, "I3C command failed");
++
++	if (status & M_CMD_ABORT_EN)
++		geni_i3c_set_timeout(gi3c);
++}
++
++static irqreturn_t geni_i3c_irq(int irq, void *dev)
++{
++	struct geni_i3c_dev *gi3c = dev;
++	u32 dm_tx_st, dm_rx_st;
++	u32 m_stat, rx_st, dma_mode;
++
++	m_stat = readl_relaxed(gi3c->se.base + SE_GENI_M_IRQ_STATUS);
++	rx_st = readl_relaxed(gi3c->se.base + SE_GENI_RX_FIFO_STATUS);
++	dm_tx_st = readl_relaxed(gi3c->se.base + SE_DMA_TX_IRQ_STAT);
++	dm_rx_st = readl_relaxed(gi3c->se.base + SE_DMA_RX_IRQ_STAT);
++	dma_mode = readl_relaxed(gi3c->se.base + SE_GENI_DMA_MODE_EN);
++
++	scoped_guard(spinlock, &gi3c->irq_lock) {
++		if (m_stat & SE_I3C_ERR || dm_rx_st & DM_I3C_CB_ERR) {
++			if (m_stat & SE_I3C_ERR)
++				geni_i3c_handle_err(gi3c, m_stat);
++			if (dm_rx_st & DM_I3C_CB_ERR)
++				geni_i3c_set_err(gi3c, -EIO, "DMA callback error");
++			/* Disable the TX Watermark interrupt to stop TX */
++			if (!dma_mode)
++				writel_relaxed(0, gi3c->se.base + SE_GENI_TX_WATERMARK_REG);
++		} else if (dma_mode) {
++			dev_dbg(gi3c->se.dev, "i3c dma tx:0x%x, dma rx:0x%x\n", dm_tx_st, dm_rx_st);
++		} else if ((m_stat & (M_RX_FIFO_WATERMARK_EN | M_RX_FIFO_LAST_EN |
++					 M_GP_IRQ_0_EN)) &&
++			    !gi3c->cur_is_write && gi3c->cur_buf) {
++			/* The T-bit may terminate an I3C read before cur_len is reached. */
++			/* FIFO RX handling */
++			u32 rxcnt = rx_st & RX_FIFO_WC_MSK;
++			u32 last = FIELD_GET(RX_LAST_BYTE_VALID_MSK, rx_st);
++			int avail = rxcnt * PACKING_BYTES_PER_WORD;
++			int need  = gi3c->cur_len - gi3c->cur_idx;
++			int n;
++
++			if ((rx_st & RX_LAST) && last)
++				avail -= PACKING_BYTES_PER_WORD - last;
++
++			n = min(need, avail);
++
++			if (n > 0) {
++				i3c_readl_fifo(gi3c->se.base + SE_GENI_RX_FIFOn,
++					       gi3c->cur_buf + gi3c->cur_idx, n);
++				gi3c->cur_idx += n;
++			}
++		} else if ((m_stat & M_TX_FIFO_WATERMARK_EN) &&
++			   gi3c->cur_is_write && gi3c->cur_buf) {
++			/* FIFO TX handling */
++			int avail = gi3c->tx_wm * 4;
++			int need  = gi3c->cur_len - gi3c->cur_idx;
++			int n     = min(need, avail);
++
++		if (n > 0) {
++			i3c_writel_fifo(gi3c->se.base + SE_GENI_TX_FIFOn,
++					gi3c->cur_buf + gi3c->cur_idx, n);
++			gi3c->cur_idx += n;
++		}
++		}
++
++		if (!dma_mode && gi3c->cur_idx == gi3c->cur_len)
++			writel_relaxed(0, gi3c->se.base + SE_GENI_TX_WATERMARK_REG);
++	}
++
++	if (m_stat)
++		writel_relaxed(m_stat, gi3c->se.base + SE_GENI_M_IRQ_CLEAR);
++
++	if (dm_tx_st)
++		writel_relaxed(dm_tx_st, gi3c->se.base + SE_DMA_TX_IRQ_CLR);
++	if (dm_rx_st)
++		writel_relaxed(dm_rx_st, gi3c->se.base + SE_DMA_RX_IRQ_CLR);
++
++	if (dm_tx_st & TX_RESET_DONE)
++		complete(&gi3c->tx_reset_done);
++	if (dm_rx_st & RX_RESET_DONE)
++		complete(&gi3c->rx_reset_done);
++
++	if (m_stat & M_CMD_ABORT_EN) {
++		writel_relaxed(0, gi3c->se.base + SE_GENI_TX_WATERMARK_REG);
++		complete(&gi3c->abort_done);
++	} else if ((m_stat & SE_I3C_ERR) || (dm_rx_st & DM_I3C_CB_ERR)) {
++		complete(&gi3c->done);
++	} else if (dma_mode) {
++		if ((gi3c->cur_is_write && (dm_tx_st & TX_DMA_DONE)) ||
++		    (!gi3c->cur_is_write && (dm_rx_st & RX_DMA_DONE)))
++			complete(&gi3c->done);
++	} else if (m_stat & M_CMD_DONE_EN) {
++		writel_relaxed(0, gi3c->se.base + SE_GENI_TX_WATERMARK_REG);
++		complete(&gi3c->done);
++	}
++
++	return IRQ_HANDLED;
++}
++
++static void geni_i3c_abort_xfer(struct geni_i3c_dev *gi3c)
++{
++	unsigned long time_remaining;
++	unsigned long flags;
++
++	reinit_completion(&gi3c->abort_done);
++	spin_lock_irqsave(&gi3c->irq_lock, flags);
++	geni_i3c_set_timeout(gi3c);
++	geni_se_abort_m_cmd(&gi3c->se);
++	spin_unlock_irqrestore(&gi3c->irq_lock, flags);
++	time_remaining = wait_for_completion_timeout(&gi3c->abort_done, XFER_TIMEOUT);
++	if (!time_remaining)
++		dev_err(gi3c->se.dev, "timed out waiting for command abort\n");
++}
++
++static void geni_i3c_reset_dma_fsm(struct geni_i3c_dev *gi3c, bool is_write)
++{
++	struct completion *reset_done;
++	unsigned long time_remaining;
++	u32 reset_reg;
++
++	if (is_write) {
++		reset_done = &gi3c->tx_reset_done;
++		reset_reg = SE_DMA_TX_FSM_RST;
++	} else {
++		reset_done = &gi3c->rx_reset_done;
++		reset_reg = SE_DMA_RX_FSM_RST;
++	}
++
++	reinit_completion(reset_done);
++	writel_relaxed(1, gi3c->se.base + reset_reg);
++	time_remaining = wait_for_completion_timeout(reset_done, XFER_TIMEOUT);
++	if (!time_remaining)
++		dev_err(gi3c->se.dev, "Timeout resetting DMA %s FSM\n",
++			is_write ? "TX" : "RX");
++}
++
++static int geni_i3c_execute_command(struct geni_i3c_dev *gi3c,
++				    const struct geni_i3c_xfer *xfer)
++{
++	enum geni_se_xfer_mode mode = xfer->mode;
++	bool is_write = gi3c->cur_is_write;
++	dma_addr_t tx_dma = 0, rx_dma = 0;
++	unsigned long time_remaining;
++	u32 len = gi3c->cur_len;
++	int ret;
++
++	geni_se_select_mode(&gi3c->se, mode);
++
++	reinit_completion(&gi3c->done);
++	gi3c->err = 0;
++	gi3c->cur_idx = 0;
++
++	if (is_write) {
++		dev_dbg(gi3c->se.dev, "I3C cmd: %#x param: %#x write len: %u\n",
++			xfer->m_cmd, xfer->m_param, len);
++
++		writel_relaxed(len, gi3c->se.base + SE_I3C_TX_TRANS_LEN);
++		if (mode == GENI_SE_DMA) {
++			ret = geni_se_tx_dma_prep(&gi3c->se, gi3c->cur_buf, len, &tx_dma);
++			if (ret) {
++				mode = GENI_SE_FIFO;
++				geni_se_select_mode(&gi3c->se, mode);
++			}
++		}
++	} else {
++		dev_dbg(gi3c->se.dev, "I3C cmd: %#x param: %#x read len: %u\n",
++			xfer->m_cmd, xfer->m_param, len);
++		writel_relaxed(len, gi3c->se.base + SE_I3C_RX_TRANS_LEN);
++		if (mode == GENI_SE_DMA) {
++			ret = geni_se_rx_dma_prep(&gi3c->se, gi3c->cur_buf, len, &rx_dma);
++			if (ret) {
++				mode = GENI_SE_FIFO;
++				geni_se_select_mode(&gi3c->se, mode);
++			}
++		}
++	}
++
++	/*
++	 * Start the command and enable the FIFO TX watermark atomically with
++	 * respect to the IRQ handler.  A command error can otherwise disable the
++	 * watermark before it is enabled here, leaving a stale interrupt enabled.
++	 */
++	spin_lock_irq(&gi3c->irq_lock);
++	geni_se_setup_m_cmd(&gi3c->se, xfer->m_cmd, xfer->m_param);
++	if (is_write && mode == GENI_SE_FIFO && len > 0)
++		writel_relaxed(1, gi3c->se.base + SE_GENI_TX_WATERMARK_REG);
++	spin_unlock_irq(&gi3c->irq_lock);
++
++	time_remaining = wait_for_completion_timeout(&gi3c->done, XFER_TIMEOUT);
++	if (!time_remaining || gi3c->err) {
++		unsigned long flags;
++
++		if (!time_remaining)
++			dev_dbg(gi3c->se.dev, "timed out waiting for transfer completion\n");
++		spin_lock_irqsave(&gi3c->irq_lock, flags);
++		if (!time_remaining)
++			geni_i3c_set_timeout(gi3c);
++		writel_relaxed(0, gi3c->se.base + SE_GENI_TX_WATERMARK_REG);
++		gi3c->cur_buf = NULL;
++		spin_unlock_irqrestore(&gi3c->irq_lock, flags);
++
++		if (readl_relaxed(gi3c->se.base + SE_GENI_STATUS) & M_GENI_CMD_ACTIVE)
++			geni_i3c_abort_xfer(gi3c);
++	}
++
++	if (mode == GENI_SE_DMA) {
++		if (gi3c->err)
++			geni_i3c_reset_dma_fsm(gi3c, is_write);
++
++		if (is_write)
++			geni_se_tx_dma_unprep(&gi3c->se, tx_dma, len);
++		else
++			geni_se_rx_dma_unprep(&gi3c->se, rx_dma, len);
++	}
++
++	ret = gi3c->err;
++	if (gi3c->err)
++		dev_dbg(gi3c->se.dev, "I3C transaction failed: %d\n", gi3c->err);
++
++	spin_lock_irq(&gi3c->irq_lock);
++	gi3c->cur_buf = NULL;
++	spin_unlock_irq(&gi3c->irq_lock);
++	gi3c->err = 0;
++
++	return ret;
++}
++
++static int geni_i3c_execute_read_command(struct geni_i3c_dev *gi3c,
++					 const struct geni_i3c_xfer *xfer, u8 *buf, u32 len)
++{
++	gi3c->cur_is_write = false;
++	gi3c->cur_buf = buf;
++	gi3c->cur_len = len;
++
++	return geni_i3c_execute_command(gi3c, xfer);
++}
++
++static int geni_i3c_execute_write_command(struct geni_i3c_dev *gi3c,
++					  const struct geni_i3c_xfer *xfer, u8 *buf, u32 len)
++{
++	gi3c->cur_is_write = true;
++	gi3c->cur_buf = buf;
++	gi3c->cur_len = len;
++
++	return geni_i3c_execute_command(gi3c, xfer);
++}
++
++static int geni_i3c_perform_daa(struct geni_i3c_dev *gi3c)
++{
++	struct geni_i3c_xfer xfer = { GENI_SE_FIFO };
++	bool first_device = true;
++	int ret;
++	int addr;
++
++	gi3c->last_addr = 0;
++	bitmap_zero(gi3c->new_addr_slots, I3C_MAX_ADDR + 1);
++
++	while (1) {
++		u8 rx_buf[8], tx_buf[1];
++		u64 pid;
++
++		/* Read PID[47:0], BCR, DCR during ENTDAA flow */
++		xfer.m_cmd = I2C_READ;
++		xfer.m_param = STOP_STRETCH | CONTINUOUS_MODE_DAA;
++
++		if (first_device) {
++			xfer.m_param |= USE_7E;
++			first_device = false;
++		}
++
++		ret = geni_i3c_execute_read_command(gi3c, &xfer, rx_buf, sizeof(rx_buf));
++		if (ret) {
++			if (ret != -ENOTCONN && ret != -EBUSY)
++				return ret;
++
++			dev_dbg(gi3c->se.dev, "DAA complete, no more targets\n");
++			return 0;
++		}
++
++		if (gi3c->cur_idx != sizeof(rx_buf)) {
++			dev_err(gi3c->se.dev, "incomplete DAA response: %d bytes\n",
++				gi3c->cur_idx);
++			return -EIO;
++		}
++
++		pid = get_unaligned_be48(rx_buf);
++
++		dev_dbg(gi3c->se.dev, "DAA device PID: 0x%012llx\n", pid);
++
++		addr = i3c_master_get_free_addr(&gi3c->ctrlr, gi3c->last_addr + 1);
++		if (addr < 0) {
++			geni_i3c_abort_xfer(gi3c);
++			return addr;
++		}
++
++		gi3c->last_addr = addr;
++
++		/* Dynamic address + odd parity bit */
++		tx_buf[0] = addr << 1;
++		tx_buf[0] |= !parity8(addr);
++
++		xfer.m_cmd = I2C_WRITE;
++		xfer.m_param = STOP_STRETCH | BYPASS_ADDR_PHASE;
++
++		ret = geni_i3c_execute_write_command(gi3c, &xfer, tx_buf, 1);
++		if (ret)
++			return ret;
++
++		set_bit(addr, gi3c->new_addr_slots);
++	}
++}
++
++static int geni_i3c_master_send_ccc_cmd(struct i3c_master_controller *m,
++					struct i3c_ccc_cmd *cmd)
++{
++	struct geni_i3c_dev *gi3c = to_geni_i3c_master(m);
++	int ret;
++
++	if (!(cmd->id & I3C_CCC_DIRECT) && cmd->ndests != 1)
++		return -EINVAL;
++
++	scoped_guard(mutex, &gi3c->lock) {
++		ret = pm_runtime_resume_and_get(gi3c->se.dev);
++		if (ret < 0) {
++			dev_err(gi3c->se.dev, "failed to resume controller: %d\n", ret);
++			return ret;
++		}
++
++		ret = qcom_geni_i3c_conf(gi3c, GENI_I3C_OPEN_DRAIN);
++		if (ret) {
++			pm_runtime_put_autosuspend(gi3c->se.dev);
++			return ret;
++		}
++
++		for (int i = 0; i < cmd->ndests; i++) {
++			bool stall = i < cmd->ndests - 1 || cmd->id == I3C_CCC_ENTDAA;
++			struct geni_i3c_xfer xfer = { GENI_SE_FIFO };
++
++			xfer.m_param  = (stall ? STOP_STRETCH : 0);
++			xfer.m_param |= FIELD_PREP(CCC_HDR_CMD_MSK, cmd->id);
++			xfer.m_param |= IBI_NACK_TBL_CTRL;
++			if (cmd->id & I3C_CCC_DIRECT) {
++				xfer.m_param |= FIELD_PREP(SLAVE_ADDR_MASK, cmd->dests[i].addr);
++				if (cmd->rnw) {
++					if (i == 0)
++						xfer.m_cmd = I3C_DIRECT_CCC_READ;
++					else
++						xfer.m_cmd = I3C_PRIVATE_READ;
++				} else {
++					if (i == 0)
++						xfer.m_cmd =
++						   (cmd->dests[i].payload.len > 0) ?
++							I3C_DIRECT_CCC_WRITE :
++							I3C_DIRECT_CCC_ADDR_ONLY;
++					else
++						xfer.m_cmd = I3C_PRIVATE_WRITE;
++				}
++			} else {
++				if (cmd->dests[i].payload.len > 0)
++					xfer.m_cmd = I3C_BCAST_CCC_WRITE;
++				else
++					xfer.m_cmd = I3C_BCAST_CCC_ADDR_ONLY;
++			}
++
++			if (i == 0)
++				xfer.m_param |= USE_7E;
++
++			if (cmd->rnw) {
++				ret = geni_i3c_execute_read_command(gi3c, &xfer,
++								    cmd->dests[i].payload.data,
++								    cmd->dests[i].payload.len);
++				/*
++				 * Report bytes actually received so the core's
++				 * i3c_ccc_validate_payload_len() doesn't mistake a
++				 * successful short/expected-length read for -EIO.
++				 */
++				if (!ret)
++					cmd->dests[i].payload.actual_len = gi3c->cur_idx;
++			} else {
++				ret = geni_i3c_execute_write_command(gi3c, &xfer,
++								     cmd->dests[i].payload.data,
++								     cmd->dests[i].payload.len);
++			}
++			if (ret)
++				break;
++
++			if (cmd->id == I3C_CCC_ENTDAA) {
++				ret = geni_i3c_perform_daa(gi3c);
++				if (ret)
++					break;
++			}
++		}
++
++		pm_runtime_mark_last_busy(gi3c->se.dev);
++		pm_runtime_put_autosuspend(gi3c->se.dev);
++		if (ret) {
++			/*
++			 * geni_i3c_handle_err() maps NACK conditions (7E NACK or an
++			 * unresponsive/absent target) to -EBUSY/-ENOTCONN. Report
++			 * those as I3C_ERROR_M2, matching how cdns/dw/svc/amd i3c
++			 * masters flag NACK/no-target errors: the core already
++			 * tolerates M2 for broadcast CCCs like ENTDAA/RSTDAA (see
++			 * i3c_master_entdaa_locked()/i3c_master_rstdaa_locked() in
++			 * master.c) instead of failing device/bus init outright.
++			 * Other error codes (timeout, protocol/CRC error, illegal
++			 * cmd, overrun) are left as I3C_ERROR_UNKNOWN so they still
++			 * propagate as real failures.
++			 */
++			if (ret == -ENOTCONN || ret == -EBUSY)
++				cmd->err = I3C_ERROR_M2;
++			return ret;
++		}
++	}
++
++	return 0;
++}
++
++static int geni_i3c_master_priv_xfers(struct i3c_dev_desc *dev, struct i3c_xfer *xfers,
++				      int nxfers, enum i3c_xfer_mode mode)
++{
++	struct i3c_master_controller *m = i3c_dev_get_master(dev);
++	struct geni_i3c_dev *gi3c = to_geni_i3c_master(m);
++	int ret;
++
++	if (nxfers < 1)
++		return 0;
++
++	if (mode != I3C_SDR)
++		return -EOPNOTSUPP;
++
++	scoped_guard(mutex, &gi3c->lock) {
++		ret = pm_runtime_resume_and_get(gi3c->se.dev);
++		if (ret < 0) {
++			dev_err(gi3c->se.dev, "failed to resume controller: %d\n", ret);
++			return ret;
++		}
++
++		ret = qcom_geni_i3c_conf(gi3c, GENI_I3C_PUSH_PULL);
++		if (ret) {
++			pm_runtime_put_autosuspend(gi3c->se.dev);
++			return ret;
++		}
++
++		for (int i = 0; i < nxfers; i++) {
++			bool stall = i < nxfers - 1;
++			struct geni_i3c_xfer xfer = { GENI_SE_FIFO };
++
++			xfer.m_param  = (stall ? STOP_STRETCH : 0);
++			xfer.m_param |= FIELD_PREP(SLAVE_ADDR_MASK, dev->info.dyn_addr);
++			if (i == 0)
++				xfer.m_param |= USE_7E;
++
++			if (xfers[i].rnw) {
++				xfer.m_cmd = I3C_PRIVATE_READ;
++				ret = geni_i3c_execute_read_command(gi3c, &xfer,
++								    (u8 *)xfers[i].data.in,
++								    xfers[i].len);
++			} else {
++				xfer.m_cmd = I3C_PRIVATE_WRITE;
++				ret = geni_i3c_execute_write_command(gi3c, &xfer,
++								     (u8 *)xfers[i].data.out,
++								     xfers[i].len);
++			}
++			if (!ret && xfers[i].rnw)
++				xfers[i].actual_len = gi3c->cur_idx;
++
++			if (ret)
++				break;
++		}
++
++		dev_dbg(gi3c->se.dev, "i3c priv: txn ret:%d\n", ret);
++		pm_runtime_mark_last_busy(gi3c->se.dev);
++		pm_runtime_put_autosuspend(gi3c->se.dev);
++	}
++
++	return ret;
++}
++
++static int geni_i3c_master_i2c_xfers(struct i2c_dev_desc *dev, struct i2c_msg *msgs, int num)
++{
++	struct i3c_master_controller *m = i2c_dev_get_master(dev);
++	struct geni_i3c_dev *gi3c = to_geni_i3c_master(m);
++	int ret;
++
++	guard(mutex)(&gi3c->lock);
++
++	ret = pm_runtime_resume_and_get(gi3c->se.dev);
++	if (ret < 0) {
++		dev_err(gi3c->se.dev, "failed to resume controller: %d\n", ret);
++		return ret;
++	}
++
++	ret = qcom_geni_i3c_conf(gi3c, GENI_I3C_OPEN_DRAIN);
++	if (ret) {
++		pm_runtime_put_autosuspend(gi3c->se.dev);
++		return ret;
++	}
++
++	for (int i = 0; i < num; i++) {
++		struct geni_i3c_xfer xfer;
++		u8 *buf;
++
++		xfer.m_cmd    = (msgs[i].flags & I2C_M_RD) ? I2C_READ : I2C_WRITE;
++		xfer.m_param  = i < num - 1 ? STOP_STRETCH : 0;
++		xfer.m_param |= FIELD_PREP(SLAVE_ADDR_MASK, msgs[i].addr);
++		buf = i2c_get_dma_safe_msg_buf(&msgs[i], gi3c->tx_depth / 2);
++		xfer.mode = buf ? GENI_SE_DMA : GENI_SE_FIFO;
++		if (msgs[i].flags & I2C_M_RD)
++			ret = geni_i3c_execute_read_command(gi3c, &xfer,
++							    buf ?: msgs[i].buf,
++							    msgs[i].len);
++		else
++			ret = geni_i3c_execute_write_command(gi3c, &xfer,
++							     buf ?: msgs[i].buf,
++							     msgs[i].len);
++		i2c_put_dma_safe_msg_buf(buf, &msgs[i], !ret);
++		if (ret)
++			break;
++	}
++
++	dev_dbg(gi3c->se.dev, "i2c: txn ret:%d\n", ret);
++	pm_runtime_mark_last_busy(gi3c->se.dev);
++	pm_runtime_put_autosuspend(gi3c->se.dev);
++
++	return ret;
++}
++
++static int geni_i3c_master_do_daa(struct i3c_master_controller *m)
++{
++	struct geni_i3c_dev *gi3c = to_geni_i3c_master(m);
++	int ret;
++
++	/*
++	 * i3c_master_entdaa_locked() already swallows I3C_ERROR_M2 (no
++	 * active devices needing an address) and returns 0 for that case,
++	 * so any non-zero ret here is a real error.
++	 */
++	ret = i3c_master_entdaa_locked(m);
++
++	/* Register targets that accepted an address before a later DAA error. */
++	for (int addr = 0; addr < I3C_MAX_ADDR; addr++) {
++		if (__test_and_clear_bit(addr, gi3c->new_addr_slots))
++			i3c_master_add_i3c_dev_locked(m, addr);
++	}
++
++	return ret;
++}
++
++static int geni_i3c_master_bus_init(struct i3c_master_controller *m)
++{
++	struct geni_i3c_dev *gi3c = to_geni_i3c_master(m);
++	struct i3c_bus *bus = i3c_master_get_bus(m);
++	struct i3c_device_info info = { };
++	int ret;
++
++	/* Get an address for the master. */
++	ret = i3c_master_get_free_addr(m, 0);
++	if (ret < 0)
++		return dev_err_probe(gi3c->se.dev, ret, "Failed to get master address\n");
++
++	info.dyn_addr = ret;
++	info.dcr = I3C_DCR_GENERIC_DEVICE;
++	info.bcr = I3C_BCR_I3C_MASTER;
++	info.pid = 0;
++
++	ret = geni_i3c_init_clk_configs(gi3c);
++	if (ret) {
++		dev_err(gi3c->se.dev,
++			"Unsupported SCL rates: I3C %ld Hz, I2C %ld Hz: %d\n",
++			bus->scl_rate.i3c, bus->scl_rate.i2c, ret);
++		return ret;
++	}
++
++	ret = geni_icc_set_bw_ab(&gi3c->se, GENI_DEFAULT_BW,
++				 GENI_DEFAULT_BW,
++				 Bps_to_icc(gi3c->clk_pp_cfg->clk_freq_out));
++	if (ret)
++		return ret;
++
++	scoped_guard(mutex, &gi3c->lock) {
++		ret = pm_runtime_resume_and_get(gi3c->se.dev);
++		if (ret < 0)
++			return dev_err_probe(gi3c->se.dev, ret, "Failed to resume controller\n");
++
++		ret = qcom_geni_i3c_conf(gi3c, GENI_I3C_OPEN_DRAIN);
++		if (ret) {
++			pm_runtime_put_autosuspend(gi3c->se.dev);
++			return ret;
++		}
++
++		ret = i3c_master_set_info(m, &info);
++		pm_runtime_put_autosuspend(gi3c->se.dev);
++	}
++
++	return ret;
++}
++
++static bool geni_i3c_master_supports_ccc_cmd(struct i3c_master_controller *m,
++					     const struct i3c_ccc_cmd *cmd)
++{
++	switch (cmd->id) {
++	case I3C_CCC_ENEC(true):
++	case I3C_CCC_ENEC(false):
++	case I3C_CCC_DISEC(true):
++	case I3C_CCC_DISEC(false):
++	case I3C_CCC_ENTAS(0, true):
++	case I3C_CCC_ENTAS(0, false):
++	case I3C_CCC_RSTDAA(true):
++	case I3C_CCC_RSTDAA(false):
++	case I3C_CCC_ENTDAA:
++	case I3C_CCC_SETMWL(true):
++	case I3C_CCC_SETMWL(false):
++	case I3C_CCC_SETMRL(true):
++	case I3C_CCC_SETMRL(false):
++	case I3C_CCC_DEFSLVS:
++	case I3C_CCC_SETDASA:
++	case I3C_CCC_SETNEWDA:
++	case I3C_CCC_GETMWL:
++	case I3C_CCC_GETMRL:
++	case I3C_CCC_GETPID:
++	case I3C_CCC_GETBCR:
++	case I3C_CCC_GETDCR:
++	case I3C_CCC_GETSTATUS:
++	case I3C_CCC_GETACCMST:
++	case I3C_CCC_GETMXDS:
++	case I3C_CCC_GETHDRCAP:
++		return true;
++
++	default:
++		return false;
++	}
++}
++
++static const struct i3c_master_controller_ops geni_i3c_master_ops = {
++	.bus_init = geni_i3c_master_bus_init,
++	.do_daa = geni_i3c_master_do_daa,
++	.supports_ccc_cmd = geni_i3c_master_supports_ccc_cmd,
++	.send_ccc_cmd = geni_i3c_master_send_ccc_cmd,
++	.i3c_xfers = geni_i3c_master_priv_xfers,
++	.i2c_xfers = geni_i3c_master_i2c_xfers,
++};
++
++static irqreturn_t geni_i3c_ibi_mgr_irq(int irq, void *data)
++{
++	struct geni_i3c_dev *gi3c = data;
++	u32 status, enable;
++
++	enable = readl_relaxed(gi3c->ibi_base + IBI_GEN_IRQ_EN);
++	status = readl_relaxed(gi3c->ibi_base + IBI_GEN_IRQ_STATUS) & enable;
++	if (!status)
++		return IRQ_NONE;
++
++	writel_relaxed(status, gi3c->ibi_base + IBI_GEN_IRQ_CLR);
++	if (status & ENABLE_CHANGE_IRQ_EN)
++		complete(&gi3c->ibi_enable_done);
++
++	return IRQ_HANDLED;
++}
++
++static int geni_i3c_ibi_resources_init(struct geni_i3c_dev *gi3c,
++				       struct platform_device *pdev)
++{
++	int ret;
++
++	gi3c->ibi_base = devm_platform_ioremap_resource(pdev, 1);
++	if (IS_ERR(gi3c->ibi_base))
++		return PTR_ERR(gi3c->ibi_base);
++
++	if (!(readl_relaxed(gi3c->se.base + SE_HW_PARAM_0) & GEN_I3C_IBI_CTRL))
++		return dev_err_probe(&pdev->dev, -ENODEV, "IBI controller is not supported\n");
++
++	init_completion(&gi3c->ibi_enable_done);
++	gi3c->ibi_mgr_irq = platform_get_irq(pdev, 1);
++	if (gi3c->ibi_mgr_irq < 0)
++		return dev_err_probe(&pdev->dev, gi3c->ibi_mgr_irq,
++				     "Error getting IBI manager IRQ\n");
++
++	ret = devm_request_irq(&pdev->dev, gi3c->ibi_mgr_irq,
++			       geni_i3c_ibi_mgr_irq, 0,
++			       dev_name(&pdev->dev), gi3c);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "Error registering IBI manager IRQ\n");
++
++	return 0;
++}
++
++static int geni_i3c_ibi_hw_init(struct geni_i3c_dev *gi3c)
++{
++	unsigned long timeout;
++	u32 val;
++
++	writel_relaxed(IBI_SCL_OD_TYPE_100KHZ,
++		       gi3c->ibi_base + IBI_SCL_OD_TYPE);
++	writel_relaxed(IBI_SCL_PP_TIMING_CONFIG_DEFAULT,
++		       gi3c->ibi_base + IBI_SCL_PP_TIMING_CONFIG);
++
++	val = readl_relaxed(gi3c->ibi_base + IBI_GEN_CONFIG);
++	if (val & IBI_C_ENABLE)
++		return 0;
++
++	reinit_completion(&gi3c->ibi_enable_done);
++	writel_relaxed(ENABLE_CHANGE_IRQ_EN, gi3c->ibi_base + IBI_GEN_IRQ_CLR);
++	writel_relaxed(ENABLE_CHANGE_IRQ_EN, gi3c->ibi_base + IBI_GEN_IRQ_EN);
++	writel_relaxed(val | IBI_C_ENABLE, gi3c->ibi_base + IBI_GEN_CONFIG);
++
++	timeout = wait_for_completion_timeout(&gi3c->ibi_enable_done, XFER_TIMEOUT);
++	if (!timeout)
++		return dev_err_probe(gi3c->se.dev, -ETIMEDOUT, "Timeout enabling IBI controller\n");
++
++	return 0;
++}
++
++static int geni_i3c_resources_init(struct geni_i3c_dev *gi3c,
++				   struct platform_device *pdev)
++{
++	int ret;
++
++	gi3c->se.base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(gi3c->se.base))
++		return PTR_ERR(gi3c->se.base);
++
++	gi3c->se.clk = devm_clk_get(&pdev->dev, NULL);
++	if (IS_ERR(gi3c->se.clk))
++		return dev_err_probe(&pdev->dev, PTR_ERR(gi3c->se.clk),
++					     "unable to get serial engine core clock: %pe\n",
++					     gi3c->se.clk);
++
++	ret = geni_icc_get(&gi3c->se);
++	if (ret)
++		return ret;
++
++	return geni_icc_set_bw_ab(&gi3c->se, GENI_DEFAULT_BW,
++				  GENI_DEFAULT_BW, GENI_DEFAULT_BW);
++}
++
++static int geni_i3c_hw_init(struct geni_i3c_dev *gi3c)
++{
++	u32 proto;
++	bool fifo_disabled;
++	int ret;
++
++	proto = geni_se_read_proto(&gi3c->se);
++	if (proto != GENI_SE_I3C)
++		return dev_err_probe(gi3c->se.dev, -ENXIO, "invalid protocol %d\n", proto);
++
++	ret = geni_i3c_ibi_hw_init(gi3c);
++	if (ret)
++		return ret;
++
++	fifo_disabled = readl_relaxed(gi3c->se.base + GENI_IF_DISABLE_RO) & FIFO_IF_DISABLE;
++	if (fifo_disabled)
++		return dev_err_probe(gi3c->se.dev, -ENXIO, "GPI DMA mode not supported\n");
++
++	gi3c->tx_depth = geni_se_get_tx_fifo_depth(&gi3c->se);
++	if (!gi3c->tx_depth)
++		return dev_err_probe(gi3c->se.dev, -EINVAL, "invalid TX FIFO depth\n");
++
++	gi3c->tx_wm = gi3c->tx_depth - 1;
++	geni_se_init(&gi3c->se, gi3c->tx_wm, gi3c->tx_depth);
++	geni_se_config_packing(&gi3c->se, BITS_PER_BYTE,
++			       PACKING_BYTES_PER_WORD, true, true, true);
++
++	return 0;
++}
++
++static void geni_i3c_resources_off(void *data)
++{
++	struct geni_i3c_dev *gi3c = data;
++
++	if (!pm_runtime_active(gi3c->se.dev))
++		return;
++
++	disable_irq(gi3c->ibi_mgr_irq);
++	disable_irq(gi3c->irq);
++	geni_se_resources_deactivate(&gi3c->se);
++}
++
++static void geni_i3c_unregister(void *data)
++{
++	struct geni_i3c_dev *gi3c = data;
++
++	i3c_master_unregister(&gi3c->ctrlr);
++}
++
++static int geni_i3c_probe(struct platform_device *pdev)
++{
++	struct geni_i3c_dev *gi3c;
++	int ret;
++
++	gi3c = devm_kzalloc_obj(&pdev->dev, *gi3c);
++	if (!gi3c)
++		return -ENOMEM;
++
++	gi3c->se.dev = &pdev->dev;
++	gi3c->se.wrapper = dev_get_drvdata(pdev->dev.parent);
++
++	init_completion(&gi3c->done);
++	init_completion(&gi3c->abort_done);
++	init_completion(&gi3c->tx_reset_done);
++	init_completion(&gi3c->rx_reset_done);
++	ret = devm_mutex_init(&pdev->dev, &gi3c->lock);
++	if (ret)
++		return ret;
++
++	spin_lock_init(&gi3c->irq_lock);
++	platform_set_drvdata(pdev, gi3c);
++
++	ret = geni_i3c_resources_init(gi3c, pdev);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "failed to initialize GENI resources\n");
++
++	gi3c->irq = platform_get_irq(pdev, 0);
++	if (gi3c->irq < 0)
++		return dev_err_probe(&pdev->dev, gi3c->irq, "failed to get I3C IRQ\n");
++
++	ret = devm_request_irq(&pdev->dev, gi3c->irq, geni_i3c_irq,
++			       IRQF_NO_AUTOEN, dev_name(&pdev->dev), gi3c);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "failed to register core IRQ\n");
++
++	ret = geni_se_resources_activate(&gi3c->se);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "failed to enable GENI resources\n");
++
++	ret = geni_i3c_ibi_resources_init(gi3c, pdev);
++	if (ret) {
++		geni_se_resources_deactivate(&gi3c->se);
++		return ret;
++	}
++
++	ret = geni_i3c_hw_init(gi3c);
++	if (ret) {
++		disable_irq(gi3c->ibi_mgr_irq);
++		geni_se_resources_deactivate(&gi3c->se);
++		return ret;
++	}
++	dev_dbg(&pdev->dev, "i3c FIFO/SE-DMA mode, FIFO depth: %u\n", gi3c->tx_depth);
++
++	if (IS_ENABLED(CONFIG_PM)) {
++		disable_irq(gi3c->ibi_mgr_irq);
++		ret = geni_se_resources_deactivate(&gi3c->se);
++		if (ret)
++			return dev_err_probe(&pdev->dev, ret,
++					     "failed to deactivate GENI resources\n");
++	} else {
++		enable_irq(gi3c->irq);
++	}
++
++	pm_runtime_set_suspended(gi3c->se.dev);
++	pm_runtime_set_autosuspend_delay(gi3c->se.dev, I3C_AUTO_SUSPEND_DELAY);
++	pm_runtime_use_autosuspend(gi3c->se.dev);
++	ret = devm_pm_runtime_enable(gi3c->se.dev);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "failed to enable runtime PM\n");
++
++	ret = devm_add_action_or_reset(&pdev->dev, geni_i3c_resources_off, gi3c);
++	if (ret)
++		return ret;
++
++	ret = i3c_master_register(&gi3c->ctrlr, &pdev->dev, &geni_i3c_master_ops, false);
++	if (ret)
++		return ret;
++
++	ret = devm_add_action_or_reset(&pdev->dev, geni_i3c_unregister, gi3c);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static int geni_i3c_runtime_suspend(struct device *dev)
++{
++	struct geni_i3c_dev *gi3c = dev_get_drvdata(dev);
++	int ret;
++
++	disable_irq(gi3c->ibi_mgr_irq);
++	disable_irq(gi3c->irq);
++	ret = geni_se_resources_deactivate(&gi3c->se);
++	if (ret) {
++		enable_irq(gi3c->irq);
++		enable_irq(gi3c->ibi_mgr_irq);
++		return ret;
++	}
++
++	return 0;
++}
++
++static int geni_i3c_runtime_resume(struct device *dev)
++{
++	int ret;
++	struct geni_i3c_dev *gi3c = dev_get_drvdata(dev);
++
++	ret = geni_se_resources_activate(&gi3c->se);
++	if (ret)
++		return ret;
++
++	enable_irq(gi3c->ibi_mgr_irq);
++	ret = geni_i3c_ibi_hw_init(gi3c);
++	if (ret) {
++		disable_irq(gi3c->ibi_mgr_irq);
++		geni_se_resources_deactivate(&gi3c->se);
++		return ret;
++	}
++
++	enable_irq(gi3c->irq);
++
++	return 0;
++}
++
++static DEFINE_RUNTIME_DEV_PM_OPS(geni_i3c_pm_ops,
++			     geni_i3c_runtime_suspend,
++			     geni_i3c_runtime_resume,
++			     NULL);
++
++static const struct of_device_id geni_i3c_dt_match[] = {
++	{ .compatible = "qcom,geni-i3c" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, geni_i3c_dt_match);
++
++static struct platform_driver geni_i3c_master = {
++	.probe  = geni_i3c_probe,
++	.driver = {
++		.name = "geni_i3c",
++		.pm = pm_ptr(&geni_i3c_pm_ops),
++		.of_match_table = geni_i3c_dt_match,
++	},
++};
++
++module_platform_driver(geni_i3c_master);
++
++MODULE_AUTHOR("Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>");
++MODULE_DESCRIPTION("Qualcomm I3C Controller Driver for GENI based QUP cores");
++MODULE_LICENSE("GPL");
 
 -- 
 2.34.1
