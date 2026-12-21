@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797839374;
+	b=WLmPOarRopWIj8m7Licxy5PLh+BzuMKNpJxZr9dZEGlpX381SOH7nad6UCNVb2o2yIY+
+	 vXlH/HpN4+l53sc1Ld4KTZKPc1dIo7KBOZ0lDHreil2EQZu/Zw/INkY0YyZhTXy/IGS5M
+	 knJfGIB4u2v/e0MsLcpqZA+4dmPUcniLh0wflQJOkIV4rEw6B+Tq4PptR07AMJDUNl6lY
+	 GdLRjzT+7RKin93+bKM5eBR4Wntln95HMw880J32GAbiu5/AShj0+MociLKrp+6gOC1vM
+	 tl0HtPtrkvifDvRslPaNTuuA0kCC8TOhx+l7rYLCL07ZzFdeYOob6tUgxXOnIuF1pqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839374;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UT+Tzody1h8OT0w0v0iDMaDeoVJjqsE6BHB7oCmfKxo=;
+	b=VbX5niF4UT2DlvV3mmyjmjpqm9rBUCtr91qKIWnwfhgXv98pmJQDKZ1d2yWhcAI7KNNG
+	 Px9xAT+fDsleQINmwzJJ/05YF9Bk1xmFnSXNFnTUxWEiuMCrsI+9fHmWIOaz/K3pJCOXX
+	 UrxGg7fV3iU1OR7Ajr5x5gE9MKkQt3W9gFHx6fD0/M3ePuIzi1N4NZPKb02s3m20DRprv
+	 AC2+loxcjO5JLfz5LFyfFE1LU98Lydllvec7lr/aLYT+DaNriMWpd6YaEYYtq9+5AfKOQ
+	 wXMcS8J0kf4oLx+PzuG6FvcB5CCnb6Nr1mM7Ct8xgZpOi44ACRCBe0oh3WoSzQFgDTg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTbFzacX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C861606A684;
+	Mon, 21 Dec 2026 07:49:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTbFzacX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797839373;
-	b=gWf3PVXLi5PkVPk+n+ULEn6xmq4vbIbSI7Qd1vJoQKtcj0SRS9uJKR4mahCYLgRry5Lu
-	 Lpms3vY/Ov5NEoVAMGZ4nEwIwN2PQdnWaJLyGOULVGNY8J6KZQKz4vQyTnIP15ZEjIbXy
-	 DLjVM05MFV8iMFBSQSMt24rAZtljsmqf45aIwnygeNgj1w+0a+bCt4leC9R2lA6fh81hp
-	 eXT4ZmGariRzJLApNrZ0A4DA6wKY9wbBpPB25I5gdaROzMqCwjcPbyCSFmL4eeyltwzNl
-	 rHWtOaN7I0E0/7fXrXDICLOq/Hcijeh+FIkwrKko6ZkA8LhfriU9etpKdmleCx3xdkA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839373;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=lAf997VfxpA1mn/RTGmhoKSY5gwnaTCk9+IKps2k0vs=;
-	b=5tuosm02OwW8V36j7HWWIHi0GNMBB9TUtA9s+B1uQNR1XCZRoCqRW5l4twaHazd6itnv
-	 ENNWnW32CPlDBDa68O/h5Af/8hbbTLB8cv6WHmWQxmRuLgMYxXgjEEXJRjmQ8+bPuI+jA
-	 e1I/BsumObSdBsraDRCPs8nYkkLTBSWp86qFHD48oYRfWX5PhYr9C4MpgMJ3z20XlQD1J
-	 00U4vcVJ+HFgd8CynYfHx+gS4jF2d4u+n9HYx7P8dwt+CIiRevrJPsuV+0HdxSbTcD6cu
-	 Lpx2dNSvprszAsufzdbXToxeZrcJWHT6vR3yMjygD7qmDHjtBVy7ckMK5q/1gOhCl5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OhIlsVzI;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="UXkG/2ma";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	b=SsfozseHdGvCo6Jndpwv2aB0a3K+Q4nZPUBMkNsyVyQeezn1EMqynyRGU1piKG5060zB
+	 o2daX2I5HezmeQ2UjUlG3LMyBikHh2HP+25yKtY3eN17NYxPlaorsO2du3jS/rl0t8a/e
+	 FMVtd1yrgbh9/Za+oKx2fcbJleLOP/b1Eu/OGl50kNPPoH/Gh2WtfctmR6oB58+vBUSe6
+	 27U2VUnRIj/Xof1F8dqQHktN2OK+7R/UaN+FSsphGclplPB4AbxdlRKOPW8Yp3hKxzX+o
+	 FeMhOXg7TQEXjoCK+UvQVHRY8gDxxUNniVZWFywF2A5c4FG4PN3Y3A1/k0GuV8G57ww==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797839373;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UT+Tzody1h8OT0w0v0iDMaDeoVJjqsE6BHB7oCmfKxo=;
+	b=AxVUDoS8hdyMybLJpjbUHXqLjKnFxwkAAKPKyeQXMPE2t2kHrjRVBALTTJy95+1VNdoA
+	 R1dGr1F2A9ndm3YmGnOJdSXr8Et12jOBtqO0ojK3SltF/4OPGnlFkZu+kgz2BppnssaVp
+	 TPmzAf04GC1S/x7qLRGznTPUZoAHwpJieJoMuo3+5jd/JH24dm73BjH+Kst2q9tlL+ZG4
+	 Uy63uA2vlapjkr2fpQsIodEJOypDLs/SuAr5Q9qjfIECcshyztGTVmArjnHVa3rk9nhCU
+	 JQiROX7ZkKE/NrbSsE7XLeOizyMPaCr3wS9djBrQ3uhaMSzz9y7CzBw3H/LplD2ZDJw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40A2606A31A
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 07:49:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40A2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OhIlsVzI;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UXkG/2ma
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7YnEN4061365
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 07:49:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	lAf997VfxpA1mn/RTGmhoKSY5gwnaTCk9+IKps2k0vs=; b=OhIlsVzI7B7dp3Df
-	IKptUO83yWlGxhoqZaOJkDBnCQYwN5z7qfDkU+ilgO2jTf/K6i8C+tQ6+sCWdCnf
-	inFXFQQdTYB/8mENoFYbY4Jwuua1FFxIN2SCEk+ucibnWOOzSVdOPpRLJYD8OZ9v
-	qvhnBBA8cog9+28erh55BhJ/fZyG6QqSJ+uNOpOg1ZkiqGmZm+En4qzxeHYvLzYL
-	N3/MMrkPxndmuTiCcAiwJlZcy1SbQgpwdsCFkir2TmxXUc/YQORFKPs7800u1wZD
-	auWzJHn8qvT76SdOpFZcBKMxo4xNK2Di/IlBEQWsFsyiu3Kfa6kSkQLLolsRtpfy
-	aVjWXA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpyuj01fq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 07:49:31 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bb93a6b92eso565907a91.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 23:49:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797839370; x=1798444170; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lAf997VfxpA1mn/RTGmhoKSY5gwnaTCk9+IKps2k0vs=;
-        b=UXkG/2mao4r1DzAbJm+plpkq4kMkozOLtcMP3AZJ3DJKiSaHrIoGltFKJrqIgNsKWZ
-         /ynj3/sVqr5sv1tTEiXL4ho9XybpsHNG4MPsnHwqrtsKmYNll73+/2xIIABfUXxcau82
-         lbYO7OrkiJKeJyqtQkkX4FGJr48KAwCVKdhhfLeP4qzXRTZ7S3pcS92267nI6cpNMrD7
-         b5Qu17Qm88zxWKaMxod+HG0/6XBHBAPIWbZ4cLFEBZCnXDW1ui7vymcIKDvMJLcQv3C8
-         7YCW4zlvdn2Ek2jJPmMMtc6a040MgNlDcHpIsG2mM2boR0BpSFqCY56UAAKnja7gw11s
-         3yHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839370; x=1798444170;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lAf997VfxpA1mn/RTGmhoKSY5gwnaTCk9+IKps2k0vs=;
-        b=fbjDMyGPMguQYYSSghC+8WSDQng61ulduT/eNBGEuGPXcR3Fk6o/aDGsTK1tRYeRIZ
-         FP5UppGcEmOVnRfYfBcotx4eorSDRCza/0zcQFPvMQ/2eqj0edRxh7HHRl0Dilg+ytJT
-         U0j/R4WQArABY2U9BSYBsAQa/eBcJ23OmeQNO1EChYuWfbv1RM5hupMce0012ZlME282
-         cGZqJbNHqct97rl493rMasAX7l6G4Y0AfDd9pN4BbHwOM0Db+WIwPspebXmAFXPFvSUO
-         Cfa08ysdPbeirhO8TLa8oqvPGHs3o094LkSMVbCNqnABeZS8QW5KkteCM00K5vMLZ6Ki
-         StjA==
-X-Forwarded-Encrypted: i=1; AL+hErEKYmBk3yXKnMx6HxZDzNwuNuciHstWwiK07yTA4BjGLy+cXtnnX3nqndOfB4WTPESJegLmDkxlfdCwWIH6@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyIZh0yoKJJsVBrxQIOea4iAHZVf6y/baMSdljg/4dv6eYklre
-	OJGUzcn9Zasb9SmMKzigObEumnIsDPauIvq1Ma8+UHRDnGSGplpLxnA7Dg0UL8GUHHf8NEqAfMY
-	Ail5VL3UdcarZUD2wmWXqi4u5FCObsmGVkcrqwqMli1gK23pyJZdrFiaIom2sOOYYY3Qi
-X-Gm-Gg: AZFdTZdXSAdIv4yjA9LAjljlRz3H9HzH4wScoiNz+cSxfpfJ11yDi4o0Lk/cbjuyF90
-	bjYVv5H9/SsZCkgjERSmqmzy42Af3IvmAV7LGGcxj0c3WOx9MHeQ4HIdS0gCOLcHsdIVFxrv0hC
-	GqoG3KS4vh+EtFl0wnyPQbgcgY3Nll54LdZCETKIgDNGtUX6eJBu9Vn4JIKZ793ABgqiZftc3hN
-	1ym6fMa9s/UJvtvkkk+d+fwZ0Y0+7aOnYgQeybvT/Tl7Jtizx0U8DJAKwStibm4jiL0y8X3qs48
-	iUfETi0mQg23tqmDlUXLKrKxTxRhqZsINC885nEuF3WFagcRKX7bdXhUtboV9Atg4FwXNhyZ8em
-	iYATnRn9TJLY+hFuZR4ijziileQ85MiLF9iVbnGs3SOImfYeV0TQgUXUhl91oqSDLlcV9KwuQvr
-	RbUuET+S2/4aIbEQgr
-X-Received: by 2002:a17:90b:1c03:b0:3b7:e592:9817 with SMTP id 98e67ed59e1d1-3b9b3afa156mr4626947a91.34.1797839370418;
-        Sun, 20 Dec 2026 23:49:30 -0800 (PST)
-X-Received: by 2002:a17:90b:1c03:b0:3b7:e592:9817 with SMTP id 98e67ed59e1d1-3b9b3afa156mr4626923a91.34.1797839369927;
-        Sun, 20 Dec 2026 23:49:29 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f712e37061sm25892895ad.16.2026.12.20.23.49.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:49:29 -0800 (PST)
-From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 15:49:08 +0800
-Subject: [PATCH 2/2] net: stmmac: dwmac-qcom-ethqos: enable FuSa uevent
- reporting
+	by smtp.kernel.org (Postfix) with ESMTPS id 292851F000DE;
+	Mon, 21 Dec 2026 07:49:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797839373;
+	bh=UT+Tzody1h8OT0w0v0iDMaDeoVJjqsE6BHB7oCmfKxo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZTbFzacXUoms2qpCEyAIrhNZCTBTEdIYE2uo/RBVOhHx5ffnMBzVJh5Uieow49aWh
+	 3JVx1W2zwqY4Er8LDD8qll5HbbtT4W1uV+0XlmLq+O4XstpiVN+yDwusUTOWBcA9fd
+	 qhVt25exOc7A5O0sFtKMlm0QSsLqwKt8md5oe/X3UDs+hxIhQchGLmiljPR0UzZ9+3
+	 SQmDt3iKbUWOsUhgizZVjJ4uN/2QloL5LGwQJuCVWCljAPymWUz96AGi8XPZA4hCko
+	 4zAoO/CqpQSKDtXXBRtfckSIzErK2GsnmjJzeXEWxIsSclZ1FUoPQ+iU3e8lLFEOSj
+	 15IIgwYRrK/dA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B226855FFC;
+	Mon, 21 Dec 2026 07:49:32 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Mon, 21 Dec 2026 07:49:29 +0000
+Subject: [PATCH v2] ARM: dts: qcom: msm8974-hammerhead: Fix the IMU mount
+ matrix
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,84 +84,96 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-hammerhead-imu-mount-matrix-v2-1-36ae38048f22@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PTQ6CMBCFr2K6dtQW+dGV9zAspjDYMWkxbSEYw
+ t2l6AFcfpOX772ZRSDPFMR1NwtPIwfu3QpqvxONQfcg4HZloU6qkFIp0GcwaC15Q9gC2wFsP7g
+ IFqPnCTKNWKmsLPMcxSp5eep42gru9ZfDoJ/UxGRNCY2BQHt0jUmnhEdHU4Rf5SmFDIfY+/c2c
+ 5RJ9veiUYKEDrMqL2RLlwZv5NanD9yLelmWD4K5adYCAQAA
+X-Change-ID: 20261122-b4-hammerhead-imu-mount-matrix-3baa8237755a
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Luca Weiss <luca@lucaweiss.eu>, Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839372; l=2627;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=hOmBDpp+C8M7wx9L/fmETpLY+agkJVS1khF5ozF1Yq0=;
+ b=Q0+WZjfi83dj6vwR2E3jT7LCBYGMAh5qcl80CXj6lKfW9rVEXO9fH1m8IAkAidv9tM8NO0ty+
+ QXBYmCdnv8OB/vgEPVssMfAT4tXaDDViMOyCGi5fan3TOfYXnEmgYao
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-stmmac_report_fusa_via_uevent_ethtool_reset-v1-2-bdf8ec3767a5@oss.qualcomm.com>
-References: <20261221-stmmac_report_fusa_via_uevent_ethtool_reset-v1-0-bdf8ec3767a5@oss.qualcomm.com>
-In-Reply-To: <20261221-stmmac_report_fusa_via_uevent_ethtool_reset-v1-0-bdf8ec3767a5@oss.qualcomm.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
-        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797839356; l=1138;
- i=hongmei.xu@oss.qualcomm.com; s=20260917; h=from:subject:message-id;
- bh=cQyjDHnkZQOnSBQym0wf0go2P0+ZQCaT2RHh/bi3jdA=;
- b=LSS1D6iLQgQjNy5TaUffXaW0rJGCg1W6YVTQQvl+0YT3AATvUNhMaUUQQt5DT/wHGuUV6iu0P
- /Qw61O9pNvTDqS70DuoAUiLmA4VHY6+/a42XGJS1SBBojEYjQlUANyf
-X-Developer-Key: i=hongmei.xu@oss.qualcomm.com; a=ed25519;
- pk=8J3IzbyuOOHSwLvktng8AEQIdStEQDAGNCSOlkASmk4=
-X-Authority-Analysis: v=2.4 cv=A4/5rKWG c=1 sm=1 tr=0 ts=6b28da0b cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=IeZn-EEC65Et7LrU5-sA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyMCBTYWx0ZWRfX7QKtDdBa5tFT
- 12t8vqKfvX4j+iDjNiprzfpz4+e3hE/wowYNGs9sL4MvpHlvq+3PKIbw7sq6UMYyTIxj5r+tdpX
- Qzy2LTHPaI6XfHLoWkezMQqZ4u8zfQh3DIDVGoMy3I1wwUQv9Gpt3LBXUChGodPb8NFjBJ7dKlE
- flgKEwrI9ln8Ki5keLZ+Ok20pu8ox1I30VYdN1wXqwY5ata0AqyyXza+aNUq1PXe15B2I4qDRsC
- dtCPHvCAR1ahSaRy3EXkJEe0um/rV/YhUamlZI2ZNOQ3rGcDTCqvwd0FXCNr5biRdTxHBBjwSzq
- 7h5Mpy8d4L2eFaLiAtCWOOjwQGQ9zNSpQPaYEQjN4m2vNabOMS/tI/j44MS6oSp6ukaU7KIY4vV
- MLubAgOlRv/BdpkRT13zEZnjMoKlnn4wwWBr2Cb/nQu8T9DIC4KA/1OHd4zFNhNt5QzYFMzx6Br
- 1UYuVBTJTgXxO9qGrsw==
-X-Proofpoint-ORIG-GUID: BQSldoKifehihJI6URl73J4wwv2swS9r
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyMCBTYWx0ZWRfX3udJJ9We9sKb
- Q9mDF/ZNISe3VSBEgYvEQXqT6VoQwszaBi5YW2YEAWLXqvMyuvHifSCez7pUlnbtL3e0PzXcFJL
- BY3jS00FpTjK7OQEaEN36UxD/noiygA=
-X-Proofpoint-GUID: BQSldoKifehihJI6URl73J4wwv2swS9r
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 adultscore=0
- lowpriorityscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210020
 
-Set STMMAC_FLAG_HAS_ERROR_UEVENT in qcom_ethqos_probe() when a safety
-IRQ is present, enabling the FuSa error detection and uevent reporting
-infrastructure.
+From: Erik Peterson <emcp@enser.io>
 
-DMA-level and RX threshold uevent paths are not supported on
-GMAC4-based platforms.
+The MPU6515 mount matrix is the negative of the axis mapping in LG's
+hammerhead device tree:
 
-Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+	axis_map_x = <1>; axis_map_y = <0>; axis_map_z = <2>;
+	negate_x = <0>;   negate_y = <0>;   negate_z = <1>;
+
+that is x = y_raw, y = x_raw, z = -z_raw, while the current matrix
+gives x = -y_raw, y = -x_raw, z = z_raw. With every axis inverted, a
+phone lying face up reads -1 g on z, and one held upright in portrait
+reads -1 g on y, so userspace rotates the screen to 180 degrees when
+the phone is held normally.
+
+The current matrix also has determinant -1, a reflection, which no
+physical mounting can produce. The vendor mapping is a rotation and
+gives +1 g out of the screen when lying face up, as
+Documentation/devicetree/bindings/iio/mount-matrix.txt expects.
+
+Tested on a Nexus 5 running a 6.16-based kernel with only the matrix
+changed in its DTB. With the matrix applied, the accelerometer reads
++9.7 m/s^2 on y held upright, +9.7 and -9.7 on x held sideways, and
++9.4 to +10.0 on z lying face up, and the screen is rotated correctly
+in each case. With the old matrix, portrait is shown upside down.
+
+The code and this changelog were prepared with the help of an AI coding
+assistant. The submitter has reviewed both and takes responsibility for
+them.
+
+Fixes: 73c9729f0fb5 ("ARM: dts: qcom: msm8974-hammerhead: add mount matrix for IMU")
+Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v2:
+- Changelog only: the readings are with the matrix applied; no distro or daemon names
+- Sent under my real name; v1 went out as EMCP333 (Bjorn, Konrad)
+- Link to v1: https://lore.kernel.org/r/20261122-b4-hammerhead-imu-mount-matrix-v1-1-fa38561de9ca@enser.io
+---
+ arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-index d24509a4b4d7..061991e9cf73 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-@@ -951,6 +951,8 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
- 		plat_dat->serdes_powerup = qcom_ethqos_serdes_powerup;
- 		plat_dat->serdes_powerdown  = qcom_ethqos_serdes_powerdown;
- 	}
-+	if (stmmac_res.sfty_irq > 0)
-+		plat_dat->flags |= STMMAC_FLAG_HAS_ERROR_UEVENT;
+diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+index e34d7b864e30..9128c6612527 100644
+--- a/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
++++ b/arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts
+@@ -213,9 +213,9 @@ mpu6515@68 {
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&mpu6515_pin>;
  
- 	/* Enable TSO on queue0 and enable TBS on rest of the queues */
- 	for (i = 1; i < plat_dat->tx_queues_to_use; i++)
+-		mount-matrix = "0", "-1", "0",
+-				"-1", "0", "0",
+-				"0", "0", "1";
++		mount-matrix = "0", "1", "0",
++				"1", "0", "0",
++				"0", "0", "-1";
+ 
+ 		i2c-gate {
+ 			#address-cells = <1>;
 
--- 
-2.34.1
+---
+base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+change-id: 20261122-b4-hammerhead-imu-mount-matrix-3baa8237755a
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
+
 
