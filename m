@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797860671;
-	b=vM4Q46NJ+pzqj+ZPt49yGgek8lEObYsHAdQIKWrqs5Zmk1WHvNRs8JizTq49FuT2ez3Y
-	 ELFg6aDJPw2bPpN3j/meqAZtnhEJm7FXh9RdwavO7xQTQO9x5KCeMhA854Nt5Dkeb6rp4
-	 //HNYlFWeiYRURFAZr0zEeoOq2WiGbjxCZExD8PrXMK3ghsxmRDDH41MKh8Q8iLTb4gZt
-	 Qxbt+axjxMbfuy0uPvHqV6miO5aKQ0OLCZsqkBurrUEmO7WXn+YNsOWMd/Fc8GApeVhPR
-	 d0xaP3Rs6cIzg5di9akQ5hA1JwDRJH7kgW64dyEWdFCd4rQ2c1AUV3+xAVV9fRbC1wQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860671;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TDCqZpibkDocJG0ng/i+MrpvRmnSgIY4VGrBF4pYM44=;
-	b=Kvy7Hjla7UvKaI/c6oHN1SrtkGXktPsZX6xJyywoM2sY8oP9IaqMJjZgXlybn6rcVGWI
-	 kVpExEzFagXstDDqfddJvq8a7LnLWSi136jSya2WuhVfP4OB8xHbqbUmRGXdh9UvA7hJT
-	 w8g43ml92MAudvGKRKOZ5MSLroviAIlOSmK/hmM6o5okafTr8vQD23OIsPdTy1qOywn7V
-	 2TePRVfq2BM0TdfiQAOd7ce9e71JPPNJ9eim118FNRQmSOib6aTCwXrm5wzHu6Pe1s5lG
-	 2n8jhqbEMPSpRXLKzS2XoezAD5ppM0qV/+LVjnE+K45ZYu1Lm/A953t1NZ+u6sxpshA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZiWcOLO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085A5606A339;
-	Mon, 21 Dec 2026 13:44:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZiWcOLO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797860670;
-	b=KYRO5OgHCpE26gwBgDc045bvM5UK5CtrFdl7Hlnt0i11GKyjoWy+EY70gAQj62KgpWve
-	 nYT+chccx5cpWDXpmoevwlAMKoOzvoW6R2u1tq+VDaKp1Zofiejx2Rn03iG3qKHk+MMnp
-	 C/7qbtyzLWYjFxF9EPyTBS19kylkyB4gzH3XCQ1yiluMLeMavsh+IfIeN5Z6GtY1L/vH1
-	 fmV/A78hEdfXa3fbn00I7Ts6AVXbcQwCEuW6Pz+tTZG/cxfEb/L/HRjL3y4hSX0nXjHq5
-	 Kqdh/ejhQsuzOiiGR/Pzj31rNLWC4oeN4GITP89yCMY6Xk5nCR/wFrO+A1EMlReVxHw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797860670;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TDCqZpibkDocJG0ng/i+MrpvRmnSgIY4VGrBF4pYM44=;
-	b=gWk7p45rol1lMxW+SID8Zdfh6Shwf5x1LTIaP+w+P2GCcrsw0SgNZo98g10ZhmGNwFuN
-	 kjr/H8LgJLlXbsuq93jTkZncXyrmsWDyHxTXPGAMW13EOcXIqAMRN4XD8ttBGlo2lghjh
-	 bturJbwokP3K/p9JE3hLATkRFa8klz0/91td1NzHCQe2BjDm/PIm+eWB0GmwWOzTEXAGf
-	 urnDuFLTucLhOqtE+1aKrpSFWiUJk8eTdBzEqyN75mlVoAmVrRVbEK1jsfzFDSwTWllBh
-	 KeZ6o3i7QVMx1ylIUQzrh8velDYZbJTt4/iVKbP/E4tDxr8d3+BQS4jPoNba2xmr2VQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797860730;
+	b=o5o4O/2Sz+0Z2iJLD2C89Kf9oPlHwFiLkfK3G859PN1YDWm/FjUYyQXZC7jpTlp7sfct
+	 aAdZ+8mVIe9Vi8uCdcinDdzJC4VRPvKNRw8KT7Iz0eUtQ6AdNbDT5NTCFuzn7zRfk47zL
+	 7KH34aghQ3qbi+btzS+kgt8h5ctXzgjHVMYkBmflTEr0SoK531H4rprRz89FZoQFqQoIE
+	 Yu4r7kr0RCwxBTwFkaW6D0fuiB5jAkU0HssSKLkMk8GDtrHx3jnplS/he6i3hScBySLRj
+	 uI/xMiF6xb/IqYQdsFq2IfLxVcF7S8Em20kxvJmrRN3CV79tuAwxr9VDdAxnUFJJrhQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860730;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=BdcA6wyYMNBGobHI7Lf2Pk5/Qtd2UHzD77850+AAQVs=;
+	b=Ecp4fNbmPHBPaa7qsm4y1C3ryJBXHsVUQ7Wbc6sLi72QjL2Wkx8VS9dv3qrdTj2N118P
+	 KmRkgJzJxZuORnv+7qwei0d9+OcDsNWeYZAvUBCoFi1xGYCNoi2kLU6j0N18E6qlnMZQp
+	 fdY+8AHnD+d/ODWM2+xRCAHYe8ZVKvrH5vmpL43TnRbVmz0ncZ0QFZp0xT25I4TzA2aWF
+	 wgjWIp0zNCRs7uUi7YChQl9cjj3jRo6ZYR2JfSJgGYtlGWYk+0iSFhsjrP3dj5/CnzYrB
+	 p8ipXLy7jLGsiE9wFal2gJWc2FGRnSHHW+k9SY7xu3HzlOSmgYnnm7NEEBaMa0lDZGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KFfGF7AQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kFofhKyh;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 034DB1F000DE;
-	Mon, 21 Dec 2026 13:44:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860670;
-	bh=TDCqZpibkDocJG0ng/i+MrpvRmnSgIY4VGrBF4pYM44=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=NZiWcOLOpFA7uRC6sjYqJPHwycaqN+qOs3RNm3MbPRob4zrrBP7cbj6I9qyBnlh2y
-	 nAH69k3H1MSAEagqBm2yW4uS3FujcIzMx4NV/+AIvCzvNkmYMlkFGJEK13kp5KT9ar
-	 p1gqj57FYC2iezMpCJSp8bgl01cvWInyyuxgwV455DWUKD215NuGvfNgBSppNxtUxq
-	 peUBkfOWNBGbvaqlgWbov/kYW/+iRGdn7WGe8BNc5P61o5HrazasR6uq+2qcebEEbg
-	 iFzr1NZ/LN9aIF79agPawo6rho5Hk0fdus+CTJwFzJRcDf6Ch7ZqI4Q53HTPlBIhEy
-	 1U/fVsrVksnKA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 54FFC5628D;
-	Mon, 21 Dec 2026 13:44:29 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Mon, 21 Dec 2026 14:44:19 +0100
-Subject: [PATCH v2] spmi: pmic-arb: Clear stale unmapped arbiter IRQs on
- IRQ activation
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC1A606A339
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CC1A606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KFfGF7AQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kFofhKyh
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVLPH1036905
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:45:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	BdcA6wyYMNBGobHI7Lf2Pk5/Qtd2UHzD77850+AAQVs=; b=KFfGF7AQX1Utx3TA
+	Gz5sBY2tngeY9Tu9gYkdAx9C05Ntb2MFOmnwkCSGOreqgRkDYBR06dgWfGxxw01q
+	0bvlOXGtfGh+ilOtn12SmXUXciqdvzFr7/KZaCg4yIszyrTvKochQT++yzlmFLcC
+	RrURD6feF2RQaZThX2TdITASYnHkdaBtAPM/CVbdod+WSW5ru3QeMb2BwQ58dCZ5
+	0kD6tQ2BWxJmf7XRV0gNJFrlbH9o8AcqAFrsjMNyuRZY7yBDiytWUnTAT/1CdT2c
+	10mHngquc4ZbgHPfwRgGhKVLqrwv8uCff/yZBltreWVvlPqqY7mqk6X6mTxkykH7
+	9vUWzw==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rhcf8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:45:29 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b5e3b5daffso5078680b3a.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 05:45:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797860729; x=1798465529; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BdcA6wyYMNBGobHI7Lf2Pk5/Qtd2UHzD77850+AAQVs=;
+        b=kFofhKyhd/tMxYahPbtomOHEYg9vlND8j68gmt0OYIrIjfVoMF7/wYEKa9lyPY/HnU
+         caHp5wJPbXOQtGKWX4cqam5hLAmvVdK9XDNbRB67hW4wGVcxbf3KhRk0WOkn+i1s0frE
+         g8Q5ptdimayBmYZh76ZFN7Ld03MUfiSRt0JZ3EB9E8FRr68jH7owJbpUopivZPjPak8X
+         6+yMp8dH9jQ8JR0fMEmlrzJ4qlZHBAb+KDfFpi/yNRP7puwy0f7Q8NMFdcW0EQoFDcqT
+         oYevkmFcFYPz44VIF+GP43rlQLChXDtiCnoVnSl0fqdSr3F/gwMFM5bzVar8bSWWEc+9
+         zpQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797860729; x=1798465529;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BdcA6wyYMNBGobHI7Lf2Pk5/Qtd2UHzD77850+AAQVs=;
+        b=ls8rDrAGZSVQbHCYwcbu46esSEIxn0Cy3Pme2eG77pX0Pio5KH1qyoxWfls9CoKrku
+         lSglRsTLCanYvHRrQvQRk0So0PmARvhxOK8VOeb6jn8taSQ9AFPuoo+kIstntcS4uQYV
+         X5Tat37H87ZQx5K3g3vO2/IEOTHTkSbDqs1ZJAsgUVTOvAVSFE+875kPMyJW8dOKMwIN
+         ijNogrBOdqHBSUxQ7pwhkFgCA8FP+5mRQIE7cG1livngvYQXPBMwfxzJPl2OhpdiPEtW
+         WRJ4/vocLClbFVgXls2pqD/8cVcKQoOAkBv0yrrOKhQrKc1sd3b5PhUmBCC7mN6+eICW
+         p7oA==
+X-Forwarded-Encrypted: i=1; AL+hErEXfzyQrS2h4EO4jDqTRPk/lxF3VfmKTC7MoTk4mbIyQSzHYQtEiTZyNdTMh+zP1Bn5T3nE+JVK8icGVoB/@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkTXemY4/MSLfvbmPyoQXmuWxY00L7ZuI3eIOdIfTzAiQufy1m
+	yCtAVh04AezMqZVk+2xLAF5fNLAVzsKvHsJQ9rUB1ilY39d46x891cHMm9c/amS/NJUr2pOsCtP
+	5uTPof2ZttRjm0TC0yiP2cHT0i+kM6tbKJWUqn7Pns2SUdokWMS3+wCrjzWEfV32F+G6y
+X-Gm-Gg: AZFdTZdX+LL4SPxEtCf6LqIh5x6ZmOD+HN6uIAG/ikc7JXeaaYFk9/Grgy7bqkrKrJO
+	yXAM1jLm2/j2Od+wUm88xlPMpV5dMRC+HAVq+Txv4JN3ks7UTe4PHEQVcgiDPlElb/QJi9Nxq+C
+	gJRId5WA0cKArEajn8AIya0ATXcZ5RZ26ik6SM0hasLbxT0j40IqW8tmY/ZW+QJOJK7oVzHHuWM
+	SxfzaSpnHIQ99GpZYSWQxgmR9v/xR9g5HC1Jo5rYn9ly6WLmHa5R1gGKbfoxPi8GvywOg0eTLl1
+	djFPqI12N+IovX+OvDze4scK4516AW50evS1zIP7Xn6x24cjJey7mUDa7ZyV617csQeI76DyY/0
+	ZcUUaSUW9/ndxdQ2LXE5i1GmBrUcZ9TbHMfVmiO95sB3pUBhHM39numUS4N/EbkclZvHTdK4qtY
+	VB4Mw8JhvmCXxBtA==
+X-Received: by 2002:a05:6a00:138b:b0:8f2:3b60:ff6b with SMTP id d2e1a72fcca58-8f2460f9900mr5228622b3a.23.1797860728747;
+        Mon, 21 Dec 2026 05:45:28 -0800 (PST)
+X-Received: by 2002:a05:6a00:138b:b0:8f2:3b60:ff6b with SMTP id d2e1a72fcca58-8f2460f9900mr5228602b3a.23.1797860728174;
+        Mon, 21 Dec 2026 05:45:28 -0800 (PST)
+Received: from [192.168.0.6] ([183.82.184.176])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b0e0sm5591814b3a.17.2026.12.21.05.45.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 05:45:27 -0800 (PST)
+Message-ID: <2906ed85-d493-4c70-8fac-a537d9eaf774@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 19:15:22 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,190 +116,375 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-spmi-pmic-arb-clear-stale-v2-1-0cc23cf43848@ixit.cz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBBFr0K6dkynkEJceQ/Doq2jjEEgbSUo6
- d0teAEXf/GSn/dWEcgzBXEqVuFp5sDjkEEdCuE6M9wJ+JpZKKk0KqzBVhCmJ0OeA+MtuJ6MhxB
- NT1CWqBtJRutaiqyYPN142fWX9sfhZR/k4ubcHh2HOPr33p9x+/2ZmhEQbGOUlUjSVvbMC8ej+
- 4g2pfQFLPGyRtgAAAA=
-X-Change-ID: 20261217-b4-spmi-pmic-arb-clear-stale-331680ea6670
-To: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5618; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=RJ725VlZqlz/7y0JQ9OJPJVsEziErFpyfHgARqyIYGU=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrKS088Mjoy49q842MBnz/4FkPBQ8QRVwxtfoMP
- +7bKO10RK2JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCayktPAAKCRBgAj/E00kg
- cs8VD/wLUJKfdIzlg8bXJxu+aMwOUJg5anN4JXRCmo58qSIJStz1nzl1dRd8xJecVasBUHqK0GV
- pcSF9pzLtAck1xcOUQvBCRsOpT9B68dqnxKqGNTY/MMAgM555gyyrOTWeNuNizvdZaD7xD1lAOw
- LKrwjqf1ZZR+xSZaHEEexGjknx2iRBDosPdY/RfUwRCDsKKE1IHGj4q2yWAW3ofc2F7xWWCILiJ
- tiB+ZYkb9R0AlVHYaaKunfGCdTKb7mt+ZgZblC0MFFAPYJcg4z6d+p72DvC/mxYoca4ywQ96uZv
- jJmT9NREAXkgiMTxgdK920kJQsYXaqXAoYBiidAIygwRdvn5PWLqA+cFEgCbnMMGz2Nez2maJ3P
- yOf8mNP53BHqEPxJTFtkBdqS6VwYyia7nQsZUAl8Y1g+AHyO1cWSUSspm5nB6CZUVhv5vlrCBdx
- u79ZFQgWmqq2N628tOM7s/msvsKDPoDGUfT7t9zKQSj4lczMEcacOGql51S6SUgeMNypyIFZC9N
- ErctuzzROv4RhQDz4q1KxZlvmB0pvactvSmokQnZbsYfGOBM+aiEU/5wioLsZNt1vTyIJpPddN4
- IIsvd0LLx+whLwbTYtklK4pwzkfhSY80Glp8rO5xkrTll9YGhIYmONRXrvNkoBQ4gJENhbc3vfX
- TDTyzkj2je17gHA==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 14/15] media: iris: report H.264, HEVC and VP9 decoder
+ profiles and levels on Gen1
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Stefan Schmidt <stefan.schmidt@linaro.org>,
+        Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261213-iris-vp8-v3-0-5ad9bb1e08a8@oss.qualcomm.com>
+ <20261213-iris-vp8-v3-14-5ad9bb1e08a8@oss.qualcomm.com>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <20261213-iris-vp8-v3-14-5ad9bb1e08a8@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfX9VElJ2XP3N0k
+ vQmD4ncSA8SzIh7VvvvuAcROwFiNq2Uofz2IY3RLcM8I8OZ5XXjjuRNGbtbdjIdh9vAUHyGGaOo
+ wCUkeEc+FUrrlbvkRC0Nf9nYeAENkBENE0PnctK1ocMCfzMWwJ7jA1Xt78fvOTgFCK6uoKrVg/+
+ HZ9I7ULz11pws4QbA9FHGsO1890WyfGzXuNHpwUdVwCdsSgT2shdpscb4GPyI1p05TdCD3uK0f9
+ zkhTWPfLXqyRc8lRLWTs/EIjRwNRVG2ZWMYEJEoVqoqtvrTBaRE5HGO67AzabLkyKrYurjtv6QS
+ 8MlJXdr8sWT8WdWh7wlNn51p05gf60ov7OGOvpho2MulM0iWKrbupznAZheKikOG8Od12sUIiHB
+ tclfcH/ULVMoygGrQcAb2bgPcicespN9XfqXfOaS+KeKq4fFnf/931TbfPK4OjaRL992NA1Cu43
+ ns+jdcmVue5yBhru7Ow==
+X-Proofpoint-GUID: 6AfIPlbMkiN3n6jbMEloYJcfw0dMMBCT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfX3qmw+AGWwNk9
+ S0KE4MUPNi8fte5Uw25wnZmPB525XClwMJEfBAVi504L2aMZx3Y/iN5XUrqmq/YAk5ko+wsDALA
+ wPxZ5MVAxIMSrknLH2vVFyePz6yMM9A=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b292d79 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=XMoqhDnEokvW6Sy6JsM86g==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=EUspDBNiAAAA:8 a=Vyty6QMOYP_VIOUvvZ8A:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-ORIG-GUID: 6AfIPlbMkiN3n6jbMEloYJcfw0dMMBCT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
+ malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210032
 
-From: David Heidelberg <david@ixit.cz>
+On 12/13/2026 7:24 AM, Dmitry Baryshkov wrote:
+> On Gen1 firmware the decoder has no profile or level controls for
+> H.264, HEVC and VP9, the same hardware running Gen2 firmware has them.
+> Clients that pick a decoder by the profiles it lists have nothing to go
+> by: GStreamer builds the v4l2h265dec caps from the profile menu, without
+> it a 4:4:4 or 12-bit HEVC stream negotiates and goes to the firmware,
+> which can't decode it, instead of to a software decoder.
+> 
+> Add read-only profile and level menus to the Gen1 decoder with the
+> values the Gen2 firmware tables use for the same hardware, and fill
+> them from the profile and level the firmware reports at the sequence
+> change, as is done for VP8 and MPEG-2. HEVC Main 10 and VP9 profile 2
+> are left out until the Gen1 decoder handles 10-bit streams.
+> 
+> GStreamer then also refuses streams that the hardware decodes but whose
+> profile isn't listed: 4:2:0 8-bit HEVC labelled with the Main Intra RExt
+> profile, which has no V4L2 value, and H.264 labelled Extended, which
+> can't be listed because the hardware doesn't decode SP slices. On AR50LT
+> it also refuses streams that signal a level above the one listed, even
+> when their size is well within it: 14 of the 147 JCT-VC-HEVC_V1 vectors,
+> Main profile streams of up to 1920x1088 labelled with levels 5 to 6.2.
+> Those vectors now fail at negotiation instead of being decoded.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_hfi_gen1.c   | 174 +++++++++++++++++++++
+>  .../platform/qcom/iris/iris_hfi_gen1_defines.h     |   6 +
+>  .../platform/qcom/iris/iris_hfi_gen1_response.c    |  59 +++++++
+>  3 files changed, 239 insertions(+)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
+> index 5e38f13e72a8..8073e98e2a8d 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
+> @@ -61,6 +61,101 @@ static const struct platform_inst_fw_cap inst_fw_cap_sm8250_dec[] = {
+>  		.value = V4L2_MPEG_VIDEO_MPEG2_LEVEL_MAIN,
+>  		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+>  	},
+> +	{
+> +		.cap_id = PROFILE_H264,
+> +		.min = V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE,
+> +		.max = V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_HIGH,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_BASELINE) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_MAIN) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_HIGH) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_HIGH),
+> +		.value = V4L2_MPEG_VIDEO_H264_PROFILE_HIGH,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = PROFILE_HEVC,
+> +		.min = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN,
+> +		.max = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_STILL_PICTURE,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_STILL_PICTURE),
+> +		.value = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = PROFILE_VP9,
+> +		.min = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
+> +		.max = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_VP9_PROFILE_0),
+> +		.value = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = LEVEL_H264,
+> +		.min = V4L2_MPEG_VIDEO_H264_LEVEL_1_0,
+> +		.max = V4L2_MPEG_VIDEO_H264_LEVEL_6_2,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1B) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_2) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_3) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_2_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_2_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_2_2) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_2) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_2) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_5_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_5_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_5_2) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_6_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_6_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_6_2),
+> +		.value = V4L2_MPEG_VIDEO_H264_LEVEL_6_1,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = LEVEL_HEVC,
+> +		.min = V4L2_MPEG_VIDEO_HEVC_LEVEL_1,
+> +		.max = V4L2_MPEG_VIDEO_HEVC_LEVEL_6_2,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_1) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_2) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_2_1) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_3) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_3_1) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_4) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_5) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_5_1) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_5_2) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_6) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_6_1) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_6_2),
+> +		.value = V4L2_MPEG_VIDEO_HEVC_LEVEL_6_1,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = LEVEL_VP9,
+> +		.min = V4L2_MPEG_VIDEO_VP9_LEVEL_1_0,
+> +		.max = V4L2_MPEG_VIDEO_VP9_LEVEL_6_0,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_1_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_1_1) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_2_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_2_1) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_3_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_3_1) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_4_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_4_1) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_5_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_5_1) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_5_2) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_6_0),
+> +		.value = V4L2_MPEG_VIDEO_VP9_LEVEL_6_0,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+>  };
+>  
+>  static const struct platform_inst_fw_cap inst_fw_cap_sm8250_enc[] = {
+> @@ -531,6 +626,85 @@ static const struct platform_inst_fw_cap iris_inst_fw_cap_gen1_ar50lt_dec[] = {
+>  		.hfi_id = HFI_PROPERTY_PARAM_WORK_MODE,
+>  		.set = iris_set_stage,
+>  	},
+> +	{
+> +		.cap_id = PROFILE_H264,
+> +		.min = V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE,
+> +		.max = V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_HIGH,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_BASELINE) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_MAIN) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_HIGH) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_HIGH),
+> +		.value = V4L2_MPEG_VIDEO_H264_PROFILE_HIGH,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = PROFILE_HEVC,
+> +		.min = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN,
+> +		.max = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_STILL_PICTURE,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_STILL_PICTURE),
+> +		.value = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = PROFILE_VP9,
+> +		.min = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
+> +		.max = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_VP9_PROFILE_0),
+> +		.value = V4L2_MPEG_VIDEO_VP9_PROFILE_0,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = LEVEL_H264,
+> +		.min = V4L2_MPEG_VIDEO_H264_LEVEL_1_0,
+> +		.max = V4L2_MPEG_VIDEO_H264_LEVEL_4_2,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1B) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_2) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_1_3) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_2_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_2_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_2_2) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_3_2) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_0) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_1) |
+> +				BIT(V4L2_MPEG_VIDEO_H264_LEVEL_4_2),
+> +		.value = V4L2_MPEG_VIDEO_H264_LEVEL_4_2,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = LEVEL_HEVC,
+> +		.min = V4L2_MPEG_VIDEO_HEVC_LEVEL_1,
+> +		.max = V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_1) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_2) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_2_1) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_3) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_3_1) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_4) |
+> +				BIT(V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1),
+> +		.value = V4L2_MPEG_VIDEO_HEVC_LEVEL_4_1,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+> +	{
+> +		.cap_id = LEVEL_VP9,
+> +		.min = V4L2_MPEG_VIDEO_VP9_LEVEL_1_0,
+> +		.max = V4L2_MPEG_VIDEO_VP9_LEVEL_4_1,
+> +		.step_or_mask = BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_1_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_1_1) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_2_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_2_1) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_3_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_3_1) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_4_0) |
+> +				BIT(V4L2_MPEG_VIDEO_VP9_LEVEL_4_1),
+> +		.value = V4L2_MPEG_VIDEO_VP9_LEVEL_4_1,
+> +		.flags = CAP_FLAG_MENU | CAP_FLAG_READ_ONLY,
+> +	},
+>  };
+>  
+>  static const struct platform_inst_fw_cap inst_fw_cap_gen1_ar50lt_enc[] = {
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h b/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+> index d7cdebcebef7..7626492a80b6 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
+> @@ -63,6 +63,12 @@
+>  #define HFI_HEVC_LEVEL_61				0x00000800
+>  #define HFI_HEVC_LEVEL_62				0x00001000
+>  
+> +#define HFI_VP9_PROFILE_P0				0x00000001
+> +#define HFI_VP9_PROFILE_P2_10B				0x00000004
+> +
+> +#define HFI_VP9_LEVEL_6					0x00000400
+> +#define HFI_VP9_LEVEL_61				0x00000800
+> +
+>  #define HFI_VPX_LEVEL_VERSION_0				0x00000001
+>  #define HFI_VPX_LEVEL_VERSION_1				0x00000002
+>  #define HFI_VPX_LEVEL_VERSION_2				0x00000004
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> index 4d4bd5fa92d0..f7b49f22ded1 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> @@ -4,6 +4,7 @@
+>   */
+>  
+>  #include <linux/bitfield.h>
+> +#include <linux/log2.h>
+>  #include <media/v4l2-mem2mem.h>
+>  
+>  #include "iris_hfi_gen1.h"
+> @@ -20,6 +21,64 @@ static void iris_hfi_gen1_update_profile_level(struct iris_inst *inst,
+>  	struct v4l2_ctrl *ctrl;
+>  
+>  	switch (inst->codec) {
+> +	case V4L2_PIX_FMT_H264:
+> +		profile_id = V4L2_CID_MPEG_VIDEO_H264_PROFILE;
+> +		switch (hfi_profile) {
+> +		case HFI_H264_PROFILE_BASELINE:
+> +			profile = V4L2_MPEG_VIDEO_H264_PROFILE_BASELINE;
+> +			break;
+> +		case HFI_H264_PROFILE_CONSTRAINED_BASE:
+> +			profile = V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_BASELINE;
+> +			break;
+> +		case HFI_H264_PROFILE_MAIN:
+> +			profile = V4L2_MPEG_VIDEO_H264_PROFILE_MAIN;
+> +			break;
+> +		case HFI_H264_PROFILE_HIGH:
+> +			profile = V4L2_MPEG_VIDEO_H264_PROFILE_HIGH;
+> +			break;
+> +		case HFI_H264_PROFILE_CONSTRAINED_HIGH:
+> +			profile = V4L2_MPEG_VIDEO_H264_PROFILE_CONSTRAINED_HIGH;
+> +			break;
+> +		}
+> +		level_id = V4L2_CID_MPEG_VIDEO_H264_LEVEL;
+> +		if (is_power_of_2(hfi_level) && hfi_level <= HFI_H264_LEVEL_52)
+> +			level = __ffs(hfi_level);
+> +		break;
+> +	case V4L2_PIX_FMT_HEVC:
+> +		profile_id = V4L2_CID_MPEG_VIDEO_HEVC_PROFILE;
+> +		switch (hfi_profile) {
+> +		case HFI_HEVC_PROFILE_MAIN:
+> +			profile = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN;
+> +			break;
+> +		case HFI_HEVC_PROFILE_MAIN10:
+> +			profile = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_10;
+> +			break;
+> +		case HFI_HEVC_PROFILE_MAIN_STILL_PIC:
+> +			profile = V4L2_MPEG_VIDEO_HEVC_PROFILE_MAIN_STILL_PICTURE;
+> +			break;
+> +		}
+> +		level_id = V4L2_CID_MPEG_VIDEO_HEVC_LEVEL;
+> +		if (is_power_of_2(hfi_level) && hfi_level <= HFI_HEVC_LEVEL_62)
+> +			level = __ffs(hfi_level);
 
-The SPMI PMIC arbiter enables interrupt accumulation (ACC_ENABLE) per
-peripheral (APID) rather than per individual IRQ line, while IRQ_STATUS
-holds 8 latched interrupt bits independently of the PMIC peripheral's
-own LATCHED_STS register.
+AR50 supports levels only up to 4.1, so menu stops there. A stream with
+a higher level (HEVC up to 6.2) leaves the control at the previous
+stream's level. Could it show highest supported level instead?
 
-Because qpnpint_irq_domain_activate() only clears the requested bit in
-the PMIC and never clears the arbiter's IRQ_STATUS, unmasking any IRQ on
-that APID sets ACC_ENABLE and immediately raises the parent chained IRQ
-for any stale unmapped bits, triggering cleanup_irq() and a
-bad_chained_irq dump at boot. For example, on PMI8998 with unused
-fuel-gauge BATT_SOC lines (msoc-low, msoc-high, msoc-full):
-
-spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=4
-spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=6
-spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=7
-irq 84, desc: 00000000b5e0b9ef, depth: 0, count: 0, unhandled: 0
- ->handle_irq():  0000000026ba2ac1, pmic_arb_chained_irq+0x0/0x2ec
- ->irq_data.chip(): 000000006692380f, qcom_pdc_gic_chip+0x0/0x118
- ->action(): 00000000f3da14a0
- ->action->handler(): 0000000049e7e57f, bad_chained_irq+0x0/0x4c
-     IRQ_LEVEL set
-    IRQ_NOPROBE set
-  IRQ_NOREQUEST set
- IRQ_NOTHREAD set
-
-In qpnpint_irq_domain_activate(), clear the arbiter's IRQ_STATUS bit for
-the IRQ being activated (dropping any edge latched before request_irq())
-together with any stale unmapped IRQ_STATUS bits for the same APID in a
-single IRQ_CLEAR write. Other mapped IRQs on the APID are left untouched,
-preserving the cleanup_irq() behavior introduced by commit b6c176172119
-("spmi: pmic-arb: do not ack and clear peripheral interrupts in cleanup_irq").
-
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
-Question: I'm using the SID GENMASK(12, 8), which is more or less V8
-PPID_MASK, but since it's only for reading, I assume I don't have to do
-any acrobatics about (11, 8) x (12, 8) bits in v8?
-
-Thanks!
----
-Changes in v2:
-- Drop qpnpint_irq_unmask() clearing and locking; clear in activate() only.
-  (Abel)
-- Rename helper to pmic_arb_clear_stale_irqs() next to cleanup_irq().
-  (Abel)
-- Drop redundant FIELD_MAX() mask (Abel); use for_each_set_bit().
-- Fold activating IRQ bit into a single IRQ_CLEAR write. (Abel)
-- Clarify commit message and include boot log. (Abel)
-- Lower case hex.
-- Link to v1: https://patch.msgid.link/20261217-b4-spmi-pmic-arb-clear-stale-v1-1-b8a2b01e0b4b@ixit.cz
-
-To: Abel Vesa <abelvesa@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- drivers/spmi/spmi-pmic-arb.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/drivers/spmi/spmi-pmic-arb.c b/drivers/spmi/spmi-pmic-arb.c
-index 78b63fdae5b14..c0d38c01b5899 100644
---- a/drivers/spmi/spmi-pmic-arb.c
-+++ b/drivers/spmi/spmi-pmic-arb.c
-@@ -101,16 +101,19 @@ enum pmic_arb_channel {
- #define PMIC_ARB_MAX_PERIPHS_V8		8192
- #define PMIC_ARB_TIMEOUT_US		1000
- #define PMIC_ARB_MAX_TRANS_BYTES	(8)
- 
- #define PMIC_ARB_APID_MASK		0xFF
- #define PMIC_ARB_PPID_MASK		GENMASK(11, 0)
- #define PMIC_ARB_V8_PPID_MASK		GENMASK(12, 0)
- 
-+#define PMIC_ARB_PPID_SID_MASK		GENMASK(12, 8)
-+#define PMIC_ARB_PPID_PER_MASK		GENMASK(7, 0)
-+
- /* interrupt enable bit */
- #define SPMI_PIC_ACC_ENABLE_BIT		BIT(0)
- 
- #define HWIRQ_SID_MASK	GENMASK(28, 24)
- #define HWIRQ_PID_MASK	GENMASK(23, 16)
- #define HWIRQ_IRQID_MASK	GENMASK(15, 13)
- #define HWIRQ_APID_MASK	GENMASK(12, 0)
- 
-@@ -721,16 +724,40 @@ static void cleanup_irq(struct spmi_pmic_arb_bus *bus, u16 apid, int id)
- 	u8 per = ppid & 0xFF;
- 	u8 irq_mask = BIT(id);
- 
- 	dev_err_ratelimited(&bus->spmic->dev, "%s apid=%d sid=0x%x per=0x%x irq=%d\n",
- 			    __func__, apid, sid, per, id);
- 	writel_relaxed(irq_mask, pmic_arb->ver_ops->irq_clear(bus, apid));
- }
- 
-+static void pmic_arb_clear_stale_irqs(struct spmi_pmic_arb_bus *bus, u16 apid,
-+				      u32 clear)
-+{
-+	struct spmi_pmic_arb *pmic_arb = bus->pmic_arb;
-+	const struct pmic_arb_ver_ops *ver_ops = pmic_arb->ver_ops;
-+	u16 ppid = bus->apid_data[apid].ppid;
-+	u8 sid = FIELD_GET(PMIC_ARB_PPID_SID_MASK, ppid);
-+	u8 per = FIELD_GET(PMIC_ARB_PPID_PER_MASK, ppid);
-+	unsigned long status;
-+	unsigned long id;
-+
-+	status = readl_relaxed(ver_ops->irq_status(bus, apid))
-+		   & PMIC_ARB_PPID_PER_MASK;
-+	status &= ~clear;
-+	for_each_set_bit(id, &status, BITS_PER_BYTE) {
-+		if (!irq_find_mapping(bus->domain,
-+				      spec_to_hwirq(sid, per, id, apid)))
-+			clear |= BIT(id);
-+	}
-+
-+	if (clear)
-+		writel_relaxed(clear, ver_ops->irq_clear(bus, apid));
-+}
-+
- static int periph_interrupt(struct spmi_pmic_arb_bus *bus, u16 apid)
- {
- 	struct spmi_pmic_arb *pmic_arb = bus->pmic_arb;
- 	unsigned int irq;
- 	u32 status, id;
- 	int handled = 0;
- 	u8 sid = (bus->apid_data[apid].ppid >> 8) & 0x1F;
- 	u8 per = bus->apid_data[apid].ppid & 0xFF;
-@@ -951,16 +978,17 @@ static int qpnpint_irq_domain_activate(struct irq_domain *domain,
- 			sid, periph, irq, pmic_arb->ee,
- 			bus->apid_data[apid].irq_ee);
- 		return -ENODEV;
- 	}
- 
- 	buf = BIT(irq);
- 	qpnpint_spmi_write(d, QPNPINT_REG_EN_CLR, &buf, 1);
- 	qpnpint_spmi_write(d, QPNPINT_REG_LATCHED_CLR, &buf, 1);
-+	pmic_arb_clear_stale_irqs(bus, apid, buf);
- 
- 	return 0;
- }
- 
- static struct irq_chip pmic_arb_irqchip = {
- 	.name		= "pmic_arb",
- 	.irq_ack	= qpnpint_irq_ack,
- 	.irq_mask	= qpnpint_irq_mask,
-
----
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-change-id: 20261217-b4-spmi-pmic-arb-clear-stale-331680ea6670
-
-Best regards,
---  
-David Heidelberg <david@ixit.cz>
-
+> +		break;
+> +	case V4L2_PIX_FMT_VP9:
+> +		profile_id = V4L2_CID_MPEG_VIDEO_VP9_PROFILE;
+> +		switch (hfi_profile) {
+> +		case HFI_VP9_PROFILE_P0:
+> +			profile = V4L2_MPEG_VIDEO_VP9_PROFILE_0;
+> +			break;
+> +		case HFI_VP9_PROFILE_P2_10B:
+> +			profile = V4L2_MPEG_VIDEO_VP9_PROFILE_2;
+> +			break;
+> +		}
+> +		level_id = V4L2_CID_MPEG_VIDEO_VP9_LEVEL;
+> +		if (is_power_of_2(hfi_level) && hfi_level <= HFI_VP9_LEVEL_61) {
+> +			level = __ffs(hfi_level);
+> +			/* HFI has no level 5.2 */
+> +			if (hfi_level >= HFI_VP9_LEVEL_6)
+> +				level++;
+> +		}
+> +		break;
+>  	case V4L2_PIX_FMT_VP8:
+>  		/* the firmware reports the VP8 version as the level */
+>  		profile_id = V4L2_CID_MPEG_VIDEO_VP8_PROFILE;
+> 
 
