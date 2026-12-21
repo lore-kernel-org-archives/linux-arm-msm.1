@@ -1,61 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.114.0.240
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797824305;
-	b=VgwKFcDbEmtzApB2hKJWdPKjekvB0jEGoWMOa7MPxgSLYi3ROCwhZ6U+na6NVOOnHWHk
-	 8OwgE4bXCqhouBiuo8QpEFJNiR7t2OsL2ihG1eFdVDqYTiA4L9U52bDjdIH0hE4nAxi/v
-	 gzcD2iKuAOSZBa+CvOMu8qNB/n1cplycKMMbpmS0/gj1LK06xJKj2IIHv6ejlooxWytzy
-	 f6TtMoZPbhsj/tY7YKDh+OVE8rY5iXYJ5+gfQPabPHddf+hb9Zq/roth0x2/sPcOMphql
-	 UPDLGH6YvzJiT6/vtYyFsEO+OCpiFKUJDbeyn5V8aLjQ/48nKZwUKWzWvb5B8hEQyIA==
+	t=1797824375;
+	b=SPC+596M4VjZnJ27spkdwwutiMnUDramau5yi/Tx7FLHyn62AOUXKgCvAzvAIW/NMEmn
+	 zZyo7PVOKxqzi00b3VPAiyNF6BrfIWzs3HW5KcgO7dmqTd0KGZX+dMCDfbD0znNhJxwjN
+	 CWU6hTBho1e3cZcn5FvtcDE2rEWthpBJtVXpezRwdzd0ayM9gQTdKWYtZSypcoIjupyEh
+	 ps5Y6lxgGv3hxTJKDdG1ZT33WKpQIDHBTi7EgOSvPsRbW+o+Eb5Kr4OceRUhKP6DuZrjl
+	 oNUVUQT50aJOOHUaIJcjo37YNeCVW2M3/n+bPRQEr8k2mVaN/8D497AbVUNAgzWIAHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797824305;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=q9dIyjnINav5iBSYFhrfy+ghvi2r/hd5zkgU0NkxqlE=;
-	b=qPOCmvXNRyOpZlBBQUbzFcf0ffkOwl7I7n+BvdxPXRuLpotOu1LiZVId6iSfrJZx6MHT
-	 LAbwmmYTTxDw9njzhNLQDnvBkRC6963qTpTdE30TlnqaAMSKtqH5HpS4+NtAHGhO6iVoL
-	 yL/ibtpv1e01RIz0igF/DD4xeb/SPCutSNJ9hmfL4mvl9/XIJadgy7ssjdoh2giSUMJ60
-	 8AmhNzUIWSi+YhcME7bjcMr4l+rQx7rz0mJetB5FRvf+h2HQNJRI/G2JsqpDZ6G1nJ879
-	 vnQCFOlL9y9eigbnM5XXlBhDR8kvl/iJ70euA4XIm88nbHL7RlQQy8EHH7ix4tWTPrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797824375;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gqGEqvXWQV3w3OhcluerEausfJ6pTnjTZX4w5Go8z08=;
+	b=Tb4x6XOWR3cmGqSl/IgJl0KJAep3gS03sPKmm+0p2TlXB0tKT4hVq1XC2F3qb41crnzF
+	 WSQIeobZmhplMoU99TAToxBqe4vY7DahKQSMGtnEsaWd5vvZQWA73eEAvQQPYp8HdhzCF
+	 uCBt0kTACV8WbyErapuVT1LvI+li73JSTzhvDwG99U8dQ8/JNMhABEm9fmk6DqN3ASZs9
+	 ljMsIkz8TRHW0shAjRHKcWkFCA/a6JwXy8JrWl4BU31/70A1Dhbommz9NyKl+J3+PpaH5
+	 aoLSMsUJTxeChyWFJTlxVRfw7damThrWFx2mlHXdyqHxjLzTYxe7rzHBNFnkbqO+avg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=202.114.0.240
-Received: from hust.edu.cn (unknown [202.114.0.240])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E28E606A333;
-	Mon, 21 Dec 2026 03:38:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E28E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.50])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMAW_UYnnyhrnWYyAA--.37550S2;
-	Mon, 21 Dec 2026 11:38:15 +0800 (CST)
-Received: from LAPTOP-JT1HMN2S.localdomain (unknown [10.12.191.55])
-	by gateway (Coremail) with SMTP id _____wDXsVYenyhr8BUUAA--.36542S8;
-	Mon, 21 Dec 2026 11:38:15 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: broonie@kernel.org,
-	linux-sound@vger.kernel.org
-Cc: briannorris@chromium.org,
-	linux-pm@vger.kernel.org,
-	srini@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	cy_huang@richtek.com,
-	rafael@kernel.org,
-	ulfh@kernel.org,
-	dianders@chromium.org,
-	M202572300@hust.edu.cn,
-	stable@vger.kernel.org
-Subject: [PATCH v3 6/6] ASoC: codecs: rtq9128: Avoid dev_get_regmap() in runtime PM callbacks
-Date: Mon, 21 Dec 2026 11:38:06 +0800
-Message-Id: <20261221033806.102-7-m202672221@hust.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261221033806.102-1-m202672221@hust.edu.cn>
-References: <20261221033806.102-1-m202672221@hust.edu.cn>
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QnkAxGAz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JuDQUIeJ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56F9606A31A
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 03:39:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56F9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QnkAxGAz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JuDQUIeJ
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0wKfN1883134
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 03:39:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	gqGEqvXWQV3w3OhcluerEausfJ6pTnjTZX4w5Go8z08=; b=QnkAxGAzJJJCJsI1
+	X1NDrz4gczampxLy6aSzxMMzjNwheBYDeKX+fMVGGJjGxIb0g99pZFUtODl/Y1aw
+	bkQriwAC0R6WcJb7b3uza2nANnIf9+cwKYsPnZgRZY7MyNv0thQlfNTT5sD6yQnP
+	IFosLqJzBq6qwwLN2h+42lJwUX/rLjnMFPq5pMmNa+akT1nGiF2Z8tCwPYwyqA7v
+	QsvDYzKtStNAlrls1g8OzSKJEbOPJ6X9qhRf0kF5TUISDOT8FOB1sbxY11hVcYwR
+	REaWW8xWg7NKbF9KV8rgAmsjcoG1qbawPfSyMqrScJk2tpUKx8YGgafTSgQdkNZ0
+	Au3mOw==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jngx6mmmb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 03:39:33 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb86c39250so2606103a12.2
+        for <linux-arm-msm@vger.kernel.org>; Sun, 20 Dec 2026 19:39:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797824372; x=1798429172; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gqGEqvXWQV3w3OhcluerEausfJ6pTnjTZX4w5Go8z08=;
+        b=JuDQUIeJvRsiTrsrd48gNJ5EfJHzm7OYCq78U9BrrJAw+SxsK9QZ8Is+oyMU/FFW4j
+         DLM9gldpYB2buPvpmLRCJGgA3QHsi5Z/bP85jQniudXFlf/6KaZ20UNlbTjjzh3eMtq/
+         9SAONBM36gmGImm1MR36fMzWDEc4ePHOYVdXsf8LHcDVAo6m3lBts8zspfXn9dNt14LP
+         Mq+n6j7N4/KHP0EWh0qf7oPN8d72OQvkVxtDw00r9WHRcvHXuJqwNu7pdifWm+IqDDwq
+         axYC8Hi0gDdJI+OKCbxd/6PJJUqDEnZKZCTagwFcF6LhfW1mPtHJyJsql4aysWGT7Wby
+         4vbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797824372; x=1798429172;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gqGEqvXWQV3w3OhcluerEausfJ6pTnjTZX4w5Go8z08=;
+        b=1AYqidGGUzoeNiXnC6QeRmcS4TudCP0LmY17aZbef0en99atar00NrCvp2FzReIaHy
+         Agfnv8BGKfjHIiYgooi4yXWPHgQeHBl91I8UxkbtVXW5L8zmvqe2JNYi/S+HKhC3UAIr
+         m7jPvq31blu4dB6ZxbVSXAQimEWCPhODjeDPJZPW0DLj+45kTdU9rJROxzKG3XYihT4u
+         sUE7EeNL8bK5F57/eaiuX9dX5gYlHY4JLQijdFkqmHg7GCPPoXm0GiKGkIUpM23dQVQL
+         W6g9FlTvOBs0jg/b+3uA5HSmugMB12GkFNC7no8ktR3VwocN6GdzoPhw/Qi/r2ucyMvZ
+         L38w==
+X-Forwarded-Encrypted: i=1; AL+hErH3X0uzQOoSPfJMM0tD7DmW9DHyvi/pHvmahgc+12sApk69p27pwj0BPeGMF5t6JVLrv3LECmIMUruSTm/n@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVHuyaO5lpvGUNHqNJBJ+SCcqESVXDBxq5GVhNFxFEzuplD1gN
+	AU0SsBqc5xp3xQuS1asFwmF3oIhD4AiuXZAa7HA57Dxpvu1DP79Y+pKJw8UsFcJ2JSANUOZvwsZ
+	C0oPmar+R1nIrm7xz0WMDBAEeiBBRVwqCe7AcAixPIFIfFB9quYXRxk380xaNENESvJfh
+X-Gm-Gg: AZFdTZc5m6x8RjtR7YeY2RPeBlX4CP7i21VL8KZDnbj565pp7i4+6fkLIfTBj0Z9oLu
+	NUGRnURFVsMJUwrCGBPmbyLlvLFPAadkl6tVSX5EHbK8AiliwXvHguQfV+WAHQ9KZ/FD0iqpnFX
+	F0nseabGEGiL4Un8y6EP5v1Z+4FT1+cvHMIc8lAzuNd9d/cDJVgWPdxlYwqWCP1+7S4CIYFdF7t
+	i9RjTpvKbcQ77SGmwUT2D5+9TYrc/7937yvnkhMOa6cozwQ5XJ54y22BE973j9KUZfFkDvrLgY7
+	3veAVP+dx/Fxpke0Q6GjBbsW8fNaxaAb1QEQ2BGEgK4eFxrmcMx4rXWCMp5DaluVP9sARz6R0tI
+	mI8wI1A16VFJ5pGytwuoainwAHW+tYgTmdIOrmIlBfnvOmn9IQdzkWgn6ri/zCY1ciU/a0+90nW
+	JOXCE+A7GdgODQjzKZ
+X-Received: by 2002:a05:6a00:b91:b0:8e3:8263:7cd9 with SMTP id d2e1a72fcca58-8f2460e9088mr3789524b3a.15.1797824372374;
+        Sun, 20 Dec 2026 19:39:32 -0800 (PST)
+X-Received: by 2002:a05:6a00:b91:b0:8e3:8263:7cd9 with SMTP id d2e1a72fcca58-8f2460e9088mr3789499b3a.15.1797824371686;
+        Sun, 20 Dec 2026 19:39:31 -0800 (PST)
+Received: from [10.218.42.145] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3casm4131234b3a.16.2026.12.20.19.39.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 19:39:31 -0800 (PST)
+Message-ID: <949d9185-78d3-4523-99f3-f488e5a9a72b@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 09:09:25 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,90 +116,290 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMAW_UYnnyhrnWYyAA--.37550S2
-Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxAF18Cr1kGw1DKFy3WFy8Zrb_yoW5Gw45pF
-	W5WF4rKrWxGr18Cr4Dtr1293WrKryxGr43C3WkC3yF9wn8tFy8tF95JFW2vas0y3yDCF17
-	Ja1jy348Aw4jk37anT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUH2b7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4UJVW0owA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_JF
-	0_Jw1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0EF7xvrVAajcxG14v26r
-	4UJVWxJr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26r4UJVWxJr1l
-	Ox8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r1q6r43Mx
-	kIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4fZr1UJr1l4I8I
-	3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_JF0_Jw1lx2IqxVAqx4xG67AKxVWUJV
-	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4UJV
-	WxJr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI
-	42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IU0GFAJUUUU
-	U==
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 2/4] PCI: dwc: Force L2 link entry on shutdown/reboot
+ without D3cold check
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Jingoo Han <jingoohan1@gmail.com>,
+        Manivannan Sadhasivam
+ <mani@kernel.org>,
+        Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-pm@vger.kernel.org
+References: <20261218221413.GA3065552@bhelgaas>
+Content-Language: en-US
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+In-Reply-To: <20261218221413.GA3065552@bhelgaas>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxMCBTYWx0ZWRfX+o4jixSZF9gL
+ XQgnGw4abBoFZV0ceTG5cwV5eaSVDgLdwUiEf6Dx9Ez7Mb2KYC213rBHkk5Hu3LbsK1lF5D/2WI
+ RL1oTrCJ7AihQXjQ/XxlHrCrJ8J8rOi1VJhl9p508MGGfIaD+a+vqMb7frVm5vRYPsC8XgplUdT
+ pyuxTSIGD+dOGZMRr3L5DyN3ic6eR1dZH3kIRO+LT/sdHBt2y7PjJOPRbnMufU99J0LNv0DRgP7
+ wie6jifNWkLGzRZXI4xOvisIEsCsuUupimrPelp07mkJzLvklSvr88fStzt1bCGXhlbVgGmxGYG
+ yX24mX/MdHWI4JjYOTHgpnaou3hQRuLKHwjtw9zQEZ6p0w7X/SD+SOUKu2DuPqLeXVn9PxHZGZJ
+ RtY33k+lh6Db9ktyIubgEuBvtBCBLW5G69v0aq8N3YHi55/MCzqyMeqdeCvTjhqlvFwDtmJPdKe
+ nFmgcTEViWQ8HYf3QxA==
+X-Authority-Analysis: v=2.4 cv=Crcq4X4D c=1 sm=1 tr=0 ts=6b289f75 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=oNA7PWFDFhcFqdGfczEA:9 a=QEXdDO2ut3YA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-GUID: pWQS0BeDwQHuXUatePGwOs2pn2ExPXUP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxMCBTYWx0ZWRfXzHH6NLlmDdFF
+ zfF9ZYu/WWl843KPFIG6ebNVfBYohrzPpglG6eFOvPc/e87fceT1W67BcYks/xCUoicMw5oT7R7
+ qE/PO/3zc9yT/KMpD7PuqBY/8YTLJRo=
+X-Proofpoint-ORIG-GUID: pWQS0BeDwQHuXUatePGwOs2pn2ExPXUP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210010
 
-On unbind, the I2C core releases the devres group opened for probe.
-It detaches the entries before running the release action installed
-by devm_pm_runtime_enable(). At that point dev_get_regmap() returns
-NULL even though the regmap is still valid.
 
-If the device is still active and idle when the action runs,
-pm_runtime_dont_use_autosuspend() can trigger runtime suspend even
-though the driver never enabled autosuspend. The callback needs the
-regmap both to enter cache-only mode with an enable GPIO and to
-program the channel state directly without one.
 
-Save the regmap in the driver data at probe and use it in both runtime
-PM callbacks. The managed regmap outlives the runtime PM action since
-it was registered first.
+On 12/19/2026 3:44 AM, Bjorn Helgaas wrote:
+> [+cc Rafael, linux-pm]
+>
+> On Thu, Nov 26, 2026 at 10:47:00AM +0530, Krishna Chaitanya Chundru wrote:
+>> dw_pcie_suspend_noirq() normally calls pci_host_common_d3cold_possible()
+>> to check whether every downstream endpoint can be put into D3cold before
+>> bothering to move the link to L2. If no endpoint supports it, the
+>> function returns early and leaves the link up.
+>>
+>> Querying D3cold support during shutdown is actively harmful, not just
+>> slow: pci_host_common_d3cold_possible() requires every active endpoint
+>> to already be in PCI_D3hot, and returns false otherwise. If any endpoint
+>> is still in D0 -- which is common, since endpoint drivers aren't
+>> guaranteed to have suspended by the time the host's shutdown path runs
+>> the check fails and dw_pcie_suspend_noirq() returns early without ever
+>> moving the link to L2, leaving it up right up to the point where the
+>> system cuts power/clocks to the controller.
+>>
+>> Add a force parameter to dw_pcie_suspend_noirq() that callers set
+>> explicitly to force this behavior, still call
+>> pci_host_common_d3cold_possible() unconditionally, since it's also how
+>> pme_capable gets set, but ignore its return value and force L2 entry
+>> regardless when force is set.
+> This is already queued up and barring disaster will be included in
+> v7.5.
+>
+> But I am concerned about the direction this is going.  My
+> understanding (possibly incorrect because I'm pretty naive about power
+> management) is that on x86/ACPI, there are cases where PCI devices are
+> left in D0 during system suspend.  But I think the link typically
+> stays up in those cases.
+>
+> I think it makes good sense to want the link to be in L2 and host
+> controller power turned off for system suspend, but I think this
+> should be done by having the endpoint drivers suspend devices to
+> D3hot first.
+>
+> I don't think drivers that think their devices are staying in D0 will
+> be happy when the link goes down.
+Hi Bjorn,
 
-Fixes: 736064c64cf3 ("ASoC: codecs: Add Richtek rtq9128 audio amplifier support")
-Cc: stable@vger.kernel.org
-Suggested-by: Brian Norris <briannorris@chromium.org>
-Link: https://lore.kernel.org/r/aybgBs8rC_Ipd5I4@google.com
-Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
----
- sound/soc/codecs/rtq9128.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+The patch is needed only in shutdown case, when the kernel comes later it will
+be fresh kernel start.
+we are not going to use this in suspend resume case.
 
-diff --git a/sound/soc/codecs/rtq9128.c b/sound/soc/codecs/rtq9128.c
-index 8635ccba3..73cfafabf 100644
---- a/sound/soc/codecs/rtq9128.c
-+++ b/sound/soc/codecs/rtq9128.c
-@@ -74,6 +74,7 @@ enum rtq9128_chip_model {
- 
- struct rtq9128_data {
- 	struct gpio_desc *enable;
-+	struct regmap *regmap;
- 	unsigned int daifmt;
- 	int tdm_slots;
- 	int tdm_slot_width;
-@@ -808,6 +809,7 @@ static int rtq9128_probe(struct i2c_client *i2c)
- 	regmap = devm_regmap_init(dev, &rtq9128_regmap_bus, dev, &rtq9128_regmap_config);
- 	if (IS_ERR(regmap))
- 		return dev_err_probe(dev, PTR_ERR(regmap), "Failed to init regmap\n");
-+	data->regmap = regmap;
- 
- 	ret = regmap_read(regmap, RTQ9128_REG_VENDOR_ID, &veninfo);
- 	if (ret)
-@@ -841,7 +843,7 @@ static int rtq9128_probe(struct i2c_client *i2c)
- static int rtq9128_pm_runtime_suspend(struct device *dev)
- {
- 	struct rtq9128_data *data = dev_get_drvdata(dev);
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct regmap *regmap = data->regmap;
- 
- 	/* If 'enable' gpio not specified, change all channels to ultra low quiescent */
- 	if (!data->enable)
-@@ -858,7 +860,7 @@ static int rtq9128_pm_runtime_suspend(struct device *dev)
- static int rtq9128_pm_runtime_resume(struct device *dev)
- {
- 	struct rtq9128_data *data = dev_get_drvdata(dev);
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct regmap *regmap = data->regmap;
- 
- 	/* If 'enable' gpio not specified, change all channels to default Hi-Z */
- 	if (!data->enable)
+- Krishna Chaitanya.
+>> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+>> ---
+>>  drivers/pci/controller/dwc/pci-imx6.c             | 2 +-
+>>  drivers/pci/controller/dwc/pci-layerscape.c       | 2 +-
+>>  drivers/pci/controller/dwc/pcie-designware-host.c | 9 ++++-----
+>>  drivers/pci/controller/dwc/pcie-designware.h      | 4 ++--
+>>  drivers/pci/controller/dwc/pcie-dw-rockchip.c     | 2 +-
+>>  drivers/pci/controller/dwc/pcie-eswin.c           | 2 +-
+>>  drivers/pci/controller/dwc/pcie-nxp-s32g.c        | 2 +-
+>>  drivers/pci/controller/dwc/pcie-qcom.c            | 2 +-
+>>  drivers/pci/controller/dwc/pcie-rcar-gen4.c       | 2 +-
+>>  drivers/pci/controller/dwc/pcie-stm32.c           | 2 +-
+>>  drivers/pci/controller/dwc/pcie-ultrarisc.c       | 2 +-
+>>  11 files changed, 15 insertions(+), 16 deletions(-)
+>>
+>> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+>> index 865438ffde87..5a410e89534f 100644
+>> --- a/drivers/pci/controller/dwc/pci-imx6.c
+>> +++ b/drivers/pci/controller/dwc/pci-imx6.c
+>> @@ -1788,7 +1788,7 @@ static int imx_pcie_suspend_noirq(struct device *dev)
+>>  		imx_pcie_assert_perst(imx_pcie, true);
+>>  		imx_pcie->drvdata->enable_ref_clk(imx_pcie, false);
+>>  	} else {
+>> -		return dw_pcie_suspend_noirq(imx_pcie->pci);
+>> +		return dw_pcie_suspend_noirq(imx_pcie->pci, false);
+>>  	}
+>>  
+>>  	return 0;
+>> diff --git a/drivers/pci/controller/dwc/pci-layerscape.c b/drivers/pci/controller/dwc/pci-layerscape.c
+>> index 7c9fb3bef682..8481fe5a0bf0 100644
+>> --- a/drivers/pci/controller/dwc/pci-layerscape.c
+>> +++ b/drivers/pci/controller/dwc/pci-layerscape.c
+>> @@ -370,7 +370,7 @@ static int ls_pcie_suspend_noirq(struct device *dev)
+>>  	if (!pcie->drvdata->pm_support)
+>>  		return 0;
+>>  
+>> -	return dw_pcie_suspend_noirq(pcie->pci);
+>> +	return dw_pcie_suspend_noirq(pcie->pci, false);
+>>  }
+>>  
+>>  static int ls_pcie_resume_noirq(struct device *dev)
+>> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+>> index ab343ed53ba5..0837bb9e67e0 100644
+>> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
+>> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+>> @@ -1229,23 +1229,22 @@ static int dw_pcie_pme_turn_off(struct dw_pcie *pci)
+>>  	return 0;
+>>  }
+>>  
+>> -int dw_pcie_suspend_noirq(struct dw_pcie *pci)
+>> +int dw_pcie_suspend_noirq(struct dw_pcie *pci, bool force)
+>>  {
+>> -	bool d3cold, pme_capable = false;
+>> +	bool d3cold_possible, pme_capable = false;
+>>  	int ret = 0;
+>>  	u32 val;
+>>  
+>>  	if (!dw_pcie_link_up(pci))
+>>  		goto stop_link;
+>>  
+>> -	d3cold = pci_host_common_d3cold_possible(pci->pp.bridge, &pme_capable);
+>> -
+>>  	/*
+>>  	 * Enter L2 if D3cold is possible, or if the platform loses RC power
+>>  	 * during suspend (in which case L2 entry is required to notify
+>>  	 * endpoints before power loss, regardless of D3cold support).
+>>  	 */
+>> -	if (!d3cold && !pci->pp.suspend_poweroff)
+>> +	d3cold_possible = pci_host_common_d3cold_possible(pci->pp.bridge, &pme_capable);
+>> +	if (!d3cold_possible && !force && !pci->pp.suspend_poweroff)
+>>  		return 0;
+>>  
+>>  	if (pci->pp.ops->pme_turn_off) {
+>> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+>> index 0ece9c433229..f774fc6d2a24 100644
+>> --- a/drivers/pci/controller/dwc/pcie-designware.h
+>> +++ b/drivers/pci/controller/dwc/pcie-designware.h
+>> @@ -902,7 +902,7 @@ static inline enum dw_pcie_ltssm dw_pcie_get_ltssm(struct dw_pcie *pci)
+>>  const char *dw_pcie_ltssm_status_string(enum dw_pcie_ltssm ltssm);
+>>  
+>>  #ifdef CONFIG_PCIE_DW_HOST
+>> -int dw_pcie_suspend_noirq(struct dw_pcie *pci);
+>> +int dw_pcie_suspend_noirq(struct dw_pcie *pci, bool force);
+>>  int dw_pcie_resume_noirq(struct dw_pcie *pci);
+>>  void dw_handle_msi_irq(struct dw_pcie_rp *pp);
+>>  void dw_pcie_msi_init(struct dw_pcie_rp *pp);
+>> @@ -915,7 +915,7 @@ int dw_pcie_allocate_msi_domains(struct dw_pcie_rp *pp);
+>>  void __iomem *dw_pcie_own_conf_map_bus(struct pci_bus *bus, unsigned int devfn,
+>>  				       int where);
+>>  #else
+>> -static inline int dw_pcie_suspend_noirq(struct dw_pcie *pci)
+>> +static inline int dw_pcie_suspend_noirq(struct dw_pcie *pci, bool force)
+>>  {
+>>  	return 0;
+>>  }
+>> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+>> index 1ce5f700b9cd..10c508f96ec5 100644
+>> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+>> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+>> @@ -1047,7 +1047,7 @@ static int rockchip_pcie_suspend(struct device *dev)
+>>  	if (rockchip->data->mode == DW_PCIE_EP_TYPE)
+>>  		return 0;
+>>  
+>> -	ret = dw_pcie_suspend_noirq(pci);
+>> +	ret = dw_pcie_suspend_noirq(pci, false);
+>>  	if (ret)
+>>  		return ret;
+>>  
+>> diff --git a/drivers/pci/controller/dwc/pcie-eswin.c b/drivers/pci/controller/dwc/pcie-eswin.c
+>> index d08277e8cc69..04fe45e137b9 100644
+>> --- a/drivers/pci/controller/dwc/pcie-eswin.c
+>> +++ b/drivers/pci/controller/dwc/pcie-eswin.c
+>> @@ -367,7 +367,7 @@ static int eswin_pcie_suspend_noirq(struct device *dev)
+>>  {
+>>  	struct eswin_pcie *pcie = dev_get_drvdata(dev);
+>>  
+>> -	return dw_pcie_suspend_noirq(&pcie->pci);
+>> +	return dw_pcie_suspend_noirq(&pcie->pci, false);
+>>  }
+>>  
+>>  static int eswin_pcie_resume_noirq(struct device *dev)
+>> diff --git a/drivers/pci/controller/dwc/pcie-nxp-s32g.c b/drivers/pci/controller/dwc/pcie-nxp-s32g.c
+>> index 386e44dd0477..cb9cc9327d85 100644
+>> --- a/drivers/pci/controller/dwc/pcie-nxp-s32g.c
+>> +++ b/drivers/pci/controller/dwc/pcie-nxp-s32g.c
+>> @@ -365,7 +365,7 @@ static int s32g_pcie_suspend_noirq(struct device *dev)
+>>  	struct s32g_pcie *s32g_pp = dev_get_drvdata(dev);
+>>  	struct dw_pcie *pci = &s32g_pp->pci;
+>>  
+>> -	return dw_pcie_suspend_noirq(pci);
+>> +	return dw_pcie_suspend_noirq(pci, false);
+>>  }
+>>  
+>>  static int s32g_pcie_resume_noirq(struct device *dev)
+>> diff --git a/drivers/pci/controller/dwc/pcie-qcom.c b/drivers/pci/controller/dwc/pcie-qcom.c
+>> index a6a0e3ecd921..532779295734 100644
+>> --- a/drivers/pci/controller/dwc/pcie-qcom.c
+>> +++ b/drivers/pci/controller/dwc/pcie-qcom.c
+>> @@ -2480,7 +2480,7 @@ static int qcom_pcie_suspend_noirq(struct device *dev)
+>>  	if (!pcie)
+>>  		return 0;
+>>  
+>> -	ret = dw_pcie_suspend_noirq(pcie->pci);
+>> +	ret = dw_pcie_suspend_noirq(pcie->pci, false);
+>>  	if (ret)
+>>  		return ret;
+>>  
+>> diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+>> index ba8e6b297674..e3807da316c8 100644
+>> --- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+>> +++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+>> @@ -1071,7 +1071,7 @@ static int rcar_gen4_pcie_suspend_noirq(struct device *dev)
+>>  	if (rcar->drvdata->mode != DW_PCIE_RC_TYPE)
+>>  		return 0;
+>>  
+>> -	return dw_pcie_suspend_noirq(&rcar->dw);
+>> +	return dw_pcie_suspend_noirq(&rcar->dw, false);
+>>  }
+>>  
+>>  static int rcar_gen4_pcie_resume_noirq(struct device *dev)
+>> diff --git a/drivers/pci/controller/dwc/pcie-stm32.c b/drivers/pci/controller/dwc/pcie-stm32.c
+>> index 349618ea5b9c..7b3a8c1b04a4 100644
+>> --- a/drivers/pci/controller/dwc/pcie-stm32.c
+>> +++ b/drivers/pci/controller/dwc/pcie-stm32.c
+>> @@ -78,7 +78,7 @@ static int stm32_pcie_suspend_noirq(struct device *dev)
+>>  	struct stm32_pcie *stm32_pcie = dev_get_drvdata(dev);
+>>  	int ret;
+>>  
+>> -	ret = dw_pcie_suspend_noirq(&stm32_pcie->pci);
+>> +	ret = dw_pcie_suspend_noirq(&stm32_pcie->pci, false);
+>>  	if (ret)
+>>  		return ret;
+>>  
+>> diff --git a/drivers/pci/controller/dwc/pcie-ultrarisc.c b/drivers/pci/controller/dwc/pcie-ultrarisc.c
+>> index 514e08a12b5a..8cf8b81a0de1 100644
+>> --- a/drivers/pci/controller/dwc/pcie-ultrarisc.c
+>> +++ b/drivers/pci/controller/dwc/pcie-ultrarisc.c
+>> @@ -187,7 +187,7 @@ static int ultrarisc_pcie_suspend_noirq(struct device *dev)
+>>  	if (pci->suspended)
+>>  		return 0;
+>>  
+>> -	ret = dw_pcie_suspend_noirq(pci);
+>> +	ret = dw_pcie_suspend_noirq(pci, false);
+>>  	if (ret)
+>>  		return ret;
+>>  
+>>
+>> -- 
+>> 2.34.1
+>>
 
