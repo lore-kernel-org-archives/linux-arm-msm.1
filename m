@@ -1,103 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797890152;
-	b=Sat7jMTKZYFvWF1UFSrtT4sY/8ieoOYqi53ocIQS0USm66qLHfviA2Wb5z4tUpNcV1gf
-	 a5HofeFImZS50zu+bqdZi5VfCulJpEpbMiszUoGRWvQo24mXmoEEOSytIi7eIc2ZIsEV1
-	 tCypCWPTDnDayS+Zw4F+uyn8aXVMB/VJbve1kvcssEdMq6v7lnbhy+4XeJciJ7Zn7Gm1J
-	 O+xUPWwm0MtTgrB3gFa8hWxtLmh+Kg3L7qxNl19LLyS6ZUS6Ybwif6MRaPT6hXUKxHSUz
-	 I0mYQ6dFaQ1L5AJsnQ0aq6uuljvGjPb8DQNwM5iypQfvC25dAVEI5zX8RehA59hIucA==
+	t=1797890311;
+	b=UkuMVUDkZM0k3VmcFeOOBzIvkmL2Dgd/O9J++59tc+2H3EYezCj7WGrlydHCOSbFCaTM
+	 JpdGhpF/PMw9kgwBO3oT0y8gZagWJb3PEmsTHSinEg7haskCO99xmUdJn8iz24OG6OfB3
+	 yB9JIp86rctE67YKIZjI8W28cqQQdSPzMaQuZY6+TTCd2lfZ/ujgv9shDrJHI7PQOU5+o
+	 qLR1p2jilEZpQbZwi/cocZJzqaYTfS7HPF3veswFM5KbQJ+uKIdTh/HfZffyZdGwvpEtE
+	 /4afzOz108bIyliIDpx+NNf3RdSXEiEtHFr8CQgNsBaNN9iV0sN3oIihh9/nZ4TLp0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797890152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AIoE220gBtKIrnqSM8Bsaj7/xV+j3xKkTMat9Qq2gKg=;
-	b=yTGtgast4y1nU93ig7lBB8/FO5ObJwTMRMBc9hmoErsAOzmnuoSpYaRBK092LL8NnoI5
-	 Y0B+i5B2i4LQQWw+pVeIspZv5GYY9g3hajV5J/C5Hh+D+RUFIOHfEsc/rUsKF7VadyQBZ
-	 /eZAxdMYexnHmBqm4KKTAdu0xMttkHT5LJEljShl9WDpibqKwUw4MDhuwmxslF/WgZMZz
-	 RGqhVyzFWkMU/6ml1G42FLS4SqpmMXuJoRfGzd63h+6ZwaYT3AZNt2wJ7zGrl1mmn5VlV
-	 rvHGyrQBiiBQpk1G6r5KKx5unI7EnIbSy80cBRKEe30GVTbE1C27BItVHElMapl3Nmw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HckJi/mEmCUDHc5KIgAx6YTXggroy92zPx8Aqa+Pii0=;
+	b=mqRVwCtqVeH7SiNteEHehJdxSbwpCW2NyT6/7YHCPTcuQXdiOx3/oNJuK2+PHw4Qzyug
+	 F99TzSS9cM4dolMmyjWkfspCqgSqLAWXlk0nRJSAStIPZPB5QRClgzfnraHC85ucb+aFt
+	 Ku5IlSylYqtyj9JfUbcpAoTu1xilV+XxWICTL7FfoY5I4ruk9RyneMpNI8jYx4qlhN0dN
+	 aa4XD4URZ+AzmqQS03V1ZcNppGEhQeozEBMk1ODuyVXk42ookUyvjgWTYAiKdzeuqPQmY
+	 5Vv2soSL/AbsVci1qEuDxXZhqfkQfTArHJCOJVhqdccUoTKWQE+TXgkCLUC3mumuDoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kUV693PT;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqX36nsB;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E864F606A330
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 21:55:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E864F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FEFF606A333
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 21:58:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FEFF606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kUV693PT
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcb0so131699a12.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:55:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqX36nsB
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdc56e6f2bso23855e9.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:58:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797890150; x=1798494950; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AIoE220gBtKIrnqSM8Bsaj7/xV+j3xKkTMat9Qq2gKg=;
-        b=kUV693PTG9WiHP4893NYh+2iOsowQKXjUYkAVJGdebPUvUeZCyqJaFyw/y9DIcHZTB
-         TbZcxSROD10W8hKtdwQzRwKqBmAO/sIHiGAr/B38N5Yg8LscryTJhFetELLp9n96yMIr
-         ccFh82H1updj5UQVruxesirxVOFoIRVahqxRYzo8jBvIeekM5QEBP+Vp8w86LZIsyGAZ
-         Rpz1vvoHOQeVV8yof1RPs/O714ivj6GjP/xzJD6W1u0gXW10H17m0lYWN76UdrpMlyW6
-         LIK+mVYKQ/ufoJ+rTQt38RbJzvVxHSOkiwwTKIMKq7dsZRGrwBjE1cIdDX2tIGRf5c6c
-         3orA==
+        d=gmail.com; s=20260707; t=1797890309; x=1798495109; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HckJi/mEmCUDHc5KIgAx6YTXggroy92zPx8Aqa+Pii0=;
+        b=nqX36nsBGNTRNqgcocpwbMsOGdEHI2pxyT2pc+B4p2uzT+kQvBoMVjzCuE2iZ8rnry
+         CeYT/R92Lee5wMHv3NZOSsi6HqsQKXRv5HdwjNZ95T2x+7QH1xbIhQFZV0pNp9SX89XJ
+         iaUu0wXpFu3JnFnlXQpZCABNOXQkQSV084N+lMeMHRX52tjF3wFM6bV9uYjwvqrc8ryZ
+         VHSOVv7eVzRWF32NFF3Lx1cafGX7pM/loraSpLPXZUGAFp6w9TGHDl1nAxDWAyntx7OK
+         lqfxLEPHiMbMtF93PjDyQE+rhEkoKNvTfYfuLiM6JXcOESVI/jc2c3ue+Y4HpGGmrOs/
+         MVQQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797890150; x=1798494950;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AIoE220gBtKIrnqSM8Bsaj7/xV+j3xKkTMat9Qq2gKg=;
-        b=qpbHCTv8XhF9ycwSD8fzHksh6lCD80lqrMUrlYT27ULaiGQwN7JTLGUoPGtZrTRxqF
-         hnkzyFi2JsZA8CP20dMFLVSA4GHM/ln+Pa9i+DwgVVI8v3zk89wSxLPIqR0mBzaMD733
-         vUBPVRO7db7dHn6QpTagrWO7rtA+b9n1XvfZUrBndD1GVH8MNT2z6IbYwxnR7CsrxMpp
-         howzPweLH03tXjU/6b0zayoRLFXnw/4qC8RPs7AVv40MalyVQJA12q1YVd/TExq2CrRB
-         7vhJs/qLRSVOfnTrREevW4KQ+1w/sOumSa9WrfpsrHaqpnCi21xNVOeaRKONDHJsUjAY
-         tD6g==
-X-Forwarded-Encrypted: i=1; AL+hErFozNj6FTCXo8L+vhvslPLeAeI6b9YUJYNooiYVHvfIam/2mUr9YXlI6ZuoqStL6hpQIxi2ZyopxkXnUANl@vger.kernel.org
-X-Gm-Message-State: AB4q+uH80xj2Udodh3rPuOdOMqQkKX/m5YBVedUE6YwppOS1hNAl1Nsx
-	V/K/SjHm938wRB+JRwF8w8LNwmdrj8y6hvxHJpC0yJIyEtfgY70OEFN74PpqgFm9FQ==
-X-Gm-Gg: AZFdTZfdlGzw0EINk3MS9DSgb26l+LuFJI4hUOJ2ImswWrLmDZ3ZUEibrYzVypgI5vM
-	tFJTFiSKNWcX1NwgSRdV49HZd0C7p8W64kWu2E46YRKXaD1VkgwBLGb7dTF6quBJTnyiXFulYuu
-	P8YCGsWi+92G77JkMf9cFtzLNMqMDl1uehFCm2nbaX6u/5NliZpkxvtbrrXk4bNZQU/kHtnDEiy
-	TkLw6EvduPSTYEQOvmnIWvyo13tIiT0+XeLG54eV16kP0gfaX9lj0r0w5dVsxNZJaap6jGdDG2s
-	1VIt0A2BudBjygn66MJGvT+T3VKoXVsZ7gfZo9gIzTMALCyvoIbUlnoNAZZo19qquMZE8L7TbQw
-	//K0XIvipFLFYVetNX9Yf+civUzpnhB4AJmME+YQ+5bZH0u5RS3EQSTjrLedVMFQjbwSfHpBdL/
-	ghiJE7dCQ8Iwcriwjjsed4MXATRZWDEobL4VEbKDRbjSaIunMh805tMBHUFv+LRrmEupzd8qcHF
-	DB6ULMA1xJ8birScI94eZvTWlI4o7p4S0PHVjKVZBbpSFI6UscunZFpeMR/M91741BqfSlMijz2
-	b3nfyYEZQUOYZSOWdFmq5+urDF2i1N+rQMRoNIO29Vn9Vcxp7teVeVB+IrdoyReeMCxkW8RdAT7
-	pdrGzY4q72Jc7cW62ukjIzzlRUnUo900S/hIodFRgSCv0KSTfQ9e39sJdmFpjLb8SmVzszU/vRY
-	5Y+UN6av3DJOau48L7W+P9B+ZqJGQGWocfWIpLtMyvpNqg/dWv2S3yTnu6Gls=
-X-Received: by 2002:a05:6402:13c3:b0:6d0:81be:a72c with SMTP id 4fb4d7f45d1cf-6d081bea853mr3414504a12.6.1797890149905;
-        Mon, 21 Dec 2026 13:55:49 -0800 (PST)
-Received: from sohrab-omarchy.taila18b31.ts.net (2a02-a44e-4ae7-1-c0e-6d5a-8ae2-915.fixed6.kpn.net. [2a02:a44e:4ae7:1:c0e:6d5a:8ae2:915])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2f20eaff2sm21704a12.31.2026.12.21.13.55.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 13:55:48 -0800 (PST)
-From: Majid Hajiheidari <majidhhdri@gmail.com>
-To: konrad.dybcio@oss.qualcomm.com
-Cc: andersson@kernel.org,
-	konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	barnabas.czeman@mainlining.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: sm6125: Add cluster idle states
-Date: Mon, 21 Dec 2026 22:55:47 +0100
-Message-ID: <20261221215547.7726-1-majidhhdri@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <5e7407ee-c6ae-455e-8d11-507c29b7b31d@oss.qualcomm.com>
-References: <5e7407ee-c6ae-455e-8d11-507c29b7b31d@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1797890309; x=1798495109;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HckJi/mEmCUDHc5KIgAx6YTXggroy92zPx8Aqa+Pii0=;
+        b=rF6mMTV4zpIfLsi5dwL7V74JkjQqfAgT7FEWGp28VZBrhvRsrbb1pTtEbOShpVbPbR
+         RZThZbZ289Owxmqf2vDmUcAgG2IYXps77bxlo5ogsZH8sQm149S6Q/R1FAo2fZtSCwsQ
+         nLT+YufjDHwbvNgcFXXdsiUyhtiXnvh1bXKRF5pogSw+/HEd8Jz1AKG3JZ5KfT4tagqK
+         0K1K9NL17dyGK0M+kkmSua/02cnt+yFk4ayLHVTpBOfaWesYcV5KR9/Uf3FwfJBjOJA/
+         0StsrzAvG1rO9AWlgvmZJgOuFlHx8UFG2cIzJOpSSTT6I1ZuOOvI8qSE9htv+umqo10e
+         w8JQ==
+X-Forwarded-Encrypted: i=1; AL+hErFTblH44opJS39fAhB1XfOH0V2rmkgWerJaZPXi5Qxq9H29r1jI7H8+J0dD5/mRCzsUS72vAf0Vzs6jRRjq@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy7TRFnVe5zu42EL4o2hB0q3lPF2VSp+2qRMtIKkanFwFG/fQ+
+	wusj9NPVaPjgV1JeUnJKrFumE3UE/Z1Gv4vJsRvNnQWbELrjrFIEr+lM
+X-Gm-Gg: AZFdTZfo62H1AzWmT6NHd+oWzDsiUg3Op8udcVQ6+BPXrmyA029sq3+bsYhO0avuzB/
+	62jxzerIWL8A15GuBuyVXhlrV+NYKsZhHMPcdccESK07a1LmGZBG5aPnIrlyTV11s8B3xigElct
+	jWgSoE9AOeHTMn1yZBb6vbGTe9vzA9DP5oYrghNRHgmugnsWw/jmY6XQVo7MY6eMso5M8K5AaBo
+	3Rk1h1GaF+aURDfQeyh8KrDLHXAfuuej+r/KzBjJnmGVTyyU5HM3mxkMULxM9InvYTuRo9Miwzh
+	ftchIlEjeke4julx2Fg6rTSVUpbrvRzDwIWAB069/9wpvgMAOQr1lPlHMfl4S4LAdQO4rPN1ZGT
+	aBvYAb8V2eFTp002F1K4RARb5M7K4yrm+JG8WOjyJMFcyFck3uXqDzMV9Gze7SzO0xsNTP7GIj6
+	hiBXj2lOiagxFcQ3fEy7wIAX4NHzyeCRm2c6ZPsdkzRWAOEiDNGavhL1aN4pt6wJLAngnibZO3O
+	6nY+ghd4z0w/Emqb4p7+CGrYXXE/GnWBsDK7V2Iogl1qFWd5XIJPIZtaGeZ1P1MEsKPFB7V4I9T
+	4jzhukfJwb7XUOHjo+hkKggjL6PmF1sXjSJvo49g9AfEiIoy9WtEyZpKwFu2IY37wL0z5yDXm1Q
+	oJzH33f2F8z04WDpbUPTEg4rkJAiZElgqY94=
+X-Received: by 2002:a05:600c:8b74:b0:4bc:3a46:f6fc with SMTP id 5b1f17b1804b1-4bdcf88d743mr2276835e9.1.1797890308682;
+        Mon, 21 Dec 2026 13:58:28 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm250750465e9.5.2026.12.21.13.58.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 13:58:28 -0800 (PST)
+Message-ID: <38cd6264-ead5-4fd9-bbe2-1bae1f1ca055@gmail.com>
+Date: Mon, 21 Dec 2026 23:58:27 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -107,26 +93,46 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] power: supply: qcom_battmgr: set mAh unit for SM8350
+ and SM8550
+To: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ alex.andries.aa@gmail.com
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
+ <20261119-upstream-qcom-battmgr-fixes-v1-v1-1-ca83700c08c1@gmail.com>
+ <aw-B3ZCYplTAPd1U@venus>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <aw-B3ZCYplTAPd1U@venus>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Konrad,
+On Wed, Dec 02, 2026, Sebastian Reichel wrote:
+> You just change the default to uAh API. While this might work for
+> your device, it could break other devices using SM8350/SM8550 with
+> mWh instead (IDK if that exists).
 
-On Mon, 21 Dec 2026 12:08:56 +0100, Konrad Dybcio wrote:
-> SM6115 and agatti are an unrelated and misguiding mention,
-> they're different SoCs.
+A second data point: a Motorola Edge 50 Pro (SM7550, which uses the
+SM8550 variant of the driver) behaves the same way. Without the unit
+set, charge_full and charge_full_design fail with -ENODATA. With it set
+to mAh at probe, both report 4365000 uAh.
 
-Thanks for the review. I'll drop the references to SM6115 and agatti
-and remove the testing paragraph from the commit message.
+So the firmware reports uAh on one SM8350 phone and on one phone using
+the SM8550 variant. I cannot say whether any device of that generation
+reports mWh.
 
-> This is theoretically good, but it's implicit that you tested this
-> unless you said otherwise and it doesn't help that you tested on a
-> kernel that's much older than linux-next (which is now tracking
-> what will be v7.5)
+I ran into this independently and posted an equivalent change on
+Dec 20 without noticing this series; please ignore mine:
+https://lore.kernel.org/r/20261220-fix-battmgr-units-v1-1-91214a32205f@gmail.com
 
-I've also retested on next-20261221 with the Mi A3, confirming both
-cluster idle states and successful suspend/resume.
+Tested on v7.4-rc5 plus SM7550 support that is not upstream yet.
 
-Will send v2.
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
 
-Thanks,
-Majid
+Andrei
