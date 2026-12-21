@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797886734;
-	b=gE+cebVIBU7Q68sfm34/9uOsWQkgxp0Gofg4fHtiZSEs/QPktdv6tIL3g/mnQ0hFrXo2
-	 yWQn/pHf6VI5hmbimvCbFjNz7v5PwdhaL1faDhq5C7JChhISzQjyMDGZX/M+mKmmCdxhT
-	 CKgAVd6AsWEqoEl5Jvn3skMEjX6bovTGG5I/1wqV0BDmJrR9QbYpFxJPJVF0tdAitNjWS
-	 xAvsFCWDbimqe1gaRh5w8EvPNxH0HI4dtlH04NdM/p0+IlLHR7XI8ndIKqFSGfajvaA85
-	 MJjxM5mKvKP0SUcRbBubxb3eNiZJ8qqJHAC/RejXqikZGffFr/iOEHcLFqxs6nH89Iw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-	b=gWvEAH8h12v9N/3n827OHaZ1jiWbN5VbuRkImVBvBR0iQQBVKi73bqavmAhVieMlwolu
-	 pNKAuVHtVu9DhfVMoYnQvTESJsn2SqydId8HO/n402Y0V3IYLLO2RIRh1eInKbm3iT5Sy
-	 VmF5p66VlfUOIa4W/ClYjGUEzUmr/evZ5d9VLEzJmF+BAoIidx6yYzEOEDbe+Elu4hFOw
-	 jvYhfdejdLL10eGj65UXlQFCqSqHxG6+Fq+5B6erx799K/9ZrsrC2+Vei1A9KBNIYOv0n
-	 nTdJmv2CMoRzkRpsr+Wxy/OwOJf/1/GbowVRcEfBPBz7talzK/NI0glAnc1GPExvntQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CFdjcV5o;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797888511;
+	b=pO1kbp9+I9HyIj34eX9HVfTxCMpwu67bJYi+Zpmz6Glx0N8waeHJZ+DJqfZGQFhWcgrt
+	 4m6IjNtzJYsOkC7qgywp5BC/QpTaR6rBP9lBMeZXX4KqND/vJYaBIuY5aHQgKtVGYm5Dz
+	 1zKKG0ayCqGrQYxLmBMMotQgI9FBfwy8D52XeMZfUmNs3iwjUtn6wXicMER8K01RwoDFy
+	 jVP3GEL9rFxetbkE/M8NN1L2B/JOTb9vmAFJwHdprgZefxXUtxpBUGYtS1zJSxTH4wAfV
+	 k9RRhgCU2sPsT2BgwQnV/gO8zTujZwt7fS39k68HJnkhr4yV2vCYZsqK3hk+O0olc0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888511;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Rv+jAwc87thr2p1KJQcOd5a7PYiuCyvt0Rkuoe3gkdg=;
+	b=jBH2VQZmbEpnIcc9x/f7eNDjT4kxSEVMIMxdOQv/O51q12uGCnNysru5bSILAnnQG8kM
+	 GsUlqOlCyL9iNi/pksLcqzeMRqS7CblV+U/ba6/TYQp5k7P/Ig1LBqNaFKBnAWxyq4lUO
+	 zVpSVzsAxks3cA3wLllU71JN+acY0ybue9X2HKVTe7m/h6rDgV4cX+xzNrjhcPOl6+hjK
+	 0LCVyIwXu7SiYEc8pLKlFa9AYTfz52REPfZjRobW+cuMN7Mj5/G79+wa4o+erJ1F6so1W
+	 48rsviSF85b1X9Gr/2kjMtvGmedyi5rJUms3PibQ8rVTh3onKAehD1PwSEudJBvqf2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkf8Se6W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571C0606A330
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 20:58:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 571C0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B23606A31A;
+	Mon, 21 Dec 2026 21:28:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CFdjcV5o
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86288992de5so109740a34.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 12:58:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797886733; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Aw2EiexJNWR+NmrJTj+FkihNN05xT1SfD+WAWhGi0IuGc+W2jAFYy1lJh5g6H6N3yD
-         f76Sst9VxHd9qcNvYS3B/Ke+ME89e8OlWiwo+VBZTnig3BvYCsTP3juG504LrdJ8vmQ7
-         JEWvUZ1baP5abH0R6eA1We5MGYOFwDBEZx+fygnAo3KzIw26IWigxhje6hjsLiti306R
-         fMYTG9YeXu+ivNlHa4EvJ2spDm5VxdOZk/CYriA5yTqx2rfvv7sdflD4mFPz/2R0Sg3q
-         9Wsv5YQzYs1qIdjcMx89pbz8y9P5xENVP+M0YKVheWSiw0i62X7MJSgqqzoUILwsZrAr
-         cUsg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-        fh=+Wv+yU1kr/bdILRQkwnlLUmcOT0nGTtqyoY7vfBuWMs=;
-        b=Jkq63DEb1Yr2rov14w46qpIVqOZiJg4BQ73eMaJHW0p7dgZQeeWbEqAY39jGo3lGdE
-         PYeTDgIEr6iEFx53k2A1urshoV1PANnLWimV4m+cfPrDxZo+fxco0zGf8b6RbooOIaZR
-         DehfHtF4bjVCaCsMgA00EjcVAPRFOwT2q8blwvcBnbyYT8kgQ8MopyoqKs0QQSkGiVVj
-         w57gpcdVTbLWI+rJIarg2fFSS/K2wMpmrCEYqN3Pbhv0hfSpuCYBnpNVj3lqZkFQqlNn
-         r84a1K4YfbEzqDDM7L88SC6BZjFi1TJH885XrtOK/OGhUQGWtSAuyRzTPzFi40WTVovY
-         7A0w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797886733; x=1798491533; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-        b=CFdjcV5oU3RsODfpzOY87B6sB5BXBmvb0Y2xCOzknsKao2aGQS3iD02Jo2E8XP9z/V
-         bNYFvm1XvQb/BMHmT5LBcbB8ss1KwmRh/8dWmgfdTBrFCZ4EmiCq7gcPE1By5eN//QxP
-         NGfbI0gPYbYULudc2oqjueEyl0kOGKS2N/t5mHzfxRB9o4+//y+sUSVfOfS9FQtxLsHT
-         Ye38lSV/JeSNA4Fp8z4tUng8mfV66WKO+fjoaGiI9nwM+y8MuZAYQucUsVAZPdRqC0A4
-         K65vaxKEFo2dUUWnnj4KWTjC/QVU9yAig9EYN1MwZxm1Um5AqoLA6ImUiP/IMMntMOvc
-         j0wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797886733; x=1798491533;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
-        b=ww5lxIGNRE06xgA0DPJRfRaZJLdRt/mHy573J81SOtx9xKKs0Rw7RO44qba5Gs3qmV
-         URPq9gtzkDkOPq09iNCg94PFoo1yfugZ2XKZJlHJtb01TpFPEGIXVA28aISQ3wFczCvf
-         JAeg7Ai71TbwwZgPfB5X6dhK6voUNPCUaQRxQuGcPj/ufEedJp2d011vQAziKVQHrgyO
-         YPmE+VxEhw1o3+Jx/mfY9ReQfC8YUNHVeC/QuvrD/Z9G+XLy/Rq3SxrJnVlhoL47gdlM
-         7ClHnn9jkUN3RpjCngbTzWNWL+5D+brNiifiu3ku9SVnmugsFQcP66ijGC7KjyQq1MS7
-         KEIA==
-X-Forwarded-Encrypted: i=1; AL+hErGwha1b+jqO7tVI8jx2RhVBDON4vg7AdOn3e1xE4dXFuIJd5176L/ZULaiqReeC2SPg3g//NFVWll+2Pn6Z@vger.kernel.org
-X-Gm-Message-State: AB4q+uG086du5gPXS+PYTjJMbjUdeT65yuW6tLDpM1RFPnQklO9Sp1Hc
-	mBOCF4WwEWVyoLm8sjmOXZuyqfakAiwLOXUTVMKNPm/qR9DOATft+aJKYj+kGR0cKhiXUNZ+/Eq
-	mDenWfkjDaM/tW2a7VbQAHY/1yIFdDqhkjQ+z9/ws
-X-Gm-Gg: AZFdTZdiJeTbkt6HpAwTpZ1bWS3tyZVJbMTlE7fGH+P1svghTHAdMMoVK2IkIPg2p5x
-	2lDHqkwICIl/1wt1K7PF4+tN+iDZX1dRD/700WCORsxBMeSIMatKDxqAZVTx/e915Szag2QDXab
-	Rm+AlcGV6UC31hoOwLmhPYB1m3qVSV8JvKJNAwuvPrGHaKPePNR5ww7lnWgyXNr1r4JNUueYYys
-	nFNdrTYoTxYMKHwFSjnn/Gekpjwtqyf00xhKPkqwv0DOTMrjDUJdj2kqgHKvfc5IeVmrgEmpLea
-	tNuKvRaZIxWPvimQqPViYxxSv9nuOa+UgC5hRUdbk6UOGxRGdyftf/WWf+XOxJPnfv7eGGwAqwS
-	UEnjcQXdqGJtf2ZybI4RnSZjTh2de3uhaJJCl2Wam8W4npjyvy0acAlKcHKCX48d8k+t/DiTlYK
-	AJ7SneLuU+S3FZ1ma+0W4C2Zmwpz6sIW1LT7Dj
-X-Received: by 2002:a05:6830:84a2:b0:864:4cf7:f4f2 with SMTP id
- 46e09a7af769-8667b50c24cmr886014a34.25.1797886732873; Mon, 21 Dec 2026
- 12:58:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkf8Se6W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448CD1F000D9;
+	Mon, 21 Dec 2026 21:28:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797888510;
+	bh=Rv+jAwc87thr2p1KJQcOd5a7PYiuCyvt0Rkuoe3gkdg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=kkf8Se6WYKhlcE1bWAHcS6hi4elJki3v4DoqntBbCtj/8LayPsBbJlp7j3il7mTLF
+	 BXvH43mlPvRBI2ElwJT5BPLaJmvP7qPv0g3/ohVSqf5X5yBhtiGzq9sA5OPwFxMRf/
+	 956X+npo9n1TazFO2u8sjRmxlZxeDL8c/D9h4e7cKoaha+iamI/1mrywCzAfbT+uEp
+	 oMsajiKghzkHtzhB1C8hRjWSs4rSLD+s67r1B5lVbTYD1hPgArKnZ0T/xac550Uqyc
+	 sInQchpxeD/PBLybBga4LOfUyj/1V9Quesx4QZfvHJVHI9OVpG+MoIkLBU3tnjVReB
+	 i16cbrStKWMoA==
+Date: Mon, 21 Dec 2026 15:28:29 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: Jingoo Han <jingoohan1@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Nirmal Patel <nirmal.patel@linux.intel.com>,
+	Jonathan Derrick <jonathan.derrick@linux.dev>,
+	konrad.dybcio@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v10 3/4] PCI: dwc: Add dw_pcie_mask_msi() to mask chained
+ MSI without freeing domain
+Message-ID: <20261221212829.GA3235269@bhelgaas>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,95 +63,109 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216182337.2106581-1-mrungta@google.com> <20261216182337.2106581-2-mrungta@google.com>
- <86zeu4tfge.wl-maz@kernel.org>
-In-Reply-To: <86zeu4tfge.wl-maz@kernel.org>
-From: Mayank Rungta <mrungta@google.com>
-Date: Mon, 21 Dec 2026 12:58:40 -0800
-X-Gm-Features: Aa3M54q7tikr8BFNok73_uBYuRYjMXHcb09w59Vw64FuFltGcvSqtscFMUyoROw
-Message-ID: <CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
-Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against
- concurrent affinity updates
-To: Marc Zyngier <maz@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Douglas Anderson <dianders@chromium.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-shutdown-v10-3-fed60d9687f2@oss.qualcomm.com>
 
-On Thu, Dec 17, 2026 at 1:38=E2=80=AFAM Marc Zyngier <maz@kernel.org> wrote=
-:
-> [...]
-> > @@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(stru=
-ct irq_data *d)
-> >       range =3D get_intid_range(d);
-> >
-> >       /*
-> > -      * The workaround is needed if the IRQ is an SPI and
-> > -      * the target cpu is different from the one we are
-> > -      * executing on.
-> > +      * The workaround is needed if the IRQ is an SPI and the target C=
-PU is
-> > +      * different from the one we are executing on. Because handle_fas=
-teoi_nmi()
-> > +      * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI=
- NMI can
-> > +      * race with gic_set_affinity(); always apply the workaround in t=
-hat case
-> > +      * to avoid reading effective_affinity locklessly (IRQD_PER_CPU i=
-s
-> > +      * immutable while active).
-> >        */
-> >       return (range =3D=3D SPI_RANGE || range =3D=3D ESPI_RANGE) &&
-> > -             !cpumask_test_cpu(raw_smp_processor_id(),
-> > -                               irq_data_get_effective_affinity_mask(d)=
-);
-> > +             ((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
-> > +              !cpumask_test_cpu(raw_smp_processor_id(),
-> > +                                irq_data_get_effective_affinity_mask(d=
-)));
->
-> I don't really see what the irqd_is_per_cpu() check buys us. NMIs are
-> rare and few, SPI NMIs are almost non-existent, and those that would
-> eventually be global are a count of exactly *one*.
->
-> Please keep things simple.
->
+[+cc Nirmal, Jonathan]
 
-Makes sense. I will drop the irqd_is_per_cpu() check and simplify this
-to just in_nmi() in v6.
+On Thu, Nov 26, 2026 at 10:47:01AM +0530, Krishna Chaitanya Chundru wrote:
+> dw_pcie_free_msi() detaches the chained MSI handler(s) and then removes
+> the MSI IRQ domain via irq_domain_remove(). That is correct for the
+> dw_pcie_host_deinit() teardown path, where PCI devices have already been
+> removed and no MSI mappings remain.
+> 
+> It is not safe to call from the shutdown()/reboot path. device_shutdown()
+> does not remove PCI devices or tear down their per-device child MSI
+> domains, so endpoint drivers that do not free their MSI vectors in a
+> shutdown callback leave live MSI descriptors parented to the domain.
+> Removing the domain there orphans those descriptors and leaves dangling
+> references to freed memory: during a subsequent kexec CPU teardown, IRQ
+> migration walks irq_data->parent_data and can dereference the freed
+> msi_irq_domain.
 
-> >  }
-> >
-> >  static void gic_eoi_irq(struct irq_data *d)
-> > @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
-> >  static void gic_eoimode1_eoi_irq(struct irq_data *d)
-> >  {
-> >       /*
-> > -      * No need to deactivate an LPI, or an interrupt that
-> > -      * is getting forwarded to a vcpu.
-> > +      * No need to deactivate an LPI, or an interrupt that is getting
-> > +      * forwarded to a vcpu. Use data_race() because handle_fasteoi_nm=
-i()
-> > +      * runs EOI without desc->lock while sibling state bits may updat=
-e
-> > +      * concurrently (e.g. during affinity migration).
-> >        */
-> > -     if (irqd_to_hwirq(d) >=3D 8192 || irqd_is_forwarded_to_vcpu(d))
-> > +     if (irqd_to_hwirq(d) >=3D 8192 || data_race(irqd_is_forwarded_to_=
-vcpu(d)))
-> >               return;
->
-> As I said above, I don't think this belongs here. Either the helpers
-> are always safe and the annotation belongs to the helper, or this
-> isn't safe at all.
->
+This sounds like a fairly generic issue, not anything qcom- or even
+DWC-specific.  There are several other drivers that implement
+.shutdown(); did you audit them for similar issues?
 
-Understood. I will drop the data_race() annotations from irq-gic-v3.c
-and leave gic_eoimode1_eoi_irq() untouched. I'll defer to Thomas on
-whether the helper in include/linux/irq.h should be annotated.
+vmd_shutdown() does call irq_domain_remove().
 
-Thanks,
-Mayank
+> Add dw_pcie_mask_msi(), which clears the chained handler on the MSI
+> parent interrupt line(s) via irq_set_chained_handler_and_data(). That
+> masks the line(s) at the irqchip under desc->lock while leaving the IRQ
+> domain and the downstream MSI mappings intact. disable_irq() is not used
+> here: the parent lines are chained handlers, so the standard flow-handler
+> disabled-check never runs, and on irqchips without .irq_disable (e.g.
+> GIC) a lazy disable would leave the line unmasked and a late MSI could
+> still reach dw_handle_msi_irq() and touch unclocked DBI registers.
+> 
+> dw_pcie_free_msi() now reuses the helper, so it is exactly the shutdown
+> masking plus irq_domain_remove().
+> 
+> Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+> ---
+>  drivers/pci/controller/dwc/pcie-designware-host.c | 17 ++++++++++++++++-
+>  drivers/pci/controller/dwc/pcie-designware.h      |  4 ++++
+>  2 files changed, 20 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pcie-designware-host.c b/drivers/pci/controller/dwc/pcie-designware-host.c
+> index 0837bb9e67e0..c81424e2f95c 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware-host.c
+> +++ b/drivers/pci/controller/dwc/pcie-designware-host.c
+> @@ -227,7 +227,16 @@ int dw_pcie_allocate_msi_domains(struct dw_pcie_rp *pp)
+>  }
+>  EXPORT_SYMBOL_GPL(dw_pcie_allocate_msi_domains);
+>  
+> -void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+> +/**
+> + * dw_pcie_mask_msi - Detach and mask the chained MSI parent interrupt(s)
+> + * @pp: DWC PCIe RP private data
+> + *
+> + * Detach the chained MSI handler(s), which masks the parent IRQ line(s),
+> + * while leaving the MSI domain and downstream mappings intact (unlike
+> + * dw_pcie_free_msi()). Safe for the shutdown() path, where PCI devices
+> + * and their MSI descriptors are not removed.
+> + */
+> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+>  {
+>  	u32 ctrl;
+>  
+> @@ -235,6 +244,12 @@ void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+>  		if (pp->msi_irq[ctrl] > 0)
+>  			irq_set_chained_handler_and_data(pp->msi_irq[ctrl], NULL, NULL);
+>  	}
+> +}
+> +EXPORT_SYMBOL_GPL(dw_pcie_mask_msi);
+> +
+> +void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+> +{
+> +	dw_pcie_mask_msi(pp);
+>  
+>  	irq_domain_remove(pp->msi_irq_domain);
+>  }
+> diff --git a/drivers/pci/controller/dwc/pcie-designware.h b/drivers/pci/controller/dwc/pcie-designware.h
+> index f774fc6d2a24..677e5423c5e4 100644
+> --- a/drivers/pci/controller/dwc/pcie-designware.h
+> +++ b/drivers/pci/controller/dwc/pcie-designware.h
+> @@ -908,6 +908,7 @@ void dw_handle_msi_irq(struct dw_pcie_rp *pp);
+>  void dw_pcie_msi_init(struct dw_pcie_rp *pp);
+>  int dw_pcie_msi_host_init(struct dw_pcie_rp *pp);
+>  void dw_pcie_free_msi(struct dw_pcie_rp *pp);
+> +void dw_pcie_mask_msi(struct dw_pcie_rp *pp);
+>  int dw_pcie_setup_rc(struct dw_pcie_rp *pp);
+>  int dw_pcie_host_init(struct dw_pcie_rp *pp);
+>  void dw_pcie_host_deinit(struct dw_pcie_rp *pp);
+> @@ -938,6 +939,9 @@ static inline int dw_pcie_msi_host_init(struct dw_pcie_rp *pp)
+>  static inline void dw_pcie_free_msi(struct dw_pcie_rp *pp)
+>  { }
+>  
+> +static inline void dw_pcie_mask_msi(struct dw_pcie_rp *pp)
+> +{ }
+> +
+>  static inline int dw_pcie_setup_rc(struct dw_pcie_rp *pp)
+>  {
+>  	return 0;
+> 
+> -- 
+> 2.34.1
+> 
