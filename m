@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860672;
-	b=HuuSHf0xM5fh8Q0hkGOF3AwWYo7cBWq4Rlb6JWX88rBJn3uawjHdGCjXtZLiNlNN4Sfv
-	 WtssxMiRovZ45+GFzXv/CWhUvwgbK4waM33z8mFuSyCyc3CPfLDnfs3AnBlN3erEUvVju
-	 wsXa916M7jKtf5MhMXCpvIyhA4vipeYEtabY22YRm8ga4iIJ2i/fDRQFbYJIj1vFlrkIe
-	 DzAqbFeP46G7/g+K7iliY2ue2PEhjUj7HHIWc3vH6k6HlihRd5fgLDxAPrbP+ff/EOZDY
-	 zz2hrVDXZBc5Vvyd7RmS7tcVECiow5djfns/OrqulwqY+H7GezzzeKNE2Io/fdfWMZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860672;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=18o8UNfOVEATsTxcz13axKtPPcnlxJUzFKxnQvYfhjo=;
-	b=rH9QFMVAbhrhB577Oyozz7iwVp/H7+wyqWEDcXBavqxzawO/CNXS3GbV8xprnp9rCgdu
-	 DdwNlbh2g1c5R3Td2AxsB2PBBoBeAB63EB4sGF6D7FOm3b93r5zLd2Q1fPFeGWY3UhMzM
-	 K7tB8YcB/bua1bfkfkMD92BAdPtayZ0sf2bFp2wYtZKFWDg1ecDc+CLBS97k5XLXDeUug
-	 9gcfeLeKdca855F8KpIzFgU5lWvmSwkkqMp2BYSmH6fLXRslJsY0ry9Bojhn3lT1XyDkn
-	 q+r7kpsUDwU0V+fKBY2+LkM4wY9AZBs+XNvrCFMqVLUK2H8bVk19017fCsP3mY4PEHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fkbakbW4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XIRLXvRA;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797860671;
+	b=vM4Q46NJ+pzqj+ZPt49yGgek8lEObYsHAdQIKWrqs5Zmk1WHvNRs8JizTq49FuT2ez3Y
+	 ELFg6aDJPw2bPpN3j/meqAZtnhEJm7FXh9RdwavO7xQTQO9x5KCeMhA854Nt5Dkeb6rp4
+	 //HNYlFWeiYRURFAZr0zEeoOq2WiGbjxCZExD8PrXMK3ghsxmRDDH41MKh8Q8iLTb4gZt
+	 Qxbt+axjxMbfuy0uPvHqV6miO5aKQ0OLCZsqkBurrUEmO7WXn+YNsOWMd/Fc8GApeVhPR
+	 d0xaP3Rs6cIzg5di9akQ5hA1JwDRJH7kgW64dyEWdFCd4rQ2c1AUV3+xAVV9fRbC1wQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860671;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TDCqZpibkDocJG0ng/i+MrpvRmnSgIY4VGrBF4pYM44=;
+	b=Kvy7Hjla7UvKaI/c6oHN1SrtkGXktPsZX6xJyywoM2sY8oP9IaqMJjZgXlybn6rcVGWI
+	 kVpExEzFagXstDDqfddJvq8a7LnLWSi136jSya2WuhVfP4OB8xHbqbUmRGXdh9UvA7hJT
+	 w8g43ml92MAudvGKRKOZ5MSLroviAIlOSmK/hmM6o5okafTr8vQD23OIsPdTy1qOywn7V
+	 2TePRVfq2BM0TdfiQAOd7ce9e71JPPNJ9eim118FNRQmSOib6aTCwXrm5wzHu6Pe1s5lG
+	 2n8jhqbEMPSpRXLKzS2XoezAD5ppM0qV/+LVjnE+K45ZYu1Lm/A953t1NZ+u6sxpshA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZiWcOLO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085A5606A339;
+	Mon, 21 Dec 2026 13:44:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZiWcOLO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797860670;
+	b=KYRO5OgHCpE26gwBgDc045bvM5UK5CtrFdl7Hlnt0i11GKyjoWy+EY70gAQj62KgpWve
+	 nYT+chccx5cpWDXpmoevwlAMKoOzvoW6R2u1tq+VDaKp1Zofiejx2Rn03iG3qKHk+MMnp
+	 C/7qbtyzLWYjFxF9EPyTBS19kylkyB4gzH3XCQ1yiluMLeMavsh+IfIeN5Z6GtY1L/vH1
+	 fmV/A78hEdfXa3fbn00I7Ts6AVXbcQwCEuW6Pz+tTZG/cxfEb/L/HRjL3y4hSX0nXjHq5
+	 Kqdh/ejhQsuzOiiGR/Pzj31rNLWC4oeN4GITP89yCMY6Xk5nCR/wFrO+A1EMlReVxHw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797860670;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TDCqZpibkDocJG0ng/i+MrpvRmnSgIY4VGrBF4pYM44=;
+	b=gWk7p45rol1lMxW+SID8Zdfh6Shwf5x1LTIaP+w+P2GCcrsw0SgNZo98g10ZhmGNwFuN
+	 kjr/H8LgJLlXbsuq93jTkZncXyrmsWDyHxTXPGAMW13EOcXIqAMRN4XD8ttBGlo2lghjh
+	 bturJbwokP3K/p9JE3hLATkRFa8klz0/91td1NzHCQe2BjDm/PIm+eWB0GmwWOzTEXAGf
+	 urnDuFLTucLhOqtE+1aKrpSFWiUJk8eTdBzEqyN75mlVoAmVrRVbEK1jsfzFDSwTWllBh
+	 KeZ6o3i7QVMx1ylIUQzrh8velDYZbJTt4/iVKbP/E4tDxr8d3+BQS4jPoNba2xmr2VQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A393606A681
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A393606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fkbakbW4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XIRLXvRA
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBV6p12925644
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:44:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	18o8UNfOVEATsTxcz13axKtPPcnlxJUzFKxnQvYfhjo=; b=fkbakbW485BblQRS
-	NM5X4sglaBxm0ZtfJvB6Ux8TSdS4Rg5kLy7nJ2GzbtbSbLA8+27Bdg+3TV6XPtRI
-	3I5g1ER84bP2VGeJWXXDfppYSZBgXbIjJrw0WTjmWEITNJBNj/AZYYi//jqsvxOq
-	8o6dWf3hfYI2llb0VgtdiZgqHlCfB1kD3dio84BpnNTnY2zUAWk3wpQrUHpJ8fBc
-	tubN4LbG8USZcJIpbCAS2UEWthrA7ecbjyPTa296Zi9kWzOKnmVKEMJQiIiVW6Qy
-	OlUSJT67M5z2lXM8thCS2m8JdmQNB4NusFK2/DUELI1fxaTOE8XJQY8uKUCAPYRj
-	7TpFZg==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3jscn7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 13:44:31 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f1c90109e7so61264e0c.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 05:44:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797860670; x=1798465470; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=18o8UNfOVEATsTxcz13axKtPPcnlxJUzFKxnQvYfhjo=;
-        b=XIRLXvRA7Zf8w+DeKKIwDIZUoO5viXkX8P8hPGz3rEehIc4bKEj0gfvqU2Hif/cHAD
-         dvpY1jwdGHRkIeXb3UCo/GGdg+YBcvOYdnS6Yd/8nQMd8TJw9vXzXGd8j9IFikrxUsIq
-         C+atunqRJVXZv3oDum2TBpBOXpAe8NaF9W070phx4KWXayOaUB07zfid5PeUFD8gjUbb
-         TXdxvMyTK8m1Tby/ItOyp3ZKnk044qnHbG2jA6zalHewBGtI9h+C/nJCZItyy5htfy05
-         0fBHNYUEFm8K2slh/LRM/djOotIyo7t6Awkp3VtBVgxMHePID7eDThFVM3JUQks4RHhb
-         PSpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797860670; x=1798465470;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=18o8UNfOVEATsTxcz13axKtPPcnlxJUzFKxnQvYfhjo=;
-        b=zJyp+a9YNgaScwg+A18pD6mTovFuBNqKqvTrZcvVlPDHhN+RPWQ5y6QmTM4iG/NBfR
-         2bjTYniN+Q9djXJUwW2/GHWB8Xo+r5QLsY0AdV+Fd1zzQciWoJGkvIR8nb0TA4TdDq5D
-         DIheQhbXMveA8SpGe+o5TKApIaHKt45shM6KyEXut3qcmESrunE0ZLvnyx9MccObo13b
-         REo2/OtaLikZnRC07Lx0CqQOfnITAEjZ20aykv/elE6zb4Pr4sYivfBPJoSCvxy4dsO9
-         OBjKiVJTIHLmbbrhryaWkjvNWxmWmVz6EZWw8Zf+jRlXeas4d6PYlHW5/jSD+p/TTktm
-         kQ/w==
-X-Forwarded-Encrypted: i=1; AL+hErG7/+nd8MZh+FuKLEgfWJdG/Ss30/hUU/2QYrEUjWUg9jN+uTc2HyYmZjlQKGZOZreaK3xy9a623uXU1BaB@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEbZGvZDxrWsguejz+fj+lnKI4jNr8J2u3X1xTqHnfPSZDHtqJ
-	bCkYjA1er+qwiWRKaDI8PIu9PoCgVqN3PeiG9SHtKXwN9L1u36K3No59sYrEYeYyF2dgPZgVeXs
-	tG1SLyEZG0QLF7jRzAPYC+HZoJUjv6tRRJMlhyHCzsKJ3zjOdr2LMCUwJ9aAkljhmjVSFwr2Wd/
-	ha
-X-Gm-Gg: AZFdTZc5/eJW48L1+naToqdKPl6tAbRsdEDtRbNB8INQb1ce68jbeOVP2kpzNTXMqYA
-	ewqhwejtapkoYac8/xbmNzmYfig+I2mt5KQVp7kdHWgOQc1mr6JKB7GGdVPkCvynlNg3UMMA0Jz
-	EPlvYIlhaXn6WC23+J/s2ylD9ZMrhkf+uiceXths4T8+LHa2veJoYq6iqAds09m6q7g5VGdkSWt
-	cq098PTiAGCXqe7DFF7Fta3BV4S7xDuqm9Y9OpK8eK/NHFAcXQjwmFIMi06zp1wKuyvgAMOXGqy
-	Ae9aNM3kyF5mcr1aRK7Tcn3hPs+R6MGzNwiSSqL75uMTZ3rq1JOrfC7plrOaZyZNVIeVXSmvSmu
-	S++cYpVU9lDB8eet/x1a61YmmwTqldaTy0+VxIgmf7/Oyfm0AxZbvomQup4ucEh/1YuaFn3OfFk
-	XqjQMLsw==
-X-Received: by 2002:a05:6102:3248:10b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7dd9019a3eemr2066602137.0.1797860670346;
-        Mon, 21 Dec 2026 05:44:30 -0800 (PST)
-X-Received: by 2002:a05:6102:3248:10b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7dd9019a3eemr2066572137.0.1797860669875;
-        Mon, 21 Dec 2026 05:44:29 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d02e5279d1sm962527a12.25.2026.12.21.05.44.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 05:44:29 -0800 (PST)
-Message-ID: <f076ca13-81b0-4192-80a9-b6d5a9cc4cf2@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 14:44:26 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 034DB1F000DE;
+	Mon, 21 Dec 2026 13:44:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797860670;
+	bh=TDCqZpibkDocJG0ng/i+MrpvRmnSgIY4VGrBF4pYM44=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=NZiWcOLOpFA7uRC6sjYqJPHwycaqN+qOs3RNm3MbPRob4zrrBP7cbj6I9qyBnlh2y
+	 nAH69k3H1MSAEagqBm2yW4uS3FujcIzMx4NV/+AIvCzvNkmYMlkFGJEK13kp5KT9ar
+	 p1gqj57FYC2iezMpCJSp8bgl01cvWInyyuxgwV455DWUKD215NuGvfNgBSppNxtUxq
+	 peUBkfOWNBGbvaqlgWbov/kYW/+iRGdn7WGe8BNc5P61o5HrazasR6uq+2qcebEEbg
+	 iFzr1NZ/LN9aIF79agPawo6rho5Hk0fdus+CTJwFzJRcDf6Ch7ZqI4Q53HTPlBIhEy
+	 1U/fVsrVksnKA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 54FFC5628D;
+	Mon, 21 Dec 2026 13:44:29 +0000 (UTC)
+From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
+Date: Mon, 21 Dec 2026 14:44:19 +0100
+Subject: [PATCH v2] spmi: pmic-arb: Clear stale unmapped arbiter IRQs on
+ IRQ activation
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,75 +83,190 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/6] arm64: dts: qcom: Add OnePlus Pad 4
-To: nergzd@nergzd723.xyz, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Pengyu Luo <mitltlatltl@gmail.com>
-Cc: Markuss Broks <markuss.broks@gmail.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        linux-kernel@vger.kernel.org
-References: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
- <20261216-iceland-upstream-v1-6-2476ee171ea2@nergzd723.xyz>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261216-iceland-upstream-v1-6-2476ee171ea2@nergzd723.xyz>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-spmi-pmic-arb-clear-stale-v2-1-0cc23cf43848@ixit.cz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBBFr0K6dkynkEJceQ/Doq2jjEEgbSUo6
+ d0teAEXf/GSn/dWEcgzBXEqVuFp5sDjkEEdCuE6M9wJ+JpZKKk0KqzBVhCmJ0OeA+MtuJ6MhxB
+ NT1CWqBtJRutaiqyYPN142fWX9sfhZR/k4ubcHh2HOPr33p9x+/2ZmhEQbGOUlUjSVvbMC8ej+
+ 4g2pfQFLPGyRtgAAAA=
+X-Change-ID: 20261217-b4-spmi-pmic-arb-clear-stale-331680ea6670
+To: Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ David Heidelberg <david@ixit.cz>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5618; i=david@ixit.cz;
+ h=from:subject:message-id;
+ bh=RJ725VlZqlz/7y0JQ9OJPJVsEziErFpyfHgARqyIYGU=;
+ b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrKS088Mjoy49q842MBnz/4FkPBQ8QRVwxtfoMP
+ +7bKO10RK2JAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCayktPAAKCRBgAj/E00kg
+ cs8VD/wLUJKfdIzlg8bXJxu+aMwOUJg5anN4JXRCmo58qSIJStz1nzl1dRd8xJecVasBUHqK0GV
+ pcSF9pzLtAck1xcOUQvBCRsOpT9B68dqnxKqGNTY/MMAgM555gyyrOTWeNuNizvdZaD7xD1lAOw
+ LKrwjqf1ZZR+xSZaHEEexGjknx2iRBDosPdY/RfUwRCDsKKE1IHGj4q2yWAW3ofc2F7xWWCILiJ
+ tiB+ZYkb9R0AlVHYaaKunfGCdTKb7mt+ZgZblC0MFFAPYJcg4z6d+p72DvC/mxYoca4ywQ96uZv
+ jJmT9NREAXkgiMTxgdK920kJQsYXaqXAoYBiidAIygwRdvn5PWLqA+cFEgCbnMMGz2Nez2maJ3P
+ yOf8mNP53BHqEPxJTFtkBdqS6VwYyia7nQsZUAl8Y1g+AHyO1cWSUSspm5nB6CZUVhv5vlrCBdx
+ u79ZFQgWmqq2N628tOM7s/msvsKDPoDGUfT7t9zKQSj4lczMEcacOGql51S6SUgeMNypyIFZC9N
+ ErctuzzROv4RhQDz4q1KxZlvmB0pvactvSmokQnZbsYfGOBM+aiEU/5wioLsZNt1vTyIJpPddN4
+ IIsvd0LLx+whLwbTYtklK4pwzkfhSY80Glp8rO5xkrTll9YGhIYmONRXrvNkoBQ4gJENhbc3vfX
+ TDTyzkj2je17gHA==
+X-Developer-Key: i=david@ixit.cz; a=openpgp;
+ fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
+X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
+X-Original-From: David Heidelberg <david@ixit.cz>
+Reply-To: david@ixit.cz
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: RRay7x2chb2I7se7G-nr6zxIdSbz50PZ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfX8D4MNoM3zPIl
- kobIpsXitmpqbMqV06mDHQsP34MiEzwrgWMZALU0Ik6xiMbGAlzeAVlCiQxlKJbeAAhDD5kQAns
- clGrhJkVn+jy+F2SHhCUTU2/BZ0FbdM=
-X-Authority-Analysis: v=2.4 cv=PuoG/AM3 c=1 sm=1 tr=0 ts=6b292d3f cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=_rQJ6ve5AAAA:8 a=Lsq1y_FD03O8s14b64QA:9 a=QEXdDO2ut3YA:10
- a=vmgOmaN-Xu0dpDh8OwbV:22 a=7rFmtgtqtz3bGJy_kAKm:22
-X-Proofpoint-ORIG-GUID: RRay7x2chb2I7se7G-nr6zxIdSbz50PZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMiBTYWx0ZWRfX1MK9pRk9kDCX
- Y/UP0fiTTCeNv1p96g+gkVdl5pHBHpUC9AtILGTDO+wFWQzwm4eMtdrWgTbGaoC9MpAsWah5CrF
- XOvHp3C9nsnbSHyQnvK5q3F8XbZvDfb1M/gIkodWoV3A3CCF8n3SW915RaAP6vUYFetQY+yIufC
- 8c+zu357+O/PCalIAY8Gb7iNRB8ND+FZhs3MbnMeXR5njw13QhRr9VUH27c2/voCMdJ+AzZiF3W
- s4YEMl501PLSwOUWyAAvGA4mHuSWay1MxG/ZFTMjBF/HTqMG9qu4Ot1NsvYiarcZi3tKLNVrg67
- 91++G0tiN3yTR3orGaJ6yq56X/b8hbL0oI3l+UeDaqYCRoSmCzmhUmnm2/uLqgplAt6xqyJ2pbw
- JEhyw7X7gZ9pAho89nUnLoERHYkH4COBFgelj47Wt3WtjTuG7DhtjQ85J0Qkoo5BAMUCAE6BI1r
- 7nHd7JijdayllvBYADw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 impostorscore=0 phishscore=0 spamscore=0
- malwarescore=0 suspectscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210032
 
-On 12/16/26 11:27 AM, Maksym Holovach via B4 Relay wrote:
-> From: Maksym Holovach <nergzd@nergzd723.xyz>
-> 
-> Add the device tree for the OnePlus Pad 4 (iceland), a tablet based on
-> Kaanapali (SM8850). This variant of the SoC has no modem.
+From: David Heidelberg <david@ixit.cz>
 
-[...]
+The SPMI PMIC arbiter enables interrupt accumulation (ACC_ENABLE) per
+peripheral (APID) rather than per individual IRQ line, while IRQ_STATUS
+holds 8 latched interrupt bits independently of the PMIC peripheral's
+own LATCHED_STS register.
 
-> +/* Level shifters of the TE lines of both panel links */
-> +&pmh0110_d_e0_gpios {
-> +	panel_te_shifter_default: panel-te-shifter-default-state {
-> +		out-pins {
-> +			pins = "gpio7", "gpio9";
-> +			function = "paired";
+Because qpnpint_irq_domain_activate() only clears the requested bit in
+the PMIC and never clears the arbiter's IRQ_STATUS, unmasking any IRQ on
+that APID sets ACC_ENABLE and immediately raises the parent chained IRQ
+for any stale unmapped bits, triggering cleanup_irq() and a
+bad_chained_irq dump at boot. For example, on PMI8998 with unused
+fuel-gauge BATT_SOC lines (msoc-low, msoc-high, msoc-full):
 
-I'm not sure the upstream driver supports this.. although the
-bindings contain this function
+spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=4
+spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=6
+spmi spmi-0: cleanup_irq apid=219 sid=0x2 per=0x40 irq=7
+irq 84, desc: 00000000b5e0b9ef, depth: 0, count: 0, unhandled: 0
+ ->handle_irq():  0000000026ba2ac1, pmic_arb_chained_irq+0x0/0x2ec
+ ->irq_data.chip(): 000000006692380f, qcom_pdc_gic_chip+0x0/0x118
+ ->action(): 00000000f3da14a0
+ ->action->handler(): 0000000049e7e57f, bad_chained_irq+0x0/0x4c
+     IRQ_LEVEL set
+    IRQ_NOPROBE set
+  IRQ_NOREQUEST set
+ IRQ_NOTHREAD set
 
-Konrad
+In qpnpint_irq_domain_activate(), clear the arbiter's IRQ_STATUS bit for
+the IRQ being activated (dropping any edge latched before request_irq())
+together with any stale unmapped IRQ_STATUS bits for the same APID in a
+single IRQ_CLEAR write. Other mapped IRQs on the APID are left untouched,
+preserving the cleanup_irq() behavior introduced by commit b6c176172119
+("spmi: pmic-arb: do not ack and clear peripheral interrupts in cleanup_irq").
+
+Signed-off-by: David Heidelberg <david@ixit.cz>
+---
+Question: I'm using the SID GENMASK(12, 8), which is more or less V8
+PPID_MASK, but since it's only for reading, I assume I don't have to do
+any acrobatics about (11, 8) x (12, 8) bits in v8?
+
+Thanks!
+---
+Changes in v2:
+- Drop qpnpint_irq_unmask() clearing and locking; clear in activate() only.
+  (Abel)
+- Rename helper to pmic_arb_clear_stale_irqs() next to cleanup_irq().
+  (Abel)
+- Drop redundant FIELD_MAX() mask (Abel); use for_each_set_bit().
+- Fold activating IRQ bit into a single IRQ_CLEAR write. (Abel)
+- Clarify commit message and include boot log. (Abel)
+- Lower case hex.
+- Link to v1: https://patch.msgid.link/20261217-b4-spmi-pmic-arb-clear-stale-v1-1-b8a2b01e0b4b@ixit.cz
+
+To: Abel Vesa <abelvesa@kernel.org>
+To: Stephen Boyd <sboyd@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+---
+ drivers/spmi/spmi-pmic-arb.c | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+diff --git a/drivers/spmi/spmi-pmic-arb.c b/drivers/spmi/spmi-pmic-arb.c
+index 78b63fdae5b14..c0d38c01b5899 100644
+--- a/drivers/spmi/spmi-pmic-arb.c
++++ b/drivers/spmi/spmi-pmic-arb.c
+@@ -101,16 +101,19 @@ enum pmic_arb_channel {
+ #define PMIC_ARB_MAX_PERIPHS_V8		8192
+ #define PMIC_ARB_TIMEOUT_US		1000
+ #define PMIC_ARB_MAX_TRANS_BYTES	(8)
+ 
+ #define PMIC_ARB_APID_MASK		0xFF
+ #define PMIC_ARB_PPID_MASK		GENMASK(11, 0)
+ #define PMIC_ARB_V8_PPID_MASK		GENMASK(12, 0)
+ 
++#define PMIC_ARB_PPID_SID_MASK		GENMASK(12, 8)
++#define PMIC_ARB_PPID_PER_MASK		GENMASK(7, 0)
++
+ /* interrupt enable bit */
+ #define SPMI_PIC_ACC_ENABLE_BIT		BIT(0)
+ 
+ #define HWIRQ_SID_MASK	GENMASK(28, 24)
+ #define HWIRQ_PID_MASK	GENMASK(23, 16)
+ #define HWIRQ_IRQID_MASK	GENMASK(15, 13)
+ #define HWIRQ_APID_MASK	GENMASK(12, 0)
+ 
+@@ -721,16 +724,40 @@ static void cleanup_irq(struct spmi_pmic_arb_bus *bus, u16 apid, int id)
+ 	u8 per = ppid & 0xFF;
+ 	u8 irq_mask = BIT(id);
+ 
+ 	dev_err_ratelimited(&bus->spmic->dev, "%s apid=%d sid=0x%x per=0x%x irq=%d\n",
+ 			    __func__, apid, sid, per, id);
+ 	writel_relaxed(irq_mask, pmic_arb->ver_ops->irq_clear(bus, apid));
+ }
+ 
++static void pmic_arb_clear_stale_irqs(struct spmi_pmic_arb_bus *bus, u16 apid,
++				      u32 clear)
++{
++	struct spmi_pmic_arb *pmic_arb = bus->pmic_arb;
++	const struct pmic_arb_ver_ops *ver_ops = pmic_arb->ver_ops;
++	u16 ppid = bus->apid_data[apid].ppid;
++	u8 sid = FIELD_GET(PMIC_ARB_PPID_SID_MASK, ppid);
++	u8 per = FIELD_GET(PMIC_ARB_PPID_PER_MASK, ppid);
++	unsigned long status;
++	unsigned long id;
++
++	status = readl_relaxed(ver_ops->irq_status(bus, apid))
++		   & PMIC_ARB_PPID_PER_MASK;
++	status &= ~clear;
++	for_each_set_bit(id, &status, BITS_PER_BYTE) {
++		if (!irq_find_mapping(bus->domain,
++				      spec_to_hwirq(sid, per, id, apid)))
++			clear |= BIT(id);
++	}
++
++	if (clear)
++		writel_relaxed(clear, ver_ops->irq_clear(bus, apid));
++}
++
+ static int periph_interrupt(struct spmi_pmic_arb_bus *bus, u16 apid)
+ {
+ 	struct spmi_pmic_arb *pmic_arb = bus->pmic_arb;
+ 	unsigned int irq;
+ 	u32 status, id;
+ 	int handled = 0;
+ 	u8 sid = (bus->apid_data[apid].ppid >> 8) & 0x1F;
+ 	u8 per = bus->apid_data[apid].ppid & 0xFF;
+@@ -951,16 +978,17 @@ static int qpnpint_irq_domain_activate(struct irq_domain *domain,
+ 			sid, periph, irq, pmic_arb->ee,
+ 			bus->apid_data[apid].irq_ee);
+ 		return -ENODEV;
+ 	}
+ 
+ 	buf = BIT(irq);
+ 	qpnpint_spmi_write(d, QPNPINT_REG_EN_CLR, &buf, 1);
+ 	qpnpint_spmi_write(d, QPNPINT_REG_LATCHED_CLR, &buf, 1);
++	pmic_arb_clear_stale_irqs(bus, apid, buf);
+ 
+ 	return 0;
+ }
+ 
+ static struct irq_chip pmic_arb_irqchip = {
+ 	.name		= "pmic_arb",
+ 	.irq_ack	= qpnpint_irq_ack,
+ 	.irq_mask	= qpnpint_irq_mask,
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261217-b4-spmi-pmic-arb-clear-stale-331680ea6670
+
+Best regards,
+--  
+David Heidelberg <david@ixit.cz>
+
+
