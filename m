@@ -1,111 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797876273;
-	b=soo6tX3DL1x4qA+F65cndMv/Bfww7lilVyCT/KD9n4vtePMyq8Jj4CB7M39xTjUuj0zU
-	 Di80bHamj8/nbyG+OG8aJc29hItDXV2slzc1smF52MvgoaIiQrAPGY+U4V0iZDm6tGIOM
-	 fzQflAf5CTs8SUU8xQT+lUM4lnl5X+dQ1ygttmMt2fi73bsHx820qHdQO6H6p2ZCaagOv
-	 6ijcoholkcDbyQgv+F3P5Pv7T9g5dDKdDrMxFRV0XFmgBRU7y9CxG4ItMYSFtR7sqLGgt
-	 zizNuyb/EVrXIVNZufmLHGKg8lLumdn28aw3aXFnoXpxU/pdr9W67jo+Ot8qqSmY1tg==
+	t=1797876277;
+	b=Vg+6PuSsl7Axup9ehCp5XoVZtDLVxCZM48IZilPY1UDaVsUBQOK6M3vtpaXu9PQUlVH5
+	 JVT9i8Qcd6DzuyQtHjyNC2COUuUTMhjzKeYknvY8pzIkMObuGqd544ueFzYT2wiGKe7Fz
+	 nmTet2kXXN8Wfs/ITZd/CtXEPwD+oQKgjqsRHbV9wob5S2ESruYRxLN/ZYhJ9mzHIMLbg
+	 XhMHcraJL4Gm+akivy77XRDoIPrpYixZ+ybGYp88ANoEio0RJ3q771GOCqiWUj8UtaLuC
+	 D20gvIpbErp4y/ezi/MSh3znuBJj7oQuYQJJv83VgJ81J1Jz8QMpb9Qz5dYr3tnJdpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876277;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=t1RDPMDf0KZTvn9UHPP1xaplZmXHTLDhg18sJ/VNmcY=;
-	b=GhE2hMFI9ZAUFAmwlc4BGr6rP8aauHG0sOmV+neF7X5lvjP4ZFPQmiBLWvSE8eFNDc8Y
-	 ADgxI/iwocyLThkpnXpdu2HhOoRCjsVlyPPO5xAMYaSsRtV3PSSp62GowNqPYU9IDgp8x
-	 eoRSJTnPfMpaFg9Xkl9kgl4mbgiYxgXuNFJ8INwFfzIp+iZS2dRnDHmGcBim1tQsLFQPI
-	 bvu9OrWNL6gwIayA+s67dCwuLu3NaOPKQZQ2BwLc4xC66ux68DLapvnzx/sVt26gc7oNX
-	 regx/3YMUP9y7EgVgVSEjGwIBgFpoyMWUBZRpFBDApSXNwHVC+q5qF/78+rDQB3M3BQ==
+	bh=VMbdgGkZQrF88mQxXteKiFGCnv6iHWOYAhVHV4qekpM=;
+	b=Nt1UuWNq50KEmUEpjkK456g80gFLpPZn2T3N+miA46bFyaXbxz1Xpj3g6JV2iIAIIbMH
+	 +Kz5ioDZZH8X+gY1ZbTuc6yti2RNBjC2nCzSrI5eECF5TZqyxnP3giZZEttQx35T8p4s8
+	 vk6wBuCapWleLUBF5fSL1Lsno8vXsdjh6FYRRa8AarxUDzfMggm3LA9NzoPbhBojBCZ4q
+	 pjTJkNLAtiC/8b0Y6Z/JokMelQ7eOsBRlWpFRttMuXyk/Dg13bk1IKYIEq33AEF+JUUrB
+	 yQQGyd/1thnjd6misPxp0ANshTIS7HG9Se5/rwC6OgIy9Y1Sr58+9/QR9v4ZuWw8dBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gVxX6KaL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c32hvkmZ;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LvSQBGbv;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h5AeHsvY;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D754606AF56
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 18:04:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D754606AF56
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A0C606E102
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 18:04:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A0C606E102
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gVxX6KaL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c32hvkmZ
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQCp41816482
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 18:04:31 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LvSQBGbv;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h5AeHsvY
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFQMQs3775982
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 18:04:36 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	t1RDPMDf0KZTvn9UHPP1xaplZmXHTLDhg18sJ/VNmcY=; b=gVxX6KaLoQqs+nQw
-	93yJOr+/rCGhh1PNEck6kEWDEcaZJwucPqjKs7k4h7G6nt4raWfOr0J+Rft1K0tA
-	UBd/s19KFelY0lME2k7RnQ9xWZx31M1h/+KYnp9ymXGroAC9VYpBkqipT+hQTXLA
-	ABII9Rg9cb3vF1Wly0aOyPWc4K6qevKp5srANg9FcpMIrKf5hGJ4gyfcea3+oKJ2
-	Bz0apLJZZ0/1IuWQe2PC5vVJkB/0I1rIHEZFcS1KmAiqvIoQhvlZNz8w/YxiS42t
-	NRbnh0In11NpgzxJ/xEv5lMRkuiE+cHR6HfqSMGYnm/Jm5b0x3Ew6EdTm0qNpVji
-	9AXX/w==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq63pgt9s-1
+	VMbdgGkZQrF88mQxXteKiFGCnv6iHWOYAhVHV4qekpM=; b=LvSQBGbvTLnhtXU0
+	ptXAHBd4gGFqlNyAnu+UA0tMCWq0kDSpuaa1k8x7S7Q0VpL6j+7zuyfCIDgNsMG3
+	Z7zxej2/38oHkkp0d54ple3PKhaE1JzrOOQkL1lvLv81MHBOwBvHcxSQ1miq4skN
+	1PvkdM94iBZdN6/i6YnFCCTjUxoCgB9+NW1Gl1Wu6N91NuXYhAy0y4TOhNOHYACZ
+	kTwdzSWT2Si78yHdjVX7WpBRq6ZUhqWSUxRj6dyYB5v9H7NYbATZjWCaJHApqVLK
+	pUy5t4LyTmhFfeCZRpfem1o4wcwwnX5v8rCjbptdtNWwhxhXVC6UvMJvbWqBICDY
+	QIJ6og==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq64s0s55-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 18:04:31 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f08491d837so365725ad.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 10:04:31 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 18:04:36 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f17334f36fso253365ad.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 10:04:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797876271; x=1798481071; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797876276; x=1798481076; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=t1RDPMDf0KZTvn9UHPP1xaplZmXHTLDhg18sJ/VNmcY=;
-        b=c32hvkmZo3iizHkvU9o7wNHcXdvICPSKuSq4Kl7/vn+O0gAIM+kugcWZpwCwa4vCv5
-         7yzgu2Rf23phc5KlYer/ca/a7D2JpNWiRTJEAl8+U53u8dMGZUVdXHbL9tD52gg/IlJe
-         tjA8k7ciP2XUK1UcBf60aLM55lXb0H/JGInzIvAHxCjKjJLtxWp3F5/ZUHHDRWa8vCwm
-         TH/VEYyINkkkUVupgAWYlTlukKPBFUQGOTrGFTCBgyBxwY8x6oaSLy4K7anQk+6cqOaM
-         TGHE0dB7Ud15OO9ZU2NzmThjY9JoBFte7AEqagYw1h3x05PTmBrD5BGneXvVKutVKhwo
-         Gykw==
+        bh=VMbdgGkZQrF88mQxXteKiFGCnv6iHWOYAhVHV4qekpM=;
+        b=h5AeHsvYhYDBCkJ061cHawnbbHQjvcXLpU6RFo8n2VM8rO1HG1mevf9/TH5amIBOZN
+         WIgeR6alECrIqwdoUm9dLVRVJ3oqTQFoBnt9XaZdPYHsS48mRoRje91adtdIgckQymRY
+         cvsZbIzbqOTfQLie+AjeFT6arFBF8CPafC/FkNsE5uyIJTOIfrQf8u/jPbYKTCx/Gf4W
+         Tmgv4Inx5oAzFwWOZrJ19We3fPVLnDdTaG8ICoqNJfK8FgYro5CnBd98BqwCQgf7jZPH
+         0a1DWifluUk0AtrxnvPSTwo16k0zGIIUobAblGQgaNcrM0+xyWnPQ0Ziccapg53QdGPa
+         yMmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797876271; x=1798481071;
+        d=1e100.net; s=20260707; t=1797876276; x=1798481076;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=t1RDPMDf0KZTvn9UHPP1xaplZmXHTLDhg18sJ/VNmcY=;
-        b=meZdvjEhSPNhMt0ujgLSM4SnB0/GNwLlxOJ/u4cqFEAXX0sbFoIOaAxDmHeIs2PeTZ
-         81mrUjzEgUuVuKumxOeBUfQF4f7k22XLZEuP4o5ykYG5YHoZ3DJU2mymRNBmOliu0ykG
-         GQ9H0Dw/6pbMB7BEbBN/oRFLRvBvHv/pMwj1hDX1z/0JKrlFYPji1yg3vPTkmBNMHYMu
-         T9z/sJSq+RgTtmjYaerXplpRiMnUWeifUhF3x7j96APBFDLNM/l63X8ichqHgDg/MhHl
-         35YM3WF3RTRzq+feSYHeTkGUBfPfQIgfN5FtE1bMrRSHBRCyxe95bCtC/IBNwDB8ycAM
-         p7SQ==
-X-Forwarded-Encrypted: i=1; AL+hErFh1WlP1vbD3ypoFydI6Lg0GWwXnbtBr9Fm7UjdugtAVk12fBHl2/dYNWInCRJiTbND6yJzTrbEDzP/FRzq@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQX8eYKjCQQz97T/IueyfIUwSNg6AMkH/7AFrMF1D11YJqF/xX
-	/LiK6aMRI8gF2Cl0j9mBwumJPOLPK1yZCJEJ7JWnCMxnrGz2xSpM5JE2CUdPvrYUHOyhBFi1elf
-	JJOKpfCrAPp0lr3piSdD4dCxzffXH/9fULocS6kVqaHNpbKz0SrO+0cFHI6rfbi8HkyBr
-X-Gm-Gg: AZFdTZcyer/0ZZ+vc7KypkwOIFyshVL21vZSSyqs18BAsh757A304caikT817pw4S0x
-	WYx3NngBdAtCcZhiqU8lqQBa5SqfcATdw676jMRiHNlsM7qrpNnvgVfIOnc4ypHO6+qVIaYyorJ
-	QpNXKeU37L7n2LQV9F6u/34T4QZV9ThqvVFiGhadbn7Qb49TwbizIC+wK3NDaxIVUVYJiI2w596
-	6SspGr1TPNH/Wr2aMfREMePFtencZSgL9eMqZQz7rZzRb/7/lH5yyK339H5VsHKw6YM0HelOAeu
-	x9Rqx9g+6RrgODzPt3MB/oq5a0xrfKOOjJKD7vc6BxP/qzC/CLaFYqKCYVNLhNDdaRVfumO9rYT
-	C+Ukk6cmfWPqTDFMSLuR/ayyy+wEVL7py9LP51oB5ZvTJtq4gH926gIiJaVBFvCqFZQFEsLXdgF
-	ECyYF+MaAQ
-X-Received: by 2002:a17:903:41c8:b0:2f5:4756:5aa8 with SMTP id d9443c01a7336-2f58ccb4ecdmr60129535ad.23.1797876270515;
-        Mon, 21 Dec 2026 10:04:30 -0800 (PST)
-X-Received: by 2002:a17:903:41c8:b0:2f5:4756:5aa8 with SMTP id d9443c01a7336-2f58ccb4ecdmr60129355ad.23.1797876269894;
-        Mon, 21 Dec 2026 10:04:29 -0800 (PST)
+        bh=VMbdgGkZQrF88mQxXteKiFGCnv6iHWOYAhVHV4qekpM=;
+        b=ThXGqoP7NlbIlx+z+jIICbsfqJRtahNOab7UF0vUyRl0MPzcu6IqgFD1qmOxPvgRPY
+         xyiWsui0IcInUNVJk6c9LcGKcc59LoDXvD2rHyYiYd+18bL8UY7c3uP5o9skOSvNJXmR
+         /Wy62vC5Bb0yH1V5pCp4PkvqTQIXCkRgjOeHvvYNAr9fIYBgLhPn/5+tBcfzD1M+gBmC
+         SpM9U3d7ddxru84xzvimzx2LaQzPzFYYlmM2Ulh4K6o+p9znTQtgKXB7zvTDAaJsMOul
+         ViNA8AdvDSMb5UvCmPaVgli/QxUog5CNBmbsBjqeFHCE5CDY9jNAPFbfXBTFbQPZWwu9
+         Aozw==
+X-Forwarded-Encrypted: i=1; AL+hErFPYcBzH2NzDCDqlvxEoHjYTZw9Y+/idHX9FZAvHcs7QmfZJdqTajGz3E4gtXrSBRgntqz95DV5/bNRBqJe@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUDCVCYGOhONVfk+10jhjB1BffNMmljbXDjMEnAQrtO+camOnh
+	b8TQNjtufFR0kcRkTZL40KWwgKXAnlWvO3CJmDCQHgJzWCncl+hCSPlUpH67ZI3/3af0X6QIu5R
+	ebkFaMxvWKzRir7Eiy0YL4Cn6z5WHZ5oIe/AwOVfLv/kagmP6dao3cZF3vq4Q8uWzTu33
+X-Gm-Gg: AZFdTZfaKUJAy+nufQu50yQXYFOz0VI/j3ae+ETQqUuvoey8IiELH1nv5M2juF6j3C3
+	10yXl+gZdJGeeM0dMlxikCanSDQeA8QRJ2MvPRgaDYjIxGrDUCCBql/jpJKW01oKYXWcc1gsb1E
+	Gt4rYDVV4SMAPN9HETR9B/7xaUBaLLUu12R9wTTCpkCTpLOoT3Oh+BZBvOazXNXsnPJF2IYwxA6
+	ClGiwgciN8m+2kPK6iND4iqcA2ewDvjiKYiWvRhztBl9y0ux/scKzFyViFGkwRfKah0382bF/lD
+	Lj7ze4Og/Shyp18eHZIarGnwlQpqi4JmPYnbUOYwZl3l1suueHFxaGJDmXB+Ft/j1RuT3+dste3
+	ONeWO/qQJhARFeUdU7XizfLr5kMlhccjuh6y8eJniNcS5ylGdtPibYNJxj0co6b8T2Km3N97iKq
+	u8pi16QE5c
+X-Received: by 2002:a17:902:cecb:b0:2f7:41d6:798f with SMTP id d9443c01a7336-2f741d67a2fmr25176915ad.10.1797876275647;
+        Mon, 21 Dec 2026 10:04:35 -0800 (PST)
+X-Received: by 2002:a17:902:cecb:b0:2f7:41d6:798f with SMTP id d9443c01a7336-2f741d67a2fmr25176565ad.10.1797876275143;
+        Mon, 21 Dec 2026 10:04:35 -0800 (PST)
 Received: from hu-tdas-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm50245655ad.21.2026.12.21.10.04.25
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm50245655ad.21.2026.12.21.10.04.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:04:29 -0800 (PST)
+        Mon, 21 Dec 2026 10:04:34 -0800 (PST)
 From: Taniya Das <taniya.das@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 23:34:12 +0530
-Subject: [PATCH v2 2/4] pwm: qcom: Add support for Shikra PWM controller
+Date: Mon, 21 Dec 2026 23:34:13 +0530
+Subject: [PATCH v2 3/4] arm64: dts: qcom: shikra: Add PWM controller node
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-pwm_qcom_shikra-v2-2-128cf98b2ad6@oss.qualcomm.com>
+Message-Id: <20261221-pwm_qcom_shikra-v2-3-128cf98b2ad6@oss.qualcomm.com>
 References: <20261221-pwm_qcom_shikra-v2-0-128cf98b2ad6@oss.qualcomm.com>
 In-Reply-To: <20261221-pwm_qcom_shikra-v2-0-128cf98b2ad6@oss.qualcomm.com>
 To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
@@ -134,640 +134,68 @@ Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15-dev-aa3f6
-X-Authority-Analysis: v=2.4 cv=Su0Fe/O0 c=1 sm=1 tr=0 ts=6b296a2f cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXxBaE0+xr7v/n
+ 2yqW8I9t6IKQtzVkVsgebgUjY5wpUecnc51nXXW2eBmYjQeF7mCijjLLTDxEBplDmJQGehUTU0f
+ 7TeeXBubA6sX7szmF76vWiltGqC3s8xKo4/32b0uhhQVbtmC1aJywZXjZZLC8WsIropJ+k3jm/C
+ VLwWVnfr0R6qIrRPs1fx/+qJzAe+yGUrXADcYdAtnfZjtm7Ik18xyH7V8kEdOU4G/yn/hz0N7Oj
+ g6l2I6EANKe3Lx2PsUUTrLyZgociw/6mSgEHxS1ObqMchIIKzBT05wWyBJ/T6GpSZVxa8PtNGHf
+ 1S8A+rbgmriRC05yF81iElVvqK5HsRARfiKtt7lybO1zrJXigH+idIwg2rIzz20WtNa3Oii5UcB
+ AHgD4johHV86lYpOUjEatMxp5EEcDCn+xo/bZYBe4Fp0WlF5m9OT7k7nHfwU5BKtLGii8vJQ5Vy
+ ad5liK8QZWTi/3msK/w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX+wCWfqWK82rR
+ PSVQIsqQdXVFK9lLPhMVikKLNqS2l9Zm7qvE9YDq+uLBcym/bb3trfR8WInu6TykypzQj1Zaeiw
+ Tqm3Rkv1mUFTMyYgp8oeVHeIQGLwUa4=
+X-Proofpoint-ORIG-GUID: -BvRu36925AfmWgsY3SkHQg2l7cUiICX
+X-Proofpoint-GUID: -BvRu36925AfmWgsY3SkHQg2l7cUiICX
+X-Authority-Analysis: v=2.4 cv=Yb8odARf c=1 sm=1 tr=0 ts=6b296a34 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=st7G0Xfr3qg1GZYSwYcA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXw5qxgaPLzRLv
- W5/cE3HaTUcHX9C3z3lI8e2JH8LGZTqINui59FjTdkILo+jUcUtt56L02i4ULl8c88X2O1kIuhi
- gtKu1frP5R48ALhfxT9hWQQ1vJwEK8E=
-X-Proofpoint-GUID: ntz4JPLbJzBvsD9gt_q-sl9QeswTzcyo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfXwShxy8ZpSsv0
- HtzkT6deLbh3Swm+imG4b+MEhAbHOX/eYtzRTnLnQ9aDgSzRcm9zwVhK1bB8L6nEyaSI7ls4ZeB
- OrTn9vRWTYSuERFnlyD45Vw/TQcfoLgI5UHVtVB/Y8GT17zNOiv6dWV1Qo3NMJTUB1nhmFV/vD3
- uXW92/XyIf0mtD2JFJg0+8YxEGUFOiYIGh5Nz2kPzKgogzhSVwjL4zV7t1A6+MOklEZUCKCfgsz
- 07ElS4RaznrILzHWn/FzqVqrx0Pr+xokT+g73B0V3cgYia4boI+vjyIQT42yM7NpbFtU1G1NaVC
- U+UsAr+1KoXxkJCYns8nNEHaTzqFGI9j2as57P0gZq5NsVykMz/1Tz1uso5AeClpWHdVhRlPHGz
- vu7AiQZ7kOomHUXvQJVIwnmo/DBvu8N6OLCUvMADyRp6o8tkGdJBsUUXsjMhwYwEOJgL6SPV56m
- 22T7nWHuj9X+i4nGbgg==
-X-Proofpoint-ORIG-GUID: ntz4JPLbJzBvsD9gt_q-sl9QeswTzcyo
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=NBgptWoPGZhDPHLgi5UA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 phishscore=0 suspectscore=0
- lowpriorityscore=0 spamscore=0 clxscore=1015 bulkscore=0 impostorscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612210041
+ malwarescore=0 spamscore=0 clxscore=1015 impostorscore=0 phishscore=0
+ priorityscore=1501 adultscore=0 lowpriorityscore=0 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
-Add support for the PWM controller found on Qualcomm Shikra SoCs
-using the PWM waveform API.
+Add the Shikra PWM controller node with a single MMIO range covering
+the shared control registers and all ten channels. Specify the AHB
+and core clocks and request a 9.6 MHz core clock rate.
 
-The controller provides ten independent PWM channels, each with
-dedicated registers for configuring the period, duty cycle and
-polarity, along with a shared register for output enable control.
-
-The hardware uses a shared core clock to generate PWM waveforms,
-with the period configurable from 2 to 65536 clock cycles. Manage
-the AHB and core clocks based on channel enable state.
-
-Since the hardware lacks a frame reset register, the period can
-only be programmed once per PWM request. Reject subsequent period
-changes until the channel is freed and its configuration reset.
+Leave the node disabled by default so boards can enable it as needed.
 
 Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
 ---
- drivers/pwm/Kconfig    |  13 ++
- drivers/pwm/Makefile   |   1 +
- drivers/pwm/pwm-qcom.c | 541 +++++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 555 insertions(+)
+ arch/arm64/boot/dts/qcom/shikra.dtsi | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
-index 27c8a82b2687450c55b7112f2ad6e3d763fef660..3ae2d0cc654d73ba344547149fe57cbf3b2ba0aa 100644
---- a/drivers/pwm/Kconfig
-+++ b/drivers/pwm/Kconfig
-@@ -566,6 +566,19 @@ config PWM_PXA
- 	  To compile this driver as a module, choose M here: the module
- 	  will be called pwm-pxa.
+diff --git a/arch/arm64/boot/dts/qcom/shikra.dtsi b/arch/arm64/boot/dts/qcom/shikra.dtsi
+index 6860db1756982328b33a54e43de339377536954f..272c4149f55293b13a4b1f9c5cd8d64846620990 100644
+--- a/arch/arm64/boot/dts/qcom/shikra.dtsi
++++ b/arch/arm64/boot/dts/qcom/shikra.dtsi
+@@ -1306,6 +1306,18 @@ sram@4690000 {
+ 			reg = <0x0 0x04690000 0x0 0x14000>;
+ 		};
  
-+config PWM_QCOM
-+	tristate "Qualcomm PWM support"
-+	depends on ARCH_QCOM || COMPILE_TEST
-+	depends on COMMON_CLK && HAS_IOMEM && OF
-+	select REGMAP_MMIO
-+	help
-+	  PWM framework driver for the PWM block found on Qualcomm SoCs,
-+	  which supports multiple PWM frames. Each frame can be
-+	  configured independently of the others.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called pwm-qcom.
-+
- config PWM_RASPBERRYPI_POE
- 	tristate "Raspberry Pi Firmware PoE Hat PWM support"
- 	# Make sure not 'y' when RASPBERRYPI_FIRMWARE is 'm'. This can only
-diff --git a/drivers/pwm/Makefile b/drivers/pwm/Makefile
-index 7e2c34cc4f6a955b04edcdd08721264d0d477f2e..a7e0095b573448cb643b19f4da2e6f02ada4bc39 100644
---- a/drivers/pwm/Makefile
-+++ b/drivers/pwm/Makefile
-@@ -50,6 +50,7 @@ obj-$(CONFIG_PWM_NTXEC)		+= pwm-ntxec.o
- obj-$(CONFIG_PWM_OMAP_DMTIMER)	+= pwm-omap-dmtimer.o
- obj-$(CONFIG_PWM_PCA9685)	+= pwm-pca9685.o
- obj-$(CONFIG_PWM_PXA)		+= pwm-pxa.o
-+obj-$(CONFIG_PWM_QCOM)		+= pwm-qcom.o
- obj-$(CONFIG_PWM_RASPBERRYPI_POE)	+= pwm-raspberrypi-poe.o
- obj-$(CONFIG_PWM_RENESAS_RCAR)	+= pwm-rcar.o
- obj-$(CONFIG_PWM_RENESAS_RZG2L_GPT)	+= pwm-rzg2l-gpt.o
-diff --git a/drivers/pwm/pwm-qcom.c b/drivers/pwm/pwm-qcom.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..8f527e4cc9798b6a5406b606bcb23be844c871fd
---- /dev/null
-+++ b/drivers/pwm/pwm-qcom.c
-@@ -0,0 +1,541 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ *
-+ * Limitations:
-+ * - The controller has a shared output-enable register (TOPCTL0) and up to
-+ *   ten frames, each with its own register block and its own period, duty
-+ *   cycle and polarity configuration.
-+ * - Period and duty cycle are counted in cycles of the shared core clock. The
-+ *   period is 2 to 65536 cycles and the duty cycle is at most one cycle less
-+ *   than the period.
-+ * - Changes to the period and duty cycle are latched into the hardware by
-+ *   writing the UPDATE register.
-+ * - The frame reset register is not implemented, so the period of a frame can
-+ *   only be set once until the PWM is freed again.
-+ * - A waveform with an offset is only supported if the active phase extends to
-+ *   the end of the period, which is configured as inversed polarity.
-+ * - The AHB and core clocks are kept enabled while an output is enabled.
-+ * - All outputs are disabled at probe time.
-+ */
-+
-+#include <linux/bitops.h>
-+#include <linux/clk.h>
-+#include <linux/err.h>
-+#include <linux/ioport.h>
-+#include <linux/math64.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/pwm.h>
-+#include <linux/regmap.h>
-+
-+/* Shared registers */
-+#define QCOM_PWM_TOPCTL0			0x0
-+
-+#define QCOM_PWM_FRAME_STRIDE			0x1000
-+
-+/* Offsets within each frame */
-+#define QCOM_PWM_CTL0				0x0
-+#define QCOM_PWM_CTL0_POLARITY			BIT(0)
-+#define QCOM_PWM_CTL0_ROLLOVER_CNT		BIT(4)
-+#define QCOM_PWM_CTL1				0x4
-+#define QCOM_PWM_CTL2				0x8
-+#define QCOM_PWM_CYC_CFG			0xc
-+#define QCOM_PWM_UPDATE				0x10
-+#define QCOM_PWM_UPDATE_FRAME_UPDATE		BIT(0)
-+
-+/* All per-frame 16-bit value fields (CYC_CFG, CTL1, CTL2). */
-+#define QCOM_PWM_VAL_MASK			GENMASK(15, 0)
-+
-+#define QCOM_PWM_NUM_FRAMES			10
-+
-+/*
-+ * struct qcom_pwm_frames - Information regarding per PWM frame
-+ * @cycles: period (in core clock cycles) last programmed, valid if @freq_set.
-+ * @is_enabled: whether the output is enabled, in which case the clocks are
-+ *	held by this frame.
-+ * @freq_set: whether the period has been programmed since the frame was
-+ *	requested. It cannot be changed afterwards.
-+ */
-+struct qcom_pwm_frames {
-+	u32 cycles;
-+	bool is_enabled;
-+	bool freq_set;
-+};
-+
-+/*
-+ * struct qcom_pwm_chip - Information regarding per PWM block
-+ * @regmap: regmap covering the shared control and all PWM frames.
-+ * @frames: structure for all frames of each PWM block.
-+ * @ahb: AHB clock providing access to the PDM block.
-+ * @core: shared clock providing the PWM frame rate.
-+ */
-+struct qcom_pwm_chip {
-+	struct regmap *regmap;
-+	struct qcom_pwm_frames *frames;
-+	struct clk *ahb;
-+	struct clk *core;
-+};
-+
-+/*
-+ * struct qcom_pwm_waveform - hardware representation of a waveform
-+ * @cycles: period in core clock cycles, in [2, 65536]. 0 means disabled.
-+ * @duty_cycles: value for QCOM_PWM_CTL1, in [0, @cycles - 1]. With normal
-+ *	polarity this is the high time, with inversed polarity the low time.
-+ * @inversed: value for the polarity bit.
-+ */
-+struct qcom_pwm_waveform {
-+	u32 cycles;
-+	u32 duty_cycles;
-+	bool inversed;
-+};
-+
-+static inline struct qcom_pwm_chip *qcom_pwm_from_chip(struct pwm_chip *chip)
-+{
-+	return pwmchip_get_drvdata(chip);
-+}
-+
-+static unsigned int qcom_pwm_frame_offset(unsigned int channel)
-+{
-+	/* Frame 0 follows the shared control block. */
-+	return (channel + 1) * QCOM_PWM_FRAME_STRIDE;
-+}
-+
-+static int qcom_pwm_clks_enable(struct qcom_pwm_chip *qpwm)
-+{
-+	int ret;
-+
-+	ret = clk_prepare_enable(qpwm->ahb);
-+	if (ret)
-+		return ret;
-+
-+	ret = clk_prepare_enable(qpwm->core);
-+	if (ret)
-+		clk_disable_unprepare(qpwm->ahb);
-+
-+	return ret;
-+}
-+
-+static void qcom_pwm_clks_disable(struct qcom_pwm_chip *qpwm)
-+{
-+	clk_disable_unprepare(qpwm->core);
-+	clk_disable_unprepare(qpwm->ahb);
-+}
-+
-+static u64 qcom_pwm_cycles_to_ns(u32 cycles, unsigned long rate)
-+{
-+	return DIV_ROUND_UP_ULL((u64)cycles * NSEC_PER_SEC, rate);
-+}
-+
-+static void qcom_pwm_hw_to_wf(const struct qcom_pwm_waveform *wfhw,
-+			      unsigned long rate, struct pwm_waveform *wf)
-+{
-+	u64 period, duty;
-+
-+	if (!wfhw->cycles) {
-+		*wf = (struct pwm_waveform){ };
-+		return;
-+	}
-+
-+	period = qcom_pwm_cycles_to_ns(wfhw->cycles, rate);
-+	duty = qcom_pwm_cycles_to_ns(wfhw->duty_cycles, rate);
-+
-+	wf->period_length_ns = period;
-+	if (wfhw->inversed) {
-+		wf->duty_length_ns = period - duty;
-+		wf->duty_offset_ns = duty;
-+	} else {
-+		wf->duty_length_ns = duty;
-+		wf->duty_offset_ns = 0;
-+	}
-+}
-+
-+static int qcom_pwm_round_waveform_tohw(struct pwm_chip *chip,
-+					struct pwm_device *pwm,
-+					const struct pwm_waveform *wf,
-+					void *_wfhw)
-+{
-+	struct qcom_pwm_chip *qpwm = qcom_pwm_from_chip(chip);
-+	struct qcom_pwm_waveform *wfhw = _wfhw;
-+	struct pwm_waveform wf_rounded;
-+	unsigned long rate;
-+	u64 cycles, duty;
-+	int ret = 0;
-+
-+	if (!wf->period_length_ns) {
-+		*wfhw = (struct qcom_pwm_waveform){ };
-+		return 0;
-+	}
-+
-+	rate = clk_get_rate(qpwm->core);
-+	if (!rate)
-+		return -EINVAL;
-+
-+	/*
-+	 * Number of core clock cycles in one period, rounded down. QCOM_PWM_CYC_CFG
-+	 * holds (cycles - 1) in 16 bits, so cycles is limited to [2, 65536].
-+	 */
-+	cycles = mul_u64_u64_div_u64(wf->period_length_ns, rate, NSEC_PER_SEC);
-+	cycles = min_t(u64, cycles, QCOM_PWM_VAL_MASK + 1);
-+	if (cycles < 2) {
-+		/* Period too short, use the shortest possible one. */
-+		cycles = 2;
-+		ret = 1;
-+	}
-+
-+	wfhw->cycles = cycles;
-+
-+	/*
-+	 * The hardware only knows the polarity bit, a duty cycle that starts
-+	 * after an offset is only representable if it extends to the end of the
-+	 * period (inversed polarity). Other offsets are rounded down to 0.
-+	 */
-+	if (wf->duty_offset_ns &&
-+	    wf->duty_length_ns + wf->duty_offset_ns >= wf->period_length_ns) {
-+		wfhw->inversed = true;
-+		duty = wf->duty_offset_ns;
-+	} else {
-+		wfhw->inversed = false;
-+		duty = wf->duty_length_ns;
-+	}
-+
-+	/*
-+	 * QCOM_PWM_CTL1 has to be smaller than the period, so a duty cycle of 100%
-+	 * (or 0% with inversed polarity) is limited to cycles - 1.
-+	 */
-+	duty = mul_u64_u64_div_u64(duty, rate, NSEC_PER_SEC);
-+	wfhw->duty_cycles = min_t(u64, duty, cycles - 1);
-+
-+	/* Report if anything was rounded up or can't be represented. */
-+	qcom_pwm_hw_to_wf(wfhw, rate, &wf_rounded);
-+	if (wf_rounded.period_length_ns > wf->period_length_ns ||
-+	    wf_rounded.duty_length_ns > wf->duty_length_ns ||
-+	    wf_rounded.duty_offset_ns > wf->duty_offset_ns)
-+		ret = 1;
-+
-+	return ret;
-+}
-+
-+static int qcom_pwm_round_waveform_fromhw(struct pwm_chip *chip,
-+					  struct pwm_device *pwm,
-+					  const void *wfhw, struct pwm_waveform *wf)
-+{
-+	struct qcom_pwm_chip *qpwm = qcom_pwm_from_chip(chip);
-+	unsigned long rate = clk_get_rate(qpwm->core);
-+
-+	if (!rate)
-+		return -EINVAL;
-+
-+	qcom_pwm_hw_to_wf(wfhw, rate, wf);
-+
-+	return 0;
-+}
-+
-+static int qcom_pwm_read_waveform(struct pwm_chip *chip,
-+				  struct pwm_device *pwm, void *_wfhw)
-+{
-+	struct qcom_pwm_chip *qpwm = qcom_pwm_from_chip(chip);
-+	struct qcom_pwm_frames *frame = &qpwm->frames[pwm->hwpwm];
-+	unsigned int offset = qcom_pwm_frame_offset(pwm->hwpwm);
-+	struct qcom_pwm_waveform *wfhw = _wfhw;
-+	u32 ctl0, ctl1, cyc_cfg;
-+	int ret;
-+
-+	/* The clocks are only held, and the registers accessible, if enabled. */
-+	if (!frame->is_enabled) {
-+		*wfhw = (struct qcom_pwm_waveform){ };
-+		return 0;
-+	}
-+
-+	ret = regmap_read(qpwm->regmap, offset + QCOM_PWM_CTL0, &ctl0);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(qpwm->regmap, offset + QCOM_PWM_CTL1, &ctl1);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_read(qpwm->regmap, offset + QCOM_PWM_CYC_CFG, &cyc_cfg);
-+	if (ret)
-+		return ret;
-+
-+	wfhw->cycles = (cyc_cfg & QCOM_PWM_VAL_MASK) + 1;
-+	wfhw->duty_cycles = min(ctl1 & QCOM_PWM_VAL_MASK, wfhw->cycles - 1);
-+	wfhw->inversed = ctl0 & QCOM_PWM_CTL0_POLARITY;
-+
-+	return 0;
-+}
-+
-+static int qcom_pwm_frame_config(struct qcom_pwm_chip *qpwm, unsigned int channel,
-+				 const struct qcom_pwm_waveform *wfhw)
-+{
-+	struct qcom_pwm_frames *frame = &qpwm->frames[channel];
-+	unsigned int offset = qcom_pwm_frame_offset(channel);
-+	struct regmap *regmap = qpwm->regmap;
-+	int ret;
-+
-+	if (!frame->freq_set) {
-+		ret = regmap_update_bits(regmap, offset + QCOM_PWM_CYC_CFG,
-+					 QCOM_PWM_VAL_MASK, wfhw->cycles - 1);
-+		if (ret)
-+			return ret;
-+
-+		frame->cycles = wfhw->cycles;
-+		frame->freq_set = true;
-+	}
-+
-+	ret = regmap_assign_bits(regmap, offset + QCOM_PWM_CTL0,
-+				 QCOM_PWM_CTL0_POLARITY, wfhw->inversed);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(regmap, offset + QCOM_PWM_CTL2, QCOM_PWM_VAL_MASK, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(regmap, offset + QCOM_PWM_CTL1,
-+				 QCOM_PWM_VAL_MASK, wfhw->duty_cycles);
-+	if (ret)
-+		return ret;
-+
-+	return regmap_set_bits(regmap, offset + QCOM_PWM_UPDATE,
-+			       QCOM_PWM_UPDATE_FRAME_UPDATE);
-+}
-+
-+static int qcom_pwm_frame_disable(struct qcom_pwm_chip *qpwm, unsigned int channel)
-+{
-+	struct qcom_pwm_frames *frame = &qpwm->frames[channel];
-+	int ret;
-+
-+	ret = regmap_clear_bits(qpwm->regmap, QCOM_PWM_TOPCTL0, BIT(channel));
-+	if (ret)
-+		return ret;
-+
-+	frame->is_enabled = false;
-+	qcom_pwm_clks_disable(qpwm);
-+
-+	return 0;
-+}
-+
-+static int qcom_pwm_write_waveform(struct pwm_chip *chip,
-+				   struct pwm_device *pwm, const void *_wfhw)
-+{
-+	struct qcom_pwm_chip *qpwm = qcom_pwm_from_chip(chip);
-+	struct qcom_pwm_frames *frame = &qpwm->frames[pwm->hwpwm];
-+	const struct qcom_pwm_waveform *wfhw = _wfhw;
-+	bool was_enabled = frame->is_enabled;
-+	int ret;
-+
-+	if (!wfhw->cycles) {
-+		if (was_enabled)
-+			return qcom_pwm_frame_disable(qpwm, pwm->hwpwm);
-+
-+		return 0;
-+	}
-+
-+	/* The period of a frame can only be programmed once. */
-+	if (frame->freq_set && wfhw->cycles != frame->cycles)
-+		return -EINVAL;
-+
-+	/* The clocks are held for as long as the output is enabled. */
-+	if (!was_enabled) {
-+		ret = qcom_pwm_clks_enable(qpwm);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	ret = qcom_pwm_frame_config(qpwm, pwm->hwpwm, wfhw);
-+	if (ret)
-+		goto err_clks;
-+
-+	if (!was_enabled) {
-+		ret = regmap_set_bits(qpwm->regmap, QCOM_PWM_TOPCTL0, BIT(pwm->hwpwm));
-+		if (ret)
-+			goto err_clks;
-+
-+		frame->is_enabled = true;
-+	}
-+
-+	return 0;
-+
-+err_clks:
-+	if (!was_enabled)
-+		qcom_pwm_clks_disable(qpwm);
-+
-+	return ret;
-+}
-+
-+/*
-+ * Reset the software state and the frame's own registers (the same
-+ * QCOM_PWM_CTL0/QCOM_PWM_CTL1/QCOM_PWM_CYC_CFG registers qcom_pwm_read_waveform()
-+ * reads back) to their power-on defaults, and disable an active PWM frame.
-+ */
-+static void qcom_pwm_free(struct pwm_chip *chip, struct pwm_device *pwm)
-+{
-+	struct qcom_pwm_chip *qpwm = qcom_pwm_from_chip(chip);
-+	struct qcom_pwm_frames *frame = &qpwm->frames[pwm->hwpwm];
-+	unsigned int offset = qcom_pwm_frame_offset(pwm->hwpwm);
-+	struct regmap *regmap = qpwm->regmap;
-+	int ret;
-+
-+	if (frame->is_enabled) {
-+		ret = qcom_pwm_frame_disable(qpwm, pwm->hwpwm);
-+		if (ret) {
-+			dev_err(pwmchip_parent(chip),
-+				"Failed to disable PWM on free\n");
-+			return;
-+		}
-+	}
-+
-+	ret = qcom_pwm_clks_enable(qpwm);
-+	if (ret) {
-+		dev_err(pwmchip_parent(chip),
-+			"Failed to enable clocks on free\n");
-+		return;
-+	}
-+
-+	ret = regmap_update_bits(regmap, offset + QCOM_PWM_CTL0,
-+				 QCOM_PWM_CTL0_POLARITY | QCOM_PWM_CTL0_ROLLOVER_CNT, 0);
-+	if (ret)
-+		goto out;
-+
-+	ret = regmap_update_bits(regmap, offset + QCOM_PWM_CTL1, QCOM_PWM_VAL_MASK, 0);
-+	if (ret)
-+		goto out;
-+
-+	ret = regmap_update_bits(regmap, offset + QCOM_PWM_CTL2, QCOM_PWM_VAL_MASK, 0);
-+	if (ret)
-+		goto out;
-+
-+	ret = regmap_update_bits(regmap, offset + QCOM_PWM_CYC_CFG, QCOM_PWM_VAL_MASK, 0);
-+	if (ret)
-+		goto out;
-+
-+	ret = regmap_update_bits(regmap, offset + QCOM_PWM_UPDATE,
-+				 QCOM_PWM_UPDATE_FRAME_UPDATE,
-+				 QCOM_PWM_UPDATE_FRAME_UPDATE);
-+	if (ret)
-+		goto out;
-+
-+	frame->freq_set = false;
-+	frame->cycles = 0;
-+out:
-+	qcom_pwm_clks_disable(qpwm);
-+
-+	if (ret)
-+		dev_err(pwmchip_parent(chip),
-+			"Failed to reset PWM registers on free\n");
-+}
-+
-+static const struct pwm_ops qcom_pwm_ops = {
-+	.free = qcom_pwm_free,
-+	.sizeof_wfhw = sizeof(struct qcom_pwm_waveform),
-+	.round_waveform_tohw = qcom_pwm_round_waveform_tohw,
-+	.round_waveform_fromhw = qcom_pwm_round_waveform_fromhw,
-+	.read_waveform = qcom_pwm_read_waveform,
-+	.write_waveform = qcom_pwm_write_waveform,
-+};
-+
-+static const struct regmap_config qcom_pwm_regmap_config = {
-+	.reg_bits = 32,
-+	.reg_stride = 4,
-+	.val_bits = 32,
-+	.fast_io = true,
-+};
-+
-+static int qcom_pwm_parse_dt(struct platform_device *pdev,
-+			     struct pwm_chip *chip,
-+			     struct qcom_pwm_chip *qpwm)
-+{
-+	struct device *dev = pwmchip_parent(chip);
-+	unsigned int last_reg = qcom_pwm_frame_offset(QCOM_PWM_NUM_FRAMES - 1) +
-+				QCOM_PWM_UPDATE;
-+	struct resource *res;
-+	void __iomem *base;
-+	int ret;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res || resource_size(res) < last_reg + sizeof(u32))
-+		return dev_err_probe(dev, -EINVAL, "Incomplete PWM register range\n");
-+
-+	base = devm_ioremap_resource(dev, res);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	qpwm->regmap = devm_regmap_init_mmio(dev, base, &qcom_pwm_regmap_config);
-+	if (IS_ERR(qpwm->regmap))
-+		return dev_err_probe(dev, PTR_ERR(qpwm->regmap),
-+				"Failed to initialise regmap\n");
-+
-+	qpwm->ahb = devm_clk_get(dev, "ahb");
-+	if (IS_ERR(qpwm->ahb))
-+		return dev_err_probe(dev, PTR_ERR(qpwm->ahb),
-+				"Failed to get ahb clock\n");
-+
-+	qpwm->core = devm_clk_get(dev, "core");
-+	if (IS_ERR(qpwm->core))
-+		return dev_err_probe(dev, PTR_ERR(qpwm->core),
-+				"Failed to get core clock\n");
-+
-+	qpwm->frames = devm_kzalloc_objs(dev, *qpwm->frames, QCOM_PWM_NUM_FRAMES);
-+	if (!qpwm->frames)
-+		return -ENOMEM;
-+
-+	/* The hardware requires all PWM outputs to be disabled at probe. */
-+	ret = qcom_pwm_clks_enable(qpwm);
-+	if (ret)
-+		return ret;
-+
-+	ret = regmap_update_bits(qpwm->regmap, QCOM_PWM_TOPCTL0,
-+				 GENMASK(QCOM_PWM_NUM_FRAMES - 1, 0), 0);
-+
-+	qcom_pwm_clks_disable(qpwm);
-+
-+	return ret;
-+}
-+
-+static const struct of_device_id qcom_pwm_of_match[] = {
-+	{ .compatible = "qcom,shikra-pwm" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, qcom_pwm_of_match);
-+
-+static int qcom_pwm_probe(struct platform_device *pdev)
-+{
-+	struct pwm_chip *chip;
-+	struct qcom_pwm_chip *qpwm;
-+	int rc;
-+
-+	chip = devm_pwmchip_alloc(&pdev->dev, QCOM_PWM_NUM_FRAMES, sizeof(*qpwm));
-+	if (IS_ERR(chip))
-+		return PTR_ERR(chip);
-+
-+	qpwm = qcom_pwm_from_chip(chip);
-+
-+	chip->ops = &qcom_pwm_ops;
-+
-+	rc = qcom_pwm_parse_dt(pdev, chip, qpwm);
-+	if (rc)
-+		return rc;
-+
-+	rc = devm_pwmchip_add(&pdev->dev, chip);
-+	if (rc)
-+		return rc;
-+
-+	return 0;
-+}
-+
-+static struct platform_driver qcom_pwm_driver = {
-+	.driver = {
-+		.name = "qcom-pwm",
-+		.of_match_table = qcom_pwm_of_match,
-+	},
-+	.probe = qcom_pwm_probe,
-+};
-+
-+module_platform_driver(qcom_pwm_driver);
-+
-+MODULE_DESCRIPTION("Qualcomm PWM driver");
-+MODULE_LICENSE("GPL");
++		pwm: pwm@4700000 {
++			compatible = "qcom,shikra-pwm";
++			reg = <0x0 0x04700000 0x0 0xa01c>;
++			clocks = <&gcc GCC_PDM_AHB_CLK>, <&gcc GCC_PWM0_XO512_CLK>;
++			clock-names = "ahb", "core";
++			assigned-clocks = <&gcc GCC_PWM0_XO512_CLK>;
++			assigned-clock-rates = <9600000>;
++			#pwm-cells = <3>;
++
++			status = "disabled";
++		};
++
+ 		sdhc_1: mmc@4744000 {
+ 			compatible = "qcom,shikra-sdhci", "qcom,sdhci-msm-v5";
+ 
 
 -- 
 2.34.1
