@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873766;
-	b=AAqftRJzX3h+an/u2NPLoc6XKMoW+eCn2mGi+OnOujZY7QXvgkUwOn6bDbC3CQ9Ajdqw
-	 H3IAjoy9W3JNvFkFLmnGHdftJca2JZxiL+uDNgLnFhUTVruCqA7caeB6E5BwE5vwJtykh
-	 0mZ7nIUGfuTqEbbrKaVFfFdbP/wLwui48xfbKCALl32/uiVnzwmcxPOP6wTyAEk8sAMXc
-	 4KIjqeR5oKizAp0V6eQkV9oc74lLSnBx3V1jPqI8NmCV6xme9Eubpm5p15z70gyMD/nYf
-	 kDVTmbPr1pr3tmk0vXIrBkvhw32bCzMttkCa0xceB6pFJmR+mSsh90V1w2JFATZkxog==
+	t=1797873829;
+	b=vJHDdBjD1YxTm/E1QeD+aOlCFRdTDtWur4m0pNJyw8WziDHOILcRjyMJjxNVZEhl0pZG
+	 38XhaGOup/lVpD95zEGM6epaH5T3I9G9KPvGZIcLoPKZqs7DISsLjKnp8FowAa1l41kjP
+	 LpQyKv+Uj1han1FzXzwA+F5CUJ/gB8dRwWOCClC3YTjJmRHdKzeJzVyTBvOyXYjM7Lz4A
+	 d41V6FfzgwUwRg1GIuHnmALjHgG1SsKjOCxvuAAAsjvB8N67YzLrY8MZ1IGiTE21DkdeX
+	 rLqkoek8aIJpI0VQJbbScOowSpY/O09PGWBAjA9qZYVTb1izncZDNs4aZbqRk+x8QvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873829;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
-	b=E3u/LIrowuC5SI+wAA+juGD79Q07eJrLdpDeCel1B4eJRlOKkroljbGQ+kyTXUmCrHEW
-	 /YwGcO8YJjSFE8GbJ8Y4qKn0zAFKgKiMJgA7YQgTNAn09+FhZrGgpVlrtKnTxcbUEaU57
-	 8xTgALR2ujr47G+G7eP3nD8wzb+Emoo4qbug4f0n4E/nZl6nLkYaJ56IwdsoWOML6i8NN
-	 bBgyTt/SOctXLgWF0XwynbwKLpJuT41eEKyIkp0krPNIG2LhyP5l6up+GtGiK9wV08NYM
-	 VpDVLtOqI9wf4GeWR2Hw1w7QTuBY681rFE+ld9ZNCSXqi4BIHAu6vj1JbfGY/N4Q8sw==
+	bh=LCUDARBbcA34YY9YVNnprMUiFxNJU3twhj9p9PeiX0k=;
+	b=bDsFv27znRfpyvZ+rWwh0eJsniuewUILl3+hWGDvI37isg/hN3v17If6VsyfAGw4Q4n8
+	 XjFh/CpuKZYZ3JsRiyUHIh5eyIKVuQQA7RISrBDaVHtVysmylGdIdv0lkRw6ZkGBXGe9L
+	 gCI1/wIymFjZKhA/+8ypfHzvk1LuQFXpqoz6FvK4w2gu58371ZlgVNOgj9Oh0AXKTzIaG
+	 zprKaV/6LzONzSB0z1vWHgdCs9ARTUycW5StPOER2w6oPtbpw9ExHM/IGi5BGgc+NQO5c
+	 Yap+A0GR8PpZ3NkFH0DrKcwynqD+xqyRsTnwe0nztJBbTNjH6PsQyVUssmZvUS/QITg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U3GhiSE/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ImmCsEz/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C2CD606F9FC;
-	Mon, 21 Dec 2026 17:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EAA60A2611;
+	Mon, 21 Dec 2026 17:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3GhiSE/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108DD1F000DD;
-	Mon, 21 Dec 2026 17:22:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImmCsEz/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41ED1F000DA;
+	Mon, 21 Dec 2026 17:23:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873766;
-	bh=/YP4GyYomsyUUU4F8ZDl5RUbk/BkpnkVaUgLJfd4FKY=;
+	s=k20260515; t=1797873828;
+	bh=LCUDARBbcA34YY9YVNnprMUiFxNJU3twhj9p9PeiX0k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U3GhiSE/q/ylev1M8IReiAsYW/QEKKtkiYLefuqMzpPEfdvfr4ZPNes2NQggcSZjT
-	 ghL6J9pDBmiOudE/eiIA8ZShufZQGQMAVU4Ld+GEdptApAKBZfG4WqqE8s2QS44C25
-	 WQV+uDYonhKvgHeXo0mkVrLYcb17ksepFZU3cywcJ/Ku/g3499dLFrpHG/CS3O6bxI
-	 D3RdTZEF+uoZdA0nIIKggrduzEK4wqdhjbMM09Z8o7KlkG/DlMlVuiAlNMwzMlF+ak
-	 Fwxy9x0MxuBoP8vU36dy8Issbykq86tTg2f9Srqjfvic4qsXVi9otrTT0Uqw9tc6gG
-	 kgq7uWx58em4w==
+	b=ImmCsEz/TWSXdPe4B4i2cMyYfreCk4wXDQ8hEEJZyGjmVL3FPtlBZJVDL07QwMHYW
+	 GUnFbXtEpZk/QZH/qeve68PV7gyI4uHDdOgQpMnbig2poLXRDikKX3ydEoEh2u7dfZ
+	 OBS/wIGd45oeF+V8ii45ZqfFUE1TkmTKZ7DRUaACY8lF+u4PJnEJEFZMC0GaO5elsW
+	 BiLdKwarwD1U9er/CN0K0VQ+YAbWhmoQ/gK+pGaELdUdi3JyLK9EoXkchyiSM1zZzx
+	 OZpNdnBXUxahuz+0/2M4F4xyhNaV0dfxHeEi5U7fZv0YMkud3JbJF90fNR6vjNuGUx
+	 Rja2d++zOSXpQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+Cc: Maulik Shah <maulik.shah@oss.qualcomm.com>,
+	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Yijie Yang <yijie.yang@oss.qualcomm.com>,
 	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	agross@kernel.org,
-	mathieu.poirier@linaro.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-remoteproc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] remoteproc: qcom_q6v5_pas: add per-PD proxy performance states for Hawi CDSP
-Date: Mon, 21 Dec 2026 11:53:46 -0500
-Message-ID: <20261221171316.1184659-311-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soc: qcom: rpmh-rsc: Update CMD_MSGID_LEN to 4 bytes for read request
+Date: Mon, 21 Dec 2026 11:54:19 -0500
+Message-ID: <20261221171316.1184659-344-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,416 +73,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Maulik Shah <maulik.shah@oss.qualcomm.com>
 
-[ Upstream commit 2eb7702db31d4b468bbb9380dddf1dd3443cac6b ]
+[ Upstream commit 7990c024226030b7ecf424f8ed8bd0f1aca22e17 ]
 
-The proxy power domain enable path requests INT_MAX performance
-state for every proxy PD. On Hawi, the NSP proxy power domain's
-RPMH power domain has no OPP at INT_MAX, while CX and MXC accept
-INT_MAX, mapping to their maximum supported level.
+Newer SoC like hawi with RSC version v4.5 support 4 byte message read
+request instead of default 8 byte on older SoCs. The write request
+continues to be 8 bytes.
 
-Introduce a proxy_pd_performance_states array in qcom_pas_data
-to allow per-PD RPMH levels to be declared explicitly. Platforms
-that omit this field retain the existing INT_MAX behaviour.
+The CMD_MSGID_LEN field is [3:0] bits. Describe the length bits as a
+GENMASK() and use FIELD_PREP() when programming 4-byte or 8-byte message
+length.
 
-Add Hawi CDSP remoteproc support with the following proxy PD
-performance states:
-
-  CX:  RPMH_REGULATOR_LEVEL_TURBO
-  MXC: RPMH_REGULATOR_LEVEL_TURBO
-  NSP: RPMH_REGULATOR_LEVEL_NOM
-
+Tested-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com> #Hawi
+Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Tested-by: Yijie Yang <yijie.yang@oss.qualcomm.com>
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20260914084312.3812408-3-mukesh.ojha@oss.qualcomm.com
+Link: https://patch.msgid.link/20261007-rsc_read-v3-1-7501c014fb37@oss.qualcomm.com
 Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `2eb7702db31d` to the checked-out **Linux v7.3.6** tree. This
-tree already advertises Hawi CDSP support through an SM8550 device-tree
-fallback. That fallback votes for the maximum performance state on the
-NSP power domain. During bring-up, the author found that updated Hawi
-firmware no longer supported the turbo NSP level. The patch corrects the
-vote for device trees that `v7.3.6` already accepts, and the driver
-patch applies cleanly. [Local binding](/home/sasha/linux-cve/Documentati
-on/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml:43) · [Author’s
-firmware
-report](https://lore.kernel.org/r/20260907110432.tgsesr4b5ylki7gq@hu-
-mojha-hyd.qualcomm.com)
+This commit should be backported to the checked-out 7.3.6 tree. Hawi is
+already supported here, and RPMH reads on its RSC v4.5 controller are
+programmed with the wrong message length. The hardware tester reported
+that the SoC does not boot without this change. Older RSC versions and
+all writes keep the existing 8-byte length.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `remoteproc: qcom_q6v5_pas`, action `add`.
-  The stated intent is to give Hawi CDSP individual proxy power-domain
-  votes during firmware startup.
-- **1.2 Record:** The complete trailers are `Reviewed-by: Abel Vesa
-  <abel.vesa@oss.qualcomm.com>`, `Tested-by: Yijie Yang
-  <yijie.yang@oss.qualcomm.com>`, `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Link:` to the submission below, and
-  `Signed-off-by: Bjorn Andersson <andersson@kernel.org>`. There are no
-  `Fixes`, `Reported-by`, `Acked-by`, or `Cc` trailers. [Original submis
-  sion](https://lore.kernel.org/r/20260914084312.3812408-3-
-  mukesh.ojha@oss.qualcomm.com)
-- **1.3 Record:** The message says CX and MXC accept the maximum vote,
-  while Hawi NSP requires a lower level. It specifies `TURBO`, `TURBO`,
-  and `NOM`, respectively. It supplies no kernel version, crash trace,
-  or exact error code.
-- **1.4 Record:** The `add` subject understates the fix. The existing
-  binding explicitly promises SM8550 compatibility, and the maintainer
-  identified that promise as broken during review. [Maintainer’s
-  review](https://lore.kernel.org/r/apWhseqV8vdufajf@baldur)
+**Step 1.1.** Record: [soc: qcom: rpmh-rsc] [Update] [program a 4-byte
+`CMD_MSGID_LEN` for read requests on RSC v4.5 and newer, while writes
+and older controllers stay at 8 bytes].
 
-### Phase 2 — Diff
+**Step 1.2.** Record:
+- Tested-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com> on Hawi
+- Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
+- Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+- Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+- Link: https://patch.msgid.link/20261007-rsc_read-v3-1-
+  7501c014fb37@oss.qualcomm.com
+- Signed-off-by: Bjorn Andersson <andersson@kernel.org> (Qualcomm
+  maintainer)
+- No Fixes:, Reported-by:, or Cc: stable tag. That absence is expected
+  for this review.
+- The pipeline trailer on the local object was ignored.
 
-- **2.1 Record:** One file, `drivers/remoteproc/qcom_q6v5_pas.c`,
-  changes by **+48/−1**. The two modified functions are
-  `qcom_pas_pds_enable()` and `qcom_pas_probe()`.
-- **2.2 Record:** The eight hunks add the RPMh level header, add a state
-  pointer and count to the platform descriptor, add the pointer to
-  runtime data, select the vote in the enable loop, copy the pointer at
-  probe, reject a count mismatch through the existing detach path,
-  define the Hawi descriptor, and register its OF match.
-- **2.3 Record:** This is a hardware-specific power-vote correction. A
-  field-by-field comparison with the local SM8550 CDSP descriptor found
-  that the Hawi descriptor differs only in its state array and count.
-  Firmware names, PAS IDs, domain names and order, and boot settings all
-  match. [Local SM8550 descriptor](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:1586)
-- **2.4 Record:** The three entries match the three attached domains in
-  order. Probe checks the count before registering the remote processor.
-  Other descriptors take the existing `INT_MAX` path. The patch retains
-  the existing handling of the performance setter’s return value and the
-  runtime-PM unwind. Regression risk is low. [Upstream diff](https://git
-  .kernel.org/linus/2eb7702db31d4b468bbb9380dddf1dd3443cac6b)
+**Step 1.3.** Record: RSC v4.5, used by Hawi, expects a 4-byte read
+message. The driver always programmed 8 bytes, which is correct for
+older SoCs and for writes. `CMD_MSGID_LEN` is bits [3:0]; the patch
+turns that into a `GENMASK()` and uses `FIELD_PREP()` for 4 or 8. The v3
+note says patch 2 of the earlier series was dropped and this change is
+unchanged and standalone. Mukesh Ojha replied on the v3 thread: without
+this patch, Hawi does not boot.
 
-### Phase 3 — Git history
+**Step 1.4.** Record: This is a hardware protocol fix, not a disguised
+cleanup. The `GENMASK()`/`FIELD_PREP()` change is how the length field
+is written correctly.
 
-- **3.1 Record:** Blame attributes the `INT_MAX` vote to `17ee2fb4e856`,
-  first present in v5.6. The Hawi-specific exposure began with
-  `a9697e35887e`, first present in v7.2, which documented the SM8550
-  fallback. Both are ancestors of local `HEAD`. The date of the firmware
-  change is unverified.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of
-  `a9697e35887e` independently confirmed the original compatibility
-  assumption. [Original Hawi binding
-  commit](https://git.kernel.org/linus/a9697e35887e)
-- **3.3 Record:** Recent local driver history includes Nord and Eliza
-  support, a handover IRQ correction, and `qcom_pas_stop()` error
-  handling. The candidate is patch 2 of a two-patch series. Its
-  companion, `bdcb3b5116c3`, corrects the binding.
-- **3.4 Record:** Mukesh Ojha is a recurring PAS contributor. Local
-  history includes his PAS context placement, memory mapping, and DTB
-  metadata fixes. `MAINTAINERS` lists Bjorn Andersson and Mathieu
-  Poirier for remoteproc. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:23081)
-- **3.5 Record:** The local tree provides both RPMh level constants, the
-  attachment helper, and the probe unwind label. The driver change works
-  independently for an existing Hawi-first, SM8550-second device tree.
-  The companion schema change also describes how Maili should select
-  Hawi data.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1.** Record: `drivers/soc/qcom/rpmh-rsc.c` only. About +11/−3.
+Functions touched: the `CMD_MSGID_LEN` macro and `__tcs_buffer_write()`.
+Single-file surgical change. `CMD_MSGID_LEN` is not used anywhere else.
 
-- **4.1 Record:** `b4 dig` matched v5 patch 2/2 by exact patch ID. `b4
-  dig -a` surfaced v2, v4, and v5. The cover letter links v1 and v3 as
-  well. Review added count validation, dropped a separate error-
-  propagation change, and replaced a warning with `dev_err`. Bjorn
-  acknowledged applying v5 upstream. I found no outstanding objection or
-  stable nomination in that thread. [Series
-  history](https://lists.openwall.net/linux-kernel/2026/09/14/935)
-- **4.2 Record:** `b4 dig -w` confirmed both remoteproc maintainers, DT
-  reviewers, and the remoteproc, ARM MSM, devicetree, and kernel lists
-  received the patch. Abel Vesa reviewed the driver change. Yijie Yang
-  supplied the test tag.
-- **4.3 Record:** Ojha reported the firmware change and warned that
-  running an older OS with newer firmware or DT could result in a crash.
-  Yang independently confirmed the same issue and fix on Maili. The
-  reports establish a hardware compatibility problem. The precise crash
-  outcome and affected-device count remain unverified. [Author’s crash d
-  iscussion](https://lore.kernel.org/r/20260831191621.ogqnsmvzv3o5mlbq@h
-  u-mojha-hyd.qualcomm.com) · [Tester’s report](https://lore.kernel.org/
-  r/ff7a5250-d026-45ba-866b-f92302e3c87d@oss.qualcomm.com)
-- **4.4 Record:** Patch 1/2 makes Hawi standalone in the schema and
-  changes Maili’s fallback to Hawi. An old **Hawi → SM8550** device tree
-  benefits from the driver patch alone because its first compatible now
-  matches. An old **Maili → SM8550** device tree still selects SM8550.
-  Maili needs a device tree that names Hawi as its fallback. [Companion
-  binding patch](https://lore.kernel.org/r/20260914084312.3812408-2-
-  mukesh.ojha@oss.qualcomm.com)
-- **4.5 Record:** Direct lore stable-list searches returned HTTP 403.
-  The stable-list mirror returned no matches for `"Hawi CDSP"`. No
-  stable-specific endorsement or objection was verified.
+**Step 2.2.** Record:
+- Before: `#define CMD_MSGID_LEN 8`, then `cmd_msgid = 8`, then OR in
+  response-required and write bits. Every command, read or write, got
+  length 8 in bits [3:0].
+- After: `cmd_msgid` starts at 0 or `CMD_MSGID_RESP_REQ`. Reads on
+  `major > 4` or `(major == 4 && minor >= 5)` get `FIELD_PREP(GENMASK(3,
+  0), 4)`. Every other command gets `FIELD_PREP(..., 8)`. Writes still
+  set `CMD_MSGID_WRITE`.
+- `FIELD_PREP(GENMASK(3, 0), 8)` is 8. `CMD_MSGID_RESP_REQ` is bit 8 and
+  `CMD_MSGID_WRITE` is bit 16, so they do not overlap the length field.
+  Older controllers and all writes keep the previous msgid bits.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: Hardware protocol / quirk. The length field was a
+hardcoded value. On RSC v4.5+ reads it must be 4. The fix selects that
+length from the version already read in `rpmh_rsc_probe()`.
 
-- **5.1 Record:** `qcom_pas_probe()` selects the descriptor and
-  validates the counts. `qcom_pas_pds_enable()` consumes the per-domain
-  values.
-- **5.2 Record:** The platform driver registers `qcom_pas_probe()` as
-  its probe callback. The sole caller of `qcom_pas_pds_enable()` is
-  `qcom_pas_start()`, registered as `.start` in both PAS operations
-  tables. [Driver registration](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:1915) · [Start
-  path](/home/sasha/linux-cve/drivers/remoteproc/qcom_q6v5_pas.c:280)
-- **5.3 Record:** Probe obtains OF match data, attaches domains by name
-  in descriptor order, and calls `rproc_add()`. The enable helper sets
-  each performance state before `pm_runtime_get_sync()`. The local RPMh
-  provider caps above-range requests at its highest corner. Static code
-  therefore does **not** establish a particular `-EINVAL` or other errno
-  for Hawi. [Domain attachment](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:657) · [RPMh
-  provider](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:1042)
-- **5.4 Record:** Automatic boot and the writable remoteproc `state`
-  attribute reach `rproc_boot()` → `rproc_fw_boot()` → `rproc_start()` →
-  `qcom_pas_start()` → domain voting. The fallback descriptor enables
-  automatic boot. The sysfs attribute defaults to `0644`; triggering the
-  boot-time path requires no userspace write. [Remoteproc
-  core](/home/sasha/linux-cve/drivers/remoteproc/remoteproc_core.c:1672)
-  · [Sysfs start path](/home/sasha/linux-
-  cve/drivers/remoteproc/remoteproc_sysfs.c:196)
-- **5.5 Record:** The Q6V5 ADSP, Q6V5 MSS, and WCNSS drivers also use
-  `INT_MAX` votes. The reports concern Hawi/Maili CDSP and provide no
-  basis for changing those sibling drivers.
+**Step 2.4.** Record: Obviously correct for the stated hardware rule,
+and limited to one field in one function. Regression risk on existing
+SoCs is low because non-v4.5 traffic still encodes length 8. The version
+check treats every future major version above 4 the same way; that
+matches the author's description of the new format.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The local binding names Hawi first and SM8550 second.
-  The driver matches SM8550 and votes `INT_MAX` for CX, MXC, and NSP.
-  The local RPMh provider defines all three Hawi domains. No checked-in
-  Qualcomm arm64 DTS names Hawi CDSP, so reachability depends on the
-  device tree supplied to the kernel. [Existing vote](/home/sasha/linux-
-  cve/drivers/remoteproc/qcom_q6v5_pas.c:170) · [Hawi power
-  domains](/home/sasha/linux-cve/drivers/pmdomain/qcom/rpmhpd.c:685)
-- **6.2 Record:** `git apply --check --verbose` passed for the exact
-  driver patch, with only two-line offsets. The companion YAML patch
-  failed its first context hunk because the local enum contains an
-  additional `qcom,sdx75-mpss-pas` entry. A companion backport needs a
-  context adjustment.
-- **6.3 Record:** Inspection of the local match table, enable loop, and
-  path-limited history found no equivalent correction. OF matching gives
-  an earlier compatible string a higher score, confirming that an
-  existing Hawi-first DT selects the new descriptor after backport. [OF
-  match scoring](/home/sasha/linux-cve/drivers/of/base.c:355)
+**Step 3.1.** Record: In tag `v7.3.6`, `__tcs_buffer_write()` still does
+`u32 cmd_msgid = CMD_MSGID_LEN` with `#define CMD_MSGID_LEN 8`. Read
+support and the version registers are already there. `drv->ver.major`
+and `drv->ver.minor` are filled from `RSC_DRV_ID` in probe. Minor-
+version support came from `88704a0cd7190` (2023). RSC v4 register
+support came from `84684c57c9cd4` (2025). Both are ancestors of
+`v7.3.6`.
 
-### Phase 7 — Subsystem
+**Step 3.2.** Record: No Fixes: tag. The behavior dates from the
+original length constant; it became wrong for Hawi once RSC v4.5 reads
+were exercised. Read support itself is `edbafe65eef2b` (7 Aug 2026, “Add
+support to read back resource settings”), which is an ancestor of
+`v7.3.6`.
 
-- **7.1 Record:** **PERIPHERAL**, Qualcomm CDSP startup in the
-  remoteproc PAS driver. `CONFIG_QCOM_Q6V5_PAS` depends on OF and
-  `ARCH_QCOM`; the local arm64 defconfig builds it as a module.
-  [Kconfig](/home/sasha/linux-cve/drivers/remoteproc/Kconfig:228) ·
-  [arm64 defconfig](/home/sasha/linux-
-  cve/arch/arm64/configs/defconfig:1629)
-- **7.2 Record:** The local subsystem is active. Its last 20 commits
-  include core recovery work and fixes across the Qualcomm, i.MX, and
-  Xilinx drivers.
+**Step 3.3.** Record: Recent rpmh-rsc history in this tree includes the
+read-support commit, RSC v3/v4 work, and PM-notifier devres conversion.
+None of those is a prerequisite missing from this tree. v3 of the series
+dropped the companion “Skip read requests on unsupported platforms”
+patch and a cover letter. That second patch is not in this tree and is
+not required for this change.
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Maulik Shah wrote both the read API and this
+length fix. Konrad Dybcio and Abel Vesa reviewed it. Bjorn Andersson
+applied it.
 
-- **8.1 Record:** The direct beneficiaries are Hawi CDSP systems
-  supplying the Hawi compatible and running affected firmware. Maili
-  coverage depends on its DT fallback as described in step 4.4.
-- **8.2 Record:** The trigger is CDSP startup with the affected firmware
-  and the old maximum NSP vote. The path runs during normal automatic
-  boot. Device prevalence and failure frequency were not reported.
-- **8.3 Record:** **HIGH for the affected device.** An incompatible vote
-  is issued during firmware startup, and the author identified a
-  possible crash. A host kernel panic, data loss, and a security impact
-  are unverified and carry no weight in this verdict.
-- **8.4 Record:** Benefit is high for the affected systems and
-  regression risk is low. The strongest evidence is the descriptor
-  comparison: every pre-existing SM8550 field is reproduced, and only
-  the newly matched Hawi descriptor supplies different votes.
+**Step 3.5.** Record: The patch uses `msg->is_read`, `drv->ver.major`,
+`drv->ver.minor`, and `linux/bitfield.h`. All of those exist in
+`v7.3.6`. It applies on its own. Upstream object
+`7990c024226030b7ecf424f8ed8bd0f1aca22e17` is not an ancestor of
+`v7.3.6` or of `HEAD`.
 
-### Phase 9 — Stable rules and synthesis
+## Phase 4: Mailing list
 
-- **9.1 Record:** In favor are the existing compatibility promise, the
-  firmware bring-up finding, independent tester confirmation, and a
-  clean driver-patch application. The limitations are platform-specific
-  reach, absence of an in-tree board DTS, and the need for a corrected
-  fallback to cover Maili. No local hardware run or local build was
-  performed.
-- **9.2 Record:**
+**Step 4.1.** Record: `b4 dig` matched upstream `7990c0242260` to https:
+//patch.msgid.link/20261007-rsc_read-v3-1-7501c014fb37@oss.qualcomm.com.
+Evolution: v1 → v2 (length expressed with `FIELD_PREP()`) → v3 (patch 2
+dropped, patch 1 unchanged). v3 is what was applied. No NAKs. Konrad and
+Abel sent Reviewed-by. Bjorn applied it as `[1/1]`. Mukesh Ojha, who
+tested it on Hawi, wrote that without this patch Hawi does not boot.
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Domain order and array length
-  agree. Independent `Tested-by` and Maili confirmation. |
-  | Fixes a real user-affecting bug | PASS | The advertised fallback
-  requests a level the affected firmware cannot use. |
-  | Important issue | PASS | The incompatibility affects CDSP startup,
-  with a possible crash reported by the author. |
-  | Small and contained | PASS | One driver, +48/−1, 97 hunk-body lines
-  including context. |
-  | No new feature or public API | PASS | Corrects an existing supported
-  hardware combination through private driver data. |
-  | Applies to this checkout | PASS | Exact driver diff passed `git
-  apply --check` on `v7.3.6`. |
+**Step 4.2.** Record: Recipients included Bjorn Andersson, Konrad
+Dybcio, Dmitry Baryshkov, Kamal Wadhwa, Mark Brown, `linux-arm-msm`, and
+`linux-kernel`. The subsystem maintainer applied it.
 
-- **9.3 Record:** The applicable stable exception is a **hardware-
-  specific workaround**. The local stable rules explicitly include
-  hardware quirks. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
-- **9.4 Record:** The driver commit is independently worthwhile on this
-  checkout because it corrects existing Hawi DTs without requiring a DT
-  update.
+**Step 4.3.** Record: No separate bugzilla or syzbot report. The failure
+report is the on-hardware test: Hawi does not boot if reads use an
+8-byte msgid length.
 
-### Verification
+**Step 4.4.** Record: v2 also had “Skip read requests on unsupported
+platforms”. The author deferred it. This commit does not depend on it.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Verified repository root, Makefile version, `git describe`, commit
-message, author, and trailers. The initial sandbox launch failed because
-`/tmp` had exhausted its inodes. The read-only checks succeeded on
-retry. |
-| 2 | Inspected `git show`, `--numstat`, all eight hunks, and a field-
-by-field comparison of the local SM8550 and proposed Hawi descriptors.
-Confirmed +48/−1 and the six added initializer lines as the only
-descriptor difference. |
-| 3 | Ran narrow `git blame`, path-limited file and author histories,
-commit inspection, and release/`HEAD` ancestry checks. These identified
-the original vote, the Hawi fallback, the author’s prior work, and the
-two-patch series. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the v5 thread and earlier
-revision threads through lore mboxes and archive mirrors. Direct web
-fetches and some lore query URLs failed; the mboxes supplied the review
-evidence. The stable mirror search returned no match. |
-| 5 | Traced platform registration, OF scoring, probe, domain
-attachment, both PAS operations tables, remoteproc core, sysfs
-permissions, and RPMh vote handling. Searched sibling drivers for the
-same vote. |
-| 6 | Checked the local binding, driver, power-domain provider, and
-Qualcomm DTS directory. Ran separate dry-run applications for the driver
-and companion schema. The driver passed; the schema needs the context
-adjustment recorded above. |
-| 7 | Read `MAINTAINERS`, Kconfig, Kbuild, arm64 defconfig, and the
-latest 20 path-limited remoteproc commits. |
-| 8 | Cross-checked the trigger against automatic boot, the firmware
-report, and the tester’s reply. Exact hardware failure rate, crash
-outcome, and installed population remain unverified. |
-| 9 | Compared the verified findings with the checkout’s stable rules.
-Local compilation and hardware testing remain unverified; the testing
-evidence comes from the upstream review. |
+**Step 4.5.** Record: The thread asks for the fix so Hawi can boot.
+There is no discussion of a reason to keep it out of stable. It was
+submitted 7 Oct 2026 and applied 13 Oct 2026, after the 7.3 release
+branch, which is why `v7.3.6` (23 Nov 2026) does not contain it.
+
+## Phase 5: Code paths
+
+**Step 5.1.** Record: `__tcs_buffer_write()` is the only function
+changed.
+
+**Step 5.2.** Record: Callers in `rpmh-rsc.c` are `rpmh_rsc_send_data()`
+(active transfers, including reads) and `rpmh_rsc_write_ctrl_data()`
+(sleep/wake programming). `rpmh_rsc_send_data()` waits indefinitely for
+a free TCS. The TCS is released from the completion IRQ in
+`tcs_tx_done()`. A read that the hardware does not complete leaves that
+TCS allocated.
+
+**Step 5.3.** Record: The function writes `RSC_DRV_CMD_MSGID`,
+`CMD_ADDR`, and, for writes only, `CMD_DATA`, then updates `CMD_ENABLE`.
+
+**Step 5.4.** Record: `rpmh_read()` sets `is_read` and calls into
+`rpmh_rsc_send_data()`. Callers on the boot path in this tree:
+- `rpmh_regulator_determine_initial_mode()` from
+  `rpmh_regulator_probe()`, plus voltage and mode readback
+- `qcom_icc_bcm_get_bw()` from `qcom_icc_rpmh` probe, once per BCM
+
+Both are reachable on a normal Hawi boot. `rpmh_read()` waits up to 10
+seconds (`RPMH_TIMEOUT_MS`). If the completion IRQ never arrives, later
+active RPMH traffic can block forever in `wait_event_lock_irq()` inside
+`rpmh_rsc_send_data()`. That matches the reported boot failure. The
+hardware’s refusal of an 8-byte read is the tester’s report; the
+indefinite TCS wait is what the code does if completion never comes.
+
+**Step 5.5.** Record: `CMD_MSGID_LEN` has no other users. Sleep/wake
+writes go through the same function with `is_read` clear, so they stay
+at length 8.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is Linux 7.3.6 (`VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`; `git describe` is
+`v7.3.6-9106-gd1461b6bd0c5b`). The buggy assignment is in
+`v7.3.6:drivers/soc/qcom/rpmh-rsc.c`. Hawi is already in that tag
+(`qcom,hawi-rpmhpd` from `596ca99cf04f3`, plus clock, pinctrl,
+interconnect, LLCC, and other Hawi drivers). Regulator readback
+(`09d99ff7fc3c8`) is also in `v7.3.6`. The bug is in this tree; the fix
+is not in the `v7.3.6` tag.
+
+**Step 6.2.** Record: The `v7.3.6` function matches the patch context
+(`cmd_msgid = CMD_MSGID_LEN`, the same surrounding write of
+msgid/addr/data). It applies cleanly. `linux/bitfield.h` is a core
+header.
+
+**Step 6.3.** Record: No other fix for this length is in `v7.3.6`. `git
+log --grep='Skip read requests' -- drivers/soc/qcom/rpmh-rsc.c` is
+empty.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `drivers/soc/qcom/` RPMH RSC. Important, not core:
+every Qualcomm platform that uses RPMh for regulators, clocks, power
+domains, and interconnect. The behavior change is only Hawi / RSC v4.5+.
+
+**Step 7.2.** Record: The driver is mature (versioned register maps back
+to v2.7) and still actively updated for new SoCs. Hawi support landed in
+this series before 7.3.6; the read-length fix did not.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Platform-specific. Hawi, and any other RSC with
+major > 4 or major == 4 and minor >= 5. Other Qualcomm SoCs keep the
+8-byte encoding.
+
+**Step 8.2.** Record: Triggered on boot, when the regulator and
+interconnect drivers issue `rpmh_read()`. Not a userspace-triggered
+security bug. It happens on every boot of the affected hardware.
+
+**Step 8.3.** Record: Failure mode is failure to boot the SoC, as
+reported by the Hawi tester. Severity is critical for that platform. A
+malformed read that never completes holds a TCS, and
+`rpmh_rsc_send_data()` waits forever for a free one, so later RPMH votes
+(power, clocks, bandwidth) can stall.
+
+**Step 8.4.** Record: Benefit is high: Hawi is already enabled in this
+tree and does not boot correctly. Risk is very low: one file, the old
+length is preserved for every command that is not a v4.5+ read, and the
+change was tested on that hardware.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real boot failure on hardware this tree already
+supports; tested on Hawi; reviewed by Konrad Dybcio and Abel Vesa;
+applied by the Qualcomm maintainer; tiny and behavior-preserving for
+older RSC versions; all prerequisites (`is_read`,
+`ver.major`/`ver.minor`, read API, Hawi drivers) are in `v7.3.6`.
+Against: none that hold up. The deferred “skip reads” patch is a
+separate change, not a dependency. Unresolved: no public programming
+manual was checked; the length rule comes from the author and the Hawi
+test.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Hardware test on Hawi, two
+   reviewers, maintainer applied it. Old msgid bits are unchanged.
+2. Fixes a real bug that affects users? PASS. Hawi does not boot with
+   the 8-byte read length.
+3. Important issue? PASS. Boot failure on a supported SoC.
+4. Small and contained? PASS. One function, well under 100 lines.
+5. No new features or APIs? PASS. Corrects an existing register field.
+6. Can apply to this tree? PASS. `v7.3.6` context matches, and the
+   symbols the patch uses are already present.
+
+**Step 9.3.** Record: This is a hardware workaround for RSC v4.5+ read
+commands, in a driver that already exists here. It is also a functional
+boot fix, not a new driver or a new API.
+
+**Step 9.4.** The 7.3.6 tree has Hawi and the RPMH read path, and it
+still programs every read as 8 bytes. That is the bug this commit fixes,
+and the fix is small enough to take.
+
+Verification:
+- [Phase 1] Parsed the message: Tested-by on Hawi, Reviewed-by Konrad
+  Dybcio and Abel Vesa, Link to the v3 msgid, maintainer SOB. No Fixes:
+  or Cc: stable.
+- [Phase 2] Diff is only `drivers/soc/qcom/rpmh-rsc.c`: `CMD_MSGID_LEN`
+  becomes `GENMASK(3, 0)`; reads on RSC >= 4.5 use length 4; everything
+  else uses length 8. `FIELD_PREP` of 8 into bits [3:0] equals the old
+  constant. Grep shows no other `CMD_MSGID_LEN` users.
+- [Phase 3] `v7.3.6` still has `#define CMD_MSGID_LEN 8` and `cmd_msgid
+  = CMD_MSGID_LEN`. `ver.major`/`ver.minor` are set in probe.
+  `edbafe65eef2b`, `84684c57c9cd4`, and `88704a0cd7190` are ancestors of
+  `v7.3.6`. Upstream `7990c0242260` is not an ancestor of `v7.3.6` or
+  `HEAD`.
+- [Phase 4] `b4 dig -c 7990c0242260` found the v3 thread. v2→v3 dropped
+  the unrelated skip-read patch. Mukesh Ojha: without this, Hawi does
+  not boot. Konrad and Abel Reviewed-by. Bjorn applied it as 1/1. `b4
+  dig -w` shows Bjorn, Konrad, linux-arm-msm, and linux-kernel were on
+  the patch.
+- [Phase 5] `__tcs_buffer_write()` is called from `rpmh_rsc_send_data()`
+  and `rpmh_rsc_write_ctrl_data()`. `rpmh_read()` callers are the RPMH
+  regulator probe/readback path and `qcom_icc_bcm_get_bw()` during
+  interconnect probe. `rpmh_rsc_send_data()` waits indefinitely for a
+  free TCS; release happens only in `tcs_tx_done()`.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Makefile is 7.3.6. `git grep qcom,hawi v7.3.6` shows Hawi drivers,
+  including `rpmhpd.c`. `596ca99cf04f3` and `09d99ff7fc3c8` are
+  ancestors of `v7.3.6`. No earlier length fix in this file.
+- [Phase 8] Failure mode from the Hawi tester is failure to boot. The
+  kernel side of a non-completing read is a TCS held until the IRQ, then
+  an indefinite wait. Severity is critical for that platform and
+  unchanged for older ones.
+- UNVERIFIED: The RSC v4.5 programming manual was not read. The 4-byte
+  requirement and the boot failure rest on the author’s description and
+  the on-hardware test, not on a datasheet check.
 
 **YES**
 
- drivers/remoteproc/qcom_q6v5_pas.c | 49 +++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
+ drivers/soc/qcom/rpmh-rsc.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index a005546c265d0..879c465c4a7a5 100644
---- a/drivers/remoteproc/qcom_q6v5_pas.c
-+++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -28,6 +28,7 @@
- #include <linux/soc/qcom/mdt_loader.h>
- #include <linux/soc/qcom/smem.h>
- #include <linux/soc/qcom/smem_state.h>
-+#include <dt-bindings/power/qcom,rpmhpd.h>
+diff --git a/drivers/soc/qcom/rpmh-rsc.c b/drivers/soc/qcom/rpmh-rsc.c
+index f881af35ecfc5..1fb3a6d35eba7 100644
+--- a/drivers/soc/qcom/rpmh-rsc.c
++++ b/drivers/soc/qcom/rpmh-rsc.c
+@@ -7,6 +7,7 @@
+ #define pr_fmt(fmt) "%s " fmt, KBUILD_MODNAME
  
- #include "qcom_common.h"
- #include "qcom_pil_info.h"
-@@ -51,6 +52,8 @@ struct qcom_pas_data {
- 	bool decrypt_shutdown;
+ #include <linux/atomic.h>
++#include <linux/bitfield.h>
+ #include <linux/cpu_pm.h>
+ #include <linux/delay.h>
+ #include <linux/interrupt.h>
+@@ -86,7 +87,7 @@ enum {
+ #define TCS_AMC_MODE_TRIGGER		BIT(24)
  
- 	char **proxy_pd_names;
-+	const unsigned int *proxy_pd_performance_states;
-+	unsigned int num_proxy_pd_performance_states;
+ /* TCS CMD register bit mask */
+-#define CMD_MSGID_LEN			8
++#define CMD_MSGID_LEN			GENMASK(3, 0)
+ #define CMD_MSGID_RESP_REQ		BIT(8)
+ #define CMD_MSGID_WRITE			BIT(16)
+ #define CMD_STATUS_ISSUED		BIT(8)
+@@ -499,13 +500,20 @@ static void __tcs_buffer_write(struct rsc_drv *drv, int tcs_id, int cmd_id,
+ 			       const struct tcs_request *msg)
+ {
+ 	u32 msgid;
+-	u32 cmd_msgid = CMD_MSGID_LEN;
++	u32 cmd_msgid;
+ 	u32 cmd_enable = 0;
+ 	struct tcs_cmd *cmd;
+ 	int i, j;
  
- 	const char *load_state;
- 	const char *ssr_name;
-@@ -79,6 +82,7 @@ struct qcom_pas {
- 	struct regulator *px_supply;
- 
- 	struct device *proxy_pds[3];
-+	const unsigned int *proxy_pd_performance_states;
- 
- 	int proxy_pd_count;
- 
-@@ -167,7 +171,12 @@ static int qcom_pas_pds_enable(struct qcom_pas *pas, struct device **pds,
- 	int i;
- 
- 	for (i = 0; i < pd_count; i++) {
--		dev_pm_genpd_set_performance_state(pds[i], INT_MAX);
-+		unsigned int state = INT_MAX;
+ 	/* Convert all commands to RR when the request has wait_for_compl set */
+-	cmd_msgid |= msg->wait_for_compl ? CMD_MSGID_RESP_REQ : 0;
++	cmd_msgid = msg->wait_for_compl ? CMD_MSGID_RESP_REQ : 0;
 +
-+		if (pas->proxy_pd_performance_states)
-+			state = pas->proxy_pd_performance_states[i];
++	if (msg->is_read && (drv->ver.major > 4 ||
++			     (drv->ver.major == 4 && drv->ver.minor >= 5)))
++		cmd_msgid |= FIELD_PREP(CMD_MSGID_LEN, 4);
++	else
++		cmd_msgid |= FIELD_PREP(CMD_MSGID_LEN, 8);
 +
-+		dev_pm_genpd_set_performance_state(pds[i], state);
- 		ret = pm_runtime_get_sync(pds[i]);
- 		if (ret < 0) {
- 			pm_runtime_put_noidle(pds[i]);
-@@ -873,6 +882,7 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	pas->info_name = desc->sysmon_name;
- 	pas->smem_host_id = desc->smem_host_id;
- 	pas->decrypt_shutdown = desc->decrypt_shutdown;
-+	pas->proxy_pd_performance_states = desc->proxy_pd_performance_states;
- 	pas->region_assign_idx = desc->region_assign_idx;
- 	pas->region_assign_count = min_t(int, MAX_ASSIGN_COUNT, desc->region_assign_count);
- 	pas->region_assign_vmid = desc->region_assign_vmid;
-@@ -908,6 +918,15 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 		goto unassign_mem;
- 	pas->proxy_pd_count = ret;
+ 	if (!msg->is_read)
+ 		cmd_msgid |= CMD_MSGID_WRITE;
  
-+	if (desc->proxy_pd_performance_states &&
-+	    desc->num_proxy_pd_performance_states != pas->proxy_pd_count) {
-+		dev_err(&pdev->dev,
-+			"proxy_pd_performance_states count %u != pd count %d\n",
-+			desc->num_proxy_pd_performance_states, pas->proxy_pd_count);
-+		ret = -EINVAL;
-+		goto detach_proxy_pds;
-+	}
-+
- 	ret = qcom_q6v5_init(&pas->q6v5, pdev, rproc, desc->crash_reason_smem,
- 			     desc->load_state, qcom_pas_handover);
- 	if (ret)
-@@ -1798,6 +1817,33 @@ static const struct qcom_pas_data glymur_soccp_resource = {
- 	.needs_tzmem = true,
- };
- 
-+static const struct qcom_pas_data hawi_cdsp_resource = {
-+	.crash_reason_smem = 601,
-+	.firmware_name = "cdsp.mdt",
-+	.dtb_firmware_name = "cdsp_dtb.mdt",
-+	.pas_id = 18,
-+	.dtb_pas_id = 0x25,
-+	.minidump_id = 7,
-+	.auto_boot = true,
-+	.proxy_pd_names = (char*[]){
-+		"cx",
-+		"mxc",
-+		"nsp",
-+		NULL
-+	},
-+	.proxy_pd_performance_states = (const unsigned int[]){
-+		RPMH_REGULATOR_LEVEL_TURBO,
-+		RPMH_REGULATOR_LEVEL_TURBO,
-+		RPMH_REGULATOR_LEVEL_NOM,
-+	},
-+	.num_proxy_pd_performance_states = 3,
-+	.load_state = "cdsp",
-+	.ssr_name = "cdsp",
-+	.sysmon_name = "cdsp",
-+	.ssctl_id = 0x17,
-+	.smem_host_id = 5,
-+};
-+
- static const struct qcom_pas_data eliza_cdsp_resource = {
- 	.crash_reason_smem = 601,
- 	.firmware_name = "cdsp.mbn",
-@@ -1827,6 +1873,7 @@ static const struct of_device_id qcom_pas_of_match[] = {
- 	{ .compatible = "qcom,eliza-adsp-pas", .data = &sm8550_adsp_resource },
- 	{ .compatible = "qcom,eliza-cdsp-pas", .data = &eliza_cdsp_resource },
- 	{ .compatible = "qcom,glymur-soccp-pas", .data = &glymur_soccp_resource },
-+	{ .compatible = "qcom,hawi-cdsp-pas", .data = &hawi_cdsp_resource },
- 	{ .compatible = "qcom,kaanapali-soccp-pas", .data = &kaanapali_soccp_resource },
- 	{ .compatible = "qcom,milos-adsp-pas", .data = &sm8550_adsp_resource },
- 	{ .compatible = "qcom,milos-cdsp-pas", .data = &milos_cdsp_resource },
 -- 
 2.53.0
 
