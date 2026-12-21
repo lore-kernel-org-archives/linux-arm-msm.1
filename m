@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874340;
-	b=ElBf6Lw725Um9+OyxqnLBupoOkEPl2EE5dH6cOZGQDJ7A8HpX+TA6lWxyHK6ntPuxjRy
-	 c2wP4h4AI422mVz1U3ZpH+wWg0cGM0HAKdpJIrIbjw1X4zWUxEkENXRbPrrrl8ANIOtu4
-	 QEhLmMMkFYIdS/SLFHVBdSrxLanc0s1l1RRespPpVziPkgUYsge1+2F5XZXNit1Pr/CP3
-	 gBTobVuCZWFkXFjupfRl59Zjnvqio798qJPKoekGO7fzfZD/OM+mfdCSgg3RiYkYuGAVt
-	 to3brAyYiAHgFWkFVVmFNtmP10164WhLIFOxc3VrXVhEwt6fzIb+Lvjj6vn3JrCDIwQ==
+	t=1797874361;
+	b=bfrhts/UHo5ABAJBh3GyUf14b9If03Le8PKEhpz31clzTdZPPmJlBYT7onf0Jw7iwBG7
+	 UtSQ5XAWSnVNHotnnZc1XTKBWTWH7ibWlVLYx2RQVEHjpx3bsi45wfX2W9LeXZjwn4pNG
+	 dodf7et421PA7eM7QwXsey5EE0Sm18Hz+PANMRGJugDrN2ENVyUOG6rYWy5Yfb/u+/Tzq
+	 XJFe7S9asbaBH2OQ+k2fHv4WcaymVvq7lJa2F4u9WNXNfBK+5ns3f28hTanmO9Ew+oTJ4
+	 y21jNWmvxCLGnZsVoBCrR7cxRGRla2pvvU1B4TBZLxFS2JJDg+v69DtRwH4RIX3u12A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874361;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yAJosSX1MJFOkQzfy/+NVqSdl17SkjjzvIhIpU+2fX0=;
-	b=ejjWGoRj7TvMpBV5I7Tw4AP1Ocm1uRRdsiXrzJU5Dj/K/iP+O7Mfini2exzHjXHLxM2K
-	 fGnZfkGHhl/dic9+uqM4E2CoiIU3i5qwo4hgl8k3ybbVPwxlTiN8QykqEwdWv60VByFgD
-	 g8SqiadqV9hdDJsCr0EbX/4WLrGlmpQoEuzD9AOxnXLqeJ7agb4VWGeBfwiVebGnzlBW6
-	 72YaaIwLEsGFvCYBQOtY68S6kb7uik1zVj55CuUYtHnZHZXTuIJc7ZiBKngGDWAqmDEx9
-	 LzJQNw4GKdivA0CThAAweI6ipR5qhsnPuyoAQHjsJmYsWRuVsDeN59YIOaaouqYSNcw==
+	bh=NVyjx2DpSSBGzBARfPewUch6jYRr9MLmq6j9q0uQG3E=;
+	b=wMGnAFhg9JPrBOR96PJ+1Xpkg7TJGhjPfHmHOaSGqxh0Ck/mPJ8bmu8OVA+TL/OEHAej
+	 yxGtVlr0uCkksioN7W75A0HVGodsGTxnBDUCcDPcrbvqqpsf1J3ZpPdRhSXsxNmPjiU2u
+	 ZG1g6HFFBZssLbfjNp4qOcaW1I60HRVFLR6S4qrAZT1saM+hUtiUJEPLdsHp25CLAQrp7
+	 1KLj5DoPrEtz8g467GL41Nqt5Wpr8GHMrUBCynANcUkAEqXNdbhQ+SB1HJo7vWxzedhyO
+	 zehDfBJFGJU35dL0fNHOf64Rkd9ViR/bCwxf2a3ZopqpjvvgwuedVj0Qqra/rXrLlEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCEBMs80;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8pmNl5p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D180A609BFE7;
-	Mon, 21 Dec 2026 17:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43814607BAA1;
+	Mon, 21 Dec 2026 17:32:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCEBMs80
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EFF1F008B4;
-	Mon, 21 Dec 2026 17:32:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8pmNl5p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B190D1F000D9;
+	Mon, 21 Dec 2026 17:32:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874340;
-	bh=yAJosSX1MJFOkQzfy/+NVqSdl17SkjjzvIhIpU+2fX0=;
+	s=k20260515; t=1797874360;
+	bh=NVyjx2DpSSBGzBARfPewUch6jYRr9MLmq6j9q0uQG3E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aCEBMs801wN7uh3PZ5P1j00z6rgWR/2ToQF3rNxaMbmszqEt0kNL7VHZ0gNM9RhYy
-	 +Acu3MGI7q6+WQr9xIw++7VydT/wzP4UCS8wVBg1UtI+K6BzCacdsPs294RR7ER7jE
-	 fMo69RQZ+zseywbxNp/HzDM1mqkmwbMphW+eBKtjDGq3yLCLKYfw9u8TF/UkXJNtUy
-	 9aQ8wqDy7F6ovbXA1RV21uma0Df3d5ajdhp0yTfoxKJp1Tvtyy2ztCy98yVbmLY7D7
-	 JuDKS/Iw03Gwk/t+Qh9F/gr3Nbqfh2+pxeO4m8yrs3pXTyVr/JG6yldGTl9IbrURGA
-	 twdbQP/QKKn9g==
+	b=G8pmNl5pDgqWG/bgcd912oMqqupIE8QhRp5EWyIBmbGtbY/UKFJ17jT6vQuyo60NA
+	 RkHltly1Q5iOFuOtz+V8eDjDOSM0VDtAcbceUoqcG3C4pARPrLwc4Sr13FIYK5cvfH
+	 v4yC5FHxiEhyGNAuXbT9Ulz3T6t/EEL1q/tSHNgeNNnCzChMZKOnGsMW4L4UJ6+L3A
+	 MI6KW8IYTkZBUmi4TLKlBYwxPofHZmdnQijPbWL85ELu2IrnFQ6lC0VgU1bFWmqw/N
+	 wsSrPuZBaYwd68wSDpJTtmK4ME9YTQkiKAlWZUGFB6JLLNXJ6yoNB4gEvkDY6kjry6
+	 oV4UH5XjuAMKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yuho Choi <oss.patchbox@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+Cc: Vitalii Skorkin <nikroksm@mail.ru>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Erikas Bitovtas <xerikasxx@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mhi@lists.linux.dev,
+	agross@kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] bus: mhi: ep: Use IRQF_NO_AUTOEN flag in request_irq()
-Date: Mon, 21 Dec 2026 11:58:43 -0500
-Message-ID: <20261221171316.1184659-608-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] firmware: qcom: tzmem: disable SHM bridge for SM7125 platform
+Date: Mon, 21 Dec 2026 11:58:55 -0500
+Message-ID: <20261221171316.1184659-620-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,309 +73,319 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yuho Choi <oss.patchbox@gmail.com>
+From: Vitalii Skorkin <nikroksm@mail.ru>
 
-[ Upstream commit 3ae2c076ed38afe76b4c223fbc2e87738a5b44dd ]
+[ Upstream commit e2467151dcab02a7b134eac32b74fb8267bc2a24 ]
 
-mhi_ep_register_controller() sets IRQ_NOAUTOEN on the doorbell IRQ
-descriptor before request_irq(), and the flag is never cleared on the
-error paths or in mhi_ep_unregister_controller(), so it stays on the
-descriptor after the IRQ is freed.
+Currently SHM bridge causes RCU stalls when booting. Disable it for
+SM7125 until a fix is available.
 
-Pass IRQF_NO_AUTOEN to request_irq() instead. It keeps the IRQ disabled
-until mhi_ep_power_up() enables it, without leaving state behind on the
-descriptor.
-
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260923235430.703236-1-oss.patchbox@gmail.com
+Signed-off-by: Vitalii Skorkin <nikroksm@mail.ru>
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Acked-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Erikas Bitovtas <xerikasxx@gmail.com>
+Link: https://patch.msgid.link/20260910-sm7125-samsung-v3-2-c467bea0fb9c@gmail.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `3ae2c076ed38` to the checked-out **v7.3.6** tree. MHI sets
-`IRQ_NOAUTOEN` on the doorbell IRQ descriptor before it knows whether
-`request_irq()` will succeed. That setting survives both failed
-registration and normal teardown. If a later owner requests the same
-still-allocated descriptor and relies on automatic startup, the IRQ core
-leaves its interrupt disabled. The patch fixes that specific failure
-while preserving MHI’s explicit enable at power-up. It applies unchanged
-and passed a local compile check. [MHI registration](/home/sasha/linux-
-cve/drivers/bus/mhi/ep/main.c:1537) · [IRQ startup
-decision](/home/sasha/linux-cve/kernel/irq/manage.c:1771) · [MHI power-
-up](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1182)
+**Backport `e2467151dcab` to the checked-out v7.3.6 tree.** It addresses
+a reported boot hang with one entry in an existing hardware quirk table.
+This tree already ships two SM7125 device trees and enables SHM Bridge
+in the arm64 defconfig. I verified that the patch applies cleanly and
+that, with either board’s compiled device tree, the patched initializer
+skips bridge enablement and returns success. That test verifies the
+kernel’s decision path. I did not boot physical SM7125 hardware. [Boot-
+hang report](https://lore.kernel.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c@gmail.com/) · [Local quirk
+table and initializer](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_tzmem.c:79)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `bus: mhi: ep`. Verb `Use`. The stated
-  intent is to defer doorbell IRQ startup using a flag owned by the IRQ
-  request.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Yuho Choi
-  <oss.patchbox@gmail.com>`, `Signed-off-by: Manivannan Sadhasivam
-  <manivannan.sadhasivam@oss.qualcomm.com>`, `Reviewed-by: Manivannan
-  Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>`, and the `Link`
-  below. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or
-  stable `Cc` trailer. [Commit’s Link trailer](https://patch.msgid.link/
-  20260923235430.703236-1-oss.patchbox@gmail.com)
-- **1.3 Record:** The author identifies the root cause as descriptor
-  state that MHI sets and never clears. The message gives no affected
-  version, field incident, crash trace, or reproducer.
-- **1.4 Record:** This is a correctness fix despite the neutral subject.
-  The choice of flag determines whether one IRQ owner changes startup
-  behavior for the next.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `firmware: qcom: tzmem`. Action `disable`. The
+intent is to disable SHM Bridge specifically for SM7125. |
+| 1.2 Tags | In commit order‎ — `Signed-off-by: Vitalii Skorkin
+<nikroksm@mail.ru>`, `Reviewed-by: Dmitry Baryshkov
+<dmitry.baryshkov@oss.qualcomm.com>`, `Acked-by: Bartosz Golaszewski
+<bartosz.golaszewski@oss.qualcomm.com>`, `Signed-off-by: Erikas Bitovtas
+<xerikasxx@gmail.com>`, `Link: https://patch.msgid.link/20260910-sm7125-
+samsung-v3-2-c467bea0fb9c@gmail.com`, `Signed-off-by: Bjorn Andersson
+<andersson@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-
+by`, or stable `Cc` trailer. |
+| 1.3 Body | The author reports RCU stalls during boot with SHM Bridge
+enabled. The added comment identifies RMTFS memory assignment as the
+operation that hangs. The author proposes disabling the bridge until a
+fix is available. The message gives no affected release, stack trace, or
+explanation of the underlying firmware defect. |
+| 1.4 Hidden fix | The fix is explicit. The cover letter describes a
+boot hang observed during Samsung Galaxy A52/A72 bring-up. [Original
+series](https://lore.kernel.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c@gmail.com/) |
 
-### Phase 2 — Diff and IRQ semantics
+### Phase 2 — Diff and fix quality
 
-- **2.1 Record:** One hunk in `mhi_ep_register_controller()` in
-  `drivers/bus/mhi/ep/main.c`, with two lines added and two removed.
-- **2.2 Record:** Previously, registration set the descriptor bit and
-  then requested a high-level IRQ. A request failure jumped directly to
-  `err_ida_free`. Later initialization failures and normal unregister
-  called `free_irq()`. None cleared the bit. The patch instead passes
-  `IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN` in the request. [Registration and
-  unwind](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1537) ·
-  [Unregister](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1595)
-- **2.3 Record:** This is an IRQ configuration lifetime bug.
-  `__setup_irq()` starts the first handler’s IRQ only if the action
-  permits startup **and** the descriptor permits it. Otherwise, for this
-  IRQ, it sets disable depth to one. `free_irq()` removes and frees the
-  action while leaving the descriptor’s `IRQ_NOAUTOEN` setting intact.
-  [Descriptor test](/home/sasha/linux-cve/kernel/irq/settings.h:146) ·
-  [Startup decision](/home/sasha/linux-cve/kernel/irq/manage.c:1771) ·
-  [Action teardown](/home/sasha/linux-cve/kernel/irq/manage.c:1873)
-- **2.4 Record:** The replacement selects the same deferred-start branch
-  for MHI. The doorbell request is non-shared, retains its trigger and
-  handler, and still reaches `enable_irq()` after successful endpoint
-  initialization. Regression risk is low. [Request
-  flags](/home/sasha/linux-cve/include/linux/interrupt.h:66) · [Explicit
-  enable](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1182)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/firmware/qcom/qcom_tzmem.c`,
+**+1/−0**. The only hunk adds `"qcom,sm7125"` to
+`qcom_tzmem_blacklist[]`. No function body changes. |
+| 2.2 Execution change | Previously the two local SM7125 board
+compatibles fell through the list to `qcom_scm_shm_bridge_enable()`.
+With the entry, `qcom_tzmem_init()` takes `notsupp`, returns zero, and
+leaves `qcom_tzmem_using_shm_bridge` false. SCM probe can continue to
+create its memory pool. [Initializer](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_tzmem.c:90) · [SCM
+probe](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:2862) |
+| 2.3 Mechanism | Hardware/firmware workaround. The machine match
+bypasses bridge enablement before the later RMTFS assignment. It uses
+the same fallback as firmware reporting `-EOPNOTSUPP`. |
+| 2.4 Quality and risk | The change is confined to one SoC compatible.
+The trade-off is that all matching SM7125 systems forgo bridge-enforced
+buffer registration, including any firmware revision on which it might
+work. The local allocator already supports operating without that
+registration. [Allocator modes](/home/sasha/linux-
+cve/drivers/firmware/qcom/Kconfig:40) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and the introducing diff identify
-  `4799e71b08261`, *bus: mhi: ep: Add support for processing MHI
-  endpoint interrupts*. It introduced the descriptor write, request, and
-  free paths together. Ancestry checks place it in v5.19-rc1 and v5.19,
-  outside v5.18, and in local `HEAD`. The first mainline release
-  containing it was v5.19.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The independent
-  blame result establishes that the introducing commit is in this
-  checkout.
-- **3.3 Record:** Recent file history includes `5993e10b82a4b` for async
-  disconnect handling and `6f12862600bb7` for a device reference leak.
-  The candidate changes neither path. Its original submission was a
-  single patch.
-- **3.4 Record:** Yuho Choi previously authored both `6f12862600bb7` in
-  the endpoint and `0d5b9e66591d4` in the host driver. The listed MHI
-  maintainer is Manivannan Sadhasivam, who reviewed this change. [MHI
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:17644)
-- **3.5 Record:** No prerequisite was identified. The local header
-  defines the flag, the IRQ core implements it, and the local file
-  matches the candidate’s entire preimage. The other registration fix
-  found by function-name search, `27711860c54cc`, corrects a slab-cache
-  pointer check.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `git blame` attributes the table, machine
+check, and fallback to `f86c61498a573` (`firmware: qcom: tzmem: enable
+SHM Bridge support`). Ancestry places it in the v6.11 merge window and
+in local `HEAD`. Both local SM7125 board descriptions predate it. This
+dates the kernel path that permits the failure. The first observed
+failing boot is unknown. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. I verified the
+bridge-introduction commit directly. |
+| 3.3 File history | `3cc9a8cadaf66` added an SC7180 exception for an
+RMTFS hang. `db3de3ff2611f` added an SM7150 exception for an RMTFS
+reset. More recent changes address probe retry and one-time
+initialization. The SM7125 change was patch 2/3 in a board series and is
+independently applicable. |
+| 3.4 Author | Vitalii Skorkin authored the quirk. The scoped author
+history returned this candidate on its upstream lineage and no earlier
+Qualcomm firmware commit by that author on local `HEAD`. The listed TZ
+memory allocator maintainer is Bartosz Golaszewski, who acknowledged it.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:22634) |
+| 3.5 Prerequisites | The table, lookup, fallback, and SM7125 compatible
+all exist locally. The patch references no prerequisite commit or new
+symbol. Neither Samsung device-tree patch is required. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found only v1.
-  The three-message thread contains the submission, the maintainer’s
-  review, and his application acknowledgment. There was no objection,
-  revision request, or stable nomination in the thread. [Submission](htt
-  ps://lore.kernel.org/r/20260923235430.703236-1-oss.patchbox@gmail.com)
-  · [Maintainer review](https://lore.kernel.org/r/higpepbcvcvrninh44qnsz
-  4m25i6qbfi2ewf3r7diur6uj24wo@vwk66v6hqqoo)
-- **4.2 Record:** Original recipients included MHI maintainer Manivannan
-  Sadhasivam, designated reviewer Jeff Hugo, and the MHI, Linux ARM MSM,
-  and Linux kernel lists. Manivannan supplied the review.
-- **4.3 Record:** The commit link leads to the patch submission. Below
-  the commit-message separator, the author reported compile testing on
-  **x86-64 and arm64**, using defconfig plus `CONFIG_MHI_BUS_EP=m` and
-  `W=1`. No independent hardware test, bug report, or affected-user
-  count surfaced. [Original test statement](https://lore.kernel.org/r/20
-  260923235430.703236-1-oss.patchbox@gmail.com)
-- **4.4 Record:** The acknowledgment identifies the patch as `1/1`. An
-  author-and-subsystem archive search returned the same thread. The
-  maintainer’s later pull request independently describes the stale
-  descriptor flag. [Acknowledgment](https://lore.kernel.org/r/1790422730
-  52.239868.1261675349569927282.b4-ty@b4) · [MHI pull request](https://l
-  ore.kernel.org/r/ctnmebhstfosmpc2togw2xeiqrcj2f2ffdmfqgragsuizlftmk@kr
-  dvivv7lqjv)
-- **4.5 Record:** Stable-archive searches by subject and by function
-  plus flag found no matching discussion. A control query retrieved the
-  v7.3.6 announcement from that archive. This establishes the search
-  result, not the absence of every possible discussion.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the August v3
+submission by patch ID. The commit links to its September resend. I
+compared v1 on July 3, v2 on July 5, v3 on August 7, and the September
+10 resend. All four quirk diffs have the upstream patch ID
+`afd8f6947cbc`. The v1 replies contain the review and acknowledgment. I
+found no objection, requested change, or stable nomination for this hunk
+in the retrieved discussion. [August
+submission](https://lore.kernel.org/linux-arm-
+msm/20260807-sm7125-samsung-v3-2-ac0139e5c612@gmail.com/) · [September
+resend](https://lore.kernel.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-2-c467bea0fb9c@gmail.com/) |
+| 4.2 Reviewers | `b4 dig -w` showed allocator maintainer Bartosz
+Golaszewski, Qualcomm maintainers Bjorn Andersson and Konrad Dybcio, and
+the `linux-arm-msm`, `devicetree`, and `linux-kernel` lists among the
+recipients. Dmitry Baryshkov supplied the review and Bartosz supplied
+the acknowledgment. [Review reply](https://lore.kernel.org/all/mv66rmk4c
+kke62zpz7wjbbzrxfumsjmvf5bpfr4al6zy35tg4f@45iknynh6rcd/) · [Maintainer a
+cknowledgment](https://lore.kernel.org/all/CAMRc=MdgFa52SLZwmaNNfAvQqfAd
+J_6y3k62FoMZ7z8qdzjydw@mail.gmail.com/) |
+| 4.3 Bug report | The patch and cover letter are the direct SM7125
+report. They describe boot stalls and a hang. The cover letter’s linked
+SC7180 report is an analogous failure on another SoC. I found no SM7125
+boot trace, measured failure rate, or independent affected-user count.
+[SM7125 cover letter](https://lore.kernel.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c@gmail.com/) |
+| 4.4 Series | Patch 1 documents the Samsung board compatibles. Patch 3
+adds the Samsung device trees. Patch 2 matches the existing SoC-level
+compatible, which both local Xiaomi boards already supply. [Series and
+changelog](https://lore-kernel.gnuweeb.org/linux-arm-
+msm/20260910-sm7125-samsung-v3-0-c467bea0fb9c%40gmail.com/T/) |
+| 4.5 Stable discussion | A stable-archive subject search for SM7125
+returned no subject matching this quirk or the RMTFS hang. I found no
+stable-specific technical objection. Some archive queries failed, so
+this is a bounded search result. |
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `mhi_ep_register_controller()` is the only modified
-  function.
-- **5.2 Record:** The sole in-tree direct caller found was
-  `pci_epf_mhi_link_up()`. It registers the controller on PCI endpoint
-  link-up. Link-down, controller deinitialization, unbind, and the bus-
-  master-enable error path can unregister it. [Endpoint
-  callbacks](/home/sasha/linux-cve/drivers/pci/endpoint/functions/pci-
-  epf-mhi.c:779)
-- **5.3 Record:** Registration initializes channels and work items,
-  programs MMIO, allocates a controller ID, requests the IRQ, then
-  creates the controller device. This ordering matters because device
-  creation can still fail after IRQ acquisition. [Registration
-  function](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1463)
-- **5.4 Record:** On the Qualcomm path, the threaded controller IRQ
-  reports link-up through `dw_pcie_ep_linkup()` and `pci_epc_linkup()`
-  to the MHI callback. Bus-master enable subsequently calls
-  `mhi_ep_power_up()`. This verifies hardware-event reachability. I
-  found no direct unprivileged userspace trigger. [Qualcomm event
-  handler](/home/sasha/linux-cve/drivers/pci/controller/dwc/pcie-qcom-
-  ep.c:686) · [Endpoint dispatch](/home/sasha/linux-
-  cve/drivers/pci/endpoint/pci-epc-core.c:881)
-- **5.5 Record:** The doorbell request is the sole descriptor
-  `IRQ_NOAUTOEN` write in MHI endpoint code. The MHI host code documents
-  its separate shared-IRQ handling. The neighboring Qualcomm controller
-  also sets `IRQ_NOAUTOEN` on its PERST IRQ, a different interrupt.
-  [Host handling](/home/sasha/linux-cve/drivers/bus/mhi/host/init.c:210)
-  · [PERST request](/home/sasha/linux-
-  cve/drivers/pci/controller/dwc/pcie-qcom-ep.c:783)
+| Step | Record: |
+|---|---|
+| 5.1 Affected function | The table’s consumer is the SHM Bridge
+implementation of `qcom_tzmem_init()`. The generic-mode implementation
+is outside the changed conditional branch. |
+| 5.2 Callers | The SCM platform driver’s `qcom_scm_probe()` calls
+`qcom_tzmem_enable()`. Its `DO_ONCE_SLEEPABLE` callback,
+`qcom_tzmem_do_init()`, calls `qcom_tzmem_init()`. This is device-probe
+initialization. [Enable path](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_tzmem.c:509) |
+| 5.3 Callees | `of_machine_is_compatible()` checks the root device-tree
+compatible list. On a miss, the initializer reaches
+`qcom_scm_shm_bridge_enable()`, which checks firmware call availability
+and issues the SCM call. On a table match, initialization succeeds
+without issuing that call. [Root matching](/home/sasha/linux-
+cve/drivers/of/base.c:439) · [Firmware call](/home/sasha/linux-
+cve/drivers/firmware/qcom/qcom_scm.c:1908) |
+| 5.4 Reachability | The local Xiaomi common DTS defines a `qcom,rmtfs-
+mem` region with `qcom,vmid`. When its platform driver probes and SCM is
+available, `qcom_rmtfs_mem_probe()` calls `qcom_scm_assign_mem()`. That
+function allocates a TZ buffer and invokes the secure assignment
+operation. The reported path requires no userspace syscall. [Board
+memory region](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/sm7125-xiaomi-common.dtsi:102) · [RMTFS
+probe](/home/sasha/linux-cve/drivers/soc/qcom/rmtfs_mem.c:254) · [SCM
+assignment](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_scm.c:1355)
+|
+| 5.5 Similar cases | The local table explicitly records an RMTFS
+assignment hang on SC7180 and resets on SDM845, SM7150, and SM8150. Each
+uses the same machine-level fallback. [Local quirk
+entries](/home/sasha/linux-cve/drivers/firmware/qcom/qcom_tzmem.c:80) |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138e`. The buggy write is present at line 1537. [Local
-  source](/home/sasha/linux-cve/drivers/bus/mhi/ep/main.c:1537)
-- **6.2 Record:** `git apply --check --index` passed. Applying the patch
-  to a temporary copy produced `da498570113a3`, the exact upstream
-  postimage. The patched composite `mhi_ep.o` compiled locally for
-  x86-64 with `W=1`. No backport edits were necessary.
-- **6.3 Record:** The local file blob is `db7ee6547eefa`, the exact
-  upstream preimage. Inspection of MHI cleanup and generic IRQ teardown
-  found no equivalent fix elsewhere in those paths.
+| Step | Record: |
+|---|---|
+| 6.1 Local exposure | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. Both `curtana` and `joyeuse` have root compatible
+`qcom,sm7125`. Neither matches an existing quirk. Although `sm7125.dtsi`
+includes `sc7180.dtsi`, the existing `qcom,sc7180` entry does not match
+either compiled board root. [Curtana DTS](/home/sasha/linux-
+cve/arch/arm64/boot/dts/qcom/sm7125-xiaomi-curtana.dts:12) · [Joyeuse
+DTS](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/sm7125-xiaomi-
+joyeuse.dts:12) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index`
+succeeded against the checkout. I also applied the original diff to a
+temporary copy for testing. No adjustment is needed. |
+| 6.3 Equivalent fix | The local history search found the neighboring
+platform fixes. Inspection and the pre-patch test confirmed that both
+SM7125 boards still reach bridge enablement. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in exposure. The change affects the MHI
-  endpoint bus driver. The existing PCI endpoint function depends on
-  `PCI_ENDPOINT && MHI_BUS_EP`; its ID table includes SA8775P, SDX55,
-  and SM8450. [Kconfig](/home/sasha/linux-
-  cve/drivers/pci/endpoint/functions/Kconfig:42) · [Function
-  IDs](/home/sasha/linux-cve/drivers/pci/endpoint/functions/pci-epf-
-  mhi.c:952)
-- **7.2 Record:** The endpoint subsystem is actively maintained. Its
-  recent history includes transfer, reference-counting, and state-lock
-  fixes in 2026. Blame dates this particular IRQ setup to 2022.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, platform-specific.** The Qualcomm
+TrustZone memory allocator supplies buffers for SCM firmware calls,
+including memory ownership assignment. |
+| 7.2 Activity | The latest 20 local Qualcomm firmware commits include
+SCM probe, cleanup, retry, and allocator fixes. The machine-matching
+fallback has persisted since `f86c61498a573`. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is device- and configuration-specific. A
-  subsequent IRQ consumer is affected only if it receives the same
-  surviving descriptor and expects default automatic startup.
-- **8.2 Record:** The stale bit is left by ordinary MHI teardown or by
-  registration failure after the descriptor write. No race is required.
-  MHI’s own next power-up explicitly enables its IRQ. How often a
-  different consumer inherits this descriptor on deployed hardware is
-  unverified.
-- **8.3 Record:** **MEDIUM overall.** For a later consumer that relies
-  on automatic startup, the IRQ request can succeed while interrupt
-  delivery remains disabled. That is a functional device failure. The
-  evidence does not establish a system crash, corruption, or security
-  impact.
-- **8.4 Record:** Benefit is meaningful within that narrow exposure.
-  Risk is low because the patch preserves MHI’s startup timing, uses an
-  existing IRQ facility, and changes one non-shared request. The balance
-  favors backporting.
+| Step | Record: |
+|---|---|
+| 8.1 Population | SM7125 systems using SHM Bridge mode. The local arm64
+defconfig selects `CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE=y` and builds the
+RMTFS memory driver as a module. [Bridge config](/home/sasha/linux-
+cve/arch/arm64/configs/defconfig:275) · [RMTFS
+config](/home/sasha/linux-cve/arch/arm64/configs/defconfig:1659) |
+| 8.2 Trigger | Boot-time driver initialization with the bridge enabled
+and RMTFS memory assignment reached. The trace through the local code
+establishes reachability. The report gives no frequency, and I found no
+direct unprivileged trigger. |
+| 8.3 Severity | **CRITICAL on affected systems.** The series reports a
+boot hang accompanied by RCU stalls. The user-visible failure is loss of
+boot progress. [Boot
+report](https://lkml.iu.edu/hypermail/linux/kernel/2608.0/13380.html) |
+| 8.4 Benefit versus risk | **High benefit, low backport risk.**
+Avoiding a boot hang warrants disabling bridge registration on the
+affected SoC. The test confirmed that an existing quirk, an unlisted
+machine, and firmware returning `-EOPNOTSUPP` retain their respective
+behavior. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** Evidence in favor includes the verified persistent
-  bit, the IRQ core’s startup decision, exact local applicability,
-  maintainer review, and compile coverage. The limiting evidence is the
-  lack of a documented hardware incident, a runtime test, or a measured
-  frequency of descriptor reuse.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both flag forms defer MHI
-startup. Author-reported two-architecture compile tests and an
-independent local object build passed. |
-| Fixes a real bug | PASS | The driver writes descriptor state that
-survives its ownership. |
-| Important issue | PASS | A later default request can succeed with its
-interrupt disabled. |
-| Small and contained | PASS | One function, one hunk, `+2/−2`. |
-| No new feature or API | PASS | Uses the existing `IRQF_NO_AUTOEN`
-request flag. |
-| Applies to this tree | PASS | Index applicability check, exact
-postimage, and local compile succeeded. |
-
-- **9.3 Record:** No exception category is needed. This is a driver
-  correctness fix.
-- **9.4 Record:** Take the upstream change unchanged for the checked-out
-  v7.3.6 tree.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** documented boot hang, reachable local path,
+matching boards already shipped, existing fallback, maintainer
+acknowledgment, clean application, and a passing before/after logic
+test. **Against or unresolved:** the workaround covers the entire SoC.
+Firmware-revision coverage, failure frequency, and physical boot results
+on the local Xiaomi boards are unverified. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS** for the
+decision logic, with hardware verification outstanding. **2. Real user-
+affecting bug — PASS** on the bring-up report. **3. Important issue —
+PASS** for a boot hang. **4. Small and contained — PASS** at +1/−0 in
+one table. **5. No new feature or API — PASS. 6. Applies locally —
+PASS** by indexed apply check. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | Hardware/firmware quirk for an existing platform. |
+| 9.4 Decision basis | The local tree exposes the affected path. The
+one-line change selects its existing fallback and can be backported
+independently. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, Makefile version, and matching
-project-memory location. The project had no memory directory. A path-
-limited subject lookup found the candidate on `origin/master`; the older
-local `master` lookup returned no match. `git show` confirmed the body
-and all trailers. |
-| 2 | Read the full candidate diff and numstat, local registration and
-unwind paths, the IRQ flag definitions, `request_threaded_irq()`,
-`__setup_irq()`, `__free_irq()`, `free_irq()`, and `irq_shutdown()`.
-These establish where each flag lives and which one survives teardown. |
-| 3 | Ran line-range blame, inspected the introducing diff, and checked
-ancestry against `HEAD` and release tags. Path-limited file, function,
-and author histories identified the neighboring changes. Author-name
-lookup found earlier MHI contributions under a different email. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes, then read all
-three archived messages. An initial combined `-a -w` invocation was
-rejected because the options are exclusive. Direct web access failed,
-including HTTP 403 from `curl`. The configured Lore archive supplied the
-thread and searches; direct `liblore` queries also recovered after a
-standalone b4 cache-configuration error. Stable-specific queries
-returned no matches, and the control query succeeded. |
-| 5 | Semcode was unavailable. `git grep`, repository-wide C-source
-search, and direct function reads established the caller, event
-dispatch, power-up, teardown, and sibling IRQ patterns. |
-| 6 | Verified tag and Makefile version, compared Git blob IDs, ran the
-index apply check, applied the patch in a temporary directory, and built
-the patched endpoint object. `file` identified an x86-64 relocatable
-object. |
-| 7 | Read `MAINTAINERS`, both relevant Kconfig entries, the endpoint ID
-table, and the last 20 path-limited endpoint history entries. |
-| 8 | Cross-checked request failure, post-request unwind, normal
-unregister, explicit enable, and first-handler startup. **Unverified:**
-hardware runtime behavior, a deployed second consumer, trigger
-frequency, user count, and a direct unprivileged trigger. |
-| 9 | Compared the findings against the checkout’s stable rules and each
-requested criterion. The decision rests on the verified state leak and
-startup semantics. |
+- **Phase 1.** Located the upstream non-merge commit by exact subject
+  and path. `git show` confirmed the author, body, six trailers, and
+  absence of a hardware test trailer.
+- **Phase 2.** `git show --numstat --patch` confirmed one addition and
+  no deletions. Read the local initializer, bridge create/delete guards,
+  pool allocation, and allocator Kconfig to verify fallback behavior and
+  its trade-off.
+- **Phase 3.** Ran line-limited `git blame`, path-limited file and
+  author histories, and `git merge-base --is-ancestor`. Verified that
+  `f86c61498a573` is absent from v6.10 ancestry and present at v6.11-rc1
+  and local `HEAD`. Read the SC7180 and SM7150 quirk commits and checked
+  maintainer roles.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Examined the
+  archived series and replies and compared all four posted diffs with
+  `git patch-id --stable`. Direct web fetches failed, including HTTP 403
+  responses, but `b4` retrieved the mail. Some narrow stable queries
+  returned HTTP 404. The broader stable subject search succeeded and
+  found no matching quirk subject.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to trace SCM probe, the one-time initializer, root
+  matching, RMTFS probe, and secure memory assignment. Followed the DTS
+  include chain to verify the SCM and RMTFS nodes.
+- **Phase 6.** `git describe HEAD`, the Makefile, and `make -s
+  kernelversion` agreed on v7.3.6. The indexed apply check passed.
+  Compiled both local Xiaomi DTBs and exercised the original and patched
+  initializer against their root compatibles using libfdt and a stubbed
+  firmware call. For **each board**, bridge-enable calls went from **one
+  to zero**, the active flag went from **true to false**, and
+  initialization returned **zero both times**.
+- **Phase 7.** Checked `MAINTAINERS` and the latest 20 path-limited
+  commits under `drivers/firmware/qcom/` for ownership and recent
+  subsystem changes.
+- **Phase 8.** Checked arm64 defconfig, the board VMID property, and
+  RMTFS probe conditions. The logic test also passed for the existing
+  SM7150 quirk, an unlisted compatible, and an unsupported firmware
+  response. **Unverified:** physical boot outcome on v7.3.6, exact
+  secure-firmware fault, affected firmware revisions, and incidence.
+- **Phase 9.** Compared the verified upstream diff, reported hang, local
+  applicability, and test results against the checkout’s stable rules.
+  The recommendation rests on the reported hardware failure and verified
+  local behavior.
 
 **YES**
 
- drivers/bus/mhi/ep/main.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/firmware/qcom/qcom_tzmem.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/bus/mhi/ep/main.c b/drivers/bus/mhi/ep/main.c
-index db7ee6547eefa..da498570113a3 100644
---- a/drivers/bus/mhi/ep/main.c
-+++ b/drivers/bus/mhi/ep/main.c
-@@ -1534,8 +1534,8 @@ int mhi_ep_register_controller(struct mhi_ep_cntrl *mhi_cntrl,
- 
- 	mhi_cntrl->index = ret;
- 
--	irq_set_status_flags(mhi_cntrl->irq, IRQ_NOAUTOEN);
--	ret = request_irq(mhi_cntrl->irq, mhi_ep_irq, IRQF_TRIGGER_HIGH,
-+	ret = request_irq(mhi_cntrl->irq, mhi_ep_irq,
-+			  IRQF_TRIGGER_HIGH | IRQF_NO_AUTOEN,
- 			  "doorbell_irq", mhi_cntrl);
- 	if (ret) {
- 		dev_err(mhi_cntrl->cntrl_dev, "Failed to request Doorbell IRQ\n");
+diff --git a/drivers/firmware/qcom/qcom_tzmem.c b/drivers/firmware/qcom/qcom_tzmem.c
+index 4ba798fe01af1..e1d944d0eb63f 100644
+--- a/drivers/firmware/qcom/qcom_tzmem.c
++++ b/drivers/firmware/qcom/qcom_tzmem.c
+@@ -82,6 +82,7 @@ static const char *const qcom_tzmem_blacklist[] = {
+ 	"qcom,sc8180x",
+ 	"qcom,sdm670", /* failure in GPU firmware loading */
+ 	"qcom,sdm845", /* reset in rmtfs memory assignment */
++	"qcom,sm7125", /* hang in rmtfs memory assignment */
+ 	"qcom,sm7150", /* reset in rmtfs memory assignment */
+ 	"qcom,sm8150", /* reset in rmtfs memory assignment */
+ 	NULL
 -- 
 2.53.0
 
