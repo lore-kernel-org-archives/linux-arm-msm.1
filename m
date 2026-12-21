@@ -1,64 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875156;
-	b=ui1Fq8OimwPfYSIaEJasYxFYggAbL8AzDA7MaugHW2hsehIXzn3sSXo1en+JkdK92Jbn
-	 /m9XvErhsMtvwdno47fKwN1qOLiSdb8D6btH8+Eb65ROsHe9aHNqDQyy7CLupdLFUjT5k
-	 +k1VVvH2sPROm1JONQLYMEAK3SdwkbbpVvARbKKg5TlOtclRr/VCAKE+i8Ul9BrMNpSUD
-	 EcSejNDwcmWceXAOmWdWw40viR5S905/mmRGliEYPDn5/3ucAs3Pi80Z49H2WGYg+FNOf
-	 9gsQ0jWujz7NTGqkdS0n0gZCTB5JDmLfeHKPVQniyo1oG673+9yeRTvy2PC78kXnl2w==
+	t=1797875245;
+	b=sLSvi7uYmBDkjasWCX1u7dpCs8xu7TP4gZpQfV4QZPNRe0chxNoTvBZEJfMrImZliwB3
+	 ZVckSLOOm7VOMPAqvHUC9+oMOoy6HwyFRA50DQ6bfIiRryZRiwKYWCuD3OZ6Pgf0Rkh1v
+	 KZYhI75Ve7B+8sDJjAj+gBkuRXu3unYvWH6nrvjlMB67eb1LkcI2ap+wvoSmOPfDGqgLf
+	 hdJWWk71bxTPSov4XjSGI0De+k6iiuAPhurPy/GqRKmUN6bRx7T107XBziQ7D7jutJPWK
+	 l1gJM8rAP3r8/ASzwSRqvOQNarHw7yvELhWKCwze3sH5RZK6SmMTw8xbfrDrws6TfIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875245;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
-	b=DTAXZ7Dn7T6LWGvGX4GiXqqw3y7KFbWx5hockfn6cD4YzWxvhYtBbGzlt25yXMtgh2wb
-	 WkJg2O1KP4/okaM9ulUbsr06MNNlB/2DVonvlNDIg7vzQrrpnjdFjfsgtkrCwyX5Rl/w1
-	 T9G44KaMpyIC1IlNnjyMgmO281EzWSTSRHdXvTbiiNm5M7UysJkIFbNRTX8/meunohYEU
-	 pAGL+QUhvLq1ElornC2g1Fi6KRqC1GRf9b+vuvGeCSboS2SQ9xQLxAlUaQ8g0Sq5byXGP
-	 NT3QaVdRo7XUVv/io3nP6uY8Q9zVdV+Eag9RRj7l6q0IkO5GEhmF+ez55ZGKrC+0v4w==
+	bh=qVdEUQo9C+CzLbsNVG8SSiSeHdD/J80B4HxGppnZUBQ=;
+	b=JtxmVXPXMk/OXnu4dhR6PY7PFl6W5t5JcIfNqWeFTUzpmzpMZ97paR+8JSN70m0VeXa2
+	 FC7HEg02Z3JI4P8Vogk9ZAgN6JLm1eoXoC/zWmCeODQWltzHQiBEqlHG1x3CRofC+UtNF
+	 895+qYlvGo9BpP1hKyZvKSgb38mwbed6L1inXTcNuQtYFqBZSysfiHd1ucA/s22pekaOT
+	 rmTQO+X2dLvoP537c/J6NEvx3ghxkOMwIA8ITPFNnzfXmcrUJBCgEO4hC4NuhT06Z/8uq
+	 pOthrgnEyyWWPI/lYKzXjho71aNaV5lSkW3Qu5HL5XIK5Q+2nw2ZsuXC4YvaBfa+s8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IB0KCwWL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FAEA608A231;
-	Mon, 21 Dec 2026 17:45:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F066193A54;
+	Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bynphaFp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6CA71F008B4;
-	Mon, 21 Dec 2026 17:45:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IB0KCwWL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B401F000D9;
+	Mon, 21 Dec 2026 17:47:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875156;
-	bh=v9xu9f48lTR0IyHMjKDrD9jXWz53m/BtIGqdnRhMy8k=;
+	s=k20260515; t=1797875245;
+	bh=qVdEUQo9C+CzLbsNVG8SSiSeHdD/J80B4HxGppnZUBQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bynphaFpYkOLeS/FNELmzYK5BIWU+CUeudk6vDr3pb/BukKffDwTAM8HCUNwtDWPl
-	 tsqOAWrLmdYrZYIrYdCujox7lrmR2d41FEuF2HgYQRa5k9kujjvgGT0kw0QqaYFlv6
-	 0YlYXWCHXxYft7woR6FC7pgerJe9lH5OlThjLhRChbd7CuyeXPnXJ7PkhHAr3RVmf5
-	 rrxTDdyqGO6ODiBJDqjIYml2E6jjYrFTIUKc/8cHj8hOf8ivSCQ4LDi181pYgw5+G+
-	 TZTf4mk0QkKqRBd/KUNA4zUMb+PgZIBZIei0OSk4acHvWmoSDtu0mJ4nQ1d16dFdvU
-	 UNIFzZjaf/Ueg==
+	b=IB0KCwWLimtM/eOoP9N/rIZvItWjAvL0mmDUlWo1xSaJnh+hhhikPcyi7k3l+DeT4
+	 2cTzQqaWCNGqDCTIeEngK/GdCJ/ml4WcrxRTGBTNbcDI2Nit9I0SvX1aFpr0lUVNLw
+	 vPn7wUTBL5ACDzadWrvxXZBT+oJaI5X4S3IuVY4TAsB/jgJr757nAv7cgB2leqOXR4
+	 S/fWhwWcu71s1oy4t4N6zyUoViTe3qTG6wCyC8s+CGoeP9VFivXnhmm6zZtvc5lQfw
+	 ha8MDuy2nUrpUbiQaGdUk6eNuHjfam8uqv4ikR7z3CazA5kikUo2DBvMvqWG9hTRxd
+	 b0pFv9zOUFdNA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-	Jeff Roach <jeff.roach0@gmail.com>,
-	Christian Cortner <ccortner@gmail.com>,
+Cc: Xilin Wu <sophon@radxa.com>,
 	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
+	robdclark@gmail.com,
+	quic_abhinavk@quicinc.com,
+	dmitry.baryshkov@linaro.org,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
 	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] clk: qcom: gcc-glymur: Use PWRSTS_RET_ON flag for USB GDSCs
-Date: Mon, 21 Dec 2026 12:06:27 -0500
-Message-ID: <20261221171316.1184659-1072-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/msm/dp: Serialize HPD state updates
+Date: Mon, 21 Dec 2026 12:07:12 -0500
+Message-ID: <20261221171316.1184659-1117-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,414 +76,275 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+From: Xilin Wu <sophon@radxa.com>
 
-[ Upstream commit 39477c344da4ecc63229d9d7518857ff37f7fa96 ]
+[ Upstream commit 62c6146e5fde2e47f051dd2aa29b99bc469349bf ]
 
-The USB GDSCs on Glymur are currently configured with PWRSTS_OFF_ON,
-which allows the GDSC framework to fully collapse these power domains
-during gdsc_disable(). When these GDSCs collapse, the corresponding USB
-configurations are not retained in USB host mode use-cases and this breaks
-the resume of USB controller from suspend.
+The plug and detect paths hold plugged_lock while accessing the sink
+state, but IRQ-HPD processing updates the same state without that lock.
+Unplug also changes the video-test flag and AUX transfer gate before
+acquiring the lock.
 
-To avoid this, configure the USB GDSC power states to PWRSTS_RET_ON. This
-prevents the GDSC from powering off during gdsc_disable(), and allows
-hardware to retain the USB configurations across USB host mode use-cases.
+Cover those updates with plugged_lock so that users of the connection
+lock cannot observe partially updated HPD state. This also lets stream
+failure cleanup decide whether to preserve AUX while excluding HPD
+processing.
 
-Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Tested-by: Jeff Roach <jeff.roach0@gmail.com> # HP OmniBook X 16 (Mahua)
-Tested-by: Christian Cortner <ccortner@gmail.com> # Asus Zenbook A16 (UX3607OA)
+Assisted-by: LLM
+Signed-off-by: Xilin Wu <sophon@radxa.com>
 Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261016-glymur-usb-ret-on-v1-1-1790a523fd9c@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Patchwork: https://patchwork.freedesktop.org/patch/757251/
+Link: https://lore.kernel.org/r/20260930-msm-dp-hdr10-v1-4-dbbf8b2b42bc@radxa.com
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The USB GDSC flags in this 7.3.6 tree still fully power-collapse Glymur
-USB host domains, which drops controller state across s2idle. The change
-only switches those existing domains to retention and should be
-backported.
+# drm/msm/dp: Serialize HPD state updates (upstream 62c6146e5fde2),
+checked against v7.3.6
 
-## Phase 1: Commit message forensics
+**Verdict: YES.** It is a 5-line locking fix, reviewed by the
+maintainer, that closes a real race in this tree's HPD code. It applies
+cleanly and needs nothing else. Nobody has reported hitting the race, so
+the benefit is moderate.
 
-**Step 1.1.** Record: [clk: qcom / gcc-glymur] [Use] [switch USB GDSC
-power states from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` so host-mode USB
-survives suspend].
+## Phase 1: Commit message
 
-**Step 1.2.** Record:
-- No `Fixes:` tag (expected for this review).
-- `Tested-by: Jeff Roach` — HP OmniBook X 16 (Mahua).
-- `Tested-by: Christian Cortner` — Asus Zenbook A16 (UX3607OA).
-- `Reviewed-by: Dmitry Baryshkov`, `Reviewed-by: Abel Vesa`.
-- `Link: https://patch.msgid.link/20261016-glymur-usb-ret-
-  on-v1-1-1790a523fd9c@oss.qualcomm.com`
-- `Signed-off-by: Jagadeesh Kona`, `Signed-off-by: Bjorn Andersson`.
-- No `Cc: stable` (not a negative signal). No syzbot tag.
-- Two independent testers on shipping laptops is a strong real-world
-  signal.
+- **1.1** Subsystem is `drm/msm/dp`. The verb is "Serialize", which
+  means adding locking. The claimed intent is to make the IRQ-HPD and
+  unplug state updates take `plugged_lock`.
+- **1.2** Tags:
+  - Signed-off-by: Xilin Wu, and Dmitry Baryshkov as committer.
+  - Reviewed-by: Dmitry Baryshkov, the msm DP maintainer.
+  - `Assisted-by: LLM`.
+  - Patchwork and Link tags point to the msm-dp-hdr10 v1 series, patch
+    4/13.
+  - No Reported-by, Tested-by, Fixes or Cc: stable.
+- **1.3** The plug and detect paths hold `plugged_lock` while touching
+  sink state. IRQ-HPD processing changes the same state without it.
+  Unplug flips `video_test` and the AUX transfer gate before taking the
+  lock. The message says partially updated HPD state can be observed.
+  The last sentence ("lets stream failure cleanup decide…") refers to
+  patch 5, which was not applied.
+- **1.4** This is a race fix. The commit text names no concrete symptom.
 
-**Step 1.3.** Record: With `PWRSTS_OFF_ON`, `gdsc_disable()` fully
-collapses the USB GDSCs. Host-mode USB register state is not kept, so
-the USB controller fails to resume from suspend. The fix keeps those
-domains in `PWRSTS_RET_ON` so software does not power them off. No stack
-trace in the message itself; the failure mode is USB resume breakage. No
-version range is named.
+## Phase 2: Diff
 
-**Step 1.4.** Record: This is an explicit bug fix, not a hidden one.
-“Use” here changes a power-state flag to stop a suspend/resume failure.
-
-## Phase 2: Diff analysis
-
-**Step 2.1.** Record: `drivers/clk/qcom/gcc-glymur.c` only. Ten
-`.pwrsts` assignments change from `PWRSTS_OFF_ON` to `PWRSTS_RET_ON` (10
-insertions, 10 deletions). Structures touched: `gcc_usb20_prim_gdsc`,
-`gcc_usb30_mp_gdsc`, `gcc_usb30_prim_gdsc`, `gcc_usb30_sec_gdsc`,
-`gcc_usb30_tert_gdsc`, `gcc_usb3_mp_ss0_phy_gdsc`,
-`gcc_usb3_mp_ss1_phy_gdsc`, `gcc_usb_0_phy_gdsc`, `gcc_usb_1_phy_gdsc`,
-`gcc_usb_2_phy_gdsc`. `gcc_usb4_{0,1,2}_gdsc` stay `PWRSTS_OFF_ON`.
-Scope: single-file data change.
-
-**Step 2.2.** Record: Before, those GDSCs advertise OFF and ON.
-`gdsc_disable()` therefore calls `gdsc_toggle_logic(..., GDSC_OFF)` and
-collapses the domain. After, `pwrsts == PWRSTS_RET_ON` makes
-`gdsc_disable()` return 0 and leave the domain on, so hardware can
-retain state and enter retention only when the parent domain drops.
-Affected path: genpd power-off during USB runtime suspend and system
-suspend, not probe.
-
-**Step 2.3.** Record: Hardware workaround / power-domain correctness.
-`PWRSTS_OFF` is what allows collapse (`drivers/clk/qcom/gdsc.c` checks
-`sc->pwrsts & PWRSTS_OFF`, then powers off unless `sc->pwrsts ==
-PWRSTS_RET_ON`). `RETAIN_FF_ENABLE` was already set and is not enough:
-the init comment says turning the GDSC off destroys the register
-contents the retain bit was meant to save. USB4 domains are deliberately
-unchanged.
-
-**Step 2.4.** Record: The fix is obviously correct against the existing
-GDSC state machine. It adds no lock, no API, and no new control flow.
-Regression risk is limited to Glymur USB power domains staying in
-retention instead of OFF, which is the same pattern already used for USB
-on SM8650, SC8180X, and QCS8300 in this tree. Slightly higher idle power
-on those domains is the intended tradeoff so resume works.
+- **2.1** One file, `dp_display.c`, +4/-1. Two functions change:
+  `msm_dp_hpd_unplug_handle()` and `msm_dp_irq_hpd_handle()`. It is a
+  single-file surgical fix.
+- **2.2** Hunk by hunk:
+  - **Unplug:** the existing `guard(mutex)` moves from after the
+    `video_test`/`msm_dp_aux_enable_xfers(false)` lines to the top of
+    the function.
+  - **IRQ-HPD:** adds `guard(mutex)(&dp->plugged_lock)` for the whole
+    handler. That handler calls `msm_dp_link_process_request()`, then
+    either `msm_dp_display_process_hpd_high()` or
+    `msm_dp_display_handle_irq_hpd()`.
+- **2.3** The category is a synchronization (race) fix.
+  - `msm_dp_bridge_hpd_notify()` is reached from two contexts:
+    - the IRQ thread (`msm_dp_display_irq_thread` →
+      `drm_bridge_hpd_notify`), which holds no outer lock;
+    - the probe path (`drm_bridge_connector_detect()` calls `hpd_notify`
+      after `->detect` returns).
+  - So the two contexts can run concurrently. For example, the IRQ
+    thread's `irq_hpd_handle` → `process_hpd_high` can run at the same
+    time as probe-context `plug_handle` → `process_hpd_high`.
+  - Both paths call `drm_edid_connector_update()`. That calls
+    `drm_property_replace_global_blob()`, which reads `*replace`, puts
+    the old blob and stores the new one with no locking
+    (`drm_property.c:704-722`). Two concurrent updaters can put the same
+    old EDID blob twice, which is a use-after-free.
+  - They also rewrite `display_info` and the `panel`/`link` fields
+    concurrently.
+  - Unplug disabling AUX transfers outside the lock can also break a
+    `detect()` that holds the lock in the middle of its AUX transfers.
+- **2.4** The fix is obviously correct. It reuses the lock that
+  `plug_handle` already holds around the same `process_hpd_high()` work.
+  - Lock ordering: `detect` takes connection_mutex then `plugged_lock`.
+    The IRQ thread takes `plugged_lock` only after
+    `drm_bridge_connector_handle_hpd` has released mode_config.mutex.
+  - The code under the lock (`dp_ctrl.c` link maintenance, `dp_link.c`
+    `psm_mutex`) takes no modeset locks.
+  - AUX completions are handled in the hard IRQ handler
+    (`msm_dp_ctrl_isr`, `dp_display.c:987`), so holding the mutex in the
+    IRQ thread cannot block them.
+  - The only remaining risk is somewhat longer lock hold times.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `git blame -L 7747,7756 v7.3.6 --
-drivers/clk/qcom/gcc-glymur.c` attributes `.pwrsts = PWRSTS_OFF_ON` to
-`efe504300a170` (“clk: qcom: gcc: Add support for Global Clock
-Controller”, Taniya Das, author date 2025-08-25, commit date
-2025-09-03). That commit is an ancestor of `v7.3.6`. The bug has been in
-this tree for the whole life of the Glymur GCC driver.
-
-**Step 3.2.** Record: No `Fixes:` tag. The introducing commit is
-`efe504300a170`, and it is in this tree. No intermediate change of these
-USB `.pwrsts` lines before this fix.
-
-**Step 3.3.** Record: Recent history on this file is clock-flag and mux
-work (`halt check`, SDCC `shared_floor_ops`, runtime PM, UFS mux ops).
-None of those is a prerequisite for this flag change. Lore subject is
-`v1-1`: a single standalone patch, not `X/Y`.
-
-**Step 3.4.** Record: Jagadeesh Kona is a regular Qualcomm clock
-contributor (GCC, CAMCC, videocc, GDSC), not the subsystem maintainer.
-The patch was reviewed by Dmitry Baryshkov and Abel Vesa and applied by
-Bjorn Andersson.
-
-**Step 3.5.** Record: `PWRSTS_RET_ON` and the early return in
-`gdsc_disable()` already exist at `v7.3.6`
-(`drivers/clk/qcom/gdsc.c:379`). `CONFIG_CLK_GLYMUR_GCC` selects
-`QCOM_GDSC`. The only `gcc-glymur.c` delta between `v7.3.6` and the
-parent of this change is the unrelated `subsys_platform_driver()`
-conversion at the driver registration site. The GDSC initializers match,
-so the patch stands alone.
+- **3.1** Blame: the unlocked code comes from `5043357e75ba7`
+  ("drm/msm/dp: rework HPD handling") and `3ea2d1c3d1547` ("turn
+  link_ready into plugged"), both from May 2026. Both are in v7.2 and
+  therefore in v7.3.
+- **3.2** No Fixes tag. The effective origin is the v7.2 HPD rework
+  above.
+- **3.3** `dp_display.c` in v7.3.6 is identical to the upstream parent
+  of `62c6146e5fde2` (`git diff` gives 0 changed lines). There is no
+  follow-up fix or revert in mainline.
+- **3.4** The author contributes to the subsystem but is not the
+  maintainer. The maintainer reviewed and applied the patch.
+- **3.5** No dependencies. Upstream applied only patches 4 and 11 out of
+  13, and this one stands alone.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig` found one revision only: v1, 2026-10-16,
-https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
-on-v1-1-1790a523fd9c@oss.qualcomm.com/. No v2. No NAKs. Bjorn Andersson
-replied “Applied, thanks!” on 2026-11-08 (upstream commit
-`39477c344da4`). Testers:
-- Jeff Roach: usb_hs (webcam) died with an SMMU context fault after
-  s2idle resume on the HP OmniBook X 16; this patch fixes it.
-- Christian Cortner: without the patch, s2idle aborted with `-22` from
-  `xhci-hcd`; with it, 19 suspend/resume cycles and no USB errors.
-No reviewer asked for `Cc: stable`.
+- **4.1** `b4 dig` finds it as v1 [PATCH 04/13] of "drm/msm/dp: Add
+  static HDR support for DP and eDP", and v1 is the only revision.
+  - Dmitry gave a plain Reviewed-by with no concerns.
+  - The b4-ty reply shows only patch 04 applied (`gitlab lumag/msm`
+    commit `62c6146e5fde`).
+  - Patch 11 was applied separately and has a Fixes tag; patch 4 does
+    not.
+- **4.2** The subsystem maintainer reviewed it.
+- **4.3** No bug report exists. The race was found by code analysis.
+- **4.4** The rest of the series (HDR feature work) is not needed, and
+  the cover letter says patches 3-5 are only meant to work together.
+  This patch's diff touches nothing those patches add.
+- **4.5** The Sashiko AI review in the thread targets patch 3's PHY-
+  ownership flags, not this patch. Nothing in the thread argues against
+  this one.
 
-**Step 4.2.** Record: Original recipients include Bjorn Andersson, Abel
-Vesa, Stephen Boyd, `linux-arm-msm`, and `linux-clk`. The qcom
-maintainer applied it; two qcom clock reviewers gave `Reviewed-by`.
+## Phase 5: Code semantics
 
-**Step 4.3.** Record: The bug report is the patch thread itself,
-confirmed by two laptop owners. Symptoms are s2idle abort and a post-
-resume SMMU fault that kills the USB host, not a theoretical warning.
+- **5.1** Functions changed: `msm_dp_hpd_unplug_handle` and
+  `msm_dp_irq_hpd_handle`.
+- **5.2** Callers:
+  - `irq_hpd_handle`: only `msm_dp_bridge_hpd_notify`.
+  - `unplug_handle`: `hpd_notify` and
+    `msm_dp_display_atomic_post_disable` (eDP).
+  - Neither caller holds `plugged_lock`; its only other users are at
+    lines 412, 461 and 905. So there is no self-deadlock.
+- **5.3** Callees: AUX DPCD and EDID reads, `drm_edid_connector_update`,
+  and `msm_dp_ctrl_handle_sink_request` (link maintenance and PHY
+  tests).
+- **5.4** The race needs a hardware HPD or IRQ_HPD event at the same
+  time as userspace connector probing. That combination is normal on
+  dock or hub plug, because the hotplug uevent makes the compositor run
+  detect, which runs `plug_handle`.
+- **5.5** After this patch, all three msm callers of
+  `drm_edid_connector_update` run under `plugged_lock`.
 
-**Step 4.4.** Record: Not part of a multi-patch series. Same class of
-fix already exists in this tree for other SoCs (`8b75c2973997e` SM8650
-USB, `25bc96f26cd6c` SC8180X USB, `d8638610e0c9e` QCS8300 USB), each
-describing xHCI resume failure when USB GDSCs use `PWRSTS_OFF_ON`.
+## Phase 6: Local tree
 
-**Step 4.5.** Record: A stable-list search for `gcc-glymur
-PWRSTS_RET_ON` did not find this USB patch. It only surfaced an older,
-separate PCIe GDSC series. Nothing there argues against this USB change.
+- **6.1** The buggy code is present in v7.3.6 and was introduced in
+  v7.2.
+- **6.2** `git apply --check` succeeds (exit 0), so the patch applies
+  cleanly.
+- **6.3** No equivalent fix is already in the tree.
 
-## Phase 5: Code semantic analysis
+## Phase 7: Subsystem
 
-**Step 5.1.** Record: No functions are edited. The change is the ten
-`struct gdsc` initializers listed in Phase 2. The behavior change is
-inside existing `gdsc_disable()`.
-
-**Step 5.2.** Record: Those structs are installed in
-`gcc_glymur_gdscs[]` and registered through the GCC driver.
-`gdsc_init()` sets `sc->pd.power_off = gdsc_disable` unless already set.
-The PM core calls that on domain power-off. In DT, `usb_0`
-(`qcom,glymur-dwc3`) uses `power-domains = <&gcc GCC_USB30_PRIM_GDSC>`
-and `iommus = <&apps_smmu ...>`, which matches the reported xHCI and
-SMMU faults.
-
-**Step 5.3.** Record: On `PWRSTS_OFF_ON`, `gdsc_disable()` clears
-memory-on bits and calls `gdsc_toggle_logic(sc, GDSC_OFF)`. On
-`PWRSTS_RET_ON` it returns 0. Retention itself is a hardware transition
-when the parent domain drops (`gdsc.h` and the comment at `gdsc.c:372`).
-
-**Step 5.4.** Record: Reachable from normal laptop s2idle and from USB
-runtime PM. A user who can suspend the machine hits it. Not a privilege-
-escalation bug.
-
-**Step 5.5.** Record: The same OFF-versus-retention mistake was already
-fixed for USB on SM8650, SC8180X, and QCS8300. USB4 GDSCs on Glymur are
-left at `PWRSTS_OFF_ON`; testers’ failures are on the USB host
-controller, whose GDSC this patch does change.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`,
-Makefile `7.3.6`. `drivers/clk/qcom/gcc-glymur.c` exists at `v7.3.6`
-with these USB GDSCs still set to `PWRSTS_OFF_ON`. The bug is in this
-tree. `gdsc_disable()`’s `PWRSTS_RET_ON` early-return is also in
-`v7.3.6`.
-
-**Step 6.2.** Record: Clean apply. Between `v7.3.6` and the patch
-parent, `gcc-glymur.c` differs only in the platform-driver registration
-block (`git diff --stat`: 12 lines at the bottom of the file). The GDSC
-initializers are unchanged, so the hunks match this tree.
-
-**Step 6.3.** Record: `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-
-glymur.c` shows no other fix for these USB power states. No alternate
-fix is in the 7.3.6 baseline.
-
-## Phase 7: Subsystem context
-
-**Step 7.1.** Record: Qualcomm clock / GDSC power domains
-(`drivers/clk/qcom`). Criticality: IMPORTANT for Glymur users (USB, and
-the GCC driver also feeds UART, UFS, SD), PERIPHERAL relative to all
-kernel users. The changed data is Glymur-only.
-
-**Step 7.2.** Record: The file is actively maintained (pipe-clock flags,
-SDCC ops, runtime PM, UFS muxes), but this particular bug dates from the
-original driver add in 2025, not from a follow-up refactor.
+- The msm DP driver is important on Snapdragon laptops and phones,
+  including x1e80100.
+- The subsystem is very actively developed.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Platform-specific. Glymur devices with
-`CONFIG_CLK_GLYMUR_GCC` (default `ARCH_QCOM`), including the in-tree
-Asus Zenbook A16 DTB and the tested HP OmniBook X 16.
-
-**Step 8.2.** Record: Trigger is s2idle (and any genpd power-off of
-these USB domains). Both testers hit it on ordinary suspend. Not an
-unprivileged memory-safety exploit; it is a normal laptop suspend path.
-
-**Step 8.3.** Record: s2idle aborts with `-22` from `xhci-hcd`, or
-resume continues and the USB host (webcam on the HP) dies with an SMMU
-context fault. Severity HIGH for those machines: suspend is broken and
-USB does not come back. Not a universal panic.
-
-**Step 8.4.** Record: Benefit is high for every Glymur laptop that
-suspends. Risk is very low: ten flag stores, existing GDSC behavior,
-reviewed and tested on two boards, no API or locking change. Benefit
-outweighs risk.
+- **Who is affected:** users of Qualcomm DP and eDP, which needs
+  CONFIG_DRM_MSM.
+- **Trigger:** an HPD IRQ racing connector probing. It is timing-
+  dependent, and physical plug events are needed.
+- **Failure mode:**
+  - Inconsistent sink and EDID state.
+  - A possible double put of the EDID blob, which is a UAF.
+  - AUX transfers disabled while `detect()` is still using them.
+  - Severity is MEDIUM-HIGH, but no crash has been observed.
+- **Risk:** very low (5 lines, the same lock already used for the same
+  work in the plug path, ordering checked). The benefit is moderate.
 
 ## Phase 9: Synthesis
 
-**For:** Real s2idle failure on two shipping laptops; mechanism matches
-`gdsc_disable()`; identical USB retention fixes already used on other
-Qualcomm GCCs; small; no new API; driver and bug both present in 7.3.6;
-`PWRSTS_RET_ON` support already in this tree’s GDSC core; maintainer-
-applied and reviewed.
+**For backporting:**
+- It is a real race in code shipped in this tree.
+- The fix is tiny, obviously correct and reviewed by the maintainer.
+- It applies cleanly with no dependencies.
+- The lock-order analysis is clean.
 
-**Against:** Effect is limited to Glymur. Domains no longer fully
-collapse in software (accepted on the other SoCs so USB state survives).
-USB4 GDSCs are not changed; that does not block the reported host-mode
-bug. No stable-list nomination of this particular patch.
+**Against backporting:**
+- There is no report or reproducer.
+- It came from a feature series, partly as preparation for a later
+  patch.
+- It has no Fixes tag and went through -next rather than -fixes.
+- It does not serialize `handle_sink_request` against atomic
+  enable/disable, so it is a partial fix.
 
-**Unresolved:** None that affect the decision. Stable-list search did
-not discuss this USB patch.
+**Stable rules checklist:**
+1. Obviously correct: PASS.
+2. Real bug: PASS. Found by code analysis; the concurrent paths were
+   verified in the source.
+3. Important: PASS, borderline. Possible UAF or state corruption.
+4. Small: PASS (+4/-1).
+5. No new features: PASS.
+6. Applies to this tree: PASS.
 
-Stable rules:
-1. Obviously correct and tested? **PASS** — matches `gdsc_disable()`,
-   two `Tested-by`, two `Reviewed-by`, applied by the qcom maintainer.
-2. Fixes a real bug that affects users? **PASS** — s2idle abort and
-   post-resume USB/SMMU failure on two laptops.
-3. Important issue? **PASS** — suspend/resume failure and loss of the
-   USB host. Severity HIGH for Glymur users. This is a suspend quirk for
-   hardware that is already supported.
-4. Small and contained? **PASS** — one file, ten assignments.
-5. No new features or APIs? **PASS** — existing `PWRSTS_RET_ON` flag
-   only.
-6. Applies to this tree? **PASS** — buggy initializers are in `v7.3.6`;
-   GDSC core already implements the flag; surrounding context matches.
-
-Exception category: hardware suspend/resume workaround for an existing
-driver, same class as the other Qualcomm USB GDSC retention fixes.
+No exception category applies.
 
 ## Verification
 
-- [Phase 1] Parsed subject and body. Tags: two `Tested-by`, two
-  `Reviewed-by`, lore `Link`, author and maintainer `Signed-off-by`. No
-  `Fixes:`, no `Cc: stable`, no syzbot.
-- [Phase 2] Diff is ten `.pwrsts` flips in `drivers/clk/qcom/gcc-
-  glymur.c`. USB4 GDSCs stay `PWRSTS_OFF_ON`.
-- [Phase 2] `gdsc.c:369-380` at this tree: `PWRSTS_OFF` collapses the
-  domain; `PWRSTS_RET_ON` returns 0 from `gdsc_disable()`.
-  `gdsc.h:59-60` defines both flags.
-- [Phase 3] `git blame` at `v7.3.6`: USB20 `.pwrsts = PWRSTS_OFF_ON`
-  comes from `efe504300a170`. `git merge-base --is-ancestor
-  efe504300a170 v7.3.6` exit 0.
-- [Phase 3] `git log v7.3.6..HEAD -- drivers/clk/qcom/gcc-glymur.c`: no
-  other USB pwrsts fix. `git diff --stat v7.3.6 <fix-parent>` is only
-  the platform-driver block (12 lines).
-- [Phase 3] `v7.3.6:drivers/clk/qcom/gdsc.c:379` already has the
-  `PWRSTS_RET_ON` check. `8d4f342369d0d` (Glymur runtime PM) is an
-  ancestor of `v7.3.6`.
-- [Phase 3] Precedent messages read: `8b75c2973997e`, `25bc96f26cd6c`,
-  `d8638610e0c9e` (USB GDSC retention, xHCI resume errors).
-- [Phase 4] `b4 dig -c db9b0f6af26d2`: v1 only,
-  https://lore.kernel.org/linux-clk/20261016-glymur-usb-ret-
-  on-v1-1-1790a523fd9c@oss.qualcomm.com/
-- [Phase 4] `b4 dig -w`: Bjorn Andersson, Abel Vesa, Stephen Boyd,
-  `linux-arm-msm`, `linux-clk`.
-- [Phase 4] mbox: Jeff Roach SMMU fault on HP OmniBook X 16; Christian
-  Cortner xhci `-22` / 19 clean cycles on Zenbook A16; Dmitry and Abel
-  `Reviewed-by`; Bjorn “Applied”.
-- [Phase 4] lore.kernel.org/stable search for this USB change: no
-  discussion of this patch (only an older PCIe GDSC series).
-- [Phase 5] `gcc_glymur_gdscs[]` registers the structs. `glymur.dtsi`
-  `usb_0` uses `GCC_USB30_PRIM_GDSC` and `apps_smmu`.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. `v7.3.6` file has
-  `PWRSTS_OFF_ON` on these USB GDSCs.
-- [Phase 6] `CONFIG_CLK_GLYMUR_GCC` exists, selects `QCOM_GDSC`, default
-  `ARCH_QCOM`.
-- [Phase 8] Failure mode taken from the testers’ mail, not inferred:
-  s2idle abort and SMMU context fault. Severity HIGH on Glymur, not
-  universal.
-
-This is a tested, one-file suspend fix for USB host domains that already
-exist in 7.3.6. The GDSC core in this tree already implements the
-retention behavior the patch selects.
+- [Phase 1] Read the full upstream message with `git show
+  62c6146e5fde2`. Tags are as listed above, with no Fixes or Cc: stable.
+- [Phase 2] Read both handlers, `detect` (lines 889-964) and
+  `hpd_notify` (lines 1541-1573) in the local tree.
+- [Phase 2] Read `drm_bridge_connector.c` lines 143-226. `hpd_notify` is
+  called both from the `hpd_cb` IRQ path and after `->detect`.
+- [Phase 2] Read `drm_property_replace_global_blob`
+  (`drm_property.c:691-730`) and `_drm_edid_connector_property_update`.
+  Neither takes a lock.
+- [Phase 2] Checked `dp_ctrl.c` and `dp_link.c` for locks: only
+  `psm_mutex` in `dp_link.c:800`.
+- [Phase 3] `git blame`: the code comes from `5043357e75ba7` and
+  `3ea2d1c3d1547`. `git merge-base --is-ancestor` puts `3ea2d1c` in v7.2
+  and v7.3.
+- [Phase 3] `git diff 62c6146e5fde2~1 HEAD -- dp_display.c` shows no
+  differences. No follow-up or revert of `62c6146e5fde` exists in
+  mainline.
+- [Phase 3] `62c6146e5fde2` is in v7.4-rc1.
+- [Phase 4] `b4 dig -a` and `-m`: single v1 of a 13-patch series.
+  Reviewed-by from Dmitry; b4-ty applied only 04 (and 11 separately).
+  The Sashiko review concerns patch 3. No NAKs, no stable discussion.
+- [Phase 6] `git describe` gives v7.3.6. `git format-patch -1
+  62c6146e5fde2 | git apply --check` exits 0.
+- UNVERIFIED: whether the EDID blob double put has ever happened in
+  practice. No report was found, and the window inside
+  `replace_global_blob` is narrow, so this did not drive the verdict.
 
 **YES**
 
- drivers/clk/qcom/gcc-glymur.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_display.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
-index 7195d37bd7703..086c9d2081d0b 100644
---- a/drivers/clk/qcom/gcc-glymur.c
-+++ b/drivers/clk/qcom/gcc-glymur.c
-@@ -7778,7 +7778,7 @@ static struct gdsc gcc_usb20_prim_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb20_prim_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+index 4dcbd9b99d06b..3ca039ff57b86 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -450,6 +450,8 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+ {
+ 	struct platform_device *pdev = dp->msm_dp_display.pdev;
  
-@@ -7790,7 +7790,7 @@ static struct gdsc gcc_usb30_mp_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_mp_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
++	guard(mutex)(&dp->plugged_lock);
++
+ 	dp->panel->video_test = false;
  
-@@ -7802,7 +7802,7 @@ static struct gdsc gcc_usb30_prim_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_prim_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
+ 	msm_dp_aux_enable_xfers(dp->aux, false);
+@@ -458,7 +460,6 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+ 			dp->msm_dp_display.connector_type,
+ 			dp->link->sink_count);
  
-@@ -7814,7 +7814,7 @@ static struct gdsc gcc_usb30_sec_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_sec_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
+-	guard(mutex)(&dp->plugged_lock);
+ 	if (!dp->plugged)
+ 		return 0;
  
-@@ -7826,7 +7826,7 @@ static struct gdsc gcc_usb30_tert_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb30_tert_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
+@@ -500,6 +501,8 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
+ 	u32 sink_request;
+ 	int rc = 0;
  
-@@ -7838,7 +7838,7 @@ static struct gdsc gcc_usb3_mp_ss0_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb3_mp_ss0_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7850,7 +7850,7 @@ static struct gdsc gcc_usb3_mp_ss1_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb3_mp_ss1_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7898,7 +7898,7 @@ static struct gdsc gcc_usb_0_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb_0_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7910,7 +7910,7 @@ static struct gdsc gcc_usb_1_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb_1_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
-@@ -7922,7 +7922,7 @@ static struct gdsc gcc_usb_2_phy_gdsc = {
- 	.pd = {
- 		.name = "gcc_usb_2_phy_gdsc",
- 	},
--	.pwrsts = PWRSTS_OFF_ON,
-+	.pwrsts = PWRSTS_RET_ON,
- 	.flags = POLL_CFG_GDSCR | RETAIN_FF_ENABLE,
- };
- 
++	guard(mutex)(&dp->plugged_lock);
++
+ 	/* irq_hpd can happen at either connected or disconnected state */
+ 	drm_dbg_dp(dp->drm_dev, "Before, type=%d, sink_count=%d\n",
+ 			dp->msm_dp_display.connector_type,
 -- 
 2.53.0
 
