@@ -1,105 +1,107 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844451;
-	b=0xo2Qtz++QlF5T0uUwm62jKU+9s66HSlLLfkyDRmH1YrGBWjWnIgL6WaBJqdwoPsjDdI
-	 FIgQm91iGVgUVG/ck4FC3Io7wX4SkYMlSpx6HHsBoU4uErSvnh5Txak2fyaNNCSsbvvf+
-	 IPKFG89eZ0MxCfFFio7ibxuLECzMtNpKaKn3HieCF5TsR5p3W9BLNO+sFQ7kdpOf+cKi4
-	 zcmBqdY67i/jniIuYYE9P1mc4+kEGRAr1br+Gq96Rb+OTDLdDoHbPdk8bJS4gbvIzCz/k
-	 68NVu0UpzgIM+mSg576k5tXdtQD6SxaRKabcit/ScQtD/+c7H1cY+DwEFeEpGD1cTbg==
+	t=1797844457;
+	b=cjqDqo/la13tM7zpFvgviXlAZAGzpWOjQ0/IhbhGrbcMlqznLzbHLPEZ9MPC0EF8++TG
+	 m2qn2RKUDQTPH6E1+zLak2UgiPxgM0WvA2NQAnfTNct1boqDH3jlhfA2WDGGtnxoDalTd
+	 OseySV60nmGCxP8tpGqV9T415R4zXd2+jYCf9hxLwgvR+bvGZvgZEYq9I/5/y6shVnciS
+	 W1bzBlrOE5AjlF6wDlGw7FrfFQpemKtfEQnmNLuYyoHDAup1p8M6k+4HgFaY8mtWyRBfX
+	 OwdQFZ1So7uajH6aN8rbQ4dOboMmJQbmfM/uwd+fLbKT6s7sj7fTQ1j5w+2MOTZfUJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797844457;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Change-ID:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=K5SVYt9lrt5slVRuWL/YgVyKlBMXJwCPvo5FouOjtaU=;
-	b=pXvKnMTAqyoxBN5tSGKpDUed2aFqA57t/U4CcpixNf0Ik7LQbqBvGmU9aT3b4PssJ88R
-	 GhMKTk31SmZc1QDEx3btkVR3yPVGNAL/O4fKvubXi2WTpvEi8cy8yfy4StgxiN0iALJnk
-	 VEN5dtExvJu9i3n54LZ9E2PPaYdXIxoto/sIGhC98rJ0vDP7ZZQNzp8jfTcW4MN5ZruCE
-	 FU7eH6exN8uzZQCBY5n/WqlsYsLF3mzTYaWdhZLgiNylacIbVceGVUOl3htWH/P+FvRWd
-	 3jZOkKk15DNaN2l0kH/eEhJ4llb3aBfmfcO3YlJwW7DSOmfHaKWGAW05+bGv9ds7Fog==
+	bh=RBWBOzi1Y/nWR2ngS6/xOGc6XoL5xpzJlNgl/10zTmQ=;
+	b=EkznS2CuLrA8XLAXwIPfi+/toSzHi4N7mSVYhB/maiyrC4aJQDGh0y4WSghY1CBpXUgj
+	 +PGOCiOubdMTqYNwjQMgGOvqeX7Q+sVgagLujUT1UDoNdD6pTtMZcFPeU/qUKQKIlmO+C
+	 HDGAjYGna432PzYmssxrrJFWpne2oeLg3KWxrFMYIrzFi4IMRT9Q07rvcryKROW7weV5o
+	 bihKPn74ybpGRvIZgPrd/onpJ95bl/Tgy6f0ZFUMYn0OQ3ro3oWEcoV633Kxc1V2cVTxx
+	 B8joOkOnw4N1UlpMtnrIO+0wcnb9g8T7Tptl+Wz6pHgFuelRd7gl5DQ/7O//TnDRJzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cMa9aBhu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MnkNGv6X;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=koVKvY8j;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gF2sG6IM;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0221606A332
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 09:14:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0221606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81E6C606A31A
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 09:14:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81E6C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cMa9aBhu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MnkNGv6X
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7pG0m3785008
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 09:14:09 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=koVKvY8j;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gF2sG6IM
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL7pQwG4098069
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 09:14:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=K5SVYt9lrt5slVRuWL/YgV
-	yKlBMXJwCPvo5FouOjtaU=; b=cMa9aBhusNk8IOPHjnqeOgr740G/4MEyXjrnPJ
-	VRaGeFD6w3WIOe2dcvqIP8zKZ1l+c27P7jy/ecM6rQ/ChZW6d+1HazY9SwLvbMcV
-	DV2IUmHdWT/z/6VxWLblnWu7Tsc+Iw8xX2mWh/FFr+kk3CZgyJlQQBkV3UX8jh3Y
-	zkgUtH4Cx9qeBv323SBZiEoolEzDeCMSAPUvn/6m802Rw0undkIoFyd4OMX+Btng
-	+U7/q7/1BmVYaDbMWYfhVNgZyD7A4OMwCQ/7g/E0hVbXcoXgr7DbGDjuIvQLKzTJ
-	7truidQ26Q8ZkEujD3xzGj1K3+ikn/4Oy1Yu4NdmVM2GdrYA==
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	RBWBOzi1Y/nWR2ngS6/xOGc6XoL5xpzJlNgl/10zTmQ=; b=koVKvY8jR0dt8rYT
+	pmZoVHU05mUnbCIkKrY77yPN2WBEfypJTaxphFZayMg0MxzLmdI5CZSUhWPOqmMh
+	Rd2NPkPArxCPsWJSGozN6eP/dq2R1dz/tLtcW9A27bdUYEqtQUw3lqrXRD2liAZZ
+	yIHniZmYRf5VJWnQdF2fviganGBJ4ttemRq+Baa6yjrpQ/efVTCDXcnJhwTT1HCu
+	CaVhdm0LT5HovSjR7aTWV0IjRaWbumQ7h8HhALQ8/Dw75RCCjxGsnf5x2Fz5kM/0
+	mAhe9eCTjvMJdCUvqcyTaT/1NZ2RY0RT7zmStD6n/5X49dpsvtwkd83egEXfqaDL
+	xAS4EA==
 Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy2aghqb-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpyuj0ces-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 09:14:09 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b49dd1e77cso3349196a91.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 01:14:09 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 09:14:15 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bb813188f1so673832a91.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 01:14:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797844449; x=1798449249; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K5SVYt9lrt5slVRuWL/YgVyKlBMXJwCPvo5FouOjtaU=;
-        b=MnkNGv6XV+yibhkEkL7zvAcp2ui4Yke8H3affOiicJ4mzO4WXxnmG4nnuP5iNZje4i
-         g7LpRphi2Z8wgFPz6Xyp8WbZWu0X7yd1gjIPiaYUbUQnbC6xrYa8ukVWE3pgIP2BV1oL
-         Th9nFtegR7P/RHv0Iv/qnmGoUpnwSt6KNj7fOFFmz9f6ghNxeaM1U22S44ofMZscOFeJ
-         ZzB6r3F23Ls4QJgkiYrFbfmxHoGbzTHvaz/XKYAS0NCEBJO65LoqVopumksyzDDRe00m
-         G9m/GGMoIxn3+MXOs0Ffg+saDx07J+aL9++jJ9wp9VE8c3t0RLOdnjgrrdgFD6xmmWto
-         3HRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797844449; x=1798449249;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=oss.qualcomm.com; s=google; t=1797844454; x=1798449254; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=K5SVYt9lrt5slVRuWL/YgVyKlBMXJwCPvo5FouOjtaU=;
-        b=1mz6Z8PMgN8upGDTi/gpk2/kKug3AiY/1+whpGhO92RXx0GXd4vz3oXX0775RVPgXL
-         Kudqt6DSWhQfAMw4/3Aj/b7avwvmSuwdywvItOyXiFvYPhIXGtdVv+2fTjUl8sc404pP
-         zwyIY4LHVBjBMHZQhkkbSPOzsoB1NePUBMHaJ3oMr/Q35t5uFV6ygVigBIcjohKFV7Dj
-         2HdkPfwbbwycOUdiLlHT6HkyfUscjVOAswD2hOHScFykxYk5/pc5Iq3XlUdwZbqiNNft
-         fgJGx8DcTLe9D8gy4WBaks7Y3f1ZvzSYyhQyOvdfq9sy2JxMi2PmD575xjBiCgWcjdYv
-         gINA==
-X-Gm-Message-State: AB4q+uESpX6fjwnBf22McD9meBBQQi+nkgGnRdlMbOBJtLr3XJNeWfym
-	2EOBmHakXKdxAWmdkvAkZafPkcnzxGhUtEwkyeUcgEp5EBCqK4PjKTNTtc3r9hat9Q6qdT49gu+
-	8S1Sz2E5u4VMCd5eE1KWtAqTWAw0CRlfiMHN1hyWKnpiykx7s+A4LV6OYgt8hd/k9FmTf
-X-Gm-Gg: AZFdTZeAgReOwqRH8hxMmmgyn3VCdwYHfOIGkCiTyQopbPGzQOcewf2R+twqwaDsUA5
-	wGHqv+cypAP5Obs9DcMX0L03oei+UyyvdumES9RAQI8TCY1IBo9Ihx718Q63Zb/+pD9f22n9GZh
-	OIGIbDT20yzXmQJNnORPXyugXjLTScXIRmHHigOfdjNDgns+extkqSj3h2QCIXMJatlI6xb64dT
-	VtpBSPp9ZtBElLYcn9JcMUtbtEHwTXFCO/elerggbgfb9ZYxviBzXRtLGW+L5HNtXhRhnDMAESy
-	rGYwDDdHnPR5iKG1POMD7BuEQ7d3zU2ZzTYpKaiNzitjkTmOgiUAmuwH8eWacc+S/pdRBjvHIIA
-	h6LMrvdI2vj0OJKhBGP/pFVd4dHyJfp9FNzv4+vHeyt6kqXMq/MHu4ZaQLcC1n/G6A2AaoELg9f
-	VNqY7C0AjHOXpbTa2XZkpXealvuRs8ulnw+dX4
-X-Received: by 2002:a17:90b:2782:b0:3b9:7d35:41fc with SMTP id 98e67ed59e1d1-3b9b69654abmr4611689a91.48.1797844448500;
-        Mon, 21 Dec 2026 01:14:08 -0800 (PST)
-X-Received: by 2002:a17:90b:2782:b0:3b9:7d35:41fc with SMTP id 98e67ed59e1d1-3b9b69654abmr4611661a91.48.1797844447863;
-        Mon, 21 Dec 2026 01:14:07 -0800 (PST)
+        bh=RBWBOzi1Y/nWR2ngS6/xOGc6XoL5xpzJlNgl/10zTmQ=;
+        b=gF2sG6IMehgch/7XsWFPn6YYWJ8RLrR3KTDUZ9cNO7fmWyJOyIsJBEnjycAyPfmFj8
+         GoHPvgOf640IHYaPPgthtbAdH7THtUDvSarwo7zKVDTSZrDu21TQbGEsWLxSTpwNoVgk
+         F9gJAXA8YcIB4/d402suJ3vV/P3R+muSC2S9fhwK+vzW2AGoXWoQWOrMmDRt3/sud3vt
+         JxcoKg1wkoT6p/PttHACHf9sLWYWy8LSc4vfb3tTjwO3e00JPfRZEt+I/RsrQhLBbY2O
+         dfBSxxXTFRfi1FX94W+mXam7JBAsxoEMzdlqgqa3QcgYgsi56hH29UXqKLGoDaFyNhz6
+         P0CQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797844454; x=1798449254;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RBWBOzi1Y/nWR2ngS6/xOGc6XoL5xpzJlNgl/10zTmQ=;
+        b=cLY+X7ml1OHROXkFemoWlrFzKf5UNiTQHYy+QT193+6J6DQVFOWmTPfBFN/Q9R0Fqx
+         mkuPpca7Y2fpmQtpLfa0/+qE5noQH+bxtyeJwXWXORVSEEIjBPAafRjheigOZf7kDs9T
+         7YHc1wWpiiDjukk1dXmyBswye1W8ZVPCZQQ+WZpTEeyRmTkw+DY8BZIigx0ieJSOIPtU
+         Cx1kLfu2do7pxaRN8aVCMB0hlLRECFgJnIwH5L/3ubTjjGauPtuaR/Dv1dEEq0R7GZNH
+         TDtkCEIXVmkxdRzMKw1qqiChDUif7EK5049humqENxCBaEW533spcoRlniy+M/Ygzaww
+         m9Tg==
+X-Gm-Message-State: AB4q+uEQaNPJ+ywHUh1HlSVyb8W3AlTC2nyQl7IRqNeeTFZ9EfLNHLHK
+	oYqUYqnULGlYxDr7bUcBKzKvIwlUKf5QzFIguZKYFpInagM4fIPYWG33mRJKa6JhbmOw/vEGnSE
+	qYxnIgistnmB1FFw3KUct8cfgjoUZb79c673DhyPvc/lE8yCrl2jq8al0NRJwB785jsOE
+X-Gm-Gg: AZFdTZcdOQC6nGkVPuOOuY4V9SkPwGLB4dpt7W/uY/epudTgRddlo6b9676gva4Neyw
+	R+fNkBM26vEk2aXmb8dvOQD9ODLyNuq+WCbFK1FnfgvH78FtDNziLUA212PQKrWQISWJKFBo3RY
+	uFBsJTgExpT8W3nbHGUqc+kcMHSHqRpiv4khEEm1xz4I7w60YZVaTmpiy61H6/ACShDBSc49vpy
+	4U21mSUB4jo3Df3rdgEODA84jUkjVhSrjvNQqL3fgrcOd2iN0F3/6dDxj2HVVD9nix1CBCk0zqA
+	BaMMX9s9jA4VX0c440hIADDH9U8X3afwbIAvrRwXlYgrU3AYUivZp3gK9BVj2MX5sOsxvlf82hB
+	isiCo2ar5sRQLuQQDuzRZk1k1R5NB3vT9Xw2xUxjjT39uupZ46xYpd9202cGaWwwr8zhjf/eSlK
+	7sH4wanFcTTZ8c4KQidFrcvhAQUA2NcxPidOr3
+X-Received: by 2002:a17:90b:510c:b0:3b5:4f49:b828 with SMTP id 98e67ed59e1d1-3b9b6a8cc80mr5089136a91.67.1797844454240;
+        Mon, 21 Dec 2026 01:14:14 -0800 (PST)
+X-Received: by 2002:a17:90b:510c:b0:3b5:4f49:b828 with SMTP id 98e67ed59e1d1-3b9b6a8cc80mr5089116a91.67.1797844453747;
+        Mon, 21 Dec 2026 01:14:13 -0800 (PST)
 Received: from YUANJIEY2.qualcomm.com (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm5099115b3a.35.2026.12.21.01.14.02
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm5099115b3a.35.2026.12.21.01.14.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 01:14:07 -0800 (PST)
+        Mon, 21 Dec 2026 01:14:13 -0800 (PST)
 From: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
 To: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
         jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
@@ -108,11 +110,13 @@ To: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
         antomani103@gmail.com
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         freedreno@lists.freedesktop.org, yuanjie.yang@oss.qualcomm.com,
-        tingwei.zhang@oss.qualcomm.com
-Subject: [PATCH v3 0/9] drm/msm: fix unbind/rebind of the msm_dpu
-Date: Mon, 21 Dec 2026 17:11:28 +0800
-Message-ID: <20261221-dpu_unbind_rebind_display-v3-0-edc3853202f8@oss.qualcomm.com>
+        tingwei.zhang@oss.qualcomm.com, stable@vger.kernel.org
+Subject: [PATCH v3 1/9] drm/msm/dp: don't depopulate the eDP AUX bus on component unbind
+Date: Mon, 21 Dec 2026 17:11:29 +0800
+Message-ID: <20261221-dpu_unbind_rebind_display-v3-1-edc3853202f8@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221-dpu_unbind_rebind_display-v3-0-edc3853202f8@oss.qualcomm.com>
+References: <20261221-dpu_unbind_rebind_display-v3-0-edc3853202f8@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -123,103 +127,213 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261126-dpu_unbind_rebind_display-db9931c173dc
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX5di96MluysPL
- CBigrI2SKGxw6kqPX+6h/z/uYJrpa4x7vIsXHcShx9ugvO1otv+VfJa97K0YsZINT3tEDSn5pft
- zPl4RSTaGX4rVwmYyRoXVrMl3uxpNdo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX25e3edHbJJok
- ecgTNlY2Tc2txeB5hqK5BEXXI/+8Z6oVazJ6nLL5PF0WC3U4OES02N9+Qad36riSXUuG+A6Qakf
- s9EzpX90LngjDk3q5Yub/evMwFg5TKMZivEwaNgz8PQBc1B9aNbHQtVpg678vlWKken1/Amzl4+
- 4UpYs3SURbw9zsb9G1rgOml15iawrv1QXqUG639UN9vlvdE9cR5quZDvoIBcmWY2nilJ7gR1VG4
- /sCV9vgwehcq+AaLKrxzqWwakF76dEtdwfiRnDm00EqDIzSlmXzndn+hL3y7Nw2ucaVtVN9OlFA
- DAXaLDH74qBqxw2nGpTz7wWpE2ljxSz0oVuIp2T7wafjB9W7bOBblkQvAqPwnl5TOLujcuUOY1Z
- xQmX2+nKb9Uf0yolsSJKwIq4f62/LEYi0sLKl2YYn4Kq+54fqe2u6Nh+qFvp8GMr1teigdKB5YZ
- ZZvfxnjYH1O3nyQNB1A==
-X-Authority-Analysis: v=2.4 cv=RLkmjIi+ c=1 sm=1 tr=0 ts=6b28ede1 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=A4/5rKWG c=1 sm=1 tr=0 ts=6b28ede7 cx=c_pps
  a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=vReOrW7uIWGxiYuaIQAA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=Qd0XN51EstydY5QVziAA:9 a=QEXdDO2ut3YA:10
  a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-GUID: WT3k7BjbgJwM1mblshD7Y-q65nKm3cI7
-X-Proofpoint-ORIG-GUID: WT3k7BjbgJwM1mblshD7Y-q65nKm3cI7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfX7SQJBteA3d3j
+ nLd3DIf747+oHGVynHSYguPCruEHqbHrnPYP+w1RZdvHhDTzjCK9Hl9illxXpVfwqOQ4mpO6fcA
+ HO5VRThMLo8HcQsp8mItPaDZIvjAL6CVrb5eanjndPODsFNQQIxIpvlGWPmtk+AlW0E4mBQqOGk
+ ymbrP6PV9yyzTM1bbnVxU4oANj/gVz3W22A0J/L4jtO4PtoUV2dYV42BDnZxA+3IVIirqyr6F5X
+ GswVF9ckzJH2Htr3g/KreKlfU/0DaM8uAxHMFP0l+5Q5qE7ndXewOZJa88bw/ADTe70hmCSG5Tu
+ DU121DCs0sXfXmj+pf6uPaqKmgNYqFdi31Te+OiiQOJxx7h3juqauHQ0DQ4Gc8xOU3ogqgIwe8f
+ RfmQYkBckuIZybHfGWlp4jKypnpoJsM9diSAN9N7gmF3yflxgiyBedLv7vGngLWuKJEvLrFYn3m
+ ufZxbgBi2kxFAoPhkhw==
+X-Proofpoint-ORIG-GUID: 5mlJNNhPU5YdZ592U0lJQ4tXxmtvsWRi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNSBTYWx0ZWRfXxCsVbdeQNRyQ
+ tN1Ndmp2UpNf8iT4ICkG4zej+UnRlbhvBg7P1+W2T9lj1JEzVeQNSWGeeGnzOmCH0aFCKxKZkqI
+ IJA/w4rNkB+v+IiTjesjGO8Jrkr2sWQ=
+X-Proofpoint-GUID: 5mlJNNhPU5YdZ592U0lJQ4tXxmtvsWRi
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 bulkscore=0 priorityscore=1501 phishscore=0 malwarescore=0
- clxscore=1015 lowpriorityscore=0 adultscore=0 spamscore=0 suspectscore=0
+ suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 adultscore=0
+ lowpriorityscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210025
 
-Unbinding the msm_dpu component master and binding it again fails in
-several places on X1E80100. With the GPU firmware installed:
+Since commit e2969ee30252 ("drm/msm/dp: move of_dp_aux_populate_bus() to
+eDP probe()") the eDP AUX bus is populated at probe time with
+devm_of_dp_aux_populate_bus(), but msm_dp_display_unbind() still
+depopulates it. The panel is freed while dp->next_bridge still points at
+it, and the first connector probe after a rebind crashes:
 
-  echo ae01000.display-controller > /sys/bus/platform/drivers/msm_dpu/unbind
-  echo ae01000.display-controller > /sys/bus/platform/drivers/msm_dpu/bind
+  Unable to handle kernel paging request at virtual address
+  0000000800000000
+  Workqueue: events output_poll_execute
+   panel_edp_get_modes+0x1b8/0x480 [panel_edp]
 
-By where the failure shows up:
+Drop the depopulate and leave it to the devm action. That action runs
+after .remove, while the panel removal may still do AUX transfers and
+runtime resumes the DP device. So keep what those paths use until
+devres runs: drop msm_dp_aux_put() and let devres free the AUX structure
+and its mutex, and stop clearing drvdata in .remove, which the runtime
+PM callbacks need. The driver core clears drvdata after devres anyway.
 
- - unbind: the SQE and shadow BOs are freed while still vmapped
-   (patches 3-4)
- - bind: the eDP panel was freed on unbind (patch 1), and the GPU fails
-   to bind because leaked BOs keep its VM and SMMU context bank alive
-   (patches 6-7, patch 5 prepares for patch 6)
- - first GPU power-up after bind: the GMU is warm booted without its
-   firmware (patch 8), and the PDC left asleep by the previous GPU
-   instance is never woken up (patch 9)
-
-Patch 2 builds on patch 1 and patches 6-7 on patch 5, the others can be
-applied on their own.
-
-Changes in v3:
-- Rebased on next-20261218.
-- Patch 1: also fix rmmod msm. Let devres free the AUX structure and its
-  mutex instead of msm_dp_aux_put(), and stop clearing drvdata in
-  .remove, both are still used when devres removes the panel.
-- New patch 2: let devres free the audio structure.
-- Split v2 patch 4 into patches 6 (pwrup_reglist_bo) and 7 (preemption
-  buffers).
-- New patch 5: free everything a6xx_ucode_load() allocated when it or
-  anything after it in adreno_load_gpu() fails, through a new
-  ucode_unload hook, so that patch 6 frees pwrup_reglist_bo there
-  instead of only allocating it once.
-- Patch 8: also clear GMU_GENERAL_7 on legacy a6xx and skip the GMU
-  wrapper and RGMU.
-- Picked up Konrad's Reviewed-by on patch 9.
-- Link to v2: https://lore.kernel.org/r/20261215-dpu_unbind_rebind_display-v2-0-c54133fdf882@oss.qualcomm.com
-
-Tested on hamoa-iot-evk.
-
+Fixes: e2969ee30252 ("drm/msm/dp: move of_dp_aux_populate_bus() to eDP probe()")
+Cc: stable@vger.kernel.org
 Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
 ---
-Yuanjie Yang (9):
-      drm/msm/dp: don't depopulate the eDP AUX bus on component unbind
-      drm/msm/dp: free the audio structure with devres only
-      drm/msm/a6xx: don't leak the SQE vmap in a6xx_ucode_check_version()
-      drm/msm/a6xx: drop the shadow BO vmap on destroy
-      drm/msm/a6xx: free the ucode BOs when loading the GPU fails
-      drm/msm/a6xx: don't leak pwrup_reglist_bo
-      drm/msm/a6xx: free the preemption buffers on destroy
-      drm/msm/a6xx: clear the GMU TCM retention on destroy
-      drm/msm/a6xx: wake up a PDC left asleep by a previous GPU instance
+ drivers/gpu/drm/msm/dp/dp_aux.c     | 20 +++++---------------
+ drivers/gpu/drm/msm/dp/dp_aux.h     |  1 -
+ drivers/gpu/drm/msm/dp/dp_display.c | 21 ++++++---------------
+ 3 files changed, 11 insertions(+), 31 deletions(-)
 
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c      |  51 +++++++++++--
- drivers/gpu/drm/msm/adreno/a6xx_gpu.c      | 110 ++++++++++++++++++-----------
- drivers/gpu/drm/msm/adreno/a6xx_preempt.c  |   9 ++-
- drivers/gpu/drm/msm/adreno/adreno_device.c |   2 +
- drivers/gpu/drm/msm/dp/dp_audio.c          |  12 ----
- drivers/gpu/drm/msm/dp/dp_audio.h          |   9 ---
- drivers/gpu/drm/msm/dp/dp_aux.c            |  20 ++----
- drivers/gpu/drm/msm/dp/dp_aux.h            |   1 -
- drivers/gpu/drm/msm/dp/dp_display.c        |  41 +++--------
- drivers/gpu/drm/msm/msm_gpu.h              |   2 +
- 10 files changed, 141 insertions(+), 116 deletions(-)
----
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20261126-dpu_unbind_rebind_display-db9931c173dc
+diff --git a/drivers/gpu/drm/msm/dp/dp_aux.c b/drivers/gpu/drm/msm/dp/dp_aux.c
+index f46d96b0e4b3..155e844110e4 100644
+--- a/drivers/gpu/drm/msm/dp/dp_aux.c
++++ b/drivers/gpu/drm/msm/dp/dp_aux.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/delay.h>
+ #include <linux/iopoll.h>
++#include <linux/mutex.h>
+ #include <linux/phy/phy.h>
+ #include <drm/drm_print.h>
+ 
+@@ -692,6 +693,7 @@ struct drm_dp_aux *msm_dp_aux_get(struct device *dev,
+ 			      void __iomem *aux_base)
+ {
+ 	struct msm_dp_aux_private *aux;
++	int ret;
+ 
+ 	aux = devm_kzalloc_obj(dev, *aux);
+ 	if (!aux)
+@@ -700,7 +702,9 @@ struct drm_dp_aux *msm_dp_aux_get(struct device *dev,
+ 	init_completion(&aux->comp);
+ 	aux->cmd_busy = false;
+ 	aux->is_edp = is_edp;
+-	mutex_init(&aux->mutex);
++	ret = devm_mutex_init(dev, &aux->mutex);
++	if (ret)
++		return ERR_PTR(ret);
+ 
+ 	aux->dev = dev;
+ 	aux->phy = phy;
+@@ -720,17 +724,3 @@ struct drm_dp_aux *msm_dp_aux_get(struct device *dev,
+ 
+ 	return &aux->msm_dp_aux;
+ }
+-
+-void msm_dp_aux_put(struct drm_dp_aux *msm_dp_aux)
+-{
+-	struct msm_dp_aux_private *aux;
+-
+-	if (!msm_dp_aux)
+-		return;
+-
+-	aux = container_of(msm_dp_aux, struct msm_dp_aux_private, msm_dp_aux);
+-
+-	mutex_destroy(&aux->mutex);
+-
+-	devm_kfree(aux->dev, aux);
+-}
+diff --git a/drivers/gpu/drm/msm/dp/dp_aux.h b/drivers/gpu/drm/msm/dp/dp_aux.h
+index 4be02e8b4d0b..d6b29934d731 100644
+--- a/drivers/gpu/drm/msm/dp/dp_aux.h
++++ b/drivers/gpu/drm/msm/dp/dp_aux.h
+@@ -28,6 +28,5 @@ struct drm_dp_aux *msm_dp_aux_get(struct device *dev,
+ 			      struct phy *phy,
+ 			      bool is_edp,
+ 			      void __iomem *aux_base);
+-void msm_dp_aux_put(struct drm_dp_aux *aux);
+ 
+ #endif /*__DP_AUX_H_*/
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+index 3493cffb989a..aaabb953fdad 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -239,8 +239,6 @@ static void msm_dp_display_unbind(struct device *dev, struct device *master,
+ 	struct msm_dp_display_private *dp = dev_get_dp_display_private(dev);
+ 	struct msm_drm_private *priv = msm_drm_get_priv(master);
+ 
+-	of_dp_aux_depopulate_bus(dp->aux);
+-
+ 	msm_dp_aux_unregister(dp->aux);
+ 	dp->drm_dev = NULL;
+ 	dp->aux->drm_dev = NULL;
+@@ -552,7 +550,6 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
+ static void msm_dp_display_deinit_sub_modules(struct msm_dp_display_private *dp)
+ {
+ 	msm_dp_audio_put(dp->audio);
+-	msm_dp_aux_put(dp->aux);
+ }
+ 
+ static int msm_dp_init_sub_modules(struct msm_dp_display_private *dp)
+@@ -569,7 +566,7 @@ static int msm_dp_init_sub_modules(struct msm_dp_display_private *dp)
+ 			      dp->msm_dp_display.is_edp ? PHY_SUBMODE_EDP : PHY_SUBMODE_DP);
+ 	if (rc) {
+ 		DRM_ERROR("failed to set phy submode, rc = %d\n", rc);
+-		goto error;
++		return rc;
+ 	}
+ 
+ 	dp->aux = msm_dp_aux_get(dev, phy, dp->msm_dp_display.is_edp, dp->aux_base);
+@@ -577,7 +574,7 @@ static int msm_dp_init_sub_modules(struct msm_dp_display_private *dp)
+ 		rc = PTR_ERR(dp->aux);
+ 		DRM_ERROR("failed to initialize aux, rc = %d\n", rc);
+ 		dp->aux = NULL;
+-		goto error;
++		return rc;
+ 	}
+ 
+ 	dp->link = msm_dp_link_get(dev, dp->aux);
+@@ -585,7 +582,7 @@ static int msm_dp_init_sub_modules(struct msm_dp_display_private *dp)
+ 		rc = PTR_ERR(dp->link);
+ 		DRM_ERROR("failed to initialize link, rc = %d\n", rc);
+ 		dp->link = NULL;
+-		goto error_link;
++		return rc;
+ 	}
+ 
+ 	dp->panel = msm_dp_panel_get(dev, dp->aux, dp->link, dp->link_base,
+@@ -594,7 +591,7 @@ static int msm_dp_init_sub_modules(struct msm_dp_display_private *dp)
+ 		rc = PTR_ERR(dp->panel);
+ 		DRM_ERROR("failed to initialize panel, rc = %d\n", rc);
+ 		dp->panel = NULL;
+-		goto error_link;
++		return rc;
+ 	}
+ 
+ 	dp->ctrl = msm_dp_ctrl_get(dev, dp->link, dp->aux,
+@@ -604,7 +601,7 @@ static int msm_dp_init_sub_modules(struct msm_dp_display_private *dp)
+ 		rc = PTR_ERR(dp->ctrl);
+ 		DRM_ERROR("failed to initialize ctrl, rc = %d\n", rc);
+ 		dp->ctrl = NULL;
+-		goto error_link;
++		return rc;
+ 	}
+ 
+ 	dp->audio = msm_dp_audio_get(dp->msm_dp_display.pdev, dp->link_base);
+@@ -612,15 +609,10 @@ static int msm_dp_init_sub_modules(struct msm_dp_display_private *dp)
+ 		rc = PTR_ERR(dp->audio);
+ 		pr_err("failed to initialize audio, rc = %d\n", rc);
+ 		dp->audio = NULL;
+-		goto error_link;
++		return rc;
+ 	}
+ 
+ 	return rc;
+-
+-error_link:
+-	msm_dp_aux_put(dp->aux);
+-error:
+-	return rc;
+ }
+ 
+ static int msm_dp_display_set_mode(struct msm_dp *msm_dp_display,
+@@ -1384,7 +1376,6 @@ static void msm_dp_display_remove(struct platform_device *pdev)
+ 
+ 	component_del(&pdev->dev, &msm_dp_display_comp_ops);
+ 	msm_dp_display_deinit_sub_modules(dp);
+-	platform_set_drvdata(pdev, NULL);
+ }
+ 
+ static int msm_dp_pm_runtime_suspend(struct device *dev)
 
-Best regards,
---  
-Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+-- 
+2.43.0
