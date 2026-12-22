@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960070;
-	b=osiPO6yJKoUV1tlhk8ZYvYXPPUuO30sVrG/xYtaevFGYRFd3pmGi3X3E61m3xCfsd/vV
-	 R4CbWxOJmIVB/MdW37gQoZBKOHJSF8OXZ748G0QW3qrFAn1grh8DZWziUOhcJpLRbNuFk
-	 aa3ZTTNgENY3G6HdG4XKUl9iJQwyDzXphpnZ5hv55nEGwg7n4ZywSLsgTG6nmFERcgqaA
-	 9C9ra3og+xoivp535gn/hCnLimDu98orv8Awz1DCzRUHh1NSbDbezxxf0sj6nErpvSWMu
-	 WNJXASOsO0YjCOSc8XQFZko8713TItprMfN83sq24vzoKm25+30Rx+GoBQdIh/DvPDQ==
+	t=1797960080;
+	b=xZa9MWEIUvi6uhg8vDomnoLNfa+Rfe6iuMUdkc2qWlkblEg8POE0RJQ3yLqyP1/RhjEd
+	 jirNRIUMZOGdpjAbCObF0Xysm5S9TBl8KBL8hCNw3duvpT6F2egYVr135DVTFh6cxJpwD
+	 K5PKMPwc8YGpzDluZvydmjEFPw6gXk55PzUzekoQXTpeXjygnOanOVG8W6pkSZEWfKEZ8
+	 lhn1EgKQDPWremgUCgtDYgcRq65MaaFAa7X8ZNZmBDBUo2lCgH+WgnBp74wmvyqMfjtKo
+	 7oJPXF23gBjLPptu6+WzRZp5tmaDO8oSlkprtH6TJvH4rkCj5uOdLDm/p2LOD17o39g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960070;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797960080;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=JNnPNYb0o8MA4RvIZDjjbt0bbiH5PXJyj0+gDCCvHIk=;
-	b=P0H9bHRbULFGPufkORzNYA/RClq7gWOFk6kYDAQSH17gE+Sj18O/KLEuRejr+S8UtVdY
-	 Ea3+2cS9Y7dmvBJRrX6sCcEdUO8hDocfledyijkXPexyB7hQgKQ+UVdSalszqR96oCsOy
-	 hSoVQgk3j2nw6p2ofNb6+SZw63SWrDefnMYts8YJzyt19+tZfBPouRWTWRzO1wuayKL8b
-	 hMR+N2JrFkhqzivA7Fe3zFuelTsZLHO0r1oWSDG551zFoGS8viH41Au3M+fd8hAhZr944
-	 ZrVIyqyr+I/+wtJOSRh5npb3+MqMh6dIbb1YB2/T/P1Lr9LoIUS2Vt/PgRKw9ZDEQEQ==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=MgaICTvYm57fGLAzYpc1xq4e7mJHwVm5FSXF4QTrnGA=;
+	b=m5XPULdUJjmZLL2eERGwgcg7UEEldFSVrrmjcKM7MxMyXcxHoD2efVSMbjbByp5Zt4bj
+	 9TiY9892GKwErXT31GIfXYn/XZCo8+N4Rf628OVfLvb8gTwaL10brepjneEHdX6PwVR6d
+	 sQlemgfwGxSbv8WRp8w/J5xZum6J/qtXwhcNDJvQJhj+7w1SYp8NJj6KTsKWT51N3uCzV
+	 YJrQiDJaZpzWOfRA03XkN1clrbNOe+Bhj+8QnbUIpvBkjTa+JiF7EANCJqLT8jPSA1v0B
+	 SAUSI2bGnNPFs7AIzpMTfIaebDHa7qMNX/hvl1AT1CvXunUvRxEREMSZtNEek9UsGNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EWiWX+nM;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VR+rgJNZ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eRFVbsuh;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RV6LOypw;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A743D606A695
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A743D606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94A90606A334
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94A90606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EWiWX+nM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VR+rgJNZ
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH40sl4084776
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:21:08 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eRFVbsuh;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RV6LOypw
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH4aBq3034432
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:21:19 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	JNnPNYb0o8MA4RvIZDjjbt0bbiH5PXJyj0+gDCCvHIk=; b=EWiWX+nMakiZJ9QS
-	P4+tjHo4udk8zLdAlGn7OX1HnRIBjBMZsAMdRrN85yAohapIRJWyx8o/agfe97TG
-	AtFRnQCV5qjtlSjt/PFVNvDGGhEVCpo7FTX08ov34gdcj0dMy14JkgsdfzzycjM7
-	JIK8o2lHkXfMygfjb/yF/T+3ckTEkO7O97LiW5kycCzX3CCqSoSzzYJPtRjWwSLJ
-	wCaVWVJ2+CYB6cbvIA8oqstA/xSPG0J6ym/NH8Kkv9ktSaPCbfLjWxB6X6/ARe/M
-	J0ER9L5c3qtJx13pPQt377d8/0S3Kk++Rl/C0bQzAtimWvTAzKzifW79T5HRJYFm
-	W4nUlg==
+	MgaICTvYm57fGLAzYpc1xq4e7mJHwVm5FSXF4QTrnGA=; b=eRFVbsuhmrPdIEgi
+	QDBHcu8faaKVq7VOsLPbM0RQxdbNCclC+yiMOg/yZWHGfvzg2WwSXQelhl0So4b2
+	IuKdn/5eaPAVF0uf8pI3kk5E8ua2+5g7IR5uSWN20TWGSy6TYWZfjzlGaB/9q42j
+	JRg27jbeGJIn94uE1J1Btbgw8L8zCxbU0KDJfUeLWwsL+sXkoeIq4bJnfhfsOKY7
+	zO/MpP9vNVM87UAelxiXEs5W1jWSm4D/G/GCRTuV39eL/veZRXtI3hqAhEgmeKkG
+	X27edL3rolS3i6M6g5tgfbPnl7xHX2wTaVf9G/e/SDfzUZNHxlVwiE1+wIgPz4KD
+	fYN0Hw==
 Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqj29amk1-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr3098h7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:21:08 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b58410c467so1214119a91.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 09:21:08 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:21:18 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b574438300so1320656a91.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 09:21:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797960068; x=1798564868; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797960078; x=1798564878; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JNnPNYb0o8MA4RvIZDjjbt0bbiH5PXJyj0+gDCCvHIk=;
-        b=VR+rgJNZVsX79bbUfI11LE/mezCohpZzjmC1f3spoHn36bognNEOviuAXx9q2Nve/Y
-         +DiT1RJygMIwLxXYwz42wLSLnqzkQe1GuZrzqSBTXMkboeSa6KOUCLZF6DyHrV/pLTUv
-         uN9wj3XDsYAKxpy+ugN7AX8F6FE7lyGCwQfPQ+8GA/2YrgX8fuxAI3nCXN6qK3gpW0ri
-         nW/VPTrBgp+Ne1N8HH7IcRfTwBf67ApJ2jM5QIg4wGS9jrwci7NcmxmboZRtFy/FddJm
-         MtarQvMUZKaV4+r1Yy500qpYqFfVGcGL3QNHP7J9E8hIzJnycS6yHD5PIC78rJ7tAFIz
-         A8Mw==
+        bh=MgaICTvYm57fGLAzYpc1xq4e7mJHwVm5FSXF4QTrnGA=;
+        b=RV6LOypwjw1fP9gHtAeXyDCeFWRRvK3r+OFUDUZHqJZKGS4ejVZrQElx6JWSn+s8l/
+         tKUcU0BDuXqzWT2/C6gOZIXrg3iG65U/e3RPhGvdCot+/Gc21AAOZZ5OQvJo+6YTAfT3
+         oneCWKf1vGRD3EVZDKb8so1M04Xe034cfdcd1gOqQeI7MLwsDF3JVtofC44458qpWph4
+         KQSDxhUOLNDgYp9SyYgnKR4ESzC3Os/VpJ07fC4krx6vmEN8nPavc/xlsf23Ou2hIMuC
+         nAqErRKW800wPsf35z58qOvR1vYTng81wIgGUdnjAdOWDBt7Bm+zu550iHH6iOTZAGM9
+         tXoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960068; x=1798564868;
+        d=1e100.net; s=20260707; t=1797960078; x=1798564878;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JNnPNYb0o8MA4RvIZDjjbt0bbiH5PXJyj0+gDCCvHIk=;
-        b=vpA1YPUKBvpd2nKgPf+OmPpyNwjIxOYZEYfOC8+NQnDdeL8fYJJT+HjHth+YV1Fky5
-         1Ab7M6beDafa7kx45FORlUD5TUV5d7mB8HQi91hEtVnNvSmE5C7vBqP3J0bnUCcosJiU
-         NkQqhcIi3tfFZEpfLjDV72j+DtoGUJfews7L2QqBIPGWOMkIjeQraD2Tfdwb0O+tNoMX
-         gBMvba/8UDMvt8/mSMhZSXCfg2yBZZWQWy3wfaSnJMxa/QzA+TAS469+ebcIHDIAnFde
-         FgaEkFtrJsAiNsshhKY7kec/sqTi5QV8S4BdhGniJVNpu97y9wGIS9ZwYfj2PajhQtrQ
-         Z4rw==
-X-Forwarded-Encrypted: i=1; AL+hErG/pEUqYlBPE+Tuld3C0e26sc7Kx5wrBwDmS/8UQ07JJoigpTAVc+w4y7Xe4QsEHyGCSGx9Zky95V8FaF7E@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwsjJcCZ2123uvL+RU6GjjL668FYoTzfVXYsvU5oxBamoDLQTh
-	jYEZ2AzbrDT1kV8lsYk15M8RbrBqy9O8oWy0UMDhGHRW0v0rQXoEGLl/bC9P6S31xl1WVbLpPFK
-	1tFgEWeIAQ26Bw8/jW43lbTvnrpW+EliUZBZdmzS2Ooe8cEnNNfdczer1vK8fdxWB++Wz
-X-Gm-Gg: AZFdTZeKD1j0Uf+L+H4EVP7RobLDHslnm/BhFywYUPyCbd1bcI8VteCbT1+VzEIH6aj
-	hk97bl7PnnjCQQ8hZ+AQCVVuVUdGObKLvQuQUTgwkm1bD9SIoBdn8RdcJrPjkGG3vg2DjwmtAA/
-	OQwZtS9k3c0yxbPjhzoAczMGr/ge3ZYnF0JXEtYO1/s3HFEV+o2JRyNZxJDAgi8gEnTWNyt3X8t
-	pFXJH6jkq7p72QwmXmZB11xo+yqf579xBlVumElrfmKLEdH/8Ie19w0EbNL/nxUHH6Zx6VtChJD
-	1JPkl1rWzvGS0VoGg6tYcsaCfUnZd0EMl+zCkIMGytc9CNYML/4B+7/TLYi/5TFfEu9dhQsNDPr
-	NqGMiTG3RYteKvShIfexyM8cgrD9AVDg07/fmoOUBufbYUJulf9ighG2oYzFgg4wpkDm1zd5zfy
-	a+PWqtlmO84gyFQg==
-X-Received: by 2002:a17:90a:ae15:b0:3b9:b9e6:9915 with SMTP id 98e67ed59e1d1-3bbbb7d5402mr1872345a91.54.1797960067660;
-        Tue, 22 Dec 2026 09:21:07 -0800 (PST)
-X-Received: by 2002:a17:90a:ae15:b0:3b9:b9e6:9915 with SMTP id 98e67ed59e1d1-3bbbb7d5402mr1872311a91.54.1797960067016;
-        Tue, 22 Dec 2026 09:21:07 -0800 (PST)
+        bh=MgaICTvYm57fGLAzYpc1xq4e7mJHwVm5FSXF4QTrnGA=;
+        b=fnJRBL+S/WPVvIb6DIQjKtCxR7kB6eZat9kJSpD+wzQLc3wzPp+FtcaWAegQJI4wts
+         93sIKf1904MX7tBm5vG8jqdzqtxJ3/4uEz1LthUa2Zgc2EZGcKm2pd/Vt8hMgUVUzqi9
+         I0yqLk4voSyF45d5heoK6wJKWOurJio5rFTdlMkamZCFt9/s0+q+BDrSYDFHjSSDX5q9
+         3xWfVxc+Hh15gdISWW5uY8VjR4zAdeJWSyud8tHMRZ7t/TpwlsJWM8HeTrbS43c4a6PJ
+         IYFMavOwk3EJFvhLgi/1UK1gpgLzKhEQRWMI6Ko2oy4XLyg86a0iJvB+lW/M9cJX4zhF
+         apTQ==
+X-Forwarded-Encrypted: i=1; AL+hErFsnX+ynTZFT3sbXRcsPeaWkH/mis+ZcauDZ84tG0JYLSxUt1Xxb1OlOIoNuIme4Qquxc1BLNrJDzyUe2ng@vger.kernel.org
+X-Gm-Message-State: AB4q+uGlTtcSRCu7aR+R2FqQQb/M8aMEy+Raf3mLHCw4svRa5QDL6Zga
+	GVNs/+gowNnUEAxV6Mp90LyHqzsTYt+fhoq6dVvliUwk2okdnxcN4K7sReGFNn4ohExQ7Z449d2
+	AwSYuf1LOU4tj7I8tiWSyTJtDMXfOrYdn1KmWwhfwUng8B4RFgLJ/4HdbX9EyNz6b+FO6
+X-Gm-Gg: AZFdTZfJM2M8nIMiE89VWCmTQ4OGzO1TcKC/qi4TBRZYzcGyvsUdNYEWUwMYibnE3Yd
+	D4PK8obW2byfJmDhsLWA1A6scEfVT8fg4LFb5fDjFI7Yjk76getEe6VjQM8h6GidYOuNzVoFcKJ
+	fP6lO0ajHd5AgZc4v3cqR+6VKbga5xvG0+00fxs/HIvaCCeBDe/8FxmtW0gTtp8iVv5BfQaglD/
+	IOuva5RxskBHsbbNtlpxU/T9QeroOsHGUb1u6k8XMrVwB8w1hDwmvL+K16bOHnZgKkT/CZ8bSEV
+	vSDXVn2et8yWhSyye2WlL6rAzlJIUYfBwol+s9C4jO2tY5NT1VqgaCrARr2cycY1cnUvB5dJNYv
+	KUoUrXgm8qZxQIZBLkjLBp4+quxwbrNxpj2k3Fa3FBX0cCDRfgFlS1nhX4Cpy2sepo0l8d1SI3O
+	Iqbrb0rTS4FIH4gg==
+X-Received: by 2002:a17:90b:2d86:b0:3b9:5b7b:d0a6 with SMTP id 98e67ed59e1d1-3bbbb482fa6mr2569887a91.24.1797960077727;
+        Tue, 22 Dec 2026 09:21:17 -0800 (PST)
+X-Received: by 2002:a17:90b:2d86:b0:3b9:5b7b:d0a6 with SMTP id 98e67ed59e1d1-3bbbb482fa6mr2569859a91.24.1797960077122;
+        Tue, 22 Dec 2026 09:21:17 -0800 (PST)
 Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm14187433a91.17.2026.12.22.09.20.57
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm14187433a91.17.2026.12.22.09.21.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:21:06 -0800 (PST)
+        Tue, 22 Dec 2026 09:21:16 -0800 (PST)
 From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 22:49:49 +0530
-Subject: [PATCH RFC net-next v2 03/11] net: pcs: xpcs: separate platform
- data from device identity
+Date: Tue, 22 Dec 2026 22:49:50 +0530
+Subject: [PATCH RFC net-next v2 04/11] net: pcs: xpcs: Support Clause 37
+ USXGMII instances
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-qcom_xpcs_nord_emac-v2-3-8c0578d96f8a@oss.qualcomm.com>
+Message-Id: <20261222-qcom_xpcs_nord_emac-v2-4-8c0578d96f8a@oss.qualcomm.com>
 References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
 In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -154,107 +154,335 @@ Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
         bcm-kernel-feedback-list@broadcom.com,
         Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797960026; l=2125;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797960026; l=8884;
  i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
- bh=ezvSNGbK5oVVKlDsFCBkCR9VkFIj0YPQZ/pArX7EMUs=;
- b=qjyD97E0nCqssaz66qHpbqs0GQG+0qqo6zsKNflFjdRT+lsUJs/u8riZWQkUwq+AZVAbchfql
- EUteK/kMpxUBA5DBays21S23nVTtz/eM+/uncQqnevn8C2QxJznea6A
+ bh=IkqWlKyP9+uBttFlhZwk9dfERBKb59SFU/jFexZHXdU=;
+ b=mhwu0IO+I5x9v6FiFnAMBfkiqgtR8AmBq5vxzL3imqghNBLCQkpihbKAP8HoD9BZ7EB3iks4B
+ buZ+2m1Hdr3CrL0ughETNVn3wlmcuLBLSMs70IS4S1S+59Bj9cqAsF4
 X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
  pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfX0a/Xl/ieZDuW
- yQfmK6xHZvS/onxMrhAAUg0xjbBqxhbKSYnJKpjEZdUbTinpLr3uktz+h3Zv6v37TEAq6dWNU1Q
- okfSMKGWtESZ4wQvWIMeiLuQoQbzg1c=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfX1dAks5mQR8jh
- v+kPkz5J4eykWz/lklSjV09os30Xr0xOPHOcoqPvu1/8kV/o7XLlyAvuGlExHgkVNlb8/b07p2B
- VCix+KsmtBQNeuzMj4/0WWoxzrdo9Nl+kW+7s2nerfLb7O2RNilJN+1HM5UeZMLRCt7HG27FXBB
- TsZsXc7bNvJawlwaBr0G5Rso3fkgv4IW/JjiPLAPRz/1cCoGPyViD6t0KjAtqxDNkHPzp7wxZSM
- gZt4XuZyGysrYJm64RX8OR+BBPNhqFvQP4TQho0WUSvMCd29r0KVO2G8mGCWwctjqNWlgqQlncB
- YCIRp7XF1UlXgBad0iWc6m3dFr0cBVDyFMNC/AudSyxvXWCVDNDA018Jy5mPYw85Iky++AzMRrn
- wBjcamGe04wkSOL1eeS1HbpssIonm9kaHTW/DVTsrRaMzBtwON0tEvhUXSw+RFPZcseuZjkcQoj
- 5NSSiZoUpHs1kx8/Ebg==
-X-Proofpoint-ORIG-GUID: SIot20MghsU44w6hBQLQi-CzdQBVFRjk
-X-Proofpoint-GUID: SIot20MghsU44w6hBQLQi-CzdQBVFRjk
-X-Authority-Analysis: v=2.4 cv=B9EsQ+tM c=1 sm=1 tr=0 ts=6b2ab184 cx=c_pps
+X-Proofpoint-ORIG-GUID: 5kB97Yqj1lKrIPepDaRHcihwWnhlqH7t
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfXyuxGthN+ZE2S
+ ho//O86f5U6VwW2wR/HLZfZ0M6/x8/Psp1gmbSanEYv52KXQVNGM2bqrbXfFzr50yNAjRu8ihkT
+ OJze6IY+82DgYSIFnB5smfI0Zd7IWtU=
+X-Proofpoint-GUID: 5kB97Yqj1lKrIPepDaRHcihwWnhlqH7t
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfX+TNVvHOHFru6
+ m1V+zxnnAF4WkdJQF+pIMNygqi90iydc0W5oHHfVEL/pAwzPKwTVfpoikqEYR6LmQkwJLy8MXFn
+ Bz1IU35JkXT3GJime1dLlUOsYUPuoVbkoOdNib6WaET+dKExn3y/qZZVraHHgrI+v50iMkzwRQ7
+ V9lqrszFIdjoHFdzvyJsIFBAXEe8pM7DOsRmnP4Ek7NoXP3Yz0LAN4TX+muWxICIam+NiUI+HqP
+ /WKdhdRwkvIPNtVKRXaxgrG38ehwYDYNV3L7tSav7UcFlZQauqELdG4N5W9C3VxzoQqScWPi+c3
+ 7YNf8yhJFrWl1PLfb22ghInl9099nzAJneJsNLzLZPyqSBGwS9GWKuMibXyisGbjXwAtwMcRgdT
+ SiOSX5v563+/gSHljd2z2BeYV7/jDmmRsFPN4zRoj3YTBopRLu6EM+wtTyNkDmHonN6rimaJ5yC
+ OIufSP9dObRn4dmVQ7A==
+X-Authority-Analysis: v=2.4 cv=CLu/zhrD c=1 sm=1 tr=0 ts=6b2ab18e cx=c_pps
  a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=6CRklW3AbHPCHm2wk4YA:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=aij10-TR_1igEf0KujUA:9 a=QEXdDO2ut3YA:10
  a=mQ_c8vxmzFEMiUWkPHU9:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_05,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 adultscore=0 bulkscore=0 lowpriorityscore=0
- phishscore=0 spamscore=0 suspectscore=0 impostorscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 malwarescore=0 suspectscore=0 spamscore=0
+ phishscore=0 adultscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220053
 
-Allow platform XPCS drivers to provide platform-specific flags
-separately from the PCS and PMA device identity.
-
-The Qualcomm XPCS driver will use this to select Clause 37 USXGMII
-instead of the existing Clause 73 implementation.
+Some DesignWare XPCS integrations use vendor MII Clause 37 control and
+status for USXGMII. Select that programming model with a platform flag
+supplied by the provider and use a USXGMII-only descriptor without
+applying the normal descriptor-list ID match. Keep Clause 73 users
+unchanged.
 
 Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 ---
- drivers/net/pcs/pcs-xpcs.c | 10 ++++++----
- drivers/net/pcs/pcs-xpcs.h | 10 +++++++++-
- 2 files changed, 15 insertions(+), 5 deletions(-)
+Again a change I am not very happy about. Please let me know if there's
+a better way to use CL37 instead of the existing CL73 USXGMII
+implementation.
+---
+ drivers/net/pcs/pcs-xpcs.c   | 141 +++++++++++++++++++++++++++++++++++++++++++
+ drivers/net/pcs/pcs-xpcs.h   |  18 ++++++
+ include/linux/pcs/pcs-xpcs.h |   1 +
+ 3 files changed, 160 insertions(+)
 
 diff --git a/drivers/net/pcs/pcs-xpcs.c b/drivers/net/pcs/pcs-xpcs.c
-index 34307fe689a7..3ecba4c57a9a 100644
+index 3ecba4c57a9a..4fc0cd819064 100644
 --- a/drivers/net/pcs/pcs-xpcs.c
 +++ b/drivers/net/pcs/pcs-xpcs.c
-@@ -1597,14 +1597,16 @@ static void xpcs_clear_clks(struct dw_xpcs *xpcs)
+@@ -288,6 +288,7 @@ static int xpcs_soft_reset(struct dw_xpcs *xpcs,
+ 	switch (compat->an_mode) {
+ 	case DW_AN_C73:
+ 	case DW_10GBASER:
++	case DW_AN_C37_USXGMII:
+ 		dev = MDIO_MMD_PCS;
+ 		break;
+ 	case DW_AN_C37_SGMII:
+@@ -360,6 +361,54 @@ static int xpcs_read_fault_c73(struct dw_xpcs *xpcs,
+ 	return 0;
+ }
  
- static int xpcs_init_id(struct dw_xpcs *xpcs)
++static int xpcs_config_aneg_c37_usxgmii(struct dw_xpcs *xpcs)
++{
++	u16 mask, val;
++	int ret;
++
++	/* Select BASE-R PCS mode. */
++	ret = xpcs_modify(xpcs, MDIO_MMD_PCS, MDIO_CTRL2,
++			  DW_PCS_TYPE_SEL, MDIO_PCS_CTRL2_10GBR);
++	if (ret < 0)
++		return ret;
++
++	/* Enable USXGMII before accessing the MII MMD registers. */
++	ret = xpcs_modify_vpcs(xpcs, DW_VR_XS_PCS_DIG_CTRL1,
++			       DW_USXGMII_EN, DW_USXGMII_EN);
++	if (ret < 0)
++		return ret;
++
++	/* Select single-port 10G-SXGMII mode. */
++	ret = xpcs_modify_vpcs(xpcs, DW_VR_XS_PCS_KR_CTRL,
++			       DW_USXG_MODE_SEL,
++			       FIELD_PREP(DW_USXG_MODE_SEL,
++					  DW_USXG_MODE_10G_SXGMII));
++	if (ret < 0)
++		return ret;
++
++	/* Disable Clause 37 AN before changing its configuration. */
++	ret = xpcs_modify(xpcs, MDIO_MMD_VEND2, MII_BMCR,
++			  BMCR_ANENABLE, 0);
++	if (ret < 0)
++		return ret;
++
++	/* Configure USXGMII per XPCS databook section 7.6. */
++	mask = DW_VR_MII_AN_CTRL_8BIT | DW_VR_MII_SGMII_LINK_STS |
++	       DW_VR_MII_TX_CONFIG_MASK | DW_VR_MII_PCS_MODE_MASK |
++	       DW_VR_MII_AN_INTR_EN;
++	val = FIELD_PREP(DW_VR_MII_TX_CONFIG_MASK,
++			 DW_VR_MII_TX_CONFIG_PHY_SIDE_SGMII) |
++	      DW_VR_MII_SGMII_LINK_STS;
++
++	ret = xpcs_modify(xpcs, MDIO_MMD_VEND2, DW_VR_MII_AN_CTRL,
++			  mask, val);
++	if (ret < 0)
++		return ret;
++
++	return xpcs_modify(xpcs, MDIO_MMD_VEND2, MII_BMCR,
++			   BMCR_ANENABLE, BMCR_ANENABLE);
++}
++
+ static void xpcs_link_up_usxgmii(struct dw_xpcs *xpcs, int speed)
  {
--	const struct dw_xpcs_info *info;
-+	const struct dw_xpcs_platform_data *pdata;
+ 	int ret, speed_sel;
+@@ -690,6 +739,7 @@ static unsigned int xpcs_inband_caps(struct phylink_pcs *pcs,
  
--	info = dev_get_platdata(&xpcs->mdiodev->dev);
--	if (!info) {
-+	pdata = dev_get_platdata(&xpcs->mdiodev->dev);
-+	if (!pdata) {
- 		xpcs->info.pcs = DW_XPCS_ID_NATIVE;
- 		xpcs->info.pma = DW_XPCS_PMA_ID_NATIVE;
-+		xpcs->flags = 0;
- 	} else {
--		xpcs->info = *info;
-+		xpcs->info = pdata->info;
-+		xpcs->flags = pdata->flags;
+ 	switch (compat->an_mode) {
+ 	case DW_AN_C73:
++	case DW_AN_C37_USXGMII:
+ 		return LINK_INBAND_ENABLE;
+ 
+ 	case DW_AN_C37_SGMII:
+@@ -751,6 +801,16 @@ static void xpcs_pre_config(struct phylink_pcs *pcs, phy_interface_t interface)
+ 		return;
  	}
  
- 	return xpcs_identify(xpcs);
++	if (compat->an_mode == DW_AN_C37_USXGMII) {
++		ret = xpcs_modify(xpcs, MDIO_MMD_PCS, MDIO_CTRL2,
++				  DW_PCS_TYPE_SEL, MDIO_PCS_CTRL2_10GBR);
++		if (ret < 0) {
++			dev_err(&xpcs->mdiodev->dev, "PCS mode selection failed: %pe\n",
++				ERR_PTR(ret));
++			return;
++		}
++	}
++
+ 	ret = xpcs_soft_reset(xpcs, compat);
+ 	if (ret)
+ 		dev_err(&xpcs->mdiodev->dev, "soft reset failed: %pe\n",
+@@ -976,6 +1036,11 @@ static int xpcs_do_config(struct dw_xpcs *xpcs, phy_interface_t interface,
+ 		if (ret)
+ 			return ret;
+ 		break;
++	case DW_AN_C37_USXGMII:
++		ret = xpcs_config_aneg_c37_usxgmii(xpcs);
++		if (ret)
++			return ret;
++		break;
+ 	case DW_2500BASEX:
+ 		ret = xpcs_config_2500basex(xpcs);
+ 		if (ret)
+@@ -1193,6 +1258,57 @@ static int xpcs_get_state_2500basex(struct dw_xpcs *xpcs,
+ 	return 0;
+ }
+ 
++static int xpcs_get_state_c37_usxgmii(struct dw_xpcs *xpcs,
++				      struct phylink_link_state *state)
++{
++	u16 speed;
++	int ret;
++
++	state->link = false;
++	state->an_complete = false;
++	state->speed = SPEED_UNKNOWN;
++	state->duplex = DUPLEX_UNKNOWN;
++	state->pause = 0;
++
++	ret = xpcs_read(xpcs, MDIO_MMD_VEND2, DW_VR_MII_AN_INTR_STS);
++	if (ret < 0)
++		return ret;
++
++	state->an_complete = !!(ret & DW_VR_MII_AN_STS_C37_ANCMPLT_INTR);
++	state->link = !!(ret & DW_VR_MII_USXG_LINK);
++	if (!state->link)
++		return 0;
++
++	speed = FIELD_GET(DW_VR_MII_USXG_SPEED, ret);
++	switch (speed) {
++	case DW_VR_MII_USXG_SPEED_10:
++		state->speed = SPEED_10;
++		break;
++	case DW_VR_MII_USXG_SPEED_100:
++		state->speed = SPEED_100;
++		break;
++	case DW_VR_MII_USXG_SPEED_1000:
++		state->speed = SPEED_1000;
++		break;
++	case DW_VR_MII_USXG_SPEED_10000:
++		state->speed = SPEED_10000;
++		break;
++	case DW_VR_MII_USXG_SPEED_2500:
++		state->speed = SPEED_2500;
++		break;
++	case DW_VR_MII_USXG_SPEED_5000:
++		state->speed = SPEED_5000;
++		break;
++	default:
++		state->link = false;
++		return 0;
++	}
++
++	state->duplex = DUPLEX_FULL;
++
++	return 0;
++}
++
+ static void xpcs_get_state(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 			   struct phylink_link_state *state)
+ {
+@@ -1226,6 +1342,12 @@ static void xpcs_get_state(struct phylink_pcs *pcs, unsigned int neg_mode,
+ 			dev_err(&xpcs->mdiodev->dev, "%s returned %pe\n",
+ 				"xpcs_get_state_c37_1000basex", ERR_PTR(ret));
+ 		break;
++	case DW_AN_C37_USXGMII:
++		ret = xpcs_get_state_c37_usxgmii(xpcs, state);
++		if (ret)
++			dev_err(&xpcs->mdiodev->dev, "%s returned %pe\n",
++				"xpcs_get_state_c37_usxgmii", ERR_PTR(ret));
++		break;
+ 	case DW_2500BASEX:
+ 		ret = xpcs_get_state_2500basex(xpcs, state);
+ 		if (ret)
+@@ -1493,6 +1615,20 @@ static const struct dw_xpcs_compat nxp_sja1110_xpcs_compat[] = {
+ 	}
+ };
+ 
++static const struct dw_xpcs_compat synopsys_xpcs_c37_usxgmii_compat[] = {
++	{
++		.interface = PHY_INTERFACE_MODE_USXGMII,
++		.an_mode = DW_AN_C37_USXGMII,
++	}, {
++	}
++};
++
++static const struct dw_xpcs_desc xpcs_c37_usxgmii_desc = {
++	.id = DW_XPCS_ID,
++	.mask = DW_XPCS_ID_MASK,
++	.compat = synopsys_xpcs_c37_usxgmii_compat,
++};
++
+ static const struct dw_xpcs_desc xpcs_desc_list[] = {
+ 	{
+ 		.id = DW_XPCS_ID,
+@@ -1529,6 +1665,11 @@ static int xpcs_identify(struct dw_xpcs *xpcs)
+ 	if (ret < 0)
+ 		return ret;
+ 
++	if (xpcs->flags & DW_XPCS_USXGMII_C37_AN) {
++		xpcs->desc = &xpcs_c37_usxgmii_desc;
++		return 0;
++	}
++
+ 	for (i = 0; i < ARRAY_SIZE(xpcs_desc_list); i++) {
+ 		const struct dw_xpcs_desc *entry = &xpcs_desc_list[i];
+ 
 diff --git a/drivers/net/pcs/pcs-xpcs.h b/drivers/net/pcs/pcs-xpcs.h
-index 929fa238445e..bd99de569833 100644
+index bd99de569833..dd39774639d1 100644
 --- a/drivers/net/pcs/pcs-xpcs.h
 +++ b/drivers/net/pcs/pcs-xpcs.h
-@@ -94,8 +94,15 @@
+@@ -12,6 +12,9 @@
+ /* Vendor regs access */
+ #define DW_VENDOR			BIT(15)
+ 
++/* SR_XS_PCS_CTRL2 */
++#define DW_PCS_TYPE_SEL			GENMASK(3, 0)
++
+ /* VR_XS_PCS */
+ #define DW_USXGMII_RST			BIT(10)
+ #define DW_USXGMII_EN			BIT(9)
+@@ -23,6 +26,9 @@
+ #define DW_RXFIFO_ERR			GENMASK(6, 5)
+ #define DW_PSEQ_ST			GENMASK(4, 2)
+ #define DW_PSEQ_ST_GOOD			FIELD_PREP(GENMASK(4, 2), 0x4)
++#define DW_VR_XS_PCS_KR_CTRL		0x0007
++#define DW_USXG_MODE_SEL		GENMASK(12, 10)
++#define DW_USXG_MODE_10G_SXGMII		0
+ 
+ /* SR_MII */
+ #define DW_USXGMII_FULL			BIT(8)
+@@ -61,6 +67,7 @@
+ 
+ #define DW_VR_MII_AN_CTRL		0x8001
+ #define DW_VR_MII_AN_CTRL_8BIT			BIT(8)
++#define DW_VR_MII_SGMII_LINK_STS		BIT(4)
+ #define DW_VR_MII_TX_CONFIG_MASK		BIT(3)
+ #define DW_VR_MII_TX_CONFIG_PHY_SIDE_SGMII	0x1
+ #define DW_VR_MII_TX_CONFIG_MAC_SIDE_SGMII	0x0
+@@ -77,6 +84,14 @@
+ #define DW_VR_MII_C37_ANSGM_SP_100		0x1
+ #define DW_VR_MII_C37_ANSGM_SP_1000		0x2
+ #define DW_VR_MII_C37_ANSGM_SP_LNKSTS		BIT(4)
++#define DW_VR_MII_USXG_SPEED			GENMASK(12, 10)
++#define DW_VR_MII_USXG_SPEED_10			0
++#define DW_VR_MII_USXG_SPEED_100		1
++#define DW_VR_MII_USXG_SPEED_1000		2
++#define DW_VR_MII_USXG_SPEED_10000		3
++#define DW_VR_MII_USXG_SPEED_2500		4
++#define DW_VR_MII_USXG_SPEED_5000		5
++#define DW_VR_MII_USXG_LINK			BIT(14)
+ 
+ #define DW_VR_MII_EEE_MCTRL0		0x8006
+ #define DW_VR_MII_EEE_LTX_EN			BIT(0)  /* LPI Tx Enable */
+@@ -94,6 +109,9 @@
  #define DW_VR_MII_DIG_CTRL2_TX_POL_INV		BIT(4)
  #define DW_VR_MII_DIG_CTRL2_RX_POL_INV		BIT(0)
  
-+struct dw_xpcs_platform_data {
-+	struct dw_xpcs_info info;
-+	unsigned long flags;
-+};
++/* Platform flags */
++#define DW_XPCS_USXGMII_C37_AN		BIT(0)
 +
- #define DW_XPCS_INFO_DECLARE(_name, _pcs, _pma)				\
--	static const struct dw_xpcs_info _name = { .pcs = _pcs, .pma = _pma }
-+	static const struct dw_xpcs_platform_data _name = {		\
-+		.info = { .pcs = _pcs, .pma = _pma },			\
-+	}
- 
- struct dw_xpcs_desc;
- 
-@@ -107,6 +114,7 @@ enum dw_xpcs_clock {
- 
- struct dw_xpcs {
+ struct dw_xpcs_platform_data {
  	struct dw_xpcs_info info;
-+	unsigned long flags;
- 	const struct dw_xpcs_desc *desc;
- 	struct mdio_device *mdiodev;
- 	struct clk_bulk_data clks[DW_XPCS_NUM_CLKS];
+ 	unsigned long flags;
+diff --git a/include/linux/pcs/pcs-xpcs.h b/include/linux/pcs/pcs-xpcs.h
+index 36073f7b6bb4..4ea995b70150 100644
+--- a/include/linux/pcs/pcs-xpcs.h
++++ b/include/linux/pcs/pcs-xpcs.h
+@@ -20,6 +20,7 @@
+ #define DW_2500BASEX			3
+ #define DW_AN_C37_1000BASEX		4
+ #define DW_10GBASER			5
++#define DW_AN_C37_USXGMII		6
+ 
+ enum dw_xpcs_pcs_id {
+ 	DW_XPCS_ID_NATIVE = 0,
 
 -- 
 2.34.1
