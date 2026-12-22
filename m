@@ -1,103 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797896761;
-	b=AfJG1vToOyBZwOYDAPc+n8btdETjvtuabUp0kIaK1/3wfwbDocr0SWrQszwJ5MD2PZRG
-	 S0Bkl9BGfyHOMvBr8fwz7w7PmWHu18nRi9mBSX9rqN1aTTqDsQkH1QojfJYhOCIuQeaLs
-	 ORQHEdLjUNizbHFE15slujc2m9o+lJ1bMURshZKd4Rf3AEuCFzrCfLD/7SHdixp/hYWfv
-	 DK45HXWlA23417d3UWocRca2VT+al9k7/VE4ewP+V0MSUA5qQzvxz0C92rCMvtddcAx3H
-	 quAhj49h2ayNCK/UO20zD5SJn1EgTYwjIebR9BxSUno+0m9JngGmcPL0s5Uwg+Qmp0A==
+	t=1797903475;
+	b=ADfLpUCzvolFhz/gUIpijGQmsdlDmY2WgQxSfcH5/wNJSxeCu49G2nGCEA1HrvOT2lq/
+	 ORItss3SsnNo63FfW59y3TezLeWViokRbGoU/s2FNOChNXvq1MmlPmjNM+y2NQEB8c4w9
+	 K1P6T2Q/2wTEKv5L1m5MA4cWaMBCd9PvEqbX5ziWj2Ka15p5LiEqO4zrNYTzyZUMKd/EV
+	 1wGTJNNwVTHJsi9jqZdde+/paueo6vE2jXbdYpcFpzAI3/IuWI0LxUs+5mALtrT2Dqqt4
+	 RwLtqXBNAljUwbvvphwAQ4RqTjgKms91RKhcbgMwnE3KfA5vARTi3wXKJxwmS6eD/xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797896761;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EalGivwdmda1p8nWBn3PeV4mkIwRJ/cqt5UBt79Wrg4=;
-	b=1+xAVZxWbOOWLi/cgAlXpwPuLMcW+2CkxSe2ZquScBJd47bXhKz6nDjbTmToyaWsf+vB
-	 PgFZVtohXMtXulGU9hZkhGmtWzcmqFw/TEKCpQybdYy3axdoW7sao34mrTVAaAk0GJQ1v
-	 pgs6/jFdyTr2jaVVuk31BJfl5XquqrQrUZmf01oTWWmaySOQEgCUcrZ1PtySlxOYbLCWd
-	 zySOIHOWCJmVZT5ySq58DnfTs4SD6ZsHEF1HFw7P9fLTIzlUFbmn3oeS/23IoZdwll0W/
-	 csa5f33Aav3DtvU1kFDcEHzjymRJ5VnGM+9m+EAbtKBIYYO+PDWG2bNXNdxlN/2lcwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797903475;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=JViktNUq7LeondKZ7GFCAdJWlAtJLg7OwFNPK02Epa4=;
+	b=XgmLyAVOQnFk2lyd27HzWa+N/YPR8bDW4kNW3qpsIPbbj/KokWOcfL3WV6LIPoq4PJtO
+	 RCM628XFYukgFfrtJKn+1MhGB1B8dJH7+6Gf3YLwc7Nu80qGlJnJq+F9MC11dj/sxE58F
+	 OhASD287dEiU5kmGHcJzdoN6hmOpJee9lMCmJtFVy7e+hKm0pSa15cMk7gFvh6vOEBxU1
+	 e3ZqPqqQGxq/SLKLk3pPO+rmqDX1BzfHqjzpMWmK6PXBLacmvRo05qBjM+na9oHxvNgPt
+	 v43qQ6EO7JuRYl9u1PS7HRapAs1lVqhnSLjh++Oy/15/LGd6zsZv1r7+ocPpTkrI3nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VoLgAI5O;
-	arc=none smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lfe0O5iy;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Ml/Wr8q4";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F295606A68E
-	for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 23:46:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F295606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20278606A31A
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 01:37:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20278606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VoLgAI5O
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-48eee44b908so126616fac.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 15:46:00 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lfe0O5iy;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ml/Wr8q4
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0kRhv2820671
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 01:37:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=JViktNUq7LeondKZ7GFCAdJW
+	lAtJLg7OwFNPK02Epa4=; b=lfe0O5iycbrRqmYOBUGehcETxeUbDTRdzYfI1P+I
+	ZcgesA98HL6Lxyi/b+82FwFard0tnx8Y7x+SZ4ntiyMuQ/goF0U9zdmcvnJBRxZ/
+	u0zZ4GsE+gn+l6+k6qioPloybJrYmjYEIREGvZdGIoM2O54+b1BdGJ4g1g7fqxEz
+	c8GL3hcT7ik2j+n+x4q1UDMnZc91mhHzsIRJfiEhkS491XzPBhyoOFvaNlJdJf1J
+	kRDooGJtFjLNtERQEom8x36Wd9WmfZ8TX0Er9Vbimt6iNQkvKYwq80qxF0OtlY7N
+	0GGZNslGxNUil5062HdTT/KQKHQKdgFtov9E7vPGssNnfA==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rkqtm-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 01:37:48 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38ab6e9c69bso525026eec.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 17:37:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797896759; x=1798501559; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EalGivwdmda1p8nWBn3PeV4mkIwRJ/cqt5UBt79Wrg4=;
-        b=VoLgAI5OhbN4CnXmjFM2GYxeIH8aIQk7EfFNsBIp5yIFbXxl8aMoPKan4dCan5z4Bl
-         FxRSWT1mzZmH/idFlPDOGItKWRQnxIlF4wxSiIvjGI7SdFTD/OFh9K9JqhvIfd+qnMGz
-         uzOHpRsgZyfji1d8GmW7juNetn9YKn6U3PE8ulFCTy4QB83BxBBAplVachlv0AoJjwhm
-         ZW4fLJYvcWaa25Z5U4tNyJslDg6DSQXH4Zmaj5Wqefedz49T37AOorbO252jPoKwF5vs
-         3jP3F8DvPjXJztGK7JDO83lMLlwwAd/YsH+v/jVntPXlU644at+/auP26tVnawIuLirF
-         dCBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797896759; x=1798501559;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=oss.qualcomm.com; s=google; t=1797903468; x=1798508268; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EalGivwdmda1p8nWBn3PeV4mkIwRJ/cqt5UBt79Wrg4=;
-        b=EyAoPClbXh2AO6Vswe2IrIwV8dfawNQKErnw46jr+uiugs9XU/BWVKbMyq1D1x7jQs
-         wnNroMCPzPJC8/Jq/XRhbTkpVHdKbQFV2Coats9cvFqRDdwVgyJmh+NILRQkrwUJALt2
-         C1vnVT6KUIpUmgfs7cG56tbhkVeUX1NwfiDtagq/9YhDIW/x5JbPiChisxQOFvf1oKvr
-         HGR+Qx8dTLQaRaGhfYDFHVnwQz3Y/nNkKj8X8u9urmftwSLD4rZ3HyaJY4VZo+IroyJv
-         e79pY6Lf57Uz6L55LVhuApcVtmxAqJL3OieF9k8DDVZNXRg0eUKmxbNUz6U37noMlM1W
-         X2Eg==
-X-Forwarded-Encrypted: i=1; AL+hErHra4aCk1guW00x8whLpXLSnNukYGkz6rjuPNJZ0KWl/He4piNiFCWbjSoxDY/YKbKUObN4gaJuXqHS7btM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuTza1fdlVyCK2+rehkYtCINIo6zHVtNxJ015ALS1AbELWjGDN
-	cOe+JfKxwmoaG7+ra0aYcm/MbR7Z65TqfMaHMlK3yi3q1iw1oBNsmgAk
-X-Gm-Gg: AZFdTZdWBnoWsgwW5Iv/LJJJf//SwHtcORpjMNy024yVUM0S0cT6uN5RpU+xe1ldicI
-	0wZrTENS/aDB991EScCkdgFI9MwThQGriizncuED0tvDfh9/TamTp353z856rJa9NmfFkF5Oufu
-	AP5c1z1dum2dnQBwckYjNUiBMqaSwx1mhJfMji/Io+o7NBRxFhJ1TBWv6p5KdjwgXBPbgSa/2hH
-	nvMQ7gnLpZjOV4B/pyk3HDlZz2ll49QYHMKk2YmH4yP7Dimv+f/uLOGIdsvZtpugmsbFhv791Eu
-	JkTS7RdAPsmxbRfMPK+rTa07L4pr3Y+P5SxjcsopUk5Ado2DJ5qNXLjCxEIso4ZBsUZqPGy9HMM
-	fkRDBOnf+Wny17QTLqPaOtnOtNTHR7RAZ5QENFngMxNUG9T8OIn19RCxrhp3kGzTV4bVI5yb/CZ
-	0x8966MUeKH7JtLkabijsOXGFojdtZy6Ef9/qG+IU7zdIeBo+WfekWn4oPgZaXwnJ1ajXRha/Gd
-	MiyVfoGMnUcqEEHNF7rV6yd1mjJk5XEsvEJnmGslx7sSAidKz3zRO6pMi3xqxUaXd715B69yQq4
-	jJAWIsKMI7ZMfAav8OFWH2o6TkDJmZHCoSd2dPjYjRsDSyhhhGi1hM+cENhzDmmsbICo9nzaFQ0
-	Gvaj2YWPe3+1tyfMaqAPjDkQnfDL2Itjkiu+wKh/pZXSGIggHoBZlIHkTnScp
-X-Received: by 2002:a05:6808:c137:b0:586:85aa:f250 with SMTP id 5614622812f47-5899cabccd6mr352997b6e.30.1797896759448;
-        Mon, 21 Dec 2026 15:45:59 -0800 (PST)
-Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58566e0f697sm5493868b6e.15.2026.12.21.15.45.58
+        bh=JViktNUq7LeondKZ7GFCAdJWlAtJLg7OwFNPK02Epa4=;
+        b=Ml/Wr8q4681qB3zotO+remqy+vLQ2Y4A9TbimlpvZqxgmt+hXLfvao+P6w4wEuaUFD
+         FSxk//uEUOet17IHEZC+sZ3vBAq17bp3E8NnaLQIxnnyGVRcGwuIGcNWh4KLcDcFa4cV
+         GIl09TWUDLYVomMvFd/nL6wCmdAS24jBBUbUBUCF0T03qHK7Cb1XKHOExzQn8nr2lJG4
+         ptEe6gzoBrDr89e3mi0M13LePEDfW4aPskTBn6Xr0gJgeBQw9CkuV/8QBvae6kmOde2I
+         PmsxkyW+5BqeLdjy0XkLnGsrseZyJ4rpToKzdXB0wYPdEUjZhpDy2c0wB71qjyLSfxk2
+         xSIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797903468; x=1798508268;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JViktNUq7LeondKZ7GFCAdJWlAtJLg7OwFNPK02Epa4=;
+        b=rqSdZ+vQ4X3YHWxTYRnWuXJHZkk9vTvVmNXKy+WsIpQqnOHdAYIOIev6fmbABLO0IW
+         tzmO0xOKRkcQH4sabH30uwiGxxYStQVq3meLhaQrymYYXipn/XCMMEAlQK1XRe4aBlW4
+         3YZ7kTqfboTMzCWYa9NHFbiC6KYI6wLKFXs+QMFLd3mN85tQrUeFyvIEF9cTPzSyMqmV
+         5GYyHnfCalbt4JflCOyR7dgQwE6+IchCd3cCLylNBp38x213l0YWc0VHCgsH/22cyhmO
+         aV8093QkYb7Q7Jz/phhCRxuM6NjB9J8odFBa9WaLYC8glFCw9lUbajF7kcGZ9ykw1cSE
+         USsQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmS2ncBI2sNup3Cgj0sFld1geazwf15JrduZkMlJe/ZQE/zR4D4CdGAsonhXYLj7USCZPyVZuh+BL/L7uA@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjMJ3Q/BF+psT49H+KIQWsP6MPpGvueclx/abvGbowuf+UKK1m
+	6uPnDWI+9nm2R+GGkrs9HuA9VJGhg4727GWyWhWBoWLW4zug+Tl75xxVUdj+IgVKDYCaNbIf8Hi
+	5MSlUqhaeT8OrH312huWbuHoIqKvDQLPcAHMNoys7SvDJLcTt+OAOgal22zFJ/VtCFxLL
+X-Gm-Gg: AZFdTZcUHzhql6YcK0JkDgu6+71Qtt5KMXYA6nf6iyzIEYGTBUXnI1NzREUkYt8ty0J
+	nnH/uALy55QdC1tCKy0T5y4+TKYcbTnYMWMwceICBkhBvSP45gVAyh1BIHd7LuqA+WdcvjBA3C2
+	ZetiO0KG2dlyk8+Vh8WcqgGM3n8W8sk2ifEt/p/bTNcuCZV2DcJYn1c6DHeysX0s7RB80BrOo4y
+	Trx5W9MxylH29NUkkLhaMMRe77Te7TxO3lhdKXEJyM4CesAYa3Jaex+LqLB65mltcql2rqqZvY0
+	8wGVPmEinoYIsiu9hYWsyZMZIw+NBGU3CwkqaFZOmNOLpalkrQ5yG3djlqyekQSK3ZimiC7zFKP
+	JV9i0nBznr264Vadge77eNoiGz9s/NhE+ey2rCCocFGUYLd1QWpjl/5GaGzJnNI7KIyriTPhwRw
+	Fq4425XwEo5IBXlU+H4Cxuvt5KM6MylQXC4dFdkmmZ
+X-Received: by 2002:a05:7300:2d06:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-38b277ec329mr569925eec.22.1797903467704;
+        Mon, 21 Dec 2026 17:37:47 -0800 (PST)
+X-Received: by 2002:a05:7300:2d06:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-38b277ec329mr569878eec.22.1797903467115;
+        Mon, 21 Dec 2026 17:37:47 -0800 (PST)
+Received: from YUANJIEY2.ap.qualcomm.com (i-global254.qualcomm.com. [199.106.103.254])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm28865447eec.1.2026.12.21.17.37.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 15:45:59 -0800 (PST)
-From: Luyao Bai <bailuyao1997@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Mohammad Rafi Shaik <quic_mohs@quicinc.com>,
-	Alexey Klimov <alexey.klimov@linaro.org>
-Cc: linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	=?UTF-8?q?Alvin=20=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ASoC: codecs: wsa883x: Disable vdd on all probe error paths
-Date: Mon, 21 Dec 2026 23:45:47 +0000
-Message-ID: <20261221234547.1011969-1-bailuyao1997@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Mon, 21 Dec 2026 17:37:46 -0800 (PST)
+Date: Tue, 22 Dec 2026 09:37:38 +0800
+From: yuanjiey <yuanjie.yang@oss.qualcomm.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
+        jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
+        airlied@gmail.com, simona@ffwll.ch, konradybcio@kernel.org,
+        akhilpo@oss.qualcomm.com, jordan@cosmicpenguin.net,
+        antomani103@gmail.com, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
+        tingwei.zhang@oss.qualcomm.com, stable@vger.kernel.org
+Subject: Re: [PATCH v3 8/9] drm/msm/a6xx: clear the GMU TCM retention on
+ destroy
+Message-ID: <aynUYjbzSmFkGFAQ@YUANJIEY2.ap.qualcomm.com>
+References: <20261221-dpu_unbind_rebind_display-v3-0-edc3853202f8@oss.qualcomm.com>
+ <20261221-dpu_unbind_rebind_display-v3-8-edc3853202f8@oss.qualcomm.com>
+ <b5549bd0-c894-4450-9b70-c923865e3ac0@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -107,161 +127,70 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b5549bd0-c894-4450-9b70-c923865e3ac0@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAwNiBTYWx0ZWRfX4gChYXw8gB4i
+ /Y9oEmQKqmM/PNha/oypjJrh/4L3U/zjEwTISlkneApKhJns2hfxdqWbg9Y1pvCux+XwGOp7K64
+ NwrjgBV42xifRCQN26sZZMvfxYRLVyR2v7kvxSo+HdqfY8/JH2jzWCGj3FMpS/tAHR+FGuLc8+C
+ 45oYfo968zaQX8yVWyLYxiwTECPtT0W5wyavcwC/QnZyLZ4gaQ4QSb+Ytc7NCbzyG4kn6eXKZcq
+ hZL3ngbCKyN8SUs1KkPOryUbRb8Dc43jkFjxlF/lYABT3+dZ7P7/WQq2SdcJT2M5xF14vp7Exzg
+ oMJNb84OeIxwPO2APIMX7B1w3mcJu0PVD2ySjMqniW43+cMVIk6F7rlszyAAOo1EPINocGD+TNc
+ f2I2zsDdwkaj/cY0UjHxA2vJWgH12R2Zqh1KoeuKeCMLuhCgXWL9PHazwIHGdtugAJC6541mUfy
+ 0nXwqsvdqtrY6BCV8Hg==
+X-Proofpoint-GUID: 4BThP3wlZRsKjjkYzWHGAgQ35riMqH8A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAwNiBTYWx0ZWRfX3nP3aput09T/
+ asjSnUyOlD0Kgk61e6yMMeVwJq2B9ZMvjemVq7W1wV4uBi53/PwBuUU4lec1jJMF9cCZV3Cccmx
+ j1ViF8R2j4HldsiVgRTdFm8tQPYu5wk=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b29d46c cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=M9-P3Kyzolqt4rZxJNsA:9 a=CjuIK1q_8ugA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-ORIG-GUID: 4BThP3wlZRsKjjkYzWHGAgQ35riMqH8A
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_01,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
+ malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220006
 
-wsa883x_probe() enables the vdd regulator with regulator_enable() and
-undoes it only at the err label. The regulator itself comes from
-devm_regulator_get(), which only puts it, and the driver has no remove
-callback, so nothing else disables it.
+On Mon, Dec 21, 2026 at 12:15:06PM +0100, Konrad Dybcio wrote:
+> On 12/21/26 10:11 AM, Yuanjie Yang wrote:
+> > a6xx_gmu_resume() warm boots the GMU when the TCM retention flag
+> > (CX_MISC_TCM_RET_CNTL on a7xx/a8xx, GMU_GENERAL_7 on legacy a6xx) reads
+> > back 1. The flag survives a GPU unbind/bind as long as CX stays powered,
+> > but a warm boot skips a6xx_gmu_fw_load() while the icache/dcache/dummy
+> > buffers of the new instance are empty, so the first GPU open after a
+> > rebind fails:
+> > 
+> >   *ERROR* GMU firmware initialization timed out
+> >   *ERROR* Couldn't power up the GPU: -110
+> > 
+> > Clear the flag when the GMU is destroyed, so that the next instance
+> > starts with a cold boot like after power-on. Skip the GMU wrapper and
+> > RGMU, which have no GMU firmware and never use the flag.
+> > 
+> > Fixes: 4b565ca5a2cb ("drm/msm: Add A6XX device support")
+> > Fixes: af66706accdf ("drm/msm/a6xx: Add skeleton A7xx support")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+> > ---
+> 
+> Sashiko is concerned about races on every patch touching GPU..
+> Please check if they're real
 
-Two error paths return directly instead of going through err: the
-failure of devm_add_action_or_reset() for the reset action, and the
-failure of devm_hwmon_device_register_with_info(). On either one, probe
-fails with vdd still enabled and its enable count unbalanced, so the
-supply can never be switched off again, and a later successful probe
-adds another enable on top. vdd also stays enabled when the driver core
-fails after wsa883x_probe() has returned 0, and when the driver is
-unbound.
+I have check these sashiko races  report, 
+5/9 (SMMU fault vs ucode_unload on a failed load)
+6/9 (sel_worker vs pwrup_reglist_bo)
+7/9 (adreno_system_suspend() returning -EBUSY)
 
-Get and enable the regulator with devm_regulator_get_enable(), as
-wsa885x_probe() does, and return directly from every error path. vdd is
-only used in the probe function, so the pointer in struct wsa883x_priv
-goes away. devres now disables vdd on every probe failure and on unbind,
-and does so after the reset line has been asserted again, the reverse
-of the power-up order. The err label disabled vdd before that.
+Look like here are these are pre-existing issue, need to fix them first.
 
-This was found with an experimental script that looks for error returns
-in the middle of a function that skip the cleanup label used by earlier
-failures. We wrote it for a research project that turns review feedback
-on earlier kernel patches into search rules. The hit was then checked by
-an AI code review agent, and I confirmed it by reading the code.
+Thanks,
+Yuanjie
 
-I have no WSA883x hardware, so the probe was run in a QEMU guest on
-v7.4-rc7-58-gdb76e4b3b62c, on a SoundWire bus and a vdd regulator
-registered by a test module, with allocation failures injected into the
-probe one at a time (fail-nth). Without this patch 76 probes failed. 28
-of them left vdd enabled after wsa883x_probe() had returned an error,
-one with the failed allocation in devm_add_action_or_reset() and the
-others in the hwmon registration. 17 more left it enabled after
-wsa883x_probe() had returned 0, and so did removing a bound device.
-Each time the regulator core warns when devres puts the supply:
-
-  WARNING: drivers/regulator/core.c:2678 at _regulator_put+0x70/0x80
-
-With this patch 73 probes failed and none of them left vdd enabled, the
-use count of vdd is 0 after a bound device has been removed, and the
-warning does not appear. Not tested on real hardware.
-
-Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
-warnings.
-
-Fixes: cf6518224776 ("ASoC: codecs: wsa883x: Handle shared reset GPIO for WSA883x speakers")
-Fixes: a02c42d41af7 ("ASoC: codecs: wsa883x: Implement temperature reading and hwmon")
-Suggested-by: Alvin Šipraga <alvin.sipraga@analog.com>
-Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
----
- sound/soc/codecs/wsa883x.c | 30 ++++++++----------------------
- 1 file changed, 8 insertions(+), 22 deletions(-)
-
-Changes in v2:
-- Use devm_regulator_get_enable() and return directly, instead of
-  adding two more gotos (Alvin Šipraga). The Sashiko review of v1
-  raised the same point about the teardown order.
-- vdd is therefore also disabled on unbind and when the driver core
-  fails after the probe; commit message and test results updated.
-
-v1: https://lore.kernel.org/r/20261220170019.3834498-1-bailuyao1997@gmail.com
-
-This removes the vdd member of struct wsa883x_priv, which is a context
-line of "ASoC: codecs: wsa883x: add VI sense capture DAI" (v6 08/25).
-The two changes merge without conflict in a three-way merge (git am -3).
-
-The allocation of the reset action is reached in only a few runs of
-the test, because the number of allocations before the probe varies by
-one from run to run. The numbers above are from a run that reached it;
-in the other runs every leak of the first kind is in the hwmon
-registration.
-
-The fix and this changelog were drafted with an AI coding assistant and
-checked by a separate AI review pass; I reviewed the analysis and the
-change before sending.
-
-The test module used for the reproduction above is not part of this
-patch; I can send it if that is useful.
-
-diff --git a/sound/soc/codecs/wsa883x.c b/sound/soc/codecs/wsa883x.c
-index 64391d654a08..f9a7b7baec2b 100644
---- a/sound/soc/codecs/wsa883x.c
-+++ b/sound/soc/codecs/wsa883x.c
-@@ -465,7 +465,6 @@
- struct wsa883x_priv {
- 	struct regmap *regmap;
- 	struct device *dev;
--	struct regulator *vdd;
- 	struct sdw_slave *slave;
- 	struct sdw_stream_config sconfig;
- 	struct sdw_stream_runtime *sruntime;
-@@ -1606,18 +1605,13 @@ static int wsa883x_probe(struct sdw_slave *pdev,
- 	if (!wsa883x)
- 		return -ENOMEM;
- 
--	wsa883x->vdd = devm_regulator_get(dev, "vdd");
--	if (IS_ERR(wsa883x->vdd))
--		return dev_err_probe(dev, PTR_ERR(wsa883x->vdd),
--				     "No vdd regulator found\n");
--
--	ret = regulator_enable(wsa883x->vdd);
-+	ret = devm_regulator_get_enable(dev, "vdd");
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to enable vdd regulator\n");
- 
- 	ret = wsa883x_get_reset(dev, wsa883x);
- 	if (ret)
--		goto err;
-+		return ret;
- 
- 	dev_set_drvdata(dev, wsa883x);
- 	wsa883x->slave = pdev;
-@@ -1647,11 +1641,9 @@ static int wsa883x_probe(struct sdw_slave *pdev,
- 		return ret;
- 
- 	wsa883x->regmap = devm_regmap_init_sdw(pdev, &wsa883x_regmap_config);
--	if (IS_ERR(wsa883x->regmap)) {
--		ret = dev_err_probe(dev, PTR_ERR(wsa883x->regmap),
--				    "regmap_init failed\n");
--		goto err;
--	}
-+	if (IS_ERR(wsa883x->regmap))
-+		return dev_err_probe(dev, PTR_ERR(wsa883x->regmap),
-+				     "regmap_init failed\n");
- 
- 	if (IS_REACHABLE(CONFIG_HWMON)) {
- 		struct device *hwmon;
-@@ -1671,18 +1663,12 @@ static int wsa883x_probe(struct sdw_slave *pdev,
- 	pm_runtime_set_active(dev);
- 	ret = devm_pm_runtime_enable(dev);
- 	if (ret)
--		goto err;
-+		return ret;
- 
--	ret = devm_snd_soc_register_component(dev,
--					      &wsa883x_component_drv,
-+	return devm_snd_soc_register_component(dev,
-+					       &wsa883x_component_drv,
- 					       wsa883x_dais,
- 					       ARRAY_SIZE(wsa883x_dais));
--err:
--	if (ret)
--		regulator_disable(wsa883x->vdd);
--
--	return ret;
--
- }
- 
- static int wsa883x_runtime_suspend(struct device *dev)
-
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
--- 
-2.43.0
-
+> Konrad
