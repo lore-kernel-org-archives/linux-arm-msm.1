@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797934748;
-	b=b4zF1FcTdG3FpArWTq00GVSgF9opWVZTTOreLQyN0KiljUrTzWGfMKrrBwi86FXAQ7TT
-	 udWsxXKMszLctpZu5DBLTqFrIoMDtKLZAnJc9Ml2azuRvX35iMog946e5ODUD1F4K7FOz
-	 tY72w9HSTnA2b5sSK8qiX51XsgfojTV+AzQgYDVyjzSo1D2BGgSGv4E2Gt9jVlJ31K7qp
-	 d3YCMJlf7zG+w8HcI+a+S9J7g/YrACvCwZ05oYbHQQhxP0FkBJBh4tLgZYxAE3RYF3TJb
-	 z+YX2TQ7agLCjoOEZWm/iUpCyMMkYCuS2MwaO97Dt8+bXHuPsglhzIUdZDujkr+y/zg==
+	b=zOysum3e815tCWN1L6ZrYg9QTq8kWo12/jXGL9SmJVJvZiZu3cm8RYxG3+DyKX5toF/5
+	 5QNF5ltbVWE6pi8J/SrBiyW677jRNGeyzCLBPMbvjLi0hC6gbslb61rebzRAY1gDdDgcX
+	 5HAvSx/oRt6LYfPI1/xWEhLn9ibmIcbi4NYDPKS4c3toHA65v4Nh4zILEowIEnI4kHbKg
+	 y+f04EnrBoApk4N6zaY20OonSmREI+tTdMVRpaahD/HuCiyQBi/mL2UMSLizpq7YZs+ND
+	 Xbrw0diy1/IT995DnxJUKtKRMwvqBxW8NVbKvIsPpXhooPaL8zwqRqMTrfUtrWyw4XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797934748;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KMt6iIejSccd+Vwa8QgoMUHbCLHmPOpIvGyndy2FTQ4=;
-	b=ia/DdXpcrEoYoNcgPCDF0RH9m15u90l0R72YK4WPH3gWNwm86Qt5Yir0rHCN1HfbWvfz
-	 Td8ccuFm0PogE4sGcskLNRjhcvQbEKrbcfndSig6xIZwED3bpaWvCHVm+BcW/BnRbdoPz
-	 Uz3EyBHi+kwfapUWQcV3lkKPruBdyg/PObDd5cXa/Z73hla+l+52TwVTWfBvBCDR+2zKI
-	 ddDD+o3Qukmn+VQkrr1mHCk/1yQdVHesdRxq2r4CZMrc85qfCHv+kiLdr2ail3i/IZRHT
-	 S2mIL0U8hWnj9HzTQrCIDbTlYxonSl0AnAR0nFUNdlkdue4pQT+I/hHXxD54HMqzmuQ==
+	bh=/kyoLNyF4ZUAR/WWoEPLoVUNVIsxSW/pjDi74olrfBg=;
+	b=4xNc9Ee70acrM2zom7Cow2BoDRi4aAhRQTj+CJoKm5Yq91wU/s4PUvkP8EkmqjoWOT2m
+	 nAwjh71lWGhu+YDa2tpqwNFS2sP9fnwgZY3AukcsDUkmdK8Si5fNP/xAPfZeEtapkc35q
+	 wvCfvESYKGzO8pwSZw0zTqBN0SUehvFORdGwvxcfOnSghlqEKXfX/LRAIZz20LGrytrd8
+	 OoKabyqP8Z14wZS9CPbV6+X2g1WSzyfThxahzu6GoA23W5HcTN541Ki/uElTqtarJUwka
+	 w/3ff6NdRN/CWgqLjG2fqZw4jWLmL8fQ0fejaYKK66pjSFvYQQn+HyNhHGteWila3ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0VlSSRG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ut8Znwdw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 590D7606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B4FC606A333;
 	Tue, 22 Dec 2026 10:19:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0VlSSRG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A98371F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ut8Znwdw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCA791F000DA;
 	Tue, 22 Dec 2026 10:19:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797934748;
-	bh=KMt6iIejSccd+Vwa8QgoMUHbCLHmPOpIvGyndy2FTQ4=;
+	bh=/kyoLNyF4ZUAR/WWoEPLoVUNVIsxSW/pjDi74olrfBg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I0VlSSRGNtvJIW7mNgho/0IM/IdbOnlvq+oNQbxr8nkmumBd3JXZutcIQXJyYDs2v
-	 ZytnjPLXKW91Te8lq2e6ZbRTiZRRp0wVHUrkVYkd6AfcDQA0rA4OpikPVluIxHLk7w
-	 PBrkk7G8pBu6ILB3PNAjKru7npcn+mjmBuhgdabrVhW212MzgDNPKh1HDI7aEIpN0F
-	 obIWYjFFgwQRXVuT+B6o4YB8F8XBFNihha0mZsj/W/gqvUbwOpuhW37DutTsYcVxdk
-	 4SKh9PWoEr60vqwvNnFfTJJYY1rJGoAYCeMV35hu+ou9xgQ5LG4ema7WKqyY+37li1
-	 wH0+0U+eYG8wg==
+	b=Ut8Znwdwp257syQMOXnP4q+PP8+wv7vBBnn6C3jHaH96xE8LBVvth5Zaqt0MIiKl3
+	 Apr4LozmGFqm+PUmhfgLKx1cP5iRZ8kTp6ZOaakI/NUI/Zv8sIGKb5TMCaG+LUXvdr
+	 BZF1ARWHmh9ih9GsWD/+WZEcVwjWK+8bww3iGdfeRNeRrJFyfIyLT63UVfFmvnIrHF
+	 89hdUfnfnFgmYkhRWaEU0fETXBLUkTrK7aQ5Ed+XgqDLvDsEKXokHAPvlD+c5N2XlV
+	 WXIzud0FeDEUi78Tyoy8MzGMZzODDefdtb4hL28AUErDUal9FVTI9S6W4OZsS3mpXn
+	 AJtFpNlj2J6wA==
 Date: Tue, 22 Dec 2026 11:19:06 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Akash Kumar <akash.kumar@oss.qualcomm.com>, 
-	Rob Herring <robh@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	Wesley Cheng <quic_wcheng@quicinc.com>, linux-usb@vger.kernel.org, Wayne Chang <waynec@nvidia.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: [PATCH 1/2] dt-bindings: usb: cypress,cypd4226: document the
- cypd6239
-Message-ID: <20261222-chirpy-narwhal-of-fantasy-89c26b@quoll>
-References: <20261214-seca-usb-v1-0-f96855d06256@oss.qualcomm.com>
- <20261214-seca-usb-v1-1-f96855d06256@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+	Srinivas Kandagatla <srini@kernel.org>, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH] dt-bindings: misc: qcom,fastrpc: document the Seca
+ compatible
+Message-ID: <20261222-fluffy-puffin-of-enrichment-01cfcd@quoll>
+References: <20261214-seca-fastrpc-v1-1-9df1da1a4912@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,20 +61,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214-seca-usb-v1-1-f96855d06256@oss.qualcomm.com>
+In-Reply-To: <20261214-seca-fastrpc-v1-1-9df1da1a4912@oss.qualcomm.com>
 
 
-On Mon, 14 Dec 2026 16:43:39 +0100, Bartosz Golaszewski wrote:
-> The CYPD6239 is a dual-port EZ-PD CCG6_CFP Type-C PD controller found on
-> the Seca Ride board. It shares its host interface with the cypd6129 but
-> s not documented.
+On Mon, 14 Dec 2026 16:42:36 +0100, Bartosz Golaszewski wrote:
+> The Seca compute DSPs expose a FastRPC channel compatible with the one
+> on Kaanapali, same as Nord.
 > 
-> Add it with the cypd6129 fallback, like the cypd6229.
+> Add qcom,seca-fastrpc with the Kaanapali fallback.
 > 
 > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > ---
->  Documentation/devicetree/bindings/usb/cypress,cypd4226.yaml | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
+> Qualcomm Seca is an automotive SoC with 12 Oryon CPU cores that's a
+> slightly less powerful cousin of the Nord SoC.
+> ---
+>  Documentation/devicetree/bindings/misc/qcom,fastrpc.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
