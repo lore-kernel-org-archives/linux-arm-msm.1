@@ -1,112 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797957364;
-	b=WUbgXtRepYVqh4hLn/gLZvFcY8rv7JZ2UZ5hmpJZaR0oxb8AtNIqoj0oiAPgfd4SRNrN
-	 ZAPdE8DQ6ObXJJHLmiPHpzS89HEVttG/zvQpd6/aApP3aKRjhL5Nr0cwKzFCTkY7rUWqE
-	 MKnMgd81HgKujuW+lHv0v4K8KDPApwyR4A2AgWi+szChqhNRc0L++eR2u876TIpFAJZRg
-	 B6FV3s+nkQU1dLbZIFVgDEpgauABnzCiaI00L2uIsSZh3FZpK1tTJrKgPIJ1mUKap262A
-	 EwxeGixLqnMteidGQ1kVYVvXOuU0OtcKX+rcuhdFPO+CFmp0W7Cg+mN6OJT3493MKvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797957364;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=;
-	b=OKUh6uEJZzIKAH73gyScGuEl8rIhZMGDCRQwS8LPPGX6C8ww5UWMyNQPwl9uNLY6kmXQ
-	 fyI8JUDi14Fo30/ua1sgwsksdZwTiVclPC/2wit2PFCAB+jJwUdIdMwMBISq41GnaEgTD
-	 I6FQ8fVS6mc6wbLB0w+UpxjJJ96FEs2+pSvjcmtm9w0DdfCUKOUUEUPsU1n5Pqc6hgzbt
-	 HgpKISRjHystlwf35p/IBd1X5DsZtCgdhDx39E/DkI92+N8cT9P4JPvCcPYdKMvPqbjMY
-	 7N2JKl9irp6gD/uWvv8zezQL7gba7JIM18RO4zD6esm4+JjeCm9uC+6NAD0u4jmy4Kw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMnunJw4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iHGigiHk;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797957602;
+	b=f6N0mfQxNegeoFl+PKiQHNJ0E2zhCCwn30jqWWKYAi5EFU11AjzTSGrbMnKsveqrwt0v
+	 lhZ2DQ3NOAlmvCtjrU3rpisNSqwVkXO5WVf7xRJX99bj9ZFe15rDtQY5JEGglc/4dOOcQ
+	 9fcjE2R9ivDP5fF7+Gv9wzKVja3s/qfi7mKrrRbnXrTTyoJ9h+sJiD6eG9w4EIc/feHF4
+	 swEU3x8VFI5tlJrgbeckGltyKDOSPiyOv0ax2KwuWQ5u1MaKwmQWZ7Iw8sHQsyv41Uq3I
+	 9e+XUAwYiV+xw4ul164ICTmaA9Ub44ryyschXu5mCPCvfo9m8xQVOKeBcJxlIhtIyZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957602;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bDGih+SAw7GT2tZoiPCFGfIHbCESV9HdG46ZCjR1LwY=;
+	b=EQraxg9FnyYxbA3QPRRzBC7GrloM7cymf3iWNDtHFdSICnisJpR2s48YjwGSY3IFxSis
+	 yiVL4zvLgfHu+F5kaf65Yw0kNxyvJYYuYVq6u/iawSerIaiYZnEdAOnkDhqoc+l/7pS7P
+	 yg2lDQ21aP9NyG2mhr3x744q7YF6BXbvtSZHOXF7aAUAV+lvKzuIHWmvtDIGtGQjhN5iQ
+	 YdRLr9fkeoKi4dT6WzFfBdS+DKO80oIa2YFXsNUFnUoaZaJsJInvfDMSqKwitMEc0Asri
+	 zNnQMmU5lW/1nqkdIowrpmKgm/CXbUca5cAwEzS063Yy4C5wyVWZalhbP4ZKG0WoK+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Ph3iP9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D04606A333;
+	Tue, 22 Dec 2026 16:40:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3Ph3iP9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797957601;
+	b=gFpjxCrJDQ5vJPM2yTvLHM5jlv6nCktJDl4IJECgg+g0ezvDPXHAqYXi6YGejtaL4tpw
+	 5dYXLKF2OT82LjkGcCpS+0txic3S+r492iDwGXgg3JHKFPP9Zbso5rRnlPPIPSx6vlJyp
+	 GbZ135PeryxXmdm/uhhtstNQ7MfRC7pGKTDFrFu7+EfMF9txO6Tp9k0PTqM4EtLAeIjAp
+	 QldLn8bFEnf+nxskOspT1PqJHuF2e8N8ps3X2cfRw5R6pSOnVQtQu+V40ySkImvU+G3Wd
+	 gsI1Ut8GxKe65OMC3bj7H2iPJw0+swrWzV58rkT5+++DdpcpjyWj8pW7jl1vxWqX2ag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797957601;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bDGih+SAw7GT2tZoiPCFGfIHbCESV9HdG46ZCjR1LwY=;
+	b=TMXltfm7UWo1LaI6H5GA45vpiTgcyxvi7tCNWIdZms/mU+a2ULXVLxej/QGG1ivoLKsZ
+	 11A+HWmctv03GwcSOuElApUeSwO8YSTosstkzx8q69y8v4ejcSAtHKjUyIQ9Yw6T1UiC+
+	 yaW/dQs2uyI82qzNzWtVbZ3VlAiCLqp6824KByS5+zd3ARs5d53ikDuD3qQxPijJybDez
+	 DJpG58PTRu9yk6ukc/QEu0a+GgYheJHO+Mh/s8wMvWyIieVxGtujESexpmV7Ay1235fvl
+	 ZFvYkVIYYxF5u7w19Qhug/9gpd/KoxqYjV3IDipk3CS78TowgKsboVx90VGd2dhUg7w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6171D606A31A
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 16:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6171D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMnunJw4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iHGigiHk
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELSLZ3955857
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 16:35:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=; b=iMnunJw4Ty4frJr8
-	G7ILXIheQT8IDYcxAr6eTE3ajnYG92XtMAe5Pwtxeypu/LcvZeuCEK3KhijwA77c
-	acnByp6VHDD9IlGmZ7oriBmJp7j5nAYDm8E8gmgLqLX7eSIyJIE8If84ifkpigkM
-	K0NP081+TcpnmRWJweI7EnP978wS0XEURbTT0Hr61oaL9A3WBGUlXyHChsSt3fpl
-	CmfUx/i4wHeXAaCKmczj6VyeukDYhCuwfOE1GxmhKINsPkO5j0QTQXNoHxh8T60Y
-	tFE3WfBwfafWOfOPWmRgznyLhoQKBqmJEDZyzsgNaIdOQARXUZt9GFGkdJeOuVA0
-	BfRLUQ==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbugbk77-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 16:35:58 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f76729f505so10585925ad.2
-        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 08:35:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797957358; x=1798562158; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=;
-        b=iHGigiHkMpcFdzCDSNuqQCW9aUl+W3igZoVikpb0qNaBMcUZxl02RwjRuhDVgtKrph
-         8pGabQE5PIyxzOz7iwRePavuLXYZrzv5KyAkOV+kelCkSr0SeFBkxBCf7P6P8QeBgEm7
-         vZ3RlU9VVwyQHjnuojUX5DT8p11U7KBC3WyTMy/RnZriKYM5QuhsIaT4eAlLwEAQDXz6
-         g9Zkt6MMt5NnmSSDX3rlCqrsJZ3FPseuumoYugP9cWRlK42x1zDtpfY+bT7QrC3swR7F
-         b2h5oAS7yorIPVzynYwGg8WbmSli75ZUYJoOtdqcGK5no7ZQMqjMmwXoNnDpuZfYJgJv
-         8UOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797957358; x=1798562158;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=;
-        b=Is8NisR7FOcoLyJDaGnz9s0K7N1kppeMlxxqZG0p7uK+RvLz/h6u+pF587TJXNHhTI
-         r0P23fdJZRGm8004I7We3u0LLbx/qMamduXEu9j6T8Uti4ug6yechfdkEPn/Bb4ZLim6
-         eiMEVGZPe+sR2rPwMBMBmqSs/fmj4kOye/KnIXehq6iUuWu5lv76I1rmPpHU1krqKvX2
-         iULmNNKmlaptAIolKwXY1I8Q9+DdirBzLa/5VR5ztfdkmPHECOQnB3B69GFIbvlNZ83x
-         Z0Y8TkShnBxCzFELfi0Dkjx/2Ko/wOO69TWoJTPS7y4X5egA08TiR0dgx/pPeXAKahnP
-         cs6g==
-X-Forwarded-Encrypted: i=1; AL+hErGbDJ3IkN8E0Q4Ey+nPO4KPAXeBLewqVyhGLXqo4pVUyVCJLf9trceQK4SGGbhlWMTL3mF+psXt8oFFAWIR@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjcZYPIcWbUH/gWd4xjrPQaH7gmuOaZhAlsDycmqBqdri4TdOn
-	iY7nxjV+zz64GBOMWLvjPxkAT3PA4bP25f1UmrBhYPCRucDdzcuVFsZMC3IWHezFIFPBCW4MDh+
-	nBx0Zsv46976B/BGh/1V0BNBVnPkkKjETVtWGJKacKJDrq9U00oe2VMI3Lb6U9xbbyEPq
-X-Gm-Gg: AZFdTZf6IIgSGdXQPTdgktAe4ZRZGHKtkQ/vXoOrLWpr2E+q+okbEulO81rN0sYH+Lo
-	k6ZbBsbpcocE+Hr4bqUbBTtNaa/QZX8OPQs+xuTGz5FQEgv7EfayMJKJlBBetLpsJev61p5EgrO
-	WfbFne7T1l5UK73rTwUDaAh/bti3F2uigTkBi51C1EaJtImVjg/8zTpfQlLPFNz51WAR9q0/w3q
-	u2WlYafLZDRZ0gUWsPnVZeVbcV8sU+F6oCFINTk0ybCmegjd8ubyuDAc0BT4nN2WNA7YchslFmt
-	LOuOu20HoeAdTD4yw7WCgCQwi6XNKCVfExh4o3X0DEzHkK9uX9H+YhNWQfbv5cegtoK90dLpNZw
-	fjSNz+KMnqYiD5KhH2mBBkgF21T8ICX0YiHYxEiXfz0mFlF25IZBnvX7/ToGfmc6FRp4KpqcKtW
-	5ZR/0694Jhnft85iotrA==
-X-Received: by 2002:a17:903:2301:b0:2f7:41d6:23a6 with SMTP id d9443c01a7336-2f772327f91mr23798095ad.41.1797957357593;
-        Tue, 22 Dec 2026 08:35:57 -0800 (PST)
-X-Received: by 2002:a17:903:2301:b0:2f7:41d6:23a6 with SMTP id d9443c01a7336-2f772327f91mr23797905ad.41.1797957357068;
-        Tue, 22 Dec 2026 08:35:57 -0800 (PST)
-Received: from [192.168.1.9] ([106.222.231.138])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm18555445ad.18.2026.12.22.08.35.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 08:35:56 -0800 (PST)
-Message-ID: <b36c252d-69a4-42e7-8495-b3bba46ebc58@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 22:05:50 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id 3CC721F000D9;
+	Tue, 22 Dec 2026 16:40:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797957601;
+	bh=bDGih+SAw7GT2tZoiPCFGfIHbCESV9HdG46ZCjR1LwY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f3Ph3iP9C1aLvmOJvtVcssFRBlrzxscFr+mgW0gT8EmPD0pS60AFO28fIcvwoZGUH
+	 W4cDUWrd3OfrMEHDTtrrTN2Mnglw1ylVlxW3/aromd5e4pMIFcxIfSpNnxwEy996/j
+	 Ei5yGyBE4AZGdEci8hnMvNDNMheiFie6opo+rhjMNnxNovlAvX01zJU3XT9wWAnxnV
+	 o+7UMeDimOaTPFBq0EMF59dqgvDwX1FMpAuXAh/plhoxLutoHaXZSh/5vN5rDl2Yio
+	 oZIiogziNdl9j0xCxdkiSR+zY+qTPZMvTqIsBs/7ytZPQwbBKzIXU2PCAzxB6X4f+L
+	 WThp8XSqbnRqQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A98CD568AE;
+	Tue, 22 Dec 2026 16:40:00 +0000 (UTC)
+From: Andrei-Lucian Bogza via B4 Relay <devnull+andreilucianbogza.gmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 18:39:59 +0200
+Subject: [PATCH RFC] tee: qcomtee: Allow shared memory above MAX_PAGE_ORDER
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,87 +82,182 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 1/3] dt-bindings: i3c: Add support for Qualcomm I3C
- controller
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
-        Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, mukesh.savaliya@oss.qualcomm.com,
-        linux-i3c@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261221-i3c-qcom-geni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com>
- <20261221-i3c-qcom-geni-sdr-mode-support-v8-1-592e26a7bb26@oss.qualcomm.com>
- <20261222-glittering-chinchilla-from-eldorado-6e5c27@quoll>
-Content-Language: en-US
-From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
-In-Reply-To: <20261222-glittering-chinchilla-from-eldorado-6e5c27@quoll>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-fix-qcomtee-contig-v1-1-9714b986324d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMD3bTMCt3C5PzcktRU3eT8vJLMdF1zo1QLM2MDExPLZEMloMaColS
+ gKrCh0UpBbs5KsRDB4tKkrNTkEpBxSrW1AH2mC0t7AAAA
+X-Change-ID: 20261220-fix-qcomtee-contig-72e8630449c1
+To: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, 
+ Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
+ linux-kernel@vger.kernel.org, 
+ Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797957600; l=5756;
+ i=andreilucianbogza@gmail.com; s=20261220; h=from:subject:message-id;
+ bh=zYILkX87fvV0JbiTA6kZD+Wk4DkE9JDOqJXs3D7kjwU=;
+ b=RcY7XdRs+dfpwu3FERPtvna45ncQDpUb4Ky49AEVlViqouWepHMROEZLXRGbdKa4TEhhTJjD/
+ An40s4Is6BYCJwbhbebpspK5Kin0s1/SDOufU/Qw6Fj7gTgmocRttvW
+X-Developer-Key: i=andreilucianbogza@gmail.com; a=ed25519;
+ pk=gSjsIM/k6grqTsVb+qCdydHCwYH5Q8QbPmETmkF3BvE=
+X-Endpoint-Received: by B4 Relay for andreilucianbogza@gmail.com/20261220
+ with auth_id=1941
+X-Original-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+Reply-To: andreilucianbogza@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: MNainSV14v8Mr11o-58Z0QUZs1JE5Jfw
-X-Proofpoint-ORIG-GUID: MNainSV14v8Mr11o-58Z0QUZs1JE5Jfw
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MCBTYWx0ZWRfXwU3Svv1ROPcK
- hp3wZWVPGew8An/eEBXzACPM+UGLtSqXo2JDaIvAXJwIjx5nqIvCnHJlo/rXxf8SCpMa0nrhbY+
- oTVcAxgRhf8nRC9U5D+j0L/0knIV1hc=
-X-Authority-Analysis: v=2.4 cv=R4KWitRX c=1 sm=1 tr=0 ts=6b2aa6ee cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=c3rLT8g5qVy6DGLczvto+A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=4MzuqnXuDWUKXF-DoV8A:9 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MCBTYWx0ZWRfX79fdOO6FT22a
- XBjjEcUZkjDEEQulyeSmelDPaBLMEZKyEFPlRDYc7TvkPN5qWxixhrH4NlxSVdMg5LZMYoAivNI
- zxVO17nIAIjmYXZezZRXaxW1wYe9htacRep/p34K7GTl/PRv+QRlqfiAtdbEUWvJ31vuiVBAqqw
- ux0TvPA7ju7RX40ZKl4e75aJVE3B+FUhAF/2spNKIFf4vTB9Nfym6ZwK5WZztTWxCi2ONta5g22
- ZvytY99X97/fR5Y2MbsYAtxRv7d6olhAb5ttsbiKtjpIkmlw6eOo9hTp4EaPi3FNHgnwGntkzVb
- /2yLDCBCH3N2Cy5DBGceHR9FYd5/3qVv4hfP+1XjAOCTZCkIOb4PCRJ7V3aHvv0q9QApjQ58G/l
- ri6AYbm1v9A3Hkfu3INwo3Kox73ftUuso/+1QwwJTMtTQo3LZsndzzCWfnWxOhb6jM2ew224hop
- 3daSDc4a8PXKvG1f+ug==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 phishscore=0
- adultscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220050
+
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+
+QTEE takes a memory object as one physically contiguous range, which the
+driver registers as an SHM bridge. TEE_IOC_SHM_ALLOC buffers therefore
+come from tee_dyn_shm_alloc_helper() and alloc_pages_exact(), which
+cannot serve anything above MAX_PAGE_ORDER, 4 MiB with 4K pages.
+
+The QSEECom compatible app loader takes the whole trusted application
+image in one memory object, so an application larger than that cannot be
+loaded: the allocation fails with -ENOMEM.
+
+Take buffers above MAX_PAGE_ORDER from alloc_contig_pages(). Smaller
+buffers keep the page allocator path. Without CONFIG_CONTIG_ALLOC the
+large request still fails with -ENOMEM, as before.
+
+Signed-off-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+---
+A trusted application larger than 4 MiB cannot be loaded through the
+qcomtee driver: the QSEECom compatible app loader wants the whole image
+in one memory object, and TEE_IOC_SHM_ALLOC cannot allocate more than
+MAX_PAGE_ORDER. The fingerprint application of the Motorola Edge 50 Pro
+(SM7550) is 15 MB.
+
+This patch takes such buffers from alloc_contig_pages(). It works on the
+phone, but I am not sure it is the allocator you want, hence the RFC.
+The questions I have:
+
+1. alloc_contig_pages() can fail once memory is fragmented. For an
+   application loaded at boot that has not been a problem here, but it
+   is not a guarantee. Is that acceptable, or should large buffers come
+   from a reserved CMA region?
+
+2. Should this be in tee_dyn_shm_alloc_helper() instead of the qcomtee
+   pool, so that other users of the helper get it too?
+
+3. Or should user space allocate the buffer from a CMA dma-heap and pass
+   it with TEE_IOC_SHM_REGISTER_FD? As far as I can see that does not
+   work for qcomtee today: a memory object needs shm->paddr, which
+   tee_shm_register_fd() only fills in for the TEE's own heaps.
+
+For reference, this is what I found in the sources Motorola published
+for this phone (release U2UM34.27-38-5: kernel, device tree and the
+securemsm drivers). The device tree reserves two reusable CMA regions,
+24 MiB and 32 MiB, and exposes them as the "qcom,qseecom" and
+"qcom,qseecom-ta" dma-heaps. The qseecom driver takes the application
+image as a dma-buf fd from user space. The in-kernel loader in smcinvoke
+takes its buffer from the SHM bridge pool, which is 4 MiB by default.
+That looks like option 3 with a reserved region, although I cannot see
+which heap the closed user space actually uses.
+
+A request above MAX_PAGE_ORDER currently also triggers the page
+allocator warning; that is addressed separately in [1].
+
+Tested on a Motorola Edge 50 Pro with v7.4-rc5 plus SM7550 support that
+is not upstream yet: the 15 MB application loads through
+TEE_IOC_SHM_ALLOC and the app loader, and fingerprint unlock works.
+Built with W=1, with and without CONFIG_CONTIG_ALLOC.
+
+The patch and this text were written with the help of an AI coding
+assistant (Claude, from Anthropic). I reviewed and tested them.
+
+[1] https://lore.kernel.org/r/20261026150345.284404-1-g.osokin@auroraos.dev
+---
+ drivers/tee/qcomtee/shm.c | 59 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 58 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/tee/qcomtee/shm.c b/drivers/tee/qcomtee/shm.c
+index b67909ef3f46..e0ba6e084da6 100644
+--- a/drivers/tee/qcomtee/shm.c
++++ b/drivers/tee/qcomtee/shm.c
+@@ -114,15 +114,72 @@ static int qcomtee_shm_unregister(struct tee_context *ctx, struct tee_shm *shm)
+ 	return 0;
+ }
+ 
++/*
++ * QTEE takes a memory object as one physically contiguous range. A buffer
++ * above MAX_PAGE_ORDER, e.g. a trusted application image passed to an app
++ * loader, cannot come from the page allocator, so take it from the
++ * contiguous memory allocator.
++ */
++#ifdef CONFIG_CONTIG_ALLOC
++static int qcomtee_shm_alloc_contig(struct tee_shm *shm, size_t size)
++{
++	unsigned long nr_pages = PFN_UP(size);
++	struct page *page;
++	int ret;
++
++	page = alloc_contig_pages(nr_pages, GFP_KERNEL | __GFP_NOWARN,
++				  numa_node_id(), NULL);
++	if (!page)
++		return -ENOMEM;
++
++	shm->kaddr = page_address(page);
++	shm->paddr = page_to_phys(page);
++	shm->size = nr_pages * PAGE_SIZE;
++	memset(shm->kaddr, 0, shm->size);
++
++	ret = qcomtee_shm_register(shm->ctx, shm, NULL, nr_pages,
++				   (unsigned long)shm->kaddr);
++	if (ret) {
++		free_contig_range(page_to_pfn(page), nr_pages);
++		shm->kaddr = NULL;
++	}
++
++	return ret;
++}
++
++static void qcomtee_shm_free_contig(struct tee_shm *shm)
++{
++	qcomtee_shm_unregister(shm->ctx, shm);
++	free_contig_range(PHYS_PFN(shm->paddr), PFN_DOWN(shm->size));
++	shm->kaddr = NULL;
++}
++#else
++static int qcomtee_shm_alloc_contig(struct tee_shm *shm, size_t size)
++{
++	return -ENOMEM;
++}
++
++static void qcomtee_shm_free_contig(struct tee_shm *shm)
++{
++}
++#endif
++
+ static int pool_op_alloc(struct tee_shm_pool *pool, struct tee_shm *shm,
+ 			 size_t size, size_t align)
+ {
++	if (get_order(size) > MAX_PAGE_ORDER)
++		return qcomtee_shm_alloc_contig(shm, size);
++
+ 	return tee_dyn_shm_alloc_helper(shm, size, align, qcomtee_shm_register);
+ }
+ 
+ static void pool_op_free(struct tee_shm_pool *pool, struct tee_shm *shm)
+ {
+-	tee_dyn_shm_free_helper(shm, qcomtee_shm_unregister);
++	/* shm->size is the request rounded up to a page: the same order. */
++	if (get_order(shm->size) > MAX_PAGE_ORDER)
++		qcomtee_shm_free_contig(shm);
++	else
++		tee_dyn_shm_free_helper(shm, qcomtee_shm_unregister);
+ }
+ 
+ static void pool_op_destroy_pool(struct tee_shm_pool *pool)
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261220-fix-qcomtee-contig-72e8630449c1
+
+Best regards,
+--  
+Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
 
 
-
-On 12/22/2026 1:36 PM, Krzysztof Kozlowski wrote:
-> On Mon, Dec 21, 2026 at 06:49:29PM +0530, Viken Dadhaniya wrote:
->> +properties:
->> +  compatible:
->> +    const: qcom,geni-i3c
->> +
->> +  reg:
->> +    items:
->> +      - description: SE (Serial Engine) register address space
->> +      - description: IBI controller (IBI_C) register address space
->> +
->> +  clocks:
->> +    maxItems: 1
->> +
->> +  interrupts-extended:
-> 
-> I don't get why correct binding is being changed that way.
-> 
-> Best regards,
-> Krzysztof
-> 
-
-IBI_C initialization is required by QUPv3 GENI firmware for the I3C
-address phase, including standalone SDR transfers. Without it, SDR does
-not work.
-
-Earlier revisions described these resources but did not initialize IBI_C;
-v8 fixes that. interrupts-extended is needed because the SE IRQ uses GIC
-while the IBI_C manager IRQ uses PDC.
-
-Thanks,
-Viken
