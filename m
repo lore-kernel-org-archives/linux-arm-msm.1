@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953708;
-	b=YdO+Jh5ON+V2y1T7/bMXET+tus3IiCBF8RaSUtgxD5h3ZT5Uw35qXsPOQluAqYX2jm4G
-	 yxCRK2hb2Ptm3Z1iH1cym8LbnFKozUup/NYfnolyOWcS1JQJgQLQ/ol4Dxk4G+bcFlx40
-	 eZ7U0+eD7q3gmRt2OSSRxe3gv+qqrKPprQwl39SQydZZAOZ9cUszT7qCG0euPb6lRm2/C
-	 FFiqYhZTFvbSP2a+H2oeNvUp02EmjS5SAL8gd5Ouw3/xiE2znHfoAqWhXC+Pq4hwq9ByO
-	 3pm4mdqL/4U4DYHMVTLyME9Dvv2i3XSIxgJQGNP3P/RmzqAxiZM9gGotPUeDRZywDOA==
+	t=1797953977;
+	b=F1ol87KxHPV9XBV+kpkvpkg7IQhfEUhAwIyyWazBzSTbhb/tBoGFv4sFzAc3ofEF5Aed
+	 4lzhpHx5hjJ6RD3FHIpdLCBLEKfeEc2cCRyB9b/ik6Ycd3rT5kaNQRfHsU2eaWyoDwXrq
+	 QHuoyf2kcnUEPFaC+wf2QebIVyYOuJEBQjg8aPdkqZ1cLJADl0uRnB8lHW0gdYyAo6tCN
+	 VPZ5zt1bEjEZrec14m+WQd1v4M/LQXQw5EkKrB7hSTWz6RqDTFhxTTRgW1CERNOy468U5
+	 jLbwo120NrdGcDVy9ccHDElFfgxAhewPeBYtf9VisQ5vndOvkID6vSLj+8WeQNfISfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953708;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797953977;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=SvfxBWVbJSnz+mWIjdw9o67kr6iH5V7oaahv+TUpcEQ=;
-	b=WuYaEUUMXtU/oS+Rn5uMbqgBe3rKrZ5zsVDw0rpCKTzmXyVExytb4FazZ41c/1xJsQDE
-	 iGzBurn63UJuwCsuhXlt9jWmkM1twsCLT1iVzDwRcUVpymB2SMyqNNLGYn1evE0E6ojd/
-	 Om4bKI4doUrDbq+UdIynLParUHm4wCz6EextxHjvNbtDea9YqDTUpLmpds0EC8b7pQxfH
-	 d0y9htFBSswReJPDFmJS8AY+BsM3ltV9f9v+uyPlh2908bpDY3Q7xiXA2vdmS5VdgWrgr
-	 S9+rmLu3gYMZkC0e66RkwlZpLRV/kXMkDwjIgdbgkGG1Btd/A1XGx6CBDi0J/PPA5pQ==
+	bh=mGDT+UaZ1HzGFxKu7ZoYAVLux+o9p5PJk4/O1Z2VtwE=;
+	b=FXASq1PxyiORWnz7B/nZuS472Ykv7L2RmpcFvOJTcNmABYoeiji/ZLIX8QWgT07b+pLV
+	 SaLbwhm3AenXvv0RbyLi77ZLGGsyJTgdcv4TozDEQ3vhSS7DB006dGyQ8g/P4iOcp8N2F
+	 3g5RcRVLrSYFED2fRw1uCSK0Me+VNPhvEGKvp66QzL2FNDckcuujHblaYMIfva7tO3xxm
+	 UM6V/GMcAsd1bslX0iHk3YyrVeNM15JZdARPgrjI4qCg7W0BpwNfjPRPhLFXWQWetoRam
+	 2aZ6sLfIoe8q5ZzqrL9MpNriYbIyie2c8JtD9gb26M14gF0vF/RusJIhNtIH1AeVZtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SR7P7oc8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eC86IaGM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E001606A31A;
-	Tue, 22 Dec 2026 15:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C39606A31A;
+	Tue, 22 Dec 2026 15:39:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SR7P7oc8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9DE1F000D9;
-	Tue, 22 Dec 2026 15:35:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eC86IaGM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A61BE1F000DB;
+	Tue, 22 Dec 2026 15:39:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797953708;
-	bh=SvfxBWVbJSnz+mWIjdw9o67kr6iH5V7oaahv+TUpcEQ=;
+	s=k20260515; t=1797953977;
+	bh=mGDT+UaZ1HzGFxKu7ZoYAVLux+o9p5PJk4/O1Z2VtwE=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=SR7P7oc8clNKi7Ex26tjjjYQQ/T+olwbcj4bT78zB1MAdf0rqCS2fImnW4P5ypwa4
-	 mY1CrProSEXCUmW7zl6aIRvl3FsiVjjo1DOvnqhg2HnyOR5OUJaPORQFoTMHa1uvSK
-	 fYgf0Ej2YqIBrfXMZvIX40ZaX/z19HaZjJv/ddTRzCOS3J60OjfclCrq+SNidjIcGd
-	 IYhpC8LlmE/U8t1jcMwCiJ1L1OK7BWwK0Ni6W3r0X0Ve9jsVXgBN50SMuwWccz8mvB
-	 fysZgg9gd3m+8qSvWNt4CKLpN6I2dPmIAkO1Yj93tCAUedFouBH1nBc/fSHuLPCzYk
-	 Y46bY67wKBShA==
+	b=eC86IaGMcI5+mrJcEZaHSQwBFhVaIlK28QWTIyBuQCElkFlE61YglL1EeTUfbKy3W
+	 uDgOvxdCVRyqreD6u00YymEqfuxhEkF7kqmU7zWprCepUcsHMaWpNC+VfGfzg2RLzc
+	 WUsNF2YAPqcb/SIj8NkIZG1DlbWT6EpyAIoiLKFMckIIWnQNBeNh4wt6L+UmMpWvkc
+	 3ILbX+BAMy7JbqCWlVA/d9TXuSH/vZ0z0xbQ70rNQHveGJiI7znBEOoyVGijtjqqrF
+	 u++mRKV53UloTssBf3fFFUcQQPaqD7bq9RSeJ6YePfen2R13qx7rWggg40GlwMsaLn
+	 qJG1z8+huFsLw==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,52 +51,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/3] dt-bindings: phy: qcom,nord-qmp-gen5x16-pcie-phy:
- Document vdda-qref supply
+Subject: Re: [PATCH 1/9] dt-bindings: i2c: qcom-cci: Document opp table
+ properties
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+To: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
- Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261222-nord-pcie-vdda-qref-v1-1-3c60d7d560c5@oss.qualcomm.com>
-References: <20261222-nord-pcie-vdda-qref-v1-0-3c60d7d560c5@oss.qualcomm.com>
- <20261222-nord-pcie-vdda-qref-v1-1-3c60d7d560c5@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 16:35:04 +0100
-Message-Id: <179795370492.221401.959998179326745175.b4-reply@b4>
+ Bryan O'Donoghue <bod@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-i2c@vger.kernel.org, phone-devel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261222-msm8952-camss-support-v1-1-a709c141d393@mainlining.org>
+References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+ <20261222-msm8952-camss-support-v1-1-a709c141d393@mainlining.org>
+Date: Tue, 22 Dec 2026 16:39:34 +0100
+Message-Id: <179795397462.221401.4069527757164235286.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-12-22 14:21 +0530, Hariharan Sreedhar wrote:
-> The reference clock of the Nord PCIe PHY is routed through the QREF
-> (refgen) block, which is powered by its own supply, separate from the
-> per-port PHY and PLL supplies.
+On 2026-12-22 11:16 +0300, Muzaffer Kadir wrote:
+> CCI support for opp tables were added in this commit:
+> commit fa1eb3af12fa ("i2c: qcom-cci: Enforce the required CCI clock rate")
 > 
-> Document the vdda-qref-supply property.
-> 
-> Signed-off-by: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/phy/qcom,nord-qmp-gen5x16-pcie-phy.yaml         | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/phy/qcom,nord-qmp-gen5x16-pcie-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,nord-qmp-gen5x16-pcie-phy.yaml
-> index e8a779bcfe83..666f9ee0f4c4 100644
-> --- a/Documentation/devicetree/bindings/phy/qcom,nord-qmp-gen5x16-pcie-phy.yaml
-> +++ b/Documentation/devicetree/bindings/phy/qcom,nord-qmp-gen5x16-pcie-phy.yaml
-> @@ -100,6 +100,8 @@ properties:
->  
->    vdda-pll-d-supply: true
->  
-> +  vdda-qref-supply: true
 
-Looks incorrectly placed. Take a look at other bindings how we recently
-represented qref stuff.
+Hm, so how was it even tested if DTS could not have any opp-table
+reference?
+
+> But wasn't documented. 
+
+It is one sentence.
+
+> Document it so we can use operating-points
+> on cci.
+
+Explain why do we want it briefly. We do not accept new bindings just
+because someone sneaked in via driver subsystem without review.
 
 Best regards,
 Krzysztof
