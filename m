@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956443;
-	b=H/9WA5+h55AsyDAsy4MlRb9+8mCLG2k0O7lILE3LA7X89B3xw4ZHXH6me2r+fOS2sFcF
-	 CdH/rBySK3FXofek6MJ6oM6kJX9qe69pO11CfxZH1Ha4lgkaKWksPpv9MVVUf1UM/w7LA
-	 Fsedzj0zTUMoQBjVTUxO7H//ATA4vRT/YX4UQoxCxJbNgE3e28YHrtLQxGqV5p8/zt8QG
-	 tl2h+G/Rq4e74BjuT6PTixVNmlf9uZkEyd7bwhJ+Fa8ZuWtykD0wXM7ZX3Ye+xcLe4Xsl
-	 69+6VO7efk8BcAaf9JPNe3I0c95EmYTxxv12I2XA1SJIaQ77mAXtoElXqK8aTS1gY+w==
+	t=1797957364;
+	b=WUbgXtRepYVqh4hLn/gLZvFcY8rv7JZ2UZ5hmpJZaR0oxb8AtNIqoj0oiAPgfd4SRNrN
+	 ZAPdE8DQ6ObXJJHLmiPHpzS89HEVttG/zvQpd6/aApP3aKRjhL5Nr0cwKzFCTkY7rUWqE
+	 MKnMgd81HgKujuW+lHv0v4K8KDPApwyR4A2AgWi+szChqhNRc0L++eR2u876TIpFAJZRg
+	 B6FV3s+nkQU1dLbZIFVgDEpgauABnzCiaI00L2uIsSZh3FZpK1tTJrKgPIJ1mUKap262A
+	 EwxeGixLqnMteidGQ1kVYVvXOuU0OtcKX+rcuhdFPO+CFmp0W7Cg+mN6OJT3493MKvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956443;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=skHk0CNcT0i1z4KdBSLvAsO7MMYv6/ZhFvQ7mytyT/U=;
-	b=N6QsWb+zEFOf3k6VunZCeqKY2PwYEHm/cKfARZWSWjsNWUNc7QkCDTsGtY/FGAsM6ZSq
-	 5kygYy5Zfu5XuuawBpd+UUB+hizVnK3IZjYifquou0IqeOFglmCYQ7cdYCKO8xHRNtM+3
-	 ppXGbNKetB2CrQTL1biqQIqyM/WaNrRLm/fYyYmh2dXoM6pdlhw0vjG5UrqOf7/IFNNJZ
-	 afUEaZj7Av1aQAtqwM8cnjfEvuSem9T9Un3MJDGr58SOX6ZWbH6LPhlMa80sJcYvqHCV0
-	 2mbY5pMjdQH6Tsvro0xUndKAvNsMhv87Wl4a2nC4FRcJ/THbcqB0U/PQPcPUNXxlvSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797957364;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=;
+	b=OKUh6uEJZzIKAH73gyScGuEl8rIhZMGDCRQwS8LPPGX6C8ww5UWMyNQPwl9uNLY6kmXQ
+	 fyI8JUDi14Fo30/ua1sgwsksdZwTiVclPC/2wit2PFCAB+jJwUdIdMwMBISq41GnaEgTD
+	 I6FQ8fVS6mc6wbLB0w+UpxjJJ96FEs2+pSvjcmtm9w0DdfCUKOUUEUPsU1n5Pqc6hgzbt
+	 HgpKISRjHystlwf35p/IBd1X5DsZtCgdhDx39E/DkI92+N8cT9P4JPvCcPYdKMvPqbjMY
+	 7N2JKl9irp6gD/uWvv8zezQL7gba7JIM18RO4zD6esm4+JjeCm9uC+6NAD0u4jmy4Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iN4ovm8a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMnunJw4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iHGigiHk;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B100E606A339;
-	Tue, 22 Dec 2026 16:20:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6171D606A31A
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 16:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6171D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iN4ovm8a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25F5E1F000D9;
-	Tue, 22 Dec 2026 16:20:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797956443;
-	bh=skHk0CNcT0i1z4KdBSLvAsO7MMYv6/ZhFvQ7mytyT/U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iN4ovm8aYmGkzqMMqfmoTx1PtRseIumKNChpGOI4CEJ2j6xriMVIsc/sQDTQ79tap
-	 lIOx0fqAd5KeRQpqHFrjvMmsEDyqkD21PhFAW2JR7UcvKK1Fq/mZgTxEuyH7K69KFD
-	 5VfqS+oUBeDFcLMvXakrGlrY8Z0YttrH8IxuxXV6qEsOouy1lCRVYVEs1uidcmPYeh
-	 1BZ1Ui6n72O2zguAob+s142xM0oYJqvGP1MD2V7mPytreM1srQdu8oCjIgIIc1fDOb
-	 Oviq6dQqf2g5lGzjAh+eBODaO2F796r2HUgFoJn7gsK7/KTKZiunE8nZlXQrtnwDWj
-	 O7DENN2s3c8+w==
-Message-ID: <sashiko-outbox-284583@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 5/8] media: qcom: camss: Add CAMSS Offline
- Processing Engine driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Loic Poulain" <loic.poulain@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222-camss-isp-ope-v15-5-ad8c9aa52cef@oss.qualcomm.com>
-References: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
- <20261222-camss-isp-ope-v15-5-ad8c9aa52cef@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iMnunJw4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iHGigiHk
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELSLZ3955857
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 16:35:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=; b=iMnunJw4Ty4frJr8
+	G7ILXIheQT8IDYcxAr6eTE3ajnYG92XtMAe5Pwtxeypu/LcvZeuCEK3KhijwA77c
+	acnByp6VHDD9IlGmZ7oriBmJp7j5nAYDm8E8gmgLqLX7eSIyJIE8If84ifkpigkM
+	K0NP081+TcpnmRWJweI7EnP978wS0XEURbTT0Hr61oaL9A3WBGUlXyHChsSt3fpl
+	CmfUx/i4wHeXAaCKmczj6VyeukDYhCuwfOE1GxmhKINsPkO5j0QTQXNoHxh8T60Y
+	tFE3WfBwfafWOfOPWmRgznyLhoQKBqmJEDZyzsgNaIdOQARXUZt9GFGkdJeOuVA0
+	BfRLUQ==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbugbk77-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 16:35:58 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f76729f505so10585925ad.2
+        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 08:35:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797957358; x=1798562158; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=;
+        b=iHGigiHkMpcFdzCDSNuqQCW9aUl+W3igZoVikpb0qNaBMcUZxl02RwjRuhDVgtKrph
+         8pGabQE5PIyxzOz7iwRePavuLXYZrzv5KyAkOV+kelCkSr0SeFBkxBCf7P6P8QeBgEm7
+         vZ3RlU9VVwyQHjnuojUX5DT8p11U7KBC3WyTMy/RnZriKYM5QuhsIaT4eAlLwEAQDXz6
+         g9Zkt6MMt5NnmSSDX3rlCqrsJZ3FPseuumoYugP9cWRlK42x1zDtpfY+bT7QrC3swR7F
+         b2h5oAS7yorIPVzynYwGg8WbmSli75ZUYJoOtdqcGK5no7ZQMqjMmwXoNnDpuZfYJgJv
+         8UOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797957358; x=1798562158;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y6cdlKLsEegPBO+fD53rgECqK+2jwnl4uGi9BFKKtyI=;
+        b=Is8NisR7FOcoLyJDaGnz9s0K7N1kppeMlxxqZG0p7uK+RvLz/h6u+pF587TJXNHhTI
+         r0P23fdJZRGm8004I7We3u0LLbx/qMamduXEu9j6T8Uti4ug6yechfdkEPn/Bb4ZLim6
+         eiMEVGZPe+sR2rPwMBMBmqSs/fmj4kOye/KnIXehq6iUuWu5lv76I1rmPpHU1krqKvX2
+         iULmNNKmlaptAIolKwXY1I8Q9+DdirBzLa/5VR5ztfdkmPHECOQnB3B69GFIbvlNZ83x
+         Z0Y8TkShnBxCzFELfi0Dkjx/2Ko/wOO69TWoJTPS7y4X5egA08TiR0dgx/pPeXAKahnP
+         cs6g==
+X-Forwarded-Encrypted: i=1; AL+hErGbDJ3IkN8E0Q4Ey+nPO4KPAXeBLewqVyhGLXqo4pVUyVCJLf9trceQK4SGGbhlWMTL3mF+psXt8oFFAWIR@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjcZYPIcWbUH/gWd4xjrPQaH7gmuOaZhAlsDycmqBqdri4TdOn
+	iY7nxjV+zz64GBOMWLvjPxkAT3PA4bP25f1UmrBhYPCRucDdzcuVFsZMC3IWHezFIFPBCW4MDh+
+	nBx0Zsv46976B/BGh/1V0BNBVnPkkKjETVtWGJKacKJDrq9U00oe2VMI3Lb6U9xbbyEPq
+X-Gm-Gg: AZFdTZf6IIgSGdXQPTdgktAe4ZRZGHKtkQ/vXoOrLWpr2E+q+okbEulO81rN0sYH+Lo
+	k6ZbBsbpcocE+Hr4bqUbBTtNaa/QZX8OPQs+xuTGz5FQEgv7EfayMJKJlBBetLpsJev61p5EgrO
+	WfbFne7T1l5UK73rTwUDaAh/bti3F2uigTkBi51C1EaJtImVjg/8zTpfQlLPFNz51WAR9q0/w3q
+	u2WlYafLZDRZ0gUWsPnVZeVbcV8sU+F6oCFINTk0ybCmegjd8ubyuDAc0BT4nN2WNA7YchslFmt
+	LOuOu20HoeAdTD4yw7WCgCQwi6XNKCVfExh4o3X0DEzHkK9uX9H+YhNWQfbv5cegtoK90dLpNZw
+	fjSNz+KMnqYiD5KhH2mBBkgF21T8ICX0YiHYxEiXfz0mFlF25IZBnvX7/ToGfmc6FRp4KpqcKtW
+	5ZR/0694Jhnft85iotrA==
+X-Received: by 2002:a17:903:2301:b0:2f7:41d6:23a6 with SMTP id d9443c01a7336-2f772327f91mr23798095ad.41.1797957357593;
+        Tue, 22 Dec 2026 08:35:57 -0800 (PST)
+X-Received: by 2002:a17:903:2301:b0:2f7:41d6:23a6 with SMTP id d9443c01a7336-2f772327f91mr23797905ad.41.1797957357068;
+        Tue, 22 Dec 2026 08:35:57 -0800 (PST)
+Received: from [192.168.1.9] ([106.222.231.138])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm18555445ad.18.2026.12.22.08.35.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 08:35:56 -0800 (PST)
+Message-ID: <b36c252d-69a4-42e7-8495-b3bba46ebc58@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 22:05:50 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,452 +116,87 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 16:20:42 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 1/3] dt-bindings: i3c: Add support for Qualcomm I3C
+ controller
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+        Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, mukesh.savaliya@oss.qualcomm.com,
+        linux-i3c@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261221-i3c-qcom-geni-sdr-mode-support-v8-0-592e26a7bb26@oss.qualcomm.com>
+ <20261221-i3c-qcom-geni-sdr-mode-support-v8-1-592e26a7bb26@oss.qualcomm.com>
+ <20261222-glittering-chinchilla-from-eldorado-6e5c27@quoll>
+Content-Language: en-US
+From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+In-Reply-To: <20261222-glittering-chinchilla-from-eldorado-6e5c27@quoll>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: MNainSV14v8Mr11o-58Z0QUZs1JE5Jfw
+X-Proofpoint-ORIG-GUID: MNainSV14v8Mr11o-58Z0QUZs1JE5Jfw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MCBTYWx0ZWRfXwU3Svv1ROPcK
+ hp3wZWVPGew8An/eEBXzACPM+UGLtSqXo2JDaIvAXJwIjx5nqIvCnHJlo/rXxf8SCpMa0nrhbY+
+ oTVcAxgRhf8nRC9U5D+j0L/0knIV1hc=
+X-Authority-Analysis: v=2.4 cv=R4KWitRX c=1 sm=1 tr=0 ts=6b2aa6ee cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=c3rLT8g5qVy6DGLczvto+A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=4MzuqnXuDWUKXF-DoV8A:9 a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MCBTYWx0ZWRfX79fdOO6FT22a
+ XBjjEcUZkjDEEQulyeSmelDPaBLMEZKyEFPlRDYc7TvkPN5qWxixhrH4NlxSVdMg5LZMYoAivNI
+ zxVO17nIAIjmYXZezZRXaxW1wYe9htacRep/p34K7GTl/PRv+QRlqfiAtdbEUWvJ31vuiVBAqqw
+ ux0TvPA7ju7RX40ZKl4e75aJVE3B+FUhAF/2spNKIFf4vTB9Nfym6ZwK5WZztTWxCi2ONta5g22
+ ZvytY99X97/fR5Y2MbsYAtxRv7d6olhAb5ttsbiKtjpIkmlw6eOo9hTp4EaPi3FNHgnwGntkzVb
+ /2yLDCBCH3N2Cy5DBGceHR9FYd5/3qVv4hfP+1XjAOCTZCkIOb4PCRJ7V3aHvv0q9QApjQ58G/l
+ ri6AYbm1v9A3Hkfu3INwo3Kox73ftUuso/+1QwwJTMtTQo3LZsndzzCWfnWxOhb6jM2ew224hop
+ 3daSDc4a8PXKvG1f+ug==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 phishscore=0
+ adultscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220050
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [Medium] media: qcom: camss: ope: destroying shared_ctx on close wipes
-  V4L2 state
-- [Medium] media: qcom: camss: ope: ope_probe() exposes video nodes
-  before ready
-- [Medium] media: qcom: camss: ope: zero-pixel trailing stripe fails
-  with -ERANGE
-- [Medium] media: qcom: camss: ope: ope_proc_adjust_src_compose() breaks
-  OPE_MIN_W
-- [Medium] media: qcom: camss: ope: ope_start_streaming() races with
-  ope_run_work()
-- [Medium] media: qcom: camss: ope: ope_unregister() races on vb2_queue
-  bitfields
-- [Medium] media: qcom: camss: ope: missing ISP params UAPI block
-  validation
-- [Low] media: qcom: camss: ope: ope_state_is_busy() reads vb2_queue
-  unlocked
-- [Low] media: qcom: camss: ope: data race on hw_ctx and GLUT cache vs
-  suspend
-- [Low] media: qcom: camss: camss_isp_params_copy_block() disagrees with
-  UAPI docs
-- [Low] media: qcom: camss: missing Assisted-by trailer requested by
-  maintainer
---
 
-commit badcd6ad6e5f2e7afca8c99448f93114ffcb0cf2
-Author: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-> media: qcom: camss: Add CAMSS Offline Processing Engine driver
->
-> Add an image processing driver for the Qualcomm Offline Processing Engine
-> (OPE). OPE is a memory-to-memory ISP block that converts raw Bayer
-> frames to YUV, performing white balance, demosaic, chroma enhancement,
-> color correction and downscaling.
->
-> The hardware architecture consists of Fetch Engines and Write Engines,
-> connected through intermediate pipeline modules for pix processing.
->
-> The driver exposes three video nodes per pipeline instance:
->   - ope_input: Bayer RAW input (V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
->   - ope_disp_output: YUV output     (V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
->   - ope_params: ISP parameters (V4L2_BUF_TYPE_META_OUTPUT)
->
-> Hardware features:
->   - Stripe-based processing (up to 336 pixels wide per stripe)
->   - White balance (CLC_WB)
->   - Demosaic / Bayer-to-RGB (CLC_DEMO)
->   - Color correction matrix (CLC_CC)
->   - Gamma LUT (CLC_GAMMA)
->   - RGB-to-YUV conversion (CLC_CHROMA_ENHAN)
->   - MN downscaler for chroma and luma planes
->
-> Default configuration values are based on public standards such as BT.601.
->
-> Processing Model:
-> OPE processes frames in stripes of up to 336 pixels. Therefore, frames
-> must be split into stripes for processing. Each stripe is configured after
-> the previous one has been acquired (double buffered registers). To minimi=
-ze
-> inter-stripe latency, stripe configurations are generated ahead of time.
->
-> The driver is split into three source files under the ope/ directory:
->
->   - core.c: the OPE m2m driver itself: probe, power management, V4L2/media
->     device setup, format handling, stripe generation and hardware
->     programming.
->
->   - pipeline.c/.h: a small declarative media-controller topology builder.
->     Drivers describe their entire media graph, entities (video devices,
->     subdevs, or base entities), their pads, and the links between them, in
->     a static descriptor table. The builder validates the table, allocates
->     and registers all entities, and creates all MC pad links. It is kept
->     generic but currently only used by OPE.
->
->   - params.c/.h: V4L2 ISP parameter buffer validation and dispatch. It
->     wraps the extensible V4L2 ISP parameters buffer format, validating
->     the buffer size and each per-block header before forwarding every
->     block to its driver-supplied handler.
->
-> A userspace libcamera support can be found at:
-> https://github.com/jwrdegoede/libcamera/tree/master
->
-> A test tool, camss-isp-m2m, can be found at:
-> https://github.com/loicpoulain/camss-isp-m2m-test
->
-> Co-developed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> Co-developed-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-> Link: https://github.com/jwrdegoede/libcamera/tree/master
-> Link: https://github.com/loicpoulain/camss-isp-m2m-test
-> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+On 12/22/2026 1:36 PM, Krzysztof Kozlowski wrote:
+> On Mon, Dec 21, 2026 at 06:49:29PM +0530, Viken Dadhaniya wrote:
+>> +properties:
+>> +  compatible:
+>> +    const: qcom,geni-i3c
+>> +
+>> +  reg:
+>> +    items:
+>> +      - description: SE (Serial Engine) register address space
+>> +      - description: IBI controller (IBI_C) register address space
+>> +
+>> +  clocks:
+>> +    maxItems: 1
+>> +
+>> +  interrupts-extended:
+> 
+> I don't get why correct binding is being changed that way.
+> 
+> Best regards,
+> Krzysztof
+> 
 
-[Severity: Low]
-As reported by Bryan O'Donoghue on v7 [1], this commit message is still
-missing an Assisted-by trailer disclosing tool-assisted work.
-Documentation/process/generated-content.rst expects that disclosure in the
-changelog as well as the cover letter, and it was agreed to add it on v7.
+IBI_C initialization is required by QUPv3 GENI firmware for the I3C
+address phase, including standalone SDR transfers. Without it, SDR does
+not work.
 
-> diff --git a/drivers/media/platform/qcom/camss/ope/core.c b/drivers/media=
-/platform/qcom/camss/ope/core.c
-> new file mode 100644
-> index 0000000000000..768c774083285
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/camss/ope/core.c
-> @@ -0,0 +1,4395 @@
+Earlier revisions described these resources but did not initialize IBI_C;
+v8 fixes that. interrupts-extended is needed because the SE IRQ uses GIC
+while the IBI_C manager IRQ uses PDC.
 
-[ ... ]
-
-> +		s =3D clamp(s, OPE_STRIPE_MIN_W, last_sw);
-> +		tw +=3D DS_OUTPUT_PIX(s, 0, hs);
-> +		tc +=3D DS_OUTPUT_PIX(s / c_hsub, 0, hs);
-> +
-> +		if (tw =3D=3D dst && tc * c_hsub =3D=3D dst)
-> +			return hs;
-
-[Severity: Medium]
-Can ope_calc_h_scale() and ope_hsplit_output() accept a scale factor whose
-trailing stripe produces zero output pixels, causing ope_gen_stripes() to
-fail every frame with -ERANGE?
-
-Neither function clamps each stripe's output width to at least 1 pixel, but
-ope_gen_stripe_dsc() does:
-
-drivers/media/platform/qcom/camss/ope/core.c:ope_gen_stripe_dsc() {
-	...
-	dsc_y->output_width  =3D max_t(unsigned int, dsc_y->output_width, 1);
-	dsc_y->output_height =3D max_t(unsigned int, dsc_y->output_height, 1);
-	dsc_c->output_width  =3D max_t(unsigned int, dsc_c->output_width, 1);
-	dsc_c->output_height =3D max_t(unsigned int, dsc_c->output_height, 1);
-	...
-}
-
-For example, scaling a 1920-pixel 10-bit Bayer input (6 stripes of 320
-pixels) down to 50 pixels in NV12 selects denom =3D 60 (hs =3D 32 << 21), w=
-here
-the first 5 stripes already emit all 50 Y and 25 C pixels and the trailing
-16-pixel stripe yields 0.  ope_hsplit_valid() accepts that compose width,
-but at runtime ope_gen_stripe_dsc() clamps the trailing stripe to 1 pixel,
-so ope_gen_stripes() accumulates 51 Y and 26 C pixels and rejects every
-queued frame with -ERANGE.
-
-[ ... ]
-
-> +static const struct v4l2_isp_params_block_type_info ope_params_type_info=
-[] =3D {
-> +	[CAMSS_PARAMS_WB_GAIN_V1_4]       =3D { sizeof(struct camss_params_wb_g=
-ain_v1_4) },
-> +	[CAMSS_PARAMS_CHROMA_ENHAN_V1_2]  =3D { sizeof(struct camss_params_chro=
-ma_enhan_v1_2) },
-> +	[CAMSS_PARAMS_COLOR_CORRECT_V1_3] =3D { sizeof(struct camss_params_colo=
-r_correct_v1_3) },
-> +	[CAMSS_PARAMS_GLUT_V1_5]          =3D { sizeof(struct camss_params_glut=
-_v1_5) },
-> +};
-
-[Severity: Medium]
-Should ope_params_type_info[] supply .block_validate callbacks for these
-parameter blocks?
-
-v4l2_isp_params_validate_buffer() only checks block types, sizes, and
-conflicting enable/disable flags.  Without per-block validation, non-zero
-_pad fields (which camss-config.h requires to be zero) and out-of-range
-coefficients or qfactor values are accepted and silently truncated or
-sign-wrapped by FIELD_PREP() instead of returning -EINVAL.
-
-In addition, camss_isp_params_copy_block() copies block->header.flags
-verbatim without rejecting or masking bits outside
-V4L2_ISP_PARAMS_FL_BLOCK_ENABLE and V4L2_ISP_PARAMS_FL_BLOCK_DISABLE, so
-userspace can pass reserved or driver-private flag bits.
-
-[ ... ]
-
-> +	/* From here on a job is allowed to consume this queue's buffers */
-> +	scoped_guard(spinlock_irqsave, &ctx->queues_lock)
-> +		ctx->queues[idx].streaming =3D true;
-> +
-> +	if (idx =3D=3D OPE_QUEUE_FRAME_IN) {
-> +		ctx->fmt_in.sequence =3D 0;
-> +		ope_adjust_power(ctx->ope);
-> +	} else if (idx =3D=3D OPE_QUEUE_DISP_OUT) {
-> +		ctx->fmt_out.sequence =3D 0;
-> +	}
-> +
-> +	ope_try_schedule(ctx);
-
-[Severity: Medium]
-Can ope_run_work() pick up this context before sequence counters are reset
-and before ope_adjust_power() updates the OPP and interconnect votes?
-
-ope_sched_resume() unconditionally queues ope->run_work (for example at the
-end of a prior ope_stop_streaming() or system resume), and ope_run_work()
-does not hold ctx->vbq_lock:
-
-CPU0 (STREAMON)                     kworker (ope_run_work)
-ope_start_streaming()
-  queues[idx].streaming =3D true
-                                    ope_sched_next() -> ope_job_ready()
-                                    ope_run_job()
-                                      ope_start()  <-- before power votes
-  ctx->fmt_in.sequence =3D 0            ope_job_finish()
-  ope_adjust_power()                    fmt_in.sequence++  <-- data race
-
-This races on fmt_in.sequence / fmt_out.sequence and can start DMA while
-interconnect bandwidth and OPP votes are still at their stopped values.
-Resetting the sequence counter before setting streaming =3D true and
-serializing ope_adjust_power() against ope_run_work() would avoid both
-races.
-
-[ ... ]
-
-> +	min =3D (struct v4l2_rect){
-> +		.width  =3D ALIGN(DS_MIN_OUTPUT(sink_crop->width), halign),
-> +		.height =3D ALIGN(DS_MIN_OUTPUT(sink_crop->height), valign),
-> +	};
-> +
-> +	/* Keep the downscaling ratio within the phase step range */
-> +	v4l2_rect_set_min_size(compose, &min);
-> +	ope_sd_adjust_crop_rect(compose, &bounds, halign, valign);
-> +
-> +	/* Round down to a width the stripe split can produce exactly */
-> +	if (!in_fmt)
-> +		return;
-> +
-> +	while (compose->width > min.width &&
-> +	       !ope_hsplit_valid(sink_crop->width, compose->width, in_fmt->alig=
-n, halign))
-> +		compose->width -=3D halign;
-
-[Severity: Medium]
-Can this loop shrink compose->width below OPE_MIN_W and still leave it on
-an invalid width?
-
-Since DS_MAX_RATIO is 512 and OPE_MAX_W is 5376, min.width is at most 12,
-which is always below OPE_MIN_W (24).  For a 5376-pixel 10-bit input with
-NV12 output, ope_hsplit_valid() is false for every even width in 12..28, so
-requesting a compose width in 24..28 drives compose->width down to 12.
-ope_disp_set_fmt() clamps width to OPE_MIN_W, so the ope_proc -> ope_disp
-link can no longer validate and fails with -EPIPE.
-
-Enforcing OPE_MIN_W as the lower bound and searching upward when no smaller
-valid width exists would keep the negotiated width valid for both subdevs.
-
-[ ... ]
-
-> +static bool ope_state_is_busy(struct v4l2_subdev *sd, struct v4l2_subdev=
-_state *state)
-> +{
-> +	struct ope_dev *ope =3D ope_from_subdev(sd);
-> +	struct ope_ctx *ctx;
-> +	bool busy =3D false;
-> +
-> +	if (!ope || state !=3D sd->active_state)
-> +		return false;
-> +
-> +	scoped_guard(spinlock, &ope->ctx_lock)
-> +		list_for_each_entry(ctx, &ope->ctx_list, list)
-> +			busy |=3D ope_ctx_is_busy(ctx);
-> +
-> +	return busy;
-> +}
-
-[Severity: Low]
-Is there a data race here when ope_ctx_is_busy() reads
-vb2_start_streaming_called() without holding ctx->vbq_lock?
-
-In struct vb2_queue, start_streaming_called shares a 32-bit bitfield word
-with sibling flags such as streaming, waiting_in_dqbuf, and is_busy, which
-video-node ioctls update non-atomically under ctx->vbq_lock.  Calling
-ope_state_is_busy() from subdev format or selection ioctls while a video
-node ioctl runs triggers a read-write data race on that bitfield word.
-
-[ ... ]
-
-> +	/* Let a job of this context complete */
-> +	ope_sched_pause(ctx->ope);
-> +
-> +	for (unsigned int i =3D 0; i < OPE_QUEUE_COUNT; i++)
-> +		ope_deinit_vq(ctx, i);
-> +
-> +	/* Do not leave the hardware state pointing at a context about to be fr=
-eed */
-> +	if (ctx->ope->hw_ctx =3D=3D ctx)
-> +		ctx->ope->hw_ctx =3D NULL;
-> +	ope_glut_cache_invalidate(ctx->ope);
-
-[Severity: Low]
-Can ope_ctx_destroy() race with ope_runtime_suspend() on ope->hw_ctx and
-the GLUT cache fields?
-
-When the autosuspend timer expires on pm_wq, ope_runtime_suspend() clears
-ope->hw_ctx and calls ope_glut_cache_invalidate() without holding
-ope->mutex or synchronizing with ope_sched_pause():
-
-CPU0 (close)                        pm_wq (autosuspend)
-ope_ctx_put()
-  mutex_lock(&ope->mutex)
-  ope_ctx_destroy()
-    ope_sched_pause()               ope_runtime_suspend()
-    if (ope->hw_ctx =3D=3D ctx)           ope->hw_ctx =3D NULL;  <-- data r=
-ace
-      ope->hw_ctx =3D NULL;
-    ope_glut_cache_invalidate()       ope_glut_cache_invalidate()
-
-Both sides write the same invalidation values, so this does not corrupt
-hardware state, but it is an unsynchronized data race on those fields.
-
-[ ... ]
-
-> +	if (!ope->shared_ctx) {
-> +		struct ope_ctx *ctx =3D ope_ctx_create(ope);
-> +
-> +		if (IS_ERR(ctx)) {
-> +			ret =3D PTR_ERR(ctx);
-> +			goto err_fh_del;
-> +		}
-> +	}
-> +
-> +	ope->open_count++;
-
-[ ... ]
-
-> +static void ope_ctx_put(struct ope_ctx *ctx)
-> +{
-> +	struct ope_dev *ope =3D ctx->ope;
-> +
-> +	guard(mutex)(&ope->mutex);
-> +
-> +	if (--ope->open_count !=3D 0)
-> +		return;
-> +
-> +	ope->shared_ctx =3D NULL;
-> +	scoped_guard(spinlock, &ope->ctx_lock)
-> +		list_del(&ctx->list);
-> +	ope_ctx_destroy(ctx);
-> +}
-
-[Severity: Medium]
-Does destroying ope->shared_ctx when the last file descriptor closes wipe
-configured V4L2 video-node state?
-
-These are MC-centric video nodes rather than a per-fd M2M device, so
-closing and reopening a node must not reset its configuration
-(Documentation/userspace-api/media/v4l/open.rst).  Because ope_ctx_put()
-destroys shared_ctx when open_count reaches zero, the next open recreates
-it with default formats (24x16 SBGGR10P/NV24), framerate, and ISP params,
-while ope_proc and ope_disp keep their subdev active states.  Separate
-v4l2-ctl or v4l2-compliance calls then lose their format settings and hit
--EPIPE during link validation.
-
-Keeping the single device-wide context alive for the lifetime of the device
-(or preserving format and parameter state across close/open) would keep
-video-node and subdev state in sync.
-
-[ ... ]
-
-> +	scoped_guard(spinlock, &ope->ctx_lock) {
-> +		list_for_each_entry(ctx, &ope->ctx_list, list) {
-> +			for (unsigned int i =3D 0; i < OPE_QUEUE_COUNT; i++)
-> +				vb2_queue_error(&ctx->queues[i].vq);
-> +		}
-> +	}
-
-[Severity: Medium]
-Can calling vb2_queue_error() here without ctx->vbq_lock race with open
-file handles modifying sibling bitfields in struct vb2_queue?
-
-vb2_queue_error() performs a non-atomic q->error =3D 1 write on the 32-bit
-bitfield word that also holds streaming, waiting_in_dqbuf, and is_busy,
-which are serialized by q->lock (ctx->vbq_lock):
-
-CPU0 (unbind)                       CPU1 (open fd)
-ope_unregister()
-  ope_stop_all_streams()            ope_release()
-  ...                                 mutex_lock(&ctx->vbq_lock)
-  spin_lock(&ope->ctx_lock)           vb2_queue_release()
-  vb2_queue_error(vq)                   ... (writes sibling bitfields)
-    q->error =3D 1  <-- RMW data race
-
-A concurrent read-modify-write can lose updates to sibling bitfields or
-drop q->error =3D 1.  Pinning shared_ctx and calling vb2_queue_error() under
-ctx->vbq_lock (as ope_stop_all_streams() does) would serialize it properly.
-
-[ ... ]
-
-> +	ret =3D ope_v4l2_register(ope);
-> +	if (ret) {
-> +		platform_set_drvdata(pdev, NULL);
-> +		return dev_err_probe(dev, ret, "V4L2 registration failed\n");
-> +	}
-> +
-> +	/* Everything @ope_irq() touches is in place, let interrupts in */
-> +	enable_irq(ope->irq);
-> +
-> +	/* Only now let userspace use the already visible video nodes */
-> +	scoped_guard(mutex, &ope->mutex)
-> +		WRITE_ONCE(ope->ready, true);
-
-[Severity: Medium]
-Can userspace openers such as udev's v4l_id fail with -ENODEV during
-probe?
-
-ope_v4l2_register() calls video_register_device() for all three video nodes
-before registering subdevs, creating links, registering the media device,
-and calling enable_irq(), while ope->ready is still false and ope->mutex is
-not held.  Any open() triggered by the device add uevent before
-WRITE_ONCE(ope->ready, true) hits if (!ope_hw_ready(ope)) in ope_open() and
-fails with -ENODEV, causing udev to miss V4L2 capability properties.
-
-Holding ope->mutex across registration (or enabling the IRQ and setting
-ope->ready before exposing the video nodes) would avoid failing early
-openers.
-
-> diff --git a/drivers/media/platform/qcom/camss/ope/params.h b/drivers/med=
-ia/platform/qcom/camss/ope/params.h
-> new file mode 100644
-> index 0000000000000..e525e8798c82d
-> --- /dev/null
-> +++ b/drivers/media/platform/qcom/camss/ope/params.h
-> @@ -0,0 +1,98 @@
-
-[ ... ]
-
-> +	/* Neither flag: update the parameters, keep the module enabled or disa=
-bled */
-> +	if (!(block->header.flags & state_mask))
-> +		hdr->flags =3D (hdr->flags & ~state_mask) | state;
-
-[Severity: Low]
-Does this handling of flags =3D=3D 0 contradict the prose in
-Documentation/userspace-api/media/v4l/metafmt-qcom-isp.rst?
-
-metafmt-qcom-isp.rst states that a block carrying
-V4L2_ISP_PARAMS_FL_BLOCK_DISABLE bypasses the module and any other block
-updates its configuration and leaves it enabled.  Here, when neither flag
-is set, camss_isp_params_copy_block() preserves the prior disable state (as
-in generic v4l2-isp.rst), so submitting color_correct or glut (which start
-disabled in ope_default_config) with flags =3D=3D 0 leaves the module bypas=
-sed.
-
-[1] https://lore.kernel.org/r/b0bab6df-a9e0-46c9-8a41-7ff22dd8f7f9@linaro.o=
-rg
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-camss-isp-=
-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com?part=3D5
+Thanks,
+Viken
