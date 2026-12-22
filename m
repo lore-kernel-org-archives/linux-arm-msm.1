@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973638;
-	b=pwpqpED/HlTfmnEXwcxvyky/TeB9Wm9BinEJUSVMynGXFf0TSJ3H5py8eSEH+LcOfzbo
-	 crMYBX/xM0OMlnWYraEk65qDm6NSE1b7WnvL8pkNBz8XuuqmgBjv+8WPp75L2de1jmk5s
-	 WmU7qgqn8cHE6YI0XhGCepeXDVc1L4em1Rev1wnG/iWedGZUad0goEngaMNQ48ul7R7Vf
-	 HmsJJvTwOnelIh0Qf9ivCCOWyzj9eJCOXtcKB+Ixev3kt7a5VZH7i1ZysAgztYAYSWN1+
-	 /nBEFjJE7Nb8ZifL0Fh7npAKV4XtsvSdZY4TQ1fBmIJGNZyRz4tgt1ZAjFlgGm89oAQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973638;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=StCUMIX4f9kUClKWCngmZmTE34sDU6mOKAkUs/Ld0eg=;
-	b=D+gQpuOblf5CjZOLIBp/rqY16btzHpUP8dg6lkU9BW7WuoeLCtLRj/HFV5fgoJU3JK8U
-	 2CkPMi8XxY1zcImVOy52fIesPruCCZgHLBLJwi//8Hca3SYIMeKCrRSajviZNL+omXAH9
-	 a7vtVYzICIJswp4dWzy74P5EzccOSDgf4H5Chw59aimoAdXfHRBDQqCs5RoF70fw9y6Mw
-	 sErYRn35njyomSlvfYDwIFUkUgrMTSdwMiEnQbF2wxgU7fXKU+3q7cd3Dr90hhsMUfqf2
-	 MmUXYbeHKbhw3vjK/4znl/ytRkaQmlGRXNRDZJsvlcZWQZKIvMQ/L1F8zLURHnj+gAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaqP6Hsp;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797973824;
+	b=5svQdGUPOQjc+OtHeSl7p5HgOvJkRA/8KxAeDIw4NLi2EIODGN3VFK/kJaIxlc4/dC2U
+	 zxG2rt8KsB1OXU79BeFV9K2HMrM1r3hDl/lSCNKboFm0oWZIqh6wPHqflLugLycoPr335
+	 rVNZtIwbYHIBCs5No2HDIAGTfP1XC5+JJpvO+U/b+22ib9cpwnGCkIJVc3O5mTAWxyaap
+	 CYfb+Z1MziyQV51KCZnEIczuA5Pjregg6KPVT3ob1zqWuACbdvOXLGlsSYac6a82qNf0W
+	 c5KIWE69uyUnj99rgQIkArk3cwmJqCeWbH3EC425QSGzy1EOj5SURVSLjg86PIUcWaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973824;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=80snWwLyhiQGC/LeoVDleOyqo4VfW2OkNggMKjO080Y=;
+	b=5ar5Ig2E1CGOXQC+DNZT4nAZ2gOoWdalSUEe64MkaA+ZZutAoOWXsgKMhuGlJTSgNIxD
+	 fYj1hNc2KJ72jxeB8dXAXyaFZwDo5A6Qc+rlkBuHgdeePXFVptLUpVanbkLu6MlLcZeV2
+	 V54ViBcOqOSBerXyXQN4EiFK4hpo5tiXAWpQGXVPvS3xqSW14hMXgf9hsUonJfeFp10/T
+	 xa3SwkSSaeyVv2fWZVpf677DBzn9iV4Nj5HuCMf/3aXdYY4m0jGHEDlvn6MJVYWcWLx1e
+	 QS494TyIG4xPtbXmwV27lIbSVy1QM82EYJy+EWUA3+gRilTH7CoremIyoYZdTE5vyaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrvqInVB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170A1606A31A;
-	Tue, 22 Dec 2026 21:07:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7BD606A31A;
+	Tue, 22 Dec 2026 21:10:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaqP6Hsp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8A921F000D9;
-	Tue, 22 Dec 2026 21:07:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jrvqInVB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797973824;
+	b=LNw1t+8vFLDgvXioABXlIzKXGooL+FJSkUNkKboI6KxZilUG849HnHLl4+qqyPvoNrJP
+	 qhIs+0mzljxFjzfmJ61AUBwmqh3+jBVleO7Cx2XA599cQBp5Z69RpD0bLeQioX7YxhKNe
+	 e4F2qebTT1yG4Rddayc01oFc+ymqcW/nh3cVsWak2asLYR2OKA2Cdjc3hbjm0KO3E1RhH
+	 Sjw7X/gvIh8ANoFGsrLxSBEGVlbgNIYocS/zd0RzPTgAHWFWyjWUyNMxpvEZ/c84FdRf4
+	 bO1HBmEM8tVsVYXL0ErMxpWk7cuIUkaXBcBxPw+t/cgGdVeoLp4BNRIWTdCn+Ivl8KQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797973824;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=80snWwLyhiQGC/LeoVDleOyqo4VfW2OkNggMKjO080Y=;
+	b=sJ8fW2TJeS9NICaWBp/IPwyeg0NYUFpcTuBPBnyU8pZng18AyuhmD/+KdQJgdUQw4X96
+	 oV5CXUWFq/zPDPorGbyo1IOClnTrMifsEBxPdAAKvCjm1gCeduxW4HMeju/tI0dngncoP
+	 /1yS3aawswpGafYc+rRnDhkQpFpEKvj+miZ76UA/fInxsbHrJNnxdzLuARRBvsPu/BVCW
+	 52bcFLyzAXRYwvfeWbCuN0I+Jc9x6OiBG7D2EdbdcdZBvQW7bTYZJcJRopw7eChIj8Yzl
+	 3rOIem4cPcKCjCQ9wG8X0v5lrL7l6/N25SQLMuQ6H3C6u5eZ+XQ5XjyWbhGS4y/LYsg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 714B41F000D9;
+	Tue, 22 Dec 2026 21:10:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797973637;
-	bh=StCUMIX4f9kUClKWCngmZmTE34sDU6mOKAkUs/Ld0eg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SaqP6Hspnf6mETy0Jbxdo0MKOh42ZBjoZrMuMC3ykNNYsFLN+MxLE6PM6a7qHOltT
-	 b4VjWoN/EiK1JQX5zvA750Np1PFk1xk8wnujlLWq2V48xN8XvgR/YvUJle0Obc4+PH
-	 ctiQz//ZnTEytrH2JOzZiCmuGOhEfUkO477uWF5X1C+0AnME4gf1ctJhA3BsMFRxrd
-	 wkRBdTbvL4yPmFvz79iIhpfFQVVD/uE0D9dBFDgK7vXIL7nR+VG3U6w2cKuF/Vvrsk
-	 yF3+iRmeu4BcR/3JRiXiGrX5U8ShVaCwwRUL7DAR8UN+QSYG/4aCdJ1y2IiRElLRLs
-	 Izk0nWYnUFY0g==
-Message-ID: <sashiko-outbox-285003@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clk: qcom: branch: only report branches as enabled when
- they are running
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jens Glathe" <jens.glathe@oldschoolsolutions.biz>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
-In-Reply-To: <20261222-clk_qcom_branch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz>
-References: <20261222-clk_qcom_branch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797973824;
+	bh=80snWwLyhiQGC/LeoVDleOyqo4VfW2OkNggMKjO080Y=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=jrvqInVBE6EioBsYP4lGWay/mD0yRbfEFBZ4vw7MnLLxt+1AtmD4L/co02X88ZH4a
+	 wFB2CbA4Se+G/oUn4Oam0nem9luvg4+xsjW7GZm5Qm4VrM9j9A+l8a6hoJn4vAt9iI
+	 Ws4qzv5vjJsc0Q3WclzpxsANmSHSVGX5tpCG0ZFI9Q1LDsIGF0qZw8lk2T2IFz0M3P
+	 upYPOCmCFGwBDISmCGJIqQlvx5bZursU1877jOaRMCDf2FnNFTJZ0ZaK7kaaACFbnC
+	 md8A9npvksVNeEiomRD8I6VD8eYy9m8TbRo+tzMduGxsAcOkliWL6ST1MzCQj5sS3P
+	 SG9Ebkn+KMUsA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C0A8356B0F;
+	Tue, 22 Dec 2026 21:10:22 +0000 (UTC)
+From: Muzaffer Kadir via B4 Relay <devnull+muzafferkadir.mainlining.org@kernel.org>
+Subject: [PATCH v2 00/10] Add Initial support for MSM8952 camss
+Date: Wed, 23 Dec 2026 00:07:55 +0300
+Message-Id: <20261223-msm8952-camss-support-v2-0-840b98d8183a@mainlining.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,174 +83,115 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 21:07:17 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WQ3WrEIBBGXyV43SnRxI0uS+l7lL0wapIpa5KqG
+ 1KWvHvND1so9PLDz3Nm5kGC9WgDOWcP4u2EAYc+BfaSEd2pvrWAJmXCcnaijEpwwQnJGWjlQoB
+ wH8fBRzgZqXhRU8llQ9Lf0dsG5437cd1zuNefVscVdjS8/bonYdxrv76kT7ZcMA7oZsYFKGMgE
+ WyEdsQBRhV1B7oshDEFb6TW56lcoc6GoA7G5RiZP0fGHiOq23PoieaQQ1kpLUReSS7qd6ewv6V
+ e374Ovn1bmbUKFvTgHMZz1ts5wgEWZN2swxAH/70dcKLbIvs7Y//caqLJqqpcalpSU8jij5Vcl
+ 2X5AbHzhgGZAQAA
+X-Change-ID: 20261219-msm8952-camss-support-6d9a53b1959f
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Bryan O'Donoghue <bod@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+ phone-devel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Muzaffer Kadir <muzafferkadir@mainlining.org>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797973819; l=3581;
+ i=muzafferkadir@mainlining.org; s=20260816; h=from:subject:message-id;
+ bh=evj8WeYsXokh+MouFopgwN3INfwI6EuPXzsYd3BuMV8=;
+ b=3P9RaCLiR5iFNRfwp1oWMAwc3qqWe3zeoCz6s4s024cft3y4aEdFYHzs5D0kANtiSS1bP+/v6
+ mIhQmUGqM6qCUJ6XCrexgon2rOlNSEDSlHPQdFCeZwhx1Pd/5I+dpQk
+X-Developer-Key: i=muzafferkadir@mainlining.org; a=ed25519;
+ pk=4zkv4suQ3cYcO4Z7CrV8JSSjEGLBGepUtvQCFjgnYIU=
+X-Endpoint-Received: by B4 Relay for muzafferkadir@mainlining.org/20260816
+ with auth_id=954
+X-Original-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Reply-To: muzafferkadir@mainlining.org
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] clk: qcom: clk_branch2_is_enabled() skips unused clock and
-  memory cleanup
-- [Medium] clk: qcom: clk_branch2_is_enabled() omits halt check on voted
-  branches
-- [Medium] clk: qcom: clk_branch2_is_enabled() reads uninitialized val
-  on regmap error
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] clk: qcom: uninitialized stack memory in
-  clk_branch_in_hwcg_mode() [1]
---
+This series adds initial CAMSS and CCI support for MSM8952,
+along with rear camera support for the General Mobile GM 5 Plus.
 
-commit 1b484e4a46f3d7998c407eef810c49e725c52455
-Author: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+The series includes:
 
-clk: qcom: branch: only report branches as enabled when they are running
+- CCI OPP table binding support
+- MSM8952 CAMSS DT bindings
+- MSM8952 CAMSS hardware resources
+- MSM8952 CAMSS and CCI device tree nodes
+- Rear camera support for the General Mobile GM 5 Plus.
 
-This commit adds clk_branch2_is_enabled() to check the branch halt status in
-addition to the enable bit, and uses it for clk_branch2_ops,
-clk_branch2_aon_ops, clk_branch2_mem_ops, and clk_branch2_prepare_ops.
+Tested with qcam.
 
-Link: https://github.com/jglathe/linux_ms_dev_kit/issues/105
+This series depends on initial MSM8952 series and imx258 patch:
+https://lore.kernel.org/all/20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org
+https://lore.kernel.org/all/20261219-imx258-add-reset-gpio-patch-v3-0-73b646022b18@mainlining.org
 
-> diff --git a/drivers/clk/qcom/clk-branch.c b/drivers/clk/qcom/clk-branch.c
-> index 444e7d8648d42..68c7f31e7fd6f 100644
-> --- a/drivers/clk/qcom/clk-branch.c
-> +++ b/drivers/clk/qcom/clk-branch.c
-> @@ -59,6 +59,36 @@ static bool clk_branch2_check_halt(const struct clk_br=
-anch *br, bool enabling)
->  	return (val & CBCR_CLK_OFF) =3D=3D (invert ? 0 : CBCR_CLK_OFF);
->  }
-> =20
-> +/*
-> + * The enable bit only says that a clock was requested. Firmware may lea=
-ve it
-> + * set on a branch that has stopped since, e.g. because its PHY source w=
-as
-> + * powered down. Report such a branch as disabled, so that "enabled" mea=
-ns
-> + * the clock is actually running.
-> + *
-> + * The status bit is only consulted when it describes this branch alone =
-and
-> + * is checked on enable anyway: not for voted branches, where the enable=
- bit
-> + * is our vote and the status is the aggregate of all voters; not for
-> + * branches without a usable status bit (BRANCH_HALT_DELAY, BRANCH_HALT_=
-SKIP);
-> + * and not under hardware clock gating, which may halt the branch at any=
- time.
-> + */
-> +static int clk_branch2_is_enabled(struct clk_hw *hw)
-> +{
-> +	struct clk_branch *br =3D to_clk_branch(hw);
-> +	int ret;
-> +
-> +	ret =3D clk_is_enabled_regmap(hw);
-> +	if (ret <=3D 0)
-> +		return ret;
-> +
-> +	if (br->halt_check !=3D BRANCH_HALT && br->halt_check !=3D BRANCH_HALT_=
-ENABLE)
-> +		return 1;
+Signed-off-by: Muzaffer Kadir <muzafferkadir@mainlining.org>
+---
+Changes in v2:
+- Tried to improve nearly all commit messages.
+- Correct CAMSS dt-binding and dtsi property ordering.
+- Changed fix patch to make sure relaxing only applies to 2-phase
+  csiphy.
+- Added a new patch to silence the warning of cci with opp-table.
+- Changed clock-lanes from 7 to 1 to make it more hw like.
+- Dropped gpio35 from cam_sensor_rear_default as it is not used.
+- Renamed cam_vana_rear_vreg to vreg_cam_vana_rear.
+- Link to v1: https://patch.msgid.link/20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org
 
-[Severity: Medium]
-Should this also check the halt status for BRANCH_HALT_VOTED and
-BRANCH_HALT_ENABLE_VOTED branches?
+---
+Muzaffer Kadir (10):
+      dt-bindings: i2c: qcom-cci: Document opp table properties
+      i2c: qcom-cci: Check only i2c-bus nodes
+      dt-bindings: media: camss: Add MSM8952 CAMSS
+      dt-bindings: i2c: qcom-cci: Document MSM8952 compatible
+      media: qcom: camss: Fix data-lane check
+      media: qcom: camss: vfe-4.1: Add Danger/Safe write
+      media: qcom: camss: Make VBIF settings SoC-specific
+      media: qcom: camss: Add MSM8952 resources
+      arm64: dts: qcom: msm8952: Add CAMSS and CCI support
+      arm64: dts: qcom: generalmobile-shamrock: Add support for rear camera
 
-By this point clk_is_enabled_regmap() has already confirmed our vote bit is
-set.  Because votes are OR-combined in hardware, no other voter can force t=
-he
-branch to halt once our vote is active, and clk_branch_wait() does poll the
-halt bit on enable for voted branches.
+ .../devicetree/bindings/i2c/qcom,i2c-cci.yaml      |   6 +
+ .../bindings/media/qcom,msm8952-camss.yaml         | 274 +++++++++++++++++++++
+ .../dts/qcom/msm8952-generalmobile-shamrock.dts    |  89 +++++++
+ arch/arm64/boot/dts/qcom/msm8952.dtsi              | 208 ++++++++++++++++
+ drivers/i2c/busses/i2c-qcom-cci.c                  |   3 +
+ drivers/media/platform/qcom/camss/camss-csiphy.c   |   1 +
+ drivers/media/platform/qcom/camss/camss-ispif.c    |   7 +-
+ drivers/media/platform/qcom/camss/camss-vfe-4-1.c  |  43 +++-
+ drivers/media/platform/qcom/camss/camss-vfe-vbif.c |  12 +-
+ drivers/media/platform/qcom/camss/camss-vfe.c      |   1 +
+ drivers/media/platform/qcom/camss/camss-vfe.h      |  12 +
+ drivers/media/platform/qcom/camss/camss.c          | 204 ++++++++++++++-
+ drivers/media/platform/qcom/camss/camss.h          |   1 +
+ 13 files changed, 850 insertions(+), 11 deletions(-)
+---
+base-commit: a4dd24199129da616e98d6840b96b652bd7c2e9d
+change-id: 20261219-msm8952-camss-support-6d9a53b1959f
+prerequisite-change-id: 20260825-imx258-add-reset-gpio-patch-c438dd35f9cc:v4
+prerequisite-patch-id: 011ba1e43e9b2ed557d5197eb532852070127bb7
+prerequisite-patch-id: d390d4afec2fb84524cdfa39b3a65146e2f478cd
+prerequisite-message-id: <20261215-msm8952-initial-support-v10-0-47ac8807958b@mainlining.org>
+prerequisite-patch-id: 1bb2eced67a633c02bb5ff3c9d4b913879f17771
+prerequisite-patch-id: c49dbfd5e58352fc4422be22c610cd7524608d08
+prerequisite-patch-id: 7fc49f003018c3a4415afe8b4ede8cff2ad07a70
+prerequisite-patch-id: 89573e4521ea8576ed015f8859f18b5036d3fbb4
+prerequisite-patch-id: dee2a15994e1427cf5f3389ccf4c3de2c177a6fc
 
-Excluding them leaves non-HWCG voted clocks such as disp_cc_mdss_mdp_lut_clk
-in dispcc-x1e80100.c reporting enabled when halted by firmware, so a handov=
-er
-consumer calling clk_enable() still hits the status stuck at 'off' warning
-and -EBUSY timeout.
+Best regards,
+--  
+Muzaffer Kadir <muzafferkadir@mainlining.org>
 
-> +
-> +	if (clk_branch_in_hwcg_mode(br))
-> +		return 1;
-> +
-> +	return clk_branch2_check_halt(br, true);
-> +}
 
-[Severity: Medium]
-Can clk_branch_in_hwcg_mode() and clk_branch2_check_halt() read an
-uninitialized stack variable val if regmap_read() fails?
-
-clk_is_enabled_regmap() checks the regmap_read() return value and propagates
-errors, so this regresses .is_enabled and .is_prepared on fallible regmaps
-such as the MDIO-backed clocks in nsscc-qca8k.c.
-
-If the second read fails, clk_branch2_is_enabled() evaluates garbage bits in
-val and returns a bogus enabled state to the clock core instead of the erro=
-r.
-
-[Severity: High]
-This problem wasn't introduced by this patch, but clk_branch_in_hwcg_mode(),
-clk_branch_check_halt(), and clk_branch2_check_halt() all ignore
-regmap_read() failures and evaluate an uninitialized stack val [1].
-
-On a transient bus error or register misconfiguration during clock state
-verification, those helpers can falsely conclude that a clock has halted,
-enabled, or entered hardware-gated mode.
-
-[ ... ]
-
-> @@ -168,20 +198,20 @@ static void clk_branch2_mem_disable(struct clk_hw *=
-hw)
->  const struct clk_ops clk_branch2_mem_ops =3D {
->  	.enable =3D clk_branch2_mem_enable,
->  	.disable =3D clk_branch2_mem_disable,
-> -	.is_enabled =3D clk_is_enabled_regmap,
-> +	.is_enabled =3D clk_branch2_is_enabled,
->  };
->  EXPORT_SYMBOL_GPL(clk_branch2_mem_ops);
-> =20
->  const struct clk_ops clk_branch2_ops =3D {
->  	.enable =3D clk_branch2_enable,
->  	.disable =3D clk_branch2_disable,
-> -	.is_enabled =3D clk_is_enabled_regmap,
-> +	.is_enabled =3D clk_branch2_is_enabled,
->  };
->  EXPORT_SYMBOL_GPL(clk_branch2_ops);
-> =20
->  const struct clk_ops clk_branch2_aon_ops =3D {
->  	.enable =3D clk_branch2_enable,
-> -	.is_enabled =3D clk_is_enabled_regmap,
-> +	.is_enabled =3D clk_branch2_is_enabled,
->  };
->  EXPORT_SYMBOL_GPL(clk_branch2_aon_ops);
-> =20
-> @@ -195,6 +225,6 @@ EXPORT_SYMBOL_GPL(clk_branch_simple_ops);
->  const struct clk_ops clk_branch2_prepare_ops =3D {
->  	.prepare =3D clk_branch2_enable,
->  	.unprepare =3D clk_branch2_disable,
-> -	.is_prepared =3D clk_is_enabled_regmap,
-> +	.is_prepared =3D clk_branch2_is_enabled,
->  };
->  EXPORT_SYMBOL_GPL(clk_branch2_prepare_ops);
-
-[Severity: Medium]
-Can reporting halted branches as disabled prevent clk_disable_unused() and
-clk_unprepare_unused() from clearing armed hardware enable and memory power
-bits?
-
-clk_disable_unused_subtree() and clk_unprepare_unused_subtree() only call
-disable/unprepare when .is_enabled or .is_prepared returns true.  Leaving
-CBCR_CLOCK_ENABLE armed on an unused branch causes it to start clocking
-untracked once its enclosing GDSC or shared parent RCG powers on.
-
-When a sibling consumer later disables that shared RCG and
-clk_rcg2_shared_disable() parks it on XO, the stale armed branch keeps the
-RCG running on XO.
-
-For clk_branch2_mem_ops, skipping clk_branch2_mem_disable() also leaves SRAM
-memory power bits in mem_enable_reg asserted, since clk_branch2_is_enabled()
-never checks mem_enable_reg.
-
-[1] https://sashiko.dev/#/bug/linux-31579d91-8582-418d-bc37-585fb0e8d588
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-clk_qcom_b=
-ranch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz?part=3D1
