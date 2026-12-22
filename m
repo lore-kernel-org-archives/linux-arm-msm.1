@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.88.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976161;
-	b=sUVA9s9lsxUL+cqA8iBPumfI8tWzu4whCgiJmaWv1VEUNMQpZcVWwfYcmiSEeXus5Ido
-	 T63aJc2HT4cJW/YM0pOeFDl6VMvn0irarx7zadar/uDC2UjfRADOFOaY+h8z2HwCENyBv
-	 Tyhnjp7+rkfPvRPE90kEJgc1+yazdNdHaNRIe08Br1PSW6PcoUMBpXz4v89Cs78ouZIYK
-	 nbrElL0MhP5BJPnYBDbRL0h5AIjnkl5l19hM41kcTfhPYzYCBJM2q6zi3gH3fyo4fFkGO
-	 WlEZMHBq7PoHIKOh9CK/cN9rlrbHz0a9WUfzaIDX/pWhVqWIvA5AicAuOF7+fOPRPIg==
+	t=1797980331;
+	b=WN9W/fOAUsW1YXSBBs2dehz7GogJQbsGqjclJ5H0+TApZANvfW6QUeL7TAk76heBAFLx
+	 JvokGlbI3mepmwMFRa6lfXUKcblM76zMebJ930OL0Fudp3sYs69LRpJB3R5ln5w3C29Ux
+	 2LiSLavpwq1//nVCSidtKXQJa/9U1RIojyCyV3hYQKVYkKTB9/rKHFIhVhCNu+HiBua3S
+	 /gH32jTsgVu6WwtuqUn6Aq6+Dn7iF+P3gXpx34SJpci5x76Q0QBrat0rXEElOOr90g+OG
+	 4ytOqUQQpYZvpZ7giDTIwkJgr7XruYfcNJnn+WzMsrYg+B9msuXKPlJ7cBzwkwMFziQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976161;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 To:Cc:References:Subject:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=+Ix84KyN4iuLhO7N2+SB3AYqMp3+mvzxPySMtqFmjvw=;
-	b=RzWkTW9gWH87rBtWYf4UTE2VOh9BTqd4I2iUZDzxt2C0DumKCtI4RTIKJOMPjGZzdx8g
-	 +oh3jtr27wjajJqb0TDzLJszp4y7BIjWABIrXz8I8z8hPpfjPsuQkJh+y69xu+m4svseQ
-	 mjJrMzDlo7ippD+O8ea++/utqhcRAhpAhytFrxFjiJzDpq0ghfqena6m7hylyWlPu+ExP
-	 abGtPcZ6Hu7cg4iCMlFoKIu/fzcSqUD2KNcjhq39v84V5yhzPkliJllkAtDL8+mL7B3ZN
-	 uH0wNNy76zQBUa4qhgH2CAYwvm20Q1jYBA2uK3yOw4HGTyMdTYCsmCyKdriZljGOrdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797980331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=s0b5yAjKA8FURbX4CricGZau0Ci1Ym8TWlgisIycH/0=;
+	b=zSxpn3h6Up3ZwKfZfBt+kZVFogXAlqjMN0iVqukZptX7jV5/1pHit0p+kRGymwbWXgBo
+	 /xyQpyNRPwF4vkqZAuRQ8BhAPcRJ490OJTMEFpGw/G2Y3cbvWqFe/K6/ke/tNuN4Mq47R
+	 iO61KRCTgnFbTG2HMXhKNocG7gH8nr3VbWmb5dovYyO+jiy410vUQQ+Y4n5cTAAaoY1gH
+	 ZcNkEWzX5bSK7yG4UiXJSitSzcmIa15RGKiQqNXE++rt/1FtpzIkEXTUGXAL0up+T2RnA
+	 hwbUKJ8siEmx/5CfUYpcpSN9BniwRejMhU0ZVWwhCpbmC5J7QuFxtLaqM3tnyAHOVRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hnJjjWeC;
-	arc=none smtp.remote-ip=34.2.88.16
-Received: from sonic.asd.mail.yahoo.com (sonic-euwe9-0017.asd.mail.yahoo.com [34.2.88.16])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mJ2lPLte;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C2B606A337
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 21:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C2B606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE54F606A336
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 22:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE54F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hnJjjWeC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797976158; bh=+Ix84KyN4iuLhO7N2+SB3AYqMp3+mvzxPySMtqFmjvw=;
- h=Date:To:Cc:References:Subject:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
- b=hnJjjWeCz4ZmV4+Q3iYssSaMNl+1Ie7/rWvthkcdzTLBmw7303PiuS9Zp89KcARX3no6vVBoemT
- U7zUEC7gHGs65gmrsQoKfS/pTbS2H9fbzyNrBP4iaX/Si5RwIoSjsxYJ7uLvdARwLOfF0mWS0xoat
- BLF5Jvnsp01k20IQb2+GKWb/0SOSD/Z1MVBrC/tXbRDYzqY2s6ScrT9aQ1NTG0SAvyWf1Dia4nbzq
- 0fzeJh2bxlSeG6G3faBlJJ8iJpRi6IpVr+Xhq1aPnfyyNlklLig0xQ3qKnmQnp0XPMUjPx/7JTVIA
- styepQuMzYt+fAmuH0iOdVLbLLTEE1lvEXDA==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797976158; bh=82X+XOxMCi9PSi/duCrToEuzT0c1YJMFc3HZrhY7ERR=;
- h=X-Sonic-MF:Date:To:Subject:From:From:Subject; b=JtSVeJWHtHrJJlOon7Fxcx4oBT2
- /hlp7MBHf/wDSMIppp2wjwQHC4Ym1z2wanOPRg6gVnF3cPV6THkAIzVyU8jmcOz9/tJnqre4KPyLE
- dNL1xn2vGOEQG5NjjufihscisyE2mdh/5SlPlC5UGe9uWfB9qjV+9BRprUqmPlASK5gzarWTyE8A1
- V61AnkY3nw88vd0LqeGdBK32EsFGqMcYftDnP69aXvdb3FYkGss1rzoH6siC9fjSjamlbrIc4Hgib
- 4ScsFb6QYaMTeEMINZRcuAmarkJ0GV6aDu53wslMvVxBDbS3g0agI15AEnyKBj6n4y+0Hve958FAH
- qQfr8+A==
-X-YMail-OSG: GoxkDFQVM1nVltnzKzKKx4Z3JvqsaceAURS_S_sLTtuQzwBfiod_h8FhSowOLvf
- .45pj1LjmhN.9vy64Fru.aj1ts9QQJJ5qVQ3hwPvUI9D7T0lHsgOTi0hBRUOvipebYhizR4r4j9u
- R7qJgFMw1P.bYhDe_eQjI17Sui2M_Qtj.92k.y0QQLl.UWvfyzytOi68TH4jT1q9bcevL7F2zbhX
- AKPqlD_0gUqX0u8czkHf4NmQKYHYhZMreVLBeyai.TgiZmkMT5bjvwIqWuD7ZCuFtsZws05.w7et
- sUVs1FJtOQYAuwF68J6UF_5Vpyfuj_eNtBJTD2KrxkQHaYtL8fUYdBJMS51SOlBSBJtRVuhVObag
- XIJNZY5jciK61PrAfq7wSY99hXFeFPjqfCU26sC5ZjKJS7NazK2JzfSC.mt.otUDfViSMUSCyS6P
- arSNDMX.PFB6rrHMVGoReYwC4ufmQuFWRPyVKr_kqrbfNH.NK27mesEpxS05XUVeGNLU3_dAzOFX
- MXCwBuU4vyhMrvwV3cUusjMne5NtN8kkVKZq14gxeaWViq2YDoR3J7m5BYdCjBhe7QeSFPMnb9I3
- By_Wn8XFRvxwv.7PF4KkMkQwQJzLEZntwhlkrE.do3Yh3YZDsNyjv9Ue6IJoWKH00WGMbKOmhF3T
- 6QpjhOhYtLKYYHYEvNtQwNA_Oc1eNhbWDMmQLBvf9eExUW06PLruMilxBlVj4TMv75B5wbQI.JM7
- wMIeQc6iGdldtd0fVrfevJs3kAyEDqvH2ewulxyBvl.iZNrbxaT2i01uSDJ0xA.gSXlNK.WK2U0p
- yd.fFgojaGdYKhhafdUzL95Qjp6n1stTIRyWj5dzMvL4BXvPONwcS6uZi.ALbhEoT9ZXCn16Qpre
- wiFYvKIcfy91tP1yl_4YGiibx3t_KdwQ2Sn0ZZQXqNpwsubO3xiuNHCDK1cIwQ9TDESGcMCdcfZY
- XpVGy_l1tU76rA_ZHbGnfrlGpobIVNK6LcTLKlWEEO4caHBKmFI7lvtjsrWAAVkfxDWR9m.U1gCl
- SVSaEGWn0GDwgkQcxyVRS6pK2cA4slaiOpLZvCwx_YiaYVlJWTq7ue3wjMl5VNwMlA4L3ipbpb.a
- RBzMqd4_qYYwilB2vagWlPGmIm9cKMArjQpFj5jgI5TkK7w_M.GLI8MUw10QafBUNgX96ao7y5Km
- 7kwBSA2SA9T.Hsnjw3eDLg2ZW9kOwtBtH1EMtJBaGbtxE6_DPu9zPcR9oZGO27LE1SmNZyq4V8kY
- HHIwjpMir3jjbiFpdromfDlMRUnGU3wo6xfXWUjbo9reBm0XWedNfJ8SSUxke63dsFyaao.ytDw9
- EIPEAjbzhLPTDbHl8PQ0lfx2g7NdCDkf_0kRFZ8hrHO4hrP.byPqU1yh9R1WrZ4FBSarBwmf8a36
- OomrKZcgM0OWJBfwrzpWmRw_B886JYswkikYIIQFzt.t7ZazxbTNx3DLa3gQKmvwcYwpMOF3H8ln
- mBGRKUtm5LUUCwr2rKdGVGz2L9iaTyF4NBDTe_35WTSumi6PeWdXL6inocEIU6dH3fe414RCuX1l
- c17medbWvD8UOdKi8zWn2YqiU9WiLv8RUrFH94CLzrRrjdNjZSmN6_It_kWcBrLYjB_a69OdwL2t
- 4S.fMJNHR3ck.zUqdyjAP4O26gVpIIZGcHu3VHmnictlXoAPXjUjVOx6fDyB1vUNxbF4aAOkoYip
- TjmWDQKIMvb6JBMJ9pjoGtpG1JGRngt7PbAtTGX52p8Ya0RClyKCJhmpw70Qcuv2u4qzQN9M6N8S
- Wjs_CxeNeE7nDdgMr7bR0p1_VN5PHdDi.T71R0QI7XzxHBtKoOeFOATLdPX1zGIB36lNRcbtrSVk
- jguQRvkMvc0DVg8DB3QXTeJO6X9ouEuQy6DIMYf7s86xivvs1Azq6NwETaFipoh7kN.Krd3ka9Bc
- Z4qrRNF6lfkUKqwQnd39Go3dAyZlwso9_7OvjOuNH_iwCwIbNONutX2efK.eFxIF.PwJfMO6DKy0
- -
-X-Sonic-MF: <serdeliuk@yahoo.com>
-X-Sonic-ID: 5494ab9c-c024-42ce-8cbe-2ee5b9260ab3
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe9-prod-sonicconsumer-svc-102 with HTTP; Tue, 22 Dec 2026 21:49:18 +0000
-Received: from dip17.lsn.bf1.yahoo.com ([67.195.177.26])
-          by hello (SMTP) with SMTP ID 9e7d101108391f79991e6b9ded6c9ecf;
-          Tue, 22 Dec 2026 21:49:16 +0000 (UTC)
-Message-ID: <09776596-680b-43e7-a3e3-254993a86717@yahoo.com>
-Date: Tue, 22 Dec 2026 22:50:18 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mJ2lPLte
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso10152335e9.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 14:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797980329; x=1798585129; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s0b5yAjKA8FURbX4CricGZau0Ci1Ym8TWlgisIycH/0=;
+        b=mJ2lPLte0z/exjbX7nwZXvTOcAHRjOGshRxvI2Vbnxm5rc2Es29guxS6xxDY4D0NnV
+         l8d/5km25lKvFAzLgaXwp8OUXT/LJ2OqJoPLgP6l858ZsyOgy2yjnokmRDDaahvxPvMz
+         mAurD4wTPTgXhcGttz6uH3CcnNnHIrdGOipmq9mG68OgqcIXO36PciL1SubTjTWJM1rH
+         Pq6RxP7IlBLZi95pxvHQ73AzjG1rxqihw6kQ7ktcav/SuJk/8jmDD+rfxAK2F4yrfOk9
+         3qmqH3Klpbqt01ZVI9apQtZdI2CqsS7mrDli7v/wcuJ031yF9qYpOMu/AAkHwCd0q9+N
+         rvOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797980329; x=1798585129;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s0b5yAjKA8FURbX4CricGZau0Ci1Ym8TWlgisIycH/0=;
+        b=EGbwRMf9MrMpMx+iVw1CX9PLZ4iihHM2PyyVLfmMVMpuRasAzykF/PMDC+cY8j7krF
+         Z2aptm81Wf3Zj4h4Vdw+t3hIR2ObgrxnkmfXON6JAaI4iaejZ10Q317lGzJfoJVjCxVg
+         DQke2WJBjjQvObZMnsZ2ytTwwkHDQCirvKD72WMGWpHV825dHP1P+ROo6+C0q7kj7V7O
+         rk3hyEcwcWoYz63vhjPsRcmfVRb/IO4ho2I3g3F0DV6n5AwsII7lwE+rpN3mn1e4aFCG
+         sYaGij5BPDxkq1Ub8OOtdSgSKgFCw0nlg59z+vqo2/8baVHh2NDjERg/bmzKVeDqljQI
+         mx8A==
+X-Forwarded-Encrypted: i=1; AL+hErFvy1oxVV9C/vjCO0Kx4pz1udICpbsgy/UmI9/v67HjnmjXoBJQlkmYW/ZnTKIciLIGmg8jNIGktFMyW0GM@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8ZeZR5T3Y8HEVo3BT69m8ElHRWZVskttuYsDCLwpXaIkTrD2f
+	mVqx/LnjvcMjek/mELqisgurmHvxa47FoixZfGUl+697YXD69HDSAJs58W3JiMiQ7Yo=
+X-Gm-Gg: AZFdTZdQcnQ4gLF6d3GCta4jZnNjosUPOgDjf8Vn0I759DCxMRvRvqkDmAc3OhOuxKd
+	ru9vaIc6IKfYQLhhSjSHxhnObyP9aNFLbQxlfuJ7KdgQmcP0o+bpjGcoevRI3dPlXtNdRlHuLKV
+	KHdhwMFpEpO1DO/Q/C/p1Q6YJo5kPgSDYWOe8Sobslp3VeMX5iJysO1Fp00z+jX6UcU8OuPtqun
+	x5ShucbOblJ+rTFfRNbkXhqr2UKAStdIPAo/1xIIKfVYVOunidOHSz15PvUod24HFVDNUBKwecR
+	X+zwqK7DlAcl+s/SC3yVfW1gOlIi/kLuhUw3USDACLBsTJ9vUcdX6MNwv5fAhuqBbXiFIkObjnm
+	q2pgBF6v1hHfK+jkNxllOYXss5SEzfipQdh3lFRJ+Fu/QUqDz0RSufFMxHILBEA/fH5hrXe25i8
+	xppoi62o6zvMylYolw5Yc/94hGtFH+rvPp/ESs+Is4re6oIIc770tZQCIS/0c5sgmBpYEM+fC2n
+	W/fBTOUV4hdKqtiGCVq7mfGVZxWFhvEWf15cdiAiXhNqWlzxMLOODtf7pahgdO+/ogjs3bGfd/X
+	YIlzRKaROABEhOHSp3zZBxpJ5TY6DRKqQZ8JcLfXyeZbg2ZFfmR+MrSLiuplJsLUrMnRPgWDS8U
+	qAiOAw+WB7pZZp3bpU9XSfbOC1z9u
+X-Received: by 2002:a05:600c:1d20:b0:4bd:c375:cc13 with SMTP id 5b1f17b1804b1-4bdcf8b8af8mr63404565e9.27.1797980329096;
+        Tue, 22 Dec 2026 14:58:49 -0800 (PST)
+Received: from ?IPV6:2a01:e0e:1002:96a3:604:184d:309d:5b88? ([2a01:e0e:1002:96a3:604:184d:309d:5b88])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc8598d1fsm89543295e9.4.2026.12.22.14.58.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 14:58:48 -0800 (PST)
+Message-ID: <0ddf3136-afc7-4b13-b021-ebf0b1e0f51e@linaro.org>
+Date: Tue, 22 Dec 2026 23:58:46 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,53 +94,79 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-To: bartosz.golaszewski@oss.qualcomm.com
-Cc: Frank.Li@kernel.org, agross@codeaurora.org, andersson@kernel.org,
- bartosz.golaszewski@linaro.org, brgl@kernel.org, corbet@lwn.net,
- davem@davemloft.net, dmaengine@vger.kernel.org,
- dmitry.baryshkov@oss.qualcomm.com, herbert@gondor.apana.org.au,
- konrad.dybcio@oss.qualcomm.com, konradybcio@kernel.org,
- kuldeep.singh@oss.qualcomm.com, linux-arm-kernel@lists.infradead.org,
- linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org,
- mani@kernel.org, mdalam@qti.qualcomm.com, michal.simek@amd.com,
- mukesh.savaliya@oss.qualcomm.com, neil.armstrong@linaro.org,
- peter.ujfalusi@gmail.com, quic_utiwari@quicinc.com,
- stephan.gerhold@linaro.org, thara.gopinath@gmail.com, vigneshr@ti.com,
- vkoul@kernel.org
-References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
-Subject: Re: [PATCH v25 00/11] crypto/dmaengine: qce: introduce BAM locking
- and use DMA for register I/O
-Content-Language: en-US
-From: Alexandru Serdeliuc <serdeliuk@yahoo.com>
-In-Reply-To: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH] ASoC: dt-bindings: qcom,lpass-cpu: allow up to 4 iommu
+ entries
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Rohit kumar <quic_rohkumar@quicinc.com>,
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261218-topic-sm8650-lpass-bindings-iommu-fix-v1-1-06f9585b979f@linaro.org>
+ <20261222-devout-mamba-from-lemuria-0d9da6@quoll>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261222-devout-mamba-from-lemuria-0d9da6@quoll>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Mailer: WebService/1.1.27227 mail.core.serving.mcws.prd.acl:role.token.mcws.jsmtp.yahoo
+Content-Transfer-Encoding: 7bit
 
-Hi Bartosz,
+On 12/22/26 11:54, Krzysztof Kozlowski wrote:
+> On Fri, Dec 18, 2026 at 11:06:24AM +0100, Neil Armstrong wrote:
+>> The SM8650 LPASS HDMI DMA uses a separate IOMMU SID, allow
+>> up to 4 entries to allow the HDMI SID to be declared.
+>>
+>> Fixes: 72a680046576 ("ASoC: dt-bindings: qcom,lpass-cpu: document the SM8650 LPASS")
+>> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+>> ---
+>>   Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml | 2 +-
+>>   1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml b/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
+>> index f431173a0e88..eee805b96f12 100644
+>> --- a/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
+>> +++ b/Documentation/devicetree/bindings/sound/qcom,lpass-cpu.yaml
+>> @@ -57,7 +57,7 @@ properties:
+>>   
+>>     iommus:
+>>       minItems: 2
+>> -    maxItems: 3
+>> +    maxItems: 4
+> 
+> You should rather list the items as the order of entries matter.
 
-I tested this series on an ASUS Zenbook A14 (UX3407QA), X1P42100.
-The base was v7.4-rc6 with the QCE commits from next-20261209, the
-v17 core split and Allen's tasklet to BH series v5.
+The items are currently not listed for any socs, and AFAIK the order doesn't matter.
 
-What works:
-- qce-core binds the crypto node and sync_state finishes
-- the engine reports version 5.7.1
-- with qcrypto.do_register_algos=1 all 8 algorithms pass
-   CRYPTO_SELFTESTS_FULL
-- outputs match the CPU drivers for CBC and SHA-256 up to 4 MB and
-   for XTS up to 512 KB, with one contiguous buffer per request
+Neil
 
-One problem: a single contiguous 1 MB xts-aes-qce request never
-completes. The caller stays in crypto_wait_req() in D state and the
-machine does not shut down cleanly after that. 512 KB works fine.
-CBC and SHA-256 at 1 MB to 4 MB work. I did not test without this
-series, so I don't know if it is new.
-
-Tested-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com> # ASUS Zenbook 
-A14 (UX3407QA)
-
-Thanks,
-Marc
+> 
+> 
+> Best regards,
+> Krzysztof
 
