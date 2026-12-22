@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921504;
-	b=oZGVscO0HivpGwAGPsxHzcdBolpcZCAIXaDZN8k2nnOSocaz840LQUKFhnDG5bGWR9Rj
-	 ctjrf6bHVcjpZhNBJ5MSgfqClzzRZrq7L3VhMpZcVDecIb/zAgX5w40EDeRavSAzgq+AY
-	 Z7hfArjrkqBfIhJlpww3MRdOYW/vcFJw9qpquT2WNCp0ZZeidazlnrmI2C9lOrJ/G/Lew
-	 vd4sKvv/+76UDPkU3GhKbBgUO9SQgCHCKVTfz6iD/AQUbPpMnVXe81XzYQOllTQO0cduk
-	 4PQT26wy+VikpoygC04jNSqLqFnJTxXavyx01vBbkaxsc+4RBWsuNp35Lc4IbmQxxMA==
+	t=1797922007;
+	b=vTHAgRDJOZnIlRsTbxrkJRdhIT1QyKOifNBY0a5j+57/12OnBO35kHYARONLEQt/s0a3
+	 Go8+uVqNnozoX5soDHLdcO5QYP/Ji4YWmUMlMtjeSLip7ncZoEmquufh4lWuY117wE8SY
+	 /IJYGk9p/hr3V8F6EjLXyk2223qOTDh9qHPV9WhVZMtdDKE1rshg6Pt8fUt9Xii+8O8yC
+	 pXrfEMVX6lPygbm6rUU2Hy0qFY73mp1IIdKmXhZxcGX23e/hh2L64n5V7FAqAjOrdsiN4
+	 lHQdtKNXv4RzkPUD6CROKRTJq/IrI3H19noJdxk4vZqbLxzyeV6HzPSkvR/SMDkl0oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922007;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=dgbf1jWxtTzAEV2HaPLnbfFJ48PCYIsnXlrcEcl6yJQ=;
-	b=o3f7T1Rd32KQrDgMuiuR7vcGUgX9nuXDXZDW+tREmJXYp6+91+6DNu6AWzdClYJcVdNM
-	 t3fCrZ9hvwLNkJf54/fY61eGmyTXBQFz/IPEKDHX/yXuVspxl32Pf8V1ILfPagx/lESqg
-	 4LZNl/XEBGzd/Ji1Vb+fh27pN/I+A+6cjOnzF0GqGYKKXhQ/kXvFC7lwiTm+CKlU/oZH9
-	 nHTVdTp7Ld7jpW08T99ntRyqqYJ6P/AwD2SHDUgYZQ3G0zLrB96OC8juZBsbhVuQM98qj
-	 snKxi8vwt+nwGPhZsjrPLyWoo2tB+SYS1IgIPz8tpIY6f2As5swKJamzOszrzwfCTqg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=oezvs69KpPzmifwoIidRQGE8hy7i0ZoYS9OObo7FBgI=;
+	b=i0Pi+IUp8/HIoP4KaKKcQisc17TWdJi6/ZLweWpHaaAY1YE13o8nUFkyLf4kOGYyXwUG
+	 pXxljr9VwJehRIHYS/0oZCK6JYSOVT1bcNDe7QjfgV+5qpgZmCFQuEKLZA7upOnxouVcs
+	 EeRSxxNzrwisNDLt/xBHwDK6a5/6VMY1yKKaEA6Dm8CYpqODfVR/DZAbHfZrxyJYhE9as
+	 +MU9FP4HWWIl97irVw4rD++q5C5BS9iYZ8UKmNe4y4yBC0amJbeTAtMCR9gui/BPLWGZd
+	 xBQU00JcNVk+imxer+qTNnuQrjxvgzkMZ/a9T7DQZU99L3rkaxEZnfsRNTzz2ezMsnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mpyGaqHp;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hUD7bMB0;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kD610viV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PK2XHjAD;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29EE606A31A
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 06:38:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D29EE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66108606A333
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 06:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66108606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mpyGaqHp;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hUD7bMB0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kD610viV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PK2XHjAD
 Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5UxWQ1144799
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 06:38:23 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM5UwoJ1144788
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 06:46:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	dgbf1jWxtTzAEV2HaPLnbfFJ48PCYIsnXlrcEcl6yJQ=; b=mpyGaqHpXdf6pzFQ
-	P4o6lvty07LZcyIGGEObvHdtwS9bVqWz5FDEaitAp8N+T61J1VHpWqhTKxtT3buo
-	dERVt5qIO0AdvfiIR4UQ14/i4KrKit+11Bl2r/ZpGoXLgKkQ1t4/TfvlSBx7VtVu
-	BBi+FxvWsB6CTQjUswiuOfFGEqz8WzXgKw2yUAF1Me5sRqtO9GT15Ele5+o+EpJK
-	MnwFRix3gEiCaqg8hV29KxLsyTaDATEBpcdZBVn/o3x1uE8CBjJA37FmGcXJg5NJ
-	4TH7WZFIzbg1C1Z3By3ZMlUMnEv2V7MqUImlIe1KGGt5vgt9n24XSCb//oeSgqqd
-	+xnhWw==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbtnhgsx-1
+	oezvs69KpPzmifwoIidRQGE8hy7i0ZoYS9OObo7FBgI=; b=kD610viVg7/gcSBy
+	C44IJpzlD/bUn/1L63tdaLLNpDuwNeMwUzaUd9Agt/JS/5gVvNXT8lG1GF4EBu0j
+	yo17VnVC/bWRD1mNY6vs+yFupraqU5Kku8wN3Bwby7S3B5ba58IkJd3t5WTIPhoK
+	IBZlQFwWN3Fgr9Z0tYq6QqXLJB20CGmf8qB5zCrz6OaYu/qR2jRoJ6G5+UGZ7ipa
+	eTURo8uzCQN54Fm9Dhy46RGfX8vj9u5e9daFwWYlu6jEZqq7Obndm9DuqivzCwpw
+	L1p0e9B5nG9H+gXd94MWCNqOXy8+TqS7jsdX2PswLHq39EQN0EcX+DVWcVUAmAPx
+	lqnU9A==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbtnhhxf-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 06:38:23 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f69fa74768so5875235ad.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 22:38:23 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 06:46:46 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so383240a91.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 21 Dec 2026 22:46:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797921502; x=1798526302; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dgbf1jWxtTzAEV2HaPLnbfFJ48PCYIsnXlrcEcl6yJQ=;
-        b=hUD7bMB0/Vh6fHKGZ5wlss1qtQ3ZKvY9sp8XoMON4lA9Yjr33M2KijOU4bSJ2rneSM
-         Ji8piaPq/zQZOzsl3/M/C3otubobTQHHKVUyCitFhxwi7OQvm9msdTMkTY1fHVn7mE+L
-         bwH9RcrX5lTjhO23hZs3rSFfn/2lUSgDOMH2jGBut7/oJJsZvpFo1ZG0qPi10zuOLHxi
-         ERBYN2Hb9TyVNj9FUMxBdUuA3YaAR4vEQrON96jn3VtTph4JVKdW7IEtVA0C6UrMqYUu
-         B6TtSPNv3/C0Td3Oadrk4OvLLozXiCEIwYHN0WkCLIYdFZu3b5q7mmlO2jvPz0h3hT5u
-         Ocbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797921502; x=1798526302;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797922006; x=1798526806; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dgbf1jWxtTzAEV2HaPLnbfFJ48PCYIsnXlrcEcl6yJQ=;
-        b=mkgK9bvLm1nuIZMbJkwRZ/tGIL8cJB8fHATFWOPi/3KcELdI8vq9TAP4TB0lUQDPw2
-         cnk2n1xOpuLIGpzW/xGFZs/u2dza5JUwMyUILLrS4NDPn1wttXxSW4+JZW2IyIvJTTFE
-         Epxjd1C0eugOkVmU/KP29md+9qGP6b5g8EdHBW3znMcALs98+AQsh4ZiocNNig/W7f49
-         GjA/J23Lo45qj+h1IERGpa+vTjFlXCzHywQ5ohBqK2l3shLjrn9zJqu3dmH+QRHdfcvj
-         ckv6FbwE0s1VOYPJ3BVf16/BZ2q9yHLdU3sUL+OnH0LtCtnJ8eEe+18ZPyeEBC/1KXcQ
-         2s3g==
-X-Forwarded-Encrypted: i=1; AL+hErGjSJ/1opKoPzM/+BHNpVaH/i6v/gMK+8hxwer8QrdPjtf9aol8G46qQRev2vSDS16KCxFg/eFywrhZ9uSx@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiMRcEKxtbsk/ZgeR/9jdy8ab/WsKf0FzMhro83Pp+KTiWYLAP
-	CnURmCDldOyYm97PwbKHrbZVE3FZOQEjASg5SA73SIF7Fx0gelaZ4nnWWWU8L1u+H9PFCCyMsa7
-	5eMZyudyqZZ7OAxSDJQcWtag/0vT8H92jtrCOcFfMmEcHi/J5K2ClZ8kcNKYO9Y0vZV1x
-X-Gm-Gg: AZFdTZe5QpSJjhnwYqDBLK+eUPl22pzAhFP8kBXL0MxFZg9nFS442zG1SaLlI5+uC8a
-	gycUlwQTJ4SQhhIRuLhImdi+qsMom3gQHnzLh0LH0bt6IS+ArvHvCPaguqEoWRZjElm8VSrnT3n
-	0t9F4kKYYKoiNt9rYsH9PlEb/w/LtUQSmAWDJwqBPGcuFo2hjtBzse/OBvWVbExm2dSyN3pYFW1
-	kVVvCcfPL9wu5yV0tBRKMXKUfYkpAQHk/2k8/BEXfIETbKSNejMzUupnTqNGUooNzSXFD2p6gg+
-	7H1Aa2ltKUq2VdfbPLxeZ/lAHwWJJWTD/m1psoPiRrXzB++PUqmTtXI4qi9b3IumJyaQSJgyXRa
-	s6njCy+rKjadBinKVNWLTy6WSzMET9ajuud9VVlJLtR5UJa/R9UdWAfubl1YAktIwfaPxmD4oj2
-	a3u2JwyHcyIg==
-X-Received: by 2002:a17:903:22c1:b0:2f0:3b78:29fa with SMTP id d9443c01a7336-2f772385ad3mr10730495ad.50.1797921502312;
-        Mon, 21 Dec 2026 22:38:22 -0800 (PST)
-X-Received: by 2002:a17:903:22c1:b0:2f0:3b78:29fa with SMTP id d9443c01a7336-2f772385ad3mr10730335ad.50.1797921501712;
-        Mon, 21 Dec 2026 22:38:21 -0800 (PST)
-Received: from hu-hdev-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm60286555ad.67.2026.12.21.22.38.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 22:38:21 -0800 (PST)
-From: Harshal Dev <harshal.dev@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 12:07:45 +0530
-Subject: [PATCH v3 3/3] soc: qcom: ice: Migrate to the TZ agnostic ICE APIs
+        bh=oezvs69KpPzmifwoIidRQGE8hy7i0ZoYS9OObo7FBgI=;
+        b=PK2XHjADVEJuCGPiQPDYY5Vzy6aBg833PQvDJjQ6wLCDo02oGgES9ZlkcdZ0llQXEB
+         76ZQKDhAmtdt2cblwu6TIEWzx7DQzMZyvd+oGhwpZcgbZKYIa+2/QB8Ayz7SI4JKrPO8
+         RyixbLg5vtR8nHXXsDRq++XPwhg0ptPOz5mDQxcsInfth6sLAxvuqKYE185quZPcHbVF
+         uK8oQZpzwBtzO3qZWaBlBC8MHuKkN8fteRNp8UnLcSJxTpgdWuyW+I+M2LcoNvt2JNGh
+         ctb1ybf9HK/uKwRxVRAxJ5COKbbFv+ULsGzAsvrsi+kZbEgMhM7c+KQ8isYQVLQN51fG
+         R29w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797922006; x=1798526806;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oezvs69KpPzmifwoIidRQGE8hy7i0ZoYS9OObo7FBgI=;
+        b=CYCb/bFz6mezulYK0Jxlqca4aDdU0yElzB9CW+Dn/4NAVUtlOrOILkQSIbTYYWCyuu
+         aIHvsrx+wE3r9e3XpKClJtgQPPzMqRbK0sJMz/XQi1GrCnLqzy9gBJif3CXCmKS13QQG
+         VqjPzyeqjaKM980II7KFjIvet7zCtz8kgWXsTrfMNFhCJ95eCw4ZKnhBmUhCxueiSfil
+         Lrc1ACvJyjPA2gyjruRvwuze6qlyYaH1Nhj5iWFjKipluqpe88LICJ65uNG4M/uz10sv
+         BgEswAai5ZNJHj2u1w9rBWqu7GhF366ItOXM1eGuOqbTzlyME2R/XTtZwh5GlajIojUc
+         QA+w==
+X-Forwarded-Encrypted: i=1; AL+hErGOoAi5hOm8WMPIPI6y7RI7aAe84N2+gTxbXf9Q+ApcTVdei/5OdJwbrB5G5WIpoEv1BYTvbLnZHeUfE/9o@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1sTYtXskMq8Ep78WQSZRq7sicvk0QiWhMxY09nu56HSSXf4ay
+	7pek23Pep3W5y0KPWy1Kqq9i6CYLP1nd2KHthR7Y+TXfVdScBjOQFzHuBYw+nu70phyw2qA/ctt
+	iPOF+ehvFtoxXuLRcxiBxfkbYkPmGHD2dWa/jwGHxqakA+hOpbKNeV6ftqI2L4SxLeved
+X-Gm-Gg: AZFdTZePUH8fJhBQdYAJQR3TMKGacCjrI8nsCEua3amM/IirvPi1SVu4aE/v5RQv6BU
+	ulKliuHtTKct6mkBOzIY1ir/lwk7JR9WD3AUs0lt1zs+vHlSgMuWszWVt2Gzh9qysWL+RyG0yLZ
+	/CuSfdO0gDg20IG+VB7VkqsLMqSZEYPA7ixVxxMZ3M87g4k4qXehPHbHauuHZU6ZvBoUsaoiPW0
+	QWJvc956bxIi2jMzzqBrpXuIZWBaybACxNlVWmDpy2M8ft+z8cpih+5FuCaI4UWvCeaLso2Iozu
+	NxG+NvoyX6E/sj2P5keeAXrMN1vvOGQXgH4EuQ3l12srhOpkiwkqTiPvLz9Gbi2i91iZ62LobZz
+	kEo933FSaxyF5f9KOaJkoiWktsmacyHL4z6lGV/ItNoZ6yBgPkuMd89vXFg1Tu+ZJoVvRdEsUUA
+	tasL60wEI1SPbLVQ==
+X-Received: by 2002:a17:90b:3811:b0:3bb:72b1:2444 with SMTP id 98e67ed59e1d1-3bbbbbce227mr907895a91.62.1797922005843;
+        Mon, 21 Dec 2026 22:46:45 -0800 (PST)
+X-Received: by 2002:a17:90b:3811:b0:3bb:72b1:2444 with SMTP id 98e67ed59e1d1-3bbbbbce227mr907884a91.62.1797922005337;
+        Mon, 21 Dec 2026 22:46:45 -0800 (PST)
+Received: from [192.168.0.6] ([183.82.184.176])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7aa48546sm5753469a91.0.2026.12.21.22.46.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 22:46:44 -0800 (PST)
+Message-ID: <c2edaa0f-543b-4d45-af4d-051f5c6d2e2a@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 12:16:38 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,51 +116,50 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-ice-migrate-tee-svc-v3-3-223c4c4d630b@oss.qualcomm.com>
-References: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
-In-Reply-To: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
-To: Eric Biggers <ebiggers@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-        Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
-        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-        Sumit Garg <sumit.garg@oss.qualcomm.com>,
-        Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>,
-        Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-Cc: Basant Kumar <basantk@qti.qualcomm.com>, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
-        op-tee@lists.trustedfirmware.org,
-        Harshal Dev <harshal.dev@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797921479; l=9537;
- i=harshal.dev@oss.qualcomm.com; s=20251124; h=from:subject:message-id;
- bh=EjlceSuqD04/5eSxqqxz+Sub88LKRhu2ei/Qfb8injc=;
- b=cloyv9NCUh4ZE0rWkBRwJCW2P0/BlK5JozLFKfjCsqhNnsvguI9OhX2eeJv49qQwKBRO5UAh4
- IQB/I9csU4MB1h7We71BPsKyp4NZ9PuThtiaZOxknAVVtH3raseoqiu
-X-Developer-Key: i=harshal.dev@oss.qualcomm.com; a=ed25519;
- pk=SHJ8K4SglF5t7KmfMKXl6Mby40WczSeLs4Qus7yFO7c=
-X-Proofpoint-ORIG-GUID: 0I2u_yjtyFG6HmD1HbAjWRPFOgOwETEJ
-X-Authority-Analysis: v=2.4 cv=UNxIjyfy c=1 sm=1 tr=0 ts=6b2a1adf cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] media: iris: Tear the core down when the firmware
+ does not become ready
+To: Bryan O'Donoghue <bod@nxsw.ie>, Bryan O'Donoghue <bod@kernel.org>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Stefan Schmidt <stefan.schmidt@linaro.org>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Vedang Nagar <quic_vnagar@quicinc.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261203-iris-core-open-error-fixes-v1-0-c932ddcee73a@oss.qualcomm.com>
+ <20261203-iris-core-open-error-fixes-v1-1-c932ddcee73a@oss.qualcomm.com>
+ <496fadab-9751-4134-bfcc-d5ca1fcff655@linaro.org>
+ <cbb2db67-457d-4c38-b200-b45c810d79f0@nxsw.ie>
+Content-Language: en-US
+From: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
+In-Reply-To: <cbb2db67-457d-4c38-b200-b45c810d79f0@nxsw.ie>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: oMcsyx9tbcmOfTRGq8eebkosZdWe78nm
+X-Authority-Analysis: v=2.4 cv=UNxIjyfy c=1 sm=1 tr=0 ts=6b2a1cd6 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=XMoqhDnEokvW6Sy6JsM86g==:17
+ a=XJtRj4mt7WzImJDa:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=JszxondIUhNLW8R8cdcA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX26bkt9xqiadW
- pyWDrlImmoMhYSJXDOAwsW/mCgP1CtTaZ7QLxskNwI26asVLDeQ9hjUy+vaPhL8xAP0zItAyw1m
- aWPTEZStUuhxGegeAhUb6wS5Kj7E15A=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfXya+UN0a9bOEw
- J/UYarS8DMQms3OxYqG2U/7eZXn/vPOZCIAXe/x1SEWEP4sgNiO7q/79yyyHB8gKzISPqm0insP
- HLTDkmIzcToTBejCOT8jIBWs5i+CfX8TwVMSfsYsoeuvs1Qgatq+Fkj7x4yeyNzORC+1pSXmvCE
- h/ytBy8z1hXIEMTM2FyZ77V+Flx9DrQJLavtBAlEWsWtzrpNjQ1tod437lli1CwewX2OCGSB4x/
- j1tUvwPc6VcYaaXt/HjlONMCRxi0dx+4j6poNWoUCd+a6jlBD8R4B0a5YxfnQQ1TRaXa08NF7oY
- mXvHOowfXA+cjsCLnJciokkrT3LC3B9KHDeB2/oIVckUOOkw8fciCEsyIsIaDB4NAQA3psogSQD
- qff6dg9Kgqxazj1yuAcxFo9Y40H285+yqzoqnzQ17SURJI694dgEZhjonPY6LEIxolDKXbmMtMH
- 7SC1wXUtkWfq3OFyOVw==
-X-Proofpoint-GUID: 0I2u_yjtyFG6HmD1HbAjWRPFOgOwETEJ
+ a=EOM3JW6gwmp4ylKL19MA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX17YTHYOgtA4P
+ Z8EPc4LzFTgJAvyxE7x+wICV/VZ/Z3AinzhvI+Tndes8X7Dv6/6gqb5WNkO/tJp6cIJPhFJAs34
+ 9NiMJtPk49n4811mUyZlzf7ErbXMRVs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX0GPwuVAsduoF
+ HpOS0gvpovLp2UqWMCt0fYENN8ImS9Z6nrkyB20n19oajl3VRZkAoauwCKrAWNnW2UJ10HhSxnv
+ way9YNWmwBvNmhjztHsie/Sg5r9oT4lBkOa9rKCPpz7/YmIilYRznxa8KdzT/95XRPBDHZjNZ9m
+ wWDNGjAp41tsDLwNGdFbIN1b2ibBgNxxCmCG1jsuQJ6pxqj3bfRWBRl5luX2Z0/KDZSS6nGiOpm
+ ucJzCQdzwNe9A/m9Q/TsMwQPGOWpQo5GVOtXF8pyRH2ZDQAsDj7sxj0MF6F44kwtaXOJRknPPU2
+ tb1KbO3bzDTI5l3qXFQ18krgW3CZ9bKn0AvOrfZy7SUXlE7xzW3TWRIoQufL8ynIn4hpIvLcKKF
+ LeXcadPtHielH9PRQJqN6Wt1Gu5aDuVwFIhLBwK/UubyFR+v7ce2f3wgWVXLpmdEx0EqvW/Ohjz
+ WO75xguGUiUeRiSXL+Q==
+X-Proofpoint-GUID: oMcsyx9tbcmOfTRGq8eebkosZdWe78nm
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
@@ -171,285 +170,100 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612220017
 
-Migrate the Inline Crypto Engine (ICE) driver to the TZ agnostic ICE APIs
-which re-directs calls from the driver to either the SCM or the TEE bus
-based back-end driver at runtime.
+On 12/11/2026 5:56 AM, Bryan O'Donoghue wrote:
+> On 11/12/2026 00:18, Bryan O'Donoghue wrote:
+>> On 11/12/2026 00:13, Bryan O'Donoghue wrote:
+>>> BTW it looks extremely dodgy to unlock the mutex resume and get lock the
+>>> mutex and then deinit.
+>>
+>> Ah I mean this has to be wrong
+>>
+>> {
+>>          int ret;
+>>
+>>          ret = pm_runtime_resume_and_get(core->dev);
+>>
+>>          mutex_lock(&core->lock);
+>>          if (core->state != IRIS_CORE_DEINIT) {
+>>                  iris_fw_unload(core);
+>>
+>>                  if (!ret)
+>>                          iris_vpu_power_off(core);
+>>
+>>                  iris_hfi_queues_deinit(core);
+>>                  core->state = IRIS_CORE_DEINIT;
+>>          }
+>>          mutex_unlock(&core->lock);
+>>
+>>          if (!ret)
+>>                  pm_runtime_put_sync(core->dev);
+>> }
+>>
+>> static int iris_wait_for_system_response(struct iris_core *core)
+>> {
+>>          int ret;
+>>
+>>          if (core->state == IRIS_CORE_ERROR)
+>>                  return -EIO;
+>>
+>>          ret = wait_for_completion_timeout(&core->core_init_done,
+>>
+>> msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
+>>          if (!ret) {
+>>                  core->state = IRIS_CORE_ERROR;
+>>                  return -ETIMEDOUT;
+>>          }
+>>
+>>          return 0;
+>> }
+>>
+>> struct iris_core {
+>>          enum iris_core_state                    state;
+>> <snip>
+>>          struct mutex                            lock; /* lock for core 
+>> related operations */
+>> };
+>>
+>> So... is core->state, the literal state variable for the whole core 
+>> protected by this mutex or not ?
+>>
+>> This code looks pretty racy to me right now.
+>>
+>> ---
+>> bod
+> 
+> There should be _one_ state transition function whose job it is in life 
+> is to own the state transition and it should _require_ holding the lock.
+> 
+> I realising I'm ranting but nonetheless we have
+> 
+> - mutex_unlock(&core->mutex);
+> - wait_for_system_response()
+>    modifies the state for the system, no locking
+> - deinit();
+>    Takes the lock again, modifies the state
+> 
+> ?
+> 
+> I realise its not specifically the bug you're fixing but it highlights 
+> some pretty broken locking here, your patch highlights it.
+> 
+> ---
+> bod
 
-This makes the ICE driver agnostic of the TEE firmware (QTEE or OPTEE)
-running on the Qualcomm platform.
+Yes, iris_core_deinit() unloads firmware, powers the VPU off and frees
+the queues. That is intent, so next open starts clean. I will reword
+commit message to say it in v2.
 
-Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
+The unlock before wait is needed, as firmware response is handled in IRQ
+thread which takes core->lock. The resume before lock in deinit is
+needed too, as runtime PM callbacks take core->lock. That order is
+already in iris_core_deinit(), this patch only calls it from one more place.
+
+Good point on core->lock and core->state, a proper look of what they
+protect would help. Vishnu's unbind and IRQ series are already touching
+them, so it may be best to do that as separate series once those are in.
+
 ---
- drivers/soc/qcom/Kconfig |   1 +
- drivers/soc/qcom/ice.c   | 142 ++++++++++++++++++++++++++++++++++++++++-------
- 2 files changed, 122 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
-index 535c8619197b..8dc75c252f52 100644
---- a/drivers/soc/qcom/Kconfig
-+++ b/drivers/soc/qcom/Kconfig
-@@ -296,6 +296,7 @@ endif
- config QCOM_INLINE_CRYPTO_ENGINE
- 	tristate
- 	select QCOM_SCM
-+	select QCOM_ICE_TEE
- 
- config QCOM_KRYO_L2_ACCESSORS
- 	bool
-diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-index e256595b9826..2d6262e7b87c 100644
---- a/drivers/soc/qcom/ice.c
-+++ b/drivers/soc/qcom/ice.c
-@@ -19,6 +19,7 @@
- #include <linux/xarray.h>
- 
- #include <linux/firmware/qcom/qcom_scm.h>
-+#include <linux/firmware/qcom/qcom_ice_tee.h>
- 
- #include <soc/qcom/ice.h>
- 
-@@ -104,6 +105,11 @@ module_param_named(use_wrapped_keys, qcom_ice_use_wrapped_keys, bool, 0660);
- MODULE_PARM_DESC(use_wrapped_keys,
- 		 "Support wrapped keys instead of raw keys, if available on the platform");
- 
-+enum qcom_ice_tz_intf {
-+	ICE_TZ_SCM_INTERFACE = 0,
-+	ICE_TZ_TEE_INTERFACE = 1,
-+};
-+
- struct qcom_ice {
- 	struct device *dev;
- 	void __iomem *base;
-@@ -113,11 +119,104 @@ struct qcom_ice {
- 	bool use_hwkm;
- 	bool hwkm_init_complete;
- 	u8 hwkm_version;
-+	enum qcom_ice_tz_intf tz_intf;
- };
- 
- static DEFINE_XARRAY(ice_handles);
- static DEFINE_MUTEX(ice_mutex);
- 
-+static bool qcom_ice_tz_is_available(void)
-+{
-+	return (qcom_scm_is_available() || qcom_ice_tee_is_available());
-+}
-+
-+static bool qcom_ice_tz_svc_is_available(void)
-+{
-+	return (qcom_scm_ice_available() || qcom_ice_tee_svc_available());
-+}
-+
-+static enum qcom_ice_tz_intf qcom_ice_get_tz_intf(void)
-+{
-+	if (qcom_ice_tee_is_available())
-+		return ICE_TZ_TEE_INTERFACE;
-+	else
-+		return ICE_TZ_SCM_INTERFACE;
-+}
-+
-+static int qcom_ice_tz_invalidate_key(struct qcom_ice *ice, u32 index)
-+{
-+	if (ice->tz_intf == ICE_TZ_SCM_INTERFACE)
-+		return qcom_scm_ice_invalidate_key(index);
-+
-+	return qcom_ice_tee_invalidate_key(index);
-+}
-+
-+static int qcom_ice_tz_set_key(struct qcom_ice *ice, u32 index, const u8 *key,
-+			       u32 key_size, enum qcom_ice_cipher cipher,
-+			       u32 data_unit_size)
-+{
-+	if (ice->tz_intf == ICE_TZ_SCM_INTERFACE)
-+		return qcom_scm_ice_set_key(index, key, key_size,
-+					    (enum qcom_scm_ice_cipher)cipher,
-+					     data_unit_size);
-+
-+	return qcom_ice_tee_set_key(index, key, key_size, cipher,
-+				    data_unit_size);
-+}
-+
-+static bool qcom_ice_tz_has_wrapped_key_support(struct qcom_ice *ice)
-+{
-+	if (ice->tz_intf == ICE_TZ_SCM_INTERFACE)
-+		return qcom_scm_has_wrapped_key_support();
-+
-+	return qcom_ice_tee_has_wrapped_key_support();
-+}
-+
-+static int qcom_ice_tz_derive_sw_secret(struct qcom_ice *ice, const u8 *eph_key,
-+					size_t eph_key_size, u8 *sw_secret,
-+					size_t sw_secret_size)
-+{
-+	if (ice->tz_intf == ICE_TZ_SCM_INTERFACE)
-+		return qcom_scm_derive_sw_secret(eph_key, eph_key_size,
-+						 sw_secret, sw_secret_size);
-+
-+	return qcom_ice_tee_derive_sw_secret(eph_key, eph_key_size, sw_secret,
-+					     sw_secret_size);
-+}
-+
-+static int qcom_ice_tz_generate_key(struct qcom_ice *ice, u8 *lt_key,
-+				    size_t lt_key_size)
-+{
-+	if (ice->tz_intf == ICE_TZ_SCM_INTERFACE)
-+		return qcom_scm_generate_ice_key(lt_key, lt_key_size);
-+
-+	return qcom_ice_tee_generate_key(lt_key, lt_key_size);
-+}
-+
-+static int qcom_ice_tz_prepare_key(struct qcom_ice *ice, const u8 *lt_key,
-+				   size_t lt_key_size, u8 *eph_key,
-+				   size_t eph_key_size)
-+{
-+	if (ice->tz_intf == ICE_TZ_SCM_INTERFACE)
-+		return qcom_scm_prepare_ice_key(lt_key, lt_key_size,
-+						eph_key, eph_key_size);
-+
-+	return qcom_ice_tee_prepare_key(lt_key, lt_key_size,
-+					eph_key, eph_key_size);
-+}
-+
-+static int qcom_ice_tz_import_key(struct qcom_ice *ice, const u8 *raw_key,
-+				  size_t raw_key_size, u8 *lt_key,
-+				  size_t lt_key_size)
-+{
-+	if (ice->tz_intf == ICE_TZ_SCM_INTERFACE)
-+		return qcom_scm_import_ice_key(raw_key, raw_key_size,
-+					       lt_key, lt_key_size);
-+
-+	return qcom_ice_tee_import_key(raw_key, raw_key_size,
-+				       lt_key, lt_key_size);
-+}
-+
- static bool qcom_ice_check_supported(struct qcom_ice *ice)
- {
- 	u32 regval = qcom_ice_readl(ice, QCOM_ICE_REG_VERSION);
-@@ -176,7 +275,7 @@ static bool qcom_ice_check_supported(struct qcom_ice *ice)
- 	 * advertise support for raw keys or wrapped keys, HWKM cannot be used
- 	 * unconditionally.  A module parameter is used to opt into using it.
- 	 */
--	if (ice->hwkm_version && qcom_scm_has_wrapped_key_support()) {
-+	if (ice->hwkm_version && qcom_ice_tz_has_wrapped_key_support(ice)) {
- 		if (qcom_ice_use_wrapped_keys) {
- 			dev_info(dev, "Using HWKM. Supporting wrapped keys only.\n");
- 			ice->use_hwkm = true;
-@@ -352,7 +451,7 @@ static int qcom_ice_program_wrapped_key(struct qcom_ice *ice, unsigned int slot,
- 	struct device *dev = ice->dev;
- 	union crypto_cfg cfg = {
- 		.dusize = bkey->crypto_cfg.data_unit_size / 512,
--		.capidx = QCOM_SCM_ICE_CIPHER_AES_256_XTS,
-+		.capidx = QCOM_ICE_CIPHER_AES_256_XTS,
- 		.cfge = QCOM_ICE_HWKM_CFG_ENABLE_VAL,
- 	};
- 	int err;
-@@ -370,11 +469,11 @@ static int qcom_ice_program_wrapped_key(struct qcom_ice *ice, unsigned int slot,
- 	qcom_ice_writel(ice, 0x0, QCOM_ICE_REG_CRYPTOCFG(slot));
- 
- 	/* Call into TrustZone to program the wrapped key using HWKM. */
--	err = qcom_scm_ice_set_key(translate_hwkm_slot(ice, slot), bkey->bytes,
--				   bkey->size, cfg.capidx, cfg.dusize);
-+	err = qcom_ice_tz_set_key(ice, translate_hwkm_slot(ice, slot),
-+				  bkey->bytes, bkey->size, cfg.capidx, cfg.dusize);
- 	if (err) {
- 		dev_err_ratelimited(dev,
--				    "qcom_scm_ice_set_key failed; err=%d, slot=%u\n",
-+				    "qcom_ice_tz_set_key failed; err=%d, slot=%u\n",
- 				    err, slot);
- 		return err;
- 	}
-@@ -422,9 +521,9 @@ int qcom_ice_program_key(struct qcom_ice *ice, unsigned int slot,
- 	for (i = 0; i < ARRAY_SIZE(key.words); i++)
- 		__cpu_to_be32s(&key.words[i]);
- 
--	err = qcom_scm_ice_set_key(slot, key.bytes, AES_256_XTS_KEY_SIZE,
--				   QCOM_SCM_ICE_CIPHER_AES_256_XTS,
--				   blk_key->crypto_cfg.data_unit_size / 512);
-+	err = qcom_ice_tz_set_key(ice, slot, key.bytes, AES_256_XTS_KEY_SIZE,
-+				  QCOM_ICE_CIPHER_AES_256_XTS,
-+				  blk_key->crypto_cfg.data_unit_size / 512);
- 
- 	memzero_explicit(&key, sizeof(key));
- 
-@@ -436,7 +535,7 @@ int qcom_ice_evict_key(struct qcom_ice *ice, int slot)
- {
- 	if (ice->hwkm_init_complete)
- 		slot = translate_hwkm_slot(ice, slot);
--	return qcom_scm_ice_invalidate_key(slot);
-+	return qcom_ice_tz_invalidate_key(ice, slot);
- }
- EXPORT_SYMBOL_GPL(qcom_ice_evict_key);
- 
-@@ -473,9 +572,9 @@ int qcom_ice_derive_sw_secret(struct qcom_ice *ice,
- 			      const u8 *eph_key, size_t eph_key_size,
- 			      u8 sw_secret[BLK_CRYPTO_SW_SECRET_SIZE])
- {
--	int err = qcom_scm_derive_sw_secret(eph_key, eph_key_size,
--					    sw_secret,
--					    BLK_CRYPTO_SW_SECRET_SIZE);
-+	int err = qcom_ice_tz_derive_sw_secret(ice, eph_key, eph_key_size,
-+					       sw_secret,
-+					       BLK_CRYPTO_SW_SECRET_SIZE);
- 	if (err == -EIO || err == -EINVAL)
- 		err = -EBADMSG; /* probably invalid key */
- 	return err;
-@@ -496,8 +595,8 @@ int qcom_ice_generate_key(struct qcom_ice *ice,
- {
- 	int err;
- 
--	err = qcom_scm_generate_ice_key(lt_key,
--					QCOM_ICE_HWKM_WRAPPED_KEY_SIZE(ice->hwkm_version));
-+	err = qcom_ice_tz_generate_key(ice, lt_key,
-+				       QCOM_ICE_HWKM_WRAPPED_KEY_SIZE(ice->hwkm_version));
- 	if (err)
- 		return err;
- 
-@@ -523,8 +622,8 @@ int qcom_ice_prepare_key(struct qcom_ice *ice,
- {
- 	int err;
- 
--	err = qcom_scm_prepare_ice_key(lt_key, lt_key_size,
--				       eph_key, QCOM_ICE_HWKM_WRAPPED_KEY_SIZE(ice->hwkm_version));
-+	err = qcom_ice_tz_prepare_key(ice, lt_key, lt_key_size,
-+				      eph_key, QCOM_ICE_HWKM_WRAPPED_KEY_SIZE(ice->hwkm_version));
- 	if (err == -EIO || err == -EINVAL)
- 		err = -EBADMSG; /* probably invalid key */
- 	if (err)
-@@ -551,8 +650,8 @@ int qcom_ice_import_key(struct qcom_ice *ice,
- {
- 	int err;
- 
--	err = qcom_scm_import_ice_key(raw_key, raw_key_size,
--				      lt_key, QCOM_ICE_HWKM_WRAPPED_KEY_SIZE(ice->hwkm_version));
-+	err = qcom_ice_tz_import_key(ice, raw_key, raw_key_size,
-+				     lt_key, QCOM_ICE_HWKM_WRAPPED_KEY_SIZE(ice->hwkm_version));
- 	if (err)
- 		return err;
- 
-@@ -565,11 +664,11 @@ static struct qcom_ice *qcom_ice_create(struct device *dev,
- {
- 	struct qcom_ice *engine;
- 
--	if (!qcom_scm_is_available())
-+	if (!qcom_ice_tz_is_available())
- 		return ERR_PTR(-EPROBE_DEFER);
- 
--	if (!qcom_scm_ice_available()) {
--		dev_warn(dev, "ICE SCM interface not found\n");
-+	if (!qcom_ice_tz_svc_is_available()) {
-+		dev_warn(dev, "ICE firmware service interface not found\n");
- 		return ERR_PTR(-EOPNOTSUPP);
- 	}
- 
-@@ -579,6 +678,7 @@ static struct qcom_ice *qcom_ice_create(struct device *dev,
- 
- 	engine->dev = dev;
- 	engine->base = base;
-+	engine->tz_intf = qcom_ice_get_tz_intf();
- 
- 	/*
- 	 * Legacy DT binding uses different clk names for each consumer,
-
--- 
-2.34.1
+Gourav
 
