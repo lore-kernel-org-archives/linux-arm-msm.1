@@ -1,79 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797983830;
-	b=MUqVMSs+DVOhkDpsLBn6clz1/fwAXwmR9FWQHqEwEv1Dm7rzAT1uN0tvQkEkvvow79B7
-	 RZjQhIzDmdocZIBEv8ZlomvSJgSHhcUayugbu6lon/eE6H7Klv2pDuh/+Vb0MF2kt+8LL
-	 cHGEX2M3iEH3yJWiSEwawicat1KDKZKEC5c/m30GasYMOLJRwBsQ7WWIfaiCphY8iUJBs
-	 nGAUluxeX9Ba5gggEWwvJyORFWnTX6j2kFdlSMTASXbnK2Z4284TpokL5/0wMXeTQipyZ
-	 I91lcDhsuHTyjjr49XwZNtUjiw4kJKQoWGczV6NGteAWkoyJy6STfUJOXIt8hr0iRtQ==
+	t=1797983878;
+	b=oi7i2bg80joPtNkt63+qxRhSpv5psG52nkWqfXJwbFGNR8MSSscPfZ+b6GZfQTkYeKFS
+	 QZI6jasLvxAaXOdIeHt98neHR2L1z7Wub6KYQECqT4opNkNlxBU8R9DCJW8uggx3it4io
+	 9gCTZavR2Hvo69cB21Dx57krgFkwkQEJcmHDsjGHia3tN+FEbYK66LuLH/eUylDnW8tmk
+	 JPuZYPVBVFOBCwyFQqwbdkCr0pwMSXLg/Rnf3fBuP2fT6lUE4ATmfjVr5gxBkWOpR7kxU
+	 biof5OsicqpjgZhXxKZdgPsZQiiGCjt+JxY4ufR7S4BEVoEOSjPw1SYFBDlaFN9e1FA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797983830;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797983878;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DUa2nkPCnYACWOMN9aQb2xJDxYHzmjMNrLUtv2wzKL0=;
-	b=i6VEdPDHoQZkNDZ0WvTzhe7HmOeZ81xevfB6r8sASHWmCQZREtdYgZ6Weyyr+T+FXdO6
-	 b5VKiF9IjIIbxrKsCSF1rKEFTnNygIxQZ4FBqLL36iz4KX8//dcE/q2AEA1MqkiF8WfWi
-	 lYL+lbUZyzW88iwbinFlw3S26YxKf5Cn/m1LgMJ/Qtr8MWf6X4Mav3+wQdYsFCVSkzvFW
-	 63Sg+0WmJqX3lo9PV/Rzm9+dHrtgagnowB5YUpjAIT7q9fagciVGUmh6np/sp04Fac+nT
-	 7oC0aE2Nz7cWHAA1aSlr4EzKaFpNRox2XFE3liaUHW/an4/oiWCaDgh68eYWbBncCew==
+	 X-Original-From:Reply-To;
+	bh=I+LUnb+A0qcC/cc97MO7yPIHAIk7cittVr7K3smtThI=;
+	b=BOjx4owYw1443WWouDfaE499lcahINRT8scUhnjcWtMUtIcuHNNUWltiY0PRaKqcJ8sU
+	 erTFZfOHTyo0FEt+3HZ7Yo5UhY0NTEfSu3WtrOYTB/8DVYrQKLxAQjPwbbhyTcxP+wRkc
+	 aRe13y5y4ANwW0zn/2w4WHokM4jYUBesJUk8Qg64f9Z/TiSVbw1PUpm8iVr3XQoh+FKIj
+	 pq3PQALsYH+GoHsklWQ8XFxcHEb1V0yrq3tHP3fsGn2czwfzqLUJzPIZf4Q1fNmXDgDKv
+	 T9X6cbt/t6iJkOmyPjI/1HwpCt4YvlFPOirBpOQgA55stLKTH9keIwIlYsFxP4c3kNQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2rpcdbz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5NPkICb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA92D606A31A;
-	Tue, 22 Dec 2026 23:57:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F307606A31A;
+	Tue, 22 Dec 2026 23:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2rpcdbz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5NPkICb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797983830;
-	b=AgWEZqC3ONEhshbu821A7OFHk6YlyAboefTdgvnZSuQicUwbXvT6788ayV4L3HPA9Isr
-	 FF0oPRVQ9YrZKLhJxpKj6Vwq7hYu8pNodmqwOttq+XgPN8ueqV8TkIPOzA3gitjEHxE1Y
-	 FwX8JYSsJcFhfSnfJBNh4hwVXau/gqyLmYvuLvnGEe4rjNMSRObTtjoi2mif360aizHX4
-	 mNfuzL1lJgdgNmgfUSkE24ZMS7X9HcHMW7l5veDHgyrGXD+KpaW9AXuFAU+wdxZzHRl3M
-	 5R0WedY2JnwofSW3yQ/OYjkIn14SyK0ocm7e2fQXWzr5baX2dW8KGS+uqtTUc5CK89w==
+	t=1797983877;
+	b=zk3zwevW8g5j9xtNe48lCTeQoIktocVX+HJSo1OvRJ8B1DtGsjAAtBqyVYbQKfOhfNNp
+	 XPM4aOF80AeEOZ1wrN1CK1cDfIJWC2seT7bdVF62xi3+mrqALCKnVagyAraF27JISdsqG
+	 W3roSWuY8hqFMKi0dCTZ6H8/7uMcP0I2lfqh+DoosvAbJwSJ9kSy/1ugcIEgj7Xmblh4T
+	 x0MlO0qxD37nXFUxm5ys7ce2y8/+OWyt2Lfa/ioaWPaeNFB9s6Hu4rBmYM3KSUvr+zctq
+	 xhMHpvdPiLBc25BrMMNjcsFSg+DA9jljpmdbhDidbZsHDtPTVwUR2hhp9iClDmn26Tg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797983830;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1797983877;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DUa2nkPCnYACWOMN9aQb2xJDxYHzmjMNrLUtv2wzKL0=;
-	b=J750CoiNFi7iYz5wq1JuPoBpG2yTATDMrQ5/47kayL85/1gOIkUa9nicc8/HB3sRxJmG
-	 dUK59YxFfyvQ+XYHagvNqLW1T67IjBlaLfusHEhCDfVYry6XotS7+KcotL5F8uFVnEsdY
-	 h5FbPxBwqghRgIo+rBLAp5qmu2Nne4HxVYne2ewHSBr1HJj4nOwxQvKVUBGwulsfedMlW
-	 SZCJ8Kq4yE42mI9aYCqElVCfdd2/fE/2uvOg4wWNgqjPgTEqReNKHHo2J4g2sZ5GXLkxJ
-	 67CNrB5KRcNxufUhm0JGVYqdplz847id+5EhyZ6MCNa2JP4hE3pJghDry2qHsw+IblQ==
+	 X-Original-From:Reply-To;
+	bh=I+LUnb+A0qcC/cc97MO7yPIHAIk7cittVr7K3smtThI=;
+	b=l8v6Syk9Wr+xYLv5bOE3X8WJMih82HSXDV8b5GPRRobPx2KTp4ulxT7ADvMu3wRsDGxU
+	 zJcjDpr/VN3rpEFDQlWzAL9QBIxXWNTQcclZjXiAJOeTzJ/Puo8+z4te8Jk6BZk/f3Dn9
+	 DmvWx/8qHOdbJg0H2OGBNHj/8fEQedbaunFpRHUi2VPCGgEDV5TaiI8/9WbK+AJJiu5ZS
+	 y43E6NwDjQTA/kkHhONGDzd6LV9HUdwHfDqQuk1BbpJPOoQcfNaxDlG2qDWWRfMLH5m/T
+	 sFAVKpO/Txx/1A3INOXkjTuDeJ1et6CgTo2DN7u/4Qr+VYq/MGErh7akROyR9oOaqIg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E3E391F000D9;
-	Tue, 22 Dec 2026 23:57:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 381221F000D9;
+	Tue, 22 Dec 2026 23:57:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797983830;
-	bh=DUa2nkPCnYACWOMN9aQb2xJDxYHzmjMNrLUtv2wzKL0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=i2rpcdbzWy70YqJMVrLA7hL2hFL5Dqk77HjYFaBupf5Y//5VK9TU5qvNu+i3VzUdY
-	 CPwI32UMgzaR9mkv+DvtsKf7sv+EZy41c+s/iMdZdzUtZ3xT2+qhPS+PwfTlZHOHMF
-	 5Yw1bfMePY4FRyP3mdjCojuS/35kYgouFtmXyaFdjcO/PIb+Ditm21hyoOGHnj9Oxp
-	 T3uRmpvTJGCDZMzw2/RiHWxAhQcbEbLZ/C4KPZsjP4fk5LlK6lQCKj1h3Ng94cUBlP
-	 Qx0Kzr5E2C20nvWMKzpH3RXG71DZFXfJtstBrPhErYfYOjGZ/2BMN7yM0ZKpl74jt0
-	 5A9xo6Rhon98A==
+	s=k20260515; t=1797983877;
+	bh=I+LUnb+A0qcC/cc97MO7yPIHAIk7cittVr7K3smtThI=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=B5NPkICb0lCYJKPXrUKQjAA/doi8kMxX0Qfu8T5NYMcw/00N1oR6I3DuD4uvGEYN0
+	 F8TAPlOIsUDUJYUJXw81bPBMdihkqsGDyNR/GP+3eVz+QWwU7OGN5Zp/BC0HiNRARV
+	 c7wawS9M5baI+ojGRNQSUcg90v7Bi4Ys6ImrOWhNyZiZVNUAsG9DYXHdEl6R3BILre
+	 2PqPuc0SIkUlSalPSxMCeAmu8vfSUZAn7w8NPtVS2GK4TlVKV7vEe7L8lagOTsahC6
+	 B1U41xIAkSW65/EBjSe/pAJ2pA9emDBq2JklDPV+AvSYxQQfw5FxQXAe6ET3fkkPMx
+	 kxRcM/5vCJNcA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 77CCB56C15;
-	Tue, 22 Dec 2026 23:57:09 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Tue, 22 Dec 2026 23:56:59 +0000
-Subject: [PATCH] drm/msm/mdp5: Assign new pipes to planes restored on
- resume
+	by lkml.kernel.org (Postfix) with ESMTP id C14BE56C20;
+	Tue, 22 Dec 2026 23:57:56 +0000 (UTC)
+From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+ Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
+ Markus Elfring <Markus.Elfring@web.de>, 
+ Jialin Yang <zeshimengxin71453@gmail.com>
+Subject: [PATCH v4 0/2] misc: fastrpc: fix Audio PD remote heap allocation
+ and warm reboot
+Date: Wed, 23 Dec 2026 07:57:55 +0800
+Message-Id: <20261222-fastrpc-reusable-cma-v4-0-061ab02e6c56@gmail.com>
+X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,162 +95,118 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-drm-msm-mdp5-resume-pipes-v1-1-cf97703e117b@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOQQrCMBBFr1KydrCNpqBXkS6SZjQjNA0zqVRK7
- 26iuJjF+3zen00JMqGoa7MpxhcJzbFAd2jUGGx8IJAvrHSr+07rDtwZPE8wSTmfDDDKMiEkSih
- wQWtMb7Q/ta0qisR4p/Wrvw0/lsU9cczVWRvOCoJjG8dQo4rHiGuG/2AtBZI887s+ue/7B/NwP
- yi0AAAA
-X-Change-ID: 20261221-b4-drm-msm-mdp5-resume-pipes-9ea55652d300
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Daniel Mack <daniel@zonque.org>, linux-arm-msm@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797983829; l=5246;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=k51VVeYzSmI4zTvY949X5TaIZtqLVUfvdGrKoy+oiOM=;
- b=8ptFa6EeCpIQhXkbgmtEqYrVrCjPEpcVrVlIcpahSJ9EwYC1QvvLuldAt3FiY0HSxeNvLsbBK
- KUZv1PUm/qZDHM5sF3SUNmLwX0+kD4c6zRSizj3sZ9M41XVch7UkW0y
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797983875; l=5177;
+ i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=KbNDcJ1/piFA5IKjHyyUEakYru/qiounP6HZzdrmj8g=;
+ b=T86vhFT15x0NjDj9uly9UZ+D84YUR5vCuSJWNYhyTFpuJwBsdEhHzz1El4kXBbJ+3QxPt2zUo
+ /YxI5fdy+EPAFeE6s+Xqk6bvbCQJuRshgBUQ8FFy/32mAKt6ljehqbS
+X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
+ pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
+X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
+ with auth_id=1923
+X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Reply-To: zeshimengxin71453@gmail.com
 
-From: Erik Peterson <emcp@enser.io>
+Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
+memory for Audio PD in probe"), the FastRPC driver assigns the Audio PD
+reserved-memory region to the DSP during rpmsg probe without allocating
+it from the device's CMA pool.  For reusable shared-dma-pool regions
+backed by CMA, the pages remain in the buddy allocator as MIGRATE_CMA
+while the DSP owns them; any HLOS access through CMA, dma-heap or page
+migration then touches XPU-protected memory and can hard-lock a CPU.
 
-drm_atomic_helper_suspend() commits a state with all planes disabled,
-which releases their hardware pipes in the MDP5 global state.
-drm_atomic_helper_resume() then commits the plane states saved before
-that, and these still point at the released pipes. The plane check
-keeps a pipe the plane state already has, so after resume the planes
-scan out from pipes that the global state records as free. Another
-plane can then be given the same pipe, and the next suspend releases
-a pipe that no plane owns:
+Patch 1 handles reusable CMA regions for ADSP_DOMAIN_ID channels: when
+the channel's DT memory-region carries the "reusable" property, probe
+requires devm_of_reserved_mem_device_init() to succeed, allocates and
+zeroes the entire region with dma_alloc_coherent() before calling
+qcom_scm_assign_mem(), and verifies that the returned DMA address
+matches the reserved-memory range.  The region and coherent pointer are
+cached for ADSP_DOMAIN_ID only after SCM assignment succeeds and
+released on probe errors and remove.  no-map regions (including
+non-power-of-two shared-dma-pool regions) and SDSP channels are left
+untouched.  Reads of rpdev and remote_heap_addr/remote_heap_size in
+fastrpc_init_create_static_process() are guarded under cctx->lock,
+returning -EPIPE first after removal and keeping dev_err() outside the
+spinlock.
 
-  WARNING: drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.c:138 at mdp5_pipe_release+0xf8/0x104
-  msm_mdp fd900100.display-controller: PM: device_prepare(): msm_kms_pm_prepare returns -22
+Patch 2 handles warm reboot/power-off: driver remove does not run during
+reboot, so a probe-time SCM assignment stays in place if the Audio PD
+never received the heap.  Implement fastrpc_driver.drv.shutdown to
+return the unused region to HLOS and free the coherent CMA allocation
+for ADSP_DOMAIN_ID channels under device_shutdown() + device_lock(dev),
+avoiding a reboot notifier block in struct fastrpc_channel_ctx and
+closing the async probe-vs-reboot window.  A monotonic remote_heap_sent
+latch (in the existing padding after audio_init_mem) prevents shutdown
+from revoking a heap after an invoke attempt may have already delivered
+it to the DSP.
 
-On an LG Nexus 5 (MDP5 v1.2) every system suspend after the first one
-fails this way.
+Base: char-misc-linus at <0c2bc7e77f8a46125d6da37a048612fe7dd4be24>.
 
-Keep a pipe only while the global state still assigns it to the plane,
-and assign new pipes otherwise. A pipe the plane no longer owns is not
-released.
+Compatibility with char-misc-next: commit 5bdab8e3f765 ("misc: fastrpc:
+map ADSP remote heap into remoteproc IOMMU domain") adds an IOMMU
+mapping path and fastrpc_remote_heap_release(), and later char-misc-next
+commits replace of_platform_populate() in probe, so this series does not
+apply textually on top of char-misc-next.  When rebased, the
+dma_alloc_coherent() allocation must happen before
+fastrpc_remote_heap_map() as well, and the buffer must be freed after
+fastrpc_remote_heap_release().
 
-Fixes: ec446d09366c ("drm/msm: call drm_atomic_helper_suspend() and drm_atomic_helper_resume()")
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
-Tested on an LG Nexus 5 (MDP5 v1.2, video-mode DSI panel) with
-next-20261221 plus the pending MSM8974 IOMMU series [1], which the
-display needs, and other Nexus 5 fixes. Without this patch, the first of
-three s2idle cycles succeeded and the other two failed as above. With it,
-10 of 10 short cycles (1 to 6 s) succeeded and the panel came back.
+Compile-tested with CONFIG_QCOM_FASTRPC=m and W=1 on arm64 (clang) and
+x86_64 (gcc), with CONFIG_DMA_CMA enabled and disabled, both after patch
+1 alone and with the full series applied.
 
-[1] https://lore.kernel.org/r/20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com
----
- drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.c  | 17 +++++++++++++++++
- drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.h  |  2 ++
- drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c | 24 ++++++++++++++++++++++++
- 3 files changed, 43 insertions(+)
+The corresponding downstream fix was tested on Xiaomi Mi Pad 5 Pro
+(xiaomi-elish, SM8250, CSOT panel) with Linux 7.3.8:
+- Before the fix, accessing the 8 MiB reusable CMA adsp-rpc-remote-heap
+  region hung CPUs; bisect narrowed it to commit 9e47ad9c562e.
+- With the fix, the 8 MiB region at 0xff800000 is allocated from the
+  reusable CMA pool with zero allocation failures and clean stress runs.
+- Consecutive warm reboots succeeded cleanly (tested both with lockup
+  detectors/netconsole enabled and with default boot parameters).
 
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.c
-index b830910a1619..fba2ab4f65a2 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.c
-@@ -119,6 +119,23 @@ int mdp5_pipe_assign(struct drm_atomic_commit *s, struct drm_plane *plane,
- 	return 0;
- }
- 
-+/*
-+ * Whether the committed global state still assigns @hwpipe to @plane. A NULL
-+ * @hwpipe is trivially owned.
-+ */
-+bool mdp5_pipe_owned_by(struct mdp5_kms *mdp5_kms, struct drm_plane *plane,
-+			struct mdp5_hw_pipe *hwpipe)
-+{
-+	struct mdp5_global_state *state;
-+
-+	if (!hwpipe)
-+		return true;
-+
-+	state = mdp5_get_existing_global_state(mdp5_kms);
-+
-+	return state->hwpipe.hwpipe_to_plane[hwpipe->idx] == plane;
-+}
-+
- int mdp5_pipe_release(struct drm_atomic_commit *s, struct mdp5_hw_pipe *hwpipe)
- {
- 	struct msm_drm_private *priv = s->dev->dev_private;
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.h b/drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.h
-index 37485d2fdeba..a99fcb029a8e 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.h
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.h
-@@ -38,6 +38,8 @@ int mdp5_pipe_assign(struct drm_atomic_commit *s, struct drm_plane *plane,
- 		     struct mdp5_hw_pipe **hwpipe,
- 		     struct mdp5_hw_pipe **r_hwpipe);
- int mdp5_pipe_release(struct drm_atomic_commit *s, struct mdp5_hw_pipe *hwpipe);
-+bool mdp5_pipe_owned_by(struct mdp5_kms *mdp5_kms, struct drm_plane *plane,
-+			struct mdp5_hw_pipe *hwpipe);
- 
- struct mdp5_hw_pipe *mdp5_pipe_init(struct drm_device *dev,
- 		enum mdp5_pipe pipe,
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
-index 7e878c698247..213628909d53 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
-@@ -260,6 +260,20 @@ static int mdp5_plane_atomic_check_with_state(struct drm_crtc_state *crtc_state,
- 				new_hwpipe = true;
- 		}
- 
-+		/*
-+		 * The plane state can name pipes that the global state no
-+		 * longer assigns to this plane: drm_atomic_helper_resume()
-+		 * commits the plane states saved at suspend, after the
-+		 * suspend commit released their pipes. Such pipes are neither
-+		 * ours to keep nor ours to release, so assign new ones.
-+		 */
-+		if (!mdp5_pipe_owned_by(mdp5_kms, plane, mdp5_state->hwpipe) ||
-+		    !mdp5_pipe_owned_by(mdp5_kms, plane, mdp5_state->r_hwpipe)) {
-+			mdp5_state->hwpipe = NULL;
-+			mdp5_state->r_hwpipe = NULL;
-+			new_hwpipe = true;
-+		}
-+
- 		/* (re)assign hwpipe if needed, otherwise keep old one: */
- 		if (new_hwpipe) {
- 			/* TODO maybe we want to re-assign hwpipe sometimes
-@@ -304,6 +318,16 @@ static int mdp5_plane_atomic_check_with_state(struct drm_crtc_state *crtc_state,
- 
- 		}
- 	} else {
-+		struct mdp5_kms *mdp5_kms = get_kms(plane);
-+
-+		/* see above: pipes we no longer own are only forgotten */
-+		if (!mdp5_pipe_owned_by(mdp5_kms, plane, mdp5_state->hwpipe) ||
-+		    !mdp5_pipe_owned_by(mdp5_kms, plane, mdp5_state->r_hwpipe)) {
-+			mdp5_state->hwpipe = NULL;
-+			mdp5_state->r_hwpipe = NULL;
-+			return 0;
-+		}
-+
- 		ret = mdp5_pipe_release(state->state, mdp5_state->hwpipe);
- 		if (ret)
- 			return ret;
+Changes in v4:
+- Addressed Sashiko AI review findings on v3:
+  - Replaced the reboot notifier with fastrpc_driver.drv.shutdown
+    (fastrpc_rpmsg_shutdown()), closing the probe-vs-reboot race under
+    device_shutdown() + device_lock(dev) and dropping reboot_nb from
+    struct fastrpc_channel_ctx.
+  - Checked !cctx->rpdev first under cctx->lock in
+    fastrpc_init_create_static_process() (returning -EPIPE before
+    touching fl->sctx->dev) and moved dev_err() outside the spinlock.
+  - Scoped __free(device_node) rmem_np to the ADSP_DOMAIN_ID block so
+    the node reference is released before qcom_scm_assign_mem().
+- v3:
+  https://lore.kernel.org/r/20261220-fastrpc-reusable-cma-v3-0-7eae4da1d12b@gmail.com/
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261221-b4-drm-msm-mdp5-resume-pipes-9ea55652d300
+Changes in v3:
+- Restricted full-region allocation, caching, teardown and reboot
+  release strictly to ADSP_DOMAIN_ID and DT "reusable" CMA regions;
+  failed closed on reserved-memory init errors; switched to
+  dma_alloc_coherent()/dma_free_coherent(); added monotonic
+  remote_heap_sent latch; adopted scoped_guard(spinlock_irqsave, ...)
+  per Markus Elfring.
+- v2:
+  https://lore.kernel.org/r/20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com/
 
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
+Changes in v2:
+- Resent without mail-client line wrapping; addressed Greg's v1 review
+  comments (removed redundant bool and all #ifdefs, single-line Fixes).
+- v1:
+  https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
+
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+
+Jialin Yang (2):
+  misc: fastrpc: allocate reusable CMA heap before SCM assign
+  misc: fastrpc: release unused remote heap on shutdown
+
+ drivers/misc/fastrpc.c | 234 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 179 insertions(+), 55 deletions(-)
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1
+
 
 
