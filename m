@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797920224;
-	b=4JQtnNAB9ehTwJKSZ9BKnDwztnxP8nrbeqZYhHDB0xxfPc7pwPxRW86WonCYKTcmuBJB
-	 LnH2UThOPyziNbYyrHVvj4/GXwVQaBeSamJSKg8U4ZKytwA13pzKRd8TyKrTKqV7t8nJq
-	 R6rJ/BXWCcob4rDO2sLlD4K/nK2u82lVGtomzcleCaigvGuEuDTLTmBUyvHn28GLsP+pm
-	 wnvEftER6r2TJoATORs/MYwYOysp9hLZPrAfMCjkv6s0IwZBIzk25zm8lfk4vjiUibj8W
-	 EJOMu44HoaSbPX914mGh6yBFfCaQEtgnRDt0lsbkLQfqRVImZGRAJoidhfkW3WvtMUg==
+	t=1797920720;
+	b=II+i9nCf18orVZpYhTUzbJPszyJcfJFiLOSARxTZtzyeCvViy3QmR9s+FKWQrXsdV1PB
+	 dlQHIS6mSg3nod7OjH5pkVRTLP0z2JoCv384geB3n4xqDAOolouEwjHOZSW3hrouzTAdV
+	 aZ3gVsy/jbKbz+N5epRYxQqGJSozHWumF8lsWxe5/W2TYS2VwvF0gJWrA0VQxJ5/XVyGy
+	 IKslnrZ4lk8+U3zHHPyXO8R1Fyqa5iJFiyq5+Si+7MVZRH4QiiCb4TW5AErQQgFzUwN8k
+	 QL1xWIrtXcC0K22Tr0vL5jMnfmVY1MvSD7EQe45R8LTc/jNSKHY8RPCj0hypKpwA+3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920224;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/ok63mt4FgGt+cLIqFYhax08VjmuICld9u5jFZHaHQc=;
-	b=A+lpL9F8KyANdEmRp22GK7l5oqlPhJeKJCy+bnkpjNSq4rJTAAsV6NQ3eqJM2b9R2LkE
-	 Z0AY68R7mzFWOmRY6kz7DD9S3Hl4Lx54dRhfT0AV15OU4xG/WSv18dBSUCQtnctRcnrZn
-	 XuaP7OIIH0sCr1/54tCxTtD8LCdVoqEx8huxebJZu1UOyml11oUpZbWYKSh/D1qKiN2HS
-	 1jkoSJduZoSf/PSm9HfKaencbHfHDxIDe9ve4S8ycVJxMdaTqDaIrZGVS0TrjfDlClnIM
-	 /oKwS9Wlnqaq4cc2UUR5CRYAGkqqWXwqmXYRl0bHa5dkf+qWO89qeY1gF/qNSEUbPJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920720;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=X36Q3Ah5bBW8z+rCOhuITP0jo2CWqQzOYzk61CU8l6I=;
+	b=Aq5RhKWZ7QBHMETXiFQT+XCf7fkv53PdFfgQjusbjzP9+NkT6b57P6BcIYbw/clFNxx9
+	 a5AQMoDFk7dRu3TdeMwyZoZ+1z5kksL/aLN0l3DOzrka0cNe7RE46MIjOxKvYfqTt2Mix
+	 q4cVyAwZ/Hf4wXcyMU8temP0QNjSD7sr+n19zzOmLPrM4BY0Vq4Vz39c3vLEJfRraxSgl
+	 gYv1iiI0D6jm3gKKsm6ukkRDyYn72XHhAxBWlaPt+vJ3MLwTaWJzn74RFeRdKzSD3uQVF
+	 fj0CX+8sq4JMQoYKwCC9uyB3RKlwWZFMMXRDCcdxHzuzj22WgwA4rb0AIUyd9UpgamQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp16t9Ul;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1D1606A33E;
-	Tue, 22 Dec 2026 06:17:04 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UqWjc4Fq;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F203606A31A;
+	Tue, 22 Dec 2026 06:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F203606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mp16t9Ul
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D02F1F000D9;
-	Tue, 22 Dec 2026 06:17:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797920224;
-	bh=/ok63mt4FgGt+cLIqFYhax08VjmuICld9u5jFZHaHQc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mp16t9UlP3MIfM4Wo1CGlp2HFS/ms+WoYWYxVfCnxiIEFwRFu22iovaATnfoabrpS
-	 IqdAv2TUMG+zC5Ejzsyij8T05OEnJlLGkokFsBlZOEJy1Htq0FT3z8IKS7MOtVQi0r
-	 8RVWaZS36MbeojS0PAmKHDWTAqc94MQSPvOjEIxVxpVMoscJ2LplyVp+cR8idM24Es
-	 tZT2FWsZYOq/Xy1P3hL1ShY9E9Ik72ZgSitHgbK+RG2Znotc7VYwGRMPQbA8Q+sq3r
-	 wIj3vDQi0idfikB20DR9u9neSa9tkz48uWFtZw4GqxuaM6H3mpCGjbstPV+r14ArMu
-	 9hkWdLN2E+OLw==
-Message-ID: <sashiko-outbox-283844@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 11/14] arm64: dts: qcom: hawi: Add GP M/N clock
- controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Taniya Das" <taniya.das@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221-b4-pdm_clk_gp_mnd_v2-v4-11-48b583f54dd6@oss.qualcomm.com>
-References: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
- <20261221-b4-pdm_clk_gp_mnd_v2-v4-11-48b583f54dd6@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UqWjc4Fq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=X36Q3Ah5bBW8z+rCOhuITP0jo2CWqQzOYzk61CU8l6I=;
+	b=UqWjc4FqHCZMoHzy+BERPcZs9zH2iheso8hVT0TECVzseBil6E/swtbqatgtCO
+	5YgDWXzodsr+m0DqYJtkAmPusI144ObGzaPJiKfg1o0HOT5UfqqGGv2GVHGob1se
+	OIE329c2WCD7kE/PqqvP+zXiNqmmG9N8Os/Jn0SjqlIK4=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgC3rRjGFypr+mCMAA--.37551S2;
+	Tue, 22 Dec 2026 14:25:10 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wCHQt3EFypr3n4dAQ--.53092S2;
+	Tue, 22 Dec 2026 14:25:09 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Srinivas Kandagatla <srini@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: codecs: wcd-mbhc-v2: cancel mbhc_plug_detect_work
+ outside mbhc->lock
+Date: Tue, 22 Dec 2026 14:25:09 +0800
+Message-ID: <179792070902.243262.14130061504374307064@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,69 +64,78 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:17:03 +0000
+X-CM-TRANSID:Bw4BCgC3rRjGFypr+mCMAA--.37551S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7Zr4rZw4UAF47ArW5XrWDJwb_yoW8tr4xp3
+	9Iq3s8trWUCFyv9w4vyF1DGFW093s5G398GFyUJFWUAwn3WF1UXa18G3WqvFyjyrWxXanI
+	qr4qvryrCF4rGF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
+	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
+	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
+	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
+	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcV
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2z280aV
+	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jWeHgUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYJCGspRmUfKgAAsS
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] clk: qcom: gcc-hawi: clock ID 188 collision drops PDM XO4 div
-  clock on Maili
-- [Medium] clk: qcom: clk-gp-mnd: pm_clk_add() swallows ahb clock
-  lookup/prepare errors
---
+In wcd_mbhc_deinit(), cancel_work_sync(&mbhc->mbhc_plug_detect_work) is
+called while holding mbhc->lock. However, mbhc_plug_detect_fn()
+acquires mbhc->lock at entry, creating an ABBA deadlock if the work item
+is running or queued when wcd_mbhc_deinit() executes.
 
-commit 489e0e0489d562fc8de8225af52910e626663cbd
-Author: Taniya Das <taniya.das@oss.qualcomm.com>
+Additionally, mbhc_plug_detect_fn() can schedule mbhc->correct_plug_swch
+via wcd_mbhc_adc_detect_plug_type(), so cancelling mbhc_plug_detect_work
+after wcd_cancel_hs_detect_plug() could allow correct_plug_swch to be
+re-armed during teardown.
 
-arm64: dts: qcom: hawi: Add GP M/N clock controller
+Cancel mbhc_plug_detect_work before acquiring mbhc->lock and before
+calling wcd_cancel_hs_detect_plug(). All IRQs have already been freed at
+this point, and wcd_cancel_hs_detect_plug() handles dropping and
+reacquiring mbhc->lock around its own cancel_work_sync().
 
-This commit adds the GP M/N clock controller node and its gpio53 pin
-configuration to the Hawi devicetree.
+Fixes: 0c105997eefd ("ASoC: codec: wcd-mbhc-v2: add support when connected behind an USB-C audio mux")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-> diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qco=
-m/hawi.dtsi
-> index 77d704fa6cf74..b0b739a7cd377 100644
-> --- a/arch/arm64/boot/dts/qcom/hawi.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
-> @@ -2018,6 +2018,20 @@ cambistmclkcc: clock-controller@1760000 {
->  			#reset-cells =3D <1>;
->  		};
-> =20
-> +		gp_mn: clock-controller@176b000 {
-> +			compatible =3D "qcom,hawi-gp-mnd", "qcom,sc7280-gp-mnd";
-> +			reg =3D <0x0 0x0176b000 0x0 0x1000>;
-> +			clocks =3D <&gcc GCC_PDM_XO4_CLK>,
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
 
-[Severity: High]
-Does GCC_PDM_XO4_DIV_CLK_SRC collide with GCC_QUPV3_WRAP5_CORE_2X_CLK on
-Maili?
+Thank you very much for your time and review.
 
-Earlier in this series, commit "dt-bindings: clock: qcom: Add PDM XO4
-divider clock IDs" assigns 188 to GCC_PDM_XO4_DIV_CLK_SRC in
-qcom,hawi-gcc.h.  qcom,maili-gcc.h includes that header and already
-defines GCC_QUPV3_WRAP5_CORE_2X_CLK as 188.
+Best regards,
+Keqin Zhang
 
-When gcc_hawi_probe() runs for qcom,maili-gcc, it overwrites
-gcc_hawi_clocks[188] with &gcc_qupv3_wrap5_core_2x_clk.clkr before
-qcom_cc_probe().  That skips registering gcc_pdm_xo4_div_clk_src on
-Maili, orphaning gcc_pdm_xo4_clk and causing a DT clock-ID ABI collision.
+ sound/soc/codecs/wcd-mbhc-v2.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> +				 <&gcc GCC_PDM_AHB_CLK>;
-> +			clock-names =3D "pdm", "ahb";
+diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
+index 850be84d65ce..2fcb5c4fe17e 100644
+--- a/sound/soc/codecs/wcd-mbhc-v2.c
++++ b/sound/soc/codecs/wcd-mbhc-v2.c
+@@ -1622,9 +1622,9 @@ void wcd_mbhc_deinit(struct wcd_mbhc *mbhc)
+ 	free_irq(mbhc->intr_ids->mbhc_btn_press_intr, mbhc);
+ 	free_irq(mbhc->intr_ids->mbhc_sw_intr, mbhc);
+ 
++	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
+ 	mutex_lock(&mbhc->lock);
+ 	wcd_cancel_hs_detect_plug(mbhc,	&mbhc->correct_plug_swch);
+-	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
+ 	mutex_unlock(&mbhc->lock);
+ 
+ 	kfree(mbhc);
 
-[Severity: Medium]
-Does clk_gp_mnd_probe() silently ignore lookup and prepare failures for
-the "ahb" clock?
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
-Commit "clk: qcom: Add a driver for PDM GP_MN fractional clock divider"
-calls pm_clk_add(dev, "ahb") and expects it to return clock errors.
-However, pm_clk_acquire() records PCE_STATUS_ERROR on clk_get() or
-clk_prepare() failure, so pm_clk_add() still returns 0.
-
-If clk_get() fails (for example with -EPROBE_DEFER), devm_clk_hw_register()
-still calls gp_mnd_clk_recalc_rate().  pm_clk_resume() -> __pm_clk_enable()
-returns 0 for PCE_STATUS_ERROR without enabling the AHB clock, allowing
-unclocked MMIO regmap reads of the PDM block.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-pdm_clk=
-_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com?part=3D11
