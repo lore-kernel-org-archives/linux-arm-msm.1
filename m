@@ -1,78 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797972195;
-	b=MNyoEmhyJXFdkPl/UAc1BFSV3oqm15LGzO/ixOMHpNgvgKdjFaVNoJN2XA0ChwoeWrKp
-	 8V3ZBCw69VgK8ScE0BXN2zQCI9a1jSfjf9UbRm/BP7T40V24Wxpsalr8ffdj08zY4TviO
-	 WKnARZOgl+SrveRb6huOfzHVz1nWvMhlU96LoXZyCYqYupqBSmDuTgG7YDuyltWHriSD7
-	 5d8GxauBFnq7ZtOAv8p5DF4P+rPLd/lUQkzHYIlMCMbfXLg7/AJbSc/4Yx1E5PygCUqXH
-	 I9wgsI644uhGG1MEjB3bi9pvXQuvcbbGN8cSkLNbyWtBrRo5Jdds6uX5WuG3gNuuLZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972195;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O1OBVMPRCuU7ZK6kkHLBJweJaHVEXmaYzDOhDMYEttk=;
-	b=tQ0zMFm7nm5ChlpbdYrEcwbc1ZKqozNGgzgWrrCTbD/G5ecadvtiBfkonU1k84YPwdpW
-	 luklYjtbEddW4dTKY0VVlGRtMJnM92I3u1TMWNQ3lfRLnw3sTrplfoigCXy85c19hRpIp
-	 kE59TGzGFQMwHtpH4ULtuNJsfl5of/CVcp69FDG18a/Zc4X3HeWwlEjvo8grfrdxxkZiv
-	 BvxqOveFQA+/PxQzSXQ6BqsZirnZMnTrF15Bg9xoXbAFn3FAatRNXz1TKbsX6+tt39E3B
-	 dWh3z/K7+Ei8C9TeKjSNBOU18lRbQY5n8YNQQLQVd5RdfFj8+4+0rsLo0O6HlV4QyHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuA7jgG2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD470606A31A;
-	Tue, 22 Dec 2026 20:43:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuA7jgG2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797972195;
-	b=Q4UFfk9dQCuo+yvXSiT3GqIpDV67qmAa5AW6OfS1PvBWk8rhOpozhmgI5O84UIGVh8Ol
-	 MbKwnsGerlzxTTs0Jcd6O14+hpTLDSG7Xag7rjvCzLfU7DL3MjPHDXVFs8F6ohe2a703t
-	 P/q2KBBQ+gZZUQml+juRrTRqQRc3C3CGkrbmG7WDL3W4FJEXfdQpslPvqkRvZDWiLFauv
-	 cmeQA3DdqhYZw+SsPozcwRdVaa1MpL+QNgd3nVrXHRrQ7NvuoItlcQAdBKN6ceMepquyt
-	 Odtct5CTIbCUfh7OO0AfA8jHYJJ+mX3vevm4pp2+9uWpoML1q/RQvZISAaXp2OBY3RQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797972195;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=O1OBVMPRCuU7ZK6kkHLBJweJaHVEXmaYzDOhDMYEttk=;
-	b=jgKAOBON/oLx98DnfUMC6tw55pyx3kdC+GR4ZSSXcCc3H/qOpoDL7EQNOb3uU8ORQrbn
-	 4d5te5mIV1iIh7Sn7rnUx5RreNTETaxfVzu1On5gsHTw4aQWAKZ0dDdCzRfwTLPJcCpXM
-	 2NNpmJnyFg69pQIjc8yVUieRlLEKqgncwVtOJimBZwepMLdkDUo7qQmy3yGpEkmKatZAG
-	 1jLzPzFx+AseEIyXHaUbGoOjT4o4r0hvnHPyjfupa0zXbp5WRkFFpd5uUw/VTNO/H0geH
-	 Tcxp5s6dVDAeFR5IQznKux6PXIwGRzfcRxCkpFnuFIgiZ4dU5Bu5xRga+bwDlCcY34w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797972323;
+	b=EECnj2b+CVvM731zNQaDoFQfjaT6FwWGLn85GgwIjJ955H06mC9creV0Wi8l4yiFyJTX
+	 JS+lbi/zo8psSIlQXsHRMeOHL3U7hHgy+HCAWS8nktCsiDeJxKfh5/pc7P5BARMtuSglX
+	 9Uk/y6IE9Ntp1ZNYC9cBMF6uBki/gDVapustDVJGghPivnkiREfTF90eCLA0sdeFVYx/k
+	 Ae+7bI+ppzpnkuiMW0v2kmJSFueeBMk0p7rggHm30Lh8rd7B9N4Iv9iYwK8+luZFvjfdy
+	 OOyDuZKnC9gqFhP2g9b+4NrvK64BYNva+xSX9ys/D3qYLJprnIhX/rXnzl5zMKZibMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972323;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=URY4Fd5uAwoWq/+fam/E4qYNXkxqAtOktQZU0a9oZF8=;
+	b=mCfCpHJjCS+deCLvHGws5x3Y9U9ZaiGGNX64kqPcNz4Orogq6fGtc4dt66/O0na/sXl2
+	 DVoJQ8ZFrd2pCrvRqXFDRb6Yn/ZLdEw3HEYBgVNP4xnJ21qtMilZzDgI04fIXckFKFlh0
+	 4EOXYkRNRmDYrw3nev4wVqnUVsVFasdUgBvL4SfHT8r3gY6I4/T+3sroVTJ4SvhVHMXoR
+	 B1kqppy9zKXI0W5nDaJFen2Hpp2MQgooW9vi8+RpVgr+H4NBT14h3UMlhxkTZMuH+I9hI
+	 os+qlV/zmVsNa3TkV5MfZ7YqroxWG7eQGi98QU0CKxS3E4jglbDRn0RzS5NX9goGeSQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOYNCuEw;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2388F1F000D9;
-	Tue, 22 Dec 2026 20:43:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972195;
-	bh=O1OBVMPRCuU7ZK6kkHLBJweJaHVEXmaYzDOhDMYEttk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PuA7jgG28t73SAmS/rO63CmHmTooWf89H+RNE05GPFgIB2MK0p8EEd1OU8lkObMxD
-	 Q4RTp/xCIVo2uOKyj3juh6yu5DLY95fuYguIB9v1SJj3TLas9zSqEEp9fy1dE3VRP+
-	 VANAYuI9cj7XD7Y/jZIlXSGZSV5+ljSQyvmF/LVwTeSdVjjT7IvTvl1NxgMHBBu5V0
-	 fMkVeT/S8bVgAW8kzdnSMaXjjy2pD+XWKn/2v4urbkMXusrUFsHsbglRAntS4f0yFf
-	 tWkanaQdSwhq4HbWtftEjs4+ui4jKTKrPPFYpBsDlxay276LvmQwfKeHnj/zhV4ZPx
-	 nOURNp1g6ZDwQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 73F5356AAD;
-	Tue, 22 Dec 2026 20:43:14 +0000 (UTC)
-From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
-Date: Tue, 22 Dec 2026 21:43:09 +0100
-Subject: [PATCH] usb: dwc3: qcom: Base vbus override on the next role
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20AC606A33A
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 20:45:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A20AC606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KOYNCuEw
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8156d20cso1395875e9.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 12:45:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797972321; x=1798577121; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=URY4Fd5uAwoWq/+fam/E4qYNXkxqAtOktQZU0a9oZF8=;
+        b=KOYNCuEwQH20/RiHIW+FmkA70XpyoDd9Awh72NI+x7nvaRn4Adu1I00R1qJl3n5QY1
+         gKob/fNu/OKFC165m8I+URrNJJSBHSqsJYGSA0wKjQ/4hCf2m8RV/5EREeLFQwOZnCn6
+         KLo7LoltpzwqOz91eW5ZSMmQ91oCaWdYh+S1lAOoS70euGB14rtVvRUlI8DWNtunIUK0
+         OWTR7TKPUj3+HzaaGG4nG9h84f5nrKfMRwvbz4dvryOreigSokJspF11McZ7gMEby++K
+         uxW+x/IEHvhJpkxgQck9ilURZQAUUgfDW0UQScELJoUWRu52ILfP7zxTDEleuNcJQrYz
+         mp9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797972321; x=1798577121;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=URY4Fd5uAwoWq/+fam/E4qYNXkxqAtOktQZU0a9oZF8=;
+        b=BggbeD2B+KTgm7YNhtD1C5r9wFWygf84lAqyd2cxcDoULeTck3McChazmVnxLCwjyK
+         odGGg8yPF/NgsX7M6R70jX45s9UweHmpcdPTNzzjkjX9gUHeUK2kRFfBlT9lBVySpwB+
+         Okar8tw281TFzXaFYYMwJlUHt3OZSIJo/8aL1BtZ3Fruj9B41Fmr3WwBCFj0GySK4r4o
+         FPnU57ZMTqoDuSKXYDt2JmFyBLNfdl1Rm0/VgGmsWRim4z1XqaeJbSbHEE/KtUUvkLqR
+         owHTiP165XecwkWCMon7QLIUgKKW3CmTthqzptpEs53T/1oTm+qEMKY2+fMhiWo4bM69
+         X/Xg==
+X-Gm-Message-State: AB4q+uHeNP+1Fkq6XkDOHgb0y0t0uvAAvURze72i4nktDDYFE+M1MnNX
+	bUslGtlVf51MJuuGh8/h7mlKfZkzONntvjVI74RPROOqvCh55Z2IYLbSiuvSqA==
+X-Gm-Gg: AZFdTZcuAQ1KmFhOYNIlCM16khz35xDtgrj3z8a5juH6LIRTglWrPnmwDEUGed7Dj02
+	vDzsGcla8yFKoL9tTUPpxfoxczD24khb9Uxq+a5Z9Kr5yCOjWoqfE9sl/KD0d7Xnfd6P8ob4sKu
+	stRYSfVFAqlV8sjhNVdFNyo90NQF0inRkLFnEIloUiWMVr+64e8L72ZGma2odaS0Vj7GGQrVhq5
+	vR7tYpED1RZoj7zIqFvcvKd4O0MIN738dmeXs+PYG5AQaBK92+23qpoFQCyppr5uMpCi4gko9B8
+	0x8WfcfuaWQjQPrq3pDAYPLfjbGBRoI4uXuFuAozE77ZzzAoWdRjCoX/su2gsk8Bkhio+SHj41k
+	TTMONfjMkl6PCXr1udNkUN2oxrH7p162r2q9zXTWFfrHqBoJrgLpbxXJYKdhdS+H/wMxdcpMV4P
+	FN+9yidvFH+3STDvclxzo8/PZHgG9j8k40/f/1GuwUZcUy6nNlO35jwsjZ6B+HtEFFWSFHwGzqn
+	RrGAZNg2xN+bHXtybWWVETCPKwmzwcvHHydEVSVmoXi6G+LZjDpiLsjnQyVHt0vW2izbPSIGL0v
+	Npfy37RF1xNo0KF6/NjJeaNOONQE56kjZllNg1YqXokASdFMdsDjBt9olUSccO0DwHSyj0cf472
+	R9bMzSpKfxMPyZqefDr1sF9cNUkC4oTVgHHnd0/QBmyDb7EmmjxJd72cF
+X-Received: by 2002:a05:6000:22c1:b0:4e9:bad8:ace2 with SMTP id ffacd0b85a97d-4effe6c2643mr6224135f8f.4.1797972320766;
+        Tue, 22 Dec 2026 12:45:20 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm21325068f8f.58.2026.12.22.12.45.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 12:45:20 -0800 (PST)
+Message-ID: <b15eed8f-b386-44d0-814d-7b0083da7b18@gmail.com>
+Date: Tue, 22 Dec 2026 22:45:19 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,77 +91,46 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-usb_dwc3_vbus_override-v1-1-1b4c7948b255@oldschoolsolutions.biz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBBG4avIrBswE1prr1IkqPlrZ6NlBqMg3
- t3Q5bd47yCDCoxe1UGKLCbLXOBvFY3ffp7gJBUT1/zwzOxWG2LaxhDzsFpcMlQlwTUtnvfGtyk
- EUIl/io/s//G7O88L56YigGgAAAA=
-X-Change-ID: 20261222-usb_dwc3_vbus_override-79e85719d33e
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org, 
- Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797972193; l=1874;
- i=jens.glathe@oldschoolsolutions.biz; s=20240919;
- h=from:subject:message-id;
- bh=oxbkMN11Fb+5J0rhWzXuLV8S9FUbxOpAwjMES/qN+Co=;
- b=9jyHj3wmalwDHEkPuus9pYvngQh6eNL9KqavFB0X7vtgS/VrHhiFs4P5vVlkjnqH5mHwIeoiw
- ICAgsXlnF6TDpQEzTBKdkm+gD2fA6Xu8+CHelsULOmWjrKRR7CybtOA
-X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
- pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
-X-Endpoint-Received: by B4 Relay for
- jens.glathe@oldschoolsolutions.biz/20240919 with auth_id=216
-X-Original-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Reply-To: jens.glathe@oldschoolsolutions.biz
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] tee: qcomtee: Allow shared memory above
+ MAX_PAGE_ORDER
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org
+References: <20261222-fix-qcomtee-contig-v1-1-9714b986324d@gmail.com>
+ <sashiko-outbox-284644@kernel.org>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <sashiko-outbox-284644@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+> Can a non-privileged TEE client use this to pin unbounded, unaccounted RAM
+> and trigger system-wide compaction storms?
 
-dwc3_qcom_set_role_notifier() decides whether to set the QSCRATCH vbus
-override from the current role instead of the role being entered. Leaving
-device mode clears it as intended, but any switch away from host or none
-sets it, including none -> host. A dual-role port that enters host mode
-through the role switch then runs xHCI with UTMI_OTG_VBUS_VALID,
-SW_SESSVLD_SEL and LANE0_PWR_PRESENT forced.
+The existing path is not accounted either and can be called repeatedly,
+but the per-call size and the cost of alloc_contig_pages() are new with
+this patch, so the point stands. This is the first question of the RFC:
+whether alloc_contig_pages() is acceptable here at all, or whether the
+buffer should come from a reserved region. I will wait for the
+maintainers on that. If the approach stays, I will add a size limit.
 
-On the X1E001DE devkit with usb_1_ss1 configured as otg, the root hubs
-come up on attach but no connect is ever seen on either the USB 2.0 or
-the USB 3 port, while the same port works with dr_mode = "host".
+The comment is wrong to call it the contiguous memory allocator, fixed
+locally.
 
-Set the override only when entering device mode and clear it for every
-other role, which matches what the commit adding the callback describes.
+> Will memset(shm->kaddr, 0, shm->size) trigger a KASAN or arm64 MTE tag check
+> fault when crossing past the first buddy block?
 
-Fixes: 21188e8d6d75 ("usb: dwc3: qcom: Implement glue callbacks to facilitate runtime suspend")
-Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
----
- drivers/usb/dwc3/dwc3-qcom.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+I did not test with KASAN tags, but cma_alloc() resets the tags for the
+same reason, so I will do the same with page_kasan_tag_reset() in the
+next version.
 
-diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-index d9f7bfcdc0cd3..484b05cf18875 100644
---- a/drivers/usb/dwc3/dwc3-qcom.c
-+++ b/drivers/usb/dwc3/dwc3-qcom.c
-@@ -653,10 +653,7 @@ static void dwc3_qcom_set_role_notifier(struct dwc3 *dwc, enum usb_role next_rol
- 		return;
- 	}
- 
--	if (qcom->current_role == USB_ROLE_DEVICE)
--		dwc3_qcom_vbus_override_enable(qcom, false);
--	else if (qcom->current_role != USB_ROLE_DEVICE)
--		dwc3_qcom_vbus_override_enable(qcom, true);
-+	dwc3_qcom_vbus_override_enable(qcom, next_role == USB_ROLE_DEVICE);
- 
- 	pm_runtime_mark_last_busy(qcom->dev);
- 	pm_runtime_put_sync(qcom->dev);
+> Does checking get_order(size) before validating size change the UAPI error
+> code for size == 0 and wrapping sizes from -EINVAL to -ENOMEM?
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261222-usb_dwc3_vbus_override-79e85719d33e
+Yes. On the phone a TEE_IOC_SHM_ALLOC of size 0 returns -ENOMEM with
+this patch. With the check changed to
 
-Best regards,
--- 
-Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+	if (PFN_UP(size) && get_order(size) > MAX_PAGE_ORDER)
 
-
+it returns -EINVAL again, and 1 to 64 MiB still allocate. Will be in
+the next version.
