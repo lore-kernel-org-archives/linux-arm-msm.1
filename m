@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928325;
-	b=uVGRGxGKBLHWC+qyQcyc45QQuRVyxFGivG5FDcP1K2PmN2lqSJiT3/NcN7HlDvTjim8t
-	 ZK7DYEilME7GogVflZg+5yH6LEY0N8n4UKhk1/fjTESJNkeSmkjk6CSbqKGOg2lbUsMaR
-	 93aK6RC8D7U1QIx5OdYdod7w4WZMl6TsqilLSG6tqDj7g1BWoZ6BXYTKMIuKqweVkZwJE
-	 dMiR419pc8qUACCYJ9o2E38siuuPbvhFyfs1w2lRAS5eIKqPvtiPsdv4Dbe9q2gZcWNq1
-	 ruy9xpT7Fvh0u8ZIf9FiT62Y1rGFQHy5khYxqKGRD5O6JyZBGIuL9p4eGNdRJE5ktig==
+	t=1797928438;
+	b=DcBE7klRwREW4KYlI1WSFq37KCzBPSK6DhT94bKGLFC2ZpvP0aYBgKv8H/O/lvBI8Tu6
+	 2oMSzwBVMRKUUxOJ5QtMeNeG9IgutVmSXzuhG0cTBxmsJWVzyQLzjdLV/XpCtKw+JhBnW
+	 2NKPVnpXZl20Mg6EXozyfy/ZgD6ipbrrAxDAmxlCNL+M8BIvNd4Nvy6u02HSVwD7EFdWi
+	 j/6nfAcjuNCw4E9RIlgK2oplEajZ9YW5sITJ8hlvphAB5BEisfN4m7PI3/LFrXqptKs6u
+	 5mh6FvKv9OEmkVytsKGBu0Y8CL8MWWdmDccLK0xSuFrhC01gnAHPxaR1peqF2G20uhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928325;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=H1FJ8R4jua+mx8W3EvsJBO8+wCLfdvXEP2Lu8LluU78=;
-	b=HYIqxhNZIyn7DfZIVZO/THLuLRDBqhjU9aIU3bd1otsxChtK18F1BeaahcDBwSznzuLZ
-	 lLigyWVan4MeRe7bQ7WHJ1lKFLQAT0s/lzQeDJ3pFiAdakjRyoVL1dAYs5praS1mFzVeD
-	 uSsufCP667a0P6jUBwmjEBWj44YvmXrY1ZeIBez9BGyuzzu+ao5HuH6f0zyxcjFbqnij0
-	 icZLPFdeZoOhRNsGG53/udPquGunuKCRD5+ES2Lys2xDXUHr08TgbDg4K2WXXy5AqcPlU
-	 j4fnsSjZShmYFG+/8J4P88cFcdzzC7dT3CSRTYLHPCpuUPKLp4qcLDhhJsfhDRKDShA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928438;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aEaAJdRVwfKhAlxH4kOvvQtrcVwW/3pYkglR61jYk/8=;
+	b=qvpU1JfIzFtdfggpCONdwq/a4x8rpE4OVx8sLIzHDrmXreFGgd93OQwqdCm2mIXUnqhS
+	 MYFRF+A3x+aXMKxzxeh2K4EwzruuLmwSg4cUZw0GNT8Hjlap3HBaO1Mj9exRwO+IpULUd
+	 5xksLY+dQiJLXL4+NafuZL+jHnLvmMB/6i9NL+fB1ShGzU59zrMUVRjGjazxRilyFeGt3
+	 60+JzFi408SdnWmXUDzzGFF0Zua9F83VvAbH2E3nOPDBX+LVlYaKUuanxURHKlLhJv8DC
+	 DcpPHyb6WDC29lX6k6zd6B2t6PjeCYZWaLLlLhngZZAnIu5gIkqlyjh68KInAAOM3rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSuDpQCO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq1s5RHF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072CE606A336;
-	Tue, 22 Dec 2026 08:32:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4067606A31A;
+	Tue, 22 Dec 2026 08:33:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSuDpQCO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1591F000DA;
-	Tue, 22 Dec 2026 08:32:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kq1s5RHF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968561F000D9;
+	Tue, 22 Dec 2026 08:33:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928324;
-	bh=H1FJ8R4jua+mx8W3EvsJBO8+wCLfdvXEP2Lu8LluU78=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GSuDpQCOdxo6CYpWJY0kKE7kUHBmkbBy2yOOMlPn59JYHNRjVRE7xefih9NtjLqeE
-	 ESgQz7LK7g4UAJ0n0XsNikDx4kf2k3QmGCx+1wSOljo8CC1+nKHOGOnQEN4lN1gChk
-	 PUWw5HvN+vPUPfxCN6nbUaiTH71GaMuBq5A51tMu8c70wYdgEE3M20yCXi5Zq4dRko
-	 VJ0cz2OblW6y97I2K/u/l1KFbY5H9DVngimUbwuFbIROrU4L9G2OqNVZ2HVg8dUvEy
-	 l82qD/z4rJg2+SewAzIsczIptxlCFu/rpml7DJvQOUj1GByGG1ak3/vYUphlkfO6MR
-	 rY86FTRXx1STQ==
-Message-ID: <sashiko-outbox-283996@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 8/9] arm64: dts: qcom: msm8952: Add camss and CCI
- support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Muzaffer Kadir" <muzafferkadir@mainlining.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222-msm8952-camss-support-v1-8-a709c141d393@mainlining.org>
-References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
- <20261222-msm8952-camss-support-v1-8-a709c141d393@mainlining.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797928438;
+	bh=aEaAJdRVwfKhAlxH4kOvvQtrcVwW/3pYkglR61jYk/8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kq1s5RHFq7iJIHmk//EvjHJ4BggxqmTW+s4taWiudInwOhu4G5iNXT7NihEQ0NSvK
+	 fuLa+cY34uewWFDL9iN/wahHCMQG4sk52secj90CcUc4NWt+YZOIYXN8QVbPE7JB2P
+	 HHXWiH9dzwOw0xE+qrFkXwHmAKZjSriSgldyTDH17n6n/jvURH5VNXjuIZaWnghQOa
+	 xZn3HsffGaaCqPjfwmGwZ3pEgENiwXE9hn45K+xuzRez4N63w3diLvmf7gHKwRTBGV
+	 bXQwiFYrDzVjWQP/A5UoMoTy0fcGickRJAIuOylYY7RNDy5u7FlCtEehawJxcbRk8H
+	 C637k9k1i9Law==
+Date: Tue, 22 Dec 2026 09:33:55 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Taniya Das <taniya.das@oss.qualcomm.com>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	linux-clk@vger.kernel.org
+Subject: Re: [PATCH v3 5/5] dt-bindings: clock: qcom: document the Camano
+ TCSR Clock Controller
+Message-ID: <20261222-savvy-kagu-of-serendipity-30e3db@quoll>
+References: <20261222-camano-clk-v3-0-da92da0af85d@inferno0230.in>
+ <20261222-camano-clk-v3-5-da92da0af85d@inferno0230.in>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,89 +63,27 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 08:32:04 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222-camano-clk-v3-5-da92da0af85d@inferno0230.in>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: nested cci opp-table causes dev_err() in
-  cci_probe()
---
 
-commit 25fe6345cbb1a76687d3caa27c52875d0a3c3f3a
-Author: Muzaffer Kadir <muzafferkadir@mainlining.org>
+On Tue, 22 Dec 2026 03:41:08 +0000, Aditya Choudhury wrote:
+> Add bindings documentation for the Camano (e.g. SM7550) TCSR Clock
+> Controller. It is fully compatible with the one found on SM8550, so use
+> that as fallback.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  Documentation/devicetree/bindings/clock/qcom,sm8550-tcsr.yaml | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
 
-arm64: dts: qcom: msm8952: Add camss and CCI support
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-This commit adds the camss and CCI device tree nodes, along with their
-pinctrl states, to the MSM8952 SoC dtsi.
+Best regards,
+Krzysztof
 
-> diff --git a/arch/arm64/boot/dts/qcom/msm8952.dtsi b/arch/arm64/boot/dts/=
-qcom/msm8952.dtsi
-> index c94abdd244150..77608beb42e7c 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8952.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8952.dtsi
 
-[ ... ]
 
-> @@ -1551,6 +1586,179 @@ mdss_dsi0_phy: phy@1a98300 {
 
-[ ... ]
-
-> +		cci: cci@1b0c000 {
-> +			compatible =3D "qcom,msm8952-cci",
-> +				     "qcom,msm8996-cci";
-
-[ ... ]
-
-> +			operating-points-v2 =3D <&cci_opp_table>;
-> +
-> +			#address-cells =3D <1>;
-> +			#size-cells =3D <0>;
-> +
-> +			status =3D "disabled";
-> +
-> +			cci_i2c0: i2c-bus@0 {
-> +				reg =3D <0>;
-> +				clock-frequency =3D <400000>;
-> +				#address-cells =3D <1>;
-> +				#size-cells =3D <0>;
-> +			};
-> +
-> +			cci_i2c1: i2c-bus@1 {
-> +				reg =3D <1>;
-> +				clock-frequency =3D <400000>;
-> +				#address-cells =3D <1>;
-> +				#size-cells =3D <0>;
-> +			};
-> +
-> +			cci_opp_table: opp-table {
-> +				compatible =3D "operating-points-v2";
-> +
-> +				opp-19200000 {
-> +					opp-hz =3D /bits/ 64 <19200000>;
-> +					required-opps =3D <&rpmpd_opp_svs>;
-> +				};
-> +
-> +				opp-37500000 {
-> +					opp-hz =3D /bits/ 64 <37500000>;
-> +					required-opps =3D <&rpmpd_opp_svs_plus>;
-> +				};
-> +			};
-> +		};
-
-[Severity: Low]
-Does nesting cci_opp_table inside cci@1b0c000 trigger a spurious dev_err()
-in cci_probe()?
-
-In drivers/i2c/busses/i2c-qcom-cci.c, cci_probe() iterates over every
-available child node with for_each_available_child_of_node_scoped() and
-calls of_property_read_u32(child, "reg", &idx) without filtering out
-non-bus nodes.  Because opp-table has no reg property, probe logs an
-invalid 'reg' property error every time CCI probes on an enabled board.
-
-Moving cci_opp_table outside the cci node avoids the error, since
-devm_pm_opp_of_add_table() looks it up via the operating-points-v2 phandle.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-msm8952-ca=
-mss-support-v1-0-a709c141d393@mainlining.org?part=3D8
