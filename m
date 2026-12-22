@@ -1,45 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797952548;
-	b=A7w9r2lPTA9t57erZWr/xlhi8djqFM29bMF6hjEWjGeV80xN1wrodheLb9ibZVVRDLya
-	 NV7q0lrv9dj9LTExVHE+yHudV2WMRLXlMCoJvtLOSUhMDrziIO+C6Q/CFdctCozYmrTqS
-	 xM2aUucocwSuuFU77Kqqh1HJIXE1mmAH1MVRB+LDEteCAgs6qn6Hk+05MKzX+Ftvi5689
-	 TDGaufWuM17Uzj2kSfB/OUfZsAE6eApESGSAW2NIB/vGqUtg3aV4OtuPVq2AQ8V6DKCDA
-	 9is73s904md9o87fz3KdR9OFSllWVLGaiW8nAZW3A/jvfT2a6jn5dTf72+Hv7ikILMg==
+	t=1797952638;
+	b=gVyIr5r7raEYCO+yEw5Hc7fBYOkEaECTSiO8Jy2Vsy/Y7n6iXcq2Ld2ABHBaOFWOQIKa
+	 /kwxn7w9SOqBCr7FCf1/PoDRQ4SV0sMpioaf2BKHtGBrDx/65QbJFY+jrQEgkL6fArBFM
+	 okfMpR6OG3vwybIK06Yyc3cUHG+GZxK5rsjfGfTVIWSB04WUwAwg3SaCXZeZ6INykVshr
+	 UEneqaPzpgfVxVwqviXCZ0208NWVGAsPYhuIs8YFhU5j6KKu+sNNhUm7NPLdmbl4gUzMb
+	 VCq+rcr4RpqVRXI6eAPDbzI0wgdxDajVa/Ieav1WEIS2gI01+IVf+dXI2dKXMwTgBIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797952548;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=jd/pNa9g/lwymUNSZzPLymm5+daDfsY5gOEED+D3bDo=;
-	b=0tSs1mLGruD8pR6S6HtKYEnRUtrwjYyV05dHj/haw2mpQZ+6yeaV0R05jqwRCUsT3a/o
-	 pSKog0bxgR3U6vuehBwMl051c86JiT6l33uRExplAzjKcYAu8SqeM0JgA3JQtmyJD/DMQ
-	 FKnFkkf+rEJQRYDCzYfoltIfrrSAotsdAEPEp1yG+u2NL49RQurm1e/j8Y6ICHiVn268g
-	 53pspWG1fJwxObaOQzgxHGf8RHq5ITBUJXr3DT3B/gYG8kOJomEds//jjlbA6+zGJ4QuS
-	 APlWei1c7KjtVFhdEmwgGYQl/z5fluGasj6CoNRzGhFt1E3uet2Ez9pbUaDlLE59gRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952638;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=eHfBm1aoMDjwXJWEZoer/sJ2oDyz2U6dNbh2TMa1Qp4=;
+	b=UQF5YtULKJQCo4Sp6lpcNFDmEkBJYEMbbkPbzYXe5Kmjh8XKYAzvWuil5bKxFRtSJY0u
+	 1OChMrfTZCa80nX0IKpzNnRGudRg3Lkzp8XSx6R4zSkuJpvVYI6VJ32X8G2IkzslnLrAJ
+	 NWbl0ucxpUqujje4fat8ZSdcPpiDhiob9TqYZ2SE5ZP1DnlSWjvfpi0t6VgXpO7auCB8b
+	 oiJlR23fx/88oESobfn9oDQUTsbvT29kaNfIj8FN+kd7KYO0KsNwcrCTA2I3sbYnvUuNC
+	 IlLiYFypCZT0Xb6u6Galn2pjLprG5+ng4dgHvxr3rb+4Ej/vqFNskwrFtkzZw7Rx1sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfa1L3WR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fairphone.com;
+	spf=pass smtp.mailfrom=fairphone.com;
+	dkim=pass header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=Pw1wUThg;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 440D5606A685;
-	Tue, 22 Dec 2026 15:15:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 552A9606A333
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 15:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 552A9606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fairphone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fairphone.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfa1L3WR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41F7F1F000D9;
-	Tue, 22 Dec 2026 15:15:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797952548;
-	bh=jd/pNa9g/lwymUNSZzPLymm5+daDfsY5gOEED+D3bDo=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=Pfa1L3WRMU71XLFr/+Up7dWRNb0YtEl6oxomdtofYoXrjFwo+JZV30+2R58L+/+rd
-	 87v0PFBj47IIBy3zmwYqgWYo1WMAM/CPHluHEVqqSp8iraMGV+5RuGs6e9eoEFtbHK
-	 Zt8XsRKcr5qRdGFOjELOOEF5eMuiJDYMMT5iiCBYTeM10UN1f1hS1YoroXMnfm3u0O
-	 yXgsmQNNAHdTNttjKvXlBIkH7OzzjLjCcamdLjWAuzCvuJ9SdcM0eueXaAiKLyC1Bd
-	 r2Wn6Py2jSooGQsl0Rbm56Cw3ICF0RmkvNtVcVe9RnqYHcEkom2OU4oHNjrvy1R+Kh
-	 8bgc2KG0EmkDA==
+	dkim=pass (2048-bit key) header.d=fairphone.com header.i=@fairphone.com header.a=rsa-sha256 header.s=fair header.b=Pw1wUThg
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c59a1620ef2so155461066b.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 07:17:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fairphone.com; s=fair; t=1797952636; x=1798557436; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=eHfBm1aoMDjwXJWEZoer/sJ2oDyz2U6dNbh2TMa1Qp4=;
+        b=Pw1wUThgcohgelq6UYNeV2aXPqKO6PDKsq70wpNQ9qUKfvaOoBL+DeSplriw6LqQjI
+         CuqWTJar2FXWCq8VJP3ii7Afp4ynFTNGZoLzhefFVGQPHjhbn5NiEShQRzdBzjehe18s
+         x9gMJH34SAvlHgkVbbn+lqvvrMxxFK2no7Q+mkHUA3hGOLClIH3WXv72deyJb8swdP5r
+         Yne/IjKSoqZPKiE4MUSrwx1BviHqepjiTaisuutkbvfN9DtsuVBgfB1LIV30rVHpqzfR
+         auJKoBOQ+8eTEfpWGbn0EECHJlJzO4nYDT8QGtCiX1c6R30g3Xk4tpCBSGZYsbgxQzju
+         bVLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797952636; x=1798557436;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eHfBm1aoMDjwXJWEZoer/sJ2oDyz2U6dNbh2TMa1Qp4=;
+        b=N8QH441j4OLp3MQcS/qPkz8vuFRBmV/sCZ4ma8Nvh3162UjffwVWNYKh7IHlAVk0Wi
+         SwNQMSZxGARFaSehLsC0UyM+6SycT3fG5EPH1dJg1ueKtbYNsZ5Dn9gdfUTuM+gHEIQE
+         rmp5a3qbNcrOqgPqWF6tgHSyivMAm/N6o3kqhiSCh33EaBaMU7o+BvIUpP3DpX1d+Dk6
+         wlJeIEUz42L0FmAKlUoj7BHXIfTJpf2dNlApSB0QGDhv8trbk7iuDEuTXVFRoaZOLg1A
+         l4mjficV+NoTYo6enmLoA1BQ1iLKqp30MXui5Q7nTVOxCA3/c8UbEuZ696OEWx+DIYsF
+         hC5g==
+X-Forwarded-Encrypted: i=1; AL+hErGStNeSeXxYU52vUEPFuLHSsULjDX2NCc88kEYdHFxoADzH3Co4t3UZu2CfH8QoSEuFyKeyTDHh2v9C09St@vger.kernel.org
+X-Gm-Message-State: AB4q+uFvq8Fg5Lbzw7z6B7AaPaGHEyADJDORJ2ZKgBfNXcGcUywtcshc
+	bhIA6k4SrMeC5dmwBqCUPgdTkAsOCLcW1viz/N/Ar+oTiMkHm6smrWWKhWhArRNdgoo=
+X-Gm-Gg: AZFdTZeZFrUSbyX7r/E6kpqnpHdYBBSkAUUyB7BbnMipV4/2pvrmiavs5YW7Lr0YDKd
+	dMCAKFD6ssRAA9CkwkQBp8q701EiBCHfzH+uxFRMOHa3Kump8GaCn0tjd4mk9yBJOog1ppEvRZ4
+	Dk6FnK9Kfq798ydy+gR/3jhCcFt3hsUYw8PO6Aqq12RRVCNpfSIKfp4r8SjPmEW4PxM+mea8Uum
+	JI8fgxMNYuKlEvNKd/yto9tGSDI0ZWI5bw2943HOKDwCzEqGvcFj2/siU7Mm971Oybra6K9SJ04
+	eQ2rcu8UFfGn3yjBhxKEBIqmSehRw/IZ+vaIcOL1HLiMu4GYXUbgkajb5rOsLKJrXPE9O2bmSsv
+	tabPNdzu5bWgQHtL4Mrpmx4jH6HcCLktFzNa4Nq3rzLZlLhl1xLRTRzUOKQxNE4NQAXBI4ODF6y
+	2UdH1SuP3ZqFRt1BNSP4iNRzIuBNQc/0ZHTvdVrtOd9i83JgUdsflNTJq0BVpVVdPUZ93DcUJIi
+	dVG9NVm2OB/NGSQdKwXpVXRE/Y4AfngGuKnm/Db23MVynYTPp9JelqGBYIPM+E+x84E8bsunKUX
+	3USJIMLtZCCj117dsovbp0tdkWBu8KaXQRkDyS1tSBI5pFwNGEC9uBf9ZANZNefhmTf2Jb2q9W/
+	1M6sx2YOlsednskp0i7M=
+X-Received: by 2002:a17:907:ea8:b0:c56:710c:8d3e with SMTP id a640c23a62f3a-c59ea80ec85mr168447766b.30.1797952635663;
+        Tue, 22 Dec 2026 07:17:15 -0800 (PST)
+Received: from localhost (144-178-202-138.static.ef-service.nl. [144.178.202.138])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb4bcsm254190166b.25.2026.12.22.07.17.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 07:17:15 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,91 +91,216 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:15:40 +0100
-Message-Id: <DNRCZELD9B9J.2H8HQVATL3Q1Z@kernel.org>
-Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
-Cc: "Ulf Hansson" <ulfh@kernel.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Georgi Djakov" <djakov@kernel.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Russell
- King" <linux@armlinux.org.uk>, "Greg Kroah-Hartman"
- <gregkh@linuxfoundation.org>, "Johan Hovold" <johan@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>,
- "Frank Li" <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>,
- "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam"
- <festevam@gmail.com>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Sylwester Nawrocki" <s.nawrocki@samsung.com>,
- =?utf-8?q?Artur_=C5=9Awigo=C5=84?= <a.swigon@samsung.com>, "Krzysztof
- Kozlowski" <krzk@kernel.org>, "Peter Griffin" <peter.griffin@linaro.org>,
- "Alim Akhtar" <alim.akhtar@samsung.com>, "Hans de Goede"
- <johannes.goede@oss.qualcomm.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Saravana Kannan" <saravanak@kernel.org>, <linux-pm@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <driver-core@lists.linux.dev>, <linux-arm-msm@vger.kernel.org>,
- <imx@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
- <linux-mediatek@lists.infradead.org>, <linux-samsung-soc@vger.kernel.org>
-To: "Brian Masney" <bmasney@redhat.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com>
- <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
-In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+Date: Tue, 22 Dec 2026 16:17:14 +0100
+Message-Id: <DNRD0LNYYSRC.3A2JH6OFHGVWS@fairphone.com>
+Subject: Re: [PATCH v2 5/8] drm/bridge: Add Pixelworks PX8618 bridge driver
+From: "Luca Weiss" <luca.weiss@fairphone.com>
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>, "Luca Weiss"
+ <luca.weiss@fairphone.com>
+Cc: "Lee Jones" <lee@kernel.org>, "Rob Herring" <robh@kernel.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley"
+ <conor+dt@kernel.org>, "Stephen Boyd" <sboyd@kernel.org>, "Bjorn Andersson"
+ <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Abel
+ Vesa" <abelvesa@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Dmitry Baryshkov" <lumag@kernel.org>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>, "Laurent
+ Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
+ <~postmarketos/upstreaming@lists.sr.ht>, <phone-devel@vger.kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <mfd@lists.linux.dev>,
+ <devicetree@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3-dirty
+References: <20261222-px8618-v2-0-5b8052d07339@fairphone.com>
+ <20261222-px8618-v2-5-5b8052d07339@fairphone.com>
+ <iahijfcpvnsszhovbcptezwluxd6w3eyo4rpmejbfin7oshw6w@4lxl5ksvnehe>
+ <DNRCQ5Q4MMKY.38LNYYTQSFFY@fairphone.com>
+ <pok3spiklgcyp6j7wrenzhzelnnujmtlthmt3pb25hkr2h7kv3@7eabs3mb427q>
+In-Reply-To: <pok3spiklgcyp6j7wrenzhzelnnujmtlthmt3pb25hkr2h7kv3@7eabs3mb427q>
 
-On Mon Dec 7, 2026 at 2:49 AM CET, Brian Masney wrote:
-> +/**
-> + * dev_shared_sync_state - shared sync_state callback for multi-resource=
- devices
-> + * @dev: device whose consumers have all probed
-> + *
-> + * A single device node can be a provider for several kinds of resources=
- at
-> + * once (clocks, interconnects, power domains, ...), but the driver core=
- only
-> + * allows a single sync_state callback per device.  Rather than have eac=
-h
-> + * framework install its own (mutually exclusive) callback, the clk, icc=
- and
-> + * genpd subsystems all install this one shared callback via
-> + * dev_set_drv_sync_state().  Because they install the same function poi=
-nter,
-> + * there is no collision, and every relevant framework gets a chance to =
-run its
-> + * sync_state handling once all consumers of @dev have probed.
-> + */
-> +void dev_shared_sync_state(struct device *dev)
-> +{
-> +#if IS_ENABLED(CONFIG_COMMON_CLK)
-> +	clk_sync_state(dev);
-> +#endif
-> +#if IS_ENABLED(CONFIG_INTERCONNECT)
-> +	icc_sync_state(dev);
-> +#endif
-> +#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
-> +	genpd_sync_state(dev);
-> +#endif
-> +}
-> +EXPORT_SYMBOL_GPL(dev_shared_sync_state);
+On Tue Dec 22, 2026 at 4:12 PM CET, Dmitry Baryshkov wrote:
+> On Tue, Dec 22, 2026 at 04:03:36PM +0100, Luca Weiss wrote:
+>> On Tue Dec 22, 2026 at 3:51 PM CET, Dmitry Baryshkov wrote:
+>> > On Tue, Dec 22, 2026 at 03:32:20PM +0100, Luca Weiss wrote:
+>> >> Add a driver for the Pixelworks PX8618 IC, which sits between the SoC
+>> >> and the display panel. It can support lots of functionality for vario=
+us
+>> >> kinds of 'display enhancements' and can be controlled via a one-wire
+>> >> protocol (via the 'wakeup' GPIO) and via I2C for different
+>> >> functionality.
+>> >>=20
+>> >> The basic version of the driver makes sure the resources are managed =
+and
+>> >> the chip gets enabled and disabled properly when the display panel is
+>> >> turned on and off, to make sure the IC doesn't use power unnecessaril=
+y
+>> >> while the panel is off. The chip gets kept in Analog Bypass (ABYP) mo=
+de
+>> >> without further configuration.
+>> >>=20
+>> >> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+>> >> ---
+>> >>  drivers/gpu/drm/bridge/Kconfig             |   8 +
+>> >>  drivers/gpu/drm/bridge/Makefile            |   1 +
+>> >>  drivers/gpu/drm/bridge/pixelworks-px8618.c | 227 +++++++++++++++++++=
+++++++++++
+>> >>  3 files changed, 236 insertions(+)
+>> >>=20
+>> >> diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/=
+Kconfig
+>> >> index 43f4e0cc9bd2..e970614e523f 100644
+>> >> --- a/drivers/gpu/drm/bridge/Kconfig
+>> >> +++ b/drivers/gpu/drm/bridge/Kconfig
+>> >> @@ -297,6 +297,14 @@ config DRM_PARADE_PS8640
+>> >>  	  The PS8640 is a high-performance and low-power
+>> >>  	  MIPI DSI to eDP converter
+>> >> =20
+>> >> +config DRM_PIXELWORKS_PX8618
+>> >> +	tristate "Pixelworks PX8618 DSI bridge"
+>> >> +	depends on I2C
+>> >> +	depends on OF
+>> >> +	select DRM_KMS_HELPER
+>> >> +	help
+>> >> +	  Pixelworks PX8618 DSI bridge chip driver.
+>> >> +
+>> >>  config DRM_SAMSUNG_DSIM
+>> >>  	tristate "Samsung MIPI DSIM bridge driver"
+>> >>  	depends on COMMON_CLK
+>> >> diff --git a/drivers/gpu/drm/bridge/Makefile b/drivers/gpu/drm/bridge=
+/Makefile
+>> >> index 15cc821d85b7..597c443da235 100644
+>> >> --- a/drivers/gpu/drm/bridge/Makefile
+>> >> +++ b/drivers/gpu/drm/bridge/Makefile
+>> >> @@ -25,6 +25,7 @@ obj-$(CONFIG_DRM_NXP_PTN3460) +=3D nxp-ptn3460.o
+>> >>  obj-$(CONFIG_DRM_OF_DISPLAY_MODE_BRIDGE) +=3D of-display-mode-bridge=
+.o
+>> >>  obj-$(CONFIG_DRM_PARADE_PS8622) +=3D parade-ps8622.o
+>> >>  obj-$(CONFIG_DRM_PARADE_PS8640) +=3D parade-ps8640.o
+>> >> +obj-$(CONFIG_DRM_PIXELWORKS_PX8618) +=3D pixelworks-px8618.o
+>> >>  obj-$(CONFIG_DRM_SAMSUNG_DSIM) +=3D samsung-dsim.o
+>> >>  obj-$(CONFIG_DRM_SIL_SII8620) +=3D sil-sii8620.o
+>> >>  obj-$(CONFIG_DRM_SII902X) +=3D sii902x.o
+>> >> diff --git a/drivers/gpu/drm/bridge/pixelworks-px8618.c b/drivers/gpu=
+/drm/bridge/pixelworks-px8618.c
+>> >> new file mode 100644
+>> >> index 000000000000..eb0ca8941a83
+>> >> --- /dev/null
+>> >> +++ b/drivers/gpu/drm/bridge/pixelworks-px8618.c
+>> >> @@ -0,0 +1,227 @@
+>> >> +// SPDX-License-Identifier: GPL-2.0
+>> >> +/*
+>> >> + * Copyright (c) 2026, Luca Weiss <luca.weiss@fairphone.com>
+>> >> + */
+>> >> +
+>> >> +#include <linux/cleanup.h>
+>> >> +#include <linux/clk.h>
+>> >> +#include <linux/delay.h>
+>> >> +#include <linux/err.h>
+>> >> +#include <linux/gpio/consumer.h>
+>> >> +#include <linux/i2c.h>
+>> >> +#include <linux/iopoll.h>
+>> >> +#include <linux/module.h>
+>> >> +#include <linux/of.h>
+>> >> +#include <linux/regulator/consumer.h>
+>> >> +
+>> >> +#include <drm/drm_atomic_state_helper.h>
+>> >> +#include <drm/drm_bridge.h>
+>> >> +
+>> >> +struct px8618_bridge {
+>> >> +	struct drm_bridge bridge;
+>> >> +	struct device *dev;
+>> >> +	struct gpio_desc *reset_gpio;
+>> >> +	struct gpio_desc *wakeup_gpio; /* For 1-wire GPIO control */
+>> >> +	struct gpio_desc *ready_gpio;
+>> >> +	struct regulator *vdd;
+>> >> +	struct clk *xin_clk;
+>> >> +	bool enabled;
+>> >> +};
+>> >> +
+>> >> +static struct px8618_bridge *bridge_to_px8618_bridge(struct drm_brid=
+ge *bridge)
+>> >> +{
+>> >> +	return container_of(bridge, struct px8618_bridge, bridge);
+>> >> +}
+>> >> +
+>> >> +static int px8618_bridge_attach(struct drm_bridge *bridge,
+>> >> +				struct drm_encoder *encoder,
+>> >> +				enum drm_bridge_attach_flags flags)
+>> >> +{
+>> >> +	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
+>> >> +		return -EINVAL;
+>> >> +
+>> >> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
+>> >> +		of_drm_get_bridge_by_endpoint(bridge->of_node, 1, 0);
+>> >> +	if (IS_ERR(next_bridge))
+>> >> +		return PTR_ERR(next_bridge);
+>> >
+>> > Should it be using bridge->next_bridge for storing the bridge?
+>>=20
+>> I'm really not sure what would be better.
+>> This at least doesn't seem to be a requirement from the DRM core since
+>> this works totally fine.
+>>=20
+>> I also used this initially, but my clanker said the following:
+>>=20
+>> > There is one refcounting subtlety to watch with storing the result in
+>> > px->bridge.next_bridge inside .attach(): drm_bridge only calls
+>> > drm_bridge_put(bridge->next_bridge) once in __drm_bridge_free() when
+>> > px->bridge itself is destroyed, whereas drm_bridge_attach() already
+>> > takes its own reference on the downstream bridge while attached. If
+>> > .attach() runs more than once during the lifetime of px->bridge=E2=80=
+=94for
+>> > instance, if a later MDSS component returns -EPROBE_DEFER during bind
+>> > and unwinds the encoder chain, or across component
+>> > unbind/rebind=E2=80=94assigning px->bridge.next_bridge again overwrite=
+s the
+>> > previous pointer and leaks that reference.
+>
+> That was my second question, why can't it be resolved in probe()? I
+> think current code would leak references to the next bridge.
 
-With this dev_set_drv_sync_state() gains more users, can we please properly
-document the requirements of dev_set_drv_sync_state()?
+On FP5 this does work fine indeed, but on FP4 it got stuck in
+-EPROBE_DEFER. Seems because FP5 also has mdss_dp enabled, some piece of
+code is letting this probe and resolving the cycle.
 
-The function is expected to be called in a context where the caller can
-guarantee that the device remains bound to the driver, such that dev->drive=
-r is
-guaranteed to remain valid.
+Moving this to bridge_attach resolved this deadlock and made it probe on
+both devices.
 
->  struct kobject *virtual_device_parent(void)
->  {
->  	static struct kobject *virtual_dir =3D NULL;
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 429e39f647cf..6303c99763ba 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -1145,6 +1145,8 @@ static inline int dev_set_drv_sync_state(struct dev=
-ice *dev,
->  	return 0;
->  }
-> =20
-> +void dev_shared_sync_state(struct device *dev);
+(In case it's useful, again, clanker output from debugging this, I
+honestly haven't verified this)
 
-NIT: Since this is commonly installed by subsystems through
-dev_set_drv_sync_state(), we could consider a separate helper for this.
+> Why It Deadlocks on FP4 (and Worked on FP5) Here is the cycle
+> occurring during probe:
+>=20
+> * px8618 defers before registering its bridge: px8618_bridge_probe()
+> calls devm_drm_of_get_bridge() for port@1 before calling
+> devm_drm_bridge_add(), so if the panel hasn't probed yet, 5-0026
+> defers with "Failed to acquire drm_bridge" while leaving px->bridge
+> unregistered.
+>=20
+> * hx83112a registers its panel, then attaches to DSI: hx83112a_probe()
+> calls drm_panel_add(&ctx->panel) and immediately calls
+> mipi_dsi_attach() (or devm_mipi_dsi_attach()), which invokes
+> dsi_host_attach() -> dsi_dev_attach() -> component_add().
+>=20
+> * component_add() synchronously triggers MDSS bind on FP4: On FP5
+> (QCM6490), another MDSS sub-component (likely DisplayPort or DPU)
+> hasn't registered yet when the panel attaches, so component_add()
+> returns 0 immediately and leaves the panel registered for px8618's
+> next retry. On FP4 (SM7225), the other MDSS components have likely
+> already probed, making ae94000.dsi the final component;
+> component_add() then synchronously calls
+> try_to_bring_up_aggregate_device() -> msm_drm_bind() ->
+> msm_dsi_manager_ext_bridge_init(), which looks up mdss_dsi0's remote
+> bridge (px8618) and fails with -EPROBE_DEFER because px->bridge still
+> isn't registered.
+>=20
+> * hx83112a unregisters its panel on failure: That -EPROBE_DEFER
+> propagates back out of mipi_dsi_attach() ("Failed to attach to DSI
+> host"), causing hx83112a_probe()'s error path to call
+> drm_panel_remove(&ctx->panel) before returning -EPROBE_DEFER=E2=80=94so t=
+he
+> panel is gone again when px8618 retries
