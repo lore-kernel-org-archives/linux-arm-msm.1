@@ -1,109 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975012;
-	b=wxolHMpVItUnCysSsONDwtPJU3bW57Ub2uOyIWLFDpEW5Mb0IHkTB1fJ9Un1Cs+6wuYl
-	 raicHyP/9bEoUZmhZZR4k1W+dtfTWoRl3z3cFICnh4OLMf/KPYtvwuszZiXH/Wr6jTRsf
-	 v5lTZPm+Z3POTc/QaifWTR7JmR9a80vdTK+k03FOUfXblr32dXvtORHBHPFLcGnL4D3rh
-	 bKth51oqSeJ0jnTP2lhfSl0hGzxYqUQkmXhWusvljE7/Mq6vmeElZvvYl/RjK62THnXVp
-	 R8gxluUbCLFoVsOjQ48WIhxtN903ULrjFYkKo3zxs6DAefq3JCwFejm2IDK1cNoU+Xw==
+	t=1797976002;
+	b=K8FDBl2hRU+3odIYF8a4FImknP+JGrTo8wz21HmquA+KPqrmq7jPFR9UoyHMMbnNamyO
+	 pN4QtnQFtHz8bdRgHy/cxf5xiuxY9qXQ90rdWYBDWrlaNobFLieKae2UWiCM2Jugzdnrs
+	 81rBRRah/j3M7tprC2avVBptmiEOXazoxLlhRYfHS3JFB0bhomvEqiMZ3ghPKDbDPsuMX
+	 P/xuE9mD6X5tc81EycYONboavANvTzFlqt54ICQRPKCWhqrVPBXRML/FuudHpZTuWxAWi
+	 CngaPVz61KtjQSuSmApMUrJ4sBhW3tgy6SX05jws0mvnB07NwtqkfvQFm6zqT06jqtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975012;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+Pr7QCqlirmvfdpI7hyBjPTch9ToVxRDlhzsSYiyfo8=;
-	b=kspwz8E03o4ziR1L8E/24pY8zGVFbunYEWg6gt8juLtBgMyBrKSP7KizTgGq4xTIVnoQ
-	 YOGRRXzK7MJpgPE4G58kF5qH10W4aiEdCAsBZXejn93Jy0xpAxKVufaR6y71Qmbb2SfDL
-	 Q4ujGc7wc7DRbycU2DmiWxsprOlGY3gDSI+BjDPbtw0J8u0qbF9M60YAtR94/y5cfAeXR
-	 LYUZG0eCzdvN+UvfWyrpQjj9WXmuifUk7lK3fs4Y63YBjvpM7GOZIIYqHXTcH9yOZmYo4
-	 wQmrAovH0sjh3CqUogFCoclNDrm08fzavGRlmBv2+n5TTvoKztfSaqvbMeP/xyycosw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976002;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=L1O+YcUKdqBtb96/IZKcc29r04bSKwZbCrDPiez79+I=;
+	b=TzFjj2IzVQ3E7v27JbXOpr9wX8kzIfPAluYoroZMHsuYd/A17PkHAhtcuDqqXeQczVOd
+	 PYMlD675NTagRKLUAVcu+lVshNnbZGUu5oXPeg+fuoP/51izZ0T1P5azJbfsOBH62gftl
+	 ZLCjpNJuBY7ZXKuimyzIzaf4CHQ2ry8p1F3QsGletaRzKrjW1He3A5nq1Qg59y8y3ofA4
+	 J4dzQWAN54A9AoU+Cw01rabLf6DutsLUzidA2eFLFc3hTqBhuv6nhr50i5hKtIZI2u9hv
+	 lbvAWL/30Lo+m7oZZo/Q8X11RFeDz1B55vSMe8yomZS/DcImjNqNqONrwr9lQbZm5+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="F2hyFA/R";
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcORtG59;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56592606A681
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 21:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56592606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB47E606A31A;
+	Tue, 22 Dec 2026 21:46:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=F2hyFA/R
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6d2903075dbso1079336a12.3
-        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 13:30:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797975011; x=1798579811; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+Pr7QCqlirmvfdpI7hyBjPTch9ToVxRDlhzsSYiyfo8=;
-        b=F2hyFA/R64VrGl5yS/dGUz4KxQaSYRIvIo6SKeMLJdDI3/mX4HuLNdRLR8FErsZWea
-         WjwzRceEYFFiCkE6/NhMdQlTRet69zkyuLbDI3YWHfvnGkUD5M5ybIjgjDqyWNtJlmiI
-         LwVSbZrCSaoqmNGlRbZQoclZdmREYTki3GxAKf3KdbRZUe714NOoZcXoAKxO5HucTyZv
-         3dcF6O9SKBJHMQ14kN6DT4BJqAgXa0/M/8Dd2DAFmOH0x/tav8uKVu/QncePHMCLMQ7s
-         CEz7CHP+9bpYDJEXM0/4hzkV08NfWUA7fu0EiiC+eMY4+iUzX1cOX3FNA0+y6o6cJzvP
-         OViw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797975011; x=1798579811;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+Pr7QCqlirmvfdpI7hyBjPTch9ToVxRDlhzsSYiyfo8=;
-        b=qQLI2q7c2+f/xokx5ydBBvEs0FIx7owjXnTgsxzp9t4jBf406GFr2oLNIzIlu/Llr5
-         l92pHFHoRAlQmpuSA8kAyJi0/Im9/0rzgVTCKDP22Uxk86H2MQ+svkKVySCmjlKb62Hj
-         csreNrDl69oe3UeF3DTIwNCwg+/3L4yWuRfDxxPIMktcWeyvuco33zDG/2bHxXZUyup6
-         xh+K6EersGIJUjNgdXEGVU/etviIfxAR6pjGVTsv6ygN5woEP6fDp/qLcTR5xqjRHGuV
-         jt6yMGj5OwbZXQWl0bzsMiVBQLhmDBigakYUT6KR+4fGB8LqJ8o7vupEe0D0Up4Xczss
-         KGNA==
-X-Forwarded-Encrypted: i=1; AL+hErFU5exxtuwWK0KwsMoFgCPxa3eRH9pnDGso3a0+pFuxeKBgBojW7xSb89xHtmRtFsoqiJMwaEVqOMfvwkvT@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyHv8pF38zk4BL8lzgliKFZLpyIAbAm8YcvrJ3HXaz2Ug+YjfL
-	0GXGWR13HqlhVWCrEe5SH/fVZVA+nSOMXCDsWpXKa6iXG/7N17jaN/3//wzf4Xz4Gw==
-X-Gm-Gg: AZFdTZc3GV4HamsimkMjudw3hf6SDs74djS8j9ncOOFpvyDbxiIDptXg12XOHOkZtHd
-	imv1WugXlzifLR57JOfDsqBc2DFG2mNV/A34NhSVXwpngZGoyrRm37X9Om9PHh95oUBjwc8Q/tn
-	aIWgwVeRSHc1RBdQQunI/3zyRj/+wGQbtOP2Cidrm2c2ERw/2amNqgawAR+iZkQBceQcJfuG1Lc
-	gAFsRdc+t5xt2iRbNsPjupz6MCuhfz8QtT5RFXD56CT1M4mwqx2vSALGFY9osBHMhLQeA9VhiDg
-	Y31rJZi1HBI4CBS4QcUwSoSVv7CqVany6eae20hGdwa0nOn4khIUCmPWk/M7JDLBDTQroSI2jWR
-	m30h/6aslg0ite9FBIG3k9ByuVoW9DopokgSsXhHRLv3qRPZY40/RE50EhfJTikpTcUpKGBJwME
-	gdCHuqQ1ynl0NQl4isP2kZwJdvLys5E6dAMQjRMTJV9OiGvq1MyDV88l34CRvblaVLR/ivlE1lM
-	J6uRbkak0dmxKy87k+1Q9c9XtXOw1XRPREB5frcyL+pWBd/IJhYARmH1D5c3VvXN5aPyo998K/j
-	cs3tu74gQ/9Gs/9bNnSmrAGOZ3PfKQhOfpH+OhEJ+DG5zEIlx0GFjm6hSXfWH3x8H99sApaV2Lv
-	0qwfYoGYvUK5zP9GZJHodwu8EDEf9eTaGKSqZ+STvs9cYamwvT0/xijju13d6Tt4m0Hyv0ldq1X
-	BOBCIymNNNVDg+3ffEpqY2BY6JJYL+YPvnbfU2Q+LVSFcDOmSj/VvAFaHnEbsYwo/rVuwk2yiOs
-	7eom1j/K0GRobOoc0oyMOEPUzcFQhCubzy1AFFgFReZWZTn4rxrdgJoBkasFzBmldj2KxWzyL2g
-	7dxDUzJa1gLj8YMkwP7qgoYmKAv+BEpdc1OGqL2xqPMiOYpKwGvc
-X-Received: by 2002:a05:6402:4510:b0:6d0:e82f:de05 with SMTP id 4fb4d7f45d1cf-6d2ff5e4d76mr1932315a12.9.1797975010802;
-        Tue, 22 Dec 2026 13:30:10 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d077ef6f15sm2202864a12.26.2026.12.22.13.30.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:30:09 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Abel Vesa <abelvesa@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RcORtG59
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01491F000D9;
+	Tue, 22 Dec 2026 21:46:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797976002;
+	bh=L1O+YcUKdqBtb96/IZKcc29r04bSKwZbCrDPiez79+I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RcORtG59ZhnkGkt8TB70nlU3hwcetQ+0TyxAz9D7nnS8vHoWKeja80UBvWKHZIyGx
+	 oGkueBoC0i1rO7xqYJJuvUrpijfIZN7MAo+4x4NBSsFquoALcuyxFm+vQasekRZtUL
+	 otVgevvfBISNoC9mqGgmjS5WGeq58vNV68DNfU99GEIqfS4SmU80SxAlcbiIvL8G6P
+	 df3JWDmp2t/AB2z2tIjh8w0lsAx1t289Bp5MaBEpAtJNifxeylH1gpFSxfOu/TClsV
+	 vDmoV5kA8GVSgbgISCUMMtMorFI+FG4p+Z1fYtk8vxA/HP65x9RwgFyBBEZJlpwu0r
+	 0RP4+KPFZyDFg==
+Date: Tue, 22 Dec 2026 21:46:40 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Harshal Dev <harshal.dev@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Robert Marko <robimarko@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] arm64: dts: qcom: ipq8074: Pass the USB3 PHY PIPE clocks to GCC
-Date: Tue, 22 Dec 2026 22:30:01 +0100
-Message-ID: <20261222213001.1600696-4-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222213001.1600696-1-julius@bairaktaris.de>
-References: <20261222213001.1600696-1-julius@bairaktaris.de>
+	Abel Vesa <abelvesa@kernel.org>,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+	Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>,
+	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
+	Basant Kumar <basantk@qti.qualcomm.com>,
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-crypto@vger.kernel.org, op-tee@lists.trustedfirmware.org
+Subject: Re: [PATCH v3 0/3] Add support for a TEE agnostic Inline Crypto
+ Engine service
+Message-ID: <20261222214640.GD1103432@google.com>
+References: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,40 +67,149 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
 
-GCC finds the PIPE clocks of the two USB3 PHYs by their global names.
-Pass them as inputs instead, like those of the PCIe PHYs.
+On Tue, Dec 22, 2026 at 12:07:42PM +0530, Harshal Dev wrote:
+> Qualcomm platforms such as the IQ-9075 EVK now boot with both Qualcomm Trusted
+> Execution Environment (QTEE) and OP-TEE [1]. However, the Qualcomm Inline
+> Crypto Engine (ICE) driver currently only makes SCM calls into QTEE. With the
+> arrival of ICE support on OPTEE [2,3] for Qualcomm platforms, there is a need
+> for TrustZone (TZ) agnostic APIs which re-direct the call to the correct TZ at
+> runtime to request programming of the secure interfaces on the ICE hardware
+> block.
+>     
+> This patch series adds such TZ agnostic APIs to the ICE driver for requesting
+> secure services from either QTEE or OP-TEE depending on whether an SCM driver
+> back-end or a TEE client driver back-end is available at runtime.
+> 
+> The ICE driver is an independent platform driver which polls on the
+> availability of a TEE interface (SCM driver) before checking if the ICE secure
+> service is supported by QTEE by querying qcom_scm_is_available(). The TEE
+> subsystem currently does not provide any equivalent function for querying the
+> availability of a TEE interface, i.e. whether QCOMTEE or OPTEE have probed.
+> Thus, this series also adds support for a tee_find_device() function to the TEE
+> subsystem to enable drivers such as ICE to query the availability of a particular
+> TEE interface. Without the introduction of tee_find_device() the ICE driver
+> would indefinitely defer probe until the OPTEE ICE Pseudo TA becomes available
+> on the TEE bus implying that for OPTEE builds without the ICE PTA enabled, the
+> dependent UFS/SDHC storage driver will fail to come online.
+> 
+> The TEE bus based client driver for ICE introduced in this series has an ABI
+> with OP-TEE that is 1-1 identical with the SCM driver's ICE ABI with QTEE.
+> This is because both TEEs implement logically similar drivers with the exception
+> that OP-TEE currently does not have Hardware Key Manager v2 support and so the
+> inline encryption functionality with OP-TEE is currently limited to Qualcomm
+> platforms with only Hardware Key Manager v1.
+> 
+> Validation:
+> This series has been validated by attempting file system encryption via the
+> fscrypt tool on LeMans IQ-9075 EVK device which boots with OP-TEE and Kodiak
+> Rb3Gen2 device which boots with QTEE.
+> 
+> Merge Strategy:
+> All patches in this series except one touch Qualcomm firmware and soc drivers.
+> Hence, it should go via the QCOM-SoC tree. Request the TEE subsystem maintainers
+> to provide an Acknowledgement for this.
+> 
+> [1] https://ldts.github.io/qcom-buildroot/index.html
+> [2] https://github.com/OP-TEE/optee_os/pull/7906 (In review)
+> [3] https://github.com/OP-TEE/optee_os/pull/8137 (Draft, depends on PR#7906)
+> 
+> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
+> ---
+> Changes in v3:
+> - Removed circular dependency between ICE and ICE_TEE_SERVICE driver by
+>   directly exporting the required functions from ICE_TEE_SERVICE.
+> - Dropped patches 2 and 6 which introduced function pointer registration
+>   to qcom_scm and created circular dependency.
+> - Removed module_platform_driver() from qcom_ice_tee.c to avoid breaking
+>   modular builds.
+> - Fixed qcom_ice_tz_is_available() to use || instead of & which could have
+>   broken ICE on platforms with QTEE.
+> - Moved away from registering "optee" device on the platform bus via a
+>   tee_platform_device_register() API since it wasn't an acceptable
+>   abstraction and wasn't compatible with FF-A ABI.
+> - Introduced tee_find_device() function to the TEE subsystem to query the
+>   availability of a particular TEE back-end device.
+> - Updated qcom_ice_tee_wrapped_key_call() to avoid repeated tee_shm_va()
+>   calls and double clearing of out_buf.
+> - Link to v2: https://lore.kernel.org/r/20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com
+> 
+> Changes in v2:
+> - Merged the furnctionality of the middleware ICE service into the ICE
+>   driver as requested by Eric.
+> - Introduced tee_platform_device_register() to fix the issue of indefinite
+>   probe defer in the ICE driver when ICE PTA is not enabled in OPTEE as
+>   pointed out by Eric.
+> - Fixed type "Psuedo" in ICE TEE back-end commit.
+> - Fixed space based indentation with tab in ICE back-end Kconfig.
+> - Ensure tee_shm_get_va() failure is checked and ERR_PTR() returned.
+> - Validate out_shm size everywhere in qcom_ice_tee.c
+> - Zero the memory holding the key when TEE invoke call fails.
+> - Check failure from qcom_ice_tz_ops_register() during probe.
+> - Cross-check out_size and lt_key_size in qcom_ice_tee_generate_key().
+> - Always return 0 when qcom_ice_tee_probe() is success.
+> - Did not collect tags from Abel since significant rework undertaken.
+> - Link to v1: https://lore.kernel.org/r/20261021-ice-migrate-tee-svc-v1-0-b035be7aab0a@oss.qualcomm.com
+> 
+> ---
+> Harshal Dev (3):
+>       drivers: tee: Add tee_find_device() to check for a TEE dev
+>       firmware: qcom: Add a TEE bus based ICE back-end
+>       soc: qcom: ice: Migrate to the TZ agnostic ICE APIs
+> 
+>  MAINTAINERS                                |   8 +
+>  drivers/firmware/qcom/Kconfig              |  10 +
+>  drivers/firmware/qcom/Makefile             |   1 +
+>  drivers/firmware/qcom/qcom_ice_tee.c       | 396 +++++++++++++++++++++++++++++
+>  drivers/soc/qcom/Kconfig                   |   1 +
+>  drivers/soc/qcom/ice.c                     | 142 +++++++++--
+>  drivers/tee/tee_core.c                     |  18 ++
+>  include/linux/firmware/qcom/qcom_ice_tee.h |  32 +++
+>  include/linux/tee_drv.h                    |  17 ++
+>  9 files changed, 604 insertions(+), 21 deletions(-)
+> ---
+> base-commit: 8f7df005a7564bd7ffa75da9c3085d5b996f1e16
+> change-id: 20261021-ice-migrate-tee-svc-a5cd6959ae36
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
- arch/arm64/boot/dts/qcom/ipq8074.dtsi | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/ipq8074.dtsi b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
-index b1093fbbc15a7..ca8f802aa3130 100644
---- a/arch/arm64/boot/dts/qcom/ipq8074.dtsi
-+++ b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
-@@ -390,13 +390,17 @@ gcc: clock-controller@1800000 {
- 				 <&pcie_qmp0>,
- 				 <&pcie_qmp1>,
- 				 <&cmn_pll IPQ8074_BIAS_PLL_CC_CLK>,
--				 <&cmn_pll IPQ8074_BIAS_PLL_NSS_NOC_CLK>;
-+				 <&cmn_pll IPQ8074_BIAS_PLL_NSS_NOC_CLK>,
-+				 <&ssphy_0>,
-+				 <&ssphy_1>;
- 			clock-names = "xo",
- 				      "sleep_clk",
- 				      "pcie0_pipe",
- 				      "pcie1_pipe",
- 				      "bias_pll_cc",
--				      "bias_pll_nss_noc";
-+				      "bias_pll_nss_noc",
-+				      "usb0_pipe",
-+				      "usb1_pipe";
- 			#clock-cells = <1>;
- 			#power-domain-cells = <1>;
- 			#reset-cells = <1>;
--- 
-2.53.0
+I still don't understand why we need a separate TEE client driver here.
 
+As I suggested on v2, why can't qcom_ice call tee_client_open_context()
+and tee_client_open_session() directly and keep the TEE context and
+session in struct qcom_ice?
+
+The OP-TEE code can live in a separate source file compiled into
+qcom_ice, similar to how drivers/nvmem/stm32-romem.c handles its OP-TEE
+backend.
+
+That avoids adding tee_find_device(), avoids 'select QCOM_ICE_TEE'
+ignoring CONFIG_TEE dependencies, removes the global __ice_tee pointer,
+and eliminates synchronizing probe and removal between two separate
+drivers.
+
+In particular, tee_find_device() does not actually solve the probe
+ordering problem.  OP-TEE calls tee_device_register() before
+optee_enumerate_devices(), so tee_find_device() can succeed before
+qcom_ice_tee has probed. 
+
+Opening the ICE PTA session directly from qcom_ice avoids depending on
+enumeration altogether.
+
+Jens and Sumit, would that direct approach be acceptable from the TEE
+side?
+
+If so, the remaining question is how to distinguish OP-TEE not having
+probed yet from OP-TEE not being present at all, so we neither disable
+ICE prematurely nor defer storage probing forever. 
+
+For DT-based OP-TEE, stm32-romem.c checks for an enabled
+"linaro,optee-tz" DT node and defers only when it is present.
+
+Would checking DT for "linaro,optee-tz" and "qcom,scm" be sufficient for
+the platforms this series targets, or do we also need to handle FF-A
+OP-TEE without a DT node?
+
+- Eric
