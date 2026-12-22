@@ -1,108 +1,108 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797951103;
-	b=yE4StcHqs0//kQp4isuz0TDY7+dHxQwgbEq51b7sQdGjb92CTGDmT9sXkTcFWV7D7C1g
-	 dnMry/1ftcyWBeuRceUg4M0rFN9czftNq4hT7dnQF+IFd7kWS1zVOpUyeFP7peEJyCFY3
-	 oSz8rJEwBK0V8zCzfiveunzGp4O5RhAapgguFTWfubCbUBYwhwcL4Yyi0CwWon+30qieX
-	 K51gler2FCQ4OTZsAYmQDM5KUcLwzfTzGpfiJfd/MotvnnmXr2naXb8UKjBaShxivBniU
-	 da6Awi0w2ga8CnZhP7netzptMfUTCQEF10XLoZ1wIP89lAPHB5zy9qaoULyd9/AYGLQ==
+	t=1797951207;
+	b=pDqZ7JqIVcZZm9qy1awSDAjT9R2o2d7a0xBNKT7aWs4Qb+zGkM9k0F9F1F7oPAYbQqps
+	 1UcMNJVt+LF5V7IdCzzXj5+JlTPAsowkscZAQsvGvVml7paGSuSxqtoHGBBVMt33rkMOG
+	 SHrufnqlo25inPKToqUjHIOEMeofAzf6xJHdE5OHWntikv6sVgF4WIHG4TjqaO/d32PFQ
+	 LLq9nDPN+4FbJ+v2rYzEva2bQp9rmAc72VeRt1roD0xDVetcF6UyWcfly+GOfZLW352kY
+	 Uwnlmas6+v/ObLkcyKbnIO70Cp0DGCo/qLuVlxut0D4ex3MjV3TWDaiIRCmssD+oN1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797951103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797951207;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
 	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4f54Tg8M8EdTUknAnL/K6VLg5WoczKywe1E4rtUG5Vw=;
-	b=D6rigtOOFnzlBOkrxqQOJ8u42XxmBNZJj+9aAJRrSOLpQHs9W6IfZEYNKGE67LMnR9DZ
-	 BspCU3fIeGbxghO2tfGuY5ibrV7TWS83YTjpPbhsxln+tCghGZpBSjxmBJ8INoxOm8TcF
-	 pPYWv9eKmccHOICy/7hExRGpgdLvUz94rUZpyCYET+rb3LdbDM8eNNXIxgJT2dW6Ibg/y
-	 Z1bjNp/LmPqpnx7ayKBG39bOHr94JRurW9AHQpGvWci4W6gwMdkib8yqU5Gc5uOYIMcEd
-	 nTdQ5dCB/SiL6mAW57cl9I2/sacy9DnYNsYiiEpCmLNjZ7leqXVYDqTwaYj29c2gEaA==
+	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=IJ+TNmiYT8YvAdQWZJXADRu8RsAed/jdJLwfG/HL9iE=;
+	b=IIa19Wxni7LfU+oju+H1Nf25yaiSC1SVSeTkF2D9BcNDFlC+L/WiFA07W7zUinCqC9sW
+	 8redU7W/ZkIKvdrFlmneQAC51+stEPC6smaaQx4Y5uWL11TRzJ3JxLF13w+RLo8k//kZ7
+	 dLfhP6molBuI6S5XsqWaafxYeyOruGAzAH7Frps4gA9s4a5Y+h6n6PESgxXor4O6hD3ux
+	 /cBhNGhGSqW21uDuUWvZeeGUSPfVDMhEQ6eDuMRkVOmEdcqrCP+ATa7WPGBDXqjTvhhBc
+	 BasfnflQaoho3B8VkvreUwlgrZn6RdFvyu1VqVIap4eq+s+TidLn79JWVFbo308Lw+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="iV/PtiNt";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FHLMyEzU;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A+4JoxN0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dD946kse;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08B1606A334
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 14:51:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08B1606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A446606A690
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 14:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A446606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iV/PtiNt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FHLMyEzU
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELL3e705305
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 14:51:42 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A+4JoxN0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dD946kse
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELRcw2350562
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 14:53:25 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=4f54Tg8M8EdTUknAnL/K6VLg
-	5WoczKywe1E4rtUG5Vw=; b=iV/PtiNtNghCQao7Fc8Mqql2BCLqh7O+ZUdAnV88
-	WPMccy/Qixw+/kNqEhg6Pqkqjyo4vQkjCpwyUyo7iHJpnZCK4jZivK3BnKOCHnW6
-	CqLLmEMQH/p2Di0KdzTQG2ptIgCtZx3oMQMZq9gdN4WZHaSAdsb9zR/aeqGQvToD
-	OV8usGCf7eihLEPKAmJJHWNJ9Y+mn3QLwpxR1R0WtDkZKtAj6wg6ydkv8uiLQc3o
-	S5Tg0hzIRRQV7ru7WAdK1NIifxFgLk9+wyXRzH8cQW4Xmak/kp+VpnMQWSjqmXBb
-	384jPOBxA+i4MUXQplnzGYNfYUlqICg8pMa8AjbIoArdLQ==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr0drphe-1
+	:references:subject:to; s=qcppdkim1; bh=IJ+TNmiYT8YvAdQWZJXADRu8
+	RsAed/jdJLwfG/HL9iE=; b=A+4JoxN0O9WqPCh5Moupqt6mGRcFchwQXJreyrZW
+	9SOo6DMq9vtY7vXyYrAGbylMyN7RrxWExoC1ZDU6b8G9gesUS7i03MJZ7ZNrPZoW
+	7meC6CpnVQQAMNWCNzVBDgFDg/b8ukgwTeFYs7LaI0ZHr/AUvKnsUZnNjZMAWJ6H
+	JedxHmksdspa41MLTS+/JVKkHscAa0N1WNVk3OcCDY6+js/2C0Y8PbHIly3g6VRd
+	4bJliJUyk5yC7JITWNhx95M0/0QcS/BpRWGG3JmDFcN6FJ3bAQqb/5qoQXBg9yen
+	klfHIdLUfMCzpTVwT4YVvYQvBn19mMyv7BB98+d7qWjL9Q==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbtnk747-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 14:51:42 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9524f0b3854so210933285a.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 06:51:41 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 14:53:25 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-952cd9b0194so166630785a.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 06:53:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797951101; x=1798555901; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797951204; x=1798556004; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4f54Tg8M8EdTUknAnL/K6VLg5WoczKywe1E4rtUG5Vw=;
-        b=FHLMyEzUrTYEuC8Pj+Pc8cC4EO7285M+hMXievziHsvA41MX1+SrG1xSQo0ndp7+Pa
-         lTzXG0X0LrF5hg64nzGiiZuaaRZxwNme8QvuuabUmFPqCdIya4ITa3TmnWevSr96540W
-         kiypdtz+tc/5AHwoSzIj32N4T0dK0S3Tp9z5HRLW5xPfvJL7B8wlVN6JbK8f/AH/U/Kj
-         cruHsO+51Z0r+/B0BM8v3VWaivQky20kJfXQGSa0PD0R2l6HJbAmrrTqBXtSY0vvL47I
-         iKXhG1GWSStvcUyfvHmodhAEbTq5/DH2MPN8PypeyjexAdcL7CcAqGSNnBvpuL43GYMP
-         iIfg==
+        bh=IJ+TNmiYT8YvAdQWZJXADRu8RsAed/jdJLwfG/HL9iE=;
+        b=dD946kseTZ4piXTF5xjzjkyLq06/oNNPzljCgcB5arpd1wGjASMnBPEJ3N3gQjNUam
+         ZNe4gXrEVvumipQIVCrC1081Cv9KNCizOCcUueovlFn5uGjPZJsr0O9W9iGmJGNBwjaw
+         +we3cM+j8DKzPZrsw6dGUwshgWzZE1rRsMCu83hSCNvG3VulgCrQfSnjq95DaEDIcWmF
+         lFTjKJ+tVY4JJj1NFGbTNvkusPbKmr6UZ/UmSk0mCw4p8+PJdElV8kq/yeHoF65uD2UG
+         Tw9XPvECuHgGzV81EF5cMtagQwGNzkSFzvo20JZZIbfDVJmkt9d/FASA6+DD3CEBMvnw
+         z1Qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797951101; x=1798555901;
+        d=1e100.net; s=20260707; t=1797951204; x=1798556004;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4f54Tg8M8EdTUknAnL/K6VLg5WoczKywe1E4rtUG5Vw=;
-        b=Gu+yuonqB6ToDmkLUv1MhgNSViFfgEJQm2cMWKffwXaCBJXv460I5r5Ty74IwE5rrs
-         FkXmSiA5ufnYoapHEtFFyNej5zS8F5g+SHQjmu5PORmyGOORkwqFrZPi8KbsL3HJQQs7
-         cZwZkXzomAasfXhRA3eJ1v/Y+ixMZVOA36E0X4NSVhL2ppvJKfDzZgcuSdrVAUGJifBj
-         7QWNhLuhVV+UpWkPnufZdX75oluESpTqRQHOI57LihYTSPCi3ktawtqZSyg2jHV/EnCt
-         qOsAnR+2iqYT8fzdIbNlaqfqw9gRAgdunxoLjhrPRuR2dZIuH+4q2PQFc4cLfNOGcepQ
-         5rTw==
-X-Forwarded-Encrypted: i=1; AL+hErHQT1SOqw6LaevP8+LSoBjF0wiZiTugpug/00G8MqAehn4Pdvhe7SXSd5rdent26C1nBxziSLl5jZxseooz@vger.kernel.org
-X-Gm-Message-State: AB4q+uHruKJga5JisJ8cI1YIgf7ngofts8U1yOskCJZP1RxwC/Q6M3pK
-	a8SclRbMTOnWhzBwAgDDmf/o8nlNQctNhkAit5bVj2OBgBIqqFRYKxfoqtaDzGj4Xg9GigcpEPv
-	VHEl+uzqunGBefRYktEzstvAi46leSFcCb1MYHknPFMp/ayWpQ8tEkpMg3kvsFlBTdleg
-X-Gm-Gg: AZFdTZfme7pX1jSmu9HdT2dII00ybDpFB4GQc4J5qG+bAvM9GIUIR4AQiXm34rJk9s/
-	o+qrA500ADx1JGVyx3UhoqkovuhH6ioKZx6vW0zvpgKB8ZEXTudl35lleVPhtrl9akCEujRZfW2
-	EKvB6F2Fl6awSe55R0owFw8GWzOvugFD3QWfQ5dZpCVPCKhPAiq3EgX1e4kVM6ESB6upiQ/ktSa
-	sF+KgF2geqLMBxtEaDEZnXInL9zm3p1SNEzVAST8RGN9Q6jvSezbzEkkfWgmqLfAUInHSev5wst
-	007SZ9p5uV6Msj1FcjbOHxPfZ/xYYGKoKjV9+fVIpfqhBhx5Wz5UDdvSm3kl5c71aPfLlQbGkkC
-	7Uu3laLhVQw9aa4GlJBXkZ1JKx6vnpTuBxjkqRmRJX/CuVipwnQQjUJ1/CPorG5W6nCGqK84FBS
-	Bt5ENdpvvIcc7tYG7Ue1QoJJGPgcMXnZtjkzjdMkfJkc07RlLK9qXs3baT8d6ug/5e6Lf1KDOI
-X-Received: by 2002:a05:620a:a7ce:10b0:93c:7040:bf7b with SMTP id af79cd13be357-95627c1ed46mr283486485a.9.1797951101015;
-        Tue, 22 Dec 2026 06:51:41 -0800 (PST)
-X-Received: by 2002:a05:620a:a7ce:10b0:93c:7040:bf7b with SMTP id af79cd13be357-95627c1ed46mr283480485a.9.1797951100440;
-        Tue, 22 Dec 2026 06:51:40 -0800 (PST)
+        bh=IJ+TNmiYT8YvAdQWZJXADRu8RsAed/jdJLwfG/HL9iE=;
+        b=pMFVy0Q0xQuF3hzHanocjXpxwoFD/XE2YpHnSASgD3nKlD3EYUnQnmQMu3cbTRfgDc
+         U8yLY2Tt5vT0oy2NuSJASorE2t86BBA3EnrIdnzdJgyL4AJG8ce/IXvNjh7CATJQthQW
+         dh3/s2CISSBy2zMuxg4piIauQt30qgfvbBHlm71ibZoZi7qk1Dkoo6Zp/I2rSWUV2YiV
+         jaue9oP0z+vqE9yjHZsuTbIOJYZ99bV4ZwH0AvlSsb00djJRPgR0KMjmxtH9QVgkn4ur
+         wsMp5h/ix0dqn2xXixSjfeLUCYNioRFy/xJ0pQwUY7Bh/IpefmFg6wctoGF73vVhZgem
+         junw==
+X-Forwarded-Encrypted: i=1; AL+hErFxGUtO6FX7dTY2goKnXOTORiAaXFnfxVRiKoCW8BuIU1IYah1XqTuH2/s+NzUn0UqmfOGPX5MVJ2q6LYsg@vger.kernel.org
+X-Gm-Message-State: AB4q+uG72KLXC6wZyxHYYaecuGJAASGh3nuan2MR5bUWt5fcx66de02k
+	doo+JkY/yHOBsuXobFv++vUL2lt14v9pvGndNwaa/eJVOEnVlbrPN5zfnkTgppLJwX1nWXMDIzV
+	rm0HLcLPOAm0bErvrerZT+pPE/wlRH3/1QP2F5wJH4SymgVGHmnuxGk8pCWgHvOgxOW0d
+X-Gm-Gg: AZFdTZdFb+4fofKBoWIF0ITa9lznm0x6tzZ5xVp738O7ZxaGKToAgliJSaCXuxVz8Vq
+	rP+mwE8DzAWAKgpcS0b8DmStDwxP2bUTJz18A4nv8bxIPvRHgFAyDjNR8RpXQGHLU2uccdYil57
+	FWZgIV9Yg0sJpHBFkVN/uFE4HBGtU+5Pzo8zZxMxIcu8S5Ooa0l2nJv4G+6jhY95XCztlWEE39B
+	Tym9R7pGgmAcberI4+Q1syrGYBrI3POFFwfMwa+H5/HCyhqS6j3YHuY5bf2H2kfYL7a0d7duEcJ
+	IxIgEnDXc8+1dQCfxrGZ1wt8Xnmu0EyZsW8nKAgT94Ty8QXUF6Zdo3XVQ9RjaWuKVQA0SqytKRd
+	2RaK8yBckgT8n+ffojql6qTwbEf8yUdvfhDkatERqBDH1i6LB76hJwrJqZtFmyJVmI3b+Mny/b6
+	t/ZPsTsY62rQQD0AfiCfMjnMbOT/vhuXIEz/7860w70jLG5pyZl2Hi26aXEStXFlQQ3quZeSVu
+X-Received: by 2002:a05:620a:4506:b0:952:a916:a06f with SMTP id af79cd13be357-9562c00417amr396873185a.22.1797951204326;
+        Tue, 22 Dec 2026 06:53:24 -0800 (PST)
+X-Received: by 2002:a05:620a:4506:b0:952:a916:a06f with SMTP id af79cd13be357-9562c00417amr396867385a.22.1797951203846;
+        Tue, 22 Dec 2026 06:53:23 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e8d66c3sm1992211e87.7.2026.12.22.06.51.38
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c591da08d2sm1241272e87.19.2026.12.22.06.53.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 06:51:39 -0800 (PST)
-Date: Tue, 22 Dec 2026 16:51:37 +0200
+        Tue, 22 Dec 2026 06:53:22 -0800 (PST)
+Date: Tue, 22 Dec 2026 16:53:20 +0200
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 To: Luca Weiss <luca.weiss@fairphone.com>
 Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -125,10 +125,11 @@ Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>,
         linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev,
         devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
         linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 5/8] drm/bridge: Add Pixelworks PX8618 bridge driver
-Message-ID: <iahijfcpvnsszhovbcptezwluxd6w3eyo4rpmejbfin7oshw6w@4lxl5ksvnehe>
+Subject: Re: [PATCH v2 6/8] arm64: dts: qcom: sm7225-fairphone-fp4: Add
+ Pixelworks PX8618 bridge
+Message-ID: <q7y4qzjnmtl5eopwskgzhrlwfvumr2igw3pmcyi3s247eu5qt5@6zwix2rxd5lx>
 References: <20261222-px8618-v2-0-5b8052d07339@fairphone.com>
- <20261222-px8618-v2-5-5b8052d07339@fairphone.com>
+ <20261222-px8618-v2-6-5b8052d07339@fairphone.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -140,147 +141,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222-px8618-v2-5-5b8052d07339@fairphone.com>
-X-Proofpoint-GUID: jHbF5SduNvCZEUpJJvZOqtd_dzTvsIsk
-X-Authority-Analysis: v=2.4 cv=Lq0HWXdc c=1 sm=1 tr=0 ts=6b2a8e7e cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+In-Reply-To: <20261222-px8618-v2-6-5b8052d07339@fairphone.com>
+X-Proofpoint-ORIG-GUID: 7ThB0HQzdYAFjBlkHQZZvwyUFeiK-E6v
+X-Authority-Analysis: v=2.4 cv=UNxIjyfy c=1 sm=1 tr=0 ts=6b2a8ee5 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=6H0WHjuAAAAA:8
- a=CevhCPv49VB_4WOXI44A:9 a=CjuIK1q_8ugA:10 a=NFOGd7dJGGMPyQGDc5-O:22
- a=Soq9LBFxuPC4vsCAQt-j:22
-X-Proofpoint-ORIG-GUID: jHbF5SduNvCZEUpJJvZOqtd_dzTvsIsk
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0MyBTYWx0ZWRfX/NqiEJUBe+3x
- uEq/1WlUOFkLFhukbCEB9NtSYRTKBOJ+ExeYy+kOP8Q0vZeVaG+7kolcRpRDnOopGb37ghsyt1G
- TMuBj7ao5jr3dClPurb8AWokExQaigE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0MyBTYWx0ZWRfX4SEogfFYRyHG
- obvp6J2dMUbooxuY8bVN+4671LBs/HJ9Yk8wZTbOgHuwHhYHtM0z28z8VNxxxgSWB7JHvlC4mvP
- epf9ipvqMaha4PpvciAG2wkayWQIuW9n2yuC84kU0dA+rOTfG+JYH33hs9xS7sPfWXaKn9Qpu4Y
- kJie+d+/5opTXsagvezDjpyk6evToIA3ofti4GQ+IO9swWpd1RjtT3RvenwAcDc8Nl2fGeMiFHd
- GkoOQHFvVEk6BzodsEpAckxEs6Qugd3+petA82BS4MjUuUuwDlCOI6GCf/864AGE0PQwbY+NijT
- +/qK65wl/vhENHkDyt1Ehilm697qOxmNrxSPM3ineE5iG41ko5vln2Ck+dyk3YUCCVY2eQSkqmL
- 8lMsab8CfvxrluXakpj9HC4k8xnU/HzXmIR8S1Q3xL8RvOUHPiLQanOH3i4jn6bkWSB0VFlGIQ9
- FFVDWhMF9lMwEvCn9og==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=6H0WHjuAAAAA:8
+ a=EUspDBNiAAAA:8 a=09Yf6ZCghIuzbm9d4P8A:9 a=CjuIK1q_8ugA:10
+ a=IoWCM6iH3mJn3m4BftBB:22 a=Soq9LBFxuPC4vsCAQt-j:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0MyBTYWx0ZWRfXyT484/A7aMyj
+ 7inal/KOiqouHvH6aoq2JatoTKbDMPeeSmlsN+znfWdhQlgv4/74i3TcjMzAG4hY3giGW7am3GB
+ WUZQ2e3VhDg93D+ZYTpz6ZZmykb/8Hc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0MyBTYWx0ZWRfX4KlMWWDGaEAo
+ XBVk7MLiGKq022AXsI17fRszk+H16YgxPKM7UQd6OZFv4VPsnnCUJXQNYbZxMLXyhghW0p+9KbQ
+ ZyUy4/zttKL0wATgBM4EnxwErNmpasCWs8vJQqzyDS4dRppuQtUqG058/wPTsswJYjHF7GWaa+I
+ Dabgn+O4mZVQ7dalaTPFxGl7rST2SwTJheHF5No1G+zxVssIi66XBC1sNxvry/SBE754oSglETD
+ tve4WIy3QvcfjjHp0zIuFZpj9e1w62YD0ywHxYbWD4MYQJ9/ewrxxptuDaIQcY0//aeW1/Fn7tt
+ e/qQBSTgKQh4JVmGWvk6znF79GP9G8G9/IjMP0hxOokgDgO0ZNy7gNoUyKcOhB2K9H5EfRBdOvi
+ 9XZx9f2ABtDrDkQEH365uQazlOv7rXFKT2wM4TGCe8HjpaLLDN9TUig7hqmelgdr8DeHyZYaahS
+ zlL1jKfG9cygRbPGaew==
+X-Proofpoint-GUID: 7ThB0HQzdYAFjBlkHQZZvwyUFeiK-E6v
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0
- lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220043
+ lowpriorityscore=0 adultscore=0 priorityscore=1501 suspectscore=0
+ impostorscore=0 bulkscore=0 spamscore=0 malwarescore=0 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220043
 
-On Tue, Dec 22, 2026 at 03:32:20PM +0100, Luca Weiss wrote:
-> Add a driver for the Pixelworks PX8618 IC, which sits between the SoC
-> and the display panel. It can support lots of functionality for various
-> kinds of 'display enhancements' and can be controlled via a one-wire
-> protocol (via the 'wakeup' GPIO) and via I2C for different
-> functionality.
-> 
-> The basic version of the driver makes sure the resources are managed and
-> the chip gets enabled and disabled properly when the display panel is
-> turned on and off, to make sure the IC doesn't use power unnecessarily
-> while the panel is off. The chip gets kept in Analog Bypass (ABYP) mode
-> without further configuration.
+On Tue, Dec 22, 2026 at 03:32:21PM +0100, Luca Weiss wrote:
+> Add the required regulator-fixed node, enable the PMK8350 clkdiv clock
+> and hook up the Pixelworks PX8618 bridge, which sits between the SoC
+> and the display panel.
 > 
 > Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
 > ---
->  drivers/gpu/drm/bridge/Kconfig             |   8 +
->  drivers/gpu/drm/bridge/Makefile            |   1 +
->  drivers/gpu/drm/bridge/pixelworks-px8618.c | 227 +++++++++++++++++++++++++++++
->  3 files changed, 236 insertions(+)
+>  arch/arm64/boot/dts/qcom/sm7225-fairphone-fp4.dts | 104 +++++++++++++++++++++-
+>  1 file changed, 101 insertions(+), 3 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
-> index 43f4e0cc9bd2..e970614e523f 100644
-> --- a/drivers/gpu/drm/bridge/Kconfig
-> +++ b/drivers/gpu/drm/bridge/Kconfig
-> @@ -297,6 +297,14 @@ config DRM_PARADE_PS8640
->  	  The PS8640 is a high-performance and low-power
->  	  MIPI DSI to eDP converter
->  
-> +config DRM_PIXELWORKS_PX8618
-> +	tristate "Pixelworks PX8618 DSI bridge"
-> +	depends on I2C
-> +	depends on OF
-> +	select DRM_KMS_HELPER
-> +	help
-> +	  Pixelworks PX8618 DSI bridge chip driver.
-> +
->  config DRM_SAMSUNG_DSIM
->  	tristate "Samsung MIPI DSIM bridge driver"
->  	depends on COMMON_CLK
-> diff --git a/drivers/gpu/drm/bridge/Makefile b/drivers/gpu/drm/bridge/Makefile
-> index 15cc821d85b7..597c443da235 100644
-> --- a/drivers/gpu/drm/bridge/Makefile
-> +++ b/drivers/gpu/drm/bridge/Makefile
-> @@ -25,6 +25,7 @@ obj-$(CONFIG_DRM_NXP_PTN3460) += nxp-ptn3460.o
->  obj-$(CONFIG_DRM_OF_DISPLAY_MODE_BRIDGE) += of-display-mode-bridge.o
->  obj-$(CONFIG_DRM_PARADE_PS8622) += parade-ps8622.o
->  obj-$(CONFIG_DRM_PARADE_PS8640) += parade-ps8640.o
-> +obj-$(CONFIG_DRM_PIXELWORKS_PX8618) += pixelworks-px8618.o
->  obj-$(CONFIG_DRM_SAMSUNG_DSIM) += samsung-dsim.o
->  obj-$(CONFIG_DRM_SIL_SII8620) += sil-sii8620.o
->  obj-$(CONFIG_DRM_SII902X) += sii902x.o
-> diff --git a/drivers/gpu/drm/bridge/pixelworks-px8618.c b/drivers/gpu/drm/bridge/pixelworks-px8618.c
-> new file mode 100644
-> index 000000000000..eb0ca8941a83
-> --- /dev/null
-> +++ b/drivers/gpu/drm/bridge/pixelworks-px8618.c
-> @@ -0,0 +1,227 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Copyright (c) 2026, Luca Weiss <luca.weiss@fairphone.com>
-> + */
-> +
-> +#include <linux/cleanup.h>
-> +#include <linux/clk.h>
-> +#include <linux/delay.h>
-> +#include <linux/err.h>
-> +#include <linux/gpio/consumer.h>
-> +#include <linux/i2c.h>
-> +#include <linux/iopoll.h>
-> +#include <linux/module.h>
-> +#include <linux/of.h>
-> +#include <linux/regulator/consumer.h>
-> +
-> +#include <drm/drm_atomic_state_helper.h>
-> +#include <drm/drm_bridge.h>
-> +
-> +struct px8618_bridge {
-> +	struct drm_bridge bridge;
-> +	struct device *dev;
-> +	struct gpio_desc *reset_gpio;
-> +	struct gpio_desc *wakeup_gpio; /* For 1-wire GPIO control */
-> +	struct gpio_desc *ready_gpio;
-> +	struct regulator *vdd;
-> +	struct clk *xin_clk;
-> +	bool enabled;
-> +};
-> +
-> +static struct px8618_bridge *bridge_to_px8618_bridge(struct drm_bridge *bridge)
-> +{
-> +	return container_of(bridge, struct px8618_bridge, bridge);
-> +}
-> +
-> +static int px8618_bridge_attach(struct drm_bridge *bridge,
-> +				struct drm_encoder *encoder,
-> +				enum drm_bridge_attach_flags flags)
-> +{
-> +	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR))
-> +		return -EINVAL;
-> +
-> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =
-> +		of_drm_get_bridge_by_endpoint(bridge->of_node, 1, 0);
-> +	if (IS_ERR(next_bridge))
-> +		return PTR_ERR(next_bridge);
 
-Should it be using bridge->next_bridge for storing the bridge?
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-> +
-> +	return drm_bridge_attach(encoder, next_bridge, bridge,
-> +				 DRM_BRIDGE_ATTACH_NO_CONNECTOR);
-> +}
-> +
-> 
 
 -- 
 With best wishes
