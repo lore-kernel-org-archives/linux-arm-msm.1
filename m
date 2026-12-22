@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928828;
-	b=4/kJBooTmDHtwSKBwGkptOJ/AFZZqeslor7JeauhffA+txx/s5rTfonyr9yhgJaCUPB0
-	 bC3KyEyw3jTICyVsnw7kbVP8hVtKK+IJJw90Fqe/Yn3n+nqIa0bvk0XXdoZUuiTOP/c7h
-	 LXTJ+qLNxfJKglW8DPBpGT0ZQR5fMW6CsN0OQV1nZsApGBmP3oyk0Ak9GMVGYXDYaePL6
-	 gfAgsaKdUxXeMNvFSCNz1YSGo33EjqQ3Uv6tUrj8iCi3FmjhnjMBa+PrQbjyJ1dPZpuo/
-	 vlBOkoeZVkJxTwKsC+8o1Xn5Nn6ehZqjLyi5YIz42piFz6I/hmnIBff16vdl5ireNPA==
+	t=1797928945;
+	b=A9afAowFOgqkAGUz6uHQlLAhKqlLeks0UYqegJJPcd6G6901UQJoAw+oabLiQGSxmViA
+	 8oy3PXoj2uRfGwrfOSGg9VO0gyML07Ae9ycuJeLaJJlyKvbJmwv5uu/btplHqtek9M7Z9
+	 mYTJR8isNy7vo7egVxXAb72L9OIBbUwKpOEHtE2W5sMAVbSfUUU/9wYoW7/lNXXI6NxIt
+	 5ipeOkTDRQ59paz40R4jAREQkYGvDIAsHcrFyRDavI3JJc4Z6weKWV+msF1vgI9mpqNJh
+	 tQXF3CEE8gA+O0OOahYDG/DrbFQRcilUsAEXuaFsE51aCEY5uOESLwhW+nTRU9C1cNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928828;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yEwaoiV/5jS81HwAe2BZB0zSA2QL7guMs3NwsPgTSBQ=;
-	b=iFUX0z4ZTK3LOSqe6t1AjzKuUAPVOGjDcCxxcT+JkzJsoPRMyoy13UZS7Gyj7x2Pj/T6
-	 LbaDHpGrbQFk/rZK6g94jqFCHL00bes7iLnApJgkboi+sJpMYGVlD8GPLiz5HDTD7MgOd
-	 kiScExIw6C7E08RG08EP3cPJcnQU8mQygpN/jR3obtRzG016201zNQafg1VxpZVBi53bK
-	 Wk3bFlNsH0nolBruqurFlvHSeBjXuRPTKpKsc4Hj0QLS6NpdYaW5/WZSfZIz9Dtinz3vG
-	 3nA/XVCxfQSko6K14bDS+t7GxG2QCZYUiBp5R/1jFfT27HxGpT+YbfESGXtAwGnkG0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928945;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sdd19ItPiSEO0h3Jn3sAa3mxSA8uXUKImQ+vUf/T9vg=;
+	b=XBp28skjSWIB7c91fhE29Vr8o39gg3E8ZWLNiaGStMJmprMJXaBqq5bd1ANODqQ9n4/e
+	 f+IstUz5IBeodLB2ynlOBI5Po8sBPYnyirK2I5rlWuLZLVlPxOtmyaaGZgFkbcH4/4cP6
+	 xQ9V9ul+ZSJuhf46EaasEKNgQjpru+4vl6TNtIjBcu3kK5v+tdKxnjvHLb651Sn+hi5TA
+	 d/nL+N/mZJJesP5vvgnXeOhU+y2AFVUTGX1gZCeAPGzEryiNKx09Me8ZJ75kF6cgCU5IU
+	 uHIRDJrYX7LW0zWM9AUOj2Ba+L0bfvOH654mg0LXZoaMTAD9cMuAx4CLBJ5diUGOWYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=RiMXDhji;
-	arc=none smtp.remote-ip=115.124.28.51
-Received: from out28-51.mail.aliyun.com (out28-51.mail.aliyun.com [115.124.28.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pni392b1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78266606A31A;
-	Tue, 22 Dec 2026 08:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78266606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0428606A31A
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 08:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=RiMXDhji
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797928825; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=yEwaoiV/5jS81HwAe2BZB0zSA2QL7guMs3NwsPgTSBQ=;
-	b=RiMXDhjijCIXKO9N09Nsqra7qM8pvsEo0ZIJGdk5c3ZBh6IHWOWzzKBL+Fw4JmS75GNDmRLtZoKnunSUnss4torDEeL49PDhazNSKqHVr+0eBDt8VLcZQ08wKD6tRj3AP1O8kvZaJAATPKRI6Jt+6PjQyKpKzOVOcnEArNEqF2U=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.09381456|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0161069-0.000441041-0.983452;FP=12849564781162194742|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kTW5x.x_1797928823;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTW5x.x_1797928823 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 16:40:24 +0800
-From: Liu Weibin <liuwb@xiaopeng.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Val Packett <val@packett.cool>,
-	linux-arm-msm@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] phy: qcom-edp: bound the DP voltage and pre-emphasis levels
-Date: Tue, 22 Dec 2026 16:40:22 +0800
-Message-ID: <20261222084023.896845-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pni392b1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A4C01F000D9;
+	Tue, 22 Dec 2026 08:42:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797928945;
+	bh=sdd19ItPiSEO0h3Jn3sAa3mxSA8uXUKImQ+vUf/T9vg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Pni392b11m/HVsBHgCAqvNaP9c9PxPJf/BqP7DJPHsOnpULIaAIL9nNS4ptSLjeUL
+	 GC/5P1Qj2SiKSRAt7adV+3aOgXT+Prmkxs42mcN5oEHDH0xENeJ0TfkJWTiJC7o1SI
+	 sDyrKak9yVpQVL+TbvV/UeEa0iK13UI7gguAWVl7rwrITAa1I41b1RBGUSqWW7v6XV
+	 xiOliBIdU9N86VBq2ei2Rjs+j2vZthAH0wexijO+pxXZlI75v+R4X/q/koTJZS8+f5
+	 NvF9r/Z5Lcg0T2+NP5JW8/FJDHOnYmwpjWFj5XeaV1p82i2vRW37Go+EpT2cp79rvd
+	 9D8qYoG8xP+Fg==
+Message-ID: <sashiko-outbox-284012@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] cpufreq: qcom-hw: Fix reported frequency when not
+ throttled
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Rapaille" <alexandre@rapaille.org>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261222-cpufreq-lmh-limit-v1-1-d9702a795417@rapaille.org>
+References: <20261222-cpufreq-lmh-limit-v1-1-d9702a795417@rapaille.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,49 +60,74 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 08:42:24 +0000
 
-qcom_edp_set_voltages() indexes 4x4 lookup tables with the maximum per-
-lane voltage and pre-emphasis levels from dp_opts, and walks
-dp_opts->lanes entries of the four-element voltage[] and pre[] arrays.
-Out-of-range lanes or levels cause out-of-bounds reads.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] cpufreq: qcom-hw: missing release-acquire ordering for
+  data->policy
+--
 
-Bound dp_opts->lanes and both levels before use.
+commit 96ff0411fb2c96ce2ffad8305209e95459c40806
+Author: Alexandre Rapaille <alexandre@rapaille.org>
 
-No hardware testing was possible; verified with a userspace replica of
-the affected code path in QEMU.
+cpufreq: qcom-hw: Fix reported frequency when not throttled
 
-Fixes: 2300d1cb24b3 ("phy: qcom: edp: Introduce support for DisplayPort")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/phy/qualcomm/phy-qcom-edp.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+This commit clamps the frequency reported by __qcom_cpufreq_hw_get() on OSM
+platforms to the lower of the LMh limit and the requested LUT frequency, and
+moves the data->policy assignment in qcom_cpufreq_hw_cpu_init() after
+qcom_cpufreq_hw_read_lut() populates policy->freq_table.
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
-index 5e773843d6e6..f8f7ac854416 100644
---- a/drivers/phy/qualcomm/phy-qcom-edp.c
-+++ b/drivers/phy/qualcomm/phy-qcom-edp.c
-@@ -363,11 +363,18 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
- 	else
- 		cfg = edp->cfg->dp_swing_pre_emph_cfg;
- 
-+	if (dp_opts->lanes > ARRAY_SIZE(dp_opts->voltage))
-+		return -EINVAL;
-+
- 	for (i = 0; i < dp_opts->lanes; i++) {
- 		v_level = max(v_level, dp_opts->voltage[i]);
- 		p_level = max(p_level, dp_opts->pre[i]);
- 	}
- 
-+	if (v_level >= ARRAY_SIZE(*cfg->swing_hbr_rbr) ||
-+	    p_level >= ARRAY_SIZE(*cfg->pre_emphasis_hbr_rbr))
-+		return -EINVAL;
-+
- 	if (dp_opts->link_rate <= 2700) {
- 		swing = (*cfg->swing_hbr_rbr)[v_level][p_level];
- 		emph = (*cfg->pre_emphasis_hbr_rbr)[v_level][p_level];
--- 
-2.50.1
+> diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpu=
+freq-hw.c
+> index 2f731ec31774d..d2aead3e1a400 100644
+> --- a/drivers/cpufreq/qcom-cpufreq-hw.c
+> +++ b/drivers/cpufreq/qcom-cpufreq-hw.c
 
+[ ... ]
+
+> @@ -572,7 +579,6 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_po=
+licy *policy)
+> =20
+>  	policy->driver_data =3D data;
+>  	policy->dvfs_possible_from_any_cpu =3D true;
+> -	data->policy =3D policy;
+> =20
+>  	ret =3D qcom_cpufreq_hw_read_lut(cpu_dev, policy);
+>  	if (ret) {
+> @@ -580,6 +586,9 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_po=
+licy *policy)
+>  		return ret;
+>  	}
+> =20
+> +	/* The CPU clock reads freq_table through this */
+> +	data->policy =3D policy;
+
+[Severity: Medium]
+Does publishing data->policy here need smp_store_release() paired with
+smp_load_acquire() in qcom_cpufreq_hw_recalc_rate()?
+
+qcom_cpufreq_hw_driver_probe() registers data->cpu_clk and exposes the clock
+provider before cpufreq_register_driver() runs qcom_cpufreq_hw_cpu_init().
+A concurrent clk_get_rate() can therefore run qcom_cpufreq_hw_recalc_rate()
+with no lock shared with init:
+
+CPU0                                CPU1
+qcom_cpufreq_hw_cpu_init()
+  qcom_cpufreq_hw_read_lut()
+    policy->freq_table =3D table;
+  data->policy =3D policy;            qcom_cpufreq_hw_recalc_rate()
+                                      __qcom_cpufreq_hw_get(data->policy)
+                                        qcom_cpufreq_get_freq(policy)
+                                          policy->freq_table[index]
+                                            <-- NULL deref or stale entry
+
+On weakly ordered ARM64 hardware, CPU1 can observe the non-NULL data->policy
+before the stores to policy->driver_data, policy->freq_table, and its
+entries become visible.  With __qcom_cpufreq_hw_get() now calling
+qcom_cpufreq_get_freq() on OSM platforms, that can cause a NULL pointer
+dereference on policy->freq_table or return an uninitialized entry.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-cpufreq-lm=
+h-limit-v1-1-d9702a795417@rapaille.org?part=3D1
