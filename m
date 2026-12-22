@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797918165;
-	b=DrqAN1R9QofUUkXJpMSsrKdUC2T7q7FQONjy5fqKfBw7qsYJF/94+XFSBJ4d4N9soc6D
-	 WDJND1kFQ9sZ9o6C4V3tilFR9JFl/RgX05309wzRHJh9hNMDSeIH/+IryIz+OIRx6AAcR
-	 v+K+VafLWE0jGGQHIL2cRlNJij+ozSG7Rrxc5TU1Rf+DTqVZkExZP85mS25VXpkmiIuAx
-	 ZDB+5VOHmLHCke1CRErxyXxoFsWOgfPrj0uF2eGz6jNcNRHWNgLA3KMia5rEOo0kJZQKt
-	 dovYpVr0pQRzKnQTvGeFJGYhkAcqBrzhBVVlaxB8qwn2a7CtEab1SYhof/AFoC4VK3w==
+	t=1797918205;
+	b=Xadlhgkr/aXTPXR2LkXkS+C6D1HRDvykOAHXkK0lfcSu2wOKbfoLbhPa4xl0tcNIrNTd
+	 SatVBE3xhO4XpazisXfJUKtcZ7Es6+C0PXBdqaDcLwqOmY6LGAqjt3ntvEYsqfq/P07bC
+	 Lz9O/gQNkoLOuDaBMD6mLIaombowMvTlu8VaPy7+oFmDCh5xCzVeKl94zGeHJ10VigjHW
+	 A4GDOS9+mYqvLwUYfwE59G1QMTavOHT6iJLK++jpUIchTPZBFjugZz/W5SjW29egm4R1h
+	 kzSic4vCfZ6ubyD7fQm7okzJe9Uc3Z7KXQ1a7LRKXn4NKIF1hWWCFojJUcyReC5utag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797918165;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=v2oG5AqJAnEbuXr8kdXYL9t2tiNmZqT2j6ZiivSifwM=;
-	b=Cm3kUGxKWe8B5q8qn8uBaKtllUm21trWTiLyh+XtFr+F87c4J4fKegoZI+H17iq1O8RR
-	 /tqumqtrrG6raxdWbOhgibBSTC6Zn3ibb3S8fKmFUSPOZ6cHtdrtQSYlVW4nR0GePEmbb
-	 7lVlvfUee9E/jwe6dfgzGi/QBeZ2XPFHC/WuO9mx7fo8aFOBwYpNdHSOCOipSlThrkFnp
-	 Y6xrl3SbQChaY8FiIw2qI+Rg72K2UcNqL0yQsa97hGo5AvAKUT/pxRzV+5HpzG6TLOaf5
-	 V3lwRsdEtAo41nih79uujw3mkVSgRHRukRaYLsSiMJDqw00O58kGo2qU3qna9iR5C4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797918205;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=HoxgNqP3f0zzeMu/ByEsfVxRVA1PcBw1qOrROUCZj7s=;
+	b=0rcjeu3/2PBryiBPS4qKCZWuw4FoFg19AwU2ajDIXnT4F0qsZnW6DeKWnXUyPFGg4tPg
+	 s5oZV28ArWg/8CXpyI+xstMXsNv38CQnvkHxqeC2IEP6MZfhKbI30neeAMpX2rkJyZj1P
+	 8yuqMuxVS2VauteUjuiWKleeV55rtICny6pvz+Uhp4WpUfnOvgHRdl8RjsClIVErmKPX8
+	 t8RvjaUJozAPhIeRjX9bovRsAjjzkWgaF7U1PNAGxjLJgo6uiflRyhOOTg8IhN1tYt11q
+	 PRNlcpZPH9dgH+UanXcB3l1EwoeBzRC+BBODIBx3HGcKayrfjiqc5TgEApVSqh/odVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwYVf5bT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F18606A31A;
-	Tue, 22 Dec 2026 05:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F18606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip3t1797918129t8403bb37
-X-QQ-Originating-IP: NCqw0UyxXnxwdPEo09EUzmX8ktSi9oORSJRsAsS7Ysk=
-Received: from [192.168.30.32] ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 22 Dec 2026 13:42:07 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 15352304454108161371
-EX-QQ-RecipientCnt: 17
-From: Xilin Wu <sophon@radxa.com>
-Date: Tue, 22 Dec 2026 13:41:49 +0800
-Subject: [PATCH v2 3/3] arm64: dts: qcom: milos: Add the USB3/DP combo PHY
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB1A606A31A;
+	Tue, 22 Dec 2026 05:43:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwYVf5bT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2A7D1F000D9;
+	Tue, 22 Dec 2026 05:43:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797918204;
+	bh=HoxgNqP3f0zzeMu/ByEsfVxRVA1PcBw1qOrROUCZj7s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lwYVf5bTVD2UWW2ZXelT7sScxh0vcwzbl7xEAOX6npj4sxWJSljTJgKOKHTobasnz
+	 aVtbLtFq7lOSgZJV5Who7AggQ3FjbvigfLo1TKbfCmT1Gn7+Kw31N0SY3jXm3YcylO
+	 qBtMYHMxT0m3MSkv+/WZZdBnLlbv3Nyy/6GONqF/cS1XPV1sE2Xa2I42L8euiJsJIV
+	 ikHvYk90wpAaCCYjPFbpehwN4UWsLG9kU17bLFbv1WJNu73f/gEyOpeoJp4jXGv68I
+	 nTF8XxBxacP4thasJjB4m+4I+SVeWXpjL7NMUPMAFTOsIqJHBgOkqsWlDSzvUePGgq
+	 m2otZul8b2k8Q==
+Date: Tue, 22 Dec 2026 11:13:15 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
+	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+	Stanley Jhu <stanleyjhu@google.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v3] scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document
+ the Camano UFS Controller
+Message-ID: <ayoN46mtoMeIExx7@debian>
+References: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -53,211 +63,23 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-milos-combo-phy-v2-3-b9c41cd57e46@radxa.com>
-References: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
-In-Reply-To: <20261222-milos-combo-phy-v2-0-b9c41cd57e46@radxa.com>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, Luca Weiss <luca.weiss@fairphone.com>, 
- dragon@radxa.com, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Xilin Wu <sophon@radxa.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4816; i=sophon@radxa.com;
- h=from:subject:message-id; bh=v+aasuSsW/ikj4TfHgB25m28Tz+/nUnSfolcYQTxgBg=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlavMvcyl9YXWDZY5PcwP6+zPWPf9z8PftYlkw8rNdo0
- aA1/+2tjlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABMJ4GdkePV3z/ol7Yqpc4UP
- zK7MOSq0VWx+7f85J+8sL5m1PeC1jAIjw4Hd8kWKj3Y/eqfm/nlb+/+Vq5WUlI7uPmYs9Ezyx6Z
- ab3YA
-X-Developer-Key: i=sophon@radxa.com; a=openpgp;
- fpr=205F009D07796DD6E516752E32C31567AD9E324E
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MYcyYH/A/+tCnB1+iHAR2bgbVdGQ0Irm4JEPTNeBPwQxMKNTHv0qlc5h
-	L53ILrBnXuJZByhPWeIi/KcL/jHa0hDgJh1AIm4/S0Pc0K4d9Zupr2v7fo+pqUa39MYBcmZ
-	LvhP2dT7550n8qeGGEeCRsTe+XBqFNqQHfObCQVR79cYStbqZc1V9t6/ZYP/VFub34mXyxA
-	jo6mCucCK0LQtTiTkzS9ufoSUmq3XzJnJiwSe4IEimqcVdwPGJRIHyID+WFk+fFXRVLIxJ3
-	VKOk14c1QDDdDYVnliuZi1GfAD6zRtshVDlwak+yFk7IvnJ0Jr37FNGRC0NKivXMeSWpINY
-	7DZJ00VYNRA8ga+zNv1QpDgWDtshlrh8OFu9SIH0L7uABxDPLSoV9lhf9mSRnLz7mZKyVIe
-	pWKetQryWMxWPM8hiYhLNDPZ58TiVzTdu1uD/VSixSGTGW8J1EgNdqy9vRXDLpkKWIew6N4
-	26L0AjXLGgZ9hBP7PawBZ6B9sZyM6C4CYAbjzHFvc3pqLlgrYzRZDiEJr30EbMp6bD4IegH
-	N6M+53QUZZT0qlAldVvbr1R0xzAVSxx4H0oNAlLabVSQ9XJUEq4zwsXDWFWOMijnNy9qf1d
-	f33UARLbudFjwaFx1s7eXDpM7/jZQeMlm5ZIrgwb4/liUUoq5G3tJNAQ95xp8BJRJhV12B0
-	/7/tsQJBqy9/4zynwKpYMyMc4FQGjorwFLcCDNzLtjjPirb9nNlHgndJMDpPMnEGkuosSRM
-	15D8f5i+ccSu9SwZ8N9SV/mXuZ40w8Db2LkMXUnks/QMikCkRF9mT6xw/3HF/DDC52nxFw0
-	+aFnB5+JEMbxZos6LGdH9Ys4DpLahjntQ7uHSsk8OyJ7mB3Gp/BpzwV6OFRHcFrZ5Gigp+d
-	MSSRt5TzZpo6Bmdla2AhPV6UduHRJiUEiJ/o7iTtn2P57JapoiojcKScq6FfEfJ6tExL2NS
-	pvHeiEiSyFLlthMIzonTMRQfrWCWgOgLgOneVhPh+0jznFbXvRpQmiOXMGooYuz5XftWqvN
-	O6xtL7JZ7h0suIEVHimMSJ/Mj7RYtt/TSoB6EtDg==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
 
-Describe the QMP USB3/DP combo PHY on Milos, including its clocks, resets
-and power domain. Connect its PIPE clock output to GCC and provide graph
-endpoints for the connector, USB and DisplayPort controllers.
+On Fri, Dec 18, 2026 at 07:34:21AM +0000, Aditya Choudhury wrote:
+> Document the UFS Controller on the Camano SoC. It is compatible with the
+> one on Milos: it has the same clocks, resets and interconnects, and like
+> on Milos the UFS PHY loses its state over system suspend, so the
+> controller and device have to be powered down. Use the Milos compatible
+> as fallback.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 
-Add the USB3 PHY to the USB controller and connect their SuperSpeed graph
-endpoints. Leave the combo PHY disabled for boards to provide supplies and
-external port routing.
+Acked-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Override the PHY list on the Fairphone 6 and Nothing Phone (3a) to retain
-their USB2-only configuration without depending on the disabled combo PHY.
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
----
- arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts   |  2 +
- .../boot/dts/qcom/milos-nothing-asteroids.dts      |  2 +
- arch/arm64/boot/dts/qcom/milos.dtsi                | 73 +++++++++++++++++++++-
- 3 files changed, 74 insertions(+), 3 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-index 0799645a4380..fe699bbe68e7 100644
---- a/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-+++ b/arch/arm64/boot/dts/qcom/milos-fairphone-fp6.dts
-@@ -1148,6 +1148,8 @@ &usb_1 {
- 	dr_mode = "otg";
- 
- 	/* USB 2.0 only, HW does not support USB 3.x */
-+	phys = <&usb_1_hsphy>;
-+	phy-names = "usb2-phy";
- 	qcom,select-utmi-as-pipe-clk;
- 
- 	status = "okay";
-diff --git a/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts b/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
-index 1ffd0aedfa0a..7e13c7143ca4 100644
---- a/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
-+++ b/arch/arm64/boot/dts/qcom/milos-nothing-asteroids.dts
-@@ -1210,6 +1210,8 @@ &ufs_mem_phy {
- 
- &usb_1 {
- 	/* USB 2.0 only, HW does not support USB 3.x */
-+	phys = <&usb_1_hsphy>;
-+	phy-names = "usb2-phy";
- 	qcom,select-utmi-as-pipe-clk;
- 
- 	status = "okay";
-diff --git a/arch/arm64/boot/dts/qcom/milos.dtsi b/arch/arm64/boot/dts/qcom/milos.dtsi
-index 216254b51903..05913a38de14 100644
---- a/arch/arm64/boot/dts/qcom/milos.dtsi
-+++ b/arch/arm64/boot/dts/qcom/milos.dtsi
-@@ -20,6 +20,7 @@
- #include <dt-bindings/interconnect/qcom,osm-l3.h>
- #include <dt-bindings/interrupt-controller/arm-gic.h>
- #include <dt-bindings/mailbox/qcom-ipcc.h>
-+#include <dt-bindings/phy/phy-qcom-qmp.h>
- #include <dt-bindings/power/qcom,rpmhpd.h>
- #include <dt-bindings/soc/qcom,gpr.h>
- #include <dt-bindings/soc/qcom,rpmh-rsc.h>
-@@ -1136,7 +1137,7 @@ gcc: clock-controller@100000 {
- 				 <&ufs_mem_phy 0>,
- 				 <&ufs_mem_phy 1>,
- 				 <&ufs_mem_phy 2>,
--				 <0>; /* usb3_phy_wrapper_gcc_usb30_pipe_clk */
-+				 <&usb_dp_qmpphy QMP_USB43DP_USB3_PIPE_CLK>;
- 
- 			power-domains = <&rpmhpd RPMHPD_CX>;
- 
-@@ -2319,6 +2320,62 @@ usb_1_hsphy: phy@88e3000 {
- 			status = "disabled";
- 		};
- 
-+		usb_dp_qmpphy: phy@88e8000 {
-+			compatible = "qcom,milos-qmp-usb3-dp-phy";
-+			reg = <0x0 0x088e8000 0x0 0x3000>;
-+
-+			clocks = <&gcc GCC_USB3_PRIM_PHY_AUX_CLK>,
-+				 <&rpmhcc RPMH_CXO_CLK>,
-+				 <&gcc GCC_USB3_PRIM_PHY_COM_AUX_CLK>,
-+				 <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
-+			clock-names = "aux",
-+				      "ref",
-+				      "com_aux",
-+				      "usb3_pipe";
-+
-+			power-domains = <&gcc USB3_PHY_GDSC>;
-+
-+			resets = <&gcc GCC_USB3_PHY_PRIM_BCR>,
-+				 <&gcc GCC_USB3_DP_PHY_PRIM_BCR>;
-+			reset-names = "phy",
-+				      "common";
-+
-+			#clock-cells = <1>;
-+			#phy-cells = <1>;
-+
-+			mode-switch;
-+			orientation-switch;
-+
-+			status = "disabled";
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					usb_dp_qmpphy_out: endpoint {
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					usb_dp_qmpphy_usb_ss_in: endpoint {
-+						remote-endpoint = <&usb_1_dwc3_ss>;
-+					};
-+				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					usb_dp_qmpphy_dp_in: endpoint {
-+					};
-+				};
-+			};
-+		};
-+
- 		remoteproc_wpss: remoteproc@8a00000 {
- 			compatible = "qcom,milos-wpss-pas";
- 			reg = <0x0 0x08a00000 0x0 0x10000>;
-@@ -2409,8 +2466,10 @@ &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
- 					 &cnoc_cfg SLAVE_USB3_0 QCOM_ICC_TAG_ACTIVE_ONLY>;
- 			interconnect-names = "usb-ddr", "apps-usb";
- 
--			phys = <&usb_1_hsphy>;
--			phy-names = "usb2-phy";
-+			phys = <&usb_1_hsphy>,
-+			       <&usb_dp_qmpphy QMP_USB43DP_USB3_PHY>;
-+			phy-names = "usb2-phy",
-+				    "usb3-phy";
- 
- 			snps,dis-u1-entry-quirk;
- 			snps,dis-u2-entry-quirk;
-@@ -2437,6 +2496,14 @@ port@0 {
- 					usb_1_dwc3_hs: endpoint {
- 					};
- 				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					usb_1_dwc3_ss: endpoint {
-+						remote-endpoint = <&usb_dp_qmpphy_usb_ss_in>;
-+					};
-+				};
- 			};
- 		};
- 
+- Mani
 
 -- 
-2.56.1
-
+மணிவண்ணன் சதாசிவம்
