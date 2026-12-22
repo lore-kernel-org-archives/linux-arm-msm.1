@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936326;
-	b=X//ANKOz39hnEA65UGkOVZm0j1Eqxv/hSHaBpMmQHrftTA7DNpHvL1LN999Z/foNuw8I
-	 t1a78Uygjdrjan1sFXF58YHnFMLn4RzGECLigBhDoIz0UbBR2DF+lcHYhwWYOK2Lx2fsU
-	 b2XQqB//HaZtDFixrfR4/bcLNMEarMOt+DUzOtWMfZ1wwzNhAtNHH+NkuDiQQUgloRb9J
-	 7kwJFub/8RL49HPrYLfeO6Glv+XVuJJ8GeQoJ4Jk106VwCdnbV2uCMafJ8HbWAZgDTUjG
-	 pEDKT4pbYzTkqxLk9gw2Fs+LNrZ/Dd3y5ftFhaUUg1xd8bI2ET1Brbgy5buCQII6+fQ==
+	t=1797936725;
+	b=xTlYl6qKNNMlBHns19TSgL7ztxJbI10Eseq2/pLwVyN6UKGCrqB4BnMg2zu3b6/Hs/Io
+	 8OQRBY14qaIOZZR1i7XqkjG4amySy0JK9coBUJnOSrMBIzRJubULqNTtiF3mgj7mkFCNO
+	 gX6exdKR/NKd3Iez4GUr659vVg+BExS9JC9H6V4wzQ/vp8SjeYzWz/xtsqP8WhoEldHJJ
+	 BemI1BSFOEv8IfUh60lLeJwOVaMGBXvEwKVrPgoYPJXyheLUdvpT7Fu4hiX7QGJ62QfCc
+	 2zoZ9EJ/4RF/wL5DRLXnpj+ABrpcOcvqDmDFhkO13gcg9zDNmc93MjJFSDLK3g3M7aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797936725;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sy3d9SLzTFqO7mGAs/Hq6n6BnE61uHjKGGgHvB6zIbw=;
-	b=U+FoycfEJMJaMLvwOkQbLdTO7Nsos2veky5cdoL7Tj1t4m+5xrSk8lXWJ7jeIT/mSD2q
-	 0K/MBrB42j8WZpqd5LQMWzUoFMmn5KWJqyTIkJaIOfZmbwNsC5B5WiISrtACrSJ4qcFeu
-	 YXZYlCX4sX23Eu/93wcmVjEqb4o5j243CjnZe/BtvuRnjJSxA9KQUFioASgxSWwvczAec
-	 Z8naVrtfKpkQtjcDzQVwoLPDdH5Ch1+FNeGYck12BvShL5Oyb4zlWw7EnFj5FSefgqfn8
-	 rgaXQ6yBlDqcmwultZLBZUQY/3dxXNUC914dhmJkL2AjFGpz/l3GMMZcgTfO6dtsvOw==
+	bh=b4qoznSNSMl49uJNKHBiMVaJfvmt4m2dJLgQJWTtdPg=;
+	b=nqfLRa+B6JV018UfvWb0c+wqiEEQrxdR7nnROTBBI/cqC7oAnJ3zDMTKzVia3Ce6z55T
+	 4fSW6VYSijRMQDrz5Oe5Fn9UYTLpIfUKMPodreJy+djMWHKlmtSJauxT5bfvALqMyTO4b
+	 C6/aCB6G2A0HtCiBXSbiu8k9EndT04XEyf4LttFl92VjKGo/Y25HG+GbRAhRvxJVgfUxi
+	 h/3sfc2hffw9lzdjIPNaxbxqFttz8jyf8cDGVnFZ/nsk4PoPXKUba54ieARKHB5hEHnYo
+	 u1T84ad3bLkEpRXwTS9ywlPDuxow6mrb6tt0QB5l7jGq9mz0omY4TRU+LGGJY6ZyzaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6sl5ho;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PC0ffBH2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7AA606A31A;
-	Tue, 22 Dec 2026 10:45:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18739606A31A;
+	Tue, 22 Dec 2026 10:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6sl5ho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08A491F000D9;
-	Tue, 22 Dec 2026 10:45:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PC0ffBH2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 017CB1F000D9;
+	Tue, 22 Dec 2026 10:52:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797936325;
-	bh=sy3d9SLzTFqO7mGAs/Hq6n6BnE61uHjKGGgHvB6zIbw=;
+	s=k20260515; t=1797936724;
+	bh=b4qoznSNSMl49uJNKHBiMVaJfvmt4m2dJLgQJWTtdPg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dv6sl5hor2IKl/tfFmHpLSHacHWcK7RI7MhkeVFcTYJmezmGTIXpirSQgzKhvc+Ch
-	 xWvh13XuA1mr5c06JBtBrjg0UY+Ycpc+T9sW4y9SlDFjzyNM8n4GuK3GaO/nMg5a7i
-	 6tOQzqTAD0kXclbgu5WOEmf1QUN00cybIQqcHjFL82SyTdKrDGCx2cTLneHv+K8rzs
-	 2UKpyxCf0gEMtdTPDKRQy7iWNuZfbSYicZ2Zs2yxh3yYdHiVaWR+H9ze617bdr6Xl0
-	 MHCGxsKCiNxsS+OXRPyUdBu4y+MgL313etPCtxeTPE1MoT6xCh2XepBoeFivGMBLRk
-	 a2eg2T3s5mbcQ==
-Date: Tue, 22 Dec 2026 11:45:22 +0100
+	b=PC0ffBH2LqM3edVKEr3kdbR6+FtRGn/Mxk8s5wf8xa/jsNizLQjiAex2EMRspdVF7
+	 7iKrzLEvD6Y4UpeXHlJ2CF7Sfz5rfl7ySyN9PtVCwEaRtzzm79YmHkr2DZOWH5Y8ve
+	 X8F9zB3zqeAeodFSWe78Q4gYcb0X5XO6OZmkvcW8BeblAsuQYzMZlVphc2DSvClH0O
+	 +WxnDQkMylpo0jFX1uBD8YxJFfPHzLqYQC73o64MLqe8OSZjLyt/DAI1xFqZfRUGzk
+	 RjgH6FwXrRdE5jfjxVBPApWREQwcIuX9DAU9d2J3iHp1PhSUUqDt60Hcq8wph/Y0pY
+	 7r8QO9GFU08aw==
+Date: Tue, 22 Dec 2026 11:52:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Ajit Pandey <ajit.pandey@oss.qualcomm.com>, 
-	Imran Shaik <imran.shaik@oss.qualcomm.com>, Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 10/12] clk: qcom: videocc-glymur: Add support for Seca
-Message-ID: <20261222-hasty-platypus-of-camouflage-e5a5af@quoll>
-References: <20261217-seca_clocks-v1-0-9ecfc2684fc9@oss.qualcomm.com>
- <20261217-seca_clocks-v1-10-9ecfc2684fc9@oss.qualcomm.com>
+To: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+Cc: bod@kernel.org, mchehab@kernel.org, robh@kernel.org, 
+	krzk+dt@kernel.org, conor+dt@kernel.org, andersson@kernel.org, 
+	konradybcio@kernel.org, dmitry.baryshkov@oss.qualcomm.com, 
+	vikash.garodia@oss.qualcomm.com, abelvesa@kernel.org, linux-media@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 01/36] dt-bindings: media: Add Qualcomm Glymur AV1E video
+ encoder
+Message-ID: <20261222-melodic-transparent-lynx-d9db8c@quoll>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-2-dipayaan.roy@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -67,33 +63,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261217-seca_clocks-v1-10-9ecfc2684fc9@oss.qualcomm.com>
+In-Reply-To: <20261217184700.2460913-2-dipayaan.roy@oss.qualcomm.com>
 
-On Thu, Dec 17, 2026 at 09:26:12AM +0530, Taniya Das wrote:
-> +
-> +static const struct qcom_cc_desc video_cc_seca_desc = {
-> +	.config = &video_cc_seca_regmap_config,
-> +	.clks = video_cc_seca_clocks,
-> +	.num_clks = ARRAY_SIZE(video_cc_seca_clocks),
-> +	.resets = video_cc_seca_resets,
-> +	.num_resets = ARRAY_SIZE(video_cc_seca_resets),
-> +	.gdscs = video_cc_seca_gdscs,
-> +	.num_gdscs = ARRAY_SIZE(video_cc_seca_gdscs),
-> +	.use_rpm = true,
-> +	.driver_data = &video_cc_glymur_driver_data,
-> +};
-> +
->  static const struct of_device_id video_cc_glymur_match_table[] = {
->  	{ .compatible = "qcom,glymur-videocc" },
->  	{ .compatible = "qcom,nord-videocc" },
-> +	{ .compatible = "qcom,seca-videocc" },
+On Fri, Dec 18, 2026 at 12:15:49AM +0530, Dipayaan Roy wrote:
+> Glymur has an AV1 encode accelerator, AV1E. It has a clock controller
+> of its own (qcom,glymur-av1ecc), its own GDSC and its own firmware,
+> loaded and authenticated through the secure world, and is driven over
+> a host interface of its own, so it gets a binding of its own.
+> 
+> The registers are three regions: the wrapper, top level and NoC
+> registers, the UBWC read client and the encoder core. They cannot be
+> merged into one, the AV1ECC block sits between them.
+> 
+> The firmware runs on a stream ID of its own. It is described by a
+> video-firmware child node, which gets its own IOMMU domain; a second
+> iommus entry in the parent would share the domain used for the
+> encoder's DMA buffers.
+> 
+> Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 
-No, stop this. This clearly means devices are compatible so express it.
-Also, drivers are NOT supposed to sprinkle compatibles all over the code
-in other places. Device match data is for that.
-
->  	{ }
->  };
+Cover letter speaks about dependencies, so not sure what to do here
+because maybe this could not be tested by automation.
 
 Best regards,
 Krzysztof
