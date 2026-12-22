@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797936992;
-	b=Ar1ut1KdCY6cYXcC9mhFH9rezWIk8x2sARTHhaAddZSo0e9Y3Vra1MkxlC9EL+zl4PyK
-	 8ZZ3dcwkgcczFFowda3yA5c1tMI2EzNtzv2qaRyh5AefqXYJCQQO1B3pJK3mjsOrK7GSm
-	 3uVP8P9mCwSiltvvB55DknaFAy1WeOBuMq6+EgeWWjqr/OcwZNrN7vV4X3FzuN6x0dp9v
-	 n0BsWI39XHpjzJ4kJkXIXw+CC31CNh5rurRnLNIBG32j4VkCxuCLUHinUvtG1Q982W5PU
-	 XO/4ZMoijdBZaQnvUe67iIeGtpmn7bAxjZ9y6I45lDq/lAR1tbk8Pcb/RxzF5ee8iNw==
+	t=1797937000;
+	b=e3b7dvDr2Wnhun90zEPaPvm88GSMPqnbY2Xw0aEfJwjy1onRS0rsmHtVCxZLQVhCxqSp
+	 EkBiObd6oKj0Lt1RC4aJkVNw1Sz1bwgEdMt/l20Y5co82j2lT4Fj3VDn19yYVa+O5Pazw
+	 nK1u4vfZv7U40Boke3un9Ys+8pEqfy4/oq4pd9L+tuhvIPFYrs/qWNfM4B6tdB4yrFouN
+	 8/YRwUQ0uSCi7HLBSYUuQEB2+ve+w8zXdfv0Hv88qGLT9NFIt1+ekJ5tjW9s8IruRqccQ
+	 UJxuAOlVDUm7ol8291JkGiSm85I5XZk75Y+/UYQL3ggEZzW9WpDxMvOL0XTKl+kSOmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797936992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937000;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rT8OI13f7WcIf9XalKysV5y3x/Ioux7leHc0tYHQvQA=;
-	b=k1bhtAEzjr3miV1VVD99nNXg3tw2Tzj3uQxubmqUBTPojZ06VhchHeTzvrd4r/7DE10A
-	 ziM00AEdO+U48hOL354VHZQCdGguj+k64kYovNVECwMfFq4hqRiVM54B6jShMXiFNNS0V
-	 rP72PsZpuBpf8oHxyOclwf4zYjzpI5rAUxmlV5zRANNVRVvxiQ8fp//F5l3FP0ApwiKJk
-	 7tEqdDgwai6EPAh4LxR9L7cKHo9Jk/hWKTesmyp7E/gBsimryXflGpd1BsIjTG+y6Oa8R
-	 DAxiGLsDXuNw4/nS4ejSrZbuZwBgl2ekIS23hq0wV+Lp/Iv1E38dHWrg9cOB694YXRw==
+	bh=afnMCrT2HuFE64I+BS44MmRPlqAinncdKRBzH/Be4ZM=;
+	b=TB/Wzl+nvEkeCnOxbfqNgR3XNZC7oF7keBcja4E+gQeilx4LBi5NEHhOhuEEIKAxYmoq
+	 72QdjkM/v0XB+RzfN+U7I0Hev8pOEnKboYk3Y6ZkmggMjHoBRlP2runmKsQttm0aQXL3x
+	 uhpzjhoKFLTa1+RpJxNrNYMOGXunAqHhtCHkwIVzbvqAolRJugtrT0mKqDFMFDMHkKJ8C
+	 IYVgs1p2RNoiO+r44a9+nXk1qdmHFiRrqE10dgnqvQ11XYbWx74Ch01ocrigxHDh8VoJp
+	 k6zivvwKFm4du1OmHfKo+lLR0sxMyJ97mVx8jGcyf6rjXgBE5PQ0y8F8satRHRYTTpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HV829W10;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CD47AT8v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B52606A31A;
-	Tue, 22 Dec 2026 10:56:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C87606A334;
+	Tue, 22 Dec 2026 10:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HV829W10
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840831F000D9;
-	Tue, 22 Dec 2026 10:56:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CD47AT8v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11B11F000DC;
+	Tue, 22 Dec 2026 10:56:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797936991;
-	bh=rT8OI13f7WcIf9XalKysV5y3x/Ioux7leHc0tYHQvQA=;
+	s=k20260515; t=1797937000;
+	bh=afnMCrT2HuFE64I+BS44MmRPlqAinncdKRBzH/Be4ZM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HV829W108draH+DKoF5INdgKqqd75dQlUoswA9Hlewn9W67cFC/qV8nNQ11jAHSvs
-	 9BtcI9gyK69ToDhTPP7Ecwy7rKyzJ04HDAB/d8MkzQCkG8+PPrVsHSUIsUmeNxKE2w
-	 CCf7zsiz0+o+0MkI/LkfJlU5H43rqoxVAs52Au8uryVtspthrxOxLzdaSM/4eCAH+b
-	 IkguSpyUta8LijYpSlQxEn6J+PxIrGdxFrJsmfsQg1Wc1FbpJpUNM8NhMFfeTpeYLu
-	 piB0TawHEtjgC6uY+zKk7tYBF1+EYKORFSAklUlJ69VJMnbM6yA1uJvwivlmcFW5SH
-	 LDnApG+FxjpPA==
-Date: Tue, 22 Dec 2026 11:56:28 +0100
+	b=CD47AT8v0Aw1W05PeeAOuaAKwfky8MumAc2pmQ7ueSJV51y2DjFVPqzR86N3zMVm8
+	 dNzAxKHue0wh8dS3k4jRPgo1oynpzIeej413oKVS3fA1LmYX5PD6gvxCg1pN/ZDxNm
+	 D+TK6Hb6yfT+bVsePUu8r3bt2HZA+Qxk93hztcyqDeS6mbVKLNXVOOSqi+s3nOKapl
+	 SeQ2+iJx4Cay03amYel/q8xrIzFkwIGQTCFnV1+LiXkYpEM5CNcPrVxO5gmF7JiqAu
+	 2HSUJUiXTbdXGGQ9/j4QiPWe/yqS+lcXKh3xiOlp+v2Aqma/W3dR3cyFRo0e7tjwor
+	 QDO/Vroc/FrQw==
+Date: Tue, 22 Dec 2026 11:56:38 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Luca Weiss <luca.weiss@fairphone.com>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>, 
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, ~postmarketos/upstreaming@lists.sr.ht, 
-	phone-devel@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/8] dt-bindings: display: bridge: Document Pixelworks
- PX8618
-Message-ID: <20261222-important-baboon-of-justice-bafecd@quoll>
-References: <20261218-px8618-v1-0-ec6569ea3b1c@fairphone.com>
- <20261218-px8618-v1-4-ec6569ea3b1c@fairphone.com>
+To: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
+Cc: bod@kernel.org, devicetree@vger.kernel.org, krzk+dt@kernel.org, 
+	andersson@kernel.org, conor+dt@kernel.org, linux-arm-msm@vger.kernel.org, 
+	abelvesa@kernel.org, robh@kernel.org, mchehab@kernel.org, linux-media@vger.kernel.org, 
+	dmitry.baryshkov@oss.qualcomm.com, linux-kernel@vger.kernel.org, vikash.garodia@oss.qualcomm.com, 
+	konradybcio@kernel.org
+Subject: Re: [PATCH 36/36] arm64: defconfig: Enable Qualcomm AV1E video
+ encoder
+Message-ID: <20261222-colossal-gibbon-of-patience-a5e949@quoll>
+References: <20261217184700.2460913-1-dipayaan.roy@oss.qualcomm.com>
+ <20261217184700.2460913-37-dipayaan.roy@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,40 +63,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218-px8618-v1-4-ec6569ea3b1c@fairphone.com>
+In-Reply-To: <20261217184700.2460913-37-dipayaan.roy@oss.qualcomm.com>
 
-On Fri, Dec 18, 2026 at 05:39:42PM +0100, Luca Weiss wrote:
-> The PX8618 is an IC that sits between the SoC and the panel to provide
-> adaptive tone and brightness, color accuracy and HDR upscaling.
+
+On Fri, 18 Dec 2026 00:16:24 +0530, Dipayaan Roy wrote:
+> Enable the driver for the AV1E hardware AV1 encoder found on Qualcomm
+> Glymur SoCs, used on the Glymur CRD. The AV1E clock controller it needs
+> is already enabled by default on ARCH_QCOM.
 > 
-> Signed-off-by: Luca Weiss <luca.weiss@fairphone.com>
+> Signed-off-by: Dipayaan Roy <dipayaan.roy@oss.qualcomm.com>
 > ---
->  .../bindings/display/bridge/pixelworks,px8618.yaml | 118 +++++++++++++++++++++
->  1 file changed, 118 insertions(+)
+>  arch/arm64/configs/defconfig | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/display/bridge/pixelworks,px8618.yaml b/Documentation/devicetree/bindings/display/bridge/pixelworks,px8618.yaml
-> new file mode 100644
-> index 000000000000..bb7616943cc0
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/bridge/pixelworks,px8618.yaml
-> @@ -0,0 +1,118 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/display/bridge/pixelworks,px8618.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Pixelworks PX8618 DSI bridge
-> +
-> +maintainers:
-> +  - Luca Weiss <luca.weiss@fairphone.com>
-> +
-> +description: |
 
-Do not need '|' unless you need to preserve formatting.
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
