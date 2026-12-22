@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797918205;
-	b=Xadlhgkr/aXTPXR2LkXkS+C6D1HRDvykOAHXkK0lfcSu2wOKbfoLbhPa4xl0tcNIrNTd
-	 SatVBE3xhO4XpazisXfJUKtcZ7Es6+C0PXBdqaDcLwqOmY6LGAqjt3ntvEYsqfq/P07bC
-	 Lz9O/gQNkoLOuDaBMD6mLIaombowMvTlu8VaPy7+oFmDCh5xCzVeKl94zGeHJ10VigjHW
-	 A4GDOS9+mYqvLwUYfwE59G1QMTavOHT6iJLK++jpUIchTPZBFjugZz/W5SjW29egm4R1h
-	 kzSic4vCfZ6ubyD7fQm7okzJe9Uc3Z7KXQ1a7LRKXn4NKIF1hWWCFojJUcyReC5utag==
+	t=1797920216;
+	b=p4ZlXtOSXzY8gdnKsqZxOf1E+/S5gmWQPnfT7p0AE4FI+EFRJcjiJihyTEOPX5027ner
+	 iVN71vNkK17NzEvbLupb2Ku3U0jYY5yXnCX1wKFjAOpm6nYTosZFZXgz9KG8aPVLP1H1D
+	 PSWPwgy95cm7iTCQ7LyZK0635fm8ayJ+8qif8a53iiv6Fv3NHpDB8lnV6vnzuqpF3jiBO
+	 8lTTD3LrMsB0I0ACL7/5u5+IUrQfBmW+slEonZCikN21X5Errt71X7dM7VeZCAjjvyt4B
+	 Z6AQBp21yofxOUKqGlxUQdV2vSP59uwT8ctcU19UWmON1/BkXj8w38oQs6D+grilROw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797918205;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=HoxgNqP3f0zzeMu/ByEsfVxRVA1PcBw1qOrROUCZj7s=;
-	b=0rcjeu3/2PBryiBPS4qKCZWuw4FoFg19AwU2ajDIXnT4F0qsZnW6DeKWnXUyPFGg4tPg
-	 s5oZV28ArWg/8CXpyI+xstMXsNv38CQnvkHxqeC2IEP6MZfhKbI30neeAMpX2rkJyZj1P
-	 8yuqMuxVS2VauteUjuiWKleeV55rtICny6pvz+Uhp4WpUfnOvgHRdl8RjsClIVErmKPX8
-	 t8RvjaUJozAPhIeRjX9bovRsAjjzkWgaF7U1PNAGxjLJgo6uiflRyhOOTg8IhN1tYt11q
-	 PRNlcpZPH9dgH+UanXcB3l1EwoeBzRC+BBODIBx3HGcKayrfjiqc5TgEApVSqh/odVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920216;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=X4QAm/XQ3WbZs2SZrYrGO+lxqSULswmdTN/PGLHnls0=;
+	b=48GmBGqfP8SAV+zVizVswz3H5MTdSylokYPGL1cYxSasptuvgcQk9uMlOJdjLGeoC4fr
+	 1FSRa7ddrl9Ju1Rwqg4SFo7+iVztupOa+Zsv+ueOxR/olJ85kc0TI6WX3AZFmH4HNZpGS
+	 UbSS2GWTq29TzAQC3mgCU1kfKgzUS0Fo59Nbo5zRGlEtEyxSk8U9Sa6Y5U2oIriXwaMfR
+	 Z4J6PYVtBomZPEfWQ9xobqrzfrGZwhL9xqid67bTgUHzt62cDwcr2LYbw3GagIR0cLbQ1
+	 jBdYWHwrDFxU1h/dFxtGkyoBNA8GalciRf4zyr4A/7lKrU/SUfr2+MeSG3CN4kDKe3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwYVf5bT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMsahWap;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB1A606A31A;
-	Tue, 22 Dec 2026 05:43:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD84B606A31A;
+	Tue, 22 Dec 2026 06:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwYVf5bT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2A7D1F000D9;
-	Tue, 22 Dec 2026 05:43:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMsahWap
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F33791F000D9;
+	Tue, 22 Dec 2026 06:16:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797918204;
-	bh=HoxgNqP3f0zzeMu/ByEsfVxRVA1PcBw1qOrROUCZj7s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lwYVf5bTVD2UWW2ZXelT7sScxh0vcwzbl7xEAOX6npj4sxWJSljTJgKOKHTobasnz
-	 aVtbLtFq7lOSgZJV5Who7AggQ3FjbvigfLo1TKbfCmT1Gn7+Kw31N0SY3jXm3YcylO
-	 qBtMYHMxT0m3MSkv+/WZZdBnLlbv3Nyy/6GONqF/cS1XPV1sE2Xa2I42L8euiJsJIV
-	 ikHvYk90wpAaCCYjPFbpehwN4UWsLG9kU17bLFbv1WJNu73f/gEyOpeoJp4jXGv68I
-	 nTF8XxBxacP4thasJjB4m+4I+SVeWXpjL7NMUPMAFTOsIqJHBgOkqsWlDSzvUePGgq
-	 m2otZul8b2k8Q==
-Date: Tue, 22 Dec 2026 11:13:15 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
-	Stanley Jhu <stanleyjhu@google.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH v3] scsi: ufs: qcom,sc7180-ufshc: dt-bindings: Document
- the Camano UFS Controller
-Message-ID: <ayoN46mtoMeIExx7@debian>
-References: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
+	s=k20260515; t=1797920216;
+	bh=X4QAm/XQ3WbZs2SZrYrGO+lxqSULswmdTN/PGLHnls0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XMsahWapOeduceElCElm/IoRSuOh+Gma5ObWxuZ9Xy9XFEXi1w6byN6Jqq3Pa9zUR
+	 mplJ5BXp1fDJdfywoUe2/v3hX7J+JbRlbYQkTOYtgnJPKicFK4/Jdqi1pTgC35JhXV
+	 uYZxFZgXkSkmA2tNJXF6G8K5/nmbFcgenXAl2WoYzqTxTt3DFSCUbX+iJF0mLJ6+gK
+	 +VzsjCxlvRoRtcJBBHw58qUCZKeNLxtGPx9Y8X8uUn8u/fMN/ibZC+KCXiEcODiw4P
+	 OrvzfEvsxbL/TD2vFDuFPl5jFQ+dU1bzpRpbJ9NwZBAo7htPfmCc/z3NQqgX2zSKJF
+	 aBz1pENE6Y6Qw==
+Message-ID: <sashiko-outbox-283834@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 01/14] dt-bindings: clock: qcom: Add PDM GP_MN clock
+ divider
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Taniya Das" <taniya.das@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221-b4-pdm_clk_gp_mnd_v2-v4-1-48b583f54dd6@oss.qualcomm.com>
+References: <20261221-b4-pdm_clk_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com>
+ <20261221-b4-pdm_clk_gp_mnd_v2-v4-1-48b583f54dd6@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,23 +61,51 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218-camano-ufs-v3-1-cdd219ce26e8@inferno0230.in>
+Date: Tue, 22 Dec 2026 06:16:55 +0000
 
-On Fri, Dec 18, 2026 at 07:34:21AM +0000, Aditya Choudhury wrote:
-> Document the UFS Controller on the Camano SoC. It is compatible with the
-> one on Milos: it has the same clocks, resets and interconnects, and like
-> on Milos the UFS PHY loses its state over system suspend, so the
-> controller and device have to be powered down. Use the Milos compatible
-> as fallback.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: clock: qcom: GP_MN binding says D counted over 2^13
+  instead of N
+--
 
-Acked-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+commit 3ab48ed316889a12d7b94b9cd52b960419f9c682
+Author: Taniya Das <taniya.das@oss.qualcomm.com>
 
-- Mani
+dt-bindings: clock: qcom: Add PDM GP_MN clock divider
 
--- 
-மணிவண்ணன் சதாசிவம்
+This commit adds the Device Tree binding schema for the Qualcomm Peripheral
+Web's PDM GP_MN fractional clock divider.
+
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,sc7280-gp-mnd.y=
+aml b/Documentation/devicetree/bindings/clock/qcom,sc7280-gp-mnd.yaml
+> new file mode 100644
+> index 0000000000000..500be1f6609b5
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/clock/qcom,sc7280-gp-mnd.yaml
+> @@ -0,0 +1,96 @@
+
+[ ... ]
+
+> +  For every N input clock cycles the GP_MN produces M output clock
+> +  cycles. D is the number of native clock cycles in which the GP_MN
+> +  output is low, counted over 2^13 native clock cycles.
+> +
+> +  Hardware constraints:
+> +
+> +    M <=3D 511
+> +    N <=3D 8191
+> +    N > 2 * M
+> +    M < D < (N - M)
+
+[Severity: Low]
+Should this say D is counted over N native clock cycles rather than 2^13?
+
+The constraints right below bound D to M < D < (N - M) with N <=3D 8191,
+which centers a 50% duty cycle at N / 2.  Later in this series, commit
+"clk: qcom: Add a driver for PDM GP_MN fractional clock divider" also
+treats D as the low-phase cycle count over the period N.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-b4-pdm_clk=
+_gp_mnd_v2-v4-0-48b583f54dd6@oss.qualcomm.com?part=3D1
