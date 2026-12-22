@@ -1,121 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797950649;
-	b=a6EXi0Iv7BwPKTbVC/71FX6PjuzTtN1nSGQVyOnvS4PLjVa4e0bD7nD/W+tpMJRQgeY+
-	 1GIGZhgmx42YYnWuU+tSVeBD4S4AVxaj1KEXKHBHxSNfIiVvjI/GwHa0HI52GrjvxbImP
-	 la6gYv8PfBOS8ynQCgQFalzn5XfEKgM6LW69H8LnK5CKpy8ePgvbgfygEfFM/VH6b2cSw
-	 5/Yl0VYzX8JDWWRGeQVMlpEMAsUoGGvmhzZG4BN29khvcLJ2iQ7QIpBv62gBS2pVjqrpn
-	 sW70t6ltOY6nvuWB2o64Gl8YFD+8W8hkP/kVIz0BiGhaNo+acttd8oegoz8qcGx3nAA==
+	t=1797950661;
+	b=XyLy0XTcpxbK4urgF/2OGJ28iOa2JfH1x5sqxfn+ByuTsvQBc3g3q48UWkoAT4zC05zq
+	 AlA9sI2RJiNdTWaSx1q6iiZ0MM82ZN1vF0RG9lV59R7Avk6Y00fltrcd8FMKGa0eZsIA/
+	 PjDkIEqOOAEbrmSZ6KCuWpgdskdw7Eto7wjF5+lytFAg4rQCvx+O6+GwHPFoY0nNGz9FF
+	 rdkLRy72Vv32necVnv6TFbDBD4F7xayNZucfXvTQwU+P/IVtDEnHovJHDE3B4Q2tZtdkP
+	 W1t3jviu99mASYkxeVbN+jRl92Iu0Z95XKR5wLDfwMG6zg1NbwuTIL9ZKvA6aV2nWsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950649;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=m82MCdv38P8DkTYT0UXPwXx5EdQMSLmBBTfSxDgkW9s=;
-	b=KrZe6N+RgNvLYuHkiPrH7ps0tcUOqSinxnbOB9SODxha9DS9J7pzreOFVT/ccdTGpKe3
-	 un3caeIzfgryXX+MG3E29MyD6/OuRhbEab7ZaZUfjXK/yHdBHtVKfG636rYWYoWVHMDNP
-	 40NfLFCYfdGZZHNaUSeE11Xo5BSLvGgCwv9TkM9kpwa4x38kZX4Y086kepZa4g3aDhnCw
-	 2Wx+55I+h80bQ0LZr4PSdx4JzUFOYW/S5/AmUXwxY3Oo4CvQqm7VMsD38s32FDbpkudgV
-	 raHbjF+RdJwJg8WnQmBrkzSMpiquZiwYAQVKkdibQz6GiMj5LeShlxAy7Ix60DGWc8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950661;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZuuCWkoRAb4u/2u5bMWaOvrVMJCfoBYTy7hEnkptX4I=;
+	b=hHRQ35fsaj9oX5YVMgXXywPW2TALnh5hlMuRZctJ4jcupWE9P0SWjxg/m9Re3RH2ty8X
+	 FlRAYkHNid+LEIgmD9ucB+KcsEvGfkahwPkK+TWtxNBoPhg2ZkoKS0eWLQ9BVeFF6b2y1
+	 0zzC9tQaqHJkHAgdqSvKLvSaOIwawu4SoX9AXMiy2lZGojGBHjjaaSwI/4lL5P51Ddr48
+	 2pFjPGB0UUIYCOCx9Vk3WwQYc8oDLzanfwmuuxpfAj5FzRvE/WjZOpdckAFhrExVQs2Bx
+	 HA4KiSeM7A0AYTBH/C7Crij+nV3QBmJ821IcoqSLJqwLp2dw/YGv76qjEy0X3yWkXHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=o0iMhRYg;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="AybPB/rw";
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOby3FIi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C26606EEC9;
-	Tue, 22 Dec 2026 14:44:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C26606EEC9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12E360A3814;
+	Tue, 22 Dec 2026 14:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=o0iMhRYg;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=AybPB/rw
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797950617; bh=m82MCdv38P8DkTYT0UXPwXx
-	5EdQMSLmBBTfSxDgkW9s=; b=o0iMhRYgjJQHMFWckuedevwNLSdZOQ0bbxujdHOY3m1RW3NS4x
-	8IRolVZTJ8NufIuuLImzp6gCD/1HQKXgTjCQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797950617; bh=m82MCdv38P8DkTYT0UXPwXx
-	5EdQMSLmBBTfSxDgkW9s=; b=AybPB/rwPoLTXv2PvdMZF4S33X0pNlO0kul5FV2JwPNf44Twe8
-	7gNhgWQgM693O1QIa6vxDPURGBTT1TqzGQrMSxV/euxkQ2JYRe3Hk4vRuAfC2V7cOTVvVhZALpO
-	DSZuXKE6FRSksLp2Pp1jESt5ZTy9DNUc5KFo3R1tm+Npu00ngF3ONiyaeg0H2/JiU3aNrR+LFp4
-	sBdZOJzG7eoUku7E5jz7P/NoLxNy38Eqxcem+jisVunkKbOaAoUfEX++oHbh681rN05s2rL99zI
-	VnO4Meaal/0FOh0hCTF7gv58BmaJ9OW5RNZ7Q7j5UDRqCGVsrtxv+Whr+TTrSeP0hFA==;
-Message-Instance: m=1; h=sha256:gGhsXjQDxWoAacBi4g16xzhIRG/2IMBzKB+8/6I9
-	Ldc=:UX8y8WzGkNqoS+PZYiJ543unF9doiESl7pWNqiOxOeg=;
-DKIM2-Signature: i=1; m=1; t=1797950617; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHJvc3RlZHRAZ29vZG1p
-	cy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVy
-	c3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxtc0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtl
-	cm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5r
-	LkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVs
-	Lm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5l
-	bC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5kZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxp
-	bnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,
-	PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5v
-	cmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2Vy
-	Lmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:
-	ed25519-sha256:wcMb+qzypEJy/D1DAXG+aVeegOk1alloWUtzVmPBPE9iG15u6p+AS/jVH4zS
-	Hly7Zo2F0pMCrYWOYrJaKkPHDw==|v2-mldsa44-20261206:mldsa44:FL/EGnMfHPK20NaI
-	bmY9ldzBf4t4D4B2gyGs2O1fXtEmEVb4W3ds7poaOmbv5I3TJN7ttqyxDgJLtCgC3jUAqURK
-	yRoxdmZ3RaXPCvuwtHRTcJqOpwfmexDC/BL7SsdnqSAYeJQ34eNF7tue7RO0ZLEeiuaZQ6hv
-	5GlJInttCUbpE7kD5Rrjgni4oduFomDIuHLFzS3i0jfqq/SYQydJkyxRSS/4/F0PwqLAYOq+
-	zTLlqmKgx9j6c1IhrvN7Eb2MgFjcQBJXRMNY6oNoW+4TL4MhEqQlB4/s3Z94ah1Hq5asrSos
-	DSKXYBaJJLcxAa5jNypbDmz6UPmK2b/Os0JgHJPOBqBJw9NZkz6bfI16MbomYzxjLzz51pDo
-	ndtrVq1NCYVSRtV5E69+fjz0wIqh9shz3U/DZxYzjUehDXzWyYW02EEQhMTkmvx3mMmfzX3l
-	Wf+kNyP567r7BwEo3SqHBR6C8eqUFrDyUKHxrB2AYQOviA3yReZ7WzxZPCwbsqyngIzAkf3G
-	HW9ex9NeEzhDQRkottqSRdjUfONSvTFcmCfMib7QlcYAPhCBI7b7SDukwkUPNl/ItckJ5SEM
-	MoH+Eu7BOFrn2EAf8y9Pf5FHzO1WVJD3cOjumEMaFPueoVWyfUjQFHiGz+18hkskEMke6kWv
-	WWbxQ+t5AkoW5GFMZjrVLSB8C7ucM1CrAygz6W0fpK5l07KkPzxRq3Dk0e/JSlVI4kdS9gXe
-	O0PXle9RLJyYAuvsdZXGg0ixiNKRg/2nYpZSr2nDi1C6MdhxctYfJ1U8greJTqeJ+vf7dStB
-	RlFQZ9uSNO/QFFI69LU3CDZMVbcqYxTf18ooUQFb4lT4k/bjx6IsmHA2JXA9EaHWYgUnzls0
-	cUeaxmVyDTYOlY3za621o+UEEqsKIMWUThNLxQibwEX3xsbh/e96jLX+vHupCMdmmt368cR/
-	9yK7X32JOy8IVgu6wHUxdtg4yZWYHUkIgBUT3uVxYnOryR+nZQmNZK9k2aDxpDzZItv99qHp
-	UwleeO6RJJruk1fC99QqKdvR+jm01ZOdl5yg6pPFFmgiaD6sWKUAvK7fP1WHA01H40aCjbNf
-	Gwreae6vB3yzuhtHrNbldPSFk7hlI4QMAlN10AJc0uG0JjY/dSDDmhYg7pKDEHMNbZz8hqyl
-	mulupH8d0Nnc2c29Q4Nvq7fnprUmNLlk8+IBM6AQCWpqIK5zcSEWIS4/gcSNupXCTG/f+kxE
-	Jh/LZNvKd78dT1Hc0826Zmd3Ij32BOs26K6almgMuJ9iXBp+XjfJfurKi1PfDiEg8UUekfmn
-	nR5/2S/9KdmtDwSGom+TjhT876OJqW8a13EmMKz4Kdscq8hmBUeOXJB9AW4lxwupMM7P5qm4
-	vLhHRhuIHeio7lD/XY3O3IOyUznY4VmymvK2Uuc7tXKtNtuzDwkrJBXBuu0YkofnfYLBuZV3
-	rWzm4BdiOMUBD+gOWQ8Y4pA+Aa1aubuxAjs+ZaF7u4sGbG0ahfanVLNoyiiqCU0Rw3idUP/w
-	+5jfup1FYhKRzXSF9XF53Bc+7PfA0LIkNiBIZRfjP7mKjLom3griYILo5mRZb/j9+JubwzYP
-	3s/FHQvE4EJH8gb0vUt6S2Zuyy/FX2ejhZm752Mqzq9D1w1s2WLHn/QSGcLe4bhuINsdhf5H
-	xFQpG2+ESbyMnGaaCVMeId7CCCwkOBx6E0GbtgqBdxxwQYyumzJqJSp4IybwXDVo884hQ87M
-	6Xfeduwqr6PG1wWpWoSYU6triBp8zBhXhyH5pgpW4XweB/+ABKcVdM3e8n1LGHAV3yvL4Kn9
-	+CsAQbdu4v3cTQ1eww5+8c+wk1pSt8eiCZXQqQSeIr7jLzuPQxyHhN6V5EGYXE0gjoGYDPFe
-	MHPzTv1X/DMiyUco2CMBr5TO+ZLckIEUjWtyPQyIihE+X2VMertG7+ZApvaRvWkOsLQ+k8Jk
-	CdlnS7yB98h/CKJD/ccI7HQc2oFnqei15AidOjhH1FVaI13nWfEr1p/pUBBMr2SI5ExRguEB
-	JNOQEYVHcpqM6MhWGto6Ne/DH3pOxatZts0ulz2CbWQnzTG+vj8emaUjZ+IfpgWUI/NMd+3y
-	YwX/jZX9Y6z/VyFI8Mu/lEPP7cXG3x2HOqKqNLGpfWhGqP+pYmPGzom1keZZEk5PKmTjrif4
-	REVNFTJKL22de6oBI3I8udfPPcizzJdg9Ra1npGiyTlkJJqKTNZ/Aa6gA2gsqN5yMe6NoesJ
-	okwt66vc74NA6hnZGGCDgmzw7sbwmdroz3Sjmyer0Dh06p3epIAq2lAjNcPKALxhjxTYBlJq
-	mT6nPceSsEQ8gZj+ruHUoKK+douAYH6nr2TCvLUyq0kMG+qMRdRTnu4qPNBeyrju0AW/5le1
-	/n0tYiMOs9rdCUkZk3GJRfkByzpic0Z8YEl7f77MHsDDzMEALC0Bz5km0Lezwmfya6rrE8n3
-	jRHYimpvtWobxH6TAA0N+UOSEoqnljeYP0ibfiSsWEx6EeBBgHSv0jWLproKZN/zUoe/w4+m
-	5chTTvXDSH2n2W0x40LXnWaj8a1XscwulG2ggQ0UqI1FaAdBrE9pGbUsP0nT/odm1GYAUQAi
-	pp0j2gm5iwOXweEGbvcZV7QosCLMHqSEZxn7nDyk10jNuSypTjylU4ssEItm5evbNi2OKFDA
-	+zjz3dpqONvkUhqR8+W406B1UcmJf7v/d1VnILrxpTOXWUxAok/hqk/VEUHigxEujpe3KhSU
-	53FS4XPQPyDy6FpT8HtSgsP0A2FDeRKcjIMjIPAN2oOFbm9R86grfcusCW804wFFitOvh+vZ
-	boRNOHVYnrjid9caZYhBumpeMt2j0oEcq0DTfktSXstOU4yHzpQDZfJFx99Xk54foh/5gvaD
-	r5kmeCU4S5xcR7YlHzJaK+Lx5YVibs0JKrosxQchhQRNJIssZOYkyZn2VyYNTatDtafsfcHn
-	2sWf3BxxktfyBM98SKcSk/nr4eedSkYTrhfifv1V0RAvlagwu/FRn1XexIezTFuo6lvncB6U
-	SetP7i6lEKrQfR++F1xo7l4ara7WJ2qsIxMAw8pRF5Jv8MmOmfvXK3fbU5wZdc0G+2lBQJIb
-	Me4QEixteX+UrbO1u8ECKDA3OURlqK/AxOHnCjE/U2JkZmeTxNna8vP8/QseRElfdZPO8QAA
-	AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwZKTI=|v2-rsa-20261206:rsa-sha256:
-	sEsGstPOzTyekYvY8Xxsm1fE1niXOciYcKSuWrQJiK9GMqNuPgdlWEl/qaRX2eG75mKDnVXG
-	37dChpTN/R6W9mc6/UabaaFuu/DRkV9B875FJ8SNybdk48zdYWONOw2YsP65bwCehbepyKE0
-	99kboirCLf2cYAmRNO06ODZr9MIds5HaxhRJHAyVcZlRy6NXevhB7wxI9mMtaXPrbMKJ08QT
-	I6i0PO6AtP2gRnsvz+PJWkER1FcV99eqLYJ2kN5xsnIX1eoYHzrl8jtIoYF05ZbXWp/jRVkA
-	FBKg9mHVGzwwv4ivqJYq4NQJMHhntf3Tr4x8Z8JCBBB4c53xfSyRoA==;
-From: Nickolay Goppen <setotau@mainlining.org>
-Date: Tue, 22 Dec 2026 17:43:30 +0300
-Subject: [PATCH v4 16/16] arm64: dts: qcom: sdm630: add IPA node
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOby3FIi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 696641F000D9;
+	Tue, 22 Dec 2026 14:44:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797950661;
+	bh=ZuuCWkoRAb4u/2u5bMWaOvrVMJCfoBYTy7hEnkptX4I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hOby3FIi69SD1g+E09yF8rW3+IbCrsCGItNcWWzhMq9UYSi/XmV0BFUNt4YUS3iOF
+	 2s4AOUXB+ryC90d23QEWkc80ArQQIG5S+E+IpTdEL7/GYxwKha97FDirb+BAJc6RK4
+	 7iRWZ7kksHAXJVBfb9DNJaAS6UGTz8KX6s4ECh3+mj0vcEarkn6IbBZ7hF2sdf8C0W
+	 X8KQTs8y8J2l4CXw/4BdxT8TtwEeIt56636fAcEIrYUBSxvzZclnn/+VrqjrwYcpKO
+	 PJlSl2GazMtsu9V7qpQVWYe7c9J7p2/HZC2i99Yp6RkBr8C8iO/JHAu/beIYbvld+g
+	 M0ELfLcqGpF9w==
+Message-ID: <sashiko-outbox-284480@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 5/8] drm/bridge: Add Pixelworks PX8618 bridge driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Luca Weiss" <luca.weiss@fairphone.com>
+Cc: linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, robh@kernel.org, conor+dt@kernel.org, lee@kernel.org
+In-Reply-To: <20261222-px8618-v2-5-5b8052d07339@fairphone.com>
+References: <20261222-px8618-v2-0-5b8052d07339@fairphone.com>
+ <20261222-px8618-v2-5-5b8052d07339@fairphone.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -125,150 +60,107 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-qcom-ipa2-support-v4-16-ac7b6601260d@mainlining.org>
-References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
-In-Reply-To: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
-To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
- devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- linux-rt-devel@lists.linux.dev
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797950597; l=4038;
- i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=UX8y8WzGkNqoS+PZYiJ543unF9doiESl7pWNqiOxOeg=;
- b=08zWE04PkV5t6hNOTQ5PsEvtqmzQAoofwDxE1kjdUn27DfmUtfO683QZ/RQJH0HPA9qqFTv+O
- /gVpcQs2hVWDUOvKrtqyqYfXQZBLK2eRjQBEfFi+iuBACy7MaIB/yWh
-X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
- pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
+Date: Tue, 22 Dec 2026 14:44:18 +0000
 
-Describe the IPA v2.6L node on SDM630, including its register and
-shared-memory regions, IPA interrupt, clocks, interconnects, and the
-four AP BAM pipes, plus the IPA BAM DMA controller node.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/bridge: px8618 double drm_bridge_remove() and UAF on device
+  unbind
+- [Medium] drm/bridge: px8618 missing reset assertion on initial
+  atomic_pre_enable()
+--
 
-The ipa_bam node shares the IPA core clock (RPM_SMD_IPA_CLK), as the
-vendor DT does for the BAM within the IPA block.  Because bam_dma
-holds the clock prepare across runtime suspend (clk_disable is a
-no-op for SMD RPM clocks), the IPA clock stays voted while the BAM
-driver is probed; this is a power tradeoff of the two-driver split
-and does not affect IPA runtime-suspend correctness.
+commit 12a2bf2bd45688c2db11b405abd37ac3e25debc2
+Author: Luca Weiss <luca.weiss@fairphone.com>
 
-Both nodes default to status = "disabled", as other Qualcomm SoC dtsi
-files do; boards that use IPA enable them.
+drm/bridge: Add Pixelworks PX8618 bridge driver
 
-The IPA node declares a memory-region pointing at a reserved-memory
-node with an iommu-addresses property.  This reserves the IOVA range
-of the IPA v2.x system table window (0xfd900000, 1 MiB) in the IOMMU
-DMA allocator: the driver maps the window directly at that IOVA, and
-without the reservation the allocator could hand out an overlapping
-IOVA and the mapping would fail.
+This commit adds a DRM bridge driver for the Pixelworks PX8618 IC that
+manages its power, clock, and reset sequence across display enable and
+disable transitions.
 
-The node also declares dma-coherent: the IPA's DMA path is
-hardware-coherent on this SoC (the vendor IPA driver performs no
-cache maintenance), and the property makes the driver's direct window
-mapping cacheable.
+> diff --git a/drivers/gpu/drm/bridge/pixelworks-px8618.c b/drivers/gpu/drm=
+/bridge/pixelworks-px8618.c
+> new file mode 100644
+> index 0000000000000..eb0ca8941a831
+> --- /dev/null
+> +++ b/drivers/gpu/drm/bridge/pixelworks-px8618.c
+> @@ -0,0 +1,227 @@
 
-Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
----
- arch/arm64/boot/dts/qcom/sdm630.dtsi | 66 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
+[ ... ]
 
-diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-index 327a8049f707..2d399674f26b 100644
---- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-@@ -518,6 +518,15 @@ mdata_mem: mpss-metadata {
- 			size = <0x0 0x4000>;
- 			no-map;
- 		};
-+
-+		/*
-+		 * IPA v2.x system table window: IOVA-space reservation
-+		 * (IOMMU_RESV_RESERVED, no reg) so the DMA allocator
-+		 * cannot hand out an overlapping IOVA.
-+		 */
-+		ipa_sys_window: ipa-system-window {
-+			iommu-addresses = <&ipa 0xfd900000 0x100000>;
-+		};
- 	};
- 
- 	smem: smem {
-@@ -2324,6 +2333,63 @@ mmss_smmu: iommu@cd00000 {
- 			status = "disabled";
- 		};
- 
-+		/* address is 14780000 (downstream) + 40000 (ipa base) */
-+		ipa: ipa@147c0000 {
-+			compatible = "qcom,sdm630-ipa";	/* v2.6L */
-+
-+			reg = <0x147c0000 0x2000>,
-+			      <0x147c5000 0x2000>;
-+			reg-names = "ipa-reg", "ipa-shared";
-+
-+			interrupts = <GIC_SPI 333 IRQ_TYPE_EDGE_RISING>;
-+			interrupt-names = "ipa";
-+
-+			clocks = <&rpmcc RPM_SMD_IPA_CLK>;
-+			clock-names = "core";
-+
-+			interconnects = <&a2noc MASTER_IPA &bimc SLAVE_EBI>,
-+					<&a2noc MASTER_IPA &snoc SLAVE_IMEM>,
-+					<&gnoc MASTER_APSS_PROC &snoc SLAVE_IPA>;
-+			interconnect-names = "memory", "imem", "config";
-+
-+			/* Pipe numbers equal the IPA channel IDs
-+			 * (see data/ipa_data-v2.6L.c).
-+			 */
-+			dmas = <&ipa_bam 2>, <&ipa_bam 3>, <&ipa_bam 4>, <&ipa_bam 5>;
-+			dma-names = "ap_lan_rx", "cmd_tx", "ap_modem_tx", "ap_modem_rx";
-+
-+			iommus = <&anoc2_smmu 0x19c0>, <&anoc2_smmu 0x19c2>;
-+
-+			memory-region = <&ipa_sys_window>;
-+
-+			dma-coherent;
-+
-+			status = "disabled";
-+		};
-+
-+		ipa_bam: dma-controller@14784000 {
-+			compatible = "qcom,bam-v1.7.0";
-+			reg = <0x14784000 0x27000>;
-+			interrupts = <GIC_SPI 432 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&rpmcc RPM_SMD_IPA_CLK>;
-+			clock-names = "bam_clk";
-+			#dma-cells = <1>;
-+			qcom,ee = <0>;
-+
-+			/*
-+			 * The IPA BAM fetches its descriptor FIFO through the same
-+			 * SMMU context as the IPA core.  Keep this node after the
-+			 * IPA node: IOMMU probes follow DT order, and the IPA
-+			 * driver's ungrouped second stream ID (0x19c2) would
-+			 * otherwise split the shared 0x19c0 across two groups.
-+			 */
-+			iommus = <&anoc2_smmu 0x19c0>;
-+
-+			dma-coherent;
-+
-+			status = "disabled";
-+		};
-+
- 		lpi_tlmm: pinctrl@15070000 {
- 			compatible = "qcom,sdm660-lpass-lpi-pinctrl";
- 			reg = <0x15070000 0x20000>;
+> +static void px8618_bridge_atomic_pre_enable(struct drm_bridge *bridge,
+> +					    struct drm_atomic_commit *state)
+> +{
+> +	struct px8618_bridge *px =3D bridge_to_px8618_bridge(bridge);
+> +	int ready_asserted;
+> +	int ret;
+> +	int idx;
+> +
+> +	if (!drm_bridge_enter(bridge, &idx))
+> +		return;
+> +
+> +	ret =3D regulator_enable(px->vdd);
+> +	if (ret) {
+> +		dev_err(px->dev, "Failed to enable regulator: %d\n", ret);
+> +		goto err_exit;
+> +	}
+> +
+> +	ret =3D clk_prepare_enable(px->xin_clk);
+> +	if (ret) {
+> +		dev_err(px->dev, "Failed to enable xin clk: %d\n", ret);
+> +		goto err_disable_reg;
+> +	}
+> +
+> +	fsleep(3000);
+> +
+> +	ret =3D gpiod_direction_output(px->reset_gpio, 0);
 
--- 
-2.98.0
+[Severity: Medium]
+Should reset_gpio be asserted at the start of
+px8618_bridge_atomic_pre_enable() before enabling vdd and xin_clk?
 
+px8618_bridge_probe() acquires reset_gpio with GPIOD_ASIS to preserve the
+bootloader splash screen, so on the first enable after probe reset_gpio is
+driven straight to de-asserted (0) without ever being asserted.  That skips
+the reset pulse on initial bring-up and can leave the PX8618 in an
+indeterminate or non-ABYP bootloader state until a full disable and
+re-enable cycle occurs.
+
+Calling gpiod_direction_output(px->reset_gpio, 1) before enabling vdd and
+xin_clk would preserve the bootloader splash during probe while ensuring a
+clean power-on reset on the first modeset.
+
+[ ... ]
+
+> +	px->bridge.of_node =3D dev->of_node;
+> +	px->bridge.pre_enable_prev_first =3D true;
+> +
+> +	return devm_drm_bridge_add(dev, &px->bridge);
+> +}
+> +
+> +static void px8618_bridge_remove(struct i2c_client *client)
+> +{
+> +	struct px8618_bridge *px =3D i2c_get_clientdata(client);
+> +
+> +	drm_bridge_unplug(&px->bridge);
+> +}
+
+[Severity: High]
+Does pairing devm_drm_bridge_add() with drm_bridge_unplug() cause a double
+drm_bridge_remove() and use-after-free on device unbind?
+
+drm_bridge_unplug() calls drm_bridge_remove(), and devm_drm_bridge_add()
+also registers drm_bridge_remove_void() as a devres action.  During unbind
+or module unload, i2c_device_remove() calls px8618_bridge_remove() before
+releasing devres, so drm_bridge_remove() runs twice on &px->bridge.
+
+The second call destroys hpd_mutex and hpd_state_mutex again and drops an
+extra bridge reference, freeing px prematurely before the earlier
+drm_bridge_put_void() devres action runs on it.  Registering the bridge
+with drm_bridge_add(&px->bridge) instead of devm_drm_bridge_add() avoids
+the duplicate removal.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-px8618-v2-=
+0-5b8052d07339@fairphone.com?part=3D5
