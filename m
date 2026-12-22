@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797959241;
-	b=k4mBWm9QiVuFXbiQHF9luXeH92DXAIJsz8TpS+BDS9oIXGEcMdPOhZkNGStH1ejWlamz
-	 QRTsUE/Te/vpyXntsamG7PU0dtngpmzGra0MwOoiApVfhH88HNZFJ7HbmAX/WWaTt33Mh
-	 PxrPVfR+IG+mSxYrEBQVzoBEU/V5QhevuDtz2X+h+Gk+rmnYvr/9X9R4jXU+bYHGEZJWJ
-	 Ve1oxTGUWGWEsOFjYa3MZ6LsIWpE4HFKW/kvws0qOfJIXn7WY3ehwtBJu3VgUFzPj9Yqn
-	 aRbwwl68K2GWLJodOWe+a4oSh4cZSUyHU6qCAItWmDd9GyOJLfmVbC6VgAhw2yYy8Wg==
+	t=1797959243;
+	b=w9052BHWBnHhXJ8mE6hMXjCVmcMsmuOKiGcFiQ/vaUpUmN4R0z3faTx6vse+9zEIjcY8
+	 NUn3zWAnhLWeUr4W5Vhrq3wzUukAVepWzqLGLJoTsL5Td+rwr/TAfisLRCGtl081jiypH
+	 LK047aIQHTdz7vPTzsdUQfH1WWCTQuBK3yalkHfsz9b/0vdRzqInEZZojONlNcSmFPJdW
+	 MMWciYXHVd7pcvvwvdiEVZEfu2Y/7N5jpAkJ4HPAI1d1N62F6ggTIvahK01bBjcU+sSfZ
+	 p1XCouHddXLn6ZNoq+F5nEmA0XQ3D2Lu5khebsg3Cl1WU16lK7NOL3wsPf5OTZf7OTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797959241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797959243;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:MIME-Version:
 	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
 	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=SXoDVqS83EpVqO4QldVAjDVwnZ6qQhsNEGRpqEVLZYc=;
-	b=k5JduUKcSJmXt0C1gmkaxg5c4sca4BjZ6TfHImy9DnPYXAc2AjVovW7d6Ni33jaSvqXq
-	 /hg2sggBrjsSPAeEVFysVSEEmzCDyxIb1zO6FDHfhovG2hnmQnlx0uJv2nthvUVA5vsY3
-	 iBV8MGhEb+P5G1sQ0jSH0q9ui0bG+thgla9/1Lomzinte3/anlpzQpeB8l9daSC3QCsAW
-	 ZByHTai80CjDXnuEs7qeg3JC10vVaABzXP37HKXKQDi5oROjaS1TK18LM9mthee3nU2BN
-	 OQ2vnarwv03oIsHtrbEYHBi8mU8ojtBMx+XEGa69zQ+QtAlp+vIw4JCQ/2vRLoJspwQ==
+	bh=hT6+P7ROZ2axk0cKjUmPbaxl1FFdq06yAgn3QYXpy1c=;
+	b=gImWAalsyV+d1pmuu/EHLWPWGt1pz/11y5Xuz+k/xBXje4FF42zLU5VVIAn+xoRRtoUZ
+	 bbGMG0vpeBLM708Q8t5A9YX4icFEtWFW/BzbkxWfl2yYCe1SJLdkFvknjYkK9k5tYvH0h
+	 qDV5VlzmVBLXCD9Lt5K6OOiEGUfP0R1N2QVFFd62A5tyxWjoJk+qSzAR0V+jGh7uumCeX
+	 1vakRDx20NAAkKdFN5JrbhvL3nkhFMsgqmhaWLYtq39sLLgItbNYUzw1o004O7z6Bvo1n
+	 STHVD/TpRi6sVbppclzmtM5Wi6GXpyMsRw0COGpyncY3KB18bUlji7ruNgZBjlVag4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uuPvakFT;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Z+w2sqUn;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10123606A33E
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:07:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10123606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FFF606A338
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87FFF606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uuPvakFT
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Z+w2sqUn
 Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261222170719euoutp01727861b43f69c4b540aa1e813e974959~zomb2QVq10405004050euoutp01j
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:07:19 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261222170719euoutp01727861b43f69c4b540aa1e813e974959~zomb2QVq10405004050euoutp01j
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261222170720euoutp02e433016e860dbac9d6178fde840d358d~zomdYbLXw3236032360euoutp02Y
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 17:07:20 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261222170720euoutp02e433016e860dbac9d6178fde840d358d~zomdYbLXw3236032360euoutp02Y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797959239;
-	bh=SXoDVqS83EpVqO4QldVAjDVwnZ6qQhsNEGRpqEVLZYc=;
+	s=mail20170921; t=1797959241;
+	bh=hT6+P7ROZ2axk0cKjUmPbaxl1FFdq06yAgn3QYXpy1c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=uuPvakFT2TBjrgpOvplIz2iUp4mAgLld5UGI5Wm2PeqrqteLz7GOY0wIWGuxL5q7x
-	 vc8eJqWzLYgQfeWKc7YVuYLrect4h9/QQIwrirGVquS4uV1jgIo+X/cofChMHD5uoO
-	 ZC/ktIcV8IjWkkJ4ooK5t2l9QU6nwzeifpWXLQGI=
+	b=Z+w2sqUnI7MUxy4jijuqEp7SE4i/hsvdxgrO0fnqgdaTM7hO3pWTWzJY6OKAar7t0
+	 QYbwiHc8HrdBhZkJiM/1nljGg2M92PhN8oLkMWQCr+w3H7b9yPlxsnjPY4PTbA/p5E
+	 hmMf1nJnHmrdwX1osi9CF5xH6wYBh2TgOEj9fe4g=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c~zombbfKzS1827618276eucas1p1g;
-	Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
+	20261222170720eucas1p183a6d80ed1ce4035e2cc8781125d3f05~zomc90BrA2005920059eucas1p1X;
+	Tue, 22 Dec 2026 17:07:20 +0000 (GMT)
 Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
 	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261222170718eusmtip262794a9f681cf06f08f82ab90a42256d~zomau5dnB2007720077eusmtip2U;
-	Tue, 22 Dec 2026 17:07:18 +0000 (GMT)
+	20261222170719eusmtip219a1f64ce1def6c16e095d1e37e4b63d~zomcSB_g00192301923eusmtip29;
+	Tue, 22 Dec 2026 17:07:19 +0000 (GMT)
 From: Marek Szyprowski <m.szyprowski@samsung.com>
 To: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
 	linux-gpio@vger.kernel.org
@@ -62,10 +62,10 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Srinivas Kandagatla
 	Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai
 	<tiwai@suse.com>, Bartosz Golaszewski <brgl@kernel.org>, Bjorn Andersson
 	<andersson@kernel.org>, Linus Walleij <linusw@kernel.org>
-Subject: [PATCH v1 2/4] ASoC: qcom: q6dsp: Re-probe clock consumers after
- registering the controller
-Date: Tue, 22 Dec 2026 18:07:08 +0100
-Message-ID: <d7863a4f62096fe5dc3e0ed63f680f4590193213.1797612032.git.m.szyprowski@samsung.com>
+Subject: [PATCH v1 4/4] ASoC: codecs: lpass-macro: Link to the clock
+ providers
+Date: Tue, 22 Dec 2026 18:07:10 +0100
+Message-ID: <fced5ac0d8bb68e894e4849865d684c2ed6fb84d.1797612032.git.m.szyprowski@samsung.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797612032.git.m.szyprowski@samsung.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -78,115 +78,158 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c
+X-CMS-MailID: 20261222170720eucas1p183a6d80ed1ce4035e2cc8781125d3f05
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c
+X-RootMTR: 20261222170720eucas1p183a6d80ed1ce4035e2cc8781125d3f05
 X-EPHeader: CA
-X-CMS-RootMailID: 20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c
+X-CMS-RootMailID: 20261222170720eucas1p183a6d80ed1ce4035e2cc8781125d3f05
 References: <cover.1797612032.git.m.szyprowski@samsung.com>
-	<CGME20261222170718eucas1p1b3b37823f858481ffb271f09c553e27c@eucas1p1.samsung.com>
+	<CGME20261222170720eucas1p183a6d80ed1ce4035e2cc8781125d3f05@eucas1p1.samsung.com>
 
-The clock controller is a child of the APR service device, so it is
-removed and registered again each time the audio DSP is restarted. The
-device links to the removed device are deleted with it, hence nothing
-probes the consumers of its clocks which the driver core unbound when it
-went away.
+The LPASS macros take their clocks from the q6afe clock controller on
+QCM2290, which is a child of the APR service device and is removed and
+registered again each time the audio DSP is restarted. fw_devlink cannot
+track this, as the DT nodes between the remoteproc and the clock
+controller are not devices, so it makes the macros consumers of the
+remoteproc device, which stays bound. The macros then keep using the
+clocks of the removed controller and runtime PM warns:
 
-Once the clock provider is registered, attach drivers to all platform
-devices without a driver from a work item. Do not use
-bus_rescan_devices(), as it stops at the first device which defers its
-probe, and do not probe the consumers from the probe of their supplier.
+  clk_unregister: unregistering prepared clock: LPASS_CLK_ID_TX_CORE_MCLK
+  WARNING: drivers/clk/clk.c:1269 at clk_core_disable+0x318/0x320
+  LPASS_CLK_ID_TX_CORE_NPL_MCLK already disabled
+  WARNING: drivers/clk/clk.c:4598 at clk_nodrv_disable_unprepare+0x4/0xc
 
-Nothing changes when there are no unbound devices.
+Add a device link to every platform device providing a clock to the va,
+rx and tx macros. The driver core then unbinds the macros and everything
+depending on them before the clock controller goes away and probes them
+again once the new one is registered.
 
 Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
 ---
- sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c | 51 ++++++++++++++++++++++-
- 1 file changed, 50 insertions(+), 1 deletion(-)
+ sound/soc/codecs/lpass-macro-common.c | 40 +++++++++++++++++++++++++++
+ sound/soc/codecs/lpass-macro-common.h |  3 ++
+ sound/soc/codecs/lpass-rx-macro.c     |  2 ++
+ sound/soc/codecs/lpass-tx-macro.c     |  2 ++
+ sound/soc/codecs/lpass-va-macro.c     |  2 ++
+ 5 files changed, 49 insertions(+)
 
-diff --git a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-index c3628f90fdb2..de203a655754 100644
---- a/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-+++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-clocks.c
-@@ -9,6 +9,7 @@
- #include <linux/platform_device.h>
- #include <linux/of.h>
- #include <linux/slab.h>
-+#include <linux/workqueue.h>
- #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
- #include "q6dsp-lpass-clocks.h"
+diff --git a/sound/soc/codecs/lpass-macro-common.c b/sound/soc/codecs/lpass-macro-common.c
+index 7f3c43763c97..476595ed30d3 100644
+--- a/sound/soc/codecs/lpass-macro-common.c
++++ b/sound/soc/codecs/lpass-macro-common.c
+@@ -2,10 +2,12 @@
+ // Copyright (c) 2022, The Linux Foundation. All rights reserved.
  
-@@ -31,6 +32,7 @@ struct q6dsp_cc {
- 	struct device *dev;
- 	struct q6dsp_clk *clks[Q6DSP_MAX_CLK_ID];
- 	const struct q6dsp_clk_desc *desc;
-+	struct work_struct rescan_work;
+ #include <linux/cleanup.h>
++#include <linux/device.h>
+ #include <linux/export.h>
+ #include <linux/module.h>
+ #include <linux/init.h>
+ #include <linux/of.h>
++#include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
+@@ -85,5 +87,43 @@ enum lpass_codec_version lpass_macro_get_codec_version(void)
+ }
+ EXPORT_SYMBOL_GPL(lpass_macro_get_codec_version);
+ 
++/**
++ * lpass_macro_link_clk_providers() - make clock providers real suppliers
++ * @dev: LPASS macro device
++ *
++ * The clocks of the LPASS macros are provided by the q6afe clock controller,
++ * which lives below the APR service device and is destroyed every time the
++ * ADSP is stopped. fw_devlink cannot track that relation, because the DT
++ * nodes in between are not devices, so it links the macros to the remoteproc
++ * device instead, which never gets unbound. As a result the macros stay bound
++ * and keep using clocks, which were unregistered together with their provider.
++ *
++ * Add an explicit device link to every platform device providing a clock to
++ * @dev, so the driver core unbinds the macros (and everything depending on
++ * them) before the provider goes away and probes them again once it is back.
++ */
++void lpass_macro_link_clk_providers(struct device *dev)
++{
++	struct of_phandle_args args;
++	struct platform_device *provider;
++	int i;
++
++	for (i = 0; !of_parse_phandle_with_args(dev->of_node, "clocks",
++						"#clock-cells", i, &args); i++) {
++		provider = of_find_device_by_node(args.np);
++		of_node_put(args.np);
++		if (!provider)
++			continue;
++
++		if (&provider->dev != dev &&
++		    !device_link_add(dev, &provider->dev, DL_FLAG_AUTOPROBE_CONSUMER))
++			dev_dbg(dev, "failed to link to clock provider %s\n",
++				dev_name(&provider->dev));
++
++		put_device(&provider->dev);
++	}
++}
++EXPORT_SYMBOL_GPL(lpass_macro_link_clk_providers);
++
+ MODULE_DESCRIPTION("Common macro driver");
+ MODULE_LICENSE("GPL");
+diff --git a/sound/soc/codecs/lpass-macro-common.h b/sound/soc/codecs/lpass-macro-common.h
+index 93d9b0ad165b..7102d196d274 100644
+--- a/sound/soc/codecs/lpass-macro-common.h
++++ b/sound/soc/codecs/lpass-macro-common.h
+@@ -41,8 +41,11 @@ struct lpass_macro {
+ 	struct device *dcodec_pd;
  };
  
- static int clk_q6dsp_prepare(struct clk_hw *hw)
-@@ -126,6 +128,42 @@ static struct clk_hw *q6dsp_of_clk_hw_get(struct of_phandle_args *clkspec,
- 	return ERR_PTR(-ENOENT);
- }
++struct device;
++
+ struct lpass_macro *lpass_macro_pds_init(struct device *dev);
+ void lpass_macro_pds_exit(struct lpass_macro *pds);
++void lpass_macro_link_clk_providers(struct device *dev);
+ void lpass_macro_set_codec_version(enum lpass_codec_version version);
+ enum lpass_codec_version lpass_macro_get_codec_version(void);
  
-+static int q6dsp_attach_dev(struct device *dev, void *data)
-+{
-+	int ret;
-+
-+	/*
-+	 * Unlike bus_rescan_devices() don't stop on the first device, which
-+	 * defers its probe: the other ones may be able to probe.
-+	 */
-+	if (!dev->driver) {
-+		ret = device_attach(dev);
-+		if (ret < 0 && ret != -EPROBE_DEFER)
-+			dev_dbg(dev, "re-probe failed: %d\n", ret);
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Consumers of these clocks (LPASS macros, LPI pinctrl) get unbound by the
-+ * driver core when this device goes away together with the APR service, i.e.
-+ * when the ADSP is stopped. Device links to the removed device are gone with
-+ * it, so nothing would probe those consumers again once the new instance of
-+ * the clock controller is registered. Do it here.
-+ */
-+static void q6dsp_rescan_consumers(struct work_struct *work)
-+{
-+	bus_for_each_dev(&platform_bus_type, NULL, NULL, q6dsp_attach_dev);
-+}
-+
-+static void q6dsp_cancel_rescan(void *data)
-+{
-+	struct q6dsp_cc *cc = data;
-+
-+	cancel_work_sync(&cc->rescan_work);
-+}
-+
- int q6dsp_clock_dev_probe(struct platform_device *pdev)
- {
- 	struct q6dsp_cc *cc;
-@@ -180,6 +218,17 @@ int q6dsp_clock_dev_probe(struct platform_device *pdev)
- 			return ret;
- 	}
+diff --git a/sound/soc/codecs/lpass-rx-macro.c b/sound/soc/codecs/lpass-rx-macro.c
+index ded0cb1c2dfb..cf89affe41e9 100644
+--- a/sound/soc/codecs/lpass-rx-macro.c
++++ b/sound/soc/codecs/lpass-rx-macro.c
+@@ -3873,6 +3873,8 @@ static int rx_macro_probe(struct platform_device *pdev)
+ 	if (IS_ERR(rx->fsgen))
+ 		return dev_err_probe(dev, PTR_ERR(rx->fsgen), "unable to get fsgen clock\n");
  
--	return devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
-+	ret = devm_of_clk_add_hw_provider(dev, q6dsp_of_clk_hw_get, cc);
-+	if (ret)
-+		return ret;
++	lpass_macro_link_clk_providers(dev);
 +
-+	INIT_WORK(&cc->rescan_work, q6dsp_rescan_consumers);
-+	ret = devm_add_action_or_reset(dev, q6dsp_cancel_rescan, cc);
-+	if (ret)
-+		return ret;
+ 	rx->pds = lpass_macro_pds_init(dev);
+ 	if (IS_ERR(rx->pds))
+ 		return PTR_ERR(rx->pds);
+diff --git a/sound/soc/codecs/lpass-tx-macro.c b/sound/soc/codecs/lpass-tx-macro.c
+index 313b783de995..29d3917ad10a 100644
+--- a/sound/soc/codecs/lpass-tx-macro.c
++++ b/sound/soc/codecs/lpass-tx-macro.c
+@@ -2878,6 +2878,8 @@ static int tx_macro_probe(struct platform_device *pdev)
+ 	if (IS_ERR(tx->fsgen))
+ 		return dev_err_probe(dev, PTR_ERR(tx->fsgen), "unable to get fsgen clock\n");
+ 
++	lpass_macro_link_clk_providers(dev);
 +
-+	schedule_work(&cc->rescan_work);
+ 	tx->pds = lpass_macro_pds_init(dev);
+ 	if (IS_ERR(tx->pds))
+ 		return PTR_ERR(tx->pds);
+diff --git a/sound/soc/codecs/lpass-va-macro.c b/sound/soc/codecs/lpass-va-macro.c
+index ee279a21afe1..ee89c54c14cd 100644
+--- a/sound/soc/codecs/lpass-va-macro.c
++++ b/sound/soc/codecs/lpass-va-macro.c
+@@ -2064,6 +2064,8 @@ static int va_macro_probe(struct platform_device *pdev)
+ 	if (IS_ERR(va->mclk))
+ 		return dev_err_probe(dev, PTR_ERR(va->mclk), "unable to get mclk clock\n");
+ 
++	lpass_macro_link_clk_providers(dev);
 +
-+	return 0;
- }
- EXPORT_SYMBOL_GPL(q6dsp_clock_dev_probe);
+ 	va->pds = lpass_macro_pds_init(dev);
+ 	if (IS_ERR(va->pds))
+ 		return PTR_ERR(va->pds);
 -- 
 2.43.0
 
