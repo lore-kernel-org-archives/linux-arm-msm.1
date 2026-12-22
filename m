@@ -1,93 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797982085;
-	b=5nSXdyWbBcZkRWrgHp2A65oD5G42BrGT2BUVTOQAMW/BAjCpEVgaHxmlLqgRRarQbOnJ
-	 SUgF5WVxjI0r6OSnJRmX40Z1hBacY+SXl/8bykqoQb24jbWwlkEuH0Ge0d+HCKh1PuK9T
-	 qULIiiyZf+jCepoKbid9X+86yKye3BEBhCDvZj6zVRKhAlrNRICO2n/RUNsowp2zrel8j
-	 Cc0btR9WulhihdbVv28YXXYuFezrKglNB58h5oK+ycxKAKSM9uLt2cn9U/X7lBc4zRZWk
-	 aHoAM0Jeq6ScRBPaYKubhM6qlc2/jJNeSpffxV23NDLr9ycVwk70WdAd2LAc9yUmsog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797982085;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CTp2OAdX34miBgmDQifw1UZu/cVOAlkGPymFHhTUuc8=;
-	b=uE04kDKc+E1idyKHdWVntWpqJ4kJQg9kL/6Lt8pAiX5qXkFQu4P9MAZc40QHiUCjdzPL
-	 rJnHokxjtwxmoo0SyPtq2uUOfiU1e370E+pZZHcquFLhmJWCyyBsJp963Tw/dE3El7taE
-	 +0Zc4573KyFnz/KsY4cEHOpkeuZSNjCSYcXqhNINaqweCZ4t6PwiX7ucOjamV4RN4GERx
-	 9TBGR3yUj9XGxm9JH4QMbfEHUOLV5hESj+4RBJ/d6tqzJf5PSJMJrWQzbTV+9y4X+fsBI
-	 v0QYfqV5kz+djWUKBuIeDfzZGsgg3ZlBAjA+Ou9FtPZOjWyRYM6IoOSbTuUin3xzgLQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NL8T+VLi;
-	arc=none smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797982981;
+	b=ydy3uA6Kxqsh6ivmcqTuD0VvPZrfcYttBw6hHQWobUPFZUqf3oKeLBS7rjb5upQ+Q659
+	 ijL+5IUIY+1O0e/7cLuYfwAPY4iQ+mMJOnnQdLHrygJEXDv3M8uStAxtI6KJ1p/arERdb
+	 lHtoJThuJjQ0FKH9b8+FSlFingfvAf/3igm3JdD1yaqCfVsSr31ib4yWfvz/i2BN5RjNf
+	 u+nN1R4cPSqz9BMBmwemeANJIPtv3ufaMKSjjml4gqdzdoY/Dw2k0F2C75IQNdVZ8MzmO
+	 ThzTsidNLaBtLDhoqvp9IS4si3olVh73dHgSloKVjAALM8Qtc1VOn0N+y58PC5iCECw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797982981;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=q5u7Aa4BUfp3KCBC6DlNBb2AS5w3y5E1A14xYAaG0bw=;
+	b=Ax112qND3LJySLtuj29iDdVgw02QEZMPlbpv9yyB50/NgOWosAsJI7EdLlcXa0U0VKTp
+	 VS3p0VHsIFwEw3usAGKPaYmjlM8BMYY0s2FdjmmDiS9U7mOkXjEgJRB2Wdv0hPFfUU3Fz
+	 WTiiqT72d3FurN+pg0x5+ddntyzp5rUpRoI85u5K+ccdwNqJ0cinYOEjFMvZ6Y+bMB9CH
+	 7yYaUSeq9uP7kVEQbviMKspOM1v7CEPdy7IBOa+/qjryP6h+t0iXmCuVy9CH1erAVMAOK
+	 FktPuaMpjXmbDyZkfsev+nekZRz0tMnZFX2K9tB83FxLywlC8tckMg2DCMHNalkxZSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+RNg3P8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D25C606A337;
+	Tue, 22 Dec 2026 23:43:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+RNg3P8
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797982980;
+	b=y77ltX1jzsjTzUuNsSrltrvEV8Pm0Rek7bC8oKT8tBqPM6yfka45vUc8dkgQsb61wrkr
+	 /gEeKvbXo7P+kW1GTAtm1DaSycDmlr8CN9EjbMgsg6/Y8CbT3gV4ts6e1Nr6n5sdNxsPh
+	 1ThgUANebKI6nuePpEs4VdqotVYYxDi/4BE+23aPfAWTEHE6RNPXm6QvwVPjwRAYX+ncI
+	 LsB9xxtFv2hj7Eq8ad1r8TKhBew+hSc1RpQkr5rkvviNouzfawwe/vkaKRp7ONH3D33HB
+	 uEJgIymmdT7Qgei284+7Q9I1tpDe+kaVAunwonraQBt+ggXN1DkZp7DZ7U7norhySTg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797982980;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=q5u7Aa4BUfp3KCBC6DlNBb2AS5w3y5E1A14xYAaG0bw=;
+	b=noB+DOo5cggF481JVSe3M5iwimYN3cTVdt3mqNuxlUc02N3PnBw2/Gp4rjagurWe6FrS
+	 Xy0e1drrSWXcRJdUTjEE6HWzQ7PRpq8lBmlVFl6pmvypi3phwkx4A978RGfjly2h1ShYu
+	 J0OIDdoZX9Q/EfonE5rZySofQJiVQXKCaMAMA4ZMRz0CoeuWu4TwYWQsqM0aQ22fZxTxg
+	 /UUrr5K6ekzOBMhH+0JOJot2ybpSpAKq1c3mrN3z2exeC5OyvYkkiKzcRGzIxGkF/sn3c
+	 EaICOcFDvoG4xIQN2ga9PhsFx56xNEZZ//i+r027D3BTV7HOM4InEazDSvrIcREXnHw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 512BB606A333
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 23:28:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 512BB606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NL8T+VLi
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3af959b569aso1080381fa.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 15:28:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797982082; x=1798586882; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CTp2OAdX34miBgmDQifw1UZu/cVOAlkGPymFHhTUuc8=;
-        b=NL8T+VLityoZ9YuInUFgs2ZFa3CMbXJ9SWTtbts2kZ7qDXd+SGq7X2f8UywNqsSl7a
-         Oc+UhxBe/4ZQQEtw9kpkzaKaLolUV+qOmkLMSBgZVEU3yu03u8s19sx5cMwUOkDWE1kj
-         ljg7WY45JMiUlDgCvJ0/0E3W+GibWlGlvHU6SMXqfDBfV1HIFKjM1puU7p5OA0lXe19h
-         jZvNMtZ8Qut+WxvEqc0bEDFqqIwGdvRk4oerWlYVALMAgOwvutI7ql1T8gLcgfZo9RCG
-         3cD3s83BgCKL4vBEplt/lTKDC04C2HfABYh8ra1ma6I7HfIuKMIqLBlR3Yrel+GysuUr
-         SD7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797982082; x=1798586882;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CTp2OAdX34miBgmDQifw1UZu/cVOAlkGPymFHhTUuc8=;
-        b=2Cwv+P//jQtAE6lFeRJCgNtLG9x+AKDJpFZ8OHyvwRMCjpkD242MI7tE9/bfqpLALA
-         P3zPkIL5MGhbMVcX8CAT0BNoA09FIoGjG4wYrwgAKwHTKGNlSd9W3YGXybbwDwAV78tg
-         /xKBKyqO5VikOGBvI6Uq/GFG51LDsnQBcQQGXlMypPAqr283TxcTJrGNgZcVaClbZurB
-         WRzO+hjdEPR4bT2T1zMvtpu4tZv3j9R80upjyiE4qZy8ccuJrbFBYEXj+I/lwmNbmgMT
-         mjMSbg3vHr0C2KrlCOTCxltAsr7+zyIw11PbGqSfarpXX8WcOqwm1dJk/CPp+P8Nbajo
-         it+A==
-X-Forwarded-Encrypted: i=1; AL+hErHTlNyzF1634epkSjYvVhiGNGNWP7qLmT9zr2DH0Kf+LUMo3HuWzr0BbJdzq5BIJMxIt8KfGFPMxUEACGyF@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIjPMqEcJk13rnkW/PvSrPZJcAbG/vFqrbkE4OoyvTG1sk4u7P
-	uKc9xAU2d4pOnFMhlFGyMZLTdgqw0meguGnhGCW0GxRBM2MRLxr3gMQ5UlL7MtHeZZE=
-X-Gm-Gg: AZFdTZer4uQu/yX9p6jehRnK34ekBwk6w0kdsCHWe/8iiyQHB7flkwed14S5uhzjBpY
-	T10st1X/ao+GNoevyd4GQhhv0/fZ3cSKIIdDSepHKwe3l5jQaE9vD8400HKkY9V0Rd+zzJ5Sms9
-	lhhg0V89hcNYZObZrugzaRcpgBaRcoOIY6KhOVM2y3l/ahZOzBQTcczGSfDpNH5N64+/0cXke57
-	vS+uAqVtfe3kjYAZwdK2MF4nSnxx2mg7u3AJqq1xODaZH/fDreM/IuvqAwsuM82RntBj0fLdddi
-	6IFWsepd7I3i103MHJaBYJK9tymvz7WLElSLnR3bRa8+5ztJkl31NlTyr27Grq57ALcDnr2peYS
-	d3bkZwk5jZ2efYfnsdZFygbaxXQc9IkYX7F0ALPrSrXX2QJDO8VTtMxrWSvaasATBSN9c7I75/x
-	7N6eASh6Tfv34QzJOGeFcQawZOVUJjJ7/6CYejXgEKplryZWKBFE1BU9UANu49V8v6KwVE78pUt
-	MWkEMWneNxM2o1d4qIZQvo26ufRROvg5GFv4MwgNrgEYUvcoYNq2fMyWBlnCtji3y/EZHmCF3Qd
-	oE1P1xbuLJuyYy2e2Ywn3ZGJNxYuBUp7cIiUBUusio/X0JidcbNPucbnTIioSKefXtgP909pofD
-	l4UHrowbUAlof/Gg=
-X-Received: by 2002:ac2:4ac1:0:b0:5c5:85b8:2e19 with SMTP id 2adb3069b0e04-5c5a3aec918mr826785e87.2.1797982082353;
-        Tue, 22 Dec 2026 15:28:02 -0800 (PST)
-Received: from thyme (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c2e063ad04sm4917691fa.36.2026.12.22.15.28.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 15:28:01 -0800 (PST)
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH 2/2] media: qcom: camss: Use dev_err_probe() on sub-device initialization
-Date: Wed, 23 Dec 2026 01:27:51 +0200
-Message-ID: <20261222232751.2767897-1-vladimir.zapolskiy@linaro.org>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 5E2DF1F000DB;
+	Tue, 22 Dec 2026 23:43:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797982980;
+	bh=q5u7Aa4BUfp3KCBC6DlNBb2AS5w3y5E1A14xYAaG0bw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=e+RNg3P8o6+b3I1hMpvlfq24xwH6uUS7I4SzwD/Le4xvCB+p99HFbrXs5XIt3whsR
+	 Y7+x9X4YN2LP41KrZYg+/ZHX0kQtb7VCua66cyg/GROHuw2QpBQdcp2hdTwHQBioUq
+	 3tr4aZpx4LF1QgYoATRXCD8biebTldCcBxV5RyyyqS1l3cnmTTEwcvej+zQWFpunTj
+	 sswkm9xkTslsAQRGM5FxNC2iiJ2Do3LAme0yA4Sz/QbrrNKAYdyYGnZoD629jgb4wG
+	 H1TUjsIYAkTEdGAl/DIAqsO/3DIN5gaK0jhsk21wAMdRptdeazvaJp1qgBvP8U9Pwn
+	 OUBJx2O8CVgUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B410A56C02;
+	Tue, 22 Dec 2026 23:42:59 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Subject: [PATCH v3 0/4] ARM: dts: qcom: msm8974-hammerhead: Fix IMU,
+ battery status and Wi-Fi
+Date: Tue, 22 Dec 2026 23:42:55 +0000
+Message-Id: <20261222-b4-hammerhead-imu-mount-matrix-v3-0-46aa9bf73c9d@enser.io>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -97,100 +84,81 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PQU7DMBBFr1J5zdB63KSBFfdALMbJpB4kO8h2o
+ qAqd8cOC9i1yzf6ev/PTSWOwkm9Hm4q8iJJplDAPB1U7yhcGWQorPCErdaIYM/gyHuOjmkA8TP
+ 4aQ4ZPOUoKxhL1KG5XJqGVJF8RR5l3QveP345zfaT+1ytNWEpMdhIoXf1VPEYeM2wVyLqGnKS8
+ hS/95mLrrKHFy0aNIxkuqbVA7/09MahPP0sk6qDFvyzlbK7Niw20xKb7nTuRsR/tm3bfgCTHGN
+ UUAEAAA==
+X-Change-ID: 20261122-b4-hammerhead-imu-mount-matrix-3baa8237755a
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Brian Masney <masneyb@onstation.org>, 
+ Luca Weiss <luca@lucaweiss.eu>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797982979; l=2215;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=8bE1vqnDVQ5d8jhjpjF+lcMylHxn0jItsFG11WNVILU=;
+ b=EsZJRcZSIKUPqV8wfj5hMlY+Bi5cl2Cgs6BqtygYr0vQ/9tFc/cujgbX7ZQImAenl7g83CAOp
+ BivyN8EiBo+CFEs06a6p5xXthGKVF9tm1+rMA1J0XcI8pF7B8KweBoH
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
 
-Initialization of CAMSS sub-devices may be deferred, for instance, CSIPHY
-sub-device initialization returns -EPROBE_DEFER if CAMSS is probed before
-the CSI-2 PHY driver, logging a misleading error message:
+Four fixes for the LG Nexus 5: the IMU probes and has the
+right orientation, the battery status follows the charger, and Wi-Fi
+survives system suspend.
 
-  csiphy 0 init fail
+Tested on a Nexus 5 (D820) with next-20261221. 1/4 was tested with only
+device tree changes on top. The other results are from a kernel that also
+had the pending MSM8974 IOMMU series [1], which the display needs, and
+fixes for other Nexus 5 problems that I will send separately.
 
-Use dev_err_probe() in camss_init_subdevices() to avoid logging an error
-on probe deferral, and unify the error messages across all sub-devices.
+      without                        with
+1/4   probe fails with -ENXIO        MPU6515, AK8963, BMP280 register
+2/4   lying on its left side,        same pose, x = +9.0 m/s^2; upright,
+      x = -9.0 m/s^2                 y = +9.8; face up, z = +9.4
+3/4   battery Unknown while the      battery Full, as the charger
+      charger is Charging
+4/4   no Wi-Fi after the first       Wi-Fi works after 10 of 10 short
+      s2idle                         s2idle cycles (1 to 6 s)
 
-Signed-off-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+dtbs_check reports no new warnings for this board.
+
+[1] https://lore.kernel.org/r/20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com
+
 ---
- drivers/media/platform/qcom/camss/camss.c | 44 +++++++++--------------
- 1 file changed, 17 insertions(+), 27 deletions(-)
+Changes in v3:
+- Tested on linux-next instead of a 6.16-based kernel (Krzysztof)
+- Sent as one series instead of separate patches (Krzysztof)
+- Moved the test notes out of the commit messages (Konrad)
+- New patch 1/4: the IMU did not probe on linux-next without it
+- New patch 4/4
+- Link to v2: https://lore.kernel.org/r/20261221-b4-hammerhead-imu-mount-matrix-v2-1-36ae38048f22@enser.io
+- Link to v2: https://lore.kernel.org/r/20261221-b4-hammerhead-gauge-supply-v2-1-6dd427d1acd4@enser.io
 
-diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
-index 189f4bada15a..e3fb4d1a645c 100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -5416,23 +5416,20 @@ static int camss_init_subdevices(struct camss *camss)
- 							    res->csiphy_res[i].csiphy.id);
- 		}
- 
--		if (ret < 0) {
--			dev_err(camss->dev, "csiphy %d init fail\n",
--				res->csiphy_res ? res->csiphy_res[i].csiphy.id : i);
--			return ret;
--		}
-+		if (ret < 0)
-+			return dev_err_probe(camss->dev, ret,
-+					     "Failed to init csiphy%d sub-device\n",
-+					     res->csiphy_res ? res->csiphy_res[i].csiphy.id : i);
- 	}
- 
- 	if (camss->tpg) {
- 		for (i = 0; i < camss->res->tpg_num; i++) {
- 			ret = msm_tpg_subdev_init(camss, &camss->tpg[i],
- 						  &res->tpg_res[i], i);
--			if (ret < 0) {
--				dev_err(camss->dev,
--					"Failed to init tpg%d sub-device: %d\n",
--					i, ret);
--				return ret;
--			}
-+			if (ret < 0)
-+				return dev_err_probe(camss->dev, ret,
-+						     "Failed to init tpg%d sub-device\n",
-+						     i);
- 		}
- 	}
- 
-@@ -5440,11 +5437,9 @@ static int camss_init_subdevices(struct camss *camss)
- 	for (i = 0; i < camss->res->vfe_num; i++) {
- 		ret = msm_vfe_subdev_init(camss, &camss->vfe[i],
- 					  &res->vfe_res[i], i);
--		if (ret < 0) {
--			dev_err(camss->dev,
--				"Fail to init vfe%d sub-device: %d\n", i, ret);
--			return ret;
--		}
-+		if (ret < 0)
-+			return dev_err_probe(camss->dev, ret,
-+					     "Failed to init vfe%d sub-device\n", i);
- 	}
- 
- 	/* Get optional CSID wrapper regs shared between CSID devices */
-@@ -5472,20 +5467,15 @@ static int camss_init_subdevices(struct camss *camss)
- 		ret = msm_csid_subdev_init(camss, &camss->csid[i],
- 					   &res->csid_res[i],
- 					   res->csid_res[i].csid.id);
--		if (ret < 0) {
--			dev_err(camss->dev,
--				"Failed to init csid%d sub-device: %d\n",
--				i, ret);
--			return ret;
--		}
-+		if (ret < 0)
-+			return dev_err_probe(camss->dev, ret,
-+					     "Failed to init csid%d sub-device\n", i);
- 	}
- 
- 	ret = msm_ispif_subdev_init(camss, res->ispif_res);
--	if (ret < 0) {
--		dev_err(camss->dev, "Failed to init ispif sub-device: %d\n",
--		ret);
--		return ret;
--	}
-+	if (ret < 0)
-+		return dev_err_probe(camss->dev, ret,
-+				     "Failed to init ispif sub-device\n");
- 
- 	return 0;
- }
--- 
-2.51.0
+---
+Erik Peterson (4):
+      ARM: dts: qcom: msm8974-hammerhead: Power the IMU from lvs1
+      ARM: dts: qcom: msm8974-hammerhead: Fix the IMU mount matrix
+      ARM: dts: qcom: msm8974-hammerhead: Link the fuel gauge to its charger
+      ARM: dts: qcom: msm8974-hammerhead: Keep the Wi-Fi card powered in suspend
+
+ arch/arm/boot/dts/qcom/qcom-msm8974-lge-nexus5-hammerhead.dts | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261122-b4-hammerhead-imu-mount-matrix-3baa8237755a
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
+
 
