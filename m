@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797972829;
-	b=wEkV+h3msst2xGgURCSL8K+CoUIWQc3LqMgMYaXLEybrfh5oCHiuYLjmWAvvfNc15BNR
-	 W3FjxObxGQWrVOcl9w/xMArWMA4xtGdor+ro677o9+clKVnWWaYwnkWbM0KDFbi2YDr8K
-	 a1iA85BT/h9jLioQoiygctYpDGOpJmKfAoi080Xqb1aLuWlFcG3YziFzjdPv5o09zvwoG
-	 FkCPVTwFwzwy7FpmjC4O788j3cO3KxuyOlnWBcuJNf+HBazuVY9K/OL+nMI3TwkNmU1DG
-	 fEdZaNzPvxU33mYkUl1mzX3YruTbuQpynLAGxVDwTc9yPdUErFR6UcDjT/oCajwsrxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972829;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=466Q4PqCn2YaUfXkjLqUPGoBFrgyFPj+93c6SnrTRXk=;
-	b=JhaI072lTrc4FQGYjibmkPoPvuiRxUwcNarxUNBWlY28v2XJeC7agstP1iVYvD8q9od7
-	 KClonPwLRp8uybCvfL1wb2fxxirGyzg3g3Ude8hfZ4i1n0y478+5RHCc97cKyXLG1ButM
-	 HA5UXG5fSTXqN7JHq4zkDbMfUkCS72NAge1mMFfDmvfH3LilMqNnz52e3EqfsylWjC4rS
-	 QfCHpX1AMfkEr00P53OIxB4bcfvrTD/i3quGWe7rFrridzp0zdtMqzVP/KqeWeUj41ecQ
-	 QOOQS7HxdFttjc0+r58/KMyzCl1/C3UeP4XWi9wTxir6zIc+3QN8gX4ugDzltgzuXLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkQEUakF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797973638;
+	b=pwpqpED/HlTfmnEXwcxvyky/TeB9Wm9BinEJUSVMynGXFf0TSJ3H5py8eSEH+LcOfzbo
+	 crMYBX/xM0OMlnWYraEk65qDm6NSE1b7WnvL8pkNBz8XuuqmgBjv+8WPp75L2de1jmk5s
+	 WmU7qgqn8cHE6YI0XhGCepeXDVc1L4em1Rev1wnG/iWedGZUad0goEngaMNQ48ul7R7Vf
+	 HmsJJvTwOnelIh0Qf9ivCCOWyzj9eJCOXtcKB+Ixev3kt7a5VZH7i1ZysAgztYAYSWN1+
+	 /nBEFjJE7Nb8ZifL0Fh7npAKV4XtsvSdZY4TQ1fBmIJGNZyRz4tgt1ZAjFlgGm89oAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973638;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=StCUMIX4f9kUClKWCngmZmTE34sDU6mOKAkUs/Ld0eg=;
+	b=D+gQpuOblf5CjZOLIBp/rqY16btzHpUP8dg6lkU9BW7WuoeLCtLRj/HFV5fgoJU3JK8U
+	 2CkPMi8XxY1zcImVOy52fIesPruCCZgHLBLJwi//8Hca3SYIMeKCrRSajviZNL+omXAH9
+	 a7vtVYzICIJswp4dWzy74P5EzccOSDgf4H5Chw59aimoAdXfHRBDQqCs5RoF70fw9y6Mw
+	 sErYRn35njyomSlvfYDwIFUkUgrMTSdwMiEnQbF2wxgU7fXKU+3q7cd3Dr90hhsMUfqf2
+	 MmUXYbeHKbhw3vjK/4znl/ytRkaQmlGRXNRDZJsvlcZWQZKIvMQ/L1F8zLURHnj+gAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaqP6Hsp;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E127606A333;
-	Tue, 22 Dec 2026 20:53:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170A1606A31A;
+	Tue, 22 Dec 2026 21:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkQEUakF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797972829;
-	b=g7cb13lQZwbuxmpl2FMzWbPEa97+obRATFhxfE+8JU6HSbD4NAHpEQqSxfrW+9ZXsbn5
-	 xPjM7wNh1AVpeLbltgN+oQyXZxSS3Dvef7Mac5nn3coFHvAVpVTZuQ8vlItIeu5y+mBCV
-	 7Pwjt0KjtSyuTtoeC6CFZquoSacGUjO4i0I9LyQ4yn+tgDMqOZUoccxRVGF5ZgZEeYOk/
-	 rlm0jdwkC+Go3O+7Cndv64zqkZqmOcs/r0SuqkEiDoIvdSFwNuAQ1oX0WNWYtOB/8oDXg
-	 10HpYTQF9lEOfkWlqlEFw/yslEiRghPjJFYuk5C/0yMU7yLxcShWUKTCkIrSFRWZerQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797972829;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=466Q4PqCn2YaUfXkjLqUPGoBFrgyFPj+93c6SnrTRXk=;
-	b=QTcTMi38Rt5cpdqljOktFC4Dui9CJmDO5yFh1y7sLsCy2fox4ENlnliT01O1RDMkJV4q
-	 6UikMZcLe602j/aWCmF/ZJE8q20dXDtLTSW8svJRt7t4MfJcJWKctAk7hWhiiDe3tb4cr
-	 4MJrAMA7rIVJ9ybx1PBPrJQFI9wTDOS7yFVZwV380I6VWxOCvyYib8vrr7eduCgNV9zj/
-	 2OTEen6dXyLnoVlOgdV5VkMIv51qUGveZwJESXuSxJwD47VnAV/BhNG05WjRVdvwhsdtR
-	 ChZ3nwrs5170j4z5CXODxMted+4+2W5s9gq83pC7gTR2w/bmXHXO20Jj1Vgv/FzLViw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9E84D1F000D9;
-	Tue, 22 Dec 2026 20:53:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaqP6Hsp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8A921F000D9;
+	Tue, 22 Dec 2026 21:07:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972829;
-	bh=466Q4PqCn2YaUfXkjLqUPGoBFrgyFPj+93c6SnrTRXk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WkQEUakFvY2rJBjWGieoBHNaBXaTrOmtHHX1N5c7lp4U3ysJvEd0b4klQFTeqxSB1
-	 p5YRMs9tHL7eyAlGtWCLdB9pxsDrPDTy6KJJNvV0u828OFfiR55Z9jllYkHoLIi3Ky
-	 ryhj5QW/s28SlTfgLmWGVxG1UR68VYPAAVUOt9T3t75kJ+WVC9RwdYuTlpH/lwg7mM
-	 DcgK+hopJtTjoLBWLAZ2xuHRXC6ABuQIZVtfGYoz1QHnKbMtuSlNZG4mW/IlMUzV0j
-	 8x5j2ZpR9kWM0kIayMP8eAKpwTPiTJBp43VJle7DoqWav2INS0t1JLfZT0PhcyUcGN
-	 f8/6klEcftODg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1474856ACA;
-	Tue, 22 Dec 2026 20:53:48 +0000 (UTC)
-From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
-Date: Tue, 22 Dec 2026 21:53:35 +0100
-Subject: [PATCH] clk: qcom: branch: only report branches as enabled when
+	s=k20260515; t=1797973637;
+	bh=StCUMIX4f9kUClKWCngmZmTE34sDU6mOKAkUs/Ld0eg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SaqP6Hspnf6mETy0Jbxdo0MKOh42ZBjoZrMuMC3ykNNYsFLN+MxLE6PM6a7qHOltT
+	 b4VjWoN/EiK1JQX5zvA750Np1PFk1xk8wnujlLWq2V48xN8XvgR/YvUJle0Obc4+PH
+	 ctiQz//ZnTEytrH2JOzZiCmuGOhEfUkO477uWF5X1C+0AnME4gf1ctJhA3BsMFRxrd
+	 wkRBdTbvL4yPmFvz79iIhpfFQVVD/uE0D9dBFDgK7vXIL7nR+VG3U6w2cKuF/Vvrsk
+	 yF3+iRmeu4BcR/3JRiXiGrX5U8ShVaCwwRUL7DAR8UN+QSYG/4aCdJ1y2IiRElLRLs
+	 Izk0nWYnUFY0g==
+Message-ID: <sashiko-outbox-285003@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] clk: qcom: branch: only report branches as enabled when
  they are running
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jens Glathe" <jens.glathe@oldschoolsolutions.biz>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
+In-Reply-To: <20261222-clk_qcom_branch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz>
+References: <20261222-clk_qcom_branch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,161 +60,174 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-clk_qcom_branch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MUQqDMAwA0KtIvleoQRx6lTFKm2Ya7NKtBdkQ7
- 76yz/fzDqhchCvM3QGFd6mStaG/dECr14WNxGZAi2OPiIbS5t6Uny4Ur7Q6Vh8SR5c1fc3AYbo
- OEcnaEVrxKvyQz7+/3c/zB/g9IARuAAAA
-X-Change-ID: 20261222-clk_qcom_branch_enabled_only-4eb974d2c006
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- Ethan RAMSEY <132889564+3thanRam@users.noreply.github.com>, 
- Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797972827; l=5119;
- i=jens.glathe@oldschoolsolutions.biz; s=20240919;
- h=from:subject:message-id;
- bh=Y67vLLRNvB5jxooyDyelp4K+OxqiIGCdaGqivgTQu9c=;
- b=qwOsGumSh9n7j6YO/SidRBLGSEOghlls+CB02EsoqJmvOwt0n5hw/avj8lxmPXfpQO+ZsGGCY
- DZknKdRnuy6DTyj9aqXQuhtIHYyA8zbD/dSglM5IWmyhBFiF7SE/5Yl
-X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
- pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
-X-Endpoint-Received: by B4 Relay for
- jens.glathe@oldschoolsolutions.biz/20240919 with auth_id=216
-X-Original-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Reply-To: jens.glathe@oldschoolsolutions.biz
-Content-Transfer-Encoding: 7bit
+Date: Tue, 22 Dec 2026 21:07:17 +0000
 
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] clk: qcom: clk_branch2_is_enabled() skips unused clock and
+  memory cleanup
+- [Medium] clk: qcom: clk_branch2_is_enabled() omits halt check on voted
+  branches
+- [Medium] clk: qcom: clk_branch2_is_enabled() reads uninitialized val
+  on regmap error
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] clk: qcom: uninitialized stack memory in
+  clk_branch_in_hwcg_mode() [1]
+--
 
-clk_branch2_ops and its variants implement .is_enabled (and
-.is_prepared) with clk_is_enabled_regmap(), which only reads the CBCR
-enable bit.  Firmware can leave that bit set on a branch that has
-stopped since, e.g. because the PHY sourcing the clock was reset before
-handover.  The clock core then treats the branch as enabled in
-clk_disable_unused(), clk_summary and clk_hw_is_enabled() /
-__clk_is_enabled(), although CLK_OFF in the same register says that it
-is halted.
+commit 1b484e4a46f3d7998c407eef810c49e725c52455
+Author: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-This was seen on a Dell Latitude 5455 (X1P), where the UEFI leaves the
-enable bits of disp_cc_mdss_dptx3_link_clk and
-disp_cc_mdss_dptx3_pixel0_clk set while CLK_OFF reads 1.  A consumer
-that uses __clk_is_enabled() to find the clocks left running by the
-bootloader, and then takes them over, ends up calling clk_enable() on a
-halted branch, and the halt check of the enable path times out:
+clk: qcom: branch: only report branches as enabled when they are running
 
-  disp_cc_mdss_dptx3_link_clk status stuck at 'off'
-  WARNING: ... clk_branch_toggle
+This commit adds clk_branch2_is_enabled() to check the branch halt status in
+addition to the enable bit, and uses it for clk_branch2_ops,
+clk_branch2_aon_ops, clk_branch2_mem_ops, and clk_branch2_prepare_ops.
 
-Add clk_branch2_is_enabled(), which additionally requires the branch
-status to report "on", using the same check that clk_branch2_enable()
-waits for. The status is only consulted for BRANCH_HALT and
-BRANCH_HALT_ENABLE branches that are not in hardware clock gating mode.
-Voted branches (the enable bit is this master's vote, the status the
-aggregate of all voters), branches without a usable status bit
-(BRANCH_HALT_DELAY, BRANCH_HALT_SKIP) and branches under hardware clock
-gating keep reporting the plain enable bit.
-
-Use the helper for .is_enabled of clk_branch2_ops, clk_branch2_aon_ops
-and clk_branch2_mem_ops, and for .is_prepared of
-clk_branch2_prepare_ops. clk_branch_ops and clk_branch_simple_ops are
-left alone.
-
-As a consequence, clk_disable_unused() no longer clears a stale enable
-bit on a branch that is halted when it runs.
-
-Tested on a Lenovo IdeaCentre Mini 01Q8X10 (X1P42100) and a Lenovo
-ThinkPad T14s (X1E78100).
-
-Reported-by: Ethan RAMSEY <132889564+3thanRam@users.noreply.github.com>
 Link: https://github.com/jglathe/linux_ms_dev_kit/issues/105
-Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
----
- drivers/clk/qcom/clk-branch.c | 38 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/clk/qcom/clk-branch.c b/drivers/clk/qcom/clk-branch.c
-index 444e7d8648d42..68c7f31e7fd6f 100644
---- a/drivers/clk/qcom/clk-branch.c
-+++ b/drivers/clk/qcom/clk-branch.c
-@@ -59,6 +59,36 @@ static bool clk_branch2_check_halt(const struct clk_branch *br, bool enabling)
- 	return (val & CBCR_CLK_OFF) == (invert ? 0 : CBCR_CLK_OFF);
- }
- 
-+/*
-+ * The enable bit only says that a clock was requested. Firmware may leave it
-+ * set on a branch that has stopped since, e.g. because its PHY source was
-+ * powered down. Report such a branch as disabled, so that "enabled" means
-+ * the clock is actually running.
-+ *
-+ * The status bit is only consulted when it describes this branch alone and
-+ * is checked on enable anyway: not for voted branches, where the enable bit
-+ * is our vote and the status is the aggregate of all voters; not for
-+ * branches without a usable status bit (BRANCH_HALT_DELAY, BRANCH_HALT_SKIP);
-+ * and not under hardware clock gating, which may halt the branch at any time.
-+ */
-+static int clk_branch2_is_enabled(struct clk_hw *hw)
-+{
-+	struct clk_branch *br = to_clk_branch(hw);
-+	int ret;
-+
-+	ret = clk_is_enabled_regmap(hw);
-+	if (ret <= 0)
-+		return ret;
-+
-+	if (br->halt_check != BRANCH_HALT && br->halt_check != BRANCH_HALT_ENABLE)
-+		return 1;
-+
-+	if (clk_branch_in_hwcg_mode(br))
-+		return 1;
-+
-+	return clk_branch2_check_halt(br, true);
-+}
-+
- static int clk_branch_wait(const struct clk_branch *br, bool enabling,
- 		bool (check_halt)(const struct clk_branch *, bool))
- {
-@@ -168,20 +198,20 @@ static void clk_branch2_mem_disable(struct clk_hw *hw)
- const struct clk_ops clk_branch2_mem_ops = {
- 	.enable = clk_branch2_mem_enable,
- 	.disable = clk_branch2_mem_disable,
--	.is_enabled = clk_is_enabled_regmap,
-+	.is_enabled = clk_branch2_is_enabled,
- };
- EXPORT_SYMBOL_GPL(clk_branch2_mem_ops);
- 
- const struct clk_ops clk_branch2_ops = {
- 	.enable = clk_branch2_enable,
- 	.disable = clk_branch2_disable,
--	.is_enabled = clk_is_enabled_regmap,
-+	.is_enabled = clk_branch2_is_enabled,
- };
- EXPORT_SYMBOL_GPL(clk_branch2_ops);
- 
- const struct clk_ops clk_branch2_aon_ops = {
- 	.enable = clk_branch2_enable,
--	.is_enabled = clk_is_enabled_regmap,
-+	.is_enabled = clk_branch2_is_enabled,
- };
- EXPORT_SYMBOL_GPL(clk_branch2_aon_ops);
- 
-@@ -195,6 +225,6 @@ EXPORT_SYMBOL_GPL(clk_branch_simple_ops);
- const struct clk_ops clk_branch2_prepare_ops = {
- 	.prepare = clk_branch2_enable,
- 	.unprepare = clk_branch2_disable,
--	.is_prepared = clk_is_enabled_regmap,
-+	.is_prepared = clk_branch2_is_enabled,
- };
- EXPORT_SYMBOL_GPL(clk_branch2_prepare_ops);
+> diff --git a/drivers/clk/qcom/clk-branch.c b/drivers/clk/qcom/clk-branch.c
+> index 444e7d8648d42..68c7f31e7fd6f 100644
+> --- a/drivers/clk/qcom/clk-branch.c
+> +++ b/drivers/clk/qcom/clk-branch.c
+> @@ -59,6 +59,36 @@ static bool clk_branch2_check_halt(const struct clk_br=
+anch *br, bool enabling)
+>  	return (val & CBCR_CLK_OFF) =3D=3D (invert ? 0 : CBCR_CLK_OFF);
+>  }
+> =20
+> +/*
+> + * The enable bit only says that a clock was requested. Firmware may lea=
+ve it
+> + * set on a branch that has stopped since, e.g. because its PHY source w=
+as
+> + * powered down. Report such a branch as disabled, so that "enabled" mea=
+ns
+> + * the clock is actually running.
+> + *
+> + * The status bit is only consulted when it describes this branch alone =
+and
+> + * is checked on enable anyway: not for voted branches, where the enable=
+ bit
+> + * is our vote and the status is the aggregate of all voters; not for
+> + * branches without a usable status bit (BRANCH_HALT_DELAY, BRANCH_HALT_=
+SKIP);
+> + * and not under hardware clock gating, which may halt the branch at any=
+ time.
+> + */
+> +static int clk_branch2_is_enabled(struct clk_hw *hw)
+> +{
+> +	struct clk_branch *br =3D to_clk_branch(hw);
+> +	int ret;
+> +
+> +	ret =3D clk_is_enabled_regmap(hw);
+> +	if (ret <=3D 0)
+> +		return ret;
+> +
+> +	if (br->halt_check !=3D BRANCH_HALT && br->halt_check !=3D BRANCH_HALT_=
+ENABLE)
+> +		return 1;
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261222-clk_qcom_branch_enabled_only-4eb974d2c006
+[Severity: Medium]
+Should this also check the halt status for BRANCH_HALT_VOTED and
+BRANCH_HALT_ENABLE_VOTED branches?
 
-Best regards,
--- 
-Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+By this point clk_is_enabled_regmap() has already confirmed our vote bit is
+set.  Because votes are OR-combined in hardware, no other voter can force t=
+he
+branch to halt once our vote is active, and clk_branch_wait() does poll the
+halt bit on enable for voted branches.
 
+Excluding them leaves non-HWCG voted clocks such as disp_cc_mdss_mdp_lut_clk
+in dispcc-x1e80100.c reporting enabled when halted by firmware, so a handov=
+er
+consumer calling clk_enable() still hits the status stuck at 'off' warning
+and -EBUSY timeout.
 
+> +
+> +	if (clk_branch_in_hwcg_mode(br))
+> +		return 1;
+> +
+> +	return clk_branch2_check_halt(br, true);
+> +}
+
+[Severity: Medium]
+Can clk_branch_in_hwcg_mode() and clk_branch2_check_halt() read an
+uninitialized stack variable val if regmap_read() fails?
+
+clk_is_enabled_regmap() checks the regmap_read() return value and propagates
+errors, so this regresses .is_enabled and .is_prepared on fallible regmaps
+such as the MDIO-backed clocks in nsscc-qca8k.c.
+
+If the second read fails, clk_branch2_is_enabled() evaluates garbage bits in
+val and returns a bogus enabled state to the clock core instead of the erro=
+r.
+
+[Severity: High]
+This problem wasn't introduced by this patch, but clk_branch_in_hwcg_mode(),
+clk_branch_check_halt(), and clk_branch2_check_halt() all ignore
+regmap_read() failures and evaluate an uninitialized stack val [1].
+
+On a transient bus error or register misconfiguration during clock state
+verification, those helpers can falsely conclude that a clock has halted,
+enabled, or entered hardware-gated mode.
+
+[ ... ]
+
+> @@ -168,20 +198,20 @@ static void clk_branch2_mem_disable(struct clk_hw *=
+hw)
+>  const struct clk_ops clk_branch2_mem_ops =3D {
+>  	.enable =3D clk_branch2_mem_enable,
+>  	.disable =3D clk_branch2_mem_disable,
+> -	.is_enabled =3D clk_is_enabled_regmap,
+> +	.is_enabled =3D clk_branch2_is_enabled,
+>  };
+>  EXPORT_SYMBOL_GPL(clk_branch2_mem_ops);
+> =20
+>  const struct clk_ops clk_branch2_ops =3D {
+>  	.enable =3D clk_branch2_enable,
+>  	.disable =3D clk_branch2_disable,
+> -	.is_enabled =3D clk_is_enabled_regmap,
+> +	.is_enabled =3D clk_branch2_is_enabled,
+>  };
+>  EXPORT_SYMBOL_GPL(clk_branch2_ops);
+> =20
+>  const struct clk_ops clk_branch2_aon_ops =3D {
+>  	.enable =3D clk_branch2_enable,
+> -	.is_enabled =3D clk_is_enabled_regmap,
+> +	.is_enabled =3D clk_branch2_is_enabled,
+>  };
+>  EXPORT_SYMBOL_GPL(clk_branch2_aon_ops);
+> =20
+> @@ -195,6 +225,6 @@ EXPORT_SYMBOL_GPL(clk_branch_simple_ops);
+>  const struct clk_ops clk_branch2_prepare_ops =3D {
+>  	.prepare =3D clk_branch2_enable,
+>  	.unprepare =3D clk_branch2_disable,
+> -	.is_prepared =3D clk_is_enabled_regmap,
+> +	.is_prepared =3D clk_branch2_is_enabled,
+>  };
+>  EXPORT_SYMBOL_GPL(clk_branch2_prepare_ops);
+
+[Severity: Medium]
+Can reporting halted branches as disabled prevent clk_disable_unused() and
+clk_unprepare_unused() from clearing armed hardware enable and memory power
+bits?
+
+clk_disable_unused_subtree() and clk_unprepare_unused_subtree() only call
+disable/unprepare when .is_enabled or .is_prepared returns true.  Leaving
+CBCR_CLOCK_ENABLE armed on an unused branch causes it to start clocking
+untracked once its enclosing GDSC or shared parent RCG powers on.
+
+When a sibling consumer later disables that shared RCG and
+clk_rcg2_shared_disable() parks it on XO, the stale armed branch keeps the
+RCG running on XO.
+
+For clk_branch2_mem_ops, skipping clk_branch2_mem_disable() also leaves SRAM
+memory power bits in mem_enable_reg asserted, since clk_branch2_is_enabled()
+never checks mem_enable_reg.
+
+[1] https://sashiko.dev/#/bug/linux-31579d91-8582-418d-bc37-585fb0e8d588
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-clk_qcom_b=
+ranch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz?part=3D1
