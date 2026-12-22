@@ -1,62 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922252;
-	b=S5rCVy6GVEN3XYeBWTNO/I8114ffZtQsQf3C0BMptyErOw+vkNJ4eocDvRS73k26KF2V
-	 uSjXjJccJr5LPiXVcAqMqsqLAeAVMHTr0QSOXQI1K3kUuxluKlnvZnlijIYYI3t8T/g6Y
-	 V64/ryWvzoaflxr6Fm4PAhDnAx3njJYv2ThBAAUk+od9F4xsY4+dq3kREUJGMXzEjaj1Y
-	 R1FMEk0zznb8UrAC37EU86stU5xWwIheAGo6O+LObakq3Kkl7sAvCsl1pcp5j/McyZnku
-	 bMR4P7cfatMxv6ChAAHIsi9/uAu01fjfomN/+OLgO8WyyJQZN2/JbcoULvob54b0oow==
+	t=1797922423;
+	b=pwas5xGN0DV/ke1ZAqx9xBbTvQnfPXDNPWt285UEQ4Z1ujCf4Dckbw5GqscVdWaU44LD
+	 P5Xa7mR6hmpuHcjKxfdgr/p/+LHSwZ1qHS0rZX0Drexew8jev5uip/bHQU4ox2jzYK8YO
+	 xG8+lQSD8XMSxxJIUWl7Bf/HHoBRQ0DohY1NYr91f65VWYEvH9W4gXCK0VAj0X0SPKzow
+	 BwTskg144/HhteuSNzDhIGBWhFYaonISxXou1p0G8FSIsBjNZSX1Yol+IPzPHL12f29CN
+	 CLe/vhWScRvyb+j6F+bvzvKPi+hsi6Kc7pzGhiJG50h+jJl0hXmqjX8Qvna8b65D0oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922252;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Jjt8m6RlZA0znQ7DPWLdcT3vzOWvcqrbQZUSuWN3wZ8=;
-	b=1erd/qnww9LtS9FuWpVqVLPou9oUnLtIS4eaeWme9e49N1j8WlQ2FFWQwhtcZwHM7eu5
-	 PuUxcpaXZxDcNvdV1lhc5feVm+l9yXY70AX4gglZtgGk3gWdo1xm33SwCcqOzyrD4CeLo
-	 YvqJMAZIDPMjsZ1MyAKDXmslN0RAVMRYjD1Jx/qFJwcDGqf7i4ysSuiNh8nDk9kOaNgAD
-	 bFaeLUwrm3sFnnjzKFPLte1Er8Jk0Gl2HMfaz9+U6C48llqs74iItvwtVBHlKOrTvh6Xg
-	 DISYX1fW1SMdHMprTYZisERY9wlEvkvrZEpLCbismS0TodVYfXh7JB3jwiXocDoffmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922423;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=SV1MCcFaXXpXewe2n6fQpkhovH0iXCkHRiqb2EMXaJ8=;
+	b=0a5wH6ohojz5ak41VutVZtehOoUOi5NI7+XhtHwLIVKYLwTiS32EsRwfFQYDbQ7agpqB
+	 BRWBwBDnIGZ9aqFNfZOrpp2TZn83uRo1Em4oxYepbJv0VQnYoCeBFttlHpltaHemrlVpW
+	 t1dAJNURonKFQ4udv29Q7aUGU/sbC2kfoG30b0JfCjT1WJQjfc8VlVTVbCQzirhwW+/XP
+	 D3f9EQWXCeNlVUHT71HTBeO8ZZiOYnrdz9XRhxJ/JZxvOkwu7OcRjMk8fk+PMIBHGo9ka
+	 NxGAi36vY04wh8Zm/oiWL8E+bbg/2atIrAjPWyIfjr7cFp9eosw/4/x3dMRvei4gO+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNLT8VWi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756DD606A31A;
-	Tue, 22 Dec 2026 06:50:52 +0000 (UTC)
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Tbb/YCEv";
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C6D70606A333;
+	Tue, 22 Dec 2026 06:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6D70606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNLT8VWi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708491F000D9;
-	Tue, 22 Dec 2026 06:50:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797922252;
-	bh=Jjt8m6RlZA0znQ7DPWLdcT3vzOWvcqrbQZUSuWN3wZ8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QNLT8VWiAfYxP+134pLR5vP72A18lT+PMgU5dCe2HdR+E91/TKrFCYWwLnGjx0RjW
-	 pBElPrGV354EH0yO7PDHU8cKvKJAJvjUT7uHViUz0UvTXcrgXX5fbK4ZtLLq1QLgRt
-	 s4MerXYcwTNzA43UVb5LcBpKzUVcpeAR0HfbkU8nBM4mXCKOAoT0wrsdjWSqZckmcA
-	 /TztAgoXJiYwj6zmD83F6/8hqeNAlr2UQGcSfq9HW94dmxtspe+gZUropkF+Y1PBqJ
-	 ChsTKsXte2QGLTLO9XjTw5lx40UK4b3uUiDL5OfwXmAzK2IXtQH3/EuHXWI9HEQJo5
-	 wF63fAo0LopMA==
-Message-ID: <sashiko-outbox-283895@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] soc: qcom: ice: Migrate to the TZ agnostic ICE
- APIs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Harshal Dev" <harshal.dev@oss.qualcomm.com>, "Eric Biggers" <ebiggers@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Abel
- Vesa" <abelvesa@kernel.org>, "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Neeraj
- Soni" <neeraj.soni@oss.qualcomm.com>, "Manivannan Sadhasivam" <manivannan.sadhasivam@oss.qualcomm.com>, "Sumit
- Garg" <sumit.garg@oss.qualcomm.com>, "Selvam Sathappan Periakaruppan" <selvam.periakaruppan@oss.qualcomm.com>, "Jens
- Wiklander" <jens.wiklander@oss.qualcomm.com>
-Cc: "Basant Kumar" <basantk@qti.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org, op-tee@lists.trustedfirmware.org
-In-Reply-To: <20261222-ice-migrate-tee-svc-v3-3-223c4c4d630b@oss.qualcomm.com>
-References: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
- <20261222-ice-migrate-tee-svc-v3-3-223c4c4d630b@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Tbb/YCEv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=SV1MCcFaXXpXewe2n6fQp
+	khovH0iXCkHRiqb2EMXaJ8=; b=Tbb/YCEvnW/zEh0hZ375GHyXHrBMPjH8CVh9j
+	7sxZF1S2A/jKSBnRf83oN3Df31wk1+epk7FU7BOcgUPMWu4QhTGvGmMyjKIzL8xh
+	84k0UwKzmyKBDbWLmjposHMJ3hImVKE6s15H530FFZjZwIvK1/bdIEElEhpVXD/6
+	PxQRig=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgCHeCBzHiprCiTAAA--.1014S2;
+	Tue, 22 Dec 2026 14:53:39 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S13;
+	Tue, 22 Dec 2026 14:53:37 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
+ Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] backlight: qcom-wled: use disable_irq_nosync() for OVP
+ IRQ under wled->lock
+Date: Tue, 22 Dec 2026 14:51:56 +0800
+Message-ID: <179792231622.288180.7827423530621477032@whu.edu.cn>
+In-Reply-To: <179790943910.243262.4702627617872226981@whu.edu.cn>
+References: <179790943910.243262.4702627617872226981@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,292 +67,57 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:50:51 +0000
+X-CM-TRANSID:Bg4BCgCHeCBzHiprCiTAAA--.1014S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFyrAw48Kr1fWryfJw4Dtwb_yoW8Ww4xpa
+	yft34rJ3yrXF109FyUAw4UXryUWw48ArWUAr4kJ3y7X3s8ZFn3WFn7ZanIvFyUJrn3X3sI
+	9F98trs5ZF4UAFJanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_Ar0_tr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY
+	6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr1j6F4UJwCI42IY6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUerhL5UUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUJCGspRmUg6wABsu
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [Critical] soc: qcom: ice: uninitialized out_buf passed to
-  memzero_explicit()
-- [High] soc: qcom: Kconfig select QCOM_ICE_TEE breaks builds without
-  TEE
-- [High] soc: qcom: ice: NULL deref of __scm in
-  qcom_ice_tz_svc_is_available()
-- [High] soc: qcom: ice: NULL deref of __ice_tee via
-  qcom_ice_get_tz_intf()
-- [High] soc: qcom: ice: premature -EOPNOTSUPP instead of -EPROBE_DEFER
-  on probe
-- [High] soc: qcom: ice: NULL __ice_tee deref from
-  qcom_ice_get_tz_intf()
-- [High] soc: qcom: ice: premature -EOPNOTSUPP in qcom_ice_create()
-  disables ICE
-- [High] soc: qcom: ice: NULL __scm deref in
-  qcom_ice_tz_svc_is_available()
-- [High] soc: qcom: ice: UAF of __ice_tee and TEE context on
-  qcom_ice_tee_remove()
-- [Medium] soc: qcom: ice: unratelimited dev_err() allows unprivileged
-  log flooding
---
+Hi Lee, Daniel, Jingoo, and Helge,
 
-commit b4ab00f94e3c47830aafd8b60c40c11cf934cb64
-Author: Harshal Dev <harshal.dev@oss.qualcomm.com>
+Please ignore and drop this v1 patch; I am withdrawing it after finding
+two subtle races introduced by switching to disable_irq_nosync():
 
-soc: qcom: ice: Migrate to the TZ agnostic ICE APIs
+1. With disable_irq_nosync(), an in-flight wled_ovp_irq_handler() can
+   still be running wled_auto_string_detection() when a disable/re-enable
+   cycle (e.g. from wled_short_irq_handler()) schedules wled->ovp_work,
+   which runs enable_irq(wled->ovp_irq) 10 ms later without wled->lock
+   and can unmask the IRQF_ONESHOT line mid-detection.  (Taking
+   wled->lock inside wled_ovp_work() would in turn deadlock against
+   cancel_delayed_work_sync(&wled->ovp_work) under wled->lock.)
+2. Guarding wled_auto_string_detection() with !wled->disabled_by_short
+   && wled->brightness is not sufficient if wled_module_enable(wled,
+   true) fails in wled_short_irq_handler() (leaving MOD_EN cleared while
+   brightness is non-zero), and wled_ovp_irq_handler() reads
+   WLED3_CTRL_REG_FAULT_STATUS outside wled->lock, so an in-flight
+   handler can act on stale fault_sts during soft-start.
 
-This commit updates the Qualcomm ICE driver to dispatch TrustZone operations
-to either the SCM or TEE backend at runtime and selects QCOM_ICE_TEE in
-Kconfig.
+The underlying AB-BA deadlock in v7.4-rc4 remains real:
+wled_update_status() and wled_short_irq_handler() hold wled->lock across
+wled_module_enable(wled, false) -> disable_irq(wled->ovp_irq), while
+wled_ovp_irq_handler() acquires wled->lock to run
+wled_auto_string_detection().
 
-> diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
-> index 535c8619197b3..8dc75c252f52b 100644
-> --- a/drivers/soc/qcom/Kconfig
-> +++ b/drivers/soc/qcom/Kconfig
-> @@ -296,6 +296,7 @@ endif
->  config QCOM_INLINE_CRYPTO_ENGINE
->  	tristate
->  	select QCOM_SCM
-> +	select QCOM_ICE_TEE
+Since reworking the OVP IRQ / ovp_work / short-recovery state machine
+safely requires testing on Qualcomm WLED hardware that I do not have, I
+am withdrawing the v1 patch and leaving the deadlock report for your
+review.  Apologies for the premature v1 patch.
 
-[Severity: High]
-Does unconditionally selecting QCOM_ICE_TEE break builds when TEE is disabl=
-ed
-or modular, or on big-endian configs?
+Best regards,
+Keqin Zhang
 
-QCOM_ICE_TEE depends on TEE and !CPU_BIG_ENDIAN, while MMC_SDHCI_MSM and
-SCSI_UFS_QCOM select QCOM_INLINE_CRYPTO_ENGINE without those dependencies.
-With CONFIG_TEE=3Dn (or CONFIG_QCOM_INLINE_CRYPTO_ENGINE=3Dy and CONFIG_TEE=
-=3Dm),
-Kconfig warns of unmet direct dependencies and linking fails on undefined
-tee_* symbols.
-
-Providing !IS_REACHABLE(CONFIG_QCOM_ICE_TEE) stubs in qcom_ice_tee.h (simil=
-ar
-to QCOM_PAS_TEE) would keep the TEE backend optional without breaking
-SCM-only builds.
-
-> diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-> index e256595b9826f..2d6262e7b87cb 100644
-> --- a/drivers/soc/qcom/ice.c
-> +++ b/drivers/soc/qcom/ice.c
-
-[ ... ]
-
-> @@ -113,11 +119,104 @@ struct qcom_ice {
->  	bool use_hwkm;
->  	bool hwkm_init_complete;
->  	u8 hwkm_version;
-> +	enum qcom_ice_tz_intf tz_intf;
->  };
-> =20
->  static DEFINE_XARRAY(ice_handles);
->  static DEFINE_MUTEX(ice_mutex);
-> =20
-> +static bool qcom_ice_tz_is_available(void)
-> +{
-> +	return (qcom_scm_is_available() || qcom_ice_tee_is_available());
-> +}
-> +
-> +static bool qcom_ice_tz_svc_is_available(void)
-> +{
-> +	return (qcom_scm_ice_available() || qcom_ice_tee_svc_available());
-> +}
-
-[Severity: High]
-Can qcom_ice_tz_svc_is_available() dereference a NULL __scm pointer when
-OP-TEE is available without QCOM SCM?
-
-On an OP-TEE-only platform (or when OP-TEE probes before qcom_scm),
-qcom_ice_tz_is_available() returns true via qcom_ice_tee_is_available() whi=
-le
-__scm is still NULL.  qcom_ice_tz_svc_is_available() then unconditionally
-calls qcom_scm_ice_available(), which dereferences __scm->dev and crashes at
-boot.
-
-Guarding the call with qcom_scm_is_available() prevents the NULL dereferenc=
-e.
-Splitting availability, service readiness, and backend selection across
-separate unlocked checks in qcom_ice_create() also leaves a TOCTOU window
-where a caller can enter qcom_ice_tee_*() without executing
-smp_load_acquire(&__ice_tee).
-
-> +static enum qcom_ice_tz_intf qcom_ice_get_tz_intf(void)
-> +{
-> +	if (qcom_ice_tee_is_available())
-> +		return ICE_TZ_TEE_INTERFACE;
-> +	else
-> +		return ICE_TZ_SCM_INTERFACE;
-> +}
-
-[Severity: High]
-Will qcom_ice_get_tz_intf() select ICE_TZ_TEE_INTERFACE while __ice_tee is
-NULL?
-
-qcom_ice_tee_is_available() only checks whether an OP-TEE tee_device exists,
-not whether qcom_ice_tee_probe() has initialized __ice_tee (which is what
-qcom_ice_tee_svc_available() checks).  If an OP-TEE device is present witho=
-ut
-the ICE PTA while SCM provides ICE, qcom_ice_create() passes the service
-check via SCM, sets engine->tz_intf to ICE_TZ_TEE_INTERFACE, and then crash=
-es
-on __ice_tee->session_id in qcom_ice_check_supported() ->
-qcom_ice_tz_has_wrapped_key_support() (or on the first keyslot operation).
-
-This also leaves a TOCTOU race if OP-TEE registers its tee_device between
-qcom_ice_tz_svc_is_available() and qcom_ice_get_tz_intf().  Selecting the
-backend atomically from the same readiness check avoids both issues.
-
-[ ... ]
-
-> +static int qcom_ice_tz_derive_sw_secret(struct qcom_ice *ice, const u8 *=
-eph_key,
-> +					size_t eph_key_size, u8 *sw_secret,
-> +					size_t sw_secret_size)
-> +{
-> +	if (ice->tz_intf =3D=3D ICE_TZ_SCM_INTERFACE)
-> +		return qcom_scm_derive_sw_secret(eph_key, eph_key_size,
-> +						 sw_secret, sw_secret_size);
-> +
-> +	return qcom_ice_tee_derive_sw_secret(eph_key, eph_key_size, sw_secret,
-> +					     sw_secret_size);
-> +}
-
-[Severity: Critical]
-Does routing qcom_ice_derive_sw_secret() (and prepare_key/import_key) to
-qcom_ice_tee_wrapped_key_call() pass an uninitialized out_buf to
-memzero_explicit()?
-
-drivers/firmware/qcom/qcom_ice_tee.c:qcom_ice_tee_wrapped_key_call() {
-	...
-	u8 *in_buf;
-	u8 *out_buf;
-	...
-	ret =3D tee_client_invoke_func(__ice_tee->ctx, &inv_arg, param);
-	if (ret < 0 || inv_arg.ret !=3D 0) {
-		...
-		goto exit;
-	}
-
-	if (out && out_size) {
-		out_buf_size =3D param[1].u.memref.size;
-		if (out_size !=3D out_buf_size) {
-			ret =3D -EINVAL;
-			goto exit;
-		}
-
-		out_buf =3D tee_shm_get_va(out_shm, 0);
-	...
-exit:
-	...
-	if (out_shm && !IS_ERR(out_shm)) {
-		if (out_buf && !IS_ERR(out_buf))
-			memzero_explicit(out_buf, out_size);
-		tee_shm_free(out_shm);
-	}
-}
-
-An unprivileged local user can hit this via FS_IOC_ADD_ENCRYPTION_KEY with
-FSCRYPT_KEY_SPEC_TYPE_IDENTIFIER, FSCRYPT_ADD_KEY_FLAG_HW_WRAPPED, and an
-invalid wrapped key.  Both goto exit paths jump to cleanup with out_shm
-allocated while out_buf is still uninitialized on the stack, zeroing 32 to
-100 bytes at an arbitrary address (or oopsing) and leaving out_shm unwiped =
-on
-size mismatch.
-
-[ ... ]
-
-> @@ -473,9 +572,9 @@ int qcom_ice_derive_sw_secret(struct qcom_ice *ice,
->  			      const u8 *eph_key, size_t eph_key_size,
->  			      u8 sw_secret[BLK_CRYPTO_SW_SECRET_SIZE])
->  {
-> -	int err =3D qcom_scm_derive_sw_secret(eph_key, eph_key_size,
-> -					    sw_secret,
-> -					    BLK_CRYPTO_SW_SECRET_SIZE);
-> +	int err =3D qcom_ice_tz_derive_sw_secret(ice, eph_key, eph_key_size,
-> +					       sw_secret,
-> +					       BLK_CRYPTO_SW_SECRET_SIZE);
-
-[Severity: Medium]
-Can an unprivileged user flood the kernel log through this path when using
-the TEE backend?
-
-fscrypt_ioctl_add_key() allows unprivileged users to pass arbitrary wrapped
-key bytes to qcom_ice_derive_sw_secret() via FS_IOC_ADD_ENCRYPTION_KEY.
-Unlike qcom_scm_derive_sw_secret(), qcom_ice_tee_wrapped_key_call() emits an
-unratelimited dev_err() on every failed invocation.  Switching that log to
-dev_err_ratelimited() avoids unbounded dmesg flooding.
-
-[ ... ]
-
-> @@ -565,11 +664,11 @@ static struct qcom_ice *qcom_ice_create(struct devi=
-ce *dev,
->  {
->  	struct qcom_ice *engine;
-> =20
-> -	if (!qcom_scm_is_available())
-> +	if (!qcom_ice_tz_is_available())
->  		return ERR_PTR(-EPROBE_DEFER);
-> =20
-> -	if (!qcom_scm_ice_available()) {
-> -		dev_warn(dev, "ICE SCM interface not found\n");
-> +	if (!qcom_ice_tz_svc_is_available()) {
-> +		dev_warn(dev, "ICE firmware service interface not found\n");
->  		return ERR_PTR(-EOPNOTSUPP);
->  	}
-
-[Severity: High]
-Can this return -EOPNOTSUPP prematurely and permanently disable ICE during
-boot?
-
-optee_probe() registers optee->teedev before optee_enumerate_devices() prob=
-es
-qcom_ice_tee (which also defaults to a loadable module), and qcom_scm probes
-at subsys_initcall before OP-TEE initializes at module_init.  In either case
-qcom_ice_tz_is_available() returns true while qcom_ice_tz_svc_is_available()
-is still false.
-
-qcom_ice_create() then returns -EOPNOTSUPP instead of -EPROBE_DEFER,
-qcom_ice_probe() caches ERR_PTR(-EOPNOTSUPP) in ice_handles, and ufs-qcom a=
-nd
-sdhci-msm treat -EOPNOTSUPP as permanent lack of ICE support for the rest of
-the boot.
-
-> @@ -579,6 +678,7 @@ static struct qcom_ice *qcom_ice_create(struct device=
- *dev,
-> =20
->  	engine->dev =3D dev;
->  	engine->base =3D base;
-> +	engine->tz_intf =3D qcom_ice_get_tz_intf();
-
-[Severity: High]
-Is there anything preventing a use-after-free of __ice_tee and its TEE
-context if qcom-ice-tee is unbound or removed?
-
-Unlike qcom_scm_driver, qcom_ice_tee_driver does not set suppress_bind_attrs
-and implements .remove =3D qcom_ice_tee_remove.  qcom_ice_create() binds to=
- the
-TEE backend without a device_link or reference count, and
-qcom_ice_tee_remove() closes the session and context (freeing ctx and
-ctx->data) and lets devres free __ice_tee without clearing __ice_tee to NULL
-or waiting for in-flight callers:
-
-CPU0                              CPU1
-qcom_ice_tz_set_key()
-  qcom_ice_tee_set_key()
-    tee_client_invoke_func()
-      optee_invoke_func()
-        find_session()
-                                  qcom_ice_tee_remove()
-                                    tee_client_close_session()
-                                    tee_client_close_context()
-                                      kfree(ctx)
-                                    devres frees __ice_tee
-        ... uses ctx              <-- use-after-free
-
-Because __ice_tee is left dangling, every subsequent qcom_ice_tz_*() call
-after unbind or OP-TEE teardown also dereferences freed __ice_tee and
-__ice_tee->ctx.  Creating a device_link to the qcom-ice-tee device (or
-suppressing bind/unbind and synchronizing teardown) would keep the backend
-alive for the lifetime of the ICE consumer.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-ice-migrat=
-e-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com?part=3D3
