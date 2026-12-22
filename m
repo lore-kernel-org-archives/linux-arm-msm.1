@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797940305;
-	b=ABoLQnsnLswb9wEt39EQZkPPo7IL2mudJbDyBIDOYpLx/OlsbMCv41KYkRztLV8UCgK8
-	 dzcz5VeqlCcLYuAruqAURcncuoRMCXQ419iH0NyWNN4YTFkV+4G4GZljOjlrRRobVFMf2
-	 wTWEFO9YX1bscfm3Ft8aoMoU3oMxq5M9RhJiHUFa50oxfzHa4MFv+37KKeyFsZomuN6Zc
-	 IBSJj0YqNsMDnb830s+jHyqUwcYBtQbNrwqOWVxXVApKg8vSF4+mKFMNGSx8YIMf1pNoJ
-	 mF0VrABZc908kAQu59BUnhYP+pkk/b+S0NS9piuvB10M1rN7BuY5Kk4YZOy6C7acGdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940305;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=k8UclxVuVk9RXauE4FO9cBYK0bmQnQJYRAEsvrnhMhc=;
-	b=Gha7vOkW7HU/RzEk9BHEnkz5zlacsA/xcnQ5P7frVt7OOz0t8zkLm3KPH4hhp/aASPOR
-	 tBF4x5JOEfaf+Joga4i4a7msNeQDlK+Oxxt3pPLrndU6Or65EQAvO7MAF30zzyeqxn3NQ
-	 wsrdDl2Ri5Wfh6N5TpO2vXPT/DEzmWnTSvBDDNTNZA3SiJSjbvPOPsu24EsTRu7S7brLo
-	 Yqx5YgyZZU78fKQ2p9+mY2i6wXxL4Jf88ZV+1LvVdrOeJI2e679/os8fPG26SJ26fhqZY
-	 QMq2xZE22Y73i/F35Rx4eQ1D5MPWzin+tEtBZcKswZbOa53fcLbFpbVh7d17BgFBbTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck0ILdd2;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797941221;
+	b=b1i8de74ErM1kpBJzfQc0gkqbEavhAYjofuqDDgHBlZhQUPvClbomiQZz42UJBDwK2ai
+	 RWBrRSpyZ7iHKZTI9/7qKk0VC4Z0DPu+NPw/rcF6WkNSGyhRIFNtqeJh926ZF96i0mI5e
+	 fAgSoVx2jFMN01SIHVPiAJKnR3NTCgCjmMcFzGeq+vdiY2sndTBG4/zeHB/RWXCWSX0j0
+	 t81LZRdb9rdpqme/xvWu3cyC4kGFV2q9y6EpfQF0bh4f8z88WxGrUnC7eBomVO7YC0lBQ
+	 v/VJ9tiRIWu4DsJE7flNfkxMhaFqe6HK1t6jqPfiG9RSxF/MhQYkP4tUlXRBi4tUz8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797941221;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=g0N8G8L/+xgW+SMC4ZG38QxoZsbZBNfwVBtjV1GJVns=;
+	b=fd77juTzRGnwIt/8YSARTAwwtypUKnaEvorKIAwzVLCf29c0NzvRgI64SCB8e37N5jmC
+	 rcKP9Lzu7c2s+jJk9iaOWHJk3m6E7MtI9+64LgRpvjUI3DJnGU9zsMIgZyuLHfv7SDUl6
+	 Lnt8BAihz9Kf5p+eRaUwpbPmCn6dGd/jrqh6MeC3JkEO6sGpRRcswxyw/YNXf0cWqTEU/
+	 tRE3vgK/xSNzx3MdPq8YyK2mN8NoSENdy/STvNKivHOKEZJsE9frvglVVscbXPr1Y2FXQ
+	 eTsM/my/djqXxkVR328kll1vFKhkjeYwCUPLhnGoXJI2U0D/ESZ01EdCRO+n9HBgbew==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfaAcMTv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1113F606A683;
-	Tue, 22 Dec 2026 11:51:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8502E606A33A;
+	Tue, 22 Dec 2026 12:07:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ck0ILdd2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A3321F000DA;
-	Tue, 22 Dec 2026 11:51:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MfaAcMTv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797941221;
+	b=eDpxTwO8gJGuf1TrlRxbUnT12qFFxFplNOc0rhgQh2RRHlv7sDmJTbzhfpRNOp5+m6EA
+	 zwNMmBTqI489po42ZVe1QJAt5pRPjbC3SGan9Myl4dO/30rQ++VreyztRZyFcinHdjU3q
+	 pZ4KA8ShgE2YHESg/dGwOMXFue33/oLk/dkjY/6BUYcgjPBeBrd4y3a6Ol5nR/+GKe6Hf
+	 b/9GWwFxoODsrPqpFLmwM3o2lP5cxtLnBAwwkEC7mRILRDJ1cuWUET+VmxKZLhQVsvTrb
+	 Vu29rISCP3sFndIy074BChZhb6KY2RvgRUVA03TF+EynpHlkY9jI7/iyIIYFfv6TZcw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797941221;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=g0N8G8L/+xgW+SMC4ZG38QxoZsbZBNfwVBtjV1GJVns=;
+	b=e81ZJlIMA4WIg+Hz47g69i7zMTIiN68wExrsaJ+3EtNJ0/k+JPYH2VLiSxgAXYkYIJzt
+	 jG6jaVMWr/mXDGk0lvtW9fr0O5yWYVPv6x6TuSbTNxI+G9IxNULWapDAu5B//QjIWEYCu
+	 hjkk3nSmPLCQWqtbwxKEUkzT+zGT+CDFKu6G/V7M6+CQljnBzU+zhVe6CUhn1W7IzJM+Z
+	 CXhT6G4gurbENVQFN031virsljxAxr3a9r5cWWQG1UoDxqv7K4JCDHt9ZHTntESm2L514
+	 tAjXnk7nCGc2AOKv7iWGJdvxKUxNHCtTXKsdadAWfw4vf6muobz5HufDwwdJ+6i2GOA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A9FB41F000DB;
+	Tue, 22 Dec 2026 12:07:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797940304;
-	bh=k8UclxVuVk9RXauE4FO9cBYK0bmQnQJYRAEsvrnhMhc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ck0ILdd2ChfrhjFJxCfJuom0bBDB1OpqZBcoAOeUFYRoH4ZabEiMxjzGV7Pto2dEd
-	 gcHZWBZB0piAcCXSoYm+hU5FYxsmBsXjXhpkUyDC8Zd8zBnyc0xQ4c5BefLVa4iyI+
-	 2Z7qza88EekruGAWVm3JwEW1AjL7wbgzarutuMZ+M3F0Zz0T8VXl85rX731q83ue90
-	 z28/ObK8FXpGC+97cLY2zKelB9HDp6m6t/bxVHctG6qPLo7WDXrKmMSqmTAtO/0MSw
-	 vSVmcXzXoXOIbO8lBOzf6s3VWRCpNJUJ8LX9YYkX03rte2YJ8sMD9pqc1oUcC0rfrj
-	 k69dBsKbmCnBQ==
-Message-ID: <sashiko-outbox-284224@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host
- controller driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Larisa Grigore" <larisa.grigore@oss.nxp.com>
-Cc: linux-scsi@vger.kernel.org, linux-arm-msm@vger.kernel.org, imx@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, Frank.Li@kernel.org, wsa+renesas@sang-engineering.com
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
- <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797941221;
+	bh=g0N8G8L/+xgW+SMC4ZG38QxoZsbZBNfwVBtjV1GJVns=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=MfaAcMTvp78p+WhC7VS3a+sVM6KXwiuRLWPeiyJ7iy5Ws8hpYxU7i69wMRX2McIgW
+	 NLJhwK2gFq8sUh9cCVgCsFmYTCwDOB9u5au2Y479dqBYdPzRbHE/y83TE4MbBg1/hV
+	 /QDkJ+9wE8XjPOkALUGAZWsbW4K2x0WOTeQ6qLNUxhftKr7s+76+S3ko+0qMXbyXE8
+	 hJ7jvYqqCzFNqoKFyeQgfUjArfgJLhokNFdpLG+beqNQCfh9mEjXNgegorgfyQMqC8
+	 tcOfg4/RFfEvNw8pMA4/aYJd2AGdJQQfM4AI7MsCW90EuI9basVhW5/0BxzJw7eslH
+	 VU7wyEhNda4sw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3612956777;
+	Tue, 22 Dec 2026 12:07:00 +0000 (UTC)
+From: Anuj Tripathi via B4 Relay <devnull+anuj.tripathi.oss.qualcomm.com@kernel.org>
+Date: Tue, 22 Dec 2026 17:36:56 +0530
+Subject: [PATCH 2/2] arm64: dts: qcom: kalambo: Drop absent thermal zones
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,99 +82,329 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 11:51:43 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-mahua_kalambo_dt_changes-v1-2-021a4fa31b3b@oss.qualcomm.com>
+References: <20261222-mahua_kalambo_dt_changes-v1-0-021a4fa31b3b@oss.qualcomm.com>
+In-Reply-To: <20261222-mahua_kalambo_dt_changes-v1-0-021a4fa31b3b@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, anuj.tripathi@oss.qualcomm.com, 
+ manaf.pallikunhi@oss.qualcomm.com, gaurav.kohli@oss.qualcomm.com
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797941218; l=7098;
+ i=anuj.tripathi@oss.qualcomm.com; s=20261222; h=from:subject:message-id;
+ bh=fmXbscoRc0YzMbCS8ZWeG662wzVkdRKoJxe3bs2BJMc=;
+ b=QrKRArDNkI9Yj2Em0rYvNZfQ/EsWS4gcLu+74gnyqpNH2wi7Oz5OUTCbyoH2B75GaaAHKamac
+ KjialS+jxd0CQGXlcyAQENKr9+rjHFz8F7nBdEZx/Ks70uufdwO2mMQ
+X-Developer-Key: i=anuj.tripathi@oss.qualcomm.com; a=ed25519;
+ pk=1JuZ92kX+aAIZW1F95wqhbVN5B1IIE+XmkGFlma26bw=
+X-Endpoint-Received: by B4 Relay for
+ anuj.tripathi@oss.qualcomm.com/20261222 with auth_id=1961
+X-Original-From: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
+Reply-To: anuj.tripathi@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] ufs: s32n7: missing SCM_STATUS readback before reset_config DME
-  writes
-- [Low] ufs: dwc: Missing linux/bits.h include in ufshci-dwc.h
---
+From: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
 
-commit 32585d0afcb3729f9d891eea48b53a7e1933970e
-Author: Larisa Grigore <larisa.grigore@oss.nxp.com>
+Kalambo does not have tsens2 and tsens3, so those nodes are deleted
+along with the thermal zone nodes that reference them. The GPU zones
+gpu-2-x and gpuss-2/3/4 added by Mahua are not present either.
 
-ufs: s32n7: Add NXP S32N79 UFS host controller driver
+Also limit tsens5 to the sensors present on Kalambo and move the
+gpuss-0/1 thermal zones to their Kalambo sensor channels.
 
-This commit adds a platform driver for the Synopsys DWC-based UFS host
-controller on the NXP S32N79 SoC, along with the required DWC RMMI, M-PHY,
-and BUSTHRTL register definitions.
+Signed-off-by: Anuj Tripathi <anuj.tripathi@oss.qualcomm.com>
+---
+ arch/arm64/boot/dts/qcom/glymur.dtsi  | 42 +++++++++++++++++------------------
+ arch/arm64/boot/dts/qcom/kalambo.dtsi | 41 ++++++++++++++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/mahua.dtsi   |  6 ++---
+ 3 files changed, 65 insertions(+), 24 deletions(-)
 
-> diff --git a/drivers/ufs/host/ufs-nxp-s32n7.c b/drivers/ufs/host/ufs-nxp-=
-s32n7.c
-> new file mode 100644
-> index 0000000000000..a1d4b2348e7b0
-> --- /dev/null
-> +++ b/drivers/ufs/host/ufs-nxp-s32n7.c
+diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
+index 2e347c7e8f43..6d438ff39f02 100644
+--- a/arch/arm64/boot/dts/qcom/glymur.dtsi
++++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
+@@ -9144,7 +9144,7 @@ video-1-critical {
+ 			};
+ 		};
+ 
+-		aoss-2-thermal {
++		thermal_aoss_2: aoss-2-thermal {
+ 			thermal-sensors = <&tsens2 0>;
+ 
+ 			trips {
+@@ -9156,7 +9156,7 @@ aoss-2-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-0-0-thermal {
++		thermal_cpu_1_0_0: cpu-1-0-0-thermal {
+ 			thermal-sensors = <&tsens2 1>;
+ 
+ 			trips {
+@@ -9168,7 +9168,7 @@ cpu-1-0-0-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-0-1-thermal {
++		thermal_cpu_1_0_1: cpu-1-0-1-thermal {
+ 			thermal-sensors = <&tsens2 2>;
+ 
+ 			trips {
+@@ -9180,7 +9180,7 @@ cpu-1-0-1-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-1-0-thermal {
++		thermal_cpu_1_1_0: cpu-1-1-0-thermal {
+ 			thermal-sensors = <&tsens2 3>;
+ 
+ 			trips {
+@@ -9192,7 +9192,7 @@ cpu-1-1-0-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-1-1-thermal {
++		thermal_cpu_1_1_1: cpu-1-1-1-thermal {
+ 			thermal-sensors = <&tsens2 4>;
+ 
+ 			trips {
+@@ -9204,7 +9204,7 @@ cpu-1-1-1-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-2-0-thermal {
++		thermal_cpu_1_2_0: cpu-1-2-0-thermal {
+ 			thermal-sensors = <&tsens2 5>;
+ 
+ 			trips {
+@@ -9216,7 +9216,7 @@ cpu-1-2-0-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-2-1-thermal {
++		thermal_cpu_1_2_1: cpu-1-2-1-thermal {
+ 			thermal-sensors = <&tsens2 6>;
+ 
+ 			trips {
+@@ -9228,7 +9228,7 @@ cpu-1-2-1-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-3-0-thermal {
++		thermal_cpu_1_3_0: cpu-1-3-0-thermal {
+ 			thermal-sensors = <&tsens2 7>;
+ 
+ 			trips {
+@@ -9240,7 +9240,7 @@ cpu-1-3-0-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-3-1-thermal {
++		thermal_cpu_1_3_1: cpu-1-3-1-thermal {
+ 			thermal-sensors = <&tsens2 8>;
+ 
+ 			trips {
+@@ -9252,7 +9252,7 @@ cpu-1-3-1-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-4-0-thermal {
++		thermal_cpu_1_4_0: cpu-1-4-0-thermal {
+ 			thermal-sensors = <&tsens2 9>;
+ 
+ 			trips {
+@@ -9264,7 +9264,7 @@ cpu-1-4-0-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-4-1-thermal {
++		thermal_cpu_1_4_1: cpu-1-4-1-thermal {
+ 			thermal-sensors = <&tsens2 10>;
+ 
+ 			trips {
+@@ -9276,7 +9276,7 @@ cpu-1-4-1-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-5-0-thermal {
++		thermal_cpu_1_5_0: cpu-1-5-0-thermal {
+ 			thermal-sensors = <&tsens2 11>;
+ 
+ 			trips {
+@@ -9288,7 +9288,7 @@ cpu-1-5-0-critical {
+ 			};
+ 		};
+ 
+-		cpu-1-5-1-thermal {
++		thermal_cpu_1_5_1: cpu-1-5-1-thermal {
+ 			thermal-sensors = <&tsens2 12>;
+ 
+ 			trips {
+@@ -9300,7 +9300,7 @@ cpu-1-5-1-critical {
+ 			};
+ 		};
+ 
+-		aoss-3-thermal {
++		thermal_aoss_3: aoss-3-thermal {
+ 			thermal-sensors = <&tsens3 0>;
+ 
+ 			trips {
+@@ -9312,7 +9312,7 @@ aoss-3-critical {
+ 			};
+ 		};
+ 
+-		cpullc-1-0-thermal {
++		thermal_cpullc_1_0: cpullc-1-0-thermal {
+ 			thermal-sensors = <&tsens3 1>;
+ 
+ 			trips {
+@@ -9324,7 +9324,7 @@ cpullc-1-0-critical {
+ 			};
+ 		};
+ 
+-		cpullc-1-1-thermal {
++		thermal_cpullc_1_1: cpullc-1-1-thermal {
+ 			thermal-sensors = <&tsens3 2>;
+ 
+ 			trips {
+@@ -9336,7 +9336,7 @@ cpullc-1-1-critical {
+ 			};
+ 		};
+ 
+-		qmx-1-0-thermal {
++		thermal_qmx_1_0: qmx-1-0-thermal {
+ 			thermal-sensors = <&tsens3 3>;
+ 
+ 			trips {
+@@ -9348,7 +9348,7 @@ qmx-1-0-critical {
+ 			};
+ 		};
+ 
+-		qmx-1-1-thermal {
++		thermal_qmx_1_1: qmx-1-1-thermal {
+ 			thermal-sensors = <&tsens3 4>;
+ 
+ 			trips {
+@@ -9360,7 +9360,7 @@ qmx-1-1-critical {
+ 			};
+ 		};
+ 
+-		qmx-1-2-thermal {
++		thermal_qmx_1_2: qmx-1-2-thermal {
+ 			thermal-sensors = <&tsens3 5>;
+ 
+ 			trips {
+@@ -9372,7 +9372,7 @@ qmx-1-2-critical {
+ 			};
+ 		};
+ 
+-		qmx-1-3-thermal {
++		thermal_qmx_1_3: qmx-1-3-thermal {
+ 			thermal-sensors = <&tsens3 6>;
+ 
+ 			trips {
+@@ -9384,7 +9384,7 @@ qmx-1-3-critical {
+ 			};
+ 		};
+ 
+-		qmx-1-4-thermal {
++		thermal_qmx_1_4: qmx-1-4-thermal {
+ 			thermal-sensors = <&tsens3 7>;
+ 
+ 			trips {
+diff --git a/arch/arm64/boot/dts/qcom/kalambo.dtsi b/arch/arm64/boot/dts/qcom/kalambo.dtsi
+index 868b924c4734..ad30ee8a6bd2 100644
+--- a/arch/arm64/boot/dts/qcom/kalambo.dtsi
++++ b/arch/arm64/boot/dts/qcom/kalambo.dtsi
+@@ -20,6 +20,35 @@
+ /delete-node/ &cpu_pd4;
+ /delete-node/ &cpu_pd5;
+ /delete-node/ &cpu_scp_lpri1;
++/delete-node/ &thermal_aoss_2;
++/delete-node/ &thermal_aoss_3;
++/delete-node/ &thermal_cpu_1_0_0;
++/delete-node/ &thermal_cpu_1_0_1;
++/delete-node/ &thermal_cpu_1_1_0;
++/delete-node/ &thermal_cpu_1_1_1;
++/delete-node/ &thermal_cpu_1_2_0;
++/delete-node/ &thermal_cpu_1_2_1;
++/delete-node/ &thermal_cpu_1_3_0;
++/delete-node/ &thermal_cpu_1_3_1;
++/delete-node/ &thermal_cpu_1_4_0;
++/delete-node/ &thermal_cpu_1_4_1;
++/delete-node/ &thermal_cpu_1_5_0;
++/delete-node/ &thermal_cpu_1_5_1;
++/delete-node/ &thermal_cpullc_1_0;
++/delete-node/ &thermal_cpullc_1_1;
++/delete-node/ &thermal_gpu_2_0;
++/delete-node/ &thermal_gpu_2_1;
++/delete-node/ &thermal_gpu_2_2;
++/delete-node/ &thermal_gpuss_2;
++/delete-node/ &thermal_gpuss_3;
++/delete-node/ &thermal_gpuss_4;
++/delete-node/ &thermal_qmx_1_0;
++/delete-node/ &thermal_qmx_1_1;
++/delete-node/ &thermal_qmx_1_2;
++/delete-node/ &thermal_qmx_1_3;
++/delete-node/ &thermal_qmx_1_4;
++/delete-node/ &tsens2;
++/delete-node/ &tsens3;
+ 
+ &bwmon_cluster0 {
+ 	status = "disabled";
+@@ -121,3 +150,15 @@ &pdp0_mbox {
+ 	reg = <0x0 0x17610000 0x0 0x8000>,
+ 	      <0x0 0x1a980000 0x0 0x8000>;
+ };
++
++&thermal_gpuss_0 {
++	thermal-sensors = <&tsens5 7>;
++};
++
++&thermal_gpuss_1 {
++	thermal-sensors = <&tsens5 8>;
++};
++
++&tsens5 {
++	#qcom,sensors = <9>;
++};
+diff --git a/arch/arm64/boot/dts/qcom/mahua.dtsi b/arch/arm64/boot/dts/qcom/mahua.dtsi
+index a3cbb7e3aa98..fa9dcab318d3 100644
+--- a/arch/arm64/boot/dts/qcom/mahua.dtsi
++++ b/arch/arm64/boot/dts/qcom/mahua.dtsi
+@@ -348,7 +348,7 @@ &thermal_video_0 {
+ };
+ 
+ &thermal_zones {
+-	gpuss-2-thermal {
++	thermal_gpuss_2: gpuss-2-thermal {
+ 		polling-delay-passive = <100>;
+ 
+ 		thermal-sensors = <&tsens5 12>;
+@@ -375,7 +375,7 @@ gpuss-2-critical {
+ 		};
+ 	};
+ 
+-	gpuss-3-thermal {
++	thermal_gpuss_3: gpuss-3-thermal {
+ 		polling-delay-passive = <100>;
+ 
+ 		thermal-sensors = <&tsens5 13>;
+@@ -402,7 +402,7 @@ gpuss-3-critical {
+ 		};
+ 	};
+ 
+-	gpuss-4-thermal {
++	thermal_gpuss_4: gpuss-4-thermal {
+ 		polling-delay-passive = <100>;
+ 
+ 		thermal-sensors = <&tsens5 14>;
 
-[ ... ]
+-- 
+2.43.0
 
-> +static int ufs_s32n7_link_startup_pre_change(struct ufs_hba *hba)
-> +{
 
-[ ... ]
-
-> +	/*
-> +	 * Each MPHY start-up sequence must begin with the PHY held in reset.
-> +	 * The PHY may still be running here (host reset / error recovery), so
-> +	 * first restore the register to its reset value (PHY_RESET =3D 1) befo=
-re
-> +	 * changing the SRAM configuration. No delay or readback is required
-> +	 * between the two writes.
-> +	 */
-> +	writel(SCM_STATUS_PHY_RESET(1), ufs->reg_scm + SCM_STATUS);
-> +
-> +	/*
-> +	 * The M-PHY firmware runs from the internal ROM:
-> +	 *  SCM_STATUS.SRAM_BYPASS =3D 1
-> +	 *  SCM_STATUS.SRAM_EXT_LD_DONE =3D 0
-> +	 */
-> +	writel(SCM_STATUS_PHY_RESET(1) | SCM_STATUS_SRAM_BYPASS(1),
-> +	       ufs->reg_scm + SCM_STATUS);
-> +
-> +	/* MPHY reset configuration: vendor attributes set while PHY in reset. =
-*/
-> +	ret =3D ufshcd_dwc_dme_set_attrs(hba, ufs->soc_data->reset_config,
-> +				       ufs->soc_data->reset_config_count);
-
-[Severity: Low]
-Does this need a readback of SCM_STATUS before calling
-ufshcd_dwc_dme_set_attrs()?
-
-ufshc and scm are separate MMIO blocks, and arm64 ioremap() uses posted
-Device-nGnRE writes that are not ordered across peripherals. During host
-reset or error recovery when the M-PHY is still running, the reset_config
-DME writes could reach UFSHC before PHY_RESET lands in SCM.
-
-A readl(ufs->reg_scm + SCM_STATUS) after the second write would flush the
-posted write before issuing the UIC commands.
-
-[ ... ]
-
-> diff --git a/drivers/ufs/host/ufshci-dwc.h b/drivers/ufs/host/ufshci-dwc.h
-> index 6c290e2721065..a62fa56355e95 100644
-> --- a/drivers/ufs/host/ufshci-dwc.h
-> +++ b/drivers/ufs/host/ufshci-dwc.h
-> @@ -12,9 +12,17 @@
-> =20
->  /* DWC HC UFSHCI specific Registers */
->  enum dwc_specific_registers {
-> +	DWC_UFS_REG_BUSTHRTL	=3D 0xC0,
->  	DWC_UFS_REG_HCLKDIV	=3D 0xFC,
->  };
-> =20
-> +/* Clock Gating Enable: core generates the ufs_idle_ind signal. */
-> +#define DWC_UFS_BUSTHRTL_CGE		BIT(12)
-> +/* Low-Power Power Gating Enable. */
-> +#define DWC_UFS_BUSTHRTL_LP_PGE		BIT(16)
-> +/* Low Power - AH8 Power Gating Enable. */
-> +#define DWC_UFS_BUSTHRTL_LP_AH8_PGE	BIT(17)
-
-[Severity: Low]
-Should ufshci-dwc.h include linux/bits.h for BIT()? The header currently
-has no includes, so adding BIT() macros makes it no longer self-contained
-and will break builds if included before linux/bits.h.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-b4-ufs-s32=
-n7-v14-0-3de35659645a@oss.nxp.com?part=3D14
