@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797972638;
-	b=B6wBkImBcV+eSTMwlGttD8SUpeqdTa77XGUVYfW0zAnoWol3RxKWHnGH07OpJHWXbS9m
-	 SCO2u1wyBVR668YS3nZdk6mV7pf7Tz14KvfS9nu9BhGH8dRK7XEOpcBqnVJENMdZB350/
-	 P2QGgpixM1bwmORrrIRHZkV0ovLJFkZW5gGOfyL7v9xlHfbq7tgrahgbkgPaBlLyA7cZc
-	 hUJZ3bW13EXkMn+VOEBzWC18LNhP0uKUtfNI7cOT/FjPaIpfP5G4OGInqGH/Tradoa35w
-	 fGuEsGEqzlNicZ6YOZgRaKfbYvwgcmQDaqOUal4JFV447Tf8cHvoRq4AtIzV8bWQ1Og==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797972638;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
-	b=fEIvqwVmFH62hCH6rU720xZY++t2lmk+SPx4Jk1PP72AkvqExlC+QrKu3yX1QsodHcJC
-	 N9Op5clkRY/VpBc2xzjq1L2jjAQtW3YOMx0WWhSoKgu0z7tdzimU7/Rx0+tyoodEC2Gkk
-	 We113/5UhYft/ZJX4JiyBpaV6H850AvhTdFZjb+Oi8+5C+xhJwOpFZD3iY1gnOvHcd0sJ
-	 usEUKwo5QEM4zpKEJT7UD30axxVeD4A5gJTiIkLTQDc+0kXPJ0WOMIwrPA0U8GCA3Yzsv
-	 uTxc6jYHVTJASluQ2Vc9Eml4kolWOZ6K76bYoKOXpqA9woobrYmBS2NoJePFmefDcfw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=npyWqR67;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797972829;
+	b=wEkV+h3msst2xGgURCSL8K+CoUIWQc3LqMgMYaXLEybrfh5oCHiuYLjmWAvvfNc15BNR
+	 W3FjxObxGQWrVOcl9w/xMArWMA4xtGdor+ro677o9+clKVnWWaYwnkWbM0KDFbi2YDr8K
+	 a1iA85BT/h9jLioQoiygctYpDGOpJmKfAoi080Xqb1aLuWlFcG3YziFzjdPv5o09zvwoG
+	 FkCPVTwFwzwy7FpmjC4O788j3cO3KxuyOlnWBcuJNf+HBazuVY9K/OL+nMI3TwkNmU1DG
+	 fEdZaNzPvxU33mYkUl1mzX3YruTbuQpynLAGxVDwTc9yPdUErFR6UcDjT/oCajwsrxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797972829;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=466Q4PqCn2YaUfXkjLqUPGoBFrgyFPj+93c6SnrTRXk=;
+	b=JhaI072lTrc4FQGYjibmkPoPvuiRxUwcNarxUNBWlY28v2XJeC7agstP1iVYvD8q9od7
+	 KClonPwLRp8uybCvfL1wb2fxxirGyzg3g3Ude8hfZ4i1n0y478+5RHCc97cKyXLG1ButM
+	 HA5UXG5fSTXqN7JHq4zkDbMfUkCS72NAge1mMFfDmvfH3LilMqNnz52e3EqfsylWjC4rS
+	 QfCHpX1AMfkEr00P53OIxB4bcfvrTD/i3quGWe7rFrridzp0zdtMqzVP/KqeWeUj41ecQ
+	 QOOQS7HxdFttjc0+r58/KMyzCl1/C3UeP4XWi9wTxir6zIc+3QN8gX4ugDzltgzuXLQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkQEUakF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E127606A333;
+	Tue, 22 Dec 2026 20:53:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkQEUakF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797972829;
+	b=g7cb13lQZwbuxmpl2FMzWbPEa97+obRATFhxfE+8JU6HSbD4NAHpEQqSxfrW+9ZXsbn5
+	 xPjM7wNh1AVpeLbltgN+oQyXZxSS3Dvef7Mac5nn3coFHvAVpVTZuQ8vlItIeu5y+mBCV
+	 7Pwjt0KjtSyuTtoeC6CFZquoSacGUjO4i0I9LyQ4yn+tgDMqOZUoccxRVGF5ZgZEeYOk/
+	 rlm0jdwkC+Go3O+7Cndv64zqkZqmOcs/r0SuqkEiDoIvdSFwNuAQ1oX0WNWYtOB/8oDXg
+	 10HpYTQF9lEOfkWlqlEFw/yslEiRghPjJFYuk5C/0yMU7yLxcShWUKTCkIrSFRWZerQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797972829;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=466Q4PqCn2YaUfXkjLqUPGoBFrgyFPj+93c6SnrTRXk=;
+	b=QTcTMi38Rt5cpdqljOktFC4Dui9CJmDO5yFh1y7sLsCy2fox4ENlnliT01O1RDMkJV4q
+	 6UikMZcLe602j/aWCmF/ZJE8q20dXDtLTSW8svJRt7t4MfJcJWKctAk7hWhiiDe3tb4cr
+	 4MJrAMA7rIVJ9ybx1PBPrJQFI9wTDOS7yFVZwV380I6VWxOCvyYib8vrr7eduCgNV9zj/
+	 2OTEen6dXyLnoVlOgdV5VkMIv51qUGveZwJESXuSxJwD47VnAV/BhNG05WjRVdvwhsdtR
+	 ChZ3nwrs5170j4z5CXODxMted+4+2W5s9gq83pC7gTR2w/bmXHXO20Jj1Vgv/FzLViw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9AEE606A337
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 20:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9AEE606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=npyWqR67
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so6817885e9.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 12:50:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797972636; x=1798577436; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
-        b=npyWqR67qv3vF0i7djuurDb6QcSbyDrIfHMM8MqyMXGPgG3Ns9hBp76rjnY/xoNrxO
-         XkRaULsNAZf8IRtD5JozGi1q1ZYgTteWKW2JRYaASIXc2NnI5liu9axZwUr5gyL+Z6qO
-         DMDHenG30EKdXTjwEZukErmTNUB0oW2hUp07Hpo0TH6y1f3oF7t47e+fFjfWQ3IT2HKs
-         Wyjl/z5B2gJV7Ox3aFI+ZO9Q6LHaWIjgN4s7e5uIHgnvRj9pwzjY4pXL8NPaNc/ydn8h
-         wnqwiDA5I0SSmO/XTpsyRGFJZcA5fqtQuBVcwak9x5AQ7sfvhecbMlWAeHZghheVPnL2
-         atRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972636; x=1798577436;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
-        b=06qjzMJRwX3RntS/1aeUVtVI37bdej0/keNQUKIsQ/6hwLzwCfTZrXApRIKumZ6f10
-         xTb+L9FPf7nkcGSwTb7gWVH/whm/eh6711NxYQLZZTY0m65RM6IxagBtPGLEo925Cf01
-         syMSH2gGrV923Ma3TKi/RcyA5aEJqfhD38781lZjvKjL8rXXLELkCPmBgzg2tLnKoEqQ
-         NPXu9m+fs7GZpq8YrDTlsDsdcULJggQDlAb5ZN0nPEQ/JFMuQQWk+NnuA6xB/kbEt82r
-         4J82cle3j/7Wd6nXuNJXJlvV9GMWzXQuSybVYjcmPdTRNXxDU1atluG1wMGWmiJayyDP
-         a69w==
-X-Forwarded-Encrypted: i=1; AL+hErErsPqFrv80yyNFOC6Rqq9LJT7q7g9y7DvfoA0FN7N+X4DvxvVRiBwjrBBQiy4AQZrCMPIsxRkbLoIU0y68@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYBKrkvTJM8c8nF4Ic2nZBFyxpY1lXV11lg2JF+h+5qM2NQcHU
-	WNNQdtFxgrwyORkj+w7kBpPU3W+8eYbtmoIPjsgk3BfEOhZZGce7adkQPa5e+amxB3U=
-X-Gm-Gg: AZFdTZcGd5ayS0swfsg8Xj/3yhAtYK8zo38XgfWoXhA1jpU+P6EeIkoy4yWf/Ag4TRB
-	ovU3Iz7CRkKnUbMtnDuYvyyFsttzrn3W6SePYM2N/1PeISzlMTYDsGNIlbsrHxJb/Qvl7rnnYyR
-	Zjj2E597cy1BWTZZKxUO/Hxf/N1AuWC4WNuR+6IZFpDp6XTxnwcF5Ky5/gVjJFG+40/ktzM8ful
-	46x40Q0uE4QGIOQOhGr9Wpe2KuzYmk0cTjKkg26nzUuXQwhC/PO7s6krkqyydgD36Pe3sgk28mM
-	aH4K17RjvXpxOMH0ZI8TlvU97T7pThGBtt6fRTk3urtvFn7GklAiuqTZ3P2zjc7uFvPJaCogabp
-	vGBufgx9aTaSS1PPdWxpa0WEajRaYrWJB0Zrf3ZXpUBU1P/us8bop/UfV9YUGn7lgGIxNNIu4ag
-	kU49I1YQANJ7VBU8xZKq15i9yLdwYf+jG/cZr5Xdg0M8HQcHrrxIfssqxwPEbNq2N1weaC7i2J4
-	D00aCDpP/bLH2r2g8ctudGn7abTmPosNTJ1sAKUN4/anPzOBJ050JZ3kuGvLxjradVXZLBSY/vS
-	0k4zTJxMqGJZ22e0xAOEBb416HgbAEaQvuFTH8aXyBMeH8W6GYDk0H4=
-X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr61525965e9.12.1797972636152;
-        Tue, 22 Dec 2026 12:50:36 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef510accc5sm26651213f8f.59.2026.12.22.12.50.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:50:35 -0800 (PST)
-Date: Tue, 22 Dec 2026 21:50:33 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
-	Stanley Jhu <stanleyjhu@google.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
-	Pedro Sousa <pedrom.sousa@synopsys.com>, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
-	Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Peter Wang <peter.wang@mediatek.com>, Chaotian Jing <chaotian.jing@mediatek.com>, 
-	Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-scsi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, imx@lists.linux.dev, 
-	devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com, eballetb@redhat.com, 
-	echanude@redhat.com
-Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
- driver
-Message-ID: <ayrhfWe9YcS5ggNy@monoceros>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
- <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 9E84D1F000D9;
+	Tue, 22 Dec 2026 20:53:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797972829;
+	bh=466Q4PqCn2YaUfXkjLqUPGoBFrgyFPj+93c6SnrTRXk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WkQEUakFvY2rJBjWGieoBHNaBXaTrOmtHHX1N5c7lp4U3ysJvEd0b4klQFTeqxSB1
+	 p5YRMs9tHL7eyAlGtWCLdB9pxsDrPDTy6KJJNvV0u828OFfiR55Z9jllYkHoLIi3Ky
+	 ryhj5QW/s28SlTfgLmWGVxG1UR68VYPAAVUOt9T3t75kJ+WVC9RwdYuTlpH/lwg7mM
+	 DcgK+hopJtTjoLBWLAZ2xuHRXC6ABuQIZVtfGYoz1QHnKbMtuSlNZG4mW/IlMUzV0j
+	 8x5j2ZpR9kWM0kIayMP8eAKpwTPiTJBp43VJle7DoqWav2INS0t1JLfZT0PhcyUcGN
+	 f8/6klEcftODg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1474856ACA;
+	Tue, 22 Dec 2026 20:53:48 +0000 (UTC)
+From: Jens Glathe via B4 Relay <devnull+jens.glathe.oldschoolsolutions.biz@kernel.org>
+Date: Tue, 22 Dec 2026 21:53:35 +0100
+Subject: [PATCH] clk: qcom: branch: only report branches as enabled when
+ they are running
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,68 +83,161 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="26wtxk5j2ktwlu6c"
-Content-Disposition: inline
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-clk_qcom_branch_enabled_only-v1-1-8e2870bd5ba1@oldschoolsolutions.biz>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MUQqDMAwA0KtIvleoQRx6lTFKm2Ya7NKtBdkQ7
+ 76yz/fzDqhchCvM3QGFd6mStaG/dECr14WNxGZAi2OPiIbS5t6Uny4Ur7Q6Vh8SR5c1fc3AYbo
+ OEcnaEVrxKvyQz7+/3c/zB/g9IARuAAAA
+X-Change-ID: 20261222-clk_qcom_branch_enabled_only-4eb974d2c006
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ Ethan RAMSEY <132889564+3thanRam@users.noreply.github.com>, 
+ Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797972827; l=5119;
+ i=jens.glathe@oldschoolsolutions.biz; s=20240919;
+ h=from:subject:message-id;
+ bh=Y67vLLRNvB5jxooyDyelp4K+OxqiIGCdaGqivgTQu9c=;
+ b=qwOsGumSh9n7j6YO/SidRBLGSEOghlls+CB02EsoqJmvOwt0n5hw/avj8lxmPXfpQO+ZsGGCY
+ DZknKdRnuy6DTyj9aqXQuhtIHYyA8zbD/dSglM5IWmyhBFiF7SE/5Yl
+X-Developer-Key: i=jens.glathe@oldschoolsolutions.biz; a=ed25519;
+ pk=JcRJqJc/y8LsxOlPakALD3juGfOKmFBWtO+GfELMJVg=
+X-Endpoint-Received: by B4 Relay for
+ jens.glathe@oldschoolsolutions.biz/20240919 with auth_id=216
+X-Original-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Reply-To: jens.glathe@oldschoolsolutions.biz
+Content-Transfer-Encoding: 7bit
+
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+
+clk_branch2_ops and its variants implement .is_enabled (and
+.is_prepared) with clk_is_enabled_regmap(), which only reads the CBCR
+enable bit.  Firmware can leave that bit set on a branch that has
+stopped since, e.g. because the PHY sourcing the clock was reset before
+handover.  The clock core then treats the branch as enabled in
+clk_disable_unused(), clk_summary and clk_hw_is_enabled() /
+__clk_is_enabled(), although CLK_OFF in the same register says that it
+is halted.
+
+This was seen on a Dell Latitude 5455 (X1P), where the UEFI leaves the
+enable bits of disp_cc_mdss_dptx3_link_clk and
+disp_cc_mdss_dptx3_pixel0_clk set while CLK_OFF reads 1.  A consumer
+that uses __clk_is_enabled() to find the clocks left running by the
+bootloader, and then takes them over, ends up calling clk_enable() on a
+halted branch, and the halt check of the enable path times out:
+
+  disp_cc_mdss_dptx3_link_clk status stuck at 'off'
+  WARNING: ... clk_branch_toggle
+
+Add clk_branch2_is_enabled(), which additionally requires the branch
+status to report "on", using the same check that clk_branch2_enable()
+waits for. The status is only consulted for BRANCH_HALT and
+BRANCH_HALT_ENABLE branches that are not in hardware clock gating mode.
+Voted branches (the enable bit is this master's vote, the status the
+aggregate of all voters), branches without a usable status bit
+(BRANCH_HALT_DELAY, BRANCH_HALT_SKIP) and branches under hardware clock
+gating keep reporting the plain enable bit.
+
+Use the helper for .is_enabled of clk_branch2_ops, clk_branch2_aon_ops
+and clk_branch2_mem_ops, and for .is_prepared of
+clk_branch2_prepare_ops. clk_branch_ops and clk_branch_simple_ops are
+left alone.
+
+As a consequence, clk_disable_unused() no longer clears a stale enable
+bit on a branch that is halted when it runs.
+
+Tested on a Lenovo IdeaCentre Mini 01Q8X10 (X1P42100) and a Lenovo
+ThinkPad T14s (X1E78100).
+
+Reported-by: Ethan RAMSEY <132889564+3thanRam@users.noreply.github.com>
+Link: https://github.com/jglathe/linux_ms_dev_kit/issues/105
+Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+---
+ drivers/clk/qcom/clk-branch.c | 38 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 34 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/clk/qcom/clk-branch.c b/drivers/clk/qcom/clk-branch.c
+index 444e7d8648d42..68c7f31e7fd6f 100644
+--- a/drivers/clk/qcom/clk-branch.c
++++ b/drivers/clk/qcom/clk-branch.c
+@@ -59,6 +59,36 @@ static bool clk_branch2_check_halt(const struct clk_branch *br, bool enabling)
+ 	return (val & CBCR_CLK_OFF) == (invert ? 0 : CBCR_CLK_OFF);
+ }
+ 
++/*
++ * The enable bit only says that a clock was requested. Firmware may leave it
++ * set on a branch that has stopped since, e.g. because its PHY source was
++ * powered down. Report such a branch as disabled, so that "enabled" means
++ * the clock is actually running.
++ *
++ * The status bit is only consulted when it describes this branch alone and
++ * is checked on enable anyway: not for voted branches, where the enable bit
++ * is our vote and the status is the aggregate of all voters; not for
++ * branches without a usable status bit (BRANCH_HALT_DELAY, BRANCH_HALT_SKIP);
++ * and not under hardware clock gating, which may halt the branch at any time.
++ */
++static int clk_branch2_is_enabled(struct clk_hw *hw)
++{
++	struct clk_branch *br = to_clk_branch(hw);
++	int ret;
++
++	ret = clk_is_enabled_regmap(hw);
++	if (ret <= 0)
++		return ret;
++
++	if (br->halt_check != BRANCH_HALT && br->halt_check != BRANCH_HALT_ENABLE)
++		return 1;
++
++	if (clk_branch_in_hwcg_mode(br))
++		return 1;
++
++	return clk_branch2_check_halt(br, true);
++}
++
+ static int clk_branch_wait(const struct clk_branch *br, bool enabling,
+ 		bool (check_halt)(const struct clk_branch *, bool))
+ {
+@@ -168,20 +198,20 @@ static void clk_branch2_mem_disable(struct clk_hw *hw)
+ const struct clk_ops clk_branch2_mem_ops = {
+ 	.enable = clk_branch2_mem_enable,
+ 	.disable = clk_branch2_mem_disable,
+-	.is_enabled = clk_is_enabled_regmap,
++	.is_enabled = clk_branch2_is_enabled,
+ };
+ EXPORT_SYMBOL_GPL(clk_branch2_mem_ops);
+ 
+ const struct clk_ops clk_branch2_ops = {
+ 	.enable = clk_branch2_enable,
+ 	.disable = clk_branch2_disable,
+-	.is_enabled = clk_is_enabled_regmap,
++	.is_enabled = clk_branch2_is_enabled,
+ };
+ EXPORT_SYMBOL_GPL(clk_branch2_ops);
+ 
+ const struct clk_ops clk_branch2_aon_ops = {
+ 	.enable = clk_branch2_enable,
+-	.is_enabled = clk_is_enabled_regmap,
++	.is_enabled = clk_branch2_is_enabled,
+ };
+ EXPORT_SYMBOL_GPL(clk_branch2_aon_ops);
+ 
+@@ -195,6 +225,6 @@ EXPORT_SYMBOL_GPL(clk_branch_simple_ops);
+ const struct clk_ops clk_branch2_prepare_ops = {
+ 	.prepare = clk_branch2_enable,
+ 	.unprepare = clk_branch2_disable,
+-	.is_prepared = clk_is_enabled_regmap,
++	.is_prepared = clk_branch2_is_enabled,
+ };
+ EXPORT_SYMBOL_GPL(clk_branch2_prepare_ops);
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261222-clk_qcom_branch_enabled_only-4eb974d2c006
+
+Best regards,
+-- 
+Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
 
---26wtxk5j2ktwlu6c
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
- driver
-MIME-Version: 1.0
-
-Hello,
-
-On Tue, Dec 22, 2026 at 12:34:04PM +0100, Larisa Grigore wrote:
-> +#include <linux/mod_devicetable.h>
-> +[...]
-> +#include <linux/platform_device.h>
-
-Please don't include <linux/mod_devicetable.h>. You can just drop it as
-<linux/platform_device.h> already gives you of_device_id. That way your
-driver gets less unneeded dependencies and working on removing
-<linux/mod_devicetable.h> I have to handle one driver less.
-
-> [...]
-> +static struct platform_driver ufs_s32n7_driver = {
-> +	.probe = ufs_s32n7_probe,
-> +	.remove = ufshcd_pltfrm_remove,
-> +	.driver	= {
-> +		.name	= "ufs-s32n7",
-> +		.pm	= pm_ptr(&ufs_s32n7_pm_ops),
-> +		.of_match_table	= ufs_s32n7_match,
-
-Don't bother trying to align the = if you don't do it consistently. Just
-use a single space before a = and not the tab and space mix you chose
-here.
-
-> +	},
-> +};
-> +
-> +module_platform_driver(ufs_s32n7_driver);
-
-Typically no empty line between the driver struct and the module_driver
-macro.
-
-Best regards
-Uwe
-
---26wtxk5j2ktwlu6c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsq4pYACgkQj4D7WH0S
-/k7PYAgAqLTNAG2frv8awollAms3Ll4ImdsdUrT43OpSCcn2zpDumSuiWQG1SJLO
-aUKtsojU48bELaIz8NTiLr/TNN6g/SarzwEOG66eOtqwFA3tj7eCPrisXucMcILC
-jVlJxGedzpGrBMxKQok/IHtacpr0735TyUC8iFsaqtZafCE+wJEoyCtNuuepRBFG
-og3UTpVFZTAfth2TT/EzHwVpwUq/M+lDLZgJnsVV7XTf0kxWhlaQmpqFM8ONsTBo
-lU4f1gkktu3+Q55suJwbTdQIc0xcfSpNnIuB5242peYO2SC0M4fcHlr5LbXxDxXv
-JUgcN8efHATco0BAflaH83kGBABl4g==
-=L+bF
------END PGP SIGNATURE-----
-
---26wtxk5j2ktwlu6c--
