@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943725;
-	b=sSfOmFeLmgYWgSnmtAeH/4NKlNYXOP6FVmaxIWN8tfiEnewRS+W8dM2X+Ns5P14puY5z
-	 A2g2jyclx+0tbq1wKsEOYhpwIZe+kitPvwL7WHNyV8lSmNVrqHo/If2VKgNuHPOF1sZil
-	 Y8CB9QlAe2Q5NwWx5LUI4VFVjBkfaT3ySpu6cCMOFOgPKJJE8dlGW4elJtRKv2v2seIY4
-	 9ea6UNGj0CqKZwQA2Wry7L4+rZL2p3skuUBrnK85ClVcRwXVHzwSeB6C6rNGNnG90zxG1
-	 6mJ/Sdmpwk/JAtLnTnZ7ZKL8f9aybG/nuJ7JZ9mjNW6qxjn5S9pe3Pg10JtZHTziU/A==
+	t=1797943850;
+	b=SFYmXbX38uW2lOtPWLgtZUSk2+Yz1U6e+LflAloTQV1tqSdGtjOL8geOEkWfN2zKZK73
+	 e/gUO+ZBaftl0hfkyXDviRYZ8FTehmNtM4+8ZoFo9fQWZqmALoPzsldkgPsF2uhD/gLxd
+	 aT1JKEEPSss0OakSwWXLIZm118DluZet2R8XdC5di5tPNhfDN3e6BR1ynV0BCHC9nedfh
+	 TLI+Mlk8cGy2+ThwvHBptseD849r+4wnGuFk1a9xQLa2cUP2OVd+Iwr9XWQ71ihGF7yvK
+	 acKslB4d2Sg+See6h9F1UxNDxjNhKKj7PCo5tQiiV6ylBpa3QEusLTw7Oar/c+fcB9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943850;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=JTDP7/qTDB/C52WVOe1v/2R8tibZ5gXu8OJGeSKirl8=;
-	b=TvWuHY2+hRYAgT7iMbMGkYKTOFyKdY0BBuPd1Bln+684tdwlNziW6WVDIA164KnY0Zv2
-	 aBkAnx2AxKV4dcILeEcznO75MjK4uKDCAOy50FLVUQerIlv4a1uU/704QEqbd4U0MLsRJ
-	 1e3X8K7WRv1dvcD8USmtvr2KLWNTx3LXKvQRnfFe4unxUGagabB8myqDVyTRVHqUYRaua
-	 8/2jgR8zxWQCfXmLtUUbwgc/KT2MDVumvBfBrvS1ujDzD1NeD1jJ/hQQme/sAkuA42LGC
-	 6X1ljXuyCGlSS6mBWk8Rjw9Fp2JPxG80/7OQ7K0P2y2u5t8T1HliajsHYJImtENG/ug==
+	bh=yIgBMd5gIZCpI9hRw6GIHcRS+LIvwmGFyQ/g7OTNJ7M=;
+	b=RnJMjRjdmSte6a10dRx3aYlPRBe0GfKWb++FSovd6pCieOw5+bFE7jz7vGXCB7IXcDRd
+	 sq7mh5+T9Rbn3OzFueJoYagdvL5uoJsZNDSsbsdMw+LwelEy2wuGSO6OslKgZtTZuvKsE
+	 076tubcUtf4ud7+WKo3Kew5f0Pag81hAcUrzHw5W6otAK+XBmBEsGXHNKRKJemlqA+suS
+	 n7NupxgjAjstHPCnkBDtuDjb40H0Be7mCSdEA+x28mcEtcXHlZ6OaQhJw0mp5rJWcjHwU
+	 P/MTQc/pmu1BycyLZDVqL6Lfgqn++ZzRnWUqsC2woNxgPZ+oUtkNjyNZtzRp6mUGwJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGa14asy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNawn8bs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D084606A31A
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 12:48:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50114606A31A
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 12:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGa14asy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBDE71F000D9;
-	Tue, 22 Dec 2026 12:48:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iNawn8bs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE4F41F000D9;
+	Tue, 22 Dec 2026 12:50:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797943725;
-	bh=JTDP7/qTDB/C52WVOe1v/2R8tibZ5gXu8OJGeSKirl8=;
+	s=k20260515; t=1797943849;
+	bh=yIgBMd5gIZCpI9hRw6GIHcRS+LIvwmGFyQ/g7OTNJ7M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GGa14asyAa6478IyWTCIqIKEyPQrA/VRLyIZqgSb8aKMmjIsOVDubVWN7tDndGeXP
-	 kjyzIiPTJPe10PDth0W8ZRfVILTFKGjFR9a5kslYfIw/txPfaneOaIHAh7iI9Mm9vw
-	 PLc2iXdOG92KXmsAVg+aw16FXl7zkqc79n8nRRTzngjWwzEBzIa+jZI9gK6CZOOopN
-	 uwHNFyrbyB9VROssM80ttaJFyBVIH3iLUuzgQSvwKRFJutZXHKIMYbbfRU+uXRdVrl
-	 2Kyq9Ap3x3LMkfJIdMD4IBy/DwzD9tHc+n80C41s2LcHIqjUhJb8s+wFy098S3s1fh
-	 uuCK2pj17MQcQ==
-Message-ID: <sashiko-outbox-284303@kernel.org>
+	b=iNawn8bs043s3RG78XO4ghG/fWBbKd/AfmTxqwuc5aTgkpLPXymhxEgZp9IQ0h1JI
+	 enJQLBAXXeU7Bth+rFyLJMiBxMY2j1G2DSe6G2m0aDFRhjSM1hUaaBkPuTHItfADPM
+	 wmAhEVxZIjPPCFtxTNOg8pQR6GBO8CaWfqOEZWklusKH/eK+JDpyINpTeE1PP9L5co
+	 08gIrF1AZ/2iixdq0qJJVQv5YxmS60Ca3Sp5gH8quVUHzJ/5ETLMHwFTQ+BW1YBjjv
+	 jHxrsv6zOs8DyUUD/n2Z10kTTSm8eR0oBgPW4LCToMCIuLp/ucD9fuVnm8Sj57HPZL
+	 NT5e96DgRYQuQ==
+Message-ID: <sashiko-outbox-284310@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] media: venus: venc: hold a runtime PM reference
- while queueing buffers
+Subject: Re: [PATCH 2/3] media: venus: refuse to add capture buffers while
+ streaming in static mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261222-venus-venc-v1-3-4ead6eabb812@oss.qualcomm.com>
+In-Reply-To: <20261222-venus-venc-v1-2-4ead6eabb812@oss.qualcomm.com>
 References: <20261222-venus-venc-v1-0-4ead6eabb812@oss.qualcomm.com>
- <20261222-venus-venc-v1-3-4ead6eabb812@oss.qualcomm.com>
+ <20261222-venus-venc-v1-2-4ead6eabb812@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,33 +61,76 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 12:48:44 +0000
+Date: Tue, 22 Dec 2026 12:50:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] media: venus: commit message falsely claims decoder helper was
-  removed
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] media: venus: venus_helper_create_bufs() misses started
+  static vdec sessions
+- [Medium] media: venus: venus_helper_create_bufs() bypasses vb2
+  parameter validation
 --
 
-commit ab9d6538673c0c16dd4fb93f624705c5b17b5394
+commit b2640da258adfbdda73a96c7c4fc9a2ae1dde591
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-media: venus: venc: hold a runtime PM reference while queueing buffers
+media: venus: refuse to add capture buffers while streaming in static mode
 
-This commit replaces venc_pm_get_put() with venc_pm_get() and venc_pm_put()
-around buffer queueing in venc_vb2_buf_queue() and removes the unused
-venc_pm_get_put() helper.
+This commit adds venus_helper_create_bufs() to reject VIDIOC_CREATE_BUFS on
+a streaming capture queue with -EBUSY when dynamic buffer mode is not used,
+and wires it into vdec and venc ioctl ops.
 
-> The decoder had the same helper, and on MSM8996 that race silently
-> reset the SoC.
+> diff --git a/drivers/media/platform/qcom/venus/helpers.c b/drivers/media/=
+platform/qcom/venus/helpers.c
+> index 59eee3dd9e06c..dea7d2b386c6e 100644
+> --- a/drivers/media/platform/qcom/venus/helpers.c
+> +++ b/drivers/media/platform/qcom/venus/helpers.c
+> @@ -554,6 +554,21 @@ static bool is_dynamic_bufmode(struct venus_inst *in=
+st)
+>  	return caps->cap_bufs_mode_dynamic;
+>  }
+> =20
+> +int venus_helper_create_bufs(struct file *file, void *fh,
+> +			     struct v4l2_create_buffers *create)
+> +{
+> +	struct venus_inst *inst =3D to_inst(file);
+> +	struct vb2_queue *vq;
+> +
+> +	vq =3D v4l2_m2m_get_vq(inst->m2m_ctx, create->format.type);
+> +	if (create->count && V4L2_TYPE_IS_CAPTURE(create->format.type) &&
+> +	    vb2_is_streaming(vq) && !is_dynamic_bufmode(inst))
+> +		return -EBUSY;
 
-[Severity: Low]
-Is the past tense here accurate?  vdec_pm_get_put() is still defined in
-drivers/media/platform/qcom/venus/vdec.c and called from
-vdec_stop_streaming() and vdec_vb2_buf_queue().  If a companion decoder fix
-is missing or ordered later, this sentence should probably be updated so it
-does not imply the decoder helper has already been removed.
+[Severity: Medium]
+Does checking vb2_is_streaming(vq) on the capture queue miss started static
+vdec sessions?
+
+vdec_start_output() calls venus_helper_vb2_start_streaming() before capture
+is streaming, registering static buffers and moving the session to
+INST_START.  vdec_stop_capture() also leaves the session in INST_START while
+capture stops, and vdec_start_capture() never re-registers buffers.
+
+In both windows, VIDIOC_CREATE_BUFS on the capture queue bypasses this check
+and later submits unregistered buffers to the firmware, causing the same
+fatal crash.  Gating on inst->state (between INST_LOAD_RESOURCES and
+INST_STOP under inst->lock) would cover vdec as well.
+
+> +
+> +	return v4l2_m2m_ioctl_create_bufs(file, fh, create);
+> +}
+
+[Severity: Medium]
+Does returning -EBUSY before v4l2_m2m_ioctl_create_bufs() bypass vb2
+parameter validation?
+
+v4l_create_bufs() only runs check_fmt(), which lets single-planar
+V4L2_BUF_TYPE_VIDEO_CAPTURE reach this helper on multiplanar venus devices.
+Short-circuiting here skips vb2_create_bufs() and vb2_core_create_bufs(), so
+mismatched buffer types return -EBUSY instead of -EINVAL.
+
+Doing this check in queue_setup() when *num_planes is non-zero would keep
+the standard vb2 validation order and avoid wrapping vidioc_create_bufs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-venus-venc=
--v1-0-4ead6eabb812@oss.qualcomm.com?part=3D3
+-v1-0-4ead6eabb812@oss.qualcomm.com?part=3D2
