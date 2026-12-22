@@ -1,112 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797954522;
-	b=KYT+/WfGZf+v900V6oRU5qxDh9mvkxCUKjL5pQYv8r8szm1kULGuxIJHwf8nQ53HaZQq
-	 mP7Yo+kt8P34KRNZw0lHDSxzdbX08u6hO3ALgTnlX9lP2UgDSsgh7xH0hxQQ2ftvglJo8
-	 OcyWsOltUHm8znsWNGEKF022nZlbRe7ADWkCAXE6bZ+KhDjr/BFKwAmdMV0QtxTKqcckw
-	 Y1F8qki6nahXIZjaLMjPK8nVWTTWwvZSSU/LDcbysH0wSpms8IOWnh4gmRagzsuWDUou5
-	 VNedzvZjiz2lgjy0MKxszt3nZr/9c9s4CeOFY6l0wdel7TCNZF7YurJ9w1vr0tN+oog==
+	t=1797955100;
+	b=zZKZCb99DGEgx2zZ0WBQJRsTd9WuZcgOUGbseVwLD3nlzpn8d+m/heEzBy/dzsZI8LQI
+	 QMOhqxXSywbQRecDeSNBDal/hjVA7aLXtuO5J41abnWs8SR+f+rMw7wuZyar+AgTVBeSZ
+	 5gprz4wVqiduZ2UYllEB9Vyidk3vDNOpU8zctbbEdVPp8xW65Oq4UXBTblQS2r0+paUzP
+	 Q8h0aXANaacig96AKslbff/HBPrBSzJwbdPWMk0cGJvJGFHiTLFaeR+pNnUQudwZf7zn0
+	 tjC+dee7cQKNFjHMcd/QpeAb7ChH7Pq2OoTA9N1YS2fKgV2CR/bmJ6Pnd+S0cDWsUrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797954522;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=wncLweB59RuMT4+9SHyQUEcKTF0aI06p8wCDlQDaYyg=;
-	b=QAY2/SjmVAcRne0nE85s6+rqmzfgn6d8so98kh4dMQDc2GfaRuES0sTBMtGMlkWkYBfj
-	 YNACjEdku5rHZtesqjpvbQGZr9BeD0pZovnFQQ9FGSEmdiRJ7TmMn1Xy62AE47xhDawZX
-	 e6DC2LLx3cwrP88yzl6gbqgFpOkB+YTmDrjbO1zoXI3jcC9rVIhBHywgz8jzzu+aAzxom
-	 uYH308ZyNzsFjWzBlrWGqaDHefBVfmrCVwbyC7jNoZ7Qu4wuz4teFmLr3+jhH6sHMlUQq
-	 SYE5SZ1d6nwHn6zgIF0OFx+1HMuFh9S2vy0Qm0uyHdLv8QhhlHcRPwgrLDaq5SURgLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797955100;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=pUzsbXShHQj86Mdbk0iQuD1XgRyWrvIwtuigvlOlRLA=;
+	b=oqwOPyobpgSoRGgwe9/kZNUFMtaCcxynModKlYRIE6lufMJyHL2Vev24McUpZ9zneepx
+	 X0pCdmbiLJUOAduzDD1zidfyp2wP1WAuAEo/XB6t/+GLv76yyaCREp4qudeFxs+6xdnI+
+	 JFsArqMVFaHn9/r0uZpaq5i3Wz4ZvIc9bprqmT0PyuT5Gm4TIKunfX4ycwpWu/b+K7oxt
+	 YRcaE6YG7pJFDvWSVGml8MxrGdFeaxZ3N6z04aheMiSdt1qTFHlC+dfIV0XCbJal8F5Y2
+	 ZLVIQyJed/2tGP3FfpKGAbmGtuZL1Z5MaSrpsh8Domih2UNwO07tm3CEJGgwPb6pEEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KqMuYxOv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GOWo1ROv;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSTNdSCS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37DD606A69D
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 15:48:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F37DD606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F5C606A31A;
+	Tue, 22 Dec 2026 15:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KqMuYxOv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GOWo1ROv
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELeQX2876388
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 15:48:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	wncLweB59RuMT4+9SHyQUEcKTF0aI06p8wCDlQDaYyg=; b=KqMuYxOvW3gxvwYp
-	4ZYWukSnTJzrBbTZT3qI+BdE40dSx/zPlCcO40yWJY33KUlXlQTNCkVQop2iAyTs
-	HQmNNZiY5WGwH4ablrvUB9E+7Xf+SdvV6b50YGrJ5RYEQgsAYKEuG5WhqPBcYXvc
-	NI+yE0W2BwVtOAIUSb2HFy06OXxKf0y1fBBNlzou8bWSpJW3+mcDtKpPdUIPqprN
-	pAULd/BIrLWm9RpYggd7p00uJuofozYkNy7kpMZFo8MEHxJxcoI8SCkSMZhBO/zJ
-	SJ9mVS2BSJ3GgrfqOCUBQtXzEXlvUL/bpyjX1Gw3ELgVy2c29NARQfgfgN51W7yt
-	iz52HQ==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqpc418p4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 15:48:39 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-953c4593a2dso164507885a.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 07:48:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797954519; x=1798559319; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wncLweB59RuMT4+9SHyQUEcKTF0aI06p8wCDlQDaYyg=;
-        b=GOWo1ROvPfB/NrJ6x7uCQiC8ysrs1/KUy081CTyNnEMSVkaj/z2Pie+SaA6UmPIxzt
-         nJW+wE33ioLtOaTZEN2ZIy8GN89HSiMiFGCQf2ls2c9bocPCFOaKQfBCQ2Zdd1GrGdss
-         kUWTBiCjVpq/4t2Dxp33TGvwhv1cVTAeHbr6bCa/kvBEexs4YhqcMG21iU8WbKiF+wxP
-         5+9fIW4m3ORlJy5Is6afhSyv8yx+8LH3pVVqQgZXbSvCxd2JKi1pHyOIjMnToJtZwYYr
-         gRseLlM1rnEheVnzZb/jjI/bZEEgU7Bp6b7KIsuFqw/sPJmO4eyBWHRpUcIecFBU6GTg
-         0cpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797954519; x=1798559319;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wncLweB59RuMT4+9SHyQUEcKTF0aI06p8wCDlQDaYyg=;
-        b=xagJ1yjDIxqcnrPalpxwooezgtnw/Dexox+CsLaAFbzFB7CagZeVdS1boISCeVxcIg
-         Vw7l0erKn6pLIZ+h34jpg3w/4V4eW9j+kjxdTfGi9XPhISfofQFBnkzSMdKxH3PQEjfI
-         rl5Yw2ivhSWhsY30oGwmGtazehkjfa2fI993Oaw9xNsxI6Sn1eXQxdTXw/O3OP3roSF8
-         7g6EFjC56wbAo00Gwg6XPHnenVu+8S3HTAKpNw9OQcgFxIlG9w/UUy9VM4ecGSkTxJRf
-         XKhVUv0nY4wXUQOVjmeyRSloEjGcErnKqo1PPxhxbE01K6abLqfVoEyYJi4+6kRJ8IWx
-         POxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGhYwBoVMd+2lao9PwS2DZcfH0o0xxzFC72SMyD5gAH19pPWSFfhowbjXWOhMWvZrvCRXojFM82+qDdXxl/@vger.kernel.org
-X-Gm-Message-State: AB4q+uFG6sRdKf91OrcWh9N+qQANt/jjYwp9VfPl+ssKUZ7Ix5FdMoCp
-	XHp3/YP9dYi+P9wOQc1iSx/ygPOdDpdXYTIsEhVyOPfFPgMK+2hiV410VGYEwU3TV5iPNVSVEc1
-	tzMPIXA8Id7KOpfyG/xOMZMqCnnUgIF8JJ1d/2QcCZb95IFgWxe0vqyEIALxTxx8dsA2G
-X-Gm-Gg: AZFdTZeU6MLhf4u6uIGR/UzePQp7bjQ/merljaLm7CrfRzKZC24yKgZ2x7fP2ODor2T
-	flo8yoQgNSmCV2JGV9py/+AP69XmQ0yoerRUaeBT/v5lEIhuAtJuTLi8M9ZNUy2Dzu0Vt163XAN
-	jrrxJdlmtl8T4xlqHJDy0K8ytieoEcCn8EwCcb3GobXEqi5+ez78GEPBiqFZlg9U2dWPs1TTcKc
-	g9IOWumZq+BnEo9VXuxEdA0NrtRc5IFAArujPx1tiexUOVhsnnRPVs5EUF5VhpoZ2LBspfqD7dn
-	+cZd/CmwhbjkaG3HkUnupW9R4iRP3ABGAmJZ7wpsONJrwiNxBpOaOb1D/YuM0QXXX01Bos5m2Tw
-	OrRF5fYwlKM292Con5wZip4w1Gsg9TzQCLOaJ3tEG6hbTvAGKx0L9K5hnp98cMFuBTbDA5Dc8yD
-	68SUHIzus1wYQrM5OILJyYHpCKfIJO8ORbmR43p5VLKUWnHJ/P5BFP/kNUgy0RmytTZuLIh9zdR
-	BJF+0rw9eCu4Q==
-X-Received: by 2002:a05:620a:a8c1:20b0:94a:b576:ee1e with SMTP id af79cd13be357-9562c6cc0bbmr287063885a.67.1797954518924;
-        Tue, 22 Dec 2026 07:48:38 -0800 (PST)
-X-Received: by 2002:a05:620a:a8c1:20b0:94a:b576:ee1e with SMTP id af79cd13be357-9562c6cc0bbmr287058885a.67.1797954518354;
-        Tue, 22 Dec 2026 07:48:38 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:e0a:830:450:b245:c39b:c5be:3ca9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm256357305e9.1.2026.12.22.07.48.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:48:37 -0800 (PST)
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 16:48:28 +0100
-Subject: [PATCH v15 8/8] arm64: defconfig: Enable Qualcomm CAMSS OPE driver
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSTNdSCS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A93A1F000D9;
+	Tue, 22 Dec 2026 15:58:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797955099;
+	bh=pUzsbXShHQj86Mdbk0iQuD1XgRyWrvIwtuigvlOlRLA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CSTNdSCSfu/VhVf3E+K2gZxOWIlDbmrpd6eF8wSM1UyDVpipJpCWLpYY5d9hVG2L/
+	 f0IJdJufCGy39RkOPLJPJ2JENbQyyqHXp3VKk9TVRysF1lEQPib59vooddgCRzzzgh
+	 MKF0K9xw62JFBxqinsbcIDDACbu166iJSjEWDzytXm0wy1J+pr5gxd8PVCu7J7mv1j
+	 oUV7XYRK3Qmmen+6U/51OBAm/pJEKyQq7+wjOEngc/geBgTx06ZlFqPywsAuedDLWQ
+	 jcOT8y20kUaQIbXD++4jbBtoHxRTvnLezp6+cZkMKsLWppRLJVzP8RcC/LsFPG9dMU
+	 qwsIKaNoELIgw==
+Message-ID: <sashiko-outbox-284565@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 6/8] arm64: dts: qcom: agatti: Add OPE node
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Loic Poulain" <loic.poulain@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261222-camss-isp-ope-v15-6-ad8c9aa52cef@oss.qualcomm.com>
+References: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
+ <20261222-camss-isp-ope-v15-6-ad8c9aa52cef@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,83 +60,57 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-camss-isp-ope-v15-8-ad8c9aa52cef@oss.qualcomm.com>
-References: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
-In-Reply-To: <20261222-camss-isp-ope-v15-0-ad8c9aa52cef@oss.qualcomm.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
-        "Gustavo A. R. Silva" <gustavoars@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Bryan O'Donoghue <bod@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-hardening@vger.kernel.org,
-        Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Proofpoint-GUID: otTXghnSucuE4m1UKCcsW3EurSrbYoX1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA0NiBTYWx0ZWRfXzOCMSA6hSOy/
- FMMHh+F+e4nTDfsQXlJARKJrKjpp4DyhLmXvqyEMsqz9Nj7XLVrpmFIKhuiOOgZ0/9sqmOA+mGa
- z3cv7a5724hODlOBDW5zKRXzz6Ouj+pQLyTxAiepuOAMZAoqi3CDjRB8gvAnS/eVuGBTgqsFHs5
- 0j80vt+xYJnG1ovQOhO+dTo1Xe3i7V0xKPXy9/pBoC0mAIdrIvFMps4giiORn258MOmGU8OwYLw
- BiXtviDkzLwTibw7RVSfdQO/AY3u2WkU51ptKrcnXPpiny00dAxWWR6A/JHiP/hQe5xOWOZ8zZ5
- QI3+XLO7JTRe7WNvdMNrGI7Zc7fMom8RawW+0fFZO0ac6Uhwz4JdQjalaTtAFb5jLYTKV9Ooiny
- rVD0CeVXdMaHD5TDLGpBsCBASZP6GFdsEuLaVju8LomXgIh2emTuvyrV9bIXePU8K2RjEzo51Fy
- +BcSvLgYAgJDaxvBB1Q==
-X-Proofpoint-ORIG-GUID: otTXghnSucuE4m1UKCcsW3EurSrbYoX1
-X-Authority-Analysis: v=2.4 cv=Sd5i5fRu c=1 sm=1 tr=0 ts=6b2a9bd7 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=NEAV23lmAAAA:8
- a=EUspDBNiAAAA:8 a=MWvNLhr-pL88feDBzY0A:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA0NiBTYWx0ZWRfX1b7LRzXJxJcO
- RxO2AcA9V/6YoL3eRWkl4/ktf/yvCruZusITJAiUI6/RnaC3vmZiOgs8obDwoWNdUBfoweq8KWX
- eLWXAaGCEjTlSJ2cDhi+CIdNnAHxKyc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 bulkscore=0 adultscore=0 lowpriorityscore=0
- impostorscore=0 spamscore=0 suspectscore=0 phishscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220046
+Date: Tue, 22 Dec 2026 15:58:19 +0000
 
-From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: agatti: duplicate OPE SMMU stream IDs in
+  camss and isp_ope
+--
 
-Add CONFIG_VIDEO_QCOM_CAMSS_OPE=m to enable the Qualcomm Offline Processing
-Engine (OPE) driver, an image processing block available on Qualcomm Agatti
-and Shikra based platforms such as the Arduino UNO Q.
+commit c076f44ba50bb6fdc7038bb505ca37a8a8d02153
+Author: Loic Poulain <loic.poulain@oss.qualcomm.com>
 
-Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Link: https://github.com/jwrdegoede/libcamera/tree/master
-Link: https://github.com/loicpoulain/camss-isp-m2m-test
-Link: https://github.com/jwrdegoede/libcamera/commits/camss_pipeline_v2.1/
-Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
----
- arch/arm64/configs/defconfig | 1 +
- 1 file changed, 1 insertion(+)
+arm64: dts: qcom: agatti: Add OPE node
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index b1d57aa26cff..270895231544 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -948,6 +948,7 @@ CONFIG_VIDEO_IMX8_ISI=m
- CONFIG_VIDEO_IMX8_ISI_M2M=y
- CONFIG_VIDEO_IMX8_JPEG=m
- CONFIG_VIDEO_QCOM_CAMSS=m
-+CONFIG_VIDEO_QCOM_CAMSS_OPE=m
- CONFIG_VIDEO_QCOM_IRIS=m
- CONFIG_VIDEO_QCOM_VENUS=m
- CONFIG_VIDEO_RCAR_CSI2=m
+This commit adds the Offline Processing Engine (OPE) device tree node to
+agatti.dtsi, leaving it enabled by default for all Agatti boards.
 
--- 
-2.53.0
+> diff --git a/arch/arm64/boot/dts/qcom/agatti.dtsi b/arch/arm64/boot/dts/q=
+com/agatti.dtsi
+> index 5c45a644b2709..35301002ab30e 100644
+> --- a/arch/arm64/boot/dts/qcom/agatti.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/agatti.dtsi
+> @@ -2061,6 +2061,82 @@ port@1 {
+>  			};
+>  		};
+> =20
+> +		isp_ope: isp@5c42000 {
+> +			compatible =3D "qcom,qcm2290-camss-ope";
 
+[ ... ]
+
+> +			iommus =3D <&apps_smmu 0x820 0x0>,
+> +				 <&apps_smmu 0x840 0x0>;
+
+[Severity: Medium]
+Should the sibling camss node in agatti.dtsi drop apps_smmu stream IDs 0x820
+and 0x840 now that isp_ope claims them?
+
+Right above isp_ope, camss still lists 0x820 and 0x840 alongside 0x400 and
+0x800.  On boards that enable camss alongside the default-enabled isp_ope
+(such as QRB2210 RB1 with qrb2210-rb1-vision-mezzanine.dtso), both nodes
+share those stream IDs.
+
+Because of the overlap, arm_smmu_device_group() merges camss and isp_ope in=
+to
+one iommu_group and IOVA domain, breaking DMA isolation between them.  If
+isp_ope probes first, arm_smmu_device_group() also returns early without
+setting smmu->s2crs[idx].group for camss's 0x400 and 0x800 stream IDs.
+
+The qcom,qcm2290-camss binding already allows reducing camss to the VFE-only
+stream ID (<&apps_smmu 0x400 0x0>), as done in shikra.dtsi.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-camss-isp-=
+ope-v15-0-ad8c9aa52cef@oss.qualcomm.com?part=3D6
