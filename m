@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797920720;
-	b=II+i9nCf18orVZpYhTUzbJPszyJcfJFiLOSARxTZtzyeCvViy3QmR9s+FKWQrXsdV1PB
-	 dlQHIS6mSg3nod7OjH5pkVRTLP0z2JoCv384geB3n4xqDAOolouEwjHOZSW3hrouzTAdV
-	 aZ3gVsy/jbKbz+N5epRYxQqGJSozHWumF8lsWxe5/W2TYS2VwvF0gJWrA0VQxJ5/XVyGy
-	 IKslnrZ4lk8+U3zHHPyXO8R1Fyqa5iJFiyq5+Si+7MVZRH4QiiCb4TW5AErQQgFzUwN8k
-	 QL1xWIrtXcC0K22Tr0vL5jMnfmVY1MvSD7EQe45R8LTc/jNSKHY8RPCj0hypKpwA+3w==
+	t=1797920769;
+	b=R30pjKy8s8FZe0zrrFt84vdzVs1Ygl0p5IIECU6Gjdj2Mxoca3w4EyGJGSRs9F5hy65p
+	 BzaQErbETbOMSJhNm5+4SI8oTZgd5P5aAh2vOEu5B2E1jnT1BenKJ9tGqpFVzYARtlCrj
+	 5gjcrgayP1rQrKCNnP5gmI4OyvohWrRVxKVVjzlo/9zJ0jo09B/uomO6fwlkfjZJJy2oa
+	 IbVQwwVKownN40QB+lW60eHPi7Zz264BXCkuzYRiS1EjphtIn9T2Plb0Un7dI8rWekEx1
+	 W0JcLmMKsBexki38lNn64kjZkWsioV7D1eHX7lSu52UKjJeyVROU2vjPZWeIUXvQYxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920720;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=X36Q3Ah5bBW8z+rCOhuITP0jo2CWqQzOYzk61CU8l6I=;
-	b=Aq5RhKWZ7QBHMETXiFQT+XCf7fkv53PdFfgQjusbjzP9+NkT6b57P6BcIYbw/clFNxx9
-	 a5AQMoDFk7dRu3TdeMwyZoZ+1z5kksL/aLN0l3DOzrka0cNe7RE46MIjOxKvYfqTt2Mix
-	 q4cVyAwZ/Hf4wXcyMU8temP0QNjSD7sr+n19zzOmLPrM4BY0Vq4Vz39c3vLEJfRraxSgl
-	 gYv1iiI0D6jm3gKKsm6ukkRDyYn72XHhAxBWlaPt+vJ3MLwTaWJzn74RFeRdKzSD3uQVF
-	 fj0CX+8sq4JMQoYKwCC9uyB3RKlwWZFMMXRDCcdxHzuzj22WgwA4rb0AIUyd9UpgamQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797920769;
+	h=DMARC-Filter:X-Envelope-To:X-Envelope-To:Received:X-Mizu-Trace-ID:
+	 X-Migadu-Flow:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version;
+	bh=ZaDcdESVQFnKotjjhyk+0rxd2H2MEu3xZSuxd/RLd0M=;
+	b=Hx1c701MjzRR9TGZf6KkcXwfrgAez4jimQKXvZHqe3UFhS2fElUxSl6akIYWaJtKOFaQ
+	 bKLzmKvAezUDM/A8Qhbt7iCB2CFc15ykB4zKe6kuXZtylsIwgnl+JT78Io3LihZlh2Add
+	 69TJlMZk7MKOO/xFHAYpvAXgN4XyZGf21EZ7gRaxjlSXNOebNTKnOYyHEwFcCGwA0H70P
+	 nQ+tt4D7Nt+PAGyFpbHwqK7BYZYi4n3lcmmnbpZUjsGtw2xY0t1842VVydz8ltnsohHZa
+	 HgpUs0WgXredtz/omTQ0OGjV/0tTw8CPE73KY54lEcqS5g+b6YAdp0pVyiHOqkM916w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UqWjc4Fq;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F203606A31A;
-	Tue, 22 Dec 2026 06:25:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F203606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UqWjc4Fq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=X36Q3Ah5bBW8z+rCOhuITP0jo2CWqQzOYzk61CU8l6I=;
-	b=UqWjc4FqHCZMoHzy+BERPcZs9zH2iheso8hVT0TECVzseBil6E/swtbqatgtCO
-	5YgDWXzodsr+m0DqYJtkAmPusI144ObGzaPJiKfg1o0HOT5UfqqGGv2GVHGob1se
-	OIE329c2WCD7kE/PqqvP+zXiNqmmG9N8Os/Jn0SjqlIK4=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgC3rRjGFypr+mCMAA--.37551S2;
-	Tue, 22 Dec 2026 14:25:10 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wCHQt3EFypr3n4dAQ--.53092S2;
-	Tue, 22 Dec 2026 14:25:09 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: wcd-mbhc-v2: cancel mbhc_plug_detect_work
- outside mbhc->lock
-Date: Tue, 22 Dec 2026 14:25:09 +0800
-Message-ID: <179792070902.243262.14130061504374307064@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dmarc=pass header.from=farias.me;
+	spf=pass smtp.mailfrom=farias.me;
+	arc=none smtp.remote-ip=95.215.58.40
+Received: from mta1.migadu.com (out-40.mta1.migadu.com [95.215.58.40])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF659606A336
+	for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 06:26:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF659606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=farias.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=farias.me
+X-Envelope-To: linux-arm-msm@vger.kernel.org
+X-Envelope-To: linux-arm-msm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 057189fb83e5e9c9;
+	Tue, 22 Dec 2026 06:26:06 +0000
+X-Mizu-Trace-ID: 057189fb83e5e9c9
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <65bb178731863420f614174294ec1590bdeb386d.camel@farias.me>
+Subject: Re: iris: H.264 encode on SM8450-class Iris2 (VPU2, HFI gen2)
+ cold-resets the SoC on the first frame
+From: Martin Farias <dev@farias.me>
+To: Mingxuan Guo <gmx472@qq.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, Vikash
+ Garodia	 <vikash.garodia@oss.qualcomm.com>, Dikshita Agarwal	
+ <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>,  Bryan O'Donoghue	 <bod@kernel.org>, Dmitry
+ Baryshkov <lumag@kernel.org>
+Date: Tue, 22 Dec 2026 00:25:52 -0600
+In-Reply-To: <tencent_955E90444E5F6AAA1DD915406E955EA1BE06@qq.com>
+References: <20261213202621.158194-1-dev@farias.me>
+	    <20261214215559.529696-1-dev@farias.me>
+	 <tencent_955E90444E5F6AAA1DD915406E955EA1BE06@qq.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (by Flathub.org) 
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,78 +64,82 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgC3rRjGFypr+mCMAA--.37551S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7Zr4rZw4UAF47ArW5XrWDJwb_yoW8tr4xp3
-	9Iq3s8trWUCFyv9w4vyF1DGFW093s5G398GFyUJFWUAwn3WF1UXa18G3WqvFyjyrWxXanI
-	qr4qvryrCF4rGF7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAaw2AFwI0_Jr
-	v_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF
-	0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCY02Av
-	z4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwCFI7km07C267AKxVWUXVWUAwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2z280aV
-	CY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jWeHgUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYJCGspRmUfKgAAsS
 
-In wcd_mbhc_deinit(), cancel_work_sync(&mbhc->mbhc_plug_detect_work) is
-called while holding mbhc->lock. However, mbhc_plug_detect_fn()
-acquires mbhc->lock at entry, creating an ABBA deadlock if the work item
-is running or queued when wcd_mbhc_deinit() executes.
+Hi Mingxuan,
 
-Additionally, mbhc_plug_detect_fn() can schedule mbhc->correct_plug_swch
-via wcd_mbhc_adc_detect_plug_type(), so cancelling mbhc_plug_detect_work
-after wcd_cancel_hs_detect_plug() could allow correct_plug_swch to be
-re-armed during teardown.
+Thank you for your response and for pointing me to your liuqin-nixos
+patches and wkai343's findings. Before receiving your email, I had
+already independently arrived at the same CP_NON_PIXEL conclusion on
+the
+Zenfone 9 (AI2202, SM8475) by using an unmanaged IOMMU domain and fixed
+1 MiB IOVA slots.
 
-Cancel mbhc_plug_detect_work before acquiring mbhc->lock and before
-calling wcd_cancel_hs_detect_plug(). All IRQs have already been freed at
-this point, and wcd_cancel_hs_detect_plug() handles dropping and
-reacquiring mbhc->lock around its own cancel_work_sync().
+Your isolated DMA child approach significantly improved the setup: we
+now use the dedicated qcom-iris-arp child driver (with a decoder-only
+fallback), dma_alloc_noncontiguous() with prefix rollback on SCM
+failure, the pre-allocated WQ_MEM_RECLAIM workqueue in arm-smmu-qcom,
+HFI_PROP_SECURE =3D 0 on encoder open, and your zero-flag HFI_CMD_DRAIN
+fix.
 
-Fixes: 0c105997eefd ("ASoC: codec: wcd-mbhc-v2: add support when connected behind an USB-C audio mux")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+On our 7.3-based kernel, this combined series encodes H.264 cleanly on
+the Zenfone 9 with the ASUS-signed vpu20_4v.mbn:
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+  * FFmpeg h264_v4l2m2m processed 60/60 frames at 1280x720 and 90/90
+    frames at 1920x1080, all decoded back cleanly (before the zero-flag
+    DRAIN fix, FFmpeg was dropping the final frame).
+  * GStreamer v4l2h264enc and v4l2h264dec processed 60 frames at 720p,
+    90 frames at 1080p, and two simultaneous encoding sessions (720p
+    and 640x368, 45 frames each), all of which decoded without issues.
+  * Repeatedly unloading and loading the qcom_iris module recreates
+    both video nodes without any SMMU faults or resets.
 
-Thank you very much for your time and review.
+I have not yet tested HEVC encoding on the Zenfone 9.
 
-Best regards,
-Keqin Zhang
+We kept a few minor differences that might be helpful for liuqin and
+for upstreaming:
 
- sound/soc/codecs/wcd-mbhc-v2.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  * We kept the existing "secure-non-pixel" node name from
+    qcom,venus-common.yaml and marked it dma-noncoherent rather than
+    dma-coherent:
 
-diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
-index 850be84d65ce..2fcb5c4fe17e 100644
---- a/sound/soc/codecs/wcd-mbhc-v2.c
-+++ b/sound/soc/codecs/wcd-mbhc-v2.c
-@@ -1622,9 +1622,9 @@ void wcd_mbhc_deinit(struct wcd_mbhc *mbhc)
- 	free_irq(mbhc->intr_ids->mbhc_btn_press_intr, mbhc);
- 	free_irq(mbhc->intr_ids->mbhc_sw_intr, mbhc);
- 
-+	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
- 	mutex_lock(&mbhc->lock);
- 	wcd_cancel_hs_detect_plug(mbhc,	&mbhc->correct_plug_swch);
--	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
- 	mutex_unlock(&mbhc->lock);
- 
- 	kfree(mbhc);
+        secure-non-pixel {
+            compatible =3D "qcom,sm8450-iris-cp-nonpixel";
+            iommus =3D <&apps_smmu 0x2184 0x400>;
+            dma-noncoherent;
+        };
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+    In the downstream waipio/ASUS DT, secure_non_pixel_cb omits
+    dma-coherent (unlike the two non-secure context banks). In our
+    previous tests using non-cacheable stage-1 mappings, failing to
+    perform cache maintenance caused __GFP_ZERO zeros to remain in the
+    CPU cache, which led to random SMMU faults and firmware watchdog
+    hangs. With dma-noncoherent, dma_alloc_noncontiguous() cleans the
+    zeroed pages to the Point of Coherency through
+    arch_dma_prep_coherent(), and we also invoke
+    dma_sync_sgtable_for_cpu(dev, sgt, DMA_BIDIRECTIONAL) prior to
+    qcom_scm_assign_mem() to ensure cache lines are invalidated before
+    HLOS loses stage-2 access.
 
+  * In qcom_smmu_init_context(), we limit pgtbl_cfg->pgsize_bitmap to
+    SZ_4K for the CP_NON_PIXEL context, preventing arm-lpae from
+    setting up 2 MiB block mappings that would require a GFP_ATOMIC
+    table allocation if they were split during unmap.
+
+  * During module reload testing, we also encountered a generic
+    deadlock where iris_vpu_power_off() called disable_irq() under
+    core->lock while iris_hfi_isr_handler() was acquiring core->lock;
+    this was resolved by switching to disable_irq_nosync() with a
+    core->powered guard.
+
+Since both SM8475 devices require the same CP_NON_PIXEL setup for Iris2
+encode, it would be beneficial to agree on a single upstreamable
+format.
+
+To the maintainers of iris and arm-smmu: is matching the child
+compatible "qcom,sm8450-iris-cp-nonpixel" in arm-smmu-qcom with a
+deferred reclaim workqueue an acceptable approach for sharing stage-1
+tables with VMID_CP_NON_PIXEL, or would you prefer a different
+interface between iris and arm-smmu-qcom?
+
+Thanks,
+Martin
