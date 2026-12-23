@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019204;
-	b=YcrlqavMEK94AfNY8Bql/1ImiFcSuiJxlqxzPjAdda7DPF6ktlKUz45itg23lipgRQh3
-	 KgU2kw5rtflF/CJgKGgaNn/Aby4Br9kvwmSr9FKWdacX4OH12P8s1zJiChloNosJtTuwQ
-	 qW9+Z3NgXhWgapHjQFI/ymG1rJ1o40asfiymOz+RmpE2pIAtW6y9plC3ppOQ7FbZ59+v4
-	 PvmhqC/wcmmiCEuhW7maLOgKn5xvFI6j0ByDAsq9hUmkV03uZWneM6xqyW2fZfNvjh/uy
-	 KhccB/+VAfKRlZjDPcHuzyOGlf1hDGw7eNMeKdfGde9LpcarUJSrum3VKGsPurqHcKA==
+	t=1798019371;
+	b=PG6GKF0HGLRV/WlVRgJpAMND19LgmNjrHg9ySxBHpypuix4N45kphJ46D6Vr5dSeZPBd
+	 DrigJeIXeFWXQyZlopzKmbtUm2lYaZAMg1N8OZCBup0PVVh1y57cdWxXsNc8fI6fg4SFc
+	 SYdFu4iUxbJk2gVx1Xnm6GMOj2ml5miF4elcYpU86GQHN1YCng0AlxkIbaOwFb2WagAr+
+	 UGEqlUgzAIJBv0Xp9LZMp9/G4buFqXgJVgYEgEtSXTZejy8pldWTkSm4jyhywEILsdaHz
+	 a79P8QV/IKx0uhj857G6EScBrQPcyNjmKdC+Xd654YQWL4vDJCKeYmZesMbSuTmdn+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019204;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=5X6uMuXjIxifPueisrcpQGsF8KU+bfHWbkncc1qgrn4=;
-	b=m8ZqZ7pdc+kLhGXPPK+swsPi9hET+nNbzU47eH3g2c4mDqH2NXnLlIQN0O9ObDFQtbTs
-	 yFtDD+KwxCyUtj/KCsAaxZdz8yc6fvMmpcvQ+gttDze1PZFjHYTOa5Pjr590wxeRGclvR
-	 +mRcuxdiHS1tEf/XZ8wwdarWSOD6CL9cfiQiv4tHDlVLbSBSWqp3PJqkPWs5ImQKoR8Dg
-	 Ww6n1CgTnWR2sNVil2noCDQeLnqHFISSVQnZKjjfFfReoij/bP9GeRGodVXydPjPWUImK
-	 PgqAiHel8yCqea4/YrcSrdwCBLKkqrwCunq4Do9TZP4QdkQnAO+e0W0S2ct1r/idI8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019371;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PNc06vK8jNz/rwopHuXLzur6/Gq2nJ72jSfGjgX8Mjk=;
+	b=2NGSqmlXMmbrtUBHlNOBu4Ud1filnNWGqQSeePQZ96HFmd8/Lg98SFbrxuAYGbbjjDT7
+	 PTq/cu8ePa5sxh9Cz96E+0imYnUeLg/Mm6/5iJoIk/9IkVYFEX2Y1jJ784DH+hMxM9peN
+	 1njYk+LkzDi4CPR0HU9ZQY842iZU/LUV4/MmwSRrYL1JIWFjagn62GgBFlI+Q1XPmM/EO
+	 18pWtQhz5q0IZMk0idqnf6kMJo1nZFKSlZTX3Kx5OIc4Lb6ZJms9u9Q3G0ek4nFE4SPwf
+	 i1wZ1qFRGOn+D4wRSnxfwYYWuq/zuRnI8CPaHsTbD5NKrOs+n+BNzc0F5EXNS7rKvkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWgOeEXM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDjhyQQq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D2E606A31A;
-	Wed, 23 Dec 2026 09:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DEF2606A31A;
+	Wed, 23 Dec 2026 09:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWgOeEXM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C261F000D9;
-	Wed, 23 Dec 2026 09:46:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VDjhyQQq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30A71F000D9;
+	Wed, 23 Dec 2026 09:49:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798019204;
-	bh=5X6uMuXjIxifPueisrcpQGsF8KU+bfHWbkncc1qgrn4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gWgOeEXMeYnUjBUDZehHi8KVggiHukZON63Ra5ERwb6VksV8ynhVlEkXO3KnCMFOP
-	 k0e70s1kpzM816JcoJCtkna5s0fZIov2Foa8MJXwd1XdHrPURdF5dH8317XqFIMz1A
-	 YGyZ0xq3MYTUp6L1sjDh5nqZBQlK+HUzLRCyOn4apELRMrrau5zyg3g8pCzUIB+Mqr
-	 +XWFzeo5MD6udJDpIM5e5jFzmwq4vmrY0B0hqeTqlAb/O4HdHaSJLxaaUwVfpl94ok
-	 rL2BcRzrSppExnyi4wGip3P7Nv+u8gZLr24Jog96t5ezD+lP8RKDT5FZfCG0QWFCjr
-	 AwUmOutfMc/5Q==
-Message-ID: <7e196197-252e-41ac-a793-bc716d18e3a5@kernel.org>
-Date: Wed, 23 Dec 2026 09:46:40 +0000
+	s=k20260515; t=1798019371;
+	bh=PNc06vK8jNz/rwopHuXLzur6/Gq2nJ72jSfGjgX8Mjk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VDjhyQQqrSAlz/jvMef0jC7VQ/ac4hWTZRKQZggjFF/PX7vicyNF7vy7SVOa2oj8k
+	 j7VP3DwxBoqeGU8938vyMIbcGVYLo/0WcJGc/xu1w9I/fj/W7BjU0+jfzYQBDoz21G
+	 hrGK/TWfEMGbxqXCjTQ3lHmwERkCoGmA3OBgggzJFQpV82g/MJ438AGReSTx5eZsRI
+	 QsTsr6sFL4t1BqCYP/d9cicFqyl5hyyg4PkoWfvyCwiizfDZ+RovKGtqBWCmuKJoIR
+	 Ropoh2z+iv0RyGgnfvUOde8RhG4zMdBDrahEQ9W/VCjMjaPPnIECpxkgF5saxpSjGx
+	 bFKM4D7t7Vu1w==
+Message-ID: <sashiko-outbox-285879@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC v2 2/3] arm64: dts: qcom: nord-ride-embedded: Enable
+ Ethernet
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261223093742.1029267-3-shengchao.guo@oss.qualcomm.com>
+References: <20261223093742.1029267-1-shengchao.guo@oss.qualcomm.com>
+ <20261223093742.1029267-3-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,88 +61,80 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: iris: don't restart Gen1 decoding when the
- sequence is unchanged
-To: alexandre@rapaille.org, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil@kernel.org>,
- Stefan Schmidt <stefan.schmidt@linaro.org>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
-References: <yY8yHndl9ce3farLR__foRnCwK3cSxf7von4H1PYgjP5YpHMS5AZAnILIRhLiJINlh1Ajctz0Bfsz6UmVCNEFw==@protonmail.internalid>
- <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Wed, 23 Dec 2026 09:49:30 +0000
 
-On 23/12/2026 09:17, Alexandre Rapaille via B4 Relay wrote:
-> +	return ip->width == old_ip->width && ip->height == old_ip->height &&
-> +		op->width == old_op->width && op->height == old_op->height &&
-> +		op->plane_fmt[0].bytesperline == old_op->plane_fmt[0].bytesperline &&
-> +		op->plane_fmt[0].sizeimage == old_op->plane_fmt[0].sizeimage &&
-> +		op->colorspace == old_op->colorspace &&
-> +		op->xfer_func == old_op->xfer_func &&
-> +		op->ycbcr_enc == old_op->ycbcr_enc &&
-> +		op->quantization == old_op->quantization &&
-> +		inst->crop.left == old_crop->left && inst->crop.top == old_crop->top &&
-> +		inst->crop.width == old_crop->width && inst->crop.height == old_crop->height &&
-> +		inst->fw_min_count == old_fw_min_count &&
-> +		vb2_get_num_buffers(dst_q) >= inst->buffers[BUF_OUTPUT].min_count;
-> +}
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: missing reset-names causes ignored EMAC BCR
+  resets
+- [Low] arm64: dts: qcom: nord-ride-embedded: ethernet0/1 nodes out of
+  order
+--
 
-This hallucinatory compound clause isn't upstreamble.
+commit baa109692c9b8ef5b27d37f7d738a4ef7b544407
+Author: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-Functional decomposition, control flow, if/else whatever but that is a 
-complete unreadable splat.
+arm64: dts: qcom: nord-ride-embedded: Enable Ethernet
 
----
-bod
+This commit enables both Ethernet controllers and their SerDes PHYs on
+the Nord Ride Embedded board in fixed-link 10-Gbps USXGMII mode.
+
+> diff --git a/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts b/arch/arm64=
+/boot/dts/qcom/nord-ride-embedded.dts
+> index cc1c39a1680a5..e4a41c5d29b1d 100644
+> --- a/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts
+> +++ b/arch/arm64/boot/dts/qcom/nord-ride-embedded.dts
+> @@ -778,6 +778,28 @@ dai@196 {
+>  	};
+>  };
+> =20
+> +&ethernet0 {
+> +	phy-mode =3D "usxgmii";
+> +
+> +	status =3D "okay";
+> +
+> +	fixed-link {
+> +		speed =3D <10000>;
+> +		full-duplex;
+> +	};
+> +};
+> +
+> +&ethernet1 {
+> +	phy-mode =3D "usxgmii";
+> +
+> +	status =3D "okay";
+> +
+> +	fixed-link {
+> +		speed =3D <10000>;
+> +		full-duplex;
+> +	};
+> +};
+
+[Severity: Medium]
+Will the EMAC0 and EMAC1 BCR resets be ignored when these controllers
+probe?
+
+Commit "arm64: dts: qcom: nord: Add Ethernet support" adds
+SE_GCC_EMAC0_BCR and SE_GCC_EMAC1_BCR to ethernet0 and ethernet1 in
+nord-embedded.dtsi without reset-names.
+
+devm_stmmac_probe_config_dt() looks up the optional reset by name
+("stmmaceth"), so without reset-names __fwnode_reset_control_get()
+returns NULL and stmmac never toggles the BCR resets during probe,
+remove, or suspend/resume.
+
+Adding reset-names =3D "stmmaceth"; to both nodes in nord-embedded.dtsi
+would let the driver acquire them.
+
+> +
+>  &qupv3_0 {
+
+[Severity: Low]
+Should &ethernet0 and &ethernet1 be placed alphabetically after
+&apps_rsc and before &pcie_phy?  The phandle overrides in this file
+follow alphabetical order per dts-coding-style.rst, rather than sitting
+between &q6apmbedai and &qupv3_0.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223093742.1029=
+267-1-shengchao.guo@oss.qualcomm.com?part=3D2
