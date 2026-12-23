@@ -1,95 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026701;
-	b=EHdsjh4C6LPBW7NdFoGWiaU7/ojcoxd5+PBoPxkblRpNj+ugi1qFwgzKd1bZsSCY/CLF
-	 LGB1LOij4HFV5CPx8Oxin5idWxxYXmKZJhAknzd3j4hHq3QK5kUyPOYffzTXEyV6gh7Sr
-	 tNFm2YvDKNG9od9aZW6LnI04knsiHf2Wxa5Ahcks4a6jxwwXGsjQWodFvYMP42xNXdm06
-	 pKrITo82I1HnPPKA902WdY+016EuOc6gYiAD6aFA64wP2YLPgQamfsFFGjSv1wrgOQaDi
-	 jcc3RL5XkWzd7o/o6IpcT9ZllZYwjcJHSMlhgLw0lxUCN1rW9MdaLKq8grVuXQMyCtw==
+	t=1798027109;
+	b=xMM++LiODB3DLdoJzWx/uHE4gLgBfmrKsX+ykyenZQ0HUI79R64uu+3ciWwVISppCS34
+	 Ti8/RX8o5CNg9TFbdSD+OQEC4MdzU0eaRgq6jsOxHmhAxW+i6QBu+6xL/yYhJRyk2QdMy
+	 JKpYIIEqu20L92/FRMZ+FXopDOe3lNjDFBgNWL6RwE9CQXgRNcR/eYidyeihYh+JXBXc/
+	 ZbNm3n6KtvywIndNiMrEN2nfXu9mZn2YijC/V6pZfReBphnFRXEC1D1qY3uTI7gIBUvU0
+	 x1OQA2pBLYU6/kIVPmK4TwGTlh0qqU27usP7zVwo9+svKedDjiYuYcTk4XUJcN22GVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026701;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bhatF55YDQXxR/MQGwnRma191xBnhAABDwAomSvp3AY=;
-	b=4KSrVp92d7cK9EyUwkZN/DwctFAfzdawNgaI01jcv3s0GfI6BCrz62+Ni3nmYUzGDENK
-	 IgY3+ST0gVKtUP9y1ryGQzSt+yRTIjfl/8/1j9Z5M9f/mYTrzJvx3xkI+Mv9jotLM/+Wk
-	 33vASKEgOmYrnwHkxKqJLKFayZiIvrv+DAXM93X9RQxACyyGE7ZLLODMTBNzvSGG+YJtC
-	 IkjEOEMfhRcBqlHq/QJ66ITXn+gNKzRaYOFBIDu1pA8uz33nfe14hC79/xe/ucQqxVmv8
-	 5XpdQiFqNlfxzUi4FlDY/aS18Zf5vyDIzc5W8Zz76RYAZisuY3YJ8dhM4HPs7ptH6Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027109;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XpHnMhoHgCauzzeD/tzIlfakFuLTdmtcm4+q/BEqvqc=;
+	b=SZjQL+hw+K+zK9Hlj2WVdzOjMGxM0yIPkZlT9mR0+6peVwQ3suGRPOYEHs/IzoKTEHpI
+	 RhPXB3kgVwILhn442X5S/0GCQU7qD4Xor1uE5ne9a9E5Tu+3TSP5V0kpCZdSZkH1HgsI+
+	 NjxPzATUff5yEgMUM7cjo9QYwbSSsW/Q0u8vXbY6ojFj2y/6JvdHvT4R8Pjn+m8YASZg7
+	 LSsvklH4RIXTSKjprt/l/m3K4rSe0ZcNhlik/2O1Cpd6hW2FAXwV1Od+7tCZOOPS0QWZQ
+	 0nYy0VMZSNGZdftR9B3KFP2UErgqHtR2mfUYqFFRd6J1tMAvz/3gMFxBWm8baQq3oKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eEWREdEm;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc98Z+2t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7396D606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 11:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7396D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C1C606A337;
+	Wed, 23 Dec 2026 11:58:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eEWREdEm
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso1083918f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 03:51:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798026700; x=1798631500; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bhatF55YDQXxR/MQGwnRma191xBnhAABDwAomSvp3AY=;
-        b=eEWREdEmxU3lF2StOefeI5jjKVMrz6E4W4X61FGvcVK8duFegsoyv0M8M7zMrV23Dt
-         PsfCwlE7LjAHCkYhHL4c8wURbZEd2qBIg7ktDUmkvaiAm40n2qQjXLeZkVXXPN+2XtA4
-         C9Rniy2wewSzCbTv3jByT4NMXhTK4d5hHkS+d2K0aObFkqGc/4GQaZo/JQPC6PlxA2vK
-         7WeQuSYxdxBxGg+4Eh9HSKHAUkY21IlZHBi/aoq4MKIWIQk2qVCBSflUmIQ4y6Ow1Th8
-         SXKhNH3/F0st3VaLCo/yc0+Rs7JoL4VNqHhQ2kmSkc/DF7mxiFNc6SjDZtOjOy3I2Aus
-         6DoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798026700; x=1798631500;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bhatF55YDQXxR/MQGwnRma191xBnhAABDwAomSvp3AY=;
-        b=aCwZofpiA2YZvp5T0sTX5JeRSIoRRL2FgpXMXySZZB3cVQGxQ924kekQox3qZn0AN4
-         C42P6WcMIs1o+A3SFDmnOdzuNFL+5lBZAKRb1qzEoivhQ54t1VVQ8OgadCfyGbPQZI5m
-         aBPuZQMrz2rY08lRbRNPC3poX0ZQM+xchpS1TUMx+0QewqVyYL6O/GndJpyFQvE4vyBF
-         Ef/F8nax8qnf514M4HgbENyKtn893kdhjOmIBmS8jX7njiqtnlUx3tX7h0w0faAsSxyH
-         EiYjHfIPpzDmE0CVj1hHdGaFRUI4Om816EDnYwTCfnFSEwh3lLXD7MEptVn8y4ORYaxB
-         N5zw==
-X-Forwarded-Encrypted: i=1; AL+hErG0BUfdvAmIPDg2l6Ljz0o3FV0QMsjc/2y487Q8VbB1took6FnxEPvOmU6ZaGGJPs37Uv8sFgU/UIJV9iUt@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1wniHR+ZIWvqpUOvqV/pApC+19V/6o/CglV4kpJS8E5h2tt9R
-	wnPaHWWXrEd7cPzxpfMlIFXd7/PVayp+7M/wW10hWhVa52mT2yHreDyx
-X-Gm-Gg: AZFdTZcrXDaHoWea60jjk7sZ0rI0JNdHt4cAm93/TW7dMQHsmUB+BQc8VPq0dG594Gj
-	QuMIC9PfuWP/RjHEwbd4dAQ8B+wGHNzyk3eqpapXdGe0sYkCIalsVq/lp9mQvV35FO9AvbZ/PgO
-	WDp1Do0XkUgIMVKI9UVY8on1BGy+JhZxWWlkPbabmRfXbzR13JLfqLgR38nL7aWWgMUFhY4hvNP
-	mNMXQbRp0ioRxoAm5ul1kQzq3+Tfly9nz+sMb8Q+jfcOAhSBam1kL3IH7TUlN/BTHTUKHOmjWdh
-	ISN4zdNCFWmS4sI6AMH+p08fScOWhmGhQQXD22Vqe0w4IZXLCar5rUplWeL19seFAoN5P9Oj6Ql
-	8ixe2gY54J+Hh3YbQM0mLKE2y038pi7L28VWhN4nURrZuEVLPTWH1GwDrHnTNhqJ9HIKljAsDCB
-	mQvav4VkQkVjU6JJr53stO0kbNgO4T0dJHbBYucSKsv3T8C4vu4/36KaGWrgwb9NXN3Wch+atmy
-	XhXEzBepzKE09vh99qTvu4AwqemurcJxBopms6v9IO7dQX6/Rk/qXWyf5Nqmfib+DfwD6J6hKmf
-	ZQgPp7Px4VhG9HrzodMXSxo4cxacEk5uPlOiZVIjEecOs16Fm30yNmhMgvjN+X4TTR31+uwiIPq
-	9hvhVmu9di13q6Q08jw3Rcke4g5xroNZLNR2hYXNS
-X-Received: by 2002:a05:6000:2381:b0:4a2:ee0f:4fa3 with SMTP id ffacd0b85a97d-4effb7a5b37mr10104955f8f.8.1798026699796;
-        Wed, 23 Dec 2026 03:51:39 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm32674681f8f.53.2026.12.23.03.51.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 03:51:39 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: Mingxuan Guo <gmx472@qq.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v3 0/7] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
-Date: Wed, 23 Dec 2026 13:51:29 +0200
-Message-ID: <20261223115129.12233-1-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <tencent_B9D55405BBBDAB9DDC1B3D15FDCC20881C07@qq.com>
-References: <20261211161608.1773-1-tvlad744@gmail.com> <tencent_B9D55405BBBDAB9DDC1B3D15FDCC20881C07@qq.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc98Z+2t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CCCD1F000D9;
+	Wed, 23 Dec 2026 11:58:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798027108;
+	bh=XpHnMhoHgCauzzeD/tzIlfakFuLTdmtcm4+q/BEqvqc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Mc98Z+2t3V5Ff0qVik/zq9g32cGDOtwP+vcerfBIkIRrgtpbOLGu1U0YyQywT8FY4
+	 RMxkgGOO0qqlUpLGDZvUYgrHEyipm47+md4SpjSi9hl0+PfWD3srg43PCGDBYOCrLw
+	 uwQ3Wk5xySOUo+l+B5l8IFATmUnkIxr0/2RqUmJj1ixYQ7EnBo5xPAARlu6ckt6Gte
+	 MnS86pCXpCodYBkp4TESrYAspKrsmTcB3vXdgD7HvF7O/4BPDXSMVfra3ie4fcH6qr
+	 chP1dUPUph78tEK81qD+JW5lkG+R/CR0p/zPU0Iz4/pNFCM4brx9YFUBTn86ktpELB
+	 gVla5oXhPGkLg==
+Message-ID: <sashiko-outbox-286034@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH V1] scsi: ufs: qcom: Add qcom,nord-ufshc match entry
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ram Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org
+In-Reply-To: <20261223114805.2357464-1-ram.dwivedi@oss.qualcomm.com>
+References: <20261223114805.2357464-1-ram.dwivedi@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -99,36 +59,74 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 11:58:28 +0000
 
-Hi Mingxuan,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] scsi: ufs: qcom: nord entry enables
+  UFSHCD_QUIRK_BROKEN_LSDBS_CAP
+- [Low] scsi: ufs: qcom: missing Fixes trailer for Nord UFS suspend fix
+--
 
-> You mentioned that client work queued just before suspend can still
-> run during device suspend. Would you consider a separate UCSI change
-> to put both the connector work and the delayed partner checks on
-> freezable workqueues?
+commit 42e0f50623e7fed8c4cbb275b9468acf74babe14
+Author: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
 
-Yes, thanks for the report and the suggestion. I sent two patches for
-that [1], on top of v4 of this series [2].
+> scsi: ufs: qcom: Add qcom,nord-ufshc match entry
+>
+> Nord's UFS controller does not retain its PHY state across system
+> suspend. The "qcom,nord-ufshc" compatible string has no matching
+> entry in the driver's match table, so no driver data is assigned and
+> hba->spm_lvl remains at the default UFS_PM_LVL_3. As a result,
+> ufshcd_uic_hibern8_exit() fails to bring the link out of Hibern8
+> during resume because the PHY state was not retained.
+>
+> Add the "qcom,nord-ufshc" compatible entry to reuse the existing
+> ufs_qcom_sm8550_drvdata, which enables no_phy_retention and selects
+> UFS_PM_LVL_5 for system suspend. This ensures that the device and
+> link are powered down instead of relying on PHY state retention.
+>
+> Signed-off-by: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
 
-The first one is needed because ucsi_unregister_port() queues the
-canceled partner tasks again and waits for them in destroy_workqueue(),
-which hangs while the workqueue is frozen.
+[Severity: Low]
+This fixes a system resume failure on Nord platforms.  Should it
+include:
 
-On SM8750 the work that is queued right before suspend now runs after
-resume, and unplugging and plugging in the cable during suspend gave the
-right partner state (2x each). I have no FSA4480 and only s2idle here, so
-I could not reproduce your I2C warning. Could you try both series on
-SM8475?
+  Fixes: 5e97460df08d ("arm64: dts: qcom: Add device tree for Nord SoC seri=
+es")
 
-I also saw your RFC about the partner that is missing after resume. I
-did not hit that in these runs. Do you still see it with these patches?
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 6afb8498b8c26..7744f9baac314 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+> @@ -3063,6 +3063,7 @@ static const struct of_device_id ufs_qcom_of_match[=
+] __maybe_unused =3D {
+>  	{ .compatible =3D "qcom,sm8550-ufshc", .data =3D &ufs_qcom_sm8550_drvda=
+ta },
+>  	{ .compatible =3D "qcom,sm8650-ufshc", .data =3D &ufs_qcom_sm8550_drvda=
+ta },
+>  	{ .compatible =3D "qcom,sa8255p-ufshc", .data =3D &ufs_qcom_sa8255p_drv=
+data },
+> +	{ .compatible =3D "qcom,nord-ufshc", .data =3D &ufs_qcom_sm8550_drvdata=
+ },
 
-If you would rather send your own version of the UCSI change, that is
-fine with me too.
+[Severity: Medium]
+Does reusing ufs_qcom_sm8550_drvdata unintentionally enable
+UFSHCD_QUIRK_BROKEN_LSDBS_CAP on Nord?
 
-[1] https://lore.kernel.org/all/cover.1798025836.git.tvlad744@gmail.com/
-[2] https://lore.kernel.org/all/cover.1798025833.git.tvlad744@gmail.com/
+ufs_qcom_sm8550_drvdata sets both no_phy_retention and
+UFSHCD_QUIRK_BROKEN_LSDBS_CAP, which ufs_qcom_advertise_quirks() copies
+into hba->quirks.  In ufshcd_hba_capabilities(), that quirk ignores
+MASK_LSDB_SUPPORT and forces hba->lsdb_sup to true.
 
-Thanks,
-Vladyslav
+Unlike SM8550 and SM8650, Nord's UFS controller is MCQ-capable.  If Nord
+does not support legacy single-doorbell mode and MCQ is disabled (for
+example via ufshcd_core.use_mcq_mode=3D0), forcing hba->lsdb_sup to true
+bypasses the check in ufshcd_add_scsi_host() that should return -EINVAL.
+
+If Nord only needs no_phy_retention as described in the commit message,
+should this use ufs_qcom_milos_drvdata (or a shared
+no_phy_retention-only drvdata) instead?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223114805.2357=
+464-1-ram.dwivedi@oss.qualcomm.com?part=3D1
