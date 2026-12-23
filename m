@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797999531;
-	b=0HgvDk93IIyTMV34Wfv5cZcSjCK0Vg2xn70NS5odv+EXS5Vayenlup3lXbkAYsAFnLF/
-	 aw8qlffdlREzgdIT1psYyduCl1Q2Rr7DRmOSUSf4MKnqf+uLlUGlhz94LZXxMmh9hGKtg
-	 m5IheaRuLgUG5PmCZzI/3D7GXHW5IZ+GtQQDVzNSqKd5+bCnsWNHOl4DdZwvdDZ2/PyPD
-	 66TmBVIGHp45jCtz71PX/VfxAnxQFxEOcgxaY9pM9BO3zb76Rf227sEVyHyrgvxzW6EIt
-	 Z0tFiVTnvbjEpSXvJYzOHGBzuyIBErueK3Fz85FQasP1zGRdDOnwls0loLNPAe+4eog==
+	t=1798000112;
+	b=kKzCmC1Nz+jdDQOSOK+veMk91W4B52all7c6HYqr+WRaBVCgAx0Fmvyi1Ov7jDyLGWoR
+	 gxPZiF9+7BybvYSWMqi1Q0Zge5bC4eTlju+4jSxfqbALtXccovZpt2PgWjfslurUXmU/H
+	 dQ6bZHlItVNrfZ9xlY4m1glo5ahGPGj1vHUiHy/xGUHEKncgvfyaAVmfgQUV27YiMQlB9
+	 kwlD8QEcN+K+qHqBFCzK8iCIXbWxouXNh9LgBQpRWzpKDGc2HgqrStGCquhuJP4ub/nw5
+	 vmabsICIjF1Rb5Hbht66hkudeSScfSW/cYxSv9NR0reCEsLQZIU66F86Np2e5uecdkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797999531;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NCQj4UfUlVqIsixZy4XvTAzOM9cQXUrgg3nX1v7EGjM=;
-	b=c2ZPaNkGHcX09crDEHXmOXE3nMyNaWQ5bEHBhAoQYa1k1AuGiQY6wPtv8F2ViCe69XIm
-	 sombv8E7G1DypLD5kT5ey+FQJCx/vkATa3484tH19tiTVWxr66wzzfMnQu1psbiczqf8Y
-	 LZF6JQmODuOBUvd7hcgXDD/iNnfpFRht4TV58VGQ2tfEmn4yYzGuI7kob6sageEkRIYQy
-	 EKSetc9SP8n43t/TADj4J9/GtnEwwlFdZ4DaC7B0ORY5Mxgs9lw0m3jNSxqVs6eMHfF/l
-	 /kkY5/sYnS8R/lsbbz5/FJ+KflAeSrSmYDsTOd6HI4Ktf/Q1+XQpYkn54L/eKCcxE9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798000112;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=08P5czLj8dg3f0czSIeERnchmooBJYgzHP+FmEZR9yI=;
+	b=I02XFoExEx5VTiJDtYqyLONv6masWtMGWjJ9idzCKratIqDDysJfQ6wflwWdW6JcaB5z
+	 S7HewpNc6Vegq1r1D5oK5agiCB5OC4DglHVuZtwvUYpzkPJYZ/lwYE2h2ymcxorZ19etE
+	 Qj40TJLNZhvg1guj+wbSUY9EVlSo4cISik/YGOtuC9oz5oT94oizIuKTqzRGYbinbbmEF
+	 ewnktVI0HnQdnVyGQQ8jUhpWX/k/dvM716HFaOW11ZjjU8URAQvpSxrvgJmosO1xgWYyI
+	 xFWRXfv5mI6rITozH9ztKGPxQ6erQKUI6Rycrig8QAjGF33wiZ39dmKTLP/GOlRONig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=uWkNLPzK;
-	arc=none smtp.remote-ip=209.85.161.43
-Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGGAigX2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B287F606A333
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 04:18:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B287F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3622606A31A;
+	Wed, 23 Dec 2026 04:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=uWkNLPzK
-Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-7321702c4f9so872814eaf.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 20:18:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1797999529; x=1798604329; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NCQj4UfUlVqIsixZy4XvTAzOM9cQXUrgg3nX1v7EGjM=;
-        b=uWkNLPzKUC09qTuqljdinaTYwREZpXMAzb3GDEexAhC5Zga3aQbJcUIxz8IJPmV2Ln
-         Ovw82/jY87UHZHlK1IvfZQ+nppctWlcqm6KSJH8GQHsA9/eANmQpzK+2xXKCgO8TUJB/
-         rt7LO/5DFsl17EyElavgrfWXRMsb4WFmIJKiWPVtI7Hw/O6HUjQGSs4/DKF5LPNlkLjK
-         5IJKx26c5YPjnOVG2rPV0goCjyn7tLeRfSYBoYgip+EL/OEUaZpSYQG6iMZonIUX0JD0
-         7Ebvffx/7kJlaQnvN3oVyl733EaqTTXqbjA+CdN2qIkf74xIxu/D2dqwuGlLjdGCJfrN
-         45eQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797999529; x=1798604329;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NCQj4UfUlVqIsixZy4XvTAzOM9cQXUrgg3nX1v7EGjM=;
-        b=DW8oApt4m5iAtvQFcUVIM4KoqGDQX2gDG3vANr44+5gwEDbXSQ2oadM+7N+eAjdTgZ
-         nFcLPARYLTkbqKLaltJDxd21PTdXgOUIohmaqawuMioyeYces7WHJsqdROTUpMJ8Yzhn
-         JnqTw4++GdJRgkb0pEG1lNbb57psJts/S+PjaofpQAURb6uxiEBo8Ob0Ire2GTzbL+2r
-         Hg7/80smSVirDXz1EhzdGGC5ptWX/OqV1zsYXBFqXGe/6az87cKhYSMSlINruc9Ku/bJ
-         FTTzMYf/CR/XbR9DL5nqaIQQgfNDhT4Q5k4ffd4AfMBu6h+z9/7IQ6RkqX9CM1N0YD96
-         Hadw==
-X-Forwarded-Encrypted: i=1; AL+hErFFSrsVUTe6tvIgF/Qnsk2cU7Bbcec1muhqxI0ooTReMhXwAAziMR8hGfTtPUz/XukS3+me9wAXi/N4SBY5@vger.kernel.org
-X-Gm-Message-State: AB4q+uE67QMn3C9K3Wx6NWqoKDUIHYTykOCTsoz4goOm8kdsXp5oEU8N
-	hGlPM3yENF74L6AvljlzJXILG+zgusxNjrsOIApGA2+Z5a5bNjq/vKmnuvH/A1V7EVI=
-X-Gm-Gg: AZFdTZcRMGhVI3IGfSaOL1XWQVzHE3GIhTtGIZxw81kyU7EymhhGGU9IrStRFr1RstW
-	C/kysLYE/afA3QSzGueWn4LqXRP95zw+NdDWBuFJyRWY7bPbVT/ZsFTnasjLnKkr0S7jrLg5Hws
-	w38gESS7qLy/zbEx99BPi6hP1acngyMR07lJubY2a/jyaaSfYYRVB/48Yva7PD4tBUTMW1VrBHr
-	G8JWIKF3Hm/ZXIaI8iJyqLHWU4jBtNtLnrkmF5lpCSeS+SdQdXMyOH9s8PuoAgrC/JbcWv3e7KM
-	b+oMygQftg3YIERUe2jBDV9zcXZEDy/vZhppJCk+d6lSqssReHOyb+8srGy5WW+Rhkr0E+Ah5E2
-	34E++2OiJSfnCwBRzrNR+4RWYuJn4kbUFAQAxJf0S1ldPpmps4MazMPzyTdog15DaUA1Kp7pEsG
-	iQBbw+RcTAgxDdQ5/bnOZYaSGl9Nm2NpCMiYAnRr+HPAh+YRsViYeRNo7Gi23lhgmPmk11qqPAg
-	XRM6VOXCH9wEcpyXLFK+hC962yOyHLMrmkh74bhEUe4iaZtYXEV992aaPI6IGYn8jWC8ucUZzVh
-	Qa+4Zxqw+ow3sWdTBOutiIGQAPydGWyEsfGtrnUNEX/QLKM16ndNChZC4A82LM1S7NTPHt6c9Lw
-	=
-X-Received: by 2002:a05:6820:f011:b0:727:5cf6:5fe0 with SMTP id 006d021491bc7-7396c4dff39mr3918796eaf.37.1797999529600;
-        Tue, 22 Dec 2026 20:18:49 -0800 (PST)
-Received: from [172.22.22.28] ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5142ce364c3sm8838771fac.14.2026.12.22.20.18.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 20:18:49 -0800 (PST)
-Message-ID: <082146de-421b-4a90-865d-f7f33e9b311f@riscstar.com>
-Date: Tue, 22 Dec 2026 22:18:47 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGGAigX2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A4B51F000D9;
+	Wed, 23 Dec 2026 04:28:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798000112;
+	bh=08P5czLj8dg3f0czSIeERnchmooBJYgzHP+FmEZR9yI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dGGAigX2eFLR7jMy2Qeq2y5JofdmAqbGlqR51v5PryhlNYIbUEiNeGMnOdTnWsS3c
+	 7d4Qlczi3dWY9d9bqyvA2Uhf2+G1B1eRgAAxKaqRGHRHTy1D/hnMYIgi2ThQRfM3Wu
+	 Ao1wBBtGiwYaYAaE5+X8IpYiKyc7WCoabppmrsPsG2p//7ws8x0J0h/lvn9VhzbigO
+	 OBtVed1P0O3R3tdf9k6HH42958WeQBFdoOkxtEUqk+b886VtMS8buVIfZUuWe8sYEh
+	 G2i05rcn5ooHiyyw0AFjhObfklQEGaIpI9NAehVq9zKMwHtpUJrXriP5aXWYiM7/FM
+	 BsvTbroYN6ZOg==
+Message-ID: <sashiko-outbox-285489@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v8 2/2] net: stmmac: fix MAC safety IRQ storm before
+ handler registration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
+References: <20261222-stmmac-safety-fixes-v8-0-b9c81659dd5d@oss.qualcomm.com>
+ <20261222-stmmac-safety-fixes-v8-2-b9c81659dd5d@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -93,231 +61,351 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 2/2] net: phy: qcom: qca808x: Add regulator
- management
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, hkallweit1@gmail.com, linux@armlinux.org.uk,
- daniel@riscstar.com, ansuelsmth@gmail.com, donggeunyoo.kernel@gmail.com,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
- devicetree@vger.kernel.org, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- maxime.chevallier@bootlin.com
-References: <20261217001248.2558159-3-elder@riscstar.com>
- <179755494298.3147.9098095213155782489@kernel.org>
-Content-Language: en-US
-From: Alex Elder <elder@riscstar.com>
-In-Reply-To: <179755494298.3147.9098095213155782489@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 04:28:31 +0000
 
-On 12/17/26 6:49 PM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [Medium] net: stmmac: XDP reopen cycles IRQs without draining safety
+  HW or phylink
+- [Medium] net: stmmac: unsynchronized safety status drain races with
+  safety ISR
+- [Medium] net: stmmac: __stmmac_open() registers IRQs before
+  phylink_start() and NAPI
+- [Medium] net: stmmac: NULL safety_cfg skips status drain on link up
+- [Medium] net: stmmac: dwxgmac3_safety_feat_config() omits BIT(5) in
+  ECC disable mask
+- [Medium] net: stmmac: toggle safety checkers while MAC Rx/Tx and DMA
+  are active
+- [Low] net: stmmac: safety_feat_config() relies on fragile all-zero
+  sentinel checks
+- [Low] net: stmmac: Fixes-tagged patch bundles new features and ethtool
+  -S counters
+--
 
-These reports duplicate reports from another message sent
-by sashiko-bot@kernel.org.  I explained in my response to
-that message how I would handle each (but I repeat briefly
-below).
+commit 3dc091ef9e6ab90227ae66403d455f971e3cd580
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-  
-https://lore.kernel.org/all/b10cd4f5-f9a3-4c71-b59d-4285d0003252@riscstar.com/
+net: stmmac: fix MAC safety IRQ storm before handler registration
 
+This patch disables and drains hardware safety interrupt sources during
+stmmac_hw_setup() and stmmac_mac_link_down(), and re-enables them in
+stmmac_mac_link_up(), while moving phylink_start() and stmmac_vlan_restore()
+after stmmac_request_irq() in __stmmac_open().  It also adds per-feature
+gating and new error descriptors to the XGMAC3 safety code.
 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] In drivers/net/phy/qcom/qca808x.c, qca808x_power_on() turns on
->    the avdd18/vdd/vdd18/vdd125 supplies.
-> - [Medium] The QCA8081 rails come up only after phylib has released the
->    PHY reset, and no reset pulse is ever issued once power is valid.
-> - [Low] net: phy: qca808x: unconditional fsleep() in qca808x_power_on()
->    if !REGULATOR
-> 
-> --
-> 
-> net: phy: qcom: qca808x: Add regulator management
-> 
-> This patch makes qca808x_probe() turn on the optional avdd18, vdd, vdd18
-> and vdd125 supplies for QCA8081, using devm_regulator_get_enable_optional().
-> The regulators stay on for as long as the device is bound. If any supply
-> was found, the driver waits for the reset-assert-us delay before
-> returning.
-> 
->> diff --git a/drivers/net/phy/qcom/qca808x.c b/drivers/net/phy/qcom/qca808x.c
->> index 59084c03e7a95..ec05b77b99542 100644
->> --- a/drivers/net/phy/qcom/qca808x.c
->> +++ b/drivers/net/phy/qcom/qca808x.c
-> 
-> [ ... ]
-> 
->> @@ -181,15 +182,43 @@ static void qca808x_fill_possible_interfaces(struct phy_device *phydev)
->>   		__set_bit(PHY_INTERFACE_MODE_2500BASEX, possible);
->>   }
->>   
->> +static int qca808x_power_on(struct phy_device *phydev)
->> +{
->> +	static const char * const regulator_names[] = {
->> +		"avdd18", "vdd", "vdd18", "vdd125"
->> +	};
->> +	struct device *dev = &phydev->mdio.dev;
->> +	u32 count = 0;
->> +	int ret;
->> +
->> +	for (u32 i = 0; i < ARRAY_SIZE(regulator_names); i++) {
->> +		ret = devm_regulator_get_enable_optional(dev, regulator_names[i]);
->> +		if (!ret)
->> +			count++;
->> +		else if (ret != -ENODEV)
->> +			return ret;
->> +	}
-> 
-> [Severity: Low]
-> Does count still tell us anything when CONFIG_REGULATOR is disabled?
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c b/drivers/net/e=
+thernet/stmicro/stmmac/dwmac5.c
+> index f1bb981cab7cd..36e1de772a1ac 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac5.c
+> @@ -202,8 +202,45 @@ int dwmac5_safety_feat_config(void __iomem *ioaddr, =
+unsigned int asp,
+>  	if (!asp)
+>  		return -EINVAL;
+> =20
+> -	if (!safety_feat_cfg)
+> +	if (safety_feat_cfg) {
+[ ... ]
+> +		/* All-zero cfg: disable-only path, return without re-enabling */
+> +		if (!safety_feat_cfg->tsoee && !safety_feat_cfg->mestee &&
+> +		    !safety_feat_cfg->mrxee && !safety_feat_cfg->mtxee &&
+> +		    !safety_feat_cfg->mrxpee && !safety_feat_cfg->prtyen &&
+> +		    !safety_feat_cfg->tmouten && !safety_feat_cfg->edpp &&
+> +		    !safety_feat_cfg->epsi)
+> +			return 0;
+> +	} else {
+>  		safety_feat_cfg =3D &all_safety_feats;
+> +	}
 
-It does not.  Adding this avoids the loop entirely:
+[Severity: Low]
+Can safety_feat_config() take an explicit bool enable parameter (or use a
+separate disable callback) instead of encoding disablement as an all-zero
+struct?
 
-         if (!IS_ENABLED(CONFIG_REGULATOR))
-                 return 0;
+stmmac_safety_feat_configuration() already receives bool en, and
+safety_feat_config is a driver-private callback with only two
+implementations (dwmac5_safety_feat_config() and
+dwxgmac3_safety_feat_config()) and one call site.  Overloading a single
+pointer forces both callbacks to duplicate a manual per-field zero check
+that is easy to desync when struct stmmac_safety_feature_cfg grows.
 
-> QCA808X_PHY only selects QCOM_NET_PHYLIB and does not depend on
-> REGULATOR, so this file can be built with CONFIG_REGULATOR=n. In that
-> configuration the inline stub of devm_regulator_get_enable_optional()
-> in include/linux/regulator/consumer.h always returns 0. It never
-> returns -ENODEV.
-> 
-> Every pass through the loop then increments count. count ends up as 4
-> and the if (count) guard is always true. A kernel built that way calls
-> fsleep(phydev->mdio.reset_assert_delay) on every probe, even though no
-> supply was enabled. On a board that sets reset-assert-us for its reset
-> line, each bind of the PHY waits that long for no reason.
-> 
-> The impact is only a delay at probe time. Still, the count logic relies
-> on a return value that the stub does not provide. The other optional
-> stubs, such as devm_regulator_get_optional(), return ERR_PTR(-ENODEV).
-> 
-> Should qca808x_power_on() return early when
-> !IS_ENABLED(CONFIG_REGULATOR), or is there a better way to tell that a
-> supply was really found and enabled?
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
+/ethernet/stmicro/stmmac/dwxgmac2.h
+> index f8ab347f7b5b9..c7bb4d3d215cb 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> @@ -274,10 +274,20 @@
+>  #define XGMAC_ADDR			GENMASK(9, 0)
+>  #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
+>  #define XGMAC_MTL_ECC_CONTROL		0x000010c0
+> +#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker =
+Disable */
+> +#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker =
+Disable */
+> +#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Dis=
+able */
+> +#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Check=
+er Disable */
+> +#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker D=
+isable */
+> +#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disabl=
+e */
+> +#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Check=
+er Disable */
 
-No, I will do exactly this.
+[Severity: Medium]
+Does XGMAC_MTL_ECC_CONTROL omit BIT(5) for the DMA descriptor cache ECC
+checker?
 
-> 
-> [Severity: Medium]
-> Does this power the chip up with its reset line already released?
-> 
-> By the time qca808x_probe() runs, phylib has already deasserted reset,
-> and these regulators are still off at that point:
-> 
-> mdio_device_register_reset()
->      gpiod_get_optional(&mdiodev->dev, "reset", GPIOD_OUT_LOW)
-> phy_device_register()
->      phy_device_reset(phydev, 0)
-> phy_probe()
->      phy_device_reset(phydev, 0)
->      phydev->drv->probe()
->          qca808x_probe()
->              qca808x_power_on()   <-- supplies enabled here
-> 
-> Later deassert calls, such as the one in phy_init_hw(), do not toggle the
-> line, because mdio_device_reset() returns early:
-> 
-> drivers/net/phy/mdio_device.c:mdio_device_reset() {
->      ...
-> 	if (mdiodev->reset_state == value)
-> 		return;
->      ...
-> }
-> 
-> On boards with a reset GPIO, the PHY therefore never gets a reset pulse
-> after its supplies are stable. The reset-deassert-us delay is used up
-> before the chip has power.
+XGMAC_DMA_ECC_INT_ENABLE defines XGMAC_DCEIE right after XGMAC_TCEIE, and
+dwxgmac3_dma_errors[] defines DCES/DAMS/DUES right after TCES/TAMS/TUES.
+Because XGMAC_MTL_ECC_CONTROL uses active-high disable bits and clearing
+XGMAC_DMA_ECC_INT_ENABLE only masks correctable-error interrupts, leaving
+BIT(5) cleared in dwxgmac3_safety_feat_config() on cores with descriptor
+cache ECC would allow uncorrectable or address-mismatch faults to assert the
+safety IRQ during setup or link-down.
 
-Two things:  We are going to delay for a fixed 23 msec period
-(not the reset-deassert-us delay).  But second, we will re-assert
-reset before enbling regulators, then deassert it again after
-waiting for the delay (if necessary).
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
+s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> index c43e8c597a09c..cd19210258fb3 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+[ ... ]
+> @@ -837,26 +839,113 @@ static int
+>  dwxgmac3_safety_feat_config(void __iomem *ioaddr, unsigned int asp,
+>  			    struct stmmac_safety_feature_cfg *safety_cfg)
+>  {
+[ ... ]
+> +	if (safety_cfg) {
+> +		/* 1. Disable and drain ECC interrupt sources */
+> +		writel(0x0, ioaddr + XGMAC_MTL_ECC_INT_ENABLE);
+> +		writel(0x0, ioaddr + XGMAC_DMA_ECC_INT_ENABLE);
+[ ... ]
+> +		value =3D readl(ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+> +		writel(value, ioaddr + XGMAC_MTL_ECC_INT_STATUS);
+> +
+> +		value =3D readl(ioaddr + XGMAC_DMA_ECC_INT_STATUS);
+> +		writel(value, ioaddr + XGMAC_DMA_ECC_INT_STATUS);
+[ ... ]
+> +	} else {
+> +		safety_cfg =3D &all_safety_feats;
+> +	}
 
-Note that the reset pulse could be avoided if we looked up the
-resets separate from enabling them, but the logic gets overly
-complicated in that case.
+[Severity: Medium]
+Should the status drain also run when safety_cfg is NULL?
 
-> 
-> The reset pin is also held at its deasserted level while the chip has no
-> power. The same sequence happens again on every unbind and rebind:
-> phy_remove() asserts reset, devres turns the rails off, and the next
-> phy_probe() deasserts reset before the rails come back.
-> 
-> Could reset be asserted with phy_device_reset(phydev, 1) before the
-> regulators are enabled, and released with phy_device_reset(phydev, 0) once
-> they have settled? at803x.c in the same directory already calls
-> phy_device_reset() from driver code.
-> 
->> +
->> +	if (count)
->> +		fsleep(phydev->mdio.reset_assert_delay);
-> 
-> [Severity: Medium]
-> Is reset_assert_delay the right value to wait on here?
+All in-tree XGMAC platforms and DT-based DWMAC5 platforms leave
+priv->plat->safety_feat_cfg as NULL, so stmmac_mac_link_up() takes the else
+branch in both dwxgmac3_safety_feat_config() and dwmac5_safety_feat_config()
+without draining stale status registers.
 
-No, we will wait a fixed 23 msec delay instead.
+Because stmmac_hw_setup() starts the MAC and DMA after the initial drain
+(and stmmac_xdp_release() frees IRQs without disabling safety hardware), any
+fault latched before link-up stays pending and fires a spurious safety IRQ
+or triggers a reset via stmmac_global_err() as soon as link comes up.
+Assigning all_safety_feats before draining avoids this asymmetry.
 
-> 
-> That field comes from the reset-assert-us property. ethernet-phy.yaml
-> describes it only as:
-> 
->    Delay after the reset was asserted in microseconds. If this
->    property is missing the delay will be skipped.
-> 
-> Its existing user, mdio_device_reset(), uses it only for that:
-> 
-> 	d = value ? mdiodev->reset_assert_delay : mdiodev->reset_deassert_delay;
-> 
-> This gives the property a second meaning, the power-up settle time. That
-> meaning isn't mentioned in the commit message, in the qca,qca808x.yaml
-> binding or in a code comment.
-> 
-> A board with supplies but no reset line, like the binding example
-> (vdd18-supply without reset-assert-us), ends up with fsleep(0). A board
-> that sets reset-assert-us for its reset pulse width gets that pulse width
-> as its power-up delay.
-> 
-> As soon as qca808x_probe() returns, phy_probe() starts MDIO accesses:
-> first phy_disable_interrupts(), then qca808x_get_features(). The latter
-> calls qca808x_is_1g_only(), which treats any read error as 1G-only:
-> 
-> drivers/net/phy/qcom/qca808x.c:qca808x_is_1g_only() {
->      ...
-> 	ret = phy_read_mmd(phydev, MDIO_MMD_AN, QCA808X_PHY_MMD7_CHIP_TYPE);
-> 	if (ret < 0)
-> 		return true;
->      ...
-> }
-> 
-> Could this drop 2500baseT_Full on a PHY that has not finished powering up
-> yet?
-> 
-> Would a dedicated, documented power-up delay, or a fixed value taken from
-> the datasheet, work better here, before device trees start relying on
-> this meaning of reset-assert-us?
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 39a65e9753ab9..74f8eafc035bf 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -1085,11 +1085,32 @@ static int stmmac_mac_finish(struct phylink_confi=
+g *config, unsigned int mode,
+>  	return 0;
+>  }
+> =20
+> +static void stmmac_safety_feat_configuration(struct stmmac_priv *priv, b=
+ool en)
+> +{
+> +	if (priv->dma_cap.asp) {
+> +		if (en) {
+> +			netdev_dbg(priv->dev, "Enabling Safety Features\n");
+> +			stmmac_safety_feat_config(priv, priv->ioaddr, priv->dma_cap.asp,
+> +						  priv->plat->safety_feat_cfg);
+> +		} else {
+> +			struct stmmac_safety_feature_cfg disable_cfg =3D {};
+> +
+> +			netdev_dbg(priv->dev, "Disabling Safety Features\n");
+> +			stmmac_safety_feat_config(priv, priv->ioaddr,
+> +						  priv->dma_cap.asp, &disable_cfg);
+> +		}
+> +	} else {
+> +		netdev_dbg(priv->dev, "No Safety Features support found\n");
+> +	}
+> +}
 
-We will have a dedicated, documented power-up delay.  It will
-be defined with a comment that explains that it is derived
-from the PHY's datasheet.
+[Severity: Medium]
+Can draining safety status registers in stmmac_safety_feat_configuration()
+race with stmmac_safety_feat_interrupt() in hardirq context?
 
-					-Alex
+There is no lock shared with the safety ISR and no synchronize_irq() when
+disabling safety features in stmmac_mac_link_down(), stmmac_mac_link_up()
+(with non-NULL safety_feat_cfg), or stmmac_resume() -> stmmac_hw_setup():
 
->> +
->> +	return 0;
->> +}
-> 
-> [ ... ]
-> 
+CPU0 (kworker / process)            CPU1 (<hardirq>)
+stmmac_mac_link_down()              stmmac_safety_interrupt()
+  stmmac_safety_feat_config()         stmmac_safety_feat_irq_status()
+                                        readl(MTL_SAFETY_INT_STATUS)
+    val =3D readl(MTL_ECC_INT_STATUS)
+    writel(val, MTL_ECC_INT_STATUS) <-- drains detail status
+                                        handle_mtl_err()
+                                          readl(MTL_ECC_INT_STATUS) =3D=3D 0
+                                        returns non-zero (!corr)
+                                      stmmac_global_err() <-- no fault logg=
+ed
 
+In the reverse order, draining before the ISR reads the summary status
+silently drops an uncorrectable error and skips stmmac_global_err()
+recovery.
+
+Without synchronize_irq() in stmmac_mac_link_down(), an in-flight safety ISR
+can also keep accessing safety registers across stmmac_mac_set(..., false)
+or platform clock gating during stmmac_suspend().  In addition,
+stmmac_suspend() leaves the safety IRQ registered, so stmmac_resume() ->
+stmmac_hw_setup() runs DMA SW reset (re-enabling default FuSa interrupts)
+and drains status while stmmac_safety_interrupt() is live.
+
+>  static void stmmac_mac_link_down(struct phylink_config *config,
+>  				 unsigned int mode, phy_interface_t interface)
+>  {
+>  	struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev));
+> =20
+> +	stmmac_safety_feat_configuration(priv, false);
+> +
+>  	stmmac_mac_set(priv, priv->ioaddr, false);
+[ ... ]
+> @@ -1199,6 +1220,8 @@ static void stmmac_mac_link_up(struct phylink_confi=
+g *config,
+> =20
+>  	if (priv->plat->flags & STMMAC_FLAG_HWTSTAMP_CORRECT_LATENCY)
+>  		stmmac_hwtstamp_correct_latency(priv, priv);
+> +
+> +	stmmac_safety_feat_configuration(priv, true);
+>  }
+
+[Severity: Medium]
+Does toggling safety features outside stmmac_mac_set() leave live traffic
+running without hardware ECC, DPP, and FSM protection?
+
+Both dwmac5_safety_feat_config() and dwxgmac3_safety_feat_config() disable
+the hardware ECC, data-path parity, and FSM checkers themselves, not just
+interrupt reporting.  Disabling them before stmmac_mac_set(..., false) on
+link-down and re-enabling them after stmmac_mac_set(..., true) on link-up
+(and after stmmac_start_all_dma() in stmmac_hw_setup()) lets frames traverse
+the FIFOs while checkers are off, which can break safety coverage or trigger
+spurious uncorrectable errors once checkers are turned back on.
+
+Should safety features be disabled after stmmac_mac_set(..., false) in
+stmmac_mac_link_down() and re-enabled before stmmac_mac_set(..., true) in
+stmmac_mac_link_up()?
+
+[ ... ]
+
+> @@ -3734,8 +3749,10 @@ static int stmmac_hw_setup(struct net_device *dev)
+>  			return ret;
+>  	}
+> =20
+> -	/* Initialize Safety Features */
+> -	stmmac_safety_feat_configuration(priv);
+> +	/* Disable and drain FuSa HW before IRQ registration to prevent
+> +	 * a default-enabled safety IRQ storm during request_irq().
+> +	 */
+> +	stmmac_safety_feat_configuration(priv, false);
+
+[Severity: Medium]
+Does stmmac_xdp_set_prog() still hit the safety IRQ storm on XDP attach or
+detach?
+
+When toggling XDP on a running interface, stmmac_xdp_release() calls
+stmmac_free_irq() and stops DMA/MAC without calling
+stmmac_safety_feat_configuration(priv, false), and stmmac_xdp_open() later
+calls stmmac_request_irq() without draining latched safety status.
+
+In addition, phylink stays active during stmmac_xdp_set_prog(), so
+phylink_resolve() can run stmmac_mac_link_up() ->
+stmmac_safety_feat_configuration(priv, true) between stmmac_xdp_release()
+and stmmac_request_irq(), re-arming safety interrupts right before IRQ
+registration.
+
+[ ... ]
+
+> @@ -4226,14 +4243,14 @@ static int __stmmac_open(struct net_device *dev,
+> =20
+>  	stmmac_init_coalesce(priv);
+> =20
+> -	phylink_start(priv->phylink);
+> -
+> -	stmmac_vlan_restore(priv);
+> -
+>  	ret =3D stmmac_request_irq(dev);
+>  	if (ret)
+>  		goto irq_error;
+> =20
+> +	phylink_start(priv->phylink);
+> +
+> +	stmmac_vlan_restore(priv);
+> +
+>  	stmmac_enable_all_queues(priv);
+>  	netif_tx_start_all_queues(priv->dev);
+>  	stmmac_enable_all_dma_irq(priv);
+
+[Severity: Medium]
+Can moving stmmac_request_irq() ahead of phylink_start() and
+stmmac_vlan_restore() drop RX interrupt notifications on GMAC and MAC100?
+
+At this point MAC Rx/Tx and DMA are already running from stmmac_hw_setup(),
+while NAPI queues and DMA IRQs are still disabled.  On DWMAC_CORE_GMAC and
+DWMAC_CORE_MAC100 in single-IRQ mode, any shared or MAC/PCS/LPI interrupt
+firing during phylink_start() or stmmac_vlan_restore() enters
+dwmac_dma_interrupt(), which unconditionally writes (intr_status & 0x1ffff)
+to DMA_STATUS even when DMA_INTR_ENA_RIE is 0.
+
+Any RX frame DMA'd during link bring-up has its DMA_STATUS_RI cleared
+without scheduling NAPI, stalling reception until another packet arrives.
+
+> diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
+> index 528da651ed7f0..dda37b711eb21 100644
+> --- a/include/linux/stmmac.h
+> +++ b/include/linux/stmmac.h
+> @@ -159,15 +159,17 @@ struct stmmac_txq_cfg {
+>  };
+> =20
+>  struct stmmac_safety_feature_cfg {
+> -	u32 tsoee;
+> -	u32 mrxpee;
+> -	u32 mestee;
+> -	u32 mrxee;
+> -	u32 mtxee;
+> -	u32 epsi;
+> -	u32 edpp;
+> -	u32 prtyen;
+> -	u32 tmouten;
+> +	u32 mrxfee;   /* XGMAC3: enable MAC RXF memory ECC */
+> +	u32 hdmaee;   /* XGMAC3: enable HDMA memory ECC */
+> +	u32 tsoee;    /* enable TSO memory ECC */
+> +	u32 mrxpee;   /* enable MTL RX parser memory ECC */
+> +	u32 mestee;   /* enable MTL EST (GCL) memory ECC */
+> +	u32 mrxee;    /* enable MTL RX FIFO memory ECC */
+> +	u32 mtxee;    /* enable MTL TX FIFO memory ECC */
+> +	u32 epsi;     /* GMAC4: enable parity port for external interface */
+> +	u32 edpp;     /* enable data path parity protection */
+> +	u32 prtyen;   /* enable FSM parity checking */
+> +	u32 tmouten;  /* enable FSM timeout feature */
+>  };
+
+[Severity: Low]
+Should the new XGMAC3 feature additions be split out of this Fixes-tagged
+patch?
+
+Because this commit carries Fixes: 5c2215167d12 ("net: stmmac: Add driver
+support for common safety IRQ"), it is queued for stable backporting.
+Adding unused mrxfee and hdmaee fields to struct stmmac_safety_feature_cfg,
+exposing six new ethtool -S counters in dwxgmac3_mtl_errors[], and changing
+XGMAC_RCWE handling in dwxgmac3_handle_mac_err() are unrelated to the IRQ
+storm fix and widen the backport surface; feature additions belong in a
+separate patch for net-next.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-stmmac-saf=
+ety-fixes-v8-0-b9c81659dd5d@oss.qualcomm.com?part=3D2
