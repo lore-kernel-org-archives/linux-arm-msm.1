@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798011430;
-	b=iltjT/yPIBpz6a/JsIYBOyfuUGGkWF9TgN6XPFH3SUT0106ai9DcaVAHzfA20tsTIQme
-	 X4s6elv1mHfMY+4qnCx1E9oyiHC+BlDtZZ8ivs8duh74CBbEyzQB7dpEm3bcQJUsEOgDI
-	 63emgO2v+dY5hqNfPdpTisQo8pM7f1A7r0fkQ8Hy/aQWgIE4a8QGdlrLscJ2LOKHCQ6m1
-	 qSdYZhFGDWqDB7tbnBOvSeAsZO6XxI2FTkXo1eX01wKhDo+SkNIeTZmq5vmPKpYXiZLRG
-	 LvzmcsSRVTBIILt6t8c4z2IX2Xrn2hqNXQdB1HfZdlgoZD38/LkH9pTZu5rSAfAXhFQ==
+	t=1798011446;
+	b=TqvOGxsrzGrg5gJiY+rnhRngbdagNYh8+X7dkqBCSOL0rlWGpQc2pj2UXrNz62ELRgpw
+	 A+rZVINX64+NQwZXx9Mxm9u3/wi77EF1cv0CfY3k3vERMoRItKQYjWSnD052bUWFnZZG/
+	 8BD3V92OBkytANKGCQ84LNhJjtQuCiVjsWYpLEgGJ+lrAArW7Z8CJbjGAMa/s/tmJbSRB
+	 XIDONt/9XTGEL0nzmD0hopahZqX0t7BkJB8L3xG1RaNZg7VlAgoUvRQm2UZS90PBQma9S
+	 w0EbXAWlSDAxrRHEK9xsiUBrGXDTMkUpbU9wvmQGU/dqg2odKJyZ+Z+b0TE3mdsfntQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798011430;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qSeiNQSmdqqWhw4EXIvubLvKBLE627RKb59euG5SiPM=;
-	b=gB4ICHqBiJEU4O0VrZwBytqUrXQttqyR86gIerfaIuR8iqPr26ZaYTJ57dualD25W92r
-	 jumOHP7olezPJ74/94MU2u/+0lA607McN3WcbwoHW4EzHWQceFKG7A3ADS22/aIXgEaTH
-	 OLdTG0Cn5+zKPHDUOUKGAlwzuCIymyRhYedeMmDqI0vN7f6cIxQYtLH6BHoRNLlxI8JEv
-	 Wk88gdwMOV/hnIzZF6Z4B68LwDyiXaoB6bYyAGze6pAyy2miq6Ud/Ud4GQJu/a3rgJoCA
-	 LZ4c9fpIgFZvdlApHMVqG8J/pUGtgSaiuhF6NaWkMa8lw/2a3HxnH9UNUMjZ+Cfwtmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011446;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Dd54NIlI3od5Ib9RwAybHMJ+Uxpkg2QZ/1K3lkDeLjc=;
+	b=KEIbGuONZUPiSEM9lF23G6yzxSB2jYKatk83GOMEaO2q0EhTc2lOIcRYXFCpDNowH+E2
+	 +AwWyC04Db6LaeoTroCaZA/6+Ui/ma8Umce9MoiNmnRxAwIIY+Z2TQQMysbVUTWz8Xkr9
+	 abA9nWXIyGEhAvRf19u7OfXS7t1Z565XX11GKLkuRS1Nl7RUF8yakrCnl1+qNEkL+eEc+
+	 7X7nMZxf9SBycoiPP7WHb+sow9RqH9LU46dXHxrcwnqgsuHgqgJpstnVo3Xt7FVWPPdsA
+	 haiFOSMbWJnOO2Cj2ADOMBApbXkySry4mlOE1cD708Zym4C86DhdDnKJ+WgVXl5OPTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b678aEXJ;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c8AY/MFu";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA66606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 07:37:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DA66606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE91606A31A;
+	Wed, 23 Dec 2026 07:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b678aEXJ
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2258266c88.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 23:37:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798011429; x=1798616229; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qSeiNQSmdqqWhw4EXIvubLvKBLE627RKb59euG5SiPM=;
-        b=b678aEXJBnMuBYM1n12+pfF63jjgdkDIuZmaeQdsT9y2leg0dR6goPeqLbqMBS4x9g
-         JjwXI5aSup7CNXLlzTOcdfgrOCPyGaZTwVmB8NVJad/evyEeCY0MS94uxiaYeKchOzJc
-         5OhI9LlytWxkFSgq13qNdcI5CuDPXyEa4Rn97e77NtgEtTdLBaBVTM2bDyqxGXuvrOw0
-         omKOd8pxaZgfULP4u8vmNU0lAlkrpc4F+rJxVoFJ7BuM5bn/QpgtDzBgnZU1vlqeQ+lS
-         aUmiqqF7puPzANSmScKfioBThQjFIpn2IBFk5NAFmQ7RPaQHzMLaxvd4pBsRSwQOi1px
-         A2ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798011429; x=1798616229;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qSeiNQSmdqqWhw4EXIvubLvKBLE627RKb59euG5SiPM=;
-        b=kWdw5GXuCsqsn2KsQPpAcS5Q6Fzchui9LwEh7AsU18+xL96QvlOC1dKxPAtNRzHCr1
-         IEPfJJG6GS1pF5w6AMpMDgciYbcekFKGlsOTlIJs1uPGlj8uiV/LUvSLJH10JtQskCRK
-         EzltlYpC+Q0fURs0CmXPo7/aC+dslf4EfvkR2p5p8bIt+pzvyb2u7Ef3MELlVu69WFcp
-         zBUYpKfqw0JbYrDXUzPHNNYFYIhTDecz1pK/p5KJQGRtedpen/o0glWSWdckik2iid65
-         5fiGq1CJHRpDy9KzX/9TkjNFN5hH59LyPUYowF3XQXWYqP1QCTe7UjBGYCMir0LBWs/o
-         MSmA==
-X-Forwarded-Encrypted: i=1; AL+hErFc9qa5jowweVZHuPKIimx0AQtsBOK5Zb3L4RwWjb0BdrZr8SIbU+MbH6NOTrSHki2EaAvGpZijeD3tQQSE@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhQPRKvZiOZT5sKUVuBLrsbE7H+I6U/N6wNf4BDsITE0tjpZcg
-	rsNBmGJgzXhI5e4C2oq2LmpwJq+AXgD7jqMG3qpXaP9/oVcc3itJzLCiDWrNCHfM248=
-X-Gm-Gg: AZFdTZfDs/BXko54MUQwFMDVMASNVnC1dTRF3WnTafNl0AIrqDWQ7UbyHBJvrmhXd1V
-	w/nAiN3p1FttE8ihTD58RJXSkWp4jd3U5M+zy8C/Aa2zuoMOV//xTSLue8RF4aEgyTgvZfEm6uI
-	pbynHhqw5vN+oR0Hun7h94VdcYBqmzcy8uVr/pM2ULfHpNH44zNfhX5+HppxdueLMdCwRpv9vG+
-	Y+gE4uYUH6LxsyfkH4SFuKJf6lybTgB2GmDFdC7IPUKlWLEHz8Oxh/qCRV4nVgbClOQZ2+91qgV
-	lcFqz7I55qGZpxQQ/6EqjGeaj3tL30k9PBPxvsyhh+ALIPcxyMPB6IwZZgHtQmXF84A4hjzUDK2
-	5xDepENdhNuNKqTK2/twxnVlsVb7YSYv0JH3vbQwC1rWv1c1si59QM4nlnJp+eHgkIFPpnNAvVl
-	UbnakpX8z9idw0VIQ/LoJapcPAur9PL+LqcTUR6ujyPKMRoImG8zCnuuQOvhVSIo14uB1in79Xl
-	xwi8OWSS5GJcjMszvQQ1Bna4JYRW1sf1+J9rt1/b4YvPlIE426tfzFnXHrIDWp4eNv5y24wT/TN
-	BB3w8rf6mqJMliCPAwwmFS3B0Swb/uyU2zP+4uf4Po2dDQXPXaE5
-X-Received: by 2002:a05:701a:cc5d:20b0:1b7:8a24:edc5 with SMTP id a92af1059eb24-1c9b7db193fmr4352520c88.23.1798011429005;
-        Tue, 22 Dec 2026 23:37:09 -0800 (PST)
-Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm42225304c88.10.2026.12.22.23.37.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:37:08 -0800 (PST)
-Date: Wed, 23 Dec 2026 13:07:05 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Robert Marko <robimarko@gmail.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
-	ilia.lin@kernel.org, rafael@kernel.org,
-	zhongqiu.han@oss.qualcomm.com, ulfh@kernel.org, lgirdwood@gmail.com,
-	broonie@kernel.org, devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v2 3/6] cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
-Message-ID: <ayt6ITnkqgUsJtr0@vireshk-B250M-D3H>
-References: <20261222191825.1086039-1-robimarko@gmail.com>
- <20261222191825.1086039-4-robimarko@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8AY/MFu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17C121F000DC;
+	Wed, 23 Dec 2026 07:37:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798011446;
+	bh=Dd54NIlI3od5Ib9RwAybHMJ+Uxpkg2QZ/1K3lkDeLjc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=c8AY/MFubal9xWqYOfrAkIwWPLaS/sTWPaJPEULINRgtbW9MqqfDJ42P0+8JbiGch
+	 WkyojimORWsnUD+v7d/UcZBWLKo50AqIUtq+ti2n/hhd+ooGLghFcdVG5PEoNWYJYG
+	 r0ryETw93MJwKIWFiUVFtmM5DU2A8yFAqVPJ0Hg2azhCLc2d/j0wE7DZLScy3uMJNo
+	 awuvYgsvFAZOw+N6wvjbSwke0vgOf6YRaPFnApm8FkduWfVZ+1I18j8CJHYHJZzNJB
+	 slQQJyzu8EXv8sy1L3UbpS94jp0Dkr+exkEaftVh/FvEi63psT+RGaep7XZX5ihvGX
+	 qn2P10v0swgHA==
+Message-ID: <sashiko-outbox-285736@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5] remoteproc: qcom: Fix coredump segment addresses for
+ relocatable firmware
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Anurag Pateriya" <anurag.pateriya@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org
+Cc: linux-remoteproc@vger.kernel.org
+In-Reply-To: <20261223-adsp_ss_dumps_parse-v5-1-f8e0be27349a@oss.qualcomm.com>
+References: <20261223-adsp_ss_dumps_parse-v5-1-f8e0be27349a@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,35 +60,129 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222191825.1086039-4-robimarko@gmail.com>
+Date: Wed, 23 Dec 2026 07:37:25 +0000
 
-On 22-12-26, 20:17, Robert Marko wrote:
-> Attach the CPR power domain while setting up the IPQ8074 CPU OPP
-> configuration. The existing SoC ID filter keeps AC and HK frequencies
-> separate while both speed grades receive CPR voltage control.
-> 
-> Signed-off-by: Robert Marko <robimarko@gmail.com>
-> ---
->  drivers/cpufreq/qcom-cpufreq-nvmem.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-> index 3f933a434526..74abb3f47081 100644
-> --- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
-> +++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-> @@ -471,6 +471,8 @@ static const struct qcom_cpufreq_match_data match_data_ipq8064 = {
->  
->  static const struct qcom_cpufreq_match_data match_data_ipq8074 = {
->  	.get_version = qcom_cpufreq_ipq8074_name_version,
-> +	.pd_names = (const char *[]) { "cpr" },
-> +	.num_pd_names = 1,
->  };
->  
->  static void qcom_cpufreq_suspend_pd_devs(struct qcom_cpufreq_drv *drv, unsigned int cpu)
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Low] remoteproc: qcom: duplicated phdr filter in
+  qcom_register_dump_segments()
+- [Low] remoteproc: qcom: broken RSC_TRACE translation in
+  adsp_da_to_va()
+- [Low] remoteproc: qcom: unused write-only mpss_reloc field left in
+  qcom_q6v5_mss
+--
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+commit cfe9f10f93e8fef1effdcfd036254185fa878f37
+Author: Anurag Pateriya <anurag.pateriya@oss.qualcomm.com>
 
--- 
-viresh
+remoteproc: qcom: Fix coredump segment addresses for relocatable firmware
+
+This commit adjusts coredump segment registration in the Qualcomm
+remoteproc drivers to use runtime physical addresses for relocatable
+firmware images, updates da_to_va() and the MSS dump callback to match,
+and removes unused mem_reloc fields.
+
+> diff --git a/drivers/remoteproc/qcom_common.c b/drivers/remoteproc/qcom_c=
+ommon.c
+> index 5294e327f1587..eb387b9a808e6 100644
+> --- a/drivers/remoteproc/qcom_common.c
+> +++ b/drivers/remoteproc/qcom_common.c
+
+[ ... ]
+
+> @@ -316,8 +331,29 @@ int qcom_register_dump_segments(struct rproc *rproc,
+>  		if (!phdr->p_memsz)
+>  			continue;
+> =20
+> -		ret =3D rproc_coredump_add_segment(rproc, phdr->p_paddr,
+> -						 phdr->p_memsz);
+> +		if (phdr->p_flags & QCOM_MDT_RELOCATABLE)
+> +			relocatable =3D true;
+> +
+> +		if (phdr->p_paddr < min_addr)
+> +			min_addr =3D phdr->p_paddr;
+> +	}
+> +
+> +	for (i =3D 0; i < ehdr->e_phnum; i++) {
+> +		phdr =3D &phdrs[i];
+> +
+> +		if (phdr->p_type !=3D PT_LOAD)
+> +			continue;
+> +
+> +		if ((phdr->p_flags & QCOM_MDT_TYPE_MASK) =3D=3D QCOM_MDT_TYPE_HASH)
+> +			continue;
+> +
+> +		if (!phdr->p_memsz)
+> +			continue;
+> +
+> +		da =3D relocatable ? mem_phys + (phdr->p_paddr - min_addr)
+> +				 : phdr->p_paddr;
+> +
+> +		ret =3D rproc_coredump_add_segment(rproc, da, phdr->p_memsz);
+>  		if (ret)
+>  			return ret;
+>  	}
+
+[Severity: Low]
+Could the three phdr filter checks be factored into a small static helper
+shared by both loops, similar to q6v5_phdr_valid() in qcom_q6v5_mss.c?
+Keeping them in one helper avoids duplicating the predicate and prevents
+the two passes from diverging and breaking the phdr->p_paddr >=3D min_addr
+invariant.
+
+[ ... ]
+
+> diff --git a/drivers/remoteproc/qcom_q6v5_adsp.c b/drivers/remoteproc/qco=
+m_q6v5_adsp.c
+> index 23fabf4ce84df..95549d415bdec 100644
+> --- a/drivers/remoteproc/qcom_q6v5_adsp.c
+> +++ b/drivers/remoteproc/qcom_q6v5_adsp.c
+
+[ ... ]
+
+> @@ -488,7 +487,7 @@ static void *adsp_da_to_va(struct rproc *rproc, u64 d=
+a, size_t len, bool *is_iom
+>  	struct qcom_adsp *adsp =3D rproc->priv;
+>  	int offset;
+> =20
+> -	offset =3D da - adsp->mem_reloc;
+> +	offset =3D da - adsp->mem_phys;
+>  	if (offset < 0 || offset + len > adsp->mem_size)
+>  		return NULL;
+
+[Severity: Low]
+Can this break RSC_TRACE buffer lookups in adsp_da_to_va() for relocatable
+firmware when adsp->has_iommu is set?
+
+In that case, adsp_parse_firmware() calls rproc_elf_load_rsc_table() and
+rproc_handle_trace() stores rsc->da from .resource_table verbatim without
+relocation.
+
+rproc_trace_read() later passes that link-time address to rproc_da_to_va().
+Subtracting adsp->mem_phys instead of adsp->mem_reloc causes debugfs trace
+reads to fail when the runtime base differs from the linked base.
+
+[ ... ]
+
+> diff --git a/drivers/remoteproc/qcom_q6v5_mss.c b/drivers/remoteproc/qcom=
+_q6v5_mss.c
+> index dd052a62b8583..2e2d35817bbef 100644
+> --- a/drivers/remoteproc/qcom_q6v5_mss.c
+> +++ b/drivers/remoteproc/qcom_q6v5_mss.c
+> @@ -1633,7 +1633,7 @@ static void qcom_q6v5_dump_segment(struct rproc *rp=
+roc,
+>  {
+>  	int ret =3D 0;
+>  	struct q6v5 *qproc =3D rproc->priv;
+> -	int offset =3D segment->da - qproc->mpss_reloc;
+> +	int offset =3D segment->da - qproc->mpss_phys;
+>  	void *ptr =3D NULL;
+
+[Severity: Low]
+Should mpss_reloc also be removed from struct q6v5 along with its writes
+in q6v5_mpss_load() and q6v5_alloc_memory_region()?  This change removes
+the only remaining reader of qproc->mpss_reloc, leaving it write-only.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-adsp_ss_du=
+mps_parse-v5-1-f8e0be27349a@oss.qualcomm.com?part=3D1
