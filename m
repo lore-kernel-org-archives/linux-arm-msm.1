@@ -1,71 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030820;
-	b=Qw6gqHRt/ScfcnVQJ+YCf1ys+qMNKlmzg1bNvOa5vr+RF1ElZTc0VZobJUbb0nSZ2oMB
-	 UZudxmzOJRzBPDkfBgITNeHoRMclrqfeDgYhHtHiM+apirqu9QpXvO1zLSZgOwGTXVhA1
-	 UVThdJwFMTfeAt+3/fCinSvduMuwCSmPes7lVzEql4V3e14tE7Sc0b9HDT++IxO5PkUZg
-	 fVSgvIUqp3T+lOmg2RHQi96YTKx/K9EnIf6vAcVLHLHOVaJe8NLa0AOa9ulaN0Ohc3JoL
-	 tb5cxpWQn0DJY1am+QPCzMHplwmqn80gTj5sxoPQ13alP6QcVeG6V73ZTOKsgUsU1dg==
+	t=1798030895;
+	b=VUiSuX1ZJ7u8Q88U8aHjl8tWuicHBblAbGxCNhny0BsxZsj8HgfIlMqTjM6NL5VBWoW4
+	 873qmeWx/hpXpZYGo9cOUjulbW1k7h18BYcjxbdAplmnPkLXGsTB8Ane4Y8DoS0ZHQVis
+	 pj5nZ6+baiU1NOsovmqv6hJmehIbg18/JMatTBcPmPOQSoHlMXQ0Cl3ID/twJTBYG/tpf
+	 gD++5TYOTnFNDsXdst34EDb8+7aycI4uv2PXJZxbA/2E8/hIsOFxwf63fj0WsPXqNdJgR
+	 Rc8/vZZ2HC45P5nhziIDYhZKwdJqcrS3U+Jweo5yPKKVOq6f11xQW51D1w5Mahltvcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030820;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jwZkZW+iqSue7zEFfEibNyfPw5htDruT839EL+8kwRQ=;
-	b=lwwRFZLm8Mc/teWdW7Zc7vykj7D7XR1yHFyU8gjLjvhN9njpSFBTvwHqRmZf6dcOiQI+
-	 ggFshIbDLWYg1aa4jgPCAJzgDnlYvlLwpXxL2NZhr3NsYmcCH5AwSCqP9zMXii1ku/10f
-	 IcWG59K8acTtYJtA0OH3CTOVpn7FJooz+Lu95th0IFZYs9S2ZvrPvacEtWnhJSic3pcLD
-	 8wWZKQiKJnD2ltblSXukJyYty2adauZPAaxGj+ZV/0HDchQMSL9rxWJu1kdY6S87zO30g
-	 +qnOu+CxomeEBIKrjyRR4dxyXdwriFlF0kJLLgt3dNrMA47jAD9ZCaNbzIBYXFz91cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
+	b=db80NENFN98+21OJlkzZJbVqW3O55pvqpK1Mgl9GagPT1GwnNy4c1jgrBpuGtXFw65un
+	 LsfwjxNCnrnwGPKD5acVBYBiumiypDvcobdUW2f8d/mCOVw6twHJGl7Hgjqyq0YqPCAOx
+	 SV11Po3yZp7juMwgnvcv/pIH2qmvFZD+TMLPQqN83f21Pf6Z1xY30DbWcYyX+AUWDEJot
+	 gIbRVhW/g8e4b9wlrRvMPBJeopISHXMMl/eJbWKcfa4Ve3z8IbvvWBzzH18WyeSiBtN42
+	 lRgZAkJmM070AFVmfzetR5NPeucq89bvTJCfWo/uRi/Mjcibr9eK7fvwwbzcmPo/yfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OS/1VUUO";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47401606A333;
-	Wed, 23 Dec 2026 13:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED014606A333
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 13:01:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED014606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OS/1VUUO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DADA41F000DA;
-	Wed, 23 Dec 2026 13:00:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030819;
-	bh=jwZkZW+iqSue7zEFfEibNyfPw5htDruT839EL+8kwRQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OS/1VUUOK8trTMe5fZ/RPaxTZ7P4/3rHopZb6NVDml1lvQcVRHAX7UxK7c052FBAN
-	 mThE3uwU94QJ4DURulZVioM/2OrkBxWCfTqxIneadGJe4IPArr3My3pGnyiu3mb5Bg
-	 gox610SQA1rmm5epk+fPyl2HLNYLK1di2xz/M/IPhmBGkeGaKJ03eLp9IfLCp3c7hZ
-	 GApbv5eAn6p/2csHqv3VbpArlvfzuGjwz/m0Ncr+RmstW8GWbWEO5NEktBOu8GgpDD
-	 ZtWuWLpwokm+q3qqaAoQy7dFirj2qUiU0NuVFF+l6XiHuk2WVvqmizxMhdtknDzZfa
-	 b4Dq8wTv8gvZQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Muzaffer Kadir <muzafferkadir@mainlining.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
-	Luca Weiss <luca@lucaweiss.eu>,
-	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 3/5] thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
-Date: Wed, 23 Dec 2026 12:58:28 +0000
-Message-ID: <20261223125922.157209-4-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223125922.157209-1-lee@kernel.org>
-References: <20261223125922.157209-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=YV5T54pE
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c566b9e2899so297317466b.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 05:01:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798030893; x=1798635693; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
+        b=YV5T54pEPQCBDMOwYLNwbx8n5WQHCkRDiZY9/9XTEZFgXgZL0Ctlqe8QqFP1jJ4ciN
+         r23acGuYUjJ5qdusFrbN4pOVETgriivM7e3ETsPSmhItCRevGRBHknfvEk4AB7XX2EPf
+         yR+654BxBZTp1kFAvNCfmb+SQpiOAnylwYQqcfat5yvH00WR+w/99eHiY6qn+GbFeO7u
+         ovlD8rjfgV9WIA4K7+EmGuXE6rLyghkMPmgusNJ+DyHDYIUbu6UOjM3ZFmdRXnJHtCbG
+         is2WI6fuXUWIX8SNu7TmK4bPbQwGNi50rJrAGP/hOECeDXx/kWx4lYB6FT5Eo+1P8IzI
+         4K3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798030893; x=1798635693;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KsDhx65yxg2yDTqYlvQ0kEM9g8I6xEw16crboBxS4P0=;
+        b=qF//CRB1qRp47bSevBX4ZZQwh78in2xy5QoSKeAQFMbv3iX0jojBFzrnUtxgG1DfAG
+         pbrdVw8cN9fq4oS385/6ZCsAGOzuas8w8mM3ZZPR9V/GNMuN1Lln6sgkCbPGKwKV9dTw
+         DBGoDxskXjt9tBh8MHcJm6DAu31yTVtN25kBMGnh6OpLxkoKuW5A9wA2jlwVMP6KMw9c
+         M1BUy+uxwnxjNGz6OqUPPpJRUXuGrjTcP9uN7OfyxBKNxSpqai7d5y7ErbtnGkG/zz12
+         osQOsKrpRM2HCpVei3o7cwWAuTRf/BRH6bYVGvGxeJJEgylM51T6iKRKxtFWMmPTYkpO
+         sPpA==
+X-Forwarded-Encrypted: i=1; AL+hErFkVAdwZBfE82vhm9lE1Dw3xDPw5FgDm/CkkL+NxCh1wzFvy1uyxACrcV++aYcTA97aXW/oInNz41Jd7JOi@vger.kernel.org
+X-Gm-Message-State: AB4q+uEekMzmlbRm7rbkdtmNc9dzlSRCO/JzOueAOKSDWz517bKuLULh
+	RcPilUKOGwT/kF1jXLQwxrdU6sXB7rERz9K9jGcbKyJ6w6lw7AAVZiJdLShS2uf5nw==
+X-Gm-Gg: AZFdTZdvbS2V+uH9h/faWr10uGufKvDzSaNCLzglKqipGDPSIhKq2D/2vmdusWFmwta
+	ON2eUEis0OlJ+xWLH8UbySaneKfJnxK/HGZXSd9r9wv62N0aHsthtj0mqvdtpDIQofbWg2MTyUQ
+	KUiQIt4gHlL+TtzXMwHtTZttS65wASrp7/s8x75617sEvwBoeUW6HjwrDFsKOyPK9y0HdJ2j9TP
+	WQ431aUXsu5tiyf/w1DsxAZi0vdxP/wTqanipc3pc8+Rhqkt1US08kd3jPblApIRKOUZtEV6uRR
+	PPGxkJ9MNsyZz4iLnkhphuW6pRgs8J92estJ44lhqbf3wiVwUvowfSZlbyg0+tw9hMmcu0LVrxH
+	/kuXnAkSa3oRxb9F/EkFy7hhiOw0ieJMIdn0BNj8W+jD1eRfSx9yvHDy7twlWrpUPMwoRLAyDjy
+	gk6WxTZSlT+Pbuemqlk3YndFWK5tteNRiZfKZwew3jm86l9ELrf+c718MqDoerR9n+QrvPP4G0Q
+	S3gCppdINvQcVv/5/dtEWB3lLQRdXEdX6wmr0fcLJuKkKzJ2IAIr8JxMdIzdAnjNu3SVmqUiuag
+	Ik08x6J4jl9qrs8JLukGxjtTi1wX1UF/vog8wqr+A0CYGEVwcbGSHJWPx6pvEv86neWeAr/A3OO
+	V85bH56vZVGPFQCm5brrEQz4xEqoEcoraWtOKQuKvLW/e5xa28jYynp4KGVSlsBkqzleowxafZR
+	wKLLyuEuRj1OePCspIHpMmi0m447Vcrzhh38Qg2JO6f3d98qzazsSCYhXoMoPjN8MDAlzMxsWLW
+	whqVGzoy7iDj2BhQeWCUdMDNTN02SeC9d4oaccW99sHTMxKCXDQbWSUM169vfWTuqLLHaiPvB3z
+	ieB9t1cLyJneIMJt712s/om7QQQyky6d6A==
+X-Received: by 2002:a17:907:8690:b0:c3f:84aa:af0d with SMTP id a640c23a62f3a-c59ea818b89mr402068966b.18.1798030893253;
+        Wed, 23 Dec 2026 05:01:33 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cc84csm325443666b.27.2026.12.23.05.01.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:01:32 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: varadarajan.narayanan@oss.qualcomm.com
+Cc: andersson@kernel.org,
+	konradybcio@kernel.org,
+	mathieu.poirier@linaro.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	manikanta.mylavarapu@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-remoteproc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	vignesh.viswanathan@oss.qualcomm.com,
+	gokul.sriram.p@oss.qualcomm.com,
+	george.moussalem@outlook.com,
+	dmitry.baryshkov@oss.qualcomm.com
+Subject: Re: [PATCH v14 3/9] remoteproc: qcom: add hexagon based WCSS secure PIL driver
+Date: Wed, 23 Dec 2026 14:01:31 +0100
+Message-ID: <20261223130131.314891-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
+References: <20260803-rproc-v14-0-a1f87b0b0ad2@oss.qualcomm.com> <20260803-rproc-v14-3-a1f87b0b0ad2@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -75,204 +115,49 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tsens_probe() allocates priv->sensor[] with priv->num_sensors entries,
-which may be smaller than the SoC default when #qcom,sensors is set in
-Device Tree.  The per-SoC init helpers for 8226, 8909, 8939, 9607,
-8952, and 8956 index priv->sensor[] with hardcoded constants up to the
-SoC maximum, writing past the end of the heap allocation when fewer
-sensors are configured.
+On Mon, Aug 03, 2026 at 04:16:09PM +0530, Varadarajan Narayanan wrote:
+> +	if (!segment->io_ptr)
+> +		segment->io_ptr = ioremap_wc(segment->da, segment->size);
+[ ... ]
+> +	if (offset + size <= segment->size) {
+> +		memcpy_fromio(dest, segment->io_ptr + offset, size);
+> +	} else {
+> +		iounmap(segment->io_ptr);
+> +		segment->io_ptr = NULL;
+> +	}
 
-Replace the hardcoded assignments with static lookup tables and bound
-each loop by priv->num_sensors.
+The remoteproc core never asks for more than the segment holds, so the
+else branch does not run and every dump leaks one mapping per segment.
+When ioremap_wc() fails, dest goes into the dump unwritten. Mapping
+each chunk on its own fixes both, and io_ptr can go away:
 
-Fixes: a7d3006be5ca ("thermal/drivers/tsens: Sort out msm8976 vs msm8956 data")
-Fixes: 5aec3b035e0c ("thermal/drivers/tsens: fix slope values for msm8939")
-Fixes: 598e1afca47f ("thermal/drivers/qcom/tsens-v0_1: Add support for MSM8226")
-Fixes: b6f739da0070 ("thermal/drivers/qcom/tsens-v0_1: Add mdm9607 correction offsets")
-Fixes: 4af164c1c118 ("thermal/drivers/qcom/tsens-v0_1: Add MSM8909 data")
-Fixes: 8951eb8a781e ("thermal/qcom/tsens: Add support for MSM8952 tsens")
-Closes: https://sashiko.dev/#/bug/linux-f4750172-f8d0-40d4-94de-1c800cb4cc51
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+	void __iomem *ptr = ioremap_wc(segment->da + offset, size);
 
-v3 => v4:
- - Rebase onto latest linux-next (no functional change)
+	if (!ptr) {
+		memset(dest, 0xff, size);
+		return;
+	}
+	memcpy_fromio(dest, ptr, size);
+	iounmap(ptr);
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+> +	const struct wcss_data *desc = of_device_get_match_data(&pdev->dev);
 
-v1 => v2:
- - Rebase onto thermal/linux-next (no functional change)
+This is NULL for a device bound through driver_override whose node has
+a firmware-name but none of the compatibles, and desc->ss_name then
+oopses. Returning -EINVAL for !desc avoids that.
 
- drivers/thermal/qcom/tsens-v0_1.c | 64 ++++++++++++-------------------
- drivers/thermal/qcom/tsens-v1.c   | 46 +++++++---------------
- 2 files changed, 37 insertions(+), 73 deletions(-)
+> +	ret = devm_rproc_add(&pdev->dev, rproc);
+[ ... ]
+> +	qcom_remove_ssr_subdev(rproc, &wcss->ssr_subdev);
+> +	qcom_remove_glink_subdev(rproc, &wcss->glink_subdev);
 
-diff --git a/drivers/thermal/qcom/tsens-v0_1.c b/drivers/thermal/qcom/tsens-v0_1.c
-index a13897632b91..bcd3c0bf49dd 100644
---- a/drivers/thermal/qcom/tsens-v0_1.c
-+++ b/drivers/thermal/qcom/tsens-v0_1.c
-@@ -209,70 +209,54 @@ static int calibrate_8974(struct tsens_priv *priv)
- 
- static int init_8226(struct tsens_priv *priv)
- {
--	priv->sensor[0].slope = 2901;
--	priv->sensor[1].slope = 2846;
--	priv->sensor[2].slope = 3038;
--	priv->sensor[3].slope = 2955;
--	priv->sensor[4].slope = 2901;
--	priv->sensor[5].slope = 2846;
-+	static const u32 slopes[] = { 2901, 2846, 3038, 2955, 2901, 2846 };
-+
-+	for (unsigned int i = 0; i < priv->num_sensors && i < ARRAY_SIZE(slopes); i++)
-+		priv->sensor[i].slope = slopes[i];
- 
- 	return init_common(priv);
- }
- 
- static int init_8909(struct tsens_priv *priv)
- {
--	int i;
-+	static const int p1_offsets[] = { 0, -10, 0, -9, -8 };
-+	static const int p2_offsets[] = { 0, -6, 0, -9, -10 };
- 
--	for (i = 0; i < priv->num_sensors; ++i)
-+	for (unsigned int i = 0; i < priv->num_sensors; ++i)
- 		priv->sensor[i].slope = 3000;
- 
--	priv->sensor[0].p1_calib_offset = 0;
--	priv->sensor[0].p2_calib_offset = 0;
--	priv->sensor[1].p1_calib_offset = -10;
--	priv->sensor[1].p2_calib_offset = -6;
--	priv->sensor[2].p1_calib_offset = 0;
--	priv->sensor[2].p2_calib_offset = 0;
--	priv->sensor[3].p1_calib_offset = -9;
--	priv->sensor[3].p2_calib_offset = -9;
--	priv->sensor[4].p1_calib_offset = -8;
--	priv->sensor[4].p2_calib_offset = -10;
-+	for (unsigned int i = 0; i < priv->num_sensors && i < ARRAY_SIZE(p1_offsets); i++) {
-+		priv->sensor[i].p1_calib_offset = p1_offsets[i];
-+		priv->sensor[i].p2_calib_offset = p2_offsets[i];
-+	}
- 
- 	return init_common(priv);
- }
- 
- static int init_8939(struct tsens_priv *priv)
- {
--	priv->sensor[0].slope = 2911;
--	priv->sensor[1].slope = 2789;
--	priv->sensor[2].slope = 2906;
--	priv->sensor[3].slope = 2763;
--	priv->sensor[4].slope = 2922;
--	priv->sensor[5].slope = 2867;
--	priv->sensor[6].slope = 2833;
--	priv->sensor[7].slope = 2838;
--	priv->sensor[8].slope = 2840;
--	/* priv->sensor[9].slope = 2852; */
-+	static const u32 slopes[] = {
-+		2911, 2789, 2906, 2763, 2922, 2867, 2833, 2838, 2840,
-+	};
-+
-+	for (unsigned int i = 0; i < priv->num_sensors && i < ARRAY_SIZE(slopes); i++)
-+		priv->sensor[i].slope = slopes[i];
- 
- 	return init_common(priv);
- }
- 
- static int init_9607(struct tsens_priv *priv)
- {
--	int i;
-+	static const int p1_offsets[] = { 1, -4, 4, -3, -4 };
-+	static const int p2_offsets[] = { 1, -2, 8, -5, -4 };
- 
--	for (i = 0; i < priv->num_sensors; ++i)
-+	for (unsigned int i = 0; i < priv->num_sensors; ++i)
- 		priv->sensor[i].slope = 3000;
- 
--	priv->sensor[0].p1_calib_offset = 1;
--	priv->sensor[0].p2_calib_offset = 1;
--	priv->sensor[1].p1_calib_offset = -4;
--	priv->sensor[1].p2_calib_offset = -2;
--	priv->sensor[2].p1_calib_offset = 4;
--	priv->sensor[2].p2_calib_offset = 8;
--	priv->sensor[3].p1_calib_offset = -3;
--	priv->sensor[3].p2_calib_offset = -5;
--	priv->sensor[4].p1_calib_offset = -4;
--	priv->sensor[4].p2_calib_offset = -4;
-+	for (unsigned int i = 0; i < priv->num_sensors && i < ARRAY_SIZE(p1_offsets); i++) {
-+		priv->sensor[i].p1_calib_offset = p1_offsets[i];
-+		priv->sensor[i].p2_calib_offset = p2_offsets[i];
-+	}
- 
- 	return init_common(priv);
- }
-diff --git a/drivers/thermal/qcom/tsens-v1.c b/drivers/thermal/qcom/tsens-v1.c
-index 4a193dc0b457..16afa0a391ba 100644
---- a/drivers/thermal/qcom/tsens-v1.c
-+++ b/drivers/thermal/qcom/tsens-v1.c
-@@ -150,45 +150,25 @@ static const struct reg_field tsens_v1_regfields[MAX_REGFIELDS] = {
- 
- static int init_8952(struct tsens_priv *priv)
- {
--	priv->sensor[0].p1_calib_offset = 2;
--	priv->sensor[0].p2_calib_offset = -1;
--	priv->sensor[1].p1_calib_offset = -4;
--	priv->sensor[1].p2_calib_offset = -4;
--	priv->sensor[2].p1_calib_offset = 4;
--	priv->sensor[2].p2_calib_offset = 5;
--	priv->sensor[3].p1_calib_offset = 1;
--	priv->sensor[3].p2_calib_offset = 1;
--	priv->sensor[4].p1_calib_offset = 2;
--	priv->sensor[4].p2_calib_offset = 3;
--	priv->sensor[5].p1_calib_offset = -1;
--	priv->sensor[5].p2_calib_offset = -1;
--	priv->sensor[6].p1_calib_offset = 0;
--	priv->sensor[6].p2_calib_offset = -1;
--	priv->sensor[7].p1_calib_offset = 3;
--	priv->sensor[7].p2_calib_offset = 4;
--	priv->sensor[8].p1_calib_offset = 2;
--	priv->sensor[8].p2_calib_offset = 4;
--	priv->sensor[9].p1_calib_offset = 0;
--	priv->sensor[9].p2_calib_offset = 0;
--	priv->sensor[10].p1_calib_offset = -3;
--	priv->sensor[10].p2_calib_offset = -2;
-+	static const int p1_offsets[] = { 2, -4, 4, 1, 2, -1, 0, 3, 2, 0, -3 };
-+	static const int p2_offsets[] = { -1, -4, 5, 1, 3, -1, -1, 4, 4, 0, -2 };
-+
-+	for (unsigned int i = 0; i < priv->num_sensors && i < ARRAY_SIZE(p1_offsets); i++) {
-+		priv->sensor[i].p1_calib_offset = p1_offsets[i];
-+		priv->sensor[i].p2_calib_offset = p2_offsets[i];
-+	}
- 
- 	return init_common(priv);
- }
- 
- static int init_8956(struct tsens_priv *priv)
- {
--	priv->sensor[0].slope = 3313;
--	priv->sensor[1].slope = 3275;
--	priv->sensor[2].slope = 3320;
--	priv->sensor[3].slope = 3246;
--	priv->sensor[4].slope = 3279;
--	priv->sensor[5].slope = 3257;
--	priv->sensor[6].slope = 3234;
--	priv->sensor[7].slope = 3269;
--	priv->sensor[8].slope = 3255;
--	priv->sensor[9].slope = 3239;
--	priv->sensor[10].slope = 3286;
-+	static const u32 slopes[] = {
-+		3313, 3275, 3320, 3246, 3279, 3257, 3234, 3269, 3255, 3239, 3286,
-+	};
-+
-+	for (unsigned int i = 0; i < priv->num_sensors && i < ARRAY_SIZE(slopes); i++)
-+		priv->sensor[i].slope = slopes[i];
- 
- 	return init_common(priv);
- }
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+rproc_del() runs from devres, after wcss_sec_remove() took both
+subdevices off the list. Its shutdown then stops neither of them: the
+glink edge stays registered and the SSR notifiers are not called.
+rproc_add() here and rproc_del() as the first call in wcss_sec_remove()
+fix it, as in qcom_q6v5_pas.c.
 
+Julius
