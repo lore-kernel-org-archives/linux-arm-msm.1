@@ -1,100 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798053279;
-	b=B4VIVfrk1IJCRJeo09Y5sq/d3ZKMJ2wLSb+R9E7wWkBnASRHl9uJ1x9WM+k8W3HXqAF9
-	 cdJolazaP/pQEEnLbsLDsT9KGc2/DcAgQVerUbd/NFBmjGZYF48POjhHOIUyrpyJc85/J
-	 0D6+85F7svAHl+9XAXODDCgfHxgrtebnSNLDq1fcEDATong2sZF4Z/VolP/yo/loKkm5p
-	 nIxc0YyShnt96cNoQHs0eRR9PHGTsp8me0PuQ4CBgMahqx6av/iuqhRwddyKEZHNSsMXe
-	 icZs+wKCyS6e/bInHeekAg3SsAds2J1UJxkJle8mL138lFS5OwF7v5GsvIU9162dK5g==
+	t=1798054653;
+	b=qCV/aO5ZYXo+N7Wzn+i+nA72qOklTvqjckuQf/63dWWYwF9eyL4fZOckXZSUMyKHB8t5
+	 HnOcDCNyhvOsbv2js63dBRwsosTSVUPA2nDDTK6QYd5FC7ZkDRdMmuKseXoJbD2bLpfUh
+	 1G+Y0skk06FB0iFO75EFT6jMD9cmYQxtTd056gDolL4Io4mkdFBH9dPLwBF49oZtxEsz/
+	 C1I4VZoMfsDHOS9g79OrPyG88un8NHIU7bn17Vn3Z8BjprDGTRsoxJee04hn1bq7dlplR
+	 g1OlLobxaiZ22osC1sGrFYVKvFB5eNPPJIQTMb/CJ06/ZLll0xXz/Zy2UZ9aD34KNbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798053279;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pOaf4IJVY/+aavTOnVXFZ6T9b7IcgqwIByDkGUfW34E=;
-	b=Bj7vIobACzYDT0loVv3+Z+Hg1QXAG+DxEI68POS4ktJuT6dAPOdhR1Da2sPCPOVKD4sg
-	 sLq1ZY2uxVgEl/CBZTW4ivPIjay7UJapnc/uG+BcFIRpSS7N8XtKkFuMf6i7p/zIDdHef
-	 KjpKemf27zwvgP4+usMkMjldbYI8eceAzHuRUZFtT5LZPFJtluvNhbAb62nGDSDMYEoXt
-	 OarF/YfYnTXVYiC8RVMSKZSaGLIdJD/zN5QBUbkFrCKJjaspIcEil/i8Y6JUIVrLGVU2I
-	 +V9f9wsPniCB8k9Lh+nadReFKraMxpvXUPRl9q9ARrd7BV2DKAawr+A+obKtD2MkoqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798054653;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:MIME-Version:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:X-Sender:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Report:X-Spam-Score:
+	 X-Spam-Bar:X-Rspamd-Score:X-Rspamd-Action:X-Rspamd-Bar;
+	bh=QZLEvjPlTBS9aePd9iv+9BRbc1drKGmIZERfvzlz4A0=;
+	b=u175SD1HRT1X0PvcerALgmJr56OOGKF/FsUUoSnrH/tH5BhJysA9ae702clvVgLIVeC7
+	 pu33E8vOtajEiKOnaby+vJ0vmGLST11dUMscgjIw7Co/IqoqYh08VKyjNt9QkMwwUPlc5
+	 VS63NvYSRtq55sSX1zchVY0S2J7+1WbjA2njps58EA3pXU5XHkb7IcQGO5VeJottQJLPI
+	 /gBghj/RZyo+VAfMirIED+j2wom+7r8NbKBhHOZ+fcDPo+r+dD77X3V4yh/VtUJOdP5E4
+	 Q/ojq1GibT0pF4yfcjbnQSrY92u6TEf57qHPovUiKvHoqWGAZQg5lX4ObSvTFSuNfqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoucsKI6;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Uog9WnL5;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87EE606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 19:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E87EE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F2B606A31A
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 19:37:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61F2B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UoucsKI6
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso1036162f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 11:14:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798053277; x=1798658077; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pOaf4IJVY/+aavTOnVXFZ6T9b7IcgqwIByDkGUfW34E=;
-        b=UoucsKI6hBpSBlda09eYiW3ALV0QvMNYGz+CyKOEfnmJ4IDM4aJaAz12Hk1g9TqV8T
-         ZUh0ch3O6rbOyjlpvjcKjn5OVvLwJ0XucDm04jJNyB62qTkCCbD3hGh5ocFmAcjfNlsf
-         rgBFb9J2iugC16FRdo1+gVjVOAd62lWfA8FbAzmJzr+HLXhFVWy8H9vAfMKC5EhDxaIL
-         bmbmisyHmiff9VgjbkEd0VMzkWLQHO6OZ7nRtZbBA4r4jENPxFk82iUMzerxJbZhIGFW
-         ttRq8IBOx8ZxLidnT8V18ceCHP9kZU8GDErUTcEd66A3rO++Z70PKiIX4QoTt3tMmCzX
-         BcsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798053277; x=1798658077;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pOaf4IJVY/+aavTOnVXFZ6T9b7IcgqwIByDkGUfW34E=;
-        b=tjuQSGyia3OMhRG7SOLUiNjUantWGT167annSdWTOmm715nN9HFDmET4rYJuCuX7P+
-         sjTai8ukZ7kzgx6lo6wbFE0QHKrDpj0RpKWadJVybao0N/R9Vix3ZHg497oDl7EAgyb8
-         b5Xtg5ip/rFikBB7joHeDoMDU/+M/3cwkJ5BInQHQbZrpIAWoZafz0iYBrLinRvQWx9A
-         5VpcQyt8KGbPcFeLJBI4BhpnnlLz/tGN668at6ZBUPF4W/YhhYqrijYJFrvXrkWWm35z
-         fT9YseByCIJ2LWPnOO0lUhm+7aZ0I8HdM0dcPTKDnGbkoP63VOpHt0xR4IxM/XTtik4X
-         IJnA==
-X-Forwarded-Encrypted: i=1; AL+hErFWwtVgJ8tUFgoLJtC2+RR2uLiAusYlUZAKSrtkYU+rOWtLYWpih8L7+CTBJnX3iNmp7fo3nUZJFOCzX/2H@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/JsR8ufxtBBO7I+so/2vnPzY89sR6WZ1TUzPVc88xj4b321CJ
-	t1msnXvrSp1mXYWzNsfQP4ncM/hJgVRUhQwWZUudI79tUET+bqJRTKtH
-X-Gm-Gg: AZFdTZct5EA0at02pZs8OorYIOzKuH2r3oe84Qf+Cp4dj77tM898lDTFDluo2pk8dH4
-	KrJs9oWqO7ndhmcbN6r7qklCkx69NOX5YrVbcMTONzP9Pb2H47ijzSCuZtJvNkm429yF6jpPQgF
-	HLG6eDA/9g/q08JwPv1GEYJhCluAfOBGLqFnVrwsnrILGiicXI8VkgGyCKJ2LWAA0647x8YMRaZ
-	1BTs/14UOM5+EBDdLA++YjtrAwtCm3cZ9HjOxGvfb1Jv6DJFh6k1u/S/ZOlS1l8t1Cp/EKNPU20
-	vHGQZewzPP8oJBygNwb9T3WNYdJ2PIXS/AF/e9m6Z7TPWBj2tCkUe9Umi1yCLKaeSvjCeoSktMc
-	avsnn/6q89CyYIy8JaKchRsdmEpqPcsJQcJ2/6dxYSYCFM0Zra0AQ8bEt+5Q9Xi1A09KH1utUnn
-	aPE1gYTVfCVrZDt5ykJ+981WWPltkQvHHrlrabDFAoPR+jv+7f4iwhlipRcD8Z4rJGO7Z6cJNp3
-	oATVqOE0eiX0jeCjuoGQZD6GORVX8MVC67Ae0fYGNzI7uGJXEzKXkr+37NOGDMwgceRd6IzJz+S
-	wDXcRunCjxN5pg+udb4O3ecIc/21fFgq/vv5c5UZrD0z8ZCzURmPskxtmIignejCcNyI3CbyJ0Y
-	LGq7znAdwNJwRuLasu19NB7LTOprVADaHmH/Bl9uso63AkVJDgFu6JJk=
-X-Received: by 2002:a5d:5c05:0:b0:4ef:6f5e:7bbc with SMTP id ffacd0b85a97d-4effbcc8530mr11191278f8f.28.1798053277297;
-        Wed, 23 Dec 2026 11:14:37 -0800 (PST)
-Received: from lorenzcoder.home (217-149-162-234.nat.highway.telekom.at. [217.149.162.234])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635dbsm6921514f8f.22.2026.12.23.11.14.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 11:14:36 -0800 (PST)
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	Lorenz Barta <lorenz.b.barta@gmail.com>
-Subject: [PATCH] drm/msm: drop redundant dumb_map_offset assignments
-Date: Wed, 23 Dec 2026 20:14:32 +0100
-Message-ID: <20261223191432.102729-1-lorenz.b.barta@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Uog9WnL5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:Message-ID:Subject:Cc:To
+	:From:Date:MIME-Version:From:Reply-To;
+	bh=QZLEvjPlTBS9aePd9iv+9BRbc1drKGmIZERfvzlz4A0=; t=1798054652; x=2113414652; 
+	b=Uog9WnL5ieQp5KVtVUTwe6KtWtO7iWJ7llC+nXm1qJg2CM44kyLGfipMeaFx5BnIkiIKWhmmWHy
+	2MK+AREP2R1eQTjvgNeqpZMENTdDYhi2tx2RFgA2B4ZIw4GJSx6nQjppvwfhNieshWW/415a0adTo
+	zM6snCi1YybTUAHU0Sb3aZdCeDxdIYyFny+0F3OVU75skmXJRFHPm8kHzeVKsiq6m431uV6Y8GElB
+	Pa0IJJcKG2BQcqHs8x1pgtb851RhGgLC4btF3OIt58vufPyFR6Pc49d0CoTkfTGB6RJGsmZNtSyIO
+	JaKgRvxYJzkLoxVugi684uLh3hZvN65UD/Yg==;
+Received: from maestria.local.igalia.com ([192.168.10.14] helo=mail.igalia.com)
+	by fanzine2.igalia.com with esmtps 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <mwen@igalia.com>)
+	id 1xgS9D-00000009aGd-2eRA;
+	Wed, 23 Dec 2026 20:37:15 +0100
+Received: from webmail.service.igalia.com ([192.168.21.45])
+	by mail.igalia.com with esmtp (Exim)
+	id 1xgS9C-00000005Mfp-0vwJ;
+	Wed, 23 Dec 2026 20:37:15 +0100
+Received: from [127.0.0.1] (helo=webmail.igalia.com)
+	by webmail.service.igalia.com with esmtp (Exim 4.98.2)
+	(envelope-from <mwen@igalia.com>)
+	id 1xgS9C-00000006CJo-0IDo;
+	Wed, 23 Dec 2026 20:37:14 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -104,39 +67,74 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 18:37:14 -0100
+From: Melissa Wen <mwen@igalia.com>
+To: Gil Dekel <gildekel@google.com>
+Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org,
+ intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, Uma Shankar
+ <uma.shankar@intel.com>, Chaitanya Kumar Borah
+ <chaitanya.kumar.borah@intel.com>, Sean Paul <sean@poorly.run>,
+ airlied@gmail.com, simona@ffwll.ch, mripard@kernel.org, tzimmermann@suse.de,
+ maarten.lankhorst@linux.intel.com, alexander.deucher@amd.com,
+ alex.hung@amd.com, aurabindo.pillai@amd.com, christian.koenig@amd.com,
+ harry.wentland@amd.com, sunpeng.li@amd.com, contact@emersion.fr,
+ daniels@collabora.com, sebastian.wick@redhat.com, siqueira@igalia.com, Xaver
+ Hugl <xaver.hugl@gmail.com>, Pekka Paalanen <pekka.paalanen@collabora.com>,
+ Matthew Schwartz <matthew.schwartz@linux.dev>, kernel-dev@igalia.com, Rob
+ Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org,
+ louis.chauvet@bootlin.com, John Harrison <John.Harrison@igalia.com>
+Subject: Re: [PATCH v5 07/15] drm/atomic: duplicate state of all colorops
+In-Reply-To: <20261204234234.2131912-1-gildekel@google.com>
+References: <20261111160814.21326-1-mwen@igalia.com>
+ <20261111160814.21326-8-mwen@igalia.com>
+ <20261204234234.2131912-1-gildekel@google.com>
+Message-ID: <192b0d800ea0f17710675d4835edfecc@igalia.com>
+X-Sender: mwen@igalia.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Spam-Report: NO, Score=-4.9, Tests=ALL_TRUSTED=-3,BAYES_00=-1.9,KAM_DMARC_STATUS=0.007
+X-Spam-Score: -48
+X-Spam-Bar: ----
+X-Rspamd-Score: -3.0
+X-Rspamd-Action: no action
+X-Rspamd-Bar: --
 
-The DRM core defaults to drm_gem_dumb_map_offset() when
+On 04-12-2026 22:42, Gil Dekel wrote:
+> Hi Melissa,
+> 
+> Checked this against i915/xe suspend/resume paths
+> (__intel_display_driver_pm_suspend() / intel_display_reset_prepare()).
+> This helps i915/xe as well, since drm_mode_config_reset() resets all
+> colorops on resume while i915/xe planes keep their color_pipeline, with
+> no regressions or blob ref leaks spotted.
+> 
+>> Depends on skipping drm_atomic_colorop_check() for duplicated state
+>> done in previous commit.
+> 
+> Note on Sashiko's suggestion to add a Fixes tag for the earlier colorop
+> duplication patch [1]: if tagged for stable, this depends on 06/15's
+> state->duplicated skip (and by inspection likely 05/15 on AMD as well,
+> though I have not tested AMD).
 
-drm_driver.dumb_map_offset is not set. Drop the redundant
+Dependencies within this series is right.
 
-assignments in msm_driver and msm_kms_driver.
+So, my reason to not add a Fixes tag here was similar to the one I
+mentioned in patch 03/15 ("drm/atomic: only add states of active or
+transient active colorops"): before this series, inactive colorop
+settings persisting wasn't part of the contract, so it wasn't a promised
+behavior. So I see it as a new guarantee rather than a fix for something
+that wasn't mentioned as expected.
 
-Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
----
- drivers/gpu/drm/msm/msm_drv.c | 2 --
- 1 file changed, 2 deletions(-)
+Melissa
 
-diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-index 3675df277f..526f74a9b9 100644
---- a/drivers/gpu/drm/msm/msm_drv.c
-+++ b/drivers/gpu/drm/msm/msm_drv.c
-@@ -922,7 +922,6 @@ static const struct drm_driver msm_driver = {
- 	.open               = msm_open,
- 	.postclose          = msm_postclose,
- 	.dumb_create        = msm_gem_dumb_create,
--	.dumb_map_offset    = drm_gem_dumb_map_offset,
- 	.gem_prime_import   = msm_gem_prime_import,
- 	.gem_prime_import_sg_table = msm_gem_prime_import_sg_table,
- #ifdef CONFIG_DEBUG_FS
-@@ -945,7 +944,6 @@ static const struct drm_driver msm_kms_driver = {
- 	.open               = msm_open,
- 	.postclose          = msm_postclose,
- 	.dumb_create        = msm_gem_dumb_create,
--	.dumb_map_offset    = drm_gem_dumb_map_offset,
- 	.gem_prime_import_sg_table = msm_gem_prime_import_sg_table,
- #ifdef CONFIG_DEBUG_FS
- 	.debugfs_init       = msm_debugfs_init,
--- 
-2.53.0
-
+> 
+> [1] https://lore.kernel.org/dri-devel/20260318163629.300627-1-mwen@igalia.com/
+> 
+> Assisted-by: Gemini
+> Assisted-by: Claude:claude-fable-5.2
+> Reviewed-by: Gil Dekel <gildekel@google.com>
+> 
+> Thanks,
+> Gil
