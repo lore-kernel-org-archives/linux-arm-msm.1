@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798004597;
-	b=Fba3+IBhrrFAeJglf5irNg5Wpc69glICvETD+QXW5O1lvfGsXL1Q/Osc2cjY/oWH3evS
-	 fpcwE7tIvGb+JMQSHSBRlspWh/PPmSAfWlZqoxTW4FvgJ0JBpVkMp/8JzKWe4EdrHCFJ7
-	 WkRIQr6BgoMj4g/0/eMR3r41oUMxpT62c1xjP2qwig8mX7roe7rBMeMAfn74MAIPxD9Oh
-	 DW49ZOQUAeVZpXI370rRcgf+8gh6uLRSipnX9xl12BwyuJxfU/00KkfWnXT0gYr4WAs62
-	 BBqfuy3G6hFA/9iKapa5v0wZEc9nciIiQO99CeHe0KkYp4qZ6d2BR2gRs3+Ec2sdKRA==
+	b=PXpLpXzzYQjN2Ij1+GLqhotyO4w/vL9yPvj3+HMyTJ/tH2XtIBusFRKab/0C71kqucOr
+	 k8NwXm1nfgSHAaRH3CzGoSEKJjuM184osDmMyBWObEm5YDd8P8lGdDBpTXHmrWWP8v9rm
+	 1MLel0rrX3g6dtNH/bvwl3mLeDDwTpgBosQDTbmcTSt7GlZJWxECXmeYnCg12+rJI+rIg
+	 XMMeUYbkrIkJFDI55uMNl6p65BBGI/IXDNsqLQCMXImQRsew+9yLOxlTwY+3GoZ1eS1hV
+	 ILsDMAZ03ym344qQYA+MMQ0BH5kDmGRaB+vTZ4+QfcJSHUemVtG061y77AsNvUlT57w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798004597;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
@@ -13,99 +13,98 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=plTbmn03VrrvuVhe2ISl2j2f09ubsPDEoQm+ljJv4c8=;
-	b=y55f5KnbBX/NnpMQpVFN1Qx+9zax6SGmo1xDyBiPLrDon1h4SEUQ8/S7MawZ2LnXhZ10
-	 YtYcbuls6dHhbN7oQYGcViIfh/RbJ+9c5qR2vBLWk8ecUTsztorIl0HTFnc8w/E0HTPb/
-	 vEJvHnxuzLvUUO0Gslx11jgYyedThfb1ZhMbDXkEhD//qu0n+PO4piwinNh7k0Feg3HW9
-	 cS9Z5RZsVY/hNqLi2i1q3U7Iz9Zlw4VProqcjjonka4SM7JAaU4QCkLME/75qplZXL+mD
-	 jglpD9VDtGnxy9OIAX3CMTQhVqhfns86RI5lLR3Wi7Mx0eRsuLElSnBKiBqIAQnmOAA==
+	bh=BdVpU5qO/rn+V06DBQkz+6WJtNmiTWiLxe9oifsCnjs=;
+	b=bljA9SXlgF8zYeuu8Vystqjrzuw67hbs8wRPfIBwsSiVnnFYdbitTsaeI2V5fN3v11aT
+	 +O2RxIS/XnoojoPUMDdcI4b7aP1AbGPjr2rGB2e9CsvZBhL9eBoedJN7WmD/GpwTa5KMN
+	 7/jiZE1SgXjvvVJj7qwrJL3yhEQzw5qxRq3tX9q6NPun7H0Hw/H5ZrbszbGY9Gi7T9lg3
+	 ReqrQX121VCrHgut/DXG3zjMMa3KeHBL4IAXV3PxMRrWKOzjBEWCFl894Ob+pESADpDLf
+	 pzPito/PWN1DK1OdSQWfLIlKJUGRt2G/G9n9sEx2V6ouh5053PlW7VH+5IYQ06rD9SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ts3PRncr;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VMaJW1jg;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V8xBDW4u;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EnTUHNOe;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF059606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D434B606A333
 	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 05:43:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF059606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D434B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ts3PRncr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VMaJW1jg
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41nV91116807
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V8xBDW4u;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EnTUHNOe
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41PQc1646419
 	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 05:43:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	plTbmn03VrrvuVhe2ISl2j2f09ubsPDEoQm+ljJv4c8=; b=Ts3PRncrPKeAmgrL
-	+kQH/jLlmRSY77uQPCOGOTXvtVk6z3EOidN9tWvvuaXhX+N77OZapbyK38+vp814
-	XgnjyIV7wBJmguAv3msm3OY0JsMIJ1xQbMnYMls1MEpoTQ9RS9xRNcl+ILd/3Rl/
-	0GmKAPwTARdcV6FKnPa4ieKZIZDsqcuYsdnrz77qfX6LDW9mT96zegLrfk1rBvfA
-	kGVUZEqHR31byjsygexSTqKF89XUcojZ+VZh5gaFtblYbPr57XxYcLzSV9WUZA5R
-	1kMT1sErFiJdJEizSMkd5XZblTzWv3ZlMcBqYAWa87Y3JOvnwaLpvhmYHkPd3Hyr
-	exjJkA==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujb2pjk-1
+	BdVpU5qO/rn+V06DBQkz+6WJtNmiTWiLxe9oifsCnjs=; b=V8xBDW4ugiS9IAQg
+	Lh5q711LziraFk5iGNog0rE9WjHoOOJwGSZpWnn3w2Iq0ifSRfD9eBQ8DpE6RS5R
+	hVRsE5JP5sGJ3NLax1hl49XJm670I5GQdrP0QaY/CuqkOw/UxjjqhFc3M7lSfS3k
+	GRWf54RV0O9KiVh5eFtwdQvi3FUUuDKXS1a27e1hCnAYI06xCt7umYqEfDFe8nVQ
+	alY/sILcViVVH0C7zwlcw/gAbHm9Vkn+wC0zWwOGVibPg1bTDfKETUjm/BJ4QUD2
+	3L12lTbjL2k4sul1XaeFjDKyhJYnntxuPGkMXyHT3xXVhBO5SKUMb6Dg/eT1kDma
+	mOViHA==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqpww3qty-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
 	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 05:43:15 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38acecf9349so3984826eec.0
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aa9241cf0so969907eec.1
         for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 21:43:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798004587; x=1798609387; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798004595; x=1798609395; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=plTbmn03VrrvuVhe2ISl2j2f09ubsPDEoQm+ljJv4c8=;
-        b=VMaJW1jgCAsDKwZ1nHVj5zTII/VI/vqBZZMrzQOjSS/3smYuKnwUZPspUmQS8Mx3d/
-         NKH8GXdt6kSpzEPnJq1Osy9CRRs1BXa/1+sImhEOPO3s6avPGnYXQIiB4vTRYz8U0dLe
-         UPf3dq2rH++s4Y0RwuQ16YRJaXgPZkjKBrchA8it+85bg/ZEIUUaM4WUj0stE5X0wrgL
-         JzrnQWi4QDtoeXbtyozq44wnOQZuR3VdYHYhY6ZHrzNueV4D79sY84HIJSilRk+8IRoT
-         8jOVrfxqxatimNooN4Nopg0t8NeBB3i1oav847SWRX24t5T3hCRDCGDBiMqT2gql6LlX
-         XDRw==
+        bh=BdVpU5qO/rn+V06DBQkz+6WJtNmiTWiLxe9oifsCnjs=;
+        b=EnTUHNOe0qbVkbpxmtGt+yFMO91QewwQX1bmfdz95t2xPfU72ppkk69j+5lRDXnhgI
+         EhCnB6y8Uu4YgRgcOq6n9aVYjRfPy5m3uAcDj60iHfhZoqgdHikNkpeh52uNDHMJWBLL
+         LupRplMhnrv0/74M+XfBrPwASDFQQbar2YdzEplwO1yWL02tmUlRA6/+NRln6KiHwMaP
+         GQBPmYzWannH16I653LrAU48zznakW1aIoug9qjMycCoN9slvywziM2Us/Aob7UBexoD
+         K9NAJ2hhJBx7w/AzqSz4vfsfVIhiJ3d2Mogedfdk/wx6pcGOqKcnkpiQIxq5C+erC2+e
+         Skqg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798004587; x=1798609387;
+        d=1e100.net; s=20260707; t=1798004595; x=1798609395;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=plTbmn03VrrvuVhe2ISl2j2f09ubsPDEoQm+ljJv4c8=;
-        b=Mi+8b3eMZ809W2bMDuIsGxASHlfBsYfLxcGyYxBm4BQYXRXkuJs0/tpN6oV9so3l/f
-         sdfPDGHUCh3zo1TvvQcQprAaHNuI+XRzpd48/jcIqB55L2fuIp90IYtcTtpw2/vdNO56
-         pnaG+9TBrHZEgKNoG8083yh9Y/QmAkyRZSs7xO/vEQj8+aIVtU2d5FT6SatBeO5kM1wL
-         qOTpECzogxXvgM8reepTobUMMkbZkqh6eOCqB95aTn7p77vs4wLtIepYLGREKjICHaYJ
-         2yLhJT/77Lp6l3gHOid8JgAAjv90W6X/OjVEWvP1YafiuLrV/W3cZQvo6qDZEHNOW+yy
-         C+zw==
-X-Gm-Message-State: AB4q+uGQ+iZn/baTEb4b3ZnjyfEVYrQCY1aJqKdC5R4z24x99nOxt4KY
-	J1NuHPPBQyv/PZ3ABmDFqQtiD0Hz0El+458nynWiPd+6Faf8MOTevqaKrbiTjDE+3AMUZOvMcaX
-	N/H49mgx6XgBUbqDlVUjZkNMKE9Hml/bGnAqWcivhJZaxYMl0ukkZ4nw4M5Dr8n1ZhAg+gRR0Yc
-	/Q
-X-Gm-Gg: AZFdTZeWcLoVxrXpPzOREyS1hcK3YJ3ZrfY1LElHm10pcQ7SSt0Yc6LZBOcAMabiSl0
-	t7/w3ww4dP8oA6BbvUpkJeKkhb3kzSD/JQg8ErIKwkM1W7ejnfLXl4iAyV3O9ZnKWBcANixw9pQ
-	/9VP20nk9ItyIwG+/6wBG1xp55iUW6A+sY+VXhs69awlDRnebbJ0kp39wIX2xUzALVoR01MFg/f
-	UdoMRb9s6knMscC8Up7LPJ652Icyou6W7tUDWISIDCIyWZj3UdSBzDsO5jJ5MWZ31Xp5mEIuyLj
-	PXf66wwPH9LYPQCLr0wjunJ8bZcBr2bfu4YQE+pxBKArfoeuRB9chtyK2uuPu/6F/YQdqjiQ4Vv
-	AxjFQKyw110USmKK3Mu8xnRK6uEBspXHsdBACDYLktoBqymchoufd8TII8gPysTxvTFTU4f4KvR
-	M5H5FLGjDNCpPbtS4LQHQ=
-X-Received: by 2002:a05:693c:2d91:b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38b2795c505mr6269059eec.31.1798004586960;
-        Tue, 22 Dec 2026 21:43:06 -0800 (PST)
-X-Received: by 2002:a05:693c:2d91:b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38b2795c505mr6269024eec.31.1798004586428;
-        Tue, 22 Dec 2026 21:43:06 -0800 (PST)
+        bh=BdVpU5qO/rn+V06DBQkz+6WJtNmiTWiLxe9oifsCnjs=;
+        b=gxpKNi5KDhklMT05Gt8o1rBe42qD3h/WrLxe2NZj/GdHyYd9dTpdI0Y9tXsm0kdWp6
+         KKbZFMrAmLaeuNlNnDNNQ0IXc7TulfjxcH9wCm2E5GtkkhXi9VlGtrP4lEkDTtKSwg4r
+         qfykqU5Ie5SAFGJt2Mw1xZOPArYIOgpTNkRB/fxpET4kS7g3qrT0dX5slxD1Z6njCV1G
+         F+9fh6m1ToL/r8tEuIKkZThPJwTxmgkn4rsGvZlcSbEWlGCc+jwUPvZy0AAEl5pnXn06
+         DYbynoTN3vFi/C7g1lrDt0/KCxYpBaZ5cbwCSc9UtP9CgRVm6Lb8unXz4vnrfcmB1Ull
+         VVkg==
+X-Gm-Message-State: AB4q+uE/x1UGQaOLCiWlbLRz/UQr79Uq/Rvv5ibHzB7UFG232iWecy8O
+	N2Izj7ZJPm32ME2S9IA32McpN+XLRcHs6+EcTsoT8eKEoUmh7v/uNPRkVLaMQCHbEzYmhoQxEoJ
+	e0x0Y+85/q5WggZVNldvXCYiGyndJdBpEa2EUTf3oubcvDE4D+IdBVJuevMFwwbSmShPP
+X-Gm-Gg: AZFdTZeRmRX8xPwavTc5FSj2nKtOtEVAk39ckDL4KER4nmdQ3C0hNRx++ZmCdRPIc2+
+	CSsDSIiuglI+qyOhQM+1VE4+FCPjyizCkOAdXGdbJkqV5vhIL/T7Hejzr5nn0MTb4AavH48SlkN
+	Lp6KsgzOty/z5bAe4Q44gaCbTvaHA9NhiXJ9KXbBbUDipk7eqIVjmTH/oHvuDi4Ifkrzi3+td1X
+	uZ05a1uz8KYBnLK+oPqzIYK9mk6cU7P+5iHjJE11van6f9mGGsZUaFpfZB0bz4F1tfSMx9LZ96v
+	HlVay45AWPlBi2hLhKbgPGbPU4OIYb5rvcN52LXjomRUcsT5f5X0KVc/wiMHOH7sqJqI84xpOia
+	Pwzrh2/yBsg5atg3Dt63oG7TjCNOyFJtKaB7/9DARN83JsTRvGNzkdfQipRvTKq8yL8mSx31nNN
+	I4HkBH9D3ZfiBaYquFroY=
+X-Received: by 2002:a05:7301:607:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-38b27a6d4e2mr6772873eec.11.1798004594551;
+        Tue, 22 Dec 2026 21:43:14 -0800 (PST)
+X-Received: by 2002:a05:7301:607:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-38b27a6d4e2mr6772822eec.11.1798004593925;
+        Tue, 22 Dec 2026 21:43:13 -0800 (PST)
 Received: from hu-krichai-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm39193983eec.1.2026.12.22.21.43.03
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea477sm39193983eec.1.2026.12.22.21.43.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 21:43:06 -0800 (PST)
+        Tue, 22 Dec 2026 21:43:13 -0800 (PST)
 From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 11:12:48 +0530
-Subject: [PATCH 03/22] arm64: dts: qcom: lemans: Add OPP tables for PCIe
+Date: Wed, 23 Dec 2026 11:12:50 +0530
+Subject: [PATCH 05/22] arm64: dts: qcom: sm8250: Add OPP tables for PCIe
  controllers
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -118,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-qcom_pcie_opp-v1-3-972210baf487@oss.qualcomm.com>
+Message-Id: <20261223-qcom_pcie_opp-v1-5-972210baf487@oss.qualcomm.com>
 References: <20261223-qcom_pcie_opp-v1-0-972210baf487@oss.qualcomm.com>
 In-Reply-To: <20261223-qcom_pcie_opp-v1-0-972210baf487@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -129,44 +128,43 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, mani@kernel.org,
         Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798004571; l=5929;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798004571; l=5234;
  i=krishna.chundru@oss.qualcomm.com; s=20230907; h=from:subject:message-id;
- bh=5mC40L9skoa4y6gvT6JIf4krkqocOKpnbMyA27xmqiI=;
- b=WmlWk4f49oOselCMZk4QUAYHLX9LW484MXFmotGf1C7TmNQS1YtNLcDVcl/+JVo0rBSEALAJN
- LAamzHf6HmZD982EsUOj2VQzvBuA0LNt/6DhaRFydZBLLO9jIrbMu0E
+ bh=DWhTEQbvjtpS4oXa7maespDdGxWwVLGFTKEmecv37fU=;
+ b=0k5CM53YVl9foHrjHaRMd1faN9ajX5mjKb+RC6E1RQChKKeiFSgW/3REvL34ThFA6Z9p8y4Zp
+ Usz8mqPeU6hDc7hg6uo2ZJGOefq8pk40u7sTQQ7jpYKw93qyCuos77x
 X-Developer-Key: i=krishna.chundru@oss.qualcomm.com; a=ed25519;
  pk=10CL2pdAKFyzyOHbfSWHCD0X0my7CXxj8gJScmn1FAg=
-X-Proofpoint-GUID: QdRBjAQgE5rZBYquidokhQDPIBjsuAU0
-X-Proofpoint-ORIG-GUID: QdRBjAQgE5rZBYquidokhQDPIBjsuAU0
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyMCBTYWx0ZWRfX2iyaW6n2KIpi
- DmvZrryFO90wGiS+8Hmv2FpvARW9mUCeprYn7e8D7wb41DmTRWZDPYSMkECSFxCNkbQ7u9VyPv3
- btthKjqr5T8Wr0eolFv633rhL8Xuw84=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyMCBTYWx0ZWRfX6EiG2mb+aKQG
- 6BFmmC2E8jyJadGqsIyQB0zhbo7di/XYWm+U6muCWmtZDYR+wY4hmFWm1RHTlZpv3NYdkjEbGTr
- vBf0InAIs0+1Z78czEDWsL/Dhq8BZcPKoaFv0MXvLEcMjkX9UEwq9uhvri+3bnTzYXANelFEvla
- EpicmLs/54sXYRSG92DCnRUYcx+gqIoVeVuJ0oKV8uBRQRQfQOEpoXwZhUrRasP6zfAuP4whgxy
- koRPxHv8yvBXk0ea8qAzfCTuL/oHlO74x0M9QLfyTJ3SICzm/DfRaRpVrAdEsc6XicyLK6xnEDh
- t3sopSBBOJxMGb0ma1zK77uqh641bogQjE/aKVDKL/AhwL0k66qXMW7uFTCvnz4Xk6Jke1y1uP4
- K9fkxhmOgDfsrCuDoWo5cRsEGPdrnPD6Hps1RRQULmR/I9GW0E2GC/ZMNHR48MsJM6CNiro8s3P
- L5SFze53r2yjXAIL+/A==
-X-Authority-Analysis: v=2.4 cv=KKrPn1Fo c=1 sm=1 tr=0 ts=6b2b5f73 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=PZxqFShd c=1 sm=1 tr=0 ts=6b2b5f73 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
  a=EUspDBNiAAAA:8 a=hNZP5i6h11z2s_4BSHIA:9 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-GUID: 2BQcv-A0F6UoTKkhlhFI8DUfiJePmEWE
+X-Proofpoint-ORIG-GUID: 2BQcv-A0F6UoTKkhlhFI8DUfiJePmEWE
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyMCBTYWx0ZWRfX0BypabbV2xDc
+ Vunuun7QB1fJS+8rtRnyrlhAeNJzaUypCrKMtN8G+h2PlybTJuZIU/yb6P/UiHmlx4p0o4GhJpG
+ KxYKk7i9149frXK9S5c3cB55nPR4N50=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyMCBTYWx0ZWRfX8PRXMjOENkvW
+ vgKmJvz4SSygfVKtT2U8LF7JcjD2ftNzvgx/XJzg1JqJJ0N85Q/OY25yDlhi9FK1ljjHNjlxTt0
+ 4qVmbODYQusXnieLSGlv5dKQNCVHgIq4xM9Oj3D6RiSB7K27p5tk/LwFA5H4zJJbe7J25ENqJKz
+ xehgBlfp+XucEASX/nXhFsQ524g4g+/Ss866K6ivznpG7fOxbHMNApIWrEYj4mw/vQavv08KAF6
+ aoz+Lni5OGBWJdu9+Hx95RjQ9mKHlyc7ZMTcmaC0W+VFVqArhTrffa7BGb8wvFcQPOFZNAQHr4u
+ ajrmy2yWRqMGqoXsDGzXKCPRZbaPS0XvQQOIcvSEa0l3vk2Tqrh6fY7dRQ3fYswBx8G1tBwXJk2
+ BYUrw81lbgNDHlxML5O4jSv4MSmTwIEdX1qElbjt7uqh+ubDIFkeGVKURn6xvKuILukX7Y3qD8R
+ fgnNu5jLoDvqVSWt4UQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 malwarescore=0 suspectscore=0
- impostorscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612230020
+ suspectscore=0 priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0
+ bulkscore=0 impostorscore=0 spamscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230020
 
 Add Operating Performance Points (OPP) tables for the PCIe controllers
-on Lemans to describe the supported link speeds and widths along with
+on SM8250 to describe the supported link speeds and widths along with
 their corresponding power domain performance states and interconnect
 bandwidth requirements.
 
@@ -176,23 +174,23 @@ and width.
 
 Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/lemans.dtsi | 172 +++++++++++++++++++++++++++++++++++
- 1 file changed, 172 insertions(+)
+ arch/arm64/boot/dts/qcom/sm8250.dtsi | 138 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 138 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/lemans.dtsi b/arch/arm64/boot/dts/qcom/lemans.dtsi
-index 1fdb72fa5518..4cd5497d332c 100644
---- a/arch/arm64/boot/dts/qcom/lemans.dtsi
-+++ b/arch/arm64/boot/dts/qcom/lemans.dtsi
-@@ -2699,6 +2699,8 @@ pcie0: pcie@1c00000 {
- 			linux,pci-domain = <0>;
- 			num-lanes = <2>;
+diff --git a/arch/arm64/boot/dts/qcom/sm8250.dtsi b/arch/arm64/boot/dts/qcom/sm8250.dtsi
+index 28101b7c68a4..180a2b4328ef 100644
+--- a/arch/arm64/boot/dts/qcom/sm8250.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8250.dtsi
+@@ -2152,6 +2152,8 @@ pcie0: pcie@1c00000 {
+ 			bus-range = <0x00 0xff>;
+ 			num-lanes = <1>;
  
 +			operating-points-v2 = <&pcie0_opp_table>;
 +
- 			interrupts = <GIC_SPI 307 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 308 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>,
-@@ -2758,6 +2760,74 @@ pcie0: pcie@1c00000 {
+ 			#address-cells = <3>;
+ 			#size-cells = <2>;
+ 
+@@ -2221,6 +2223,34 @@ &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>,
  
  			status = "disabled";
  
@@ -202,81 +200,41 @@ index 1fdb72fa5518..4cd5497d332c 100644
 +				/* 2.5 GT/s x1 */
 +				opp-2500000-1 {
 +					opp-hz = /bits/ 64 <2500000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
++					required-opps = <&rpmhpd_opp_low_svs>;
 +					opp-peak-kBps = <250000 1>;
-+					opp-level = <1>;
-+				};
-+
-+				/* 2.5 GT/s x2 */
-+				opp-5000000-1 {
-+					opp-hz = /bits/ 64 <5000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
-+					opp-peak-kBps = <500000 1>;
 +					opp-level = <1>;
 +				};
 +
 +				/* 5.0 GT/s x1 */
 +				opp-5000000-2 {
 +					opp-hz = /bits/ 64 <5000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
++					required-opps = <&rpmhpd_opp_low_svs>;
 +					opp-peak-kBps = <500000 1>;
-+					opp-level = <2>;
-+				};
-+
-+				/* 5.0 GT/s x2 */
-+				opp-10000000-2 {
-+					opp-hz = /bits/ 64 <10000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
-+					opp-peak-kBps = <1000000 1>;
 +					opp-level = <2>;
 +				};
 +
 +				/* 8.0 GT/s x1 */
 +				opp-8000000-3 {
 +					opp-hz = /bits/ 64 <8000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
++					required-opps = <&rpmhpd_opp_nom>;
 +					opp-peak-kBps = <984500 1>;
 +					opp-level = <3>;
-+				};
-+
-+				/* 8.0 GT/s x2 */
-+				opp-16000000-3 {
-+					opp-hz = /bits/ 64 <16000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
-+					opp-peak-kBps = <1969000 1>;
-+					opp-level = <3>;
-+				};
-+
-+				/* 16.0 GT/s x1 */
-+				opp-16000000-4 {
-+					opp-hz = /bits/ 64 <16000000>;
-+					required-opps = <&rpmhpd_opp_nom>;
-+					opp-peak-kBps = <1969000 1>;
-+					opp-level = <4>;
-+				};
-+
-+				/* 16.0 GT/s x2 */
-+				opp-32000000-4 {
-+					opp-hz = /bits/ 64 <32000000>;
-+					required-opps = <&rpmhpd_opp_nom>;
-+					opp-peak-kBps = <3938000 1>;
-+					opp-level = <4>;
 +				};
 +			};
 +
  			pcieport0: pcie@0 {
- 				compatible = "pciclass,0604";
  				device_type = "pci";
-@@ -2872,6 +2942,8 @@ pcie1: pcie@1c10000 {
- 			linux,pci-domain = <1>;
- 			num-lanes = <4>;
+ 				reg = <0x0 0x0 0x0 0x0 0x0>;
+@@ -2279,6 +2309,8 @@ pcie1: pcie@1c08000 {
+ 			bus-range = <0x00 0xff>;
+ 			num-lanes = <2>;
  
 +			operating-points-v2 = <&pcie1_opp_table>;
 +
- 			interrupts = <GIC_SPI 519 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 140 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 141 IRQ_TYPE_LEVEL_HIGH>,
-@@ -2931,6 +3003,106 @@ pcie1: pcie@1c10000 {
+ 			#address-cells = <3>;
+ 			#size-cells = <2>;
+ 
+@@ -2353,6 +2385,58 @@ &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>,
  
  			status = "disabled";
  
@@ -286,7 +244,7 @@ index 1fdb72fa5518..4cd5497d332c 100644
 +				/* 2.5 GT/s x1 */
 +				opp-2500000-1 {
 +					opp-hz = /bits/ 64 <2500000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
++					required-opps = <&rpmhpd_opp_low_svs>;
 +					opp-peak-kBps = <250000 1>;
 +					opp-level = <1>;
 +				};
@@ -294,23 +252,15 @@ index 1fdb72fa5518..4cd5497d332c 100644
 +				/* 2.5 GT/s x2 */
 +				opp-5000000-1 {
 +					opp-hz = /bits/ 64 <5000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
++					required-opps = <&rpmhpd_opp_low_svs>;
 +					opp-peak-kBps = <500000 1>;
-+					opp-level = <1>;
-+				};
-+
-+				/* 2.5 GT/s x4 */
-+				opp-10000000-1 {
-+					opp-hz = /bits/ 64 <10000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
-+					opp-peak-kBps = <1000000 1>;
 +					opp-level = <1>;
 +				};
 +
 +				/* 5.0 GT/s x1 */
 +				opp-5000000-2 {
 +					opp-hz = /bits/ 64 <5000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
++					required-opps = <&rpmhpd_opp_low_svs>;
 +					opp-peak-kBps = <500000 1>;
 +					opp-level = <2>;
 +				};
@@ -318,23 +268,15 @@ index 1fdb72fa5518..4cd5497d332c 100644
 +				/* 5.0 GT/s x2 */
 +				opp-10000000-2 {
 +					opp-hz = /bits/ 64 <10000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
++					required-opps = <&rpmhpd_opp_low_svs>;
 +					opp-peak-kBps = <1000000 1>;
-+					opp-level = <2>;
-+				};
-+
-+				/* 5.0 GT/s x4 */
-+				opp-20000000-2 {
-+					opp-hz = /bits/ 64 <20000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
-+					opp-peak-kBps = <2000000 1>;
 +					opp-level = <2>;
 +				};
 +
 +				/* 8.0 GT/s x1 */
 +				opp-8000000-3 {
 +					opp-hz = /bits/ 64 <8000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
++					required-opps = <&rpmhpd_opp_nom>;
 +					opp-peak-kBps = <984500 1>;
 +					opp-level = <3>;
 +				};
@@ -342,45 +284,81 @@ index 1fdb72fa5518..4cd5497d332c 100644
 +				/* 8.0 GT/s x2 */
 +				opp-16000000-3 {
 +					opp-hz = /bits/ 64 <16000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
-+					opp-peak-kBps = <1969000 1>;
-+					opp-level = <3>;
-+				};
-+
-+				/* 8.0 GT/s x4 */
-+				opp-32000000-3 {
-+					opp-hz = /bits/ 64 <32000000>;
-+					required-opps = <&rpmhpd_opp_svs_l1>;
-+					opp-peak-kBps = <3938000 1>;
-+					opp-level = <3>;
-+				};
-+
-+				/* 16.0 GT/s x1 */
-+				opp-16000000-4 {
-+					opp-hz = /bits/ 64 <16000000>;
 +					required-opps = <&rpmhpd_opp_nom>;
 +					opp-peak-kBps = <1969000 1>;
-+					opp-level = <4>;
-+				};
-+
-+				/* 16.0 GT/s x2 */
-+				opp-32000000-4 {
-+					opp-hz = /bits/ 64 <32000000>;
-+					required-opps = <&rpmhpd_opp_nom>;
-+					opp-peak-kBps = <3938000 1>;
-+					opp-level = <4>;
-+				};
-+
-+				/* 16.0 GT/s x4 */
-+				opp-64000000-4 {
-+					opp-hz = /bits/ 64 <64000000>;
-+					required-opps = <&rpmhpd_opp_nom>;
-+					opp-peak-kBps = <7876000 1>;
-+					opp-level = <4>;
++					opp-level = <3>;
 +				};
 +			};
 +
- 			pcie1_port0: pcie@0 {
+ 			pcie@0 {
+ 				device_type = "pci";
+ 				reg = <0x0 0x0 0x0 0x0 0x0>;
+@@ -2411,6 +2495,8 @@ pcie2: pcie@1c10000 {
+ 			bus-range = <0x00 0xff>;
+ 			num-lanes = <2>;
+ 
++			operating-points-v2 = <&pcie2_opp_table>;
++
+ 			#address-cells = <3>;
+ 			#size-cells = <2>;
+ 
+@@ -2485,6 +2571,58 @@ &mc_virt SLAVE_EBI_CH0 QCOM_ICC_TAG_ALWAYS>,
+ 
+ 			status = "disabled";
+ 
++			pcie2_opp_table: opp-table {
++				compatible = "operating-points-v2";
++
++				/* 2.5 GT/s x1 */
++				opp-2500000-1 {
++					opp-hz = /bits/ 64 <2500000>;
++					required-opps = <&rpmhpd_opp_low_svs>;
++					opp-peak-kBps = <250000 1>;
++					opp-level = <1>;
++				};
++
++				/* 2.5 GT/s x2 */
++				opp-5000000-1 {
++					opp-hz = /bits/ 64 <5000000>;
++					required-opps = <&rpmhpd_opp_low_svs>;
++					opp-peak-kBps = <500000 1>;
++					opp-level = <1>;
++				};
++
++				/* 5.0 GT/s x1 */
++				opp-5000000-2 {
++					opp-hz = /bits/ 64 <5000000>;
++					required-opps = <&rpmhpd_opp_low_svs>;
++					opp-peak-kBps = <500000 1>;
++					opp-level = <2>;
++				};
++
++				/* 5.0 GT/s x2 */
++				opp-10000000-2 {
++					opp-hz = /bits/ 64 <10000000>;
++					required-opps = <&rpmhpd_opp_low_svs>;
++					opp-peak-kBps = <1000000 1>;
++					opp-level = <2>;
++				};
++
++				/* 8.0 GT/s x1 */
++				opp-8000000-3 {
++					opp-hz = /bits/ 64 <8000000>;
++					required-opps = <&rpmhpd_opp_nom>;
++					opp-peak-kBps = <984500 1>;
++					opp-level = <3>;
++				};
++
++				/* 8.0 GT/s x2 */
++				opp-16000000-3 {
++					opp-hz = /bits/ 64 <16000000>;
++					required-opps = <&rpmhpd_opp_nom>;
++					opp-peak-kBps = <1969000 1>;
++					opp-level = <3>;
++				};
++			};
++
+ 			pcie@0 {
  				device_type = "pci";
  				reg = <0x0 0x0 0x0 0x0 0x0>;
 
