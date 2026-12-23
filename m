@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798017476;
-	b=Kk6RP9vSnKqS7Yia1wMaJwT4wLwpWb326BMt3A1TzTF8yzemhzUid846DlEOyfTLE7JF
-	 0wSxy/NKDF3SvmJBJd8YSMmP0Qmx2eC2V8l9iAxjkOGQGfOeYMnAlxlEeYucjz47CWJsZ
-	 esLJeLleqfi1HoQONcOT3pnEqbsa+wK0jywnDW4/70O3QuqxF2QSLr5oy7YdwSI69XCTL
-	 O+03jCaZMwtiBgI2Q0fdV2IWWggZtQ3HTVBp7rIrLMophXB1rs5DgFVrxGlCU3BVYIZyj
-	 m4d2xvbF9V/hDKR+EGD/3gCCOBTiBWh6JAvlqRbG8oF/FzXkFe9CGXrfn6izd6Gr4+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798017476;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kC4JC6P5J07l88p9z1i7hF1nRbJz5AQVOwd/BwU5u/4=;
-	b=NU2S4qSS+2jy5DxYRTBB3WQJFdWbttFk6cWVuMgbU5GNHVkkq/CEJOG94XTz2aimmyab
-	 yH8RYBGL/16x43cwHrlmazF1CUEV64It6F2JlNL9gN5NjfunoCNOM/VwBIk/A8k9IcHxS
-	 VKg5Ihju4oE1zUIe26ICzY6/sfodX22+3OPqqQ5Pjk1xy1BL3goNyZixRmqrn2DKe45JC
-	 RYMozifMvCgn1EmHBJGwfswAQ9O8UCiFmPIDIQwfwluwefVfchKWKBT4j8IDpCl7yMP0T
-	 MdqfcG9xvWBZOc3o+abbBw1t9WF7LAITg9O1FRmgzWCtecFDB3mOcaRFrwn9jujAHew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UEsM1/a8";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8452606A31A;
-	Wed, 23 Dec 2026 09:17:56 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEsM1/a8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798017476;
-	b=XwL9w1obCTubEaLfxKGGZyK6+PZtntVLDR+oJlaKPatRBjO9NiszSWKG9jw92XLVYikT
-	 KScjFTkmXKJ7PD6vm/HiV7aSv8qOdXXsAEL1F/QDVo7qm2XoQyfBx0jRuNkm0jWgZoVfv
-	 R9Lql86flDKm+dPIDGwTVmrVne00+8qubKTaJZwLyBKtwzpj9vVzZ37SSIpZZQtWdQRjO
-	 9qO2s/gqLKAWJ0Zt2+fpFhrJhdiYOuCj4Zk1zdeouBEW22vfKVr5JdvNalNseSWRxyh/g
-	 KranKWjosD8A303uIP/bB4D1sY9TFSJ38++irRAj2pp6PIrfNHsjaQP1HMBAe+oiA2Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798017476;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kC4JC6P5J07l88p9z1i7hF1nRbJz5AQVOwd/BwU5u/4=;
-	b=xG2HawtsK6NC1F6tY9xvem6Zv1xaC5MVAIRTWugXnFQTxnwtkP+SIDMgb12AFA5uBPxw
-	 QJ8deF3v/zQvoUrpX57oz+u/tJI3CjPLuNYFxR0wBJ+A+zY/LOIey+UINpg1OEawFD7Hl
-	 r2EMHFfBzJ4umlrA6xRiv+hgHvarN7a7eMylviKAu3YVsbp8444AUe5PHATp9+PL6vl3f
-	 XHPFG3DFlhmot1oAQSW8fuM41w4KGryMNoJ5DV511iY1OBCKDzbULt0DHYCV7Hi44iiFW
-	 XpklZoPWbw9Y1RgnGaH9G6qkXB+xJPFadbGhZqo47mvLk0FEPHmBbrfZNsEgQ/I+iWA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798017872;
+	b=OwrGoNxuwcXGskZRGBZ9mMSAsSoztHV6eJ6Ustn82vuWpcBZgs6M47FQq16XwKiaC7f/
+	 EpNaBegvImBM/NVGH40RYqiJneyWClYI0BOetrH77HrLAWJ/w/zUP2s4Aj0To45quYXxw
+	 EV7rcfey3oudkNimt0kgjVvC3gP+Yoa8zwuVDbNteyPhBB5oY4DUyp0NZmsv3emjwrlbt
+	 jejmqQXAR24Q7WjG6df4rIHyuAdsorn7PpeKajviXo5LOxk6/O8SMnjmNbX4kLSmm9a10
+	 UKVpV6cwahYO+V+w9od01zu+Iz5ayIrRwV719pJFOJNG2+KgS+S1JK8Q1+I8uaQ6TTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=05WeM7pjXtSjCNuPCq+0IO6m9IJ7OkeL/m/Dce8oUc8=;
+	b=v7CzsjfTYyhLS7BC4MOVWA44abMNDVF3yqVLYPYg8kqTKJxULZRi55KR5G3pjYybXt8P
+	 0qMRf5PmmFR//IuDvq9ABlpK8r5eirusioH+MyR6br2XGEPtIrD7WdqUHr7q090B+Rs9k
+	 dFTyIjvPwkjevzKYC59qxuiHSbY+vBboC1R2Iw9rYkbk3BlxB/CS37ti3pBCsDsZo0xvv
+	 ubfEJQnGQ4siB6LdhJne7bEox1Q46PPUSN/mri+N3KGyET78WEP7nnrqYb+n3wr0gKcQQ
+	 qrNXWMqfEChB9lhnCKAIx5/n4Iebrq3Fr49atqiga7ishDsEeKsmeF7+dhYUf4vr7Wg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="T+/wBoFc";
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F3B211F000D9;
-	Wed, 23 Dec 2026 09:17:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798017476;
-	bh=kC4JC6P5J07l88p9z1i7hF1nRbJz5AQVOwd/BwU5u/4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UEsM1/a809InAWp7zyIEhAE9sJxmzfK5uwO1qEg3txWYeRn897LLMmGsyIuqtlsEg
-	 0vOfUZ1j/deJzMwXovSzqXv/7seNTDUzrGdcjkkwkKiB+hjEO2EobyhNbC2Ld9Emfh
-	 gj2WTadt+bU21fb42gvQUn2+61XQ7+s5IMQLfiiy912ZavksDWf1rWYOEEP4eSGmyH
-	 F6gheUXFWTeTHr5Mb8xPRc2+jfvrxiQu9DiYaIICwTFzf6D3z5S4FftmP0v7yHbIl8
-	 ++wJLf29cnAuF+cGcCPNVrBrLFfzH3xgHfmyt5B1SweCWHlUugRVyPKytlf70V4X61
-	 0U6u++YfVxK9A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8376F56EEA;
-	Wed, 23 Dec 2026 09:17:55 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+alexandre.rapaille.org@kernel.org>
-Date: Wed, 23 Dec 2026 10:17:56 +0100
-Subject: [PATCH] media: iris: don't restart Gen1 decoding when the sequence
- is unchanged
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D10606A31A
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D10606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T+/wBoFc
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so1039410f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 01:24:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798017871; x=1798622671; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=05WeM7pjXtSjCNuPCq+0IO6m9IJ7OkeL/m/Dce8oUc8=;
+        b=T+/wBoFcOIsGM6k2x+2pX6gXM/nVlwwtmGBAW2/oLWXu8eDRAXGgLo108QG56k3n2D
+         KYrW+cfr0PTkBbxPg9s9zv2WU7SGaTkx/4YiUV4yIf65QkJUK28zpMGo7PCB5pPw1Vr8
+         yY3p7+X6aFiEZAEdiQfX2u/1v7PAfU2sVjhr1GeoeJhHpDcvhtgra0ei/v0bOUAIPl9o
+         nPotstfQ4EYrCmAVArJ9MrbdvPD7PhuT3LcKI2R618oU7w1TAHL/M3x/1IDNGjRCdB4Y
+         qX/GK2AytUJHiXGKZoGOJ2fG3Q0opnKvkdGmimpAEQuJluLZu/tfaipcFTsAYSHCw+K9
+         Yigw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798017871; x=1798622671;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=05WeM7pjXtSjCNuPCq+0IO6m9IJ7OkeL/m/Dce8oUc8=;
+        b=M0GJY1E3IH1pY4STKn9unHdwetLVk7nNz+slpUBNjd9nPKGPKBDogVQDW8T3Xk2yaJ
+         zfJU8TyvK+Hgu1ipd/ljZjwrrK75C2CDjK0Xbuebn64rxLdvHbUrexI5ElkCAe5vIlRy
+         envWcKKDmZ/jrGq8PW+WpLO/MgLkn2RTJIL+DqdqZIQj1Z7x3qXGWBxBfA80/qzTyYqk
+         rOHcHes9ux/5MAgDNK0vJTJ2l9fMoBz+YA5V/62j7s/D6Rw5X5foyEWLDrgbvrnM08Ni
+         +NyyLC/tRnaHKZ2RggaNNRwKJ+zFqVn+WYkLsEmYSSap5DfsHnFRROOu1iaBLPfcCUPt
+         3GAg==
+X-Gm-Message-State: AB4q+uEjNh1hG5C00hO01XhtdY0bH8wli14bTrdzt4jy1l7GtQbob3DB
+	goSrO4BVA9g+8IoGeKBkZj8qVt1VdJeO3ug4FdJ7YJdAcPfG7L3h4BvkXxj74ZKo2l4=
+X-Gm-Gg: AZFdTZecbpAhW33TDPtoWSkeC1xPlOFqQ1BVrzAFFeIIGap3nePOv7P9PDIXVT76pfV
+	q6/jvXMikLiASrPTQ/v4MPNMLiM/5/FhHmSBK3GgrFaTVedvoQpLm4Hcv5sc5zozRDoPcFqHnF8
+	zTHnogj1KoRfMm3otPAf6MKskRoXO7GVfYMa+oonYXC8pFTmVtl1I5/h5rOJG/zsRhBzFQnym1o
+	ajnitb/94nt68u7MIvj+a/mp/jMeeLxnnxBKn5vBffkbJwfo/9eYogjbjL468SXOQPmgV8XMEUi
+	rQak+EXVCCSeTkRlbYvETa4wUCsw2/1btxqbZbEGTUBetgrpihpEPI7yucPzhCKxOm/BMXZkD9a
+	BJ0fronBXFUgp5UW2m8C6oCrnotUPleC+ijfcDlO4xj+8+iMzC64wAl8Mc6fmcQhQN6k9UoiyrV
+	7XI355FsZdkP7oQaVETXbShpdM6JmtYHxhx3rn9vRNN5gsccVKWMJQiO+YyPLCC/ctDunPnAKWn
+	qPDn+qqcIf5LGeY4rJH5sazbirPAAIiVgVGTgtgP4c8hi2DEjW2qd2jznseDj2Z6iC89y/qMV9g
+	coE0akiu4QLVccmq0D1YkqGSTI9C/woZY2Nb2ZA40VP3S8v+qV5YOw/xqHhSVRvtM7kIywLGWMo
+	fspH5ur2MP+Y=
+X-Received: by 2002:a05:6000:4905:b0:4ef:fa23:1529 with SMTP id ffacd0b85a97d-4effe8bf817mr9436056f8f.20.1798017870532;
+        Wed, 23 Dec 2026 01:24:30 -0800 (PST)
+Received: from arrakeen1.home ([2a01:e0e:1001:b7b9:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm14000558f8f.34.2026.12.23.01.24.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 01:24:30 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Date: Wed, 23 Dec 2026 10:24:15 +0100
+Subject: [PATCH] arm64: dts: qcom: sm8550: extend the AOP merged region
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,140 +92,96 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
-X-B4-Tracking: v=1; b=H4sIAMORK2sC/yWNwQ6CMBBEf4Xs2U3sIpj4K8ZDW1ZcD4t0qTEh/
- LstHN9k5s0KxknY4NaskPgrJpMWcKcG4svryChDYaAz9Y6oRUliOLI6NJ4x69Ea0HO8dhQvXds
- TlPUn8VN+u/n+ONhyeHNcqq42gjfGkHxR1CjrNOOelR8H2/YH2KFg6ZwAAAA=
-X-Change-ID: 20261223-iris-gen1-seq-unchanged-aec752c45362
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Stefan Schmidt <stefan.schmidt@linaro.org>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
- Alexandre Rapaille <alexandre@rapaille.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798017476; l=4754;
- i=alexandre@rapaille.org; s=20261217; h=from:subject:message-id;
- bh=VwfSXW8xqB6j3VZnRYq36EjK/MCr2tjh6An/72oFZOM=;
- b=sG0ofT1plm9/ty5kbtaqgo8C28YrKCHVlJmxNePahzs725pypuXulvGMwmD3kVdSgs5GXHVki
- YuAlB0zYY/lB0ZNy0djD5OeuyfKQWMXW0EzqeKlcZoXhJWqsHSLrVme
-X-Developer-Key: i=alexandre@rapaille.org; a=ed25519;
- pk=SaLC/j5p+yNXMkrUy/JE8hQ/gRhbC7dbu+v3DWxafn8=
-X-Endpoint-Received: by B4 Relay for alexandre@rapaille.org/20261217 with
- auth_id=1906
-X-Original-From: Alexandre Rapaille <alexandre@rapaille.org>
-Reply-To: alexandre@rapaille.org
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261223-topic-sm8550-upstream-aop-merged-region-16k-v1-1-fbedf360fa36@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAD6TK2sC/yXNQQ7CIBBA0as0s3aSAqGoVzEukE5xNLSEocak6
+ d1FXb7N/xsIFSaBc7dBoRcLL3ODOnQQ7n6OhDw2g+71oLQ2WJfMASUdre1xzVIL+YR+yZioRBq
+ xUGwNVMMTjdEnNzkyNjhoxVxo4vfvdrn+LevtQaF+F7DvH8Vnl8aPAAAA
+X-Change-ID: 20261223-topic-sm8550-upstream-aop-merged-region-16k-33297f7e35c7
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Sai Prakash Ranjan <quic_saipraka@quicinc.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Neil Armstrong <neil.armstrong@linaro.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2671;
+ i=neil.armstrong@linaro.org; h=from:subject:message-id;
+ bh=1GQDjaFOG5IzOtiYaSRr2zlIdNYUe6UxGiEF1cFfOas=;
+ b=owEBbQKS/ZANAwAKAXfc29rIyEnRAcsmYgBrK5NE5+LuYdbsawECGDQsE5931IUW8iVuhGMgl7gc
+ CuIPEa2JAjMEAAEKAB0WIQQ9U8YmyFYF/h30LIt33NvayMhJ0QUCayuTRAAKCRB33NvayMhJ0e8QEA
+ Cj9hw6RjSoAh3ZTa95DEG49tgA+ov8KKp95jd4YV3alSbBLZg8SktOwFPmaZJevN7Q4uFrpxQ1U254
+ /ezlPkmT8ga+E77Ihxe5ESKyXO9mstHu5P1LRK6zlF+i2E+ZMhpvATX3cQqDvdNGueEPi2ZxhKUlXl
+ Rz72L/j3S6qA6hH8vDr98eVbaBytFDGDlWyyq4C/KC8cpufpWg9d4uLXXHoCNXnThLIM6tIS1+nlUY
+ dbhNG4ZXdgfkAlqYSpB1dhdzlGI29LCaQp8RmdDxseeH73aLYbVBxI0Wjfe/f0ZeBMfXoiqPMPkUkT
+ T02LBnicPPBdjf4GoyuNKvAZpZeHuTljecKjo01p7DDltsuW6lhOofFHeh9F5XnF521+mPMaRfjWo9
+ Zgw+wH1o2/WAWwWH0in2aIsSgNT/C0OmP62EtxAhnrzYrguJMo0C/G9Yfyfu0WZrFCO2JGjwzs0kXC
+ yv3aZgE+PyuO4hEJR4ileyWs5nVIeOcV5SJuwLPgcJ2G4hcetn124a1EYxdA9OZ6sqE8xaMdrPImHC
+ s8X77d0zYQHwzkWuitG8yDBi6PwAZP/DfqOzEMCw17C6KDrgOimObL1YP/QFBI1t8bBS+VBHpIxJv1
+ X5m08nrujLfEHxvhrqfwsfzWEQZ6iY4riF/KET0vytqFh8F/y7127WTWojQw==
+X-Developer-Key: i=neil.armstrong@linaro.org; a=openpgp;
+ fpr=89EC3D058446217450F22848169AB7B1A4CFF8AE
 
-From: Alexandre Rapaille <alexandre@rapaille.org>
+The aop-config-merged-region is 0x74000 bytes long, so it ends at
+0x81cf4000 and the range 0x81cf4000..0x81cfffff before smem is described
+as ordinary RAM.
 
-When the firmware reports a new sequence, the driver always restarts
-capture, even when nothing has changed. On Agatti with Gen1 firmware,
-for VP9 at some sizes, this makes the firmware report it again on the
-next frame. A 1280x720 video decodes 3 frames, then the firmware
-crashes.
+On the SM8550 HDK (UEFI BOOT.MXF.2.1.1-00309-KAILUA-1) the first 16 KiB
+page at 0x81cf4000 is protected: any write to it triggers a silent reset
+of the board, with no oops and no significant entry in the TZ log.
+Booting with init_on_free=1 resets a 4 KiB page kernel as well, so the
+problem is independent of the page size.
 
-Compare the new size, colors, etc. with the current setup. If nothing
-changed and the buffers are sufficient, just tell the firmware to
-continue, as Qualcomm's downstream driver does.
+It is only hit when the page happens to be handed out, which depends on
+the page allocator layout.  With CONFIG_ARM64_16K_PAGES since v6.16,
+change [1] shrank the pageblock from 32 MiB to 16 MiB.
+The pageblock holding 0x81cf4000 now starts at 0x81000000, which is in a
+memory hole, so its migratetype is never initialised and stays
+MIGRATE_UNMOVABLE. The page is freed as an order 0 unmovable page, and the
+first GFP_KERNEL | GFP_DMA order 0 allocation takes it: qcom_tzmem growing
+its pool for rmtfs_mem, at ~6 s into boot.
+The page is then written and the board resets.
 
-Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
-Fixes: e53f8feb2e40 ("media: iris: implement support for the Agatti platform")
-Cc: stable@vger.kernel.org # 7.4
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Alexandre Rapaille <alexandre@rapaille.org>
+With 4 KiB pages the page is in a MIGRATE_MOVABLE pageblock and is merged
+into order 2/3 blocks, with 16 KiB pages and a 32 MiB pageblock it is
+MIGRATE_MOVABLE, and with 64 KiB pages the 48 KiB gap is smaller than a
+page and is never freed, so none of these configurations allocate it.
+
+Extend the region to 0x78000 so it covers the whole page. Reserving only
+0x81cf4000..0x81cf7fff was tested to be sufficient and 0x78000 is the
+smallest size that does so.
+
+Note sm8650 covers this gap with the same size, so it feels fine to align.
+
+[1] commit e13e7922d034 ("mm: add CONFIG_PAGE_BLOCK_ORDER to select page block order")
+
+Assisted-by: LLM
+Fixes: ffc50b2d3828 ("arm64: dts: qcom: Add base SM8550 dtsi")
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
-Tested on the Arduino UNO Q with VP9, H.264 and HEVC, comparing every
-frame with a software decode. I have no other Gen1 platform to test on.
+ arch/arm64/boot/dts/qcom/sm8550.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Based on next-20261221. Also tested on top of Dmitry's decoder fixes v2,
-which needs a small context fixup. That series stops the crash, but
-1280x720 VP9 still restarts on every frame without this patch:
-https://lore.kernel.org/r/20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com
-
-Neil's patch does something similar for Gen2, after a seek only:
-https://lore.kernel.org/r/20261125-topic-iris-decoder-drc-fixes-v1-9-58b9f6b3fe86@linaro.org
----
- .../platform/qcom/iris/iris_hfi_gen1_response.c    | 45 ++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
-
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-index ffa98139f0eb..91c676df01ce 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-@@ -172,9 +172,38 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
- 	}
- }
+diff --git a/arch/arm64/boot/dts/qcom/sm8550.dtsi b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+index 03f6d40edea7..309fb161d844 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8550.dtsi
+@@ -876,7 +876,7 @@ aop_cmd_db_mem: aop-cmd-db-region@81c60000 {
  
-+static bool iris_hfi_gen1_seq_unchanged(struct iris_inst *inst,
-+					const struct v4l2_pix_format_mplane *old_ip,
-+					const struct v4l2_pix_format_mplane *old_op,
-+					const struct iris_hfi_rect_desc *old_crop,
-+					u32 old_fw_min_count)
-+{
-+	const struct v4l2_pix_format_mplane *ip = &inst->fmt_src->fmt.pix_mp;
-+	const struct v4l2_pix_format_mplane *op = &inst->fmt_dst->fmt.pix_mp;
-+	struct vb2_queue *dst_q = v4l2_m2m_get_dst_vq(inst->m2m_ctx);
-+
-+	return ip->width == old_ip->width && ip->height == old_ip->height &&
-+		op->width == old_op->width && op->height == old_op->height &&
-+		op->plane_fmt[0].bytesperline == old_op->plane_fmt[0].bytesperline &&
-+		op->plane_fmt[0].sizeimage == old_op->plane_fmt[0].sizeimage &&
-+		op->colorspace == old_op->colorspace &&
-+		op->xfer_func == old_op->xfer_func &&
-+		op->ycbcr_enc == old_op->ycbcr_enc &&
-+		op->quantization == old_op->quantization &&
-+		inst->crop.left == old_crop->left && inst->crop.top == old_crop->top &&
-+		inst->crop.width == old_crop->width && inst->crop.height == old_crop->height &&
-+		inst->fw_min_count == old_fw_min_count &&
-+		vb2_get_num_buffers(dst_q) >= inst->buffers[BUF_OUTPUT].min_count;
-+}
-+
- static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
- 					    struct hfi_msg_event_notify_pkt *pkt)
- {
-+	struct v4l2_pix_format_mplane old_ip = inst->fmt_src->fmt.pix_mp;
-+	struct v4l2_pix_format_mplane old_op = inst->fmt_dst->fmt.pix_mp;
-+	struct iris_hfi_rect_desc old_crop = inst->crop;
-+	u32 old_fw_min_count = inst->fw_min_count;
-+	enum iris_inst_sub_state old_sub_state = inst->sub_state;
- 	struct hfi_session_flush_pkt flush_pkt;
- 	u32 num_properties_changed;
- 	int ret;
-@@ -200,6 +229,22 @@ static void iris_hfi_gen1_event_seq_changed(struct iris_inst *inst,
+ 		/* merged aop_config, tme_crash_dump, tme_log, uefi_log */
+ 		aop_config_merged_mem: aop-config-merged-region@81c80000 {
+-			reg = <0 0x81c80000 0 0x74000>;
++			reg = <0 0x81c80000 0 0x78000>;
+ 			no-map;
+ 		};
  
- 	iris_hfi_gen1_read_changed_params(inst, pkt);
- 
-+	/* On Agatti, restarting capture here makes the next VP9 frame raise this event again */
-+	if (pkt->event_data1 == HFI_EVENT_DATA_SEQUENCE_CHANGED_SUFFICIENT_BUF_RESOURCES &&
-+	    inst->state == IRIS_INST_STREAMING &&
-+	    iris_hfi_gen1_seq_unchanged(inst, &old_ip, &old_op, &old_crop,
-+					old_fw_min_count)) {
-+		ret = inst->hfi_session_ops->session_resume_drc(inst,
-+								V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
-+		if (ret) {
-+			iris_vb2_queue_error(inst);
-+			iris_inst_change_state(inst, IRIS_INST_ERROR);
-+			return;
-+		}
-+		iris_inst_change_sub_state(inst, inst->sub_state & ~old_sub_state, 0);
-+		return;
-+	}
-+
- 	if (inst->state != IRIS_INST_ERROR && !(inst->sub_state & IRIS_INST_SUB_FIRST_IPSC)) {
- 
- 		flush_pkt.shdr.hdr.size = sizeof(struct hfi_session_flush_pkt);
 
 ---
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261223-iris-gen1-seq-unchanged-aec752c45362
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261223-topic-sm8550-upstream-aop-merged-region-16k-33297f7e35c7
 
 Best regards,
 --  
-Alexandre Rapaille <alexandre@rapaille.org>
-
+Neil Armstrong <neil.armstrong@linaro.org>
 
