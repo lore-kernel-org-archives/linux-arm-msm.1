@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016863;
-	b=dG9hsyiGDeBwDWw6vXQoueCifiY1E7aHbU8QWTQfoKhY5Ts0xe9jiNFpK/GKTAVIyDgi
-	 5sTmurM/2lAq5x2Alwz6F+aALadSlnFnzkTVT4i4vQyEd1sqMxWD+4kvn480UaNzEnDaa
-	 HDlNQn9X5ATAAaNwDrMMJorvRwZKu+/fzXN/+ofND0jWCDUxAFo7nIxgwUN9JlEuzaZRA
-	 FC0RufBUnSyKMn00TgWWLiKzGEbIjfspymRWL+pMAV9V/FHHDDZlmCOjHpLTrwQ1jDvsl
-	 nq37U6XX2l+pqHaqbRR68G81Jq277mJTWfJlz/S/daf4TAym4k9U89zf2lj76z101Dg==
+	t=1798017087;
+	b=iz5XsvHTRdlcpI4He3On1c/j+hpvR0L6u2jH5iYleZ3hwkrrRNtS+N+pBsBAU8uDgU1h
+	 pFvBnps89tIkRzTUA0oDgBWdr7W11hnz6Gp/ZgzB1iBq8j/Mp22J42P4nHtPpBMGyvuyC
+	 738k/zSTlNIjxBc82teKzPq7NvfnnYemtEnef7K5BrDNem/Owg6wD17rApHaNEzwV9qnM
+	 /fvqPuQI8X7oDNDuVgrMVm8UV8hqpnZAfIBqJpO1xSoJPO4bDihljqYZHyv+eyBv29qjL
+	 +XxH+dKS5pzObZDyAJl639zSDj7Fe4/TjllaFWqVF3HG4y/FpQ8T5VfkFyNzzKsbnFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798017087;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ccK5j6YTlm6xejuFev9wL4qwoKa27kXDVkxhCWALMsY=;
-	b=dZfJn/IOnWevJegtoTNYbxgsbQqtAZ6rSPtEICvrBLtAXhlbZMbTCUI2ZTZSMMQv276M
-	 zVPMoGw09/iLYO3EqOpgX13UbDuAYh/NSih6tQKG+3Cqb34bCvN/jyJSuTLqjVkxbziNo
-	 cEv830h9DmllptZmW87wa9c9MUmcWMo6+mhaWkuzsAzDy7SR7rbTJZ5PpCqBxIkWTiC/D
-	 JMzGv7sVR2vz5WeeOVbQldYaXa9LJSMifofsbV+Hw5Bkxo5OVNP+mWNFzhtWQqcTfFcgx
-	 ZIPjC+vKRpFY6GrOUev+1S+NOnSpVzDd4dX1Zk8K03Ui46Z3UFUOw0NZXyCteEumwWw==
+	bh=k8wtqrujSj6lLbeAHEBJJDZjvdCILuNPLWNZA6Z4heI=;
+	b=ci9lZSMuy/+6aLLOZ/YoPXpWJFkrAUtCz4HX0+0fuusbztVR8yyQE7oUbF7iw4K7nCho
+	 mjM3NqaB+N/PqNY3TfLvGMsvNWsxHCXpMpzWgu/wPfAXjRdZvnR68H2b7+u8gM0akW8Yw
+	 PyoSIxfq7LFuNanV3N1dd2jq7k7pFvLT7fCevwF+58WH65IO2v23bR3vaBVfNrp3Jluj1
+	 EjcX+Rm1yOSDzIfCcBHD91ZE/dJYFIVUvV8cqii9fzhpIt0QKFh8ycFOBbIrnXrtuKpEg
+	 /XgzO5GIYi5rimoY1Teq27+aKtwJXQ0AZwGj/+tDFLyY9c0ktopKagx8oO7jbMfuwBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0X5vUvi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+XTMdHj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8121606A31A;
-	Wed, 23 Dec 2026 09:07:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21074606A333;
+	Wed, 23 Dec 2026 09:11:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0X5vUvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4780A1F000D9;
-	Wed, 23 Dec 2026 09:07:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+XTMdHj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77F041F000D9;
+	Wed, 23 Dec 2026 09:11:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798016862;
-	bh=ccK5j6YTlm6xejuFev9wL4qwoKa27kXDVkxhCWALMsY=;
+	s=k20260515; t=1798017086;
+	bh=k8wtqrujSj6lLbeAHEBJJDZjvdCILuNPLWNZA6Z4heI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H0X5vUvi/iP8MW7UCyXwr53yRZoHqGZfAHoB8LcocXNPyg6wVVsaEFax8hFkIM+4u
-	 elEKienpk3ogsQ4C/Anr7QgnQSu3KfNhT8T54MV96dEwkYhamBGn2gzmFVfH9GjQhY
-	 paxaAWxPyHacrCBShhJSTuVTkF0s0eSmJJLZrx2ReyvUO92CHKRa/NQYz5NTn2QdLZ
-	 eeRovgZpugpBFx+bU1nKiJqIXGWm0hvJynf7K9m2TX2XLMOM/1m3aGk4GFuq5fxkzK
-	 A1IC5duVx4Nxm8YA6/CWltVCiRIxj1/Pu+d2xHMavtFB2O/WE1ghebazolFJgJJ9KV
-	 FIJXKTifHR/bQ==
-Message-ID: <sashiko-outbox-285846@kernel.org>
+	b=S+XTMdHj30z1ChDY2ucNDEdOUgq3te6G5VPj6qYAHwlleSI8f5oG5XeMUA2ZHVf1i
+	 0u9nDPKJnXAY9YFek4C7qkSQkSF+MGhjQjkPjD/53k45ulMGbm1OjoA2KOfPGyNtcp
+	 xkDKPBfDKQ3eKTnmDSbBMVf9ca4q5BRKXebakgGNoMKK/a3c5VMOFt0qE/nqpFHKf5
+	 NfWTiHRccElOYBdhbjGc+y7r8p1F2Nm6TT5DOGyibUiESvhh7ECxHu6E63XOWFKp/F
+	 y7a3KQmvZak+vsocyxFtOJ+c5Bdtk351BayX9mGv6bTq4fWEj9g57LicL6eK7ohlzY
+	 8g2bFd+4SnLmA==
+Message-ID: <sashiko-outbox-285851@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/9] dt-bindings: sram: qcom,imem: Add dump-table-sram
- subnode
+Subject: Re: [PATCH 9/9] arm64: dts: qcom: glymur: Add dump-table node to
+ SRAM
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yushan Li" <yushan.li@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261223-memory_dump-v1-1-d2c00c463ee4@oss.qualcomm.com>
+In-Reply-To: <20261223-memory_dump-v1-9-d2c00c463ee4@oss.qualcomm.com>
 References: <20261223-memory_dump-v1-0-d2c00c463ee4@oss.qualcomm.com>
- <20261223-memory_dump-v1-1-d2c00c463ee4@oss.qualcomm.com>
+ <20261223-memory_dump-v1-9-d2c00c463ee4@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,92 +61,52 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 09:07:41 +0000
+Date: Wed, 23 Dec 2026 09:11:26 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dt-bindings: qcom,dump-table: second reg entry unreserved by
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: second reg of dump-table-sram unreserved by
   mmio-sram
-- [Low] dt-bindings: qcom,dump-table: codename compatibles and
-  mismatched examples
 --
 
-commit 96ed07319102e99f611c01c007a10a215e6acb25
+commit 53fa03bfb6d0c180ccdc00d8df79f9cfb14e05bd
 Author: Yushan Li <yushan.li@oss.qualcomm.com>
 
-dt-bindings: sram: qcom,imem: Add dump-table-sram subnode
+arm64: dts: qcom: glymur: Add dump-table node to SRAM
 
-This patch adds the qcom,dump-table binding describing the two IMEM
-locations used to publish the dump table base address and total size to
-firmware, and allows it as a dump-table-sram subnode of qcom,imem.
+This commit adds a dump-table-sram child node with two reg entries under
+sram@14680000 in glymur.dtsi for the firmware dump table base address and
+total size words.
 
-> diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.y=
-aml b/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml
-> new file mode 100644
-> index 0000000000000..78d8a4ceffd07
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,dump-table.yaml
-> @@ -0,0 +1,66 @@
-
-[ ... ]
-
-> +properties:
-> +  compatible:
-> +    oneOf:
-> +      - items:
-> +          - enum:
-> +              - qcom,eliza-dump-table
-> +              - qcom,hamoa-dump-table
-> +              - qcom,kaanapali-dump-table
-> +              - qcom,kodiak-dump-table
-> +              - qcom,lemans-dump-table
-> +              - qcom,monaco-dump-table
-> +              - qcom,shikra-dump-table
-> +              - qcom,sm8750-dump-table
-> +              - qcom,talos-dump-table
-> +          - const: qcom,dump-table-48
-> +      - items:
-> +          - enum:
-> +              - qcom,glymur-dump-table
-> +              - qcom,nord-dump-table
-> +          - const: qcom,dump-table-56
-
-[Severity: Low]
-Should hamoa, kodiak, lemans, monaco, and talos use their established
-part-number prefixes (x1e80100, sc7280, sa8775p, qcs8300, qcs615) instead
-of internal codenames?  Those five SoCs use part-number prefixes across
-the DT bindings, including their parent IMEM nodes in qcom,imem.yaml.
-
-Both examples also pair mismatched parent and child compatibles: the
-example below nests qcom,lemans-dump-table under qcom,sa8775p-imem, and
-the example in qcom,imem.yaml nests qcom,lemans-dump-table under
-qcom,sdm845-imem.
-
-> +
-> +  reg:
-> +    items:
-> +      - description: IMEM location used to publish the dump table base a=
-ddress.
-> +      - description: IMEM location used to publish the total dump table =
-size.
+> diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/q=
+com/glymur.dtsi
+> index 2e347c7e8f432..d9efec42fa803 100644
+> --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
+> @@ -8233,6 +8233,13 @@ sram@14680000 {
+>  			#address-cells =3D <1>;
+>  			#size-cells =3D <1>;
+> =20
+> +			dump-table-sram@10 {
+> +				compatible =3D "qcom,glymur-dump-table",
+> +					     "qcom,dump-table-56";
+> +				reg =3D <0x10 0x8>,
+> +				      <0x734 0x8>;
+> +			};
 
 [Severity: Medium]
-Does mmio-sram reserve the second reg entry on SoCs whose IMEM binds to
-mmio-sram (eliza, glymur, kaanapali, and shikra)?
+Does mmio-sram leave the second reg range (<0x734 0x8>) unreserved?
 
-In drivers/misc/sram.c, sram_reserve_regions() allocates one reserve block
-per child node and only calls of_address_to_resource(child, 0, &child_res).
-All remaining gaps are then added to sram->pool via gen_pool_add_virt().
+sram@14680000 binds to drivers/misc/sram.c, where sram_reserve_regions()
+allocates one block per child and only calls of_address_to_resource() for
+index 0.  The second range skips bounds and overlap checks and is added to
+sram->pool as free allocatable SRAM.
 
-This leaves the second reg word (the dump table total size) unreserved in
-the allocatable SRAM pool and excluded from overlap checks, so a pool
-consumer allocating that range would overwrite it and break post-crash
-dump discovery.
-
-Either sram_reserve_regions() needs to reserve all reg entries of each
-child node, or the binding needs to represent the two regions in a form
-mmio-sram reserves.
+Any gen_pool consumer allocating from sram@14680000 could overwrite the
+dump table size word written by qcom_dump_imem_set(), breaking post-crash
+dump collection.  Should sram_reserve_regions() be updated to reserve all
+reg entries of each child node?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-memory_dum=
-p-v1-0-d2c00c463ee4@oss.qualcomm.com?part=3D1
+p-v1-0-d2c00c463ee4@oss.qualcomm.com?part=3D9
