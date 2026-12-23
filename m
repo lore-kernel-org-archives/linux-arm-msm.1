@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048945;
-	b=le16/mlx6MmaydxHytpweViu7VURJGiaiZOJjlxOI0kWW6IHfWD4osX/h7lKRloZNuL/
-	 sU94kaLZQBgyQ8fRw3Q2XOgLnAYr1eOf1uYWeotefSMm9EellU1MRpSA8ldn4YilNrNAy
-	 foAuo0+VSkGyRnX2TTofA4Shk+iDE+NFV9Xk3t8QaOI+/UFwbPktJfX8f6F674C/1m7or
-	 7dFnizRzX8vrThv4c57TEsWQUQ0QIIhvFYlBaTixfl6zPQr18DXPE0CiF6V9igXhokReM
-	 k3Hrf5U3oyFaWJzJbFc+UZfsqUkrx6uEuKbUEE/PzYZtkNgoT65QQ8LFaMDUDV151TA==
+	t=1798049214;
+	b=hKYGMFisSsfhc2Xhpmmm/BE86g7SCYv//7CwP1J3D8a4cjqMDto7PB6E4cjPjDJWserZ
+	 V94ZksP2CePVfUFISBcpZZy+sfJz7pVceJy5pRoLUnKLaNfIV9CUM7cuSeyJfVLR+kkn4
+	 Io4Shbbg3+H6JJi3Z9Jr3brAjhHhFw98FdhcCDA88+M9h5nXw75y303wovzuc2Xg+S9K9
+	 QyzjQIuw+7L8anlAOzo3MSW7ryhg+ILIjmxoI/vZd1ICIiwyqi+U7UathDaDW+sKnYVS4
+	 wivYvBqPV49JKdc5m9iZm8zNoJpEfDkjqVl5QiLPkRX+hBuFjJUlJXlSTnLEEvSa5sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048945;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
-	bh=GFihHSnDdQH1BwdErvYL3Ma/DvkNs9kXWthp1sPXi74=;
-	b=NIBogVfnQAfqEst9fOruYDsVu9bAGNnlL7qhxx98PHinTuF2hFm5lSqyTLVyp7CDaFG9
-	 5ptRr4Q9ADZQ/7tx4pLpBZMVrtO5NzBjKKr8DyZB9WTrsmm1X+TCC0ivLVZB+InZh+TnB
-	 vOOX7Cx/yPXfpD3GOK+iCF0NPj4PTSmVCyR7M6bUhqrj0qO74f8leJU4oNG4Kot2sA2+Y
-	 tQTzzLfU8CWtxcukHkmZsAJOUwiJoDqtNpriGDTvgkoa881iydCvuiVaA8jMUhpDJhYCf
-	 AWdN4meicwIek9SjZY6Bgtt7Gl9A+SfxalekjqjNIOdE7tD6YRe1Ap9RHTzHPdOQhTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798049214;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LG+bkKqoclHTc3PfDawJJlCltT4PYbEP2nhUlttwc8g=;
+	b=0GklSyPVletUKG6quVPB1mEe092+ANBfYSNckIiWfvi6ww4hmB+Dhc/GIWFUEcpsCY+J
+	 n+l+xQ+sudwQrjDKAr43dLsoZ3S7X+WFGtdJ4XYGZ+2y1loKqifmXG/VqZdeObsDy/Rm5
+	 JnC1oBF+jHjJobm4DIPshJFbs2MPgJACzPXyX4yULLS7kbHZRwMp/bt0RlABZvZRgzPVZ
+	 w+zT6Q43IYVIspGAHmu8JC4iTKWtDpskIqfWuCXmE8C+JWxITc4EgQfYRrIcEQRG2C3Ad
+	 PCTncBqLVmSjMGVnVqM4/W3QpTFz4wLrSLAMQVKohFGnQU57IYMOEFB5P2qs6Nns/CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=YkPzI80q;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="w99Kd/lE";
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E1D606A31F;
-	Wed, 23 Dec 2026 18:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00E1D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6A4606A31A;
+	Wed, 23 Dec 2026 18:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6A4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=YkPzI80q
-Received: from [141.14.220.44] (g44.guest.molgen.mpg.de [141.14.220.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 4CA464C034DD30;
-	Wed, 23 Dec 2026 19:01:15 +0100 (CET)
-Message-ID: <0713c277-0b80-4873-8149-dabde0cffb52@molgen.mpg.de>
-Date: Wed, 23 Dec 2026 19:01:11 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=w99Kd/lE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798049201; x=1798308401;
+	bh=LG+bkKqoclHTc3PfDawJJlCltT4PYbEP2nhUlttwc8g=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=w99Kd/lEo3sy6ERBuy9dO/hgHFSPgdPMvOyQPe7uprYkPAc19iNnLFv3zWTM3CdR9
+	 DxnEDwH6FOdjqfk+hFFcr8k1dYZBDEYh0IcwuWM8Wy1ryhWgWqmkjHq15Tkf2y55PL
+	 pMPRtSxVjKarkx1eDkQwU+9mabf4w9ptuX0ygZgUqzOajzQWCVPXBv5fD29UZ7T9NG
+	 3TUHU55jhAocBpbvEC7XVH6t1/zV0YATxf9BNoR7wqlFdOAXZWVnEM5mhxsRP53w5H
+	 rRRXl1ChERt5FcBq9dvTZ+LDAqQ7I5VFV19TYpfjvc1JxgKTCO9GfKYZF/Gwd3Fi/I
+	 djjIuP4NIBqyw==
+Date: Wed, 23 Dec 2026 18:06:32 +0000
+To: Praveen Talari <praveen.talari@oss.qualcomm.com>
+From: Saga <saga-fjall@protonmail.com>
+Cc: konrad.dybcio@oss.qualcomm.com, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, chandana.chiluveru@oss.qualcomm.com, mukesh.savaliya@oss.qualcomm.com, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: qcom-geni: Clear pending IRQs while suspended
+Message-ID: <20261223180604.1337647-1-saga-fjall@protonmail.com>
+In-Reply-To: <20261021-ack-interrupts-on-suspended-port-v1-1-2747a58ca7cb@oss.qualcomm.com>
+References: <20261021-ack-interrupts-on-suspended-port-v1-1-2747a58ca7cb@oss.qualcomm.com>
+Feedback-ID: 243791294:user:proton
+X-Pm-Message-ID: e97966106f199b5778c6ab8d1ace02c209e40ec6
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,92 +64,44 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] usb: typec: ucsi: Do not run connector work during
- system suspend
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Mingxuan Guo
- <gmx472@qq.com>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Andrei Kuchynski <akuchynski@chromium.org>,
- Chia-Lin Kao <acelan.kao@canonical.com>, linux-pm@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <cover.1798025836.git.tvlad744@gmail.com>
-Content-Language: en-US
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <cover.1798025836.git.tvlad744@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798048877; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=GFihHSnDdQH1BwdErvYL3Ma/DvkNs9kXWthp1sPXi74=; 
-	b=YkPzI80q5ij8lCX1m53Ao0n1MYiSZN5av8qIYA+VdYczROn6IyX2h2h0D05aA1KJdfkwgJwo8Ow7
-	ZZTNMhLgW/BN7fprh9t8qYvk8RFqC87ZFmAH/iKIxZZCHsSp0lEbYcUEmHmJB+2gDrfMQl5He6jlDy
-	U+E5YkEhOxBIcUpQOaq3E8OJeILWr33ZnCfVl/lIezNXRD0tT6tVxEX7pA15YzZJ2KVx/P7WgJB1SJ
-	rOBmDiyryoYHxBR8EgznLMxx1tVFupGDXngab6+3J4ZZ5lfDEKfryRtU1KmNaDAFsW8aWRFPwJHvrA
-	FjkC/6UorrxkOSTE7PmDqumkcuCKhFcA==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Dear Vladyslav,
+On Wed, 21 Oct 2026 09:19:37 +0530, Praveen Talari wrote:
+> When uart_suspend_port() marks a port suspended, an interrupt may still
+> be pending before TX and RX are stopped. Returning IRQ_NONE before taking
+> the port lock leaves those interrupt status bits uncleared and can cause
+> the interrupt to be retriggered.
 
+I tested this on a Fairphone 6 (milos) and it fixes a Bluetooth failure
+after suspend.
 
-Thank you for the series, and for fixing my commit 7c4a234bd31a.
+The Bluetooth controller (WCN6750) is on a GENI UART in DMA mode. Without
+the patch, the UART interrupt sometimes storms during suspend until the
+kernel disables it:
 
-Am 23.12.26 um 12:49 schrieb Vladyslav Tymoshchuk:
+  irq 190: nobody cared (try booting with the "irqpoll" option)
+  Disabling IRQ #190
+  Bluetooth: hci0: command 0x0c01 tx timeout
 
-[…]
+After that, Bluetooth stays dead until a reboot.
 
-> ucsi_glink does not call ucsi_suspend(), so that part only ran from the
-> debug hook and not on a system that uses ucsi_acpi.
+I ran suspend/resume in a loop with rtcwake on 7.3.7 with the milos device
+support patches. The same build was used with and without this patch, and
+both had two upstream hci_qca fixes backported (7e0167159385 and
+c81ab223fd9d):
 
-I can add results for that part, although from QEMU and not from real 
-hardware. I use a mock PPM driver with one connector, whose suspend and 
-resume callbacks are wired like those of ucsi_acpi. The guest suspends 
-with pm_test=devices, so the freezer and the device callbacks run for 
-real. On next-20261221, without and with your series, three runs each:
+  without this patch: failed at cycle 9
+  with this patch: 1000 cycles without a failure
 
-                                                without   with
-     connector work pending at ucsi_suspend()   FAIL      PASS
-     connector change after ucsi_suspend()      FAIL      PASS
-     partner task due while suspended           FAIL      PASS
-     ucsi_unregister() during suspend           PASS      PASS
-     ucsi_init() fails during suspend           PASS      PASS
-     suspend while ucsi_init_work() retries     FAIL      FAIL
+Three earlier runs without the patch, on the distribution kernel, failed
+after 149, 202 and 421 cycles.
 
-In the first case, EVENT_PENDING stays set without your series, and the 
-hub plugged in after resume is never registered. In the next two, the 
-PPM is accessed while suspended.
+I did not test FIFO mode, or suspending while Bluetooth is transferring
+data, so I can't say anything about the two points in the automated review.
 
-I had prepared the same change as your patch 2, but without your patch 
-1. With only that, ucsi_unregister() is stuck, and if ucsi_init() fails 
-after registering the ports, the suspend never returns. So patch 1 is 
-really needed. With both, ucsi_unregister() takes 4 to 9 ms.
+I used Claude Opus 5.6 to investigate this, and checked the scripts and
+results myself.
 
-The mock has only one connector, so this says nothing about changes on 
-several connectors at once.
+Tested-by: Saga <saga-fjall@protonmail.com>
 
-The last case is also a regression from my commit and not a problem of 
-your series: ucsi_suspend() cancels the init work, and ucsi_resume() 
-does not queue it again, as ucsi->connector is still NULL. The ports are 
-then missing until ucsi_acpi is reloaded. It also happens on a Dell XPS 
-13 9310, but only with injected GET_CAPABILITY failures. This can be 
-fixed separately and should not hold up your series.
-
-The mock driver and the test scripts are at [1]. To repeat the tests:
-
-     ./build.sh ~/src/linux next-20261221 <commit with your series>
-     ./run.sh out/fix.tar.zst
-
-
-Kind regards,
-
-Paul
-
-
-PS: An LLM (Claude Opus in Claude Code) wrote most of the mock and the 
-scripts, ran the tests, and drafted this message.
-
-
-[1]: https://github.com/paulmenzel/ucsi-mock-ppm-qemu
