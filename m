@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025306;
-	b=f7HM/RZi4v01TdJc20aUz5fq5vQHaNOy04+onsDUdiQRdkYLG4WxJ8GuE0YF+PRayBHx
-	 7CIUkR6Y14a3uZcsw4+fV7oHHa6ROjg1dQHuMf0koZK/ZIkX2sM2uGHBSwJyyfK+qJ9nn
-	 dnttFSyYQrt694a+o7iMM8jdzYEuApsceVKEoCDzFm8K1uSvFN4h7cYkGI/RVFWUgHBCD
-	 VylJMEcw8n5sLl6F6DXTYSIN9lwKpaVi4GchGXoq9aAk4ItfgrHHlXBdOSZ6YvUIU32z+
-	 XCxLJ51lbX+qUsze8JVBsfsQmyqMNuQ6MSV2sjp/YuAABgo/rTStifuU7f9lYDB9IgA==
+	t=1798025491;
+	b=cvSMrhFXOabsb65sutv0emSp3L2ldyiItkkd251DXeEEVY8WrtmWh8S6f/RYsi0/EXAz
+	 jW71RO7TyPtPLl+Illj2FHYXUanB5jtTaR3nkoc7GqGqJHG3U66U4gUB0D6N5nHWNPhW1
+	 9hACeCtvZEFJgTnjYMcRhUDh/JVw7kVBEbU9vYLxUfUcibLgeR8VBVq+Xo08XnawxbMig
+	 EyZerKsJyn9P57iLEg8ZM3uu3LWlSXSAldFKb/7m/UFM64HICz4WrJI6dsQ2+x5DTC9Ho
+	 iKk7oH6OXpxVXj8Ov0iMlhJG2JdbOZbUf0LFyztieNKKq1dTTJs6uBywGdrbzvl4YfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025306;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798025491;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xCX0MjSd3krlddzSqtJRwVHb4Hxza3oNNm34FjI00Dc=;
-	b=bdLIVaMleUM7pEkWYKSEH6EMCvFvrh7tcHi1pnJ3dnAx+pyIbqM172+Xo2Qw4fsMsg3U
-	 +Y87mjy1SybQpXQcjCCGlPhObaIwDJDjSptJ9lhXQouOpPg9cxQBlSTRDnKOFAbP/gydt
-	 K5LfFdmH1TjCIoLJ+Ol2gaHiqGp+iwlCuf8jmlv+XTYur8N1WnTg+hiMf27/BLPTzhNMf
-	 QBQySQscQTd2gwDC83XESVr3y+7ULRlq0s3cV4ah8he/QMSYrBgyrWMTSCsV7T6xV0XpN
-	 S4DzbQwvUFEOSw+X6YMhE+o+LNQ0r5NZ1D+Czw7oFVWcTFABv54K3eObjBAh+7RyiRw==
+	bh=S4Ka3RHgtaSle4W3CpdAQjFjDVR4KUH/Lb9lozwFhDA=;
+	b=TnR+mNKe7YX+EbSPSVxBUB0gFLBHbXtvMR8w1sdlnzfBQtttyCCMVJ1EUsuCQjDy+SY9
+	 JwNfmkMV/L3HCmZsoSTLw3HMThZez/GpWmY2Q0PYbefbdoQiGsmJ5voEMtiLEH7gAFFD3
+	 yr+Y1jKfjfe95DqghYP1DeZoOAYvCyriX8CHaBn5IbNf5tQzGZgv0vIN4k5vl18TdxCDj
+	 3OVV8VRUhYuULqttAIjf0Gcwc91jSdKSEX534N2vbxheLEYL5qw4fviqJ4dS1zYc2AxRc
+	 9m0h9xxCVJ7+lkPgR/3qB9Ovyq44KC8CH/bRBViGvpkxLkHicpSdg466Kg/s5moRmkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1XfQK7S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DuLx7raC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4909B606A31A;
-	Wed, 23 Dec 2026 11:28:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD03E606A33A
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 11:31:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1XfQK7S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FFDE1F000D9;
-	Wed, 23 Dec 2026 11:28:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DuLx7raC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83DB11F000DE;
+	Wed, 23 Dec 2026 11:31:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025305;
-	bh=xCX0MjSd3krlddzSqtJRwVHb4Hxza3oNNm34FjI00Dc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=h1XfQK7SfBB685dfJr7EwrhFx88oNHT3emx7yV/o5vsYpHWRPh+21CpZnhZ4vD9tO
-	 NA94e7uAujqsUSCIXkTbbgcDnsZuEwoj37AYhc/rkR2AM4Sk4s5EsCwIgvxx6HTozB
-	 lPME0NRnEKxD17fZxFKmZNpPA2GHrXwcaMdUjSk4ofQ8NZnNT/6K+QZwMmrHmmMJNp
-	 /U43P20ebuxwMUMUbGyz4jaT35XgiT7oy1rwgdA1xPxvtWx56rULvvrsVtBPmXLRH7
-	 5q43NOS45reLuW5WYHdhbyQGxtZGIXuzHQmK16Vf1M/FhceubcqETD2eGNjtpSdeul
-	 QQrws6uaecL3g==
-Message-ID: <sashiko-outbox-285983@kernel.org>
+	s=k20260515; t=1798025491;
+	bh=S4Ka3RHgtaSle4W3CpdAQjFjDVR4KUH/Lb9lozwFhDA=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=DuLx7raCVT/gS9/7+BoWnHnpx+NzAsV/1AB/qbfoGa9Lxn5XpNY1N1091cKj9WW4n
+	 gDI0brMcfzpyj3V3utU2kvct4it0rHANHOIfk9tBeuMCl1j5752UTNlncM16YIGmdU
+	 kFIQVo5Rr7fHw85T+9LH8EYUFOdSsBf6LI2lwwhx03PgsP0KvHy6V9zw8S/HtYgEGi
+	 Awdi74hwD8vi/fSV6yBNPxxoeL/t556SUS2RULN/Rnrt3wT761nIkqwZtSpHSuxgtC
+	 60K/5CBBkRl+iZLZGanosJ89buaNbp4CtuCbs/ZuznCJbMuYBb/e9j4l7BdmxPJS96
+	 bi342T73yNd9g==
+Message-ID: <sashiko-outbox-285990@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/4] media: venus: pm_helpers: support OPP pmdomain
- on v1/v3 and guard v3 power control
+Subject: Re: [PATCH v11 1/2] bus: mhi: pci_generic: add Rolling Wireless
+ RW135R-GL and RW151 support
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Devon Openheim" <devopenm@proton.me>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261223-b4-msm8937-venus-v2-2-f29e4eb6e7ec@proton.me>
-References: <20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me>
- <20261223-b4-msm8937-venus-v2-2-f29e4eb6e7ec@proton.me>
+To: "Wanquan Zhong" <zwq2226404116@163.com>, linux-arm-msm@vger.kernel.org
+In-Reply-To: <918b462c50b30e6da968540cd0b076e6bcd0c594.1797938360.git.zwq2226404116@163.com>
+References: <cover.1797938360.git.zwq2226404116@163.com>
+ <918b462c50b30e6da968540cd0b076e6bcd0c594.1797938360.git.zwq2226404116@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,176 +60,160 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 11:28:25 +0000
+Date: Wed, 23 Dec 2026 11:31:31 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] media: venus: core_power_v1() never restores OPP vote on
-  POWER_ON
-- [Medium] media: venus: race between core_power_v1() and
-  load_scale_v1() on OPP rate
-- [Medium] media: venus: core_power_v1() drops OPP vote before disabling
-  clocks/GDSCs
-- [Low] media: venus: PD_FLAG_REQUIRED_OPP makes core_opp_table_get()
-  fallback dead
+- [Medium] bus: mhi: pci_generic: Rolling SDX35/SDX75 configs omit
+  ready_timeout_ms
+- [Low] bus: mhi: pci_generic: duplicate mhi_rolling_rw151_sp_events
+  table
+- [Low] bus: mhi: pci_generic: duplicate rolling-rw151 name for SP and
+  MBIM profiles
+- [Low] bus: mhi: pci_generic: hardcodes 0x103c instead of
+  PCI_VENDOR_ID_HP
+- [Low] PCI: pci_ids.h: single-driver PCI_VENDOR_ID_ROLLING_WIRELESS
+  violates policy
+- [Low] mhi: pci_generic: wildcard PCI_ANY_ID subdevice match for
+  Rolling Wireless
 --
 
-commit 1a6cba5f6c6f81638ae1d06b7d9b41da7b9d6927
-Author: Devon Openheim <devopenm@proton.me>
+commit 9803c9cdfd0389a5951e55fb150d89794b11bd5f
+Author: Wanquan Zhong <zwq2226404116@163.com>
 
-media: venus: pm_helpers: support OPP pmdomain on v1/v3 and guard v3 power =
-control
+bus: mhi: pci_generic: add Rolling Wireless RW135R-GL and RW151 support
 
-This commit attaches opp_pmdomain and registers the OPP table in
-core_get_v1(), drops the OPP performance state vote on power-off in
-core_power_v1(), and guards vdec_power_v3() and venc_power_v3() when
-vcodec clocks are absent.
+This commit adds MHI PCIe configurations and PCI ID table entries for Rolli=
+ng
+Wireless RW135R-GL (SDX35) and RW151 (SDX75) modems, including MBIM, QMI SP,
+and HP OEM variants.  It also adds PCI_VENDOR_ID_ROLLING_WIRELESS to
+include/linux/pci_ids.h.
 
-> diff --git a/drivers/media/platform/qcom/venus/pm_helpers.c b/drivers/med=
-ia/platform/qcom/venus/pm_helpers.c
-> index e88e66be4f6df..72667ee72a33d 100644
-> --- a/drivers/media/platform/qcom/venus/pm_helpers.c
-> +++ b/drivers/media/platform/qcom/venus/pm_helpers.c
-> @@ -325,6 +325,42 @@ static int vcodec_domains_get_v1(struct venus_core *=
-core)
->  					  &core->pmdomains);
->  }
-> =20
-> +static void core_opp_remove_all_dynamic(void *data)
-> +{
-> +	dev_pm_opp_remove_all_dynamic(data);
-> +}
-> +
-> +static int core_opp_table_get(struct venus_core *core)
-> +{
-> +	const struct freq_tbl *freq_tbl =3D core->res->freq_tbl;
-> +	unsigned int num_rows =3D core->res->freq_tbl_size;
-> +	struct device *dev =3D core->dev;
-> +	unsigned int i;
-> +	int ret;
-> +
-> +	if (!core->res->opp_pmdomain)
-> +		return 0;
-> +
-> +	ret =3D devm_pm_opp_of_add_table(dev);
-> +	if (!ret)
-> +		return 0;
-> +
-> +	if (ret !=3D -ENODEV) {
-> +		dev_err(dev, "invalid OPP table in device tree\n");
-> +		return ret;
-> +	}
-> +
-> +	for (i =3D 0; i < num_rows; i++) {
-> +		ret =3D dev_pm_opp_add(dev, freq_tbl[i].freq, 0);
-> +		if (ret) {
-> +			dev_pm_opp_remove_all_dynamic(dev);
-> +			return ret;
-> +		}
-> +	}
-> +
-> +	return devm_add_action_or_reset(dev, core_opp_remove_all_dynamic, dev);
-> +}
-> +
->  static int core_get_v1(struct venus_core *core)
->  {
->  	const struct venus_resources *res =3D core->res;
-> @@ -343,6 +379,23 @@ static int core_get_v1(struct venus_core *core)
->  	if (ret)
->  		return ret;
-> =20
-> +	if (res->opp_pmdomain) {
-> +		const struct dev_pm_domain_attach_data opp_pd_data =3D {
-> +			.pd_names =3D res->opp_pmdomain,
-> +			.num_pd_names =3D res->opp_pmdomain_num,
-> +			.pd_flags =3D PD_FLAG_DEV_LINK_ON | PD_FLAG_REQUIRED_OPP,
-> +		};
-> +
-> +		ret =3D devm_pm_domain_attach_list(dev, &opp_pd_data,
-> +						 &core->opp_pmdomain);
-> +		if (ret < 0)
-> +			return ret;
-> +
-> +		ret =3D core_opp_table_get(core);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Low]
-Can the -ENODEV dynamic OPP fallback and devm_add_action_or_reset() cleanup
-in core_opp_table_get() ever run?
-
-With PD_FLAG_REQUIRED_OPP, devm_pm_domain_attach_list() calls
-dev_pm_opp_set_config() -> _opp_set_required_dev(), which fails probe with
--EINVAL unless the DT already provides an operating-points-v2 table with
-required-opps.  When attachment succeeds, opp_table->np is non-NULL, so
-devm_pm_opp_of_add_table() dispatches to _of_add_opp_table_v2() and never
-returns -ENODEV.  The same ordering applies in core_get_v4().
+> diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pc=
+i_generic.c
+> index ca9ef4aaa0140..1621a5622e6fe 100644
+> --- a/drivers/bus/mhi/host/pci_generic.c
+> +++ b/drivers/bus/mhi/host/pci_generic.c
+> @@ -962,6 +962,112 @@ static const struct mhi_pci_dev_info mhi_netprisma_=
+fcun69_info =3D {
 
 [ ... ]
 
-> @@ -445,6 +498,10 @@ static int core_power_v1(struct venus_core *core, in=
-t on)
->  			goto fail_vcodec_clks;
+> +static const struct mhi_controller_config modem_rolling_generic_config =
+=3D {
+> +	.max_channels =3D 128,
+> +	.timeout_ms =3D 8000,
+> +	.num_channels =3D ARRAY_SIZE(mhi_rolling_generic_channels),
+> +	.ch_cfg =3D mhi_rolling_generic_channels,
+> +	.num_events =3D ARRAY_SIZE(mhi_rolling_generic_events),
+> +	.event_cfg =3D mhi_rolling_generic_events,
+> +};
+
+[Severity: Medium]
+Should modem_rolling_generic_config and modem_rolling_rw151_sp_config set
+ready_timeout_ms =3D 50000?
+
+Without ready_timeout_ms, mhi_ready_state_transition() and
+mhi_sync_power_up() fall back to timeout_ms (8000 ms).  SDX75 and SDX35
+use modem_qcom_v2_mhiv_config with ready_timeout_ms =3D 50000 because both
+can take longer than 8 seconds to reach MHI READY during power-up or reset.
+
+[ ... ]
+
+> +/* SP (2099:1502): same as generic today; kept separate so SP-only tuning
+> + * does not affect MBIM SKUs sharing mhi_rolling_generic_events.
+> + */
+> +static struct mhi_event_config mhi_rolling_rw151_sp_events[] =3D {
+> +	MHI_EVENT_CONFIG_CTRL(0, 128),
+> +	MHI_EVENT_CONFIG_DATA(1, 128),
+> +	MHI_EVENT_CONFIG_HW_DATA(2, 1024, 100),
+> +	MHI_EVENT_CONFIG_HW_DATA(3, 2048, 101),
+> +};
+
+[Severity: Low]
+As reported by Loic Poulain on v8 [1], mhi_rolling_rw151_sp_events is
+identical to mhi_rolling_generic_events.  Can modem_rolling_rw151_sp_config
+reuse mhi_rolling_generic_events directly until an SP-specific difference
+exists?
+
+[ ... ]
+
+> +static const struct mhi_pci_dev_info mhi_rolling_rw151_sp_info =3D {
+> +	.name =3D "rolling-rw151",
+> +	.edl =3D "qcom/sdx75/rolling/prog_firehose_lite.elf",
+> +	.config =3D &modem_rolling_rw151_sp_config,
+> +	.bar_num =3D MHI_PCI_DEFAULT_BAR_NUM,
+> +	.dma_data_width =3D 32,
+> +	.mru_default =3D 32768,
+> +	.sideband_wake =3D false,
+> +	.edl_trigger =3D true,
+> +};
+
+[Severity: Low]
+Should mhi_rolling_rw151_sp_info use a distinct name such as
+"rolling-rw151-sp"?  Both mhi_rolling_rw151_info and
+mhi_rolling_rw151_sp_info set .name =3D "rolling-rw151", which makes probe
+logs and mhi_cntrl->name unable to distinguish the QMI and MBIM profiles.
+
+[ ... ]
+
+> @@ -1012,6 +1121,17 @@ static const struct pci_device_id mhi_pci_id_table=
+[] =3D {
+>  	/* Telit FE990B40 (sdx72) */
+>  	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x1c5d, 0x2025),
+>  		.driver_data =3D (kernel_ulong_t) &mhi_telit_fe990b40_info },
+> +	/* Rolling RW151 (sdx75), SP variant (QMI); before MBIM wildcard */
+> +	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, PCI_VENDOR_ID_ROLLING_WIRE=
+LESS, 0x1502),
+> +		.driver_data =3D (kernel_ulong_t) &mhi_rolling_rw151_sp_info },
+> +	/* Rolling RW151 (sdx75), MBIM SKUs same MHI layout */
+> +	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, PCI_VENDOR_ID_ROLLING_WIRE=
+LESS, PCI_ANY_ID),
+> +		.driver_data =3D (kernel_ulong_t) &mhi_rolling_rw151_info },
+
+[Severity: Low]
+As reported by Manivannan Sadhasivam on v9 [2], can explicit tested
+sub-device IDs be listed instead of PCI_ANY_ID here and for the 0x011a
+RW135R-GL entry?
+
+Rolling Wireless already ships incompatible QMI (0x1502) and MBIM layouts
+under QCOM 0x0309, and 0x0309 is shared between SDX72 and SDX75 modems.  A
+wildcard match can misbind unlisted or future SKUs to the wrong MHI channel
+layout and EDL firmware image.
+
+> +	/* Rolling RW151 (sdx75), HP variant */
+> +	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x103c, 0x8fb8),
+> +		.driver_data =3D (kernel_ulong_t) &mhi_rolling_rw151_info },
+> +	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0309, 0x103c, 0x8fb4),
+> +		.driver_data =3D (kernel_ulong_t) &mhi_rolling_rw151_info },
+
+[Severity: Low]
+Can these HP entries use PCI_VENDOR_ID_HP from include/linux/pci_ids.h
+instead of raw 0x103c?
+
+> diff --git a/include/linux/pci_ids.h b/include/linux/pci_ids.h
+> index 030c86dd6d67c..abf9ede859416 100644
+> --- a/include/linux/pci_ids.h
+> +++ b/include/linux/pci_ids.h
+> @@ -2645,6 +2645,8 @@
+>  #define PCI_DEVICE_ID_SPACEMIT_K1	0x0001
+>  #define PCI_DEVICE_ID_SPACEMIT_K3	0x0002
 > =20
->  	} else {
-> +		/* Drop the performance state vote */
-> +		if (core->opp_pmdomain)
-> +			dev_pm_opp_set_rate(core->dev, 0);
+> +#define PCI_VENDOR_ID_ROLLING_WIRELESS	0x2099
 > +
->  		if (core->res->vcodec_pmdomains) {
->  			vcodec_domains_set_hw(core, false);
->  			vcodec_clks_disable(core, core->vcodec_clks);
 
-[Severity: High]
-Does core_power_v1(POWER_ON) need a matching dev_pm_opp_set_rate() call to
-restore the VDDCX performance state vote?
+[Severity: Low]
+As reported by Manivannan Sadhasivam on v9 [2], should
+PCI_VENDOR_ID_ROLLING_WIRELESS be defined locally in
+drivers/bus/mhi/host/pci_generic.c alongside the other single-driver vendor
+IDs?  include/linux/pci_ids.h is reserved for IDs shared by multiple driver=
+s.
 
-POWER_OFF clears pd->corner to 0 while leaving the core clock at its last
-rate, and on v1/v3 core_clks_enable() never sets an OPP.  Because
-rpmpd_power_on() skips voting when pd->corner is 0, venus_runtime_resume()
-re-enables clocks and runs firmware with zero VDDCX vote, risking hangs.
-
-Setting an OPP rate on POWER_ON before enabling vcodec domains and clocks
-would avoid running unvoted.
-
-[Severity: Medium]
-Should dev_pm_opp_set_rate(core->dev, 0) happen after disabling the clocks
-and vcodec power domains rather than before?
-
-Because opp_pmdomain is attached with PD_FLAG_DEV_LINK_ON, it is still
-enabled during venus_runtime_suspend(), so dev_pm_opp_set_rate(core->dev, 0)
-immediately sends a corner-0 vote while Venus clocks and GDSCs are still
-active, risking undervolting, clock-halt timeouts, or bus hangs.
-
-Moving dev_pm_opp_set_rate(core->dev, 0) after core_clks_disable() and
-vcodec_domains_disable() matches the teardown order needed for the rail.
-
-[Severity: Medium]
-Can dev_pm_opp_set_rate(core->dev, 0) in core_power_v1() race with
-load_scale_v1()?
-
-Callers such as vdec_vb2_buf_queue() invoke venus_pm_load_scale() without
-holding a runtime PM reference, so the autosuspend timer can trigger
-venus_runtime_suspend() concurrently.  load_scale_v1() holds core->lock,
-while core_power_v1() holds no lock, and the OPP core does not serialize
-_set_opp() against _disable_opp_table():
-
-CPU0                              CPU1
-vdec_vb2_buf_queue()              venus_runtime_suspend()
-  ...                               core_power_v1(POWER_OFF)
-  load_scale_v1()                     dev_pm_opp_set_rate(dev, 0)
-    dev_pm_opp_set_rate(..., f)         _disable_opp_table()
-      _set_opp()
-        _set_required_opps(opp)
-                                          _set_required_opps(NULL)
-        config_clks()  <-- clock scaled up with VDDCX vote at 0
-
-In the opposite interleaving, _disable_opp_table() can see
-!opp_table->enabled before _set_opp() sets it and return early, leaving the
-CX vote raised while suspended.  core_power_v1() cannot simply take
-core->lock because venus_sys_error_handler() holds it across runtime PM.
+[1] https://lore.kernel.org/r/CAFEp6-0+UXCpzEirgRRVod_W8dn2RsEC79Wb9kNvebTL=
+WRvyiw@mail.gmail.com
+[2] https://lore.kernel.org/r/179704764848.3231.3739526086539040596.b4-repl=
+y@b4
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-b4-msm8937=
--venus-v2-0-f29e4eb6e7ec@proton.me?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797938360.gi=
+t.zwq2226404116@163.com?part=3D1
