@@ -1,75 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.35.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798020056;
-	b=iISpcq2rkBBZPCiUUF7qT6dxg6xV5du7EwCCz/ywRSo3HZX8+2fmpOlC1YsWB/x1DHZz
-	 OqSTXCuZGk/+EtZPkIjwJc88F8pwnjpPNkwFS96gedi5YFI7pzHl4amuiH9tu5JR/K6F6
-	 GQgP6kwKJvg2kV15ffINcX4pcyYgpsZQ8o8TtE5nCZlpVJSJ93VgCitbx5mZrlCUi1z8O
-	 zdKZZSWAA0VatAbL9Bg/Xx+RH0AWtUN64KmGEEePKay2ZXrbtKZ3zuAWGy5WZ6+nn7Dwm
-	 rjRP58uPoSOSsYY+/AQcl1k5dUMB39FLTCvogSF+gl87lA08W9A46fwTIHd/PZ1DyPA==
+	t=1798020509;
+	b=cptX3NtOlnNK0fpObieQhtYJqI1A2zKTHwZWN6NI14MlV7tmH5IWNyFvYn6qSJNaQ6nL
+	 xftUuELyaJ1q5xuoD+dPnEPvLDlfzlofClWQnyCAc93/XpyJK/JvWyQNIr4EHcGt+RXqX
+	 aha30p1u43Bo1/9X1Q13Hl89vsSxSHNgNEr1TcMPfoRP66LK9yP4fxb/x886YwLy6rD1Z
+	 r6ApVz+PioYYM4UelTuBekTmj+KzfXjnb2TDettvTzsL8q8Cd5lMoDGMQ6UE87yLeD/t1
+	 Nq6AmQX4hL4UZHC8zq2yBsJp9hkbIJD30ULTUMA+0J0lMDa/jNJ7IB2ge5Xvy6bcbEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798020056;
-	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:x-ovh-tracer-id:
-	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=2i6hPmv8Jr/DH2d9+k29tZVffcS0t+oIlD/H/mB2cLg=;
-	b=SHiBcrxOTdAg86xYJIFDTZUZT/A30OFmMgodvLaWGLrS79wfSiCAgipXnNFY/VuJQlLz
-	 5rFTwPy7grhhDX2ZGyUTvF9kKU9agfXYg/9+7APXMDFQR2lgChwqWiQE5bSUj+XVfRWgQ
-	 IKLDGNxv6pLNf9n8QZL2Gq7UA4IUnOLAuAequYc6AIhA3X/L0hEWC2ocg+R8zN/0Q5+qv
-	 6oKTjBU3MXGXrtVCuMBaiSATJKRUlviL47QsHeWtqPfB+yOCNR0YOY8W64X0WPlHoDuZo
-	 Vs79jNWv5hvSO5PdrU/ZLgc+cilRlD2rH6CKzu5wfcQEJQLuIdsYh9l1QXcYwqIc/pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798020509;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Hpzs1KVYqmGDc7SumWmP6vnt3+k/Ul2+pgLsVNgKzbU=;
+	b=4Tu5tdMT8Lai1h2XAPNHu8ikOmsdF9G729mo+d+JIFK0NcHG8j/W/a4spzrUpaToIPVC
+	 /ex1FMa1t3YjuCsGOna+crXns6abkHX+d4sJO0YhEB8bSPHKp6FHemZLZ3Op/1uwgbb1N
+	 QgG+5UBHw4/n/tjLbTKr0wRwlFjbEog4d3lYd7Y0c8oYh+gQ8BrHuXdPD+5TAJlm4wrde
+	 MyLx9u0yxzkxwN15G9UCAnO4rqPnRUhVxczdBC9T5ghh/Kvb7LrQBVVOY+xAxarlhc3gN
+	 DIIYTlS3IrTtluNdr6xEuBnJdG5lOeHPyrDwe5IqtlQwY9ndMD5cDXj9zf+x3tGa5XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rapaille.org;
-	spf=pass smtp.mailfrom=rapaille.org;
-	dkim=pass header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=CVVJBEUB;
-	arc=none smtp.remote-ip=46.105.35.92
-Received: from smtpout3.mo533.mail-out.ovh.net (smtpout3.mo533.mail-out.ovh.net [46.105.35.92])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1Pfeuwo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FB0606A334
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 10:00:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FB0606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rapaille.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rapaille.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84EB606A31A;
+	Wed, 23 Dec 2026 10:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=CVVJBEUB
-Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net [79.137.60.36])
-	by mo533.mail-out.ovh.net (Postfix) with ESMTPS id 4jvSDb19txz5vwh;
-	Wed, 23 Dec 2026 10:00:47 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net. [127.0.0.1])
-        by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
-        for <bod@kernel.org>; Wed, 23 Dec 2026 10:00:47 +0000 (UTC)
-Received: from mta11.priv.ovhmail-u5.ea.mail.ovh.net (unknown [10.110.58.142])
-	by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jvSDb0Ftjz2HL7;
-	Wed, 23 Dec 2026 10:00:47 +0000 (UTC)
-Received: from rapaille.org (unknown [10.1.6.6])
-	(Authenticated sender: alexandre@rapaille.org)
-	by mta11.priv.ovhmail-u5.ea.mail.ovh.net (Postfix) with ESMTPSA id 2D8882643446;
-	Wed, 23 Dec 2026 10:00:46 +0000 (UTC)
-Authentication-Results:garm.ovh; auth=pass (GARM-108S002242de7f4-80ac-464f-8a16-2f94b7e577c2,
-                    82BB309BF8BC57A3F30C8689C060817D1C15B998) smtp.auth=alexandre@rapaille.org
-X-OVh-ClientIp:178.51.216.95
-From: Alexandre Rapaille <alexandre@rapaille.org>
-To: Bryan O'Donoghue <bod@kernel.org>
-Cc: Alexandre Rapaille <alexandre@rapaille.org>,
-	Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Stefan Schmidt <stefan.schmidt@linaro.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH] media: iris: don't restart Gen1 decoding when the sequence is unchanged
-Date: Wed, 23 Dec 2026 11:00:37 +0100
-Message-ID: <179801979394.1048386.17417725985112677275@rapaille.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <7e196197-252e-41ac-a793-bc716d18e3a5@kernel.org>
-References: <yY8yHndl9ce3farLR__foRnCwK3cSxf7von4H1PYgjP5YpHMS5AZAnILIRhLiJINlh1Ajctz0Bfsz6UmVCNEFw==@protonmail.internalid> <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org> <7e196197-252e-41ac-a793-bc716d18e3a5@kernel.org>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1Pfeuwo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC1301F000D9;
+	Wed, 23 Dec 2026 10:08:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798020509;
+	bh=Hpzs1KVYqmGDc7SumWmP6vnt3+k/Ul2+pgLsVNgKzbU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=P1PfeuwohhHxRtt4KOvmLhqs6KJNMjo8/mfOlD+trWctNW4ArfIXKlcrhpkf7lQTR
+	 KsCKSWU2XQYrBOaEr+tksM/r51GpPSQB23SNw47jTDXxFXxVB6hBlvbvzYTTAkMSEx
+	 SMyQMnhhvD5iRPksdHXmQW7llaAE9MPhLk2hZqiNt7kxRf7udUsV0i+WTiU4N4nkJJ
+	 B9s0eeQjbXWoNiciYV+1Z0VAvD5uIQzTMya7JyiYWx3vZEAEy9BqHc3ig+V6L+og9h
+	 GijshleTqG+Jx8uLw8JUAXb0/MdwS/W1k+tBMbL0D2AsIiFpp27nGdpvMW3LPVKXEw
+	 GidLHz7i23/RA==
+Date: Wed, 23 Dec 2026 11:08:26 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Karthik S <karthik.s@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Abel Vesa <abelvesa@kernel.org>, 
+	linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/5] ASoC: dt-bindings: qcom,sm8250: Add
+ shikra-iqs-lt9611uxd-evk sound card
+Message-ID: <20261223-imposing-uakari-of-pleasure-ea4eca@quoll>
+References: <20261222122256.2708126-1-karthik.s@oss.qualcomm.com>
+ <20261222122256.2708126-2-karthik.s@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -79,24 +63,38 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-x-ovh-tracer-id: 11227192398741963049
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGzZ1eVmSZae7hpIyQu2Emp/5wEGgYj7yHjaGpSWjJMyhScNoXJtlziGitB/3R4Sz88IO5yiLefYIJw4FQUS3O9wGp6jnv3NhAM2AE3xMn5zO6yaC7JbDV1Z13Ad8B/CbG4TWSdQvOLmCwIC96a8WsK7kRDGIgbvIIwq/bm81s54I4jF/gzvkK+sn1utsyHtGWuXAufaxh+06pNvl6Mvj2/ley00FagvH+2zl2gn6QZx9sjm2ldv0DNL+HMNnERrpFQydb90665cKpZBJOZG9Wj9l4M+M8YhH8BLQciiyRZq42FELBPWXZpiN/gDHk/85MOgBXixgF4MTWERlLiFLXNifja6Seei3wGxOzguhPLT/34bAKJ2lVAugBSLpKw0pRc1QXq6wAdudDnZqE1vlv7zLoo9ZLKe90Yw2MIy0fcRcALMHLVLSe3lDHb96OsReD8nLskS75UUhq52Y/Lxg5iXYM0L03LmZ10R/taALioYFVOg8k5Qh/b1+HnziKZEfbvEtzIvXhVfZhocZSLQrDSwSXfWzYv6WvDO8JSEgX4NOn+zhWG66pcgtsoj4HoCnXEBPJ3c+Pz5rsrdt3ME4SPr3QS3Un95Qn5+WWHkOHsmZBYajK+uP2oz2Evf5aO/DIvkr4umN82toBhYqYCt6U/RVrcIkCeyi6S6LfCZHYqUQ
-DKIM-Signature: a=rsa-sha256; bh=2i6hPmv8Jr/DH2d9+k29tZVffcS0t+oIlD/H/mB2cLg=;
- c=relaxed/relaxed; d=rapaille.org; h=From; s=ovhmo349621-selector1;
- t=1798020047; v=1;
- b=CVVJBEUB5W0BkkwAMwy8X/r+dd1uk9kXgxWN585hmy/HsHCqTajoEOVWp9ARPiPxxBqQxT1A
- G0YjxtTJwH5r7WKlR+5gjU6162vIF7X6WZtqDalnE3f5UkNe8zdqUeNpqP6LkWku5IhMy1xU0T5
- +iurRw8vm+F8M9Lgnoh0mOtnZ8qq1+39DDFFm8Vb3HAflRi5l6YDUZRzfa2JmcmNMrkU3koUK0g
- 6PER/oZKVSof+UVvEKYHMudkn72bGdV19PSyiV3eE0NoNHDO6U+3HOgqTY/vdRbbF5V/ATUZ67W
- uE3ixPDc86uWGKxptAWyRuGKCIKYeEy7YUYpv5x1ypZJg==
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222122256.2708126-2-karthik.s@oss.qualcomm.com>
 
-On Wed, Dec 23, 2026 at 09:46:40AM +0000, Bryan O'Donoghue wrote:=0D
-> Functional decomposition, control flow, if/else whatever but that is a=0D
-> complete unreadable splat.=0D
-=0D
-Ack, I'll split it in v2: one memcmp() per struct, with early returns.=0D
-=0D
-Alexandre=0D
+On Tue, Dec 22, 2026 at 05:52:52PM +0530, Karthik S wrote:
+> Add the shikra-iqs-lt9611uxd-evk sound card compatible so DT can
+> describe board-specific audio topology. This Shikra EVK variant does
+> not use the MAX98091 codec as the base shikra-iqs does; instead it uses
+> the LT9611UXD HDMI bridge as an I2S audio codec. Describing these
+> variants explicitly in DT allows the machine driver to select the
+> correct DAPM routes, controls, and clocking behavior for each board.
+> 
+> Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/sound/qcom,sm8250.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+> index 26a7292c87fb..7a6f3a1a75f4 100644
+> --- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+> +++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
+> @@ -58,6 +58,7 @@ properties:
+>            - qcom,sdm845-sndcard
+>            - qcom,shikra-cqm-sndcard
+>            - qcom,shikra-cqs-sndcard
+> +          - qcom,shikra-iqs-lt9611uxd-sndcard
+
+Your commit msg said EVK, not IQS? I miss the difference against
+standard iqs.
+
+>            - qcom,shikra-iqs-sndcard
+
+Best regards,
+Krzysztof
+
