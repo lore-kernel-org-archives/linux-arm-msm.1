@@ -1,58 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.165.47.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007601;
-	b=EdJR95iazG+wgp9sq2vy+cmelRCU3pSgfGvyN40quNvMCnzacgMBvnUngsaGbApK9MiO
-	 25C+YZfS/vMi1vme5CxLAFtqDdV/EHEy1cAoMWzHVNfDLLJ/bD2pd+WEqXLe4Vxv8xXxv
-	 YCIVHnhQGyaXlT2R8Ms+fZkaThaXH1pYCYFkN7hfZ2aoh68/Zg2IrbB9mUjpu8T05tFUo
-	 k7/jPD85yG6WOX0r5ASrf/qT+WvkOXvM6OhxF9h1t+F7NChmduaBZKeLg5svcwrY6zrAf
-	 2TVnnhvd147/cM/t8tHmeN/gBMkDu4UvlbcDWS3XGgb+pvFEXb7UA3kr7K5FhzNrU/A==
+	t=1798008382;
+	b=rFLEcFZY94NXBdzAP3NdcD3gVyr+c9js6kxs6tDS27N5vyW0JaOex637dbXyA2IiRcaQ
+	 NUgKb1N1lZPqyTsKwlOMDBzLN5gdpBLrlJDfmndeiVHfqUoR/77bEEaWVgJNQY60G5sbu
+	 /vUkqMHMuCQjg5Kzmj26S886mj9vSVQJPwofcM7FoeZSuDA8vezMNUTD2c+W9FeVKluhf
+	 xqu0B1VAGo0+DerQMntkbuDoaWUaj7OBlmW35V2q3cDvavQ9yo2bLuGO3e88OyV0aDc8i
+	 RUR1Lu5yPhX2SFH8UrCDubmEwfSgq2+K4+bCDQChRes4RVCjoKNicfGpD3MSIKS/8lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007601;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uoQ2jK03gKl+5dL0lCaYMbr8SlKu4bJoKZ98KvJsllo=;
-	b=nGj9ZDWlV8o7F4lRc3BBVtmHY/WSDQWfcopUKKI0GSe+hCK/VfdCxA06k/GTJEAQVhRR
-	 X3guqGp1jvk0WfdilCG2XM7mNbrzfr0SeSw8QhkaWlOtulUyvEk0cDKhP5Enou0P1VDYx
-	 sCt30ZGyI+tJhBaps8MQKY7Dy6dq+H/c/9H+KFYeqdA7DjN2WgXycDebnLTKhPhis5xFF
-	 1cw29LpUhEYLKDT7qPcYswY9wuyadQiyw8rb0TYQIn4X5MknOJdCiI5X7hA0cwwkqPmsn
-	 0mz7Dh3XLePCzlJnXHy3rm65bCS/+lP9U4kWl32bJ9CWVMcfhGOqt36s8FG8VMBqcqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798008382;
+	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
+	 To:CC:Subject:Thread-Topic:Thread-Index:
+	 X-MS-Exchange-MessageSentRepresentingType:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-Exchange-Organization-SCL:X-MS-TNEF-Correlator:
+	 X-MS-Exchange-Organization-RecordReviewCfmType:msip_labels:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:x-ovh-tracer-id:
+	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=rBE+mWXYUc9DOro4irwn/MDJCSOnPeV8Ok5cd8K1fnQ=;
+	b=YzhIyYcwo7s0LBR9jXtQdn9FpHcKXTIVDQrfxt/8ZrBOH49k8OzAPMMIclYBD5XUn6gY
+	 Po/VmApB3SIntwoIJKZiuWnF1oCCifSQTaJgo3wix0d0iQV6cufvayF3Cx+VH3uGEoiE4
+	 4km+1y/sLXjlDv8rZMtiz0oXio8x8iu+UiVAKpeKIkxmHvYamciTqe3Mwzv8rcZ0Mntu0
+	 +8dErLsIcmb0WKGlFAofkm0DIBL2I7BzS7g0nPZ6ksLMO5/6HPZW854Uep4VDkq0xBgcP
+	 mLdYH9ov3dJ4tG/HL8xCEOFi/E7Nmcsv6bQq7FyOe+quUEaVJQDOpndRzupaNhcogWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UzN2BGmV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=rapaille.org;
+	spf=pass smtp.mailfrom=rapaille.org;
+	dkim=pass header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=YffeDAqZ;
+	arc=none smtp.remote-ip=188.165.47.174
+Received: from 9.mo533.mail-out.ovh.net (9.mo533.mail-out.ovh.net [188.165.47.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1263606A33A;
-	Wed, 23 Dec 2026 06:33:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D6D606A334
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 06:46:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D6D606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rapaille.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rapaille.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UzN2BGmV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 461BC1F000DA;
-	Wed, 23 Dec 2026 06:33:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798007600;
-	bh=uoQ2jK03gKl+5dL0lCaYMbr8SlKu4bJoKZ98KvJsllo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UzN2BGmV33SbmR5T2ItM+FysfobysW4FM4GHQ2gHGovEMkcpW2G94l8cVrxIamEmJ
-	 VPf5pWsutCpWaJGqeKi9RsyLIPyyaYxpRNaKGq00fK1es54NRbmQdTZt+QS1IaoT75
-	 q2DqkEnztvG8xYZyotEbKxoVYK6SK3lpyowJP/OuyF6OllHnqXx8wSYXhSwQyk0ih4
-	 gKt7b7xRg/KC0ZL1wp/v/Fv8l8g10VZxJ+RoTqAl4BnqYdjhWPGJaoDhV0YHsF+bJy
-	 UQPCXbZrBI52T8WdPQ7CVjlcFC4Zn6ff1dNsW2e9EYW9X7Wb7NPDPMtwFqU6k0B/A0
-	 qsWbOcFb7/Kgw==
-Date: Wed, 23 Dec 2026 07:33:15 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Robert Foss <rfoss@kernel.org>, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Wolfram Sang <wsa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
-	Todor Tomov <todor.too@gmail.com>, Bjorn Andersson <andersson@kernel.org>, 
-	Guangshuo Li <lgs201920130244@gmail.com>, linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>, stable@vger.kernel.org, 
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Subject: Re: [PATCH v10 0/9] i2c: qcom-cci: Runtime capability detection and
- improved read/write
-Message-ID: <aytq9oX_KjdWrh7p@zenone.zhora.eu>
-References: <20261218-cci-imp-v10-0-a84394fc76ee@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=YffeDAqZ
+Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net [79.137.60.36])
+	by mo533.mail-out.ovh.net (Postfix) with ESMTPS id 4jvMw51Y88z60KN;
+	Wed, 23 Dec 2026 06:46:13 +0000 (UTC)
+Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net. [127.0.0.1])
+        by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <mani@kernel.org>; Wed, 23 Dec 2026 06:46:13 +0000 (UTC)
+Received: from mta11.priv.ovhmail-u5.ea.mail.ovh.net (unknown [10.110.37.33])
+	by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jvMw50rSGz2HLH;
+	Wed, 23 Dec 2026 06:46:13 +0000 (UTC)
+Received: from rapaille.org (unknown [10.1.6.5])
+	(Authenticated sender: alexandre@rapaille.org)
+	by mta11.priv.ovhmail-u5.ea.mail.ovh.net (Postfix) with ESMTPSA id A76812643317;
+	Wed, 23 Dec 2026 06:46:12 +0000 (UTC)
+Authentication-Results:garm.ovh; auth=pass (GARM-111S00596dd0dda-f953-4690-b0b9-3b2589eaa806,
+                    82BB309BF8BC57A3F30C8689C060817D1C15B998) smtp.auth=alexandre@rapaille.org
+X-OVh-ClientIp:40.104.30.141
+From: "alexandre@rapaille.org" <alexandre@rapaille.org>
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, "Rafael J. Wysocki"
+	<rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, Manivannan
+ Sadhasivam <mani@kernel.org>
+CC: "linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
+	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>, Dmitry Baryshkov
+	<dmitry.baryshkov@oss.qualcomm.com>
+Subject: RE: [PATCH] cpufreq: qcom-hw: Fix reported frequency when not
+ throttled
+Thread-Topic: [PATCH] cpufreq: qcom-hw: Fix reported frequency when not
+ throttled
+Thread-Index: ATcwdmh1YLHQNmY0b9VDJiOR3Iec8zNiODRjyylTmWk=
+X-MS-Exchange-MessageSentRepresentingType: 1
+Date: Wed, 23 Dec 2026 06:46:11 +0000
+Message-ID:
+	<LO0P123MB7954D38502861CD7A6F46553FA27A@LO0P123MB7954.GBRP123.PROD.OUTLOOK.COM>
+References: <20261222-cpufreq-lmh-limit-v1-1-d9702a795417@rapaille.org>
+ <7d740b6c-702e-4bac-ab8c-d18cb8b56bb3@oss.qualcomm.com>
+In-Reply-To: <7d740b6c-702e-4bac-ab8c-d18cb8b56bb3@oss.qualcomm.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-Exchange-Organization-SCL: -1
+X-MS-TNEF-Correlator:
+X-MS-Exchange-Organization-RecordReviewCfmType: 0
+msip_labels:
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,17 +91,56 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-cci-imp-v10-0-a84394fc76ee@oss.qualcomm.com>
+x-ovh-tracer-id: 7941253518878245228
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTEIHaj3rjAED3SpODokA1MSYz3oKp7xLn75Szkbz8zONiwqOqqNphUG16iX4gCNlEZSe3Q1Ono7nMHT148kAtWr5V7xW8Svj5+OR1ov+JdCFJms8VaH9nfXwqvz6FeZoAKh0rqry4y4FrpHtI3A99D6pTsCQilCTLmY8+GwvsddjWUGYYyq/pvjjYOTelWScufDTYHzFe7Kt/AulKxPz1lOl6TgOr9dDNUJlXSDczyw8eXAFe+LJNrzH94fn4eKB6gSxsIJFJK+kxZbwNly6CcE0G5bs0mWqcO3qc1GI5cf3c7CVGIWhlZAvop4mzC45l+FhioZml3gG8Eg6MAyr6QQQHg5g0hn1RYnKQabSA/7N/5U5d16+NxAKr3dtUdTEb3jAgONvYpMnLYvStGw+9eqHde6A4fJ6tXvh/tVslc+CvMplJkNnZfAr/Ns6ufxANTgBzX+vLk+KXCwYF02317ngl/YfSTj681w9g5jiPAzDFSfpQmFoBQA+Nt7XfxjXSmOcqo7P0pnzvTjNKA9a/sH4fRpls1rWYfPl9CYmO827g1I61GVF/PJRohVDVrk0KnurMTOpx+PgNhcFJO+Xna3jXaXn2uSH0UNidw/HydoWPx7L7g+FEUsO5h3c06eTy7HDSHkYadY6CxXqkkSjQqPqWcS8TNzY0asjde6DaalNw
+DKIM-Signature: a=rsa-sha256; bh=rBE+mWXYUc9DOro4irwn/MDJCSOnPeV8Ok5cd8K1fnQ=;
+ c=relaxed/relaxed; d=rapaille.org; h=From; s=ovhmo349621-selector1;
+ t=1798008373; v=1;
+ b=YffeDAqZHlQYic2/jq4GYGLnRBQGpY9hrskfBrfwLSi5eT4m/NGVJPlhGR1ixuk9TpByvvcW
+ Fv2d19OniTBZ9Yb+CpJCwjrF6a2OH3fDh+/lrUnVsvCKP98y/RsCvYCqD7hF5oQeMHH3mnePbGg
+ QmDR2VUmQ4/1uNy0gb2wZqTvuwGqVbiN/5UAlcMU2DDnt3k9DlqXRI0Y3EtrJsvH6opceCI6wsO
+ E43lmKEOjIXxYvcUPE4MOgK8pzOW60yC4binCcXByVrbqTPWC0PcjZXiLDlLqig9QE9qjiU/Gb/
+ nyvzBi7pW3cLIw7DsBeLTkOH8fsl38JtHPyn8WuX+HOJA==
 
-Hi Loic,
-
-> Loic Poulain (9):
->       i2c: qcom-cci: Hold a runtime PM reference while halting in remove()
->       i2c: qcom-cci: Free the interrupt before disabling the clocks on probe error
-
-I pushed the first two patches to i2c/i2c.
-
-Thanks,
-Andi
+Hi Zhongqiu,=0A=
+=0A=
+Thanks for the review.=0A=
+=0A=
+On 12/23/2026 5:15 AM, Zhongqiu Han wrote:=0A=
+> Could you please check whether your patch conflicts with the following=0A=
+> tree?=0A=
+=0A=
+It applies for me on cpufreq/arm/linux-next at 79ae9560bd25. I get the=0A=
+same error on top of Dmitry's series, posted after my patch:=0A=
+=0A=
+https://lore.kernel.org/r/20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@=
+oss.qualcomm.com=0A=
+=0A=
+Patch 2 there fixes the same bug by reading the applied frequency from=0A=
+the hardware. That is better than my min(), so please drop my patch.=0A=
+=0A=
+> would min_not_zero() be worth using here, or is a valid index always=0A=
+> guaranteed at handoff?=0A=
+=0A=
+I can't guarantee it, so min_not_zero() would have been needed. Dmitry's=0A=
+patch doesn't use freq_table on this path.=0A=
+=0A=
+> Is the data->policy move to avoid a NULL freq_table dereference from a=0A=
+> concurrent clk_get_rate() during ->init()?=0A=
+=0A=
+Yes, the changelog should have said so.=0A=
+=0A=
+> Sashiko reported a memory ordering issue. Could you please check whether=
+=0A=
+> this patch increases the risk of hitting it?=0A=
+=0A=
+It does: my patch makes the CPU clock read freq_table on OSM with an LMh=0A=
+interrupt, which it did not do before.=0A=
+=0A=
+I will test Dmitry's cpufreq patches on the Arduino UNO Q (QCM2290) and=0A=
+report in that thread.=0A=
+=0A=
+Thanks,=0A=
+Alexandre=
