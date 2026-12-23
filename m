@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030446;
-	b=RqFE6Q149TVgHC5ahJVbZ8FqnNw9+zRt+/MVFOXdD6PvRyQlSlGjlkmCcp+J4pKXobq1
-	 03kPB30BaY2Rs1UHqM3qAwrw3jeFKj/jnJfbLlyuBLz0lvhfGLyMclCwhUr1UEwdRXfbJ
-	 f1aNLDZjSr6gZ1kTsKuVFvGC2HQfxGot/OXlMUG7ORoZL6zuUTr3Ru0x7iUf5XyhJ2hj6
-	 0AT2GN364ewQspriEFh4ZAuw0DCLGSz+Bq/PNaH3uK7bha/ZURs266FbIYpXab/K/nC71
-	 18yIro6l4NAII+nq8FLSOQe0tU7N3FpHoN/CaS2ZdrEqtq5VrUkH/d8LeUHk/Js9rMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030446;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/Ah8ZD5yVMT2FitRySW7TmU3Diab7hKDZC06ddZoC0c=;
-	b=HnCRHzNkwUNPqj2HD5lGdpHLFpM/Kzcs1f711a0Xlu35O98w4sfXm4ouTewsWolJD5CT
-	 KZG/ygcmehJ4my9FAjOAGxe49G6kZkuCJKGNHu9pwl3pQOnKo6JLttfOD2DR9DP8mZJIa
-	 cJQbVIX/C4kwi4aOgbskov/+znAGwra055Q0B2iPcoFrYFhdfZ0wZ9dNovoXHtsMYx8S/
-	 dgLAFeSi/V0L4Hn/U8/h8nTbEiyIBOzicd5lFPFInNVAUvSfNnePPe6KytbH1bN4unEw1
-	 7y5/NA6gSzfyvFibW4u4vjEXNfnW0yvWQ/dVFw6FWl3zIfsrwU+YLnsmlxwASVqdfTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eX4TOrc9;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BWGdQTTf;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798030524;
+	b=4aYbg9DUUvzfGoRSYnw9MPEiIHnKuzrG36R7yI33FIYjKF9amPTVwwMWkBxJxtdKaLzg
+	 GBlDhyHLO5VH/wUDUf3vMVAdpCeljIovYxdG21lkxNdZVJVcvGP1HXwljDsinPT91EIZO
+	 Mh40FnU3bWk1Zti30wRQUF0quoJq0kXD8G3hnO58m0/nrmlkZO/9O02/w44cV5E8idFzV
+	 wniC4tW9q5CWSp/BW0Y/40grlN6mCz4cpGSpKirFRnxiKZBC9n+hcn8gXjsiOm80QHPH5
+	 8AhSOP335qcZnMgmyugZmaOS9vqy49mjZWNZnnxhPRuC4ucCB08FR/zNVbVpcviW6rQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030524;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I1DhaYYdfM06mS+ZveOH2xOVIz9Ot91NHV0JhC7FxQw=;
+	b=KmhIDg5wK1V5m/T+by7Fkv20vKAJhTkN178/G7xmOu3Xju7NbGVfu4DeY9vMWhCCkj0X
+	 Defi3m8dBGj97GYe7mGQHuWjKIIUhFFt4yK+aOUWDYsuA8NRZYWukPJS3XxZrLhf1xYt7
+	 Lwa2OgY0kYalgn3xPpVSMM1qkNi8XAJWZ4q+x7eqb0GrpkJNm8vsheZh5iJR8oHUuRBKL
+	 gcO/kIONIS6A89MjF2Vr3sz2O7gBqQf8wDUCPxeM3qowB4GSDXX8OsxMTr7y5QdZ3VTKZ
+	 yvL/r4vsual9vwsDsMwZR9v6wiHszknF0nWSr5MxfzdSAcIXEpgukFmRPGJvYIBn3fg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICpCUzGK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A62606A31A
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 12:55:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICpCUzGK
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798030524;
+	b=OqFY7iL9q5l8m3qBzBe3XIjJ8xKuEVP8EjeMRYzc9iCmDuiB8gFMn/wDBOe974+jdvlV
+	 9sljoIb/I0FzsQA2e1sLTw4U9He9GaQKLbohlvONjKH/kToDMAzbFN25bhkJahlei5Fi4
+	 MBWAIhsCK64ret6ajYKuaJedULTvUgNIGCklO9OUu9mmKsIldgDcaYFygHEh4SQF9G1vW
+	 +HxyW/DJK+zF0dYc/EBZvcN8+EqTxR7oTnVnhLwjq5nlRs/d1Z3KDtSZmt8ZjwwjeN0jl
+	 0MGHA+ZmPVMx3cUZ7H6WForuqgOgUyBraSsYh0qoLRsNRhWCWk0LXjM4IqTj2lzdt1g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798030524;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I1DhaYYdfM06mS+ZveOH2xOVIz9Ot91NHV0JhC7FxQw=;
+	b=jtH1Q8KXvPi9uHq8QcIz7ABNOO/fipHimnNZ6aQBFTxuZ5Jmi2lw79i9FGImvI9m0jYX
+	 q53dBcU/ydDopt3X6NdDux9nfDiObrQPpJi76LTyPGFvGFQYUQObLkXDz8Kq9ZAG1ChgA
+	 0nnZFCv1vhOvF7X/QpBEmQmXZE1P0KIB2oLsM9/WNh2b5h+UCOxJajL+hD0mW7MH3XM2M
+	 SAtP8raQwcR0LunNdbPoiCXMgpR9c2VHH+P3JGKTnNgcrMdtUlo/bb2g+rbcRIPZDIFBs
+	 ZRyVqpmyD+1GeB8oFew736vtibMxyYS8o+Boj6nfMzQ48ZS19lnq76A5Hfn8hfCc7SA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8279606A333
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 12:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8279606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eX4TOrc9;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BWGdQTTf
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNCaYT23452479
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 12:54:05 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/Ah8ZD5yVMT2FitRySW7TmU3Diab7hKDZC06ddZoC0c=; b=eX4TOrc9sZzpl4S0
-	Qv4SG0jtN7oC67uwIMbYw4pFcNu+jSO0UFhrWiruH6ZZa+9Q0laUFOLINWMyWMwk
-	QolkG5UzNYRpkrOP3ymV/1t6YyCUJbkNV+0Hj8sgGJpMeVtDkg2nQlUNd4w4irzl
-	bHf2Ic9R9kdSISd+LqfTBIwjtwzpA2Xi92bCon8myUTVGP551iluvZC1iGPJ0n1L
-	LsYdXU18UeriaZ2CMYIH6JDnfUI7c4Tqd7fWLWJ0f0xeaGeSjU5u0yanEkdhKQAf
-	kzaxH1H3T63ppxevIOqaOb4QWCqwBQtIrdA+qr9+vFEoQ26t8Q4XddvyAs1KwJ6O
-	ItVzFA==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr6c5swcp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 12:54:04 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bba05c1250so2544233a91.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 04:54:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798030444; x=1798635244; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/Ah8ZD5yVMT2FitRySW7TmU3Diab7hKDZC06ddZoC0c=;
-        b=BWGdQTTfIdMs3wmHkoRqmXE4FniAPlHjjq3JmVPk7Zk+ciPf2p1OsrW/wK2q/4nc42
-         +xKRlFO5mFp7YOFGmFWXNEXe92+qu8OEH/QcFmKcNVN1Nsufo5KvllyqAmkas9mhRieJ
-         ThzU2CwKolU942GRRIEzmtksJ7/YwpmBD+5M0CUjcEGX7/95y7GeMBqyLkYCHk2gmQns
-         APhZJD3r4xxC6+9D99ip+8gr8JFsqgLxBUeDFqQO8f8lfEz+74UWQqJChC+izSX7GwsY
-         nelDFbWqCgzAWSXnzOV7D7Q1o6jNHagS+knsNEOK1kFFZyuNvPrveqfovgv57J/ZuE/d
-         yusQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798030444; x=1798635244;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/Ah8ZD5yVMT2FitRySW7TmU3Diab7hKDZC06ddZoC0c=;
-        b=Ruy3UUAGnDo9ORcg0n+RF35if7cZrjHyxXi8Iow0T8/eJ8oLQQUxj8og0N7yRWcdpf
-         +F3A1uDRJPttRVwvGtlpt0+z6EiLXJMMlpEeweifh2o8I8qwMbitHhqtjJcjyU/pRaFD
-         ImlehqylZLrSbn1eRPuR4tPzmPpzSwmqT1to/vwugEQZOE5YPYsVGEcU9zXbwpe6C14T
-         1m2qXXLkwGT+X1y77J+sFb0MBgzAa/XIVbh/ohTMSllKWmTiIoOw3dE0vU4OExYpthsp
-         LdIb0DlfDnPJyo9pGHS2bsh5AtModjQnnNQqZ3SmkpXlSy0Zh/egyvxb3RSf1MiMRVg+
-         IQKw==
-X-Gm-Message-State: AB4q+uF8c0IPTCMQ7U0N/wBclW+gILvSzSUTohYM7jyGXZeHue6jsAxH
-	EfyIRV2WYzEcW2Gw/1nVOPg94cS1/xqoa891jf3+TkBb6Mj4Jt7P2rxojhxhZIA1ex36+EHqUVU
-	PTuK66XEC0+H/FbgL6i439SBeYrLUJ1rDccBhElj5e9FrbsWBPCU/s7+h9FskHsGkPmJ7
-X-Gm-Gg: AZFdTZeDhXEB1TdtFGGT2l3vvnGIUwOQFv0sr59ebHdfm1n6mte3DVj42jyS5Vqw8bH
-	FCo7WKnjZi5623g3sW86g6N99i5xbsBdj+R1sGmwyHzJsThum/dF0H3fQkUnF1KAkwmu6kM4+D9
-	37U1qnL+XWetNp72RjX90d6fhmlmWNWbBowltSA4H2S/skydZlbRppuVzoDWKgvDJycUkUerTrc
-	za+fu17cNvMgy+YS74n298ZUb7mFkikNSSl+RZqhUykIiWDomRYW+3wonFQjjKGrryYJhCHj5Kk
-	H3PFfLXj6g+3z+0KckW3ioRggA5PBzCKbiHOK4b/PngQhkOMUqTK9+fjjryU++0ocWJXzVEdSD5
-	3r/hZqbGNsja/dym1wuQCBp6bvTOx/ghZt6u/Lf61LQrBx6HOMN3o9jO6+gguSbG0TXby3bA6N7
-	3MDAuuSAdAGPoiLYse+g==
-X-Received: by 2002:a17:90b:5748:b0:3b9:9380:7b81 with SMTP id 98e67ed59e1d1-3bbbb48d65bmr5016850a91.10.1798030444180;
-        Wed, 23 Dec 2026 04:54:04 -0800 (PST)
-X-Received: by 2002:a17:90b:5748:b0:3b9:9380:7b81 with SMTP id 98e67ed59e1d1-3bbbb48d65bmr5016835a91.10.1798030443694;
-        Wed, 23 Dec 2026 04:54:03 -0800 (PST)
-Received: from [10.219.2.40] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd248besm22100969a91.2.2026.12.23.04.54.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 04:54:03 -0800 (PST)
-Message-ID: <c33c329c-df6e-48e3-bc32-08224731c066@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 18:23:58 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id C593E1F000D9;
+	Wed, 23 Dec 2026 12:55:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798030524;
+	bh=I1DhaYYdfM06mS+ZveOH2xOVIz9Ot91NHV0JhC7FxQw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ICpCUzGKhxJ6GxyKrvemsFxUKKvcI2Ez/xWgosNcg1NCwdqCN5HMPzv2H1BSNGvPl
+	 0+8eah5JhcaTk7c2JUXXu9njNQQ8cfUBAnC/i0cshnEARBrmo3AfDJyUDwJkRTXJhS
+	 rkb+IfzJHBon+RfAjDCK6iB92aOiW0b0oIvW7rmEI2UQfR6EKYKjNn/1LsmwRNnI+A
+	 HYy9GBG9XqJ6p0N28dB6u5mRqmrq90MswsR7nuHw5Ir2GbSHSxGeYzVp2RlU4gM3gZ
+	 lOtJAXvp1a9k3ID/czjGUPw9AIftMwmaE/G80h2/hVADSo+RFwvbX6kQFuWoq+x3xw
+	 NCZNltHgcnvRg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 40F5C56F1B;
+	Wed, 23 Dec 2026 12:55:23 +0000 (UTC)
+From: Dzmitry Padvinski via B4 Relay <devnull+schinerea.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 15:55:17 +0300
+Subject: [PATCH] drm/msm/dsi: Fix the link clock of 10 bpc DSC command mode
+ panels
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,173 +83,180 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
-Subject: Re: [PATCH] arm64: dts: qcom: add TSC2004 touchscreen support to DLC
- panel
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261211-rtp_touch_enablement-v1-1-4359f3e4dace@oss.qualcomm.com>
- <c06ff9d8-436e-456d-834d-dc56c5b876f3@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <c06ff9d8-436e-456d-834d-dc56c5b876f3@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-dsi-link-clock-v1-1-c8c567de449f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIALTEK2sC/yXMQQqDMBBA0avIrDuQRLHYq0gXmox2qkTJqAiSu
+ xt1+Rb/HyAUmAQ+2QGBNhaefIJ+ZWB/je8J2SWDUabUxuTohHFkP6AdJztgWRRKV29HedVBiuZ
+ AHe/3sP4+lrX9k12uC8R4AtUYB3tyAAAA
+X-Change-ID: 20261223-dsi-link-clock-6440197de39f
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ Pengyu Luo <mitltlatltl@gmail.com>, Jonathan Marek <jonathan@marek.ca>, 
+ Eugene Lepshy <fekz115@gmail.com>, Danila Tikhonov <danila@jiaxyga.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, Dzmitry Padvinski <schinerea@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798030522; l=6702;
+ i=schinerea@gmail.com; s=atropa-linux; h=from:subject:message-id;
+ bh=GmhZMmkEPsAA1Zs7xXBXZHFBllWalT6/YCe7LkwZpGA=;
+ b=ASsKLAKTjjDJBCb1XFrjkNhySsqdtQIyDHjiFhOfJK5Lx2kfucaVL4Dezzm4KurGuoMKzGNY4
+ gYqOd+w62KQBAg00RPinGjuxE3EPdt+wqoF/g/fFKMY5Tzy0Tm+iBtB
+X-Developer-Key: i=schinerea@gmail.com; a=ed25519;
+ pk=5CASicq8nCBab3igHJGIWqYExRitYvFBiS1VGSn10js=
+X-Endpoint-Received: by B4 Relay for schinerea@gmail.com/atropa-linux with
+ auth_id=1978
+X-Original-From: Dzmitry Padvinski <schinerea@gmail.com>
+Reply-To: schinerea@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA0OSBTYWx0ZWRfX1xuI5L8mo9eR
- zLY1Uppcc8O6qnNRXjp0aAG4sYVc9uOLiPrSa9BfKPCgeWUDOuASSS3Vniyr8X5DRAGNFdndrZv
- oKwbB3u4rVU7U51WGY81/axIA2YLRAeJRgA634AsPEbzIsKrFPZ4749gXk11qI5z9jT4RkLtoUI
- lePdHRCLvAmiUPMZ5x+4g1mUGvcXUAKDUejziGSWwrZg0Dwmg33IRG8sw3PZ0ya2m6yj9uaxvhY
- 4t0uyWzOBAON+xrTQFSvUfNiTOORNt/lXQ+M44Bu5Q30cyyl3itDm9mbl+ttUgq06VUYLm9RCSz
- BDCb+qBxyQAVgnt6Zs4iBrfTJZw7Yw4iuuRFFUnis/7YiB+8yWUvLD7AaE7W5I4SDXsJTCvHqFF
- HFPDdFJ9Ue1DabfJD+Wb6iZwAbE4H6CdKopzVMa98FNQ9z5GqmTf+E4AzhVGGbbjBrEfdvhnQVn
- xXJY2P7WPD9UGzwDkEw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA0OSBTYWx0ZWRfXymgdiSdH2+j6
- bdqIbce1SgySHZ5e/LIP/EoEUeFhvk3CZvG9ApFSyZZNawUovZ4EfNzh26SkHpRFKFGJWZBwdSW
- +iap7n4/FFcTmiv33Ia2XN1PXV4tBdg=
-X-Proofpoint-GUID: 7CKbxTqq18bclXkfH1e8SoWLPV2OVh8c
-X-Authority-Analysis: v=2.4 cv=RbYFmFtv c=1 sm=1 tr=0 ts=6b2bc46c cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=r1yAk5_sCiAG5-hSgHEA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-ORIG-GUID: 7CKbxTqq18bclXkfH1e8SoWLPV2OVh8c
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1011 adultscore=0 lowpriorityscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 bulkscore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230049
 
+From: Dzmitry Padvinski <schinerea@gmail.com>
 
-On 12/11/2026 5:07 PM, Konrad Dybcio wrote:
-> On 12/11/26 11:52 AM, Phani Sahasra Akkinepally via B4 Relay wrote:
->> From: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
-> The subject doesn't match the expected style (what board are you
-> adding that touchscreen support to?)
-Thanks for pointing it out, I will address it in the next revision.
->
->> Add the TI TSC2004 resistive touch controller support on the DLC
->> panel overlay so touch comes up together with the display.
->> It sits on i2c4 at 0x48, with its interrupt and reset on the
->> TLMM and a fixed 3.3V regulator for its I/O supply.
->>
->> The touchscreen min/size limits and the Y inversion are taken from
->> calibration of the DLC panel's resistive touch surface.
->>
->> Signed-off-by: Phani Sahasra Akkinepally <phani.akkinepally@oss.qualcomm.com>
->> ---
->> Add the TI TSC2004 resistive touch controller to the DLC panel overlay,
->> so the panel's touch surface is brought up together with its display.
->> The controller is on i2c4 at 0x48, with its interrupt and reset on the
->> TLMM and a dedicated fixed 3.3V regulator for its I/O supply.
->>
->> The touchscreen min/size limits and the Y inversion come from
->> calibration of the DLC panel's resistive touch surface; they are parsed
->> by the tsc200x driver at runtime via touchscreen_parse_properties().
-> This paragraph doesn't bring any value. For single patches you're not
-> expected to add a cover letter, since it ends up, as you see,
-> duplicating the commit message.
-I will remove the cover letter in the next revision.
->
->   
->> This overlay applies on top of the DLC0697 panel overlay, which is
->> listed as a prerequisite below.
-> The discussions on that series have stalled around 2 months ago and
-> they doesn't seem to have been restarted. What are we supposed to
-> do with this submission?
+dsi_adjust_pclk_for_compression() scales hdisplay down by the depth of the
+DSC source, bits_per_component * 3. dsi_byte_clk_get_rate() then turns the
+pixel clock into the byte clock with the bpp of the DSI format. The two
+differ for a panel which takes a 10 bpc DSC stream with
+MIPI_DSI_FMT_RGB888: the compressed line is divided by 30 bits, multiplied
+by 24, and the link ends up with too little bandwidth.
 
-This touchscreen patch depends on the DLC panel Device Tree overlay 
-series, which in turn depends on the DSI/HDMI (LT9611C) driver series 
-currently under review:
-https://lore.kernel.org/all/20261201-lt9611c-v7-v20-0-fbe0e5581b4f@oss.qualcomm.com/
-The dependency chain is therefore still pending the acceptance of the 
-driver series. Once the dependencies are resolved, we will submit the 
-next revision of this patch.
+On the Nothing Phone (1), visionox-rm692e5 at 1080x2400 and 120 Hz, the
+byte clock is 85.88 MHz, or 687 Mbit/s per lane. A frame takes about 7.6 ms
+of the 8.33 ms period to transfer. A commit which starts slightly late then
+misses the next refresh, and 1.6-3.3% of the frames are lost during
+continuous motion.
 
->
->> Validated on sc7280.
-> ???????????????????????
-This has been validated on shikra device. i will make sure to rectify 
-this in the next revision.
->
->> ---
->>   .../boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso    | 40 ++++++++++++++++++++++
->>   1 file changed, 40 insertions(+)
->>
->> diff --git a/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso b/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
->> index 2542abe59d34..c254af0f4e7e 100644
->> --- a/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
->> +++ b/arch/arm64/boot/dts/qcom/shikra-iqs-evk-dlc-panel.dtso
->> @@ -7,6 +7,7 @@
->>   /plugin/;
->>   
->>   #include <dt-bindings/gpio/gpio.h>
->> +#include <dt-bindings/interrupt-controller/irq.h>
->>   
->>   &{/} {
->>   	model = "Qualcomm Technologies, Inc. Shikra IQS EVK DLC Panel";
->> @@ -16,6 +17,19 @@ backlight: backlight {
->>   		gpios = <&pm8150_gpios 1 GPIO_ACTIVE_HIGH>;
->>   		default-on;
->>   	};
->> +
->> +	touch_panel_extavdd: regulator-touch-panel-extavdd {
->> +		compatible = "regulator-fixed";
->> +		regulator-name = "touch_panel_extavdd";
->> +		regulator-min-microvolt = <3300000>;
->> +		regulator-max-microvolt = <3300000>;
->> +		regulator-enable-ramp-delay = <233>;
->> +		gpio = <&tlmm 63 GPIO_ACTIVE_HIGH>;
->> +		enable-active-high;
->> +		regulator-boot-on;
->> +		pinctrl-names = "default";
->> +		pinctrl-0 = <&touch_panel_extavdd_default>;
-> property-n
-> property-names
->
-> in this order, please
-Thanks for pointing it out, I will address it in the next revision.
->
->
->> +	};
->>   };
->>   
->>   &hdmi_bridge {
->> @@ -75,4 +89,30 @@ panel_te_pin: panel-te-pin-state {
->>   		drive-strength = <2>;
->>   		bias-pull-down;
->>   	};
->> +
->> +	touch_panel_extavdd_default: touch-panel-extavdd-default-state {
->> +		pins = "gpio63";
->> +		function = "gpio";
->> +		drive-strength = <8>;
->> +		bias-disable;
->> +		output-high;
-> Drop output-high, the regulator node takes care of that
-I'll address this in the next revision.
->
->> +	};
->> +};
->> +
->> +&i2c4 {
->> +	status = "okay";
->> +
->> +	touch: touchscreen@48 {
-> Drop unused label
->
-> Konrad
+The discussion linked below already suspected this calculation of giving a
+20% lower clock, though for an RGB101010 panel, which is not affected.
 
-Thanks for catching this. I'll remove the unused label in the next revision.
+In command mode pclk does not describe any timings of the panel, it only
+sets the speed of the link. Use the bpp of the DSI format there, so that
+the conversion to the byte clock cancels out. The byte clock of the panel
+above becomes 101.77 MHz, the same as for an 8 bpc source, and a frame
+takes 6.45 ms.
 
-Phani Sahasra
+Video mode keeps using the source depth, which matches what the hardware
+consumes per pclk. Panels with an 8 bpc source or with
+MIPI_DSI_FMT_RGB101010 get the same clocks as before.
+
+Tested on the phone with Linux 7.2.9: the byte clock is 101.77 MHz, and the
+lost frames drop to 0.5% (4 runs of 9 s, against two series of 4 runs
+before).
+
+Link: https://lore.kernel.org/r/7fb9dd9d-13f9-7bba-93d1-08f42dd6ee38@marek.ca
+Fixes: b0e71c2637d1 ("drm/msm/dsi: Allow values of 10 and 12 for bits per component")
+Signed-off-by: Dzmitry Padvinski <schinerea@gmail.com>
+---
+An AI coding assistant, Claude Code (Claude Opus 5.6), was used for most
+of this work, in one long interactive session. It started from my
+report that a phone UI drops frames while scrolling. The assistant recorded
+ftrace on the phone, found that the panel transfer takes almost the whole
+refresh period, traced that to the clock calculation, and wrote the patch
+and the changelog. I decided what to look at, approved the steps on the
+phone and checked the picture on its screen.
+
+The patch was tested on a Nothing Phone (1) with sc7280-mainline 7.2.9,
+built with clang and booted with "fastboot boot". The panel ran at 120 Hz,
+with no artifacts seen and no new DSI or DPU messages in the log. Lost
+frames were counted from the compositor's frame times. The changed functions
+were also compiled in userspace before and after the patch: 8 bpc sources,
+MIPI_DSI_FMT_RGB101010, video mode, bonded DSI, C-PHY and no DSC give the
+same byte clock. Those cases, other panels and the 60 and 90 Hz modes were
+not tested on hardware. On mainline the patch was checked to apply, but was
+not built or booted there.
+---
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 30 ++++++++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index 486cbc5..74b8107 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -585,6 +585,7 @@ void dsi_link_clk_disable_v2(struct msm_dsi_host *msm_host)
+  * dsi_adjust_pclk_for_compression() - Adjust the pclk rate for compression case
+  * @mode: The selected mode for the DSI output
+  * @dsc: DRM DSC configuration for this DSI output
++ * @uncompressed_bpp: Bits which one pclk cycle accounts for
+  * @is_bonded_dsi: True if two DSI controllers are bonded
+  *
+  * Adjust the pclk rate by calculating a new hdisplay proportional to
+@@ -604,7 +605,7 @@ void dsi_link_clk_disable_v2(struct msm_dsi_host *msm_host)
+ static unsigned long
+ dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
+ 				const struct drm_dsc_config *dsc,
+-				bool is_bonded_dsi)
++				u32 uncompressed_bpp, bool is_bonded_dsi)
+ {
+ 	int hdisplay, new_hdisplay, new_htotal;
+ 
+@@ -619,7 +620,7 @@ dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
+ 		hdisplay /= 2;
+ 
+ 	new_hdisplay = DIV_ROUND_UP(hdisplay * drm_dsc_get_bpp_int(dsc),
+-				    dsc->bits_per_component * 3);
++				    uncompressed_bpp);
+ 
+ 	if (is_bonded_dsi)
+ 		new_hdisplay *= 2;
+@@ -629,15 +630,28 @@ dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
+ 	return mult_frac(mode->clock * 1000u, new_htotal, mode->htotal);
+ }
+ 
+-static unsigned long dsi_get_pclk_rate(const struct drm_display_mode *mode,
+-		const struct drm_dsc_config *dsc, bool is_bonded_dsi)
++static unsigned long dsi_get_pclk_rate(const struct msm_dsi_host *msm_host,
++				       const struct drm_display_mode *mode, bool is_bonded_dsi)
+ {
++	const struct drm_dsc_config *dsc = msm_host->dsc;
+ 	unsigned long pclk_rate;
++	u32 bpp;
+ 
+ 	pclk_rate = mode->clock * 1000u;
+ 
+-	if (dsc)
+-		pclk_rate = dsi_adjust_pclk_for_compression(mode, dsc, is_bonded_dsi);
++	if (dsc) {
++		/*
++		 * In CMD mode pclk only sets the speed of the link. Use the bpp
++		 * which dsi_byte_clk_get_rate() turns it into the byte clock with,
++		 * or the link gets too slow for sources deeper than the format.
++		 */
++		if (msm_host->mode_flags & MIPI_DSI_MODE_VIDEO)
++			bpp = dsc->bits_per_component * 3;
++		else
++			bpp = mipi_dsi_pixel_format_to_bpp(msm_host->format);
++
++		pclk_rate = dsi_adjust_pclk_for_compression(mode, dsc, bpp, is_bonded_dsi);
++	}
+ 
+ 	/*
+ 	 * For bonded DSI mode, the current DRM mode has the complete width of the
+@@ -657,7 +671,7 @@ unsigned long dsi_byte_clk_get_rate(struct mipi_dsi_host *host, bool is_bonded_d
+ 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
+ 	u8 lanes = msm_host->lanes;
+ 	u32 bpp = mipi_dsi_pixel_format_to_bpp(msm_host->format);
+-	unsigned long pclk_rate = dsi_get_pclk_rate(mode, msm_host->dsc, is_bonded_dsi);
++	unsigned long pclk_rate = dsi_get_pclk_rate(msm_host, mode, is_bonded_dsi);
+ 	unsigned long pclk_bpp;
+ 
+ 	if (lanes == 0) {
+@@ -676,7 +690,7 @@ unsigned long dsi_byte_clk_get_rate(struct mipi_dsi_host *host, bool is_bonded_d
+ 
+ static void dsi_calc_pclk(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
+ {
+-	msm_host->pixel_clk_rate = dsi_get_pclk_rate(msm_host->mode, msm_host->dsc, is_bonded_dsi);
++	msm_host->pixel_clk_rate = dsi_get_pclk_rate(msm_host, msm_host->mode, is_bonded_dsi);
+ 	msm_host->byte_clk_rate = dsi_byte_clk_get_rate(&msm_host->base, is_bonded_dsi,
+ 							msm_host->mode);
+ 
+
+---
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+change-id: 20261223-dsi-link-clock-6440197de39f
+
+Best regards,
+--  
+Dzmitry Padvinski <schinerea@gmail.com>
+
 
