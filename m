@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018255;
-	b=CcIQixgIHhUuWpB4ZLNFcvW9qoCcICtvcUMuY6ily0KQObtwJarlOQWEWorJWz6R3wGT
-	 YbQT7PP5fUCFSldiADUhnN5RTOp6BnVPYPq6SqtBJudKSjCUrwr/TqvqMU/pUxOlDvT5k
-	 Dju0wdQQ5cw24vnucshR44czx4G6/iAUMmEkZ2chqcCdrlm1qL5Lod2KBZWQ7s5BeMnTb
-	 d/BF6wMfArqs8kRZCORTJZbuNNnPGqTrtjrTsQI6Uc7ldwmHpBrLMkYdx1G8YS298hHoK
-	 2A1+hiNb1MxlYZSNoHiKmJhN51P0yfnS04WDvuXxZIelDnjkLbaxG46i35bzUuCH2gQ==
+	t=1798018312;
+	b=ow+FXZwUoFV1dz6NXPOoNL8RauO1bez0u3BJocilaprK101y09Q6+KTNhTDDuAy5z+YH
+	 Nc6zRLQDWIR1E3ItZNjhaecIB5KtuYLQnFtocrdAUOLJ+faj56JeCTs2pbR+oqdT4fmgR
+	 2hbc1I3TbK5JB/fti9T6bCEnijEcHE5r24E7q/Khy/Qdu04J4G30EiX5Mh1EU+m4aNMTw
+	 pICjW2YSTIMQd1qpDje7Z0bfY4Vzs18FFCZtT/n2LxmLjiK9BTcfumRb5EoTYqtcr676U
+	 1od/waFfqcvVwsahXeCF3RHipPK5upQNt3E9/dwXP/s2IuAVwJggBNY0eQdAdg+wA7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018255;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/hzPHxanH9CtWaI9Dvo3/ZvQixOAMxaQA8zbAmU88d4=;
-	b=ZPSQj7mPoHiuVCxIaqIy0gFnzaujsQDWKkHXLgyQXxbhCzq+TrdISBATgfanwUqmj/22
-	 6wuD4JOcAvsv08NUIZw9BEK4feXgfT849u/R6Ke26H7PhATzbkg13yyVhBmrv4fNf4ygZ
-	 WfuQ0twqYrF+4HC9NiA7tX+W6t9nQxy6jAJ4sDCfMkUzdgFqgGPNv/R8P7z63260OVX7O
-	 quoBMykCb/Zd0xvuibQjr1zLOkmuH+ZVKXB4h51sNXtF+wg7MHV9lwjOfKcRa6VCImRIu
-	 T3qNIwmClAiSDJhI/rR1M04+ysEqwnJjudsP7Ce0BLZC++GPsCP0wWNJqcrvtOkAPnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018312;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Encoding:Message-ID:Date:MIME-Version:User-Agent:From:To:Cc:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ToRjn4SB8XFvjb5vlwcjzCnaszDCTCrnVaxD6Atlboo=;
+	b=zT6+bFV3km9M7hnqbaXbl+t2Y7GDjn83zrv9Q9JVuf389oMe3xPp8IOOjKPZyfQm4bTt
+	 E6QUKUFTEfaPCpe6Fx8kf1CKRL90GMr30G7UPGYz4nvykrtrma8HNQIWf+lZph8EQdErO
+	 YEniaACXQ6eVk/QyWCNz1NOx2Z5GFJCSvCHb3XQcH3pL5sxj7tOnf9ibrrF/TO23+PrEw
+	 NKcjglaAHPJ0DDWODjD2bdAiBqphCms0GkgZGLL4yvMjxkJ7eUnZ1VAkbMPRdM/d2pfcA
+	 2sh0uKSL5gT8XAnadHIwZYH4dFrLEQGVhRhbI/Elx2d7xba6wzIEy0oeE+3Vf++vzrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHCeyx7R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSOWY2gQ;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0293F606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:30:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D63606A333
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:31:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8D63606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NHCeyx7R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7111F000DA;
-	Wed, 23 Dec 2026 09:30:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798018254;
-	bh=/hzPHxanH9CtWaI9Dvo3/ZvQixOAMxaQA8zbAmU88d4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NHCeyx7RwWhltqbYykiyjHSO38sbJhXLViqEOL4LGKQfOmePzZewzu/T3MAkomTRT
-	 x7GCDK7IRRx996+NTAQjDPc5SVPgqjVKgiGfWTpOASHQrLfOdlbnKOwVnA3M4sNYXY
-	 4zg43hqrnHV48oCkmokG61khIfhiDTXg/1FA8mN2ndaiqMOUdleBtmBbhzF9MR0oM+
-	 6dkHiBwogjwwTJqUwsWz6Kq32xHOapTKhDkgLue7EUuyGy4yJ8w4xbfUpbb1zE7GVg
-	 S5r0EGu+6uEoYox8/bXqvcJkBSp7PaAeOweDubN0XFlhWTsuW6+bv1IK51EmuGrhQ1
-	 dyCkXHxfparFw==
-Message-ID: <sashiko-outbox-285867@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] media: iris: don't restart Gen1 decoding when the
- sequence is unchanged
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Rapaille" <alexandre@rapaille.org>
-Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
-References: <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSOWY2gQ
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso12589605e9.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 01:31:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798018310; x=1798623110; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:cc:to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ToRjn4SB8XFvjb5vlwcjzCnaszDCTCrnVaxD6Atlboo=;
+        b=iSOWY2gQFB7jxs630Y5qydRSW8rljXAz+m8bVYJPZXXixzm6hYKBFIXonumFdeh36u
+         eejs/VhMuPtKd0p9HmreWy4awvRQUgecHMmRttXkwKQA6BZyGW/ERgoZWoRDrunXqDqN
+         VRGXxqSqDboddcohzZuc2mRFVqIpo8kwa1OTQGgm5kmgXH/xJgF/aCi/RHHj959E7wBG
+         wive01R6Ddt46igR2D6gORyHSrcokXcRkmWSCpZAhdOEZHMB+VUPBCc+IhPISzrT9t+F
+         0oee7bB/bkE2n8bP55N8uXz4YaBj5aY3ChIY10yptPDkEolkFOA+v2HywUPTmCARjSsU
+         VWnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798018310; x=1798623110;
+        h=content-transfer-encoding:content-type:subject:cc:to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ToRjn4SB8XFvjb5vlwcjzCnaszDCTCrnVaxD6Atlboo=;
+        b=Uz0woLTjbnqP7eYDPn1UWBowYaqddBhwmSUDTPX9G3ukXEOJBQ2mXdAAaVaS1GIyj0
+         XCvzzZDLpV7Sb4vT43PMeOx+AHtWr9jxHsWb7HbcQ/kD4B/e4+T2yqLvwDI467rGzo6y
+         4w2Kkasuf6V3Y80t+MF2TIqlpkPUanm9dz9YiuOaZXu4ZYV/BqhIqvw+SxBdvW4H0V6J
+         3rVXj0mjwV89kEMF6wTuiFUyXPNAJj34xA9ExXy0QJaW93BRLeqn6vb6VrMd8apYHaYs
+         z/OArKuuZBHxJnM+WLBxx4f0wQsn50AyRWVCwmFnTROyH4mwCixEIqQFURLte/hAeL4f
+         k9Iw==
+X-Forwarded-Encrypted: i=1; AL+hErGRzXyLS3BymzUusTtg0vC+2kLFf6x2/0fYky5KizIL42sVJqM7fE89dne189ue1iHkkKnXkuNgK1AxVWVb@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGSCUFMZ1zKJ8ETIRwL1OzkpsFIi78nzgG4F696GpyAjvYF5NB
+	goTmlt72qiARw5sK9XKS0MpDA1XxkafCr1pe5OuICzB0r12zLppC3re4
+X-Gm-Gg: AZFdTZeiA45PZqng148+On0CFwdrewtb2EvXQ4rBLEEEtUKUlo0NMWuhwa1u2+B+7e8
+	tswskN836FatYN91w9/ah5myLTHXaqM2WOv1fg+uSvXd3s0G+Ekp1GI2Mp3d2aI0YiRRwfrqBN/
+	NKvUPsS0TovjcoCV6qzT0QEgArb7NnLHoouDVc1G4z58DV1c/6OUHsd5674aGRbRJL+jpow+pXy
+	w0C0fDu5sE4zL3aN7+lNyLDWTAYDApqwPSoCFCoIKLY6GdaqNeoDn8xBiags8HFGzMeuwk71DDe
+	ZJp3VvdoHJN7Ce2gCMnN65quARpb9JloWhkflBgQc4iLV9pu32cnP4yzjgEnpMaRYexxuYHd2m4
+	pjzNt8v5s/awP1kDxM1lkBgYt3OinwsWr7LOMf9t7jEDU2GlONsxaZc/JWS9CM21fuiwLsQ+bhE
+	T80KeidDLTm1KxjiGfLqk//IqRwki1sEMdkr6DiSM2MOXy+X5jhpf4u3gYrtq0ZjZpZTS06SUHN
+	P/UctFtrfyMCutJY8AiYmhXX+SMDCQohWFMaZtx0IQ411V1vOvMXeVZGCsZE8DYseLcmMbzpPOx
+	7g0KZ6nm1j24aYajkZ7+QqbQtJv0SOAxKThUzxCfp6TG0m4wW2n4eoE2e4t40K0HcV7KHO/LEdo
+	Vh3BBM9wHxDCZhlYORxIv8tlwhsJlwd14iPsAqj84CYDCSgZJBdnYmTIQznCULSCIujsSqkOUNC
+	oSRfUHNyX6X9u9NogQPXuX0DdDf0vePMd9J4YmxYASBMUZW6A3EjvcafzvaggM0R13HBOWZIUrD
+	2vharbcccQ0Rw5lv8Q=
+X-Received: by 2002:a05:600c:34c3:b0:4bd:a4e3:a6bb with SMTP id 5b1f17b1804b1-4bdcf8be5cemr88322505e9.10.1798018309940;
+        Wed, 23 Dec 2026 01:31:49 -0800 (PST)
+Received: from ?IPV6:2a0c:5a82:c806:b800:c90e:9aeb:21de:585b? ([2a0c:5a82:c806:b800:c90e:9aeb:21de:585b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm349330115e9.5.2026.12.23.01.31.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 01:31:49 -0800 (PST)
+X-Encoding: 8bit
+Message-ID: <179801817593.382350.17491054554636592651@gmail.com>
+Date: Wed, 23 Dec 2026 10:29:35 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,86 +93,75 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 09:30:54 +0000
+User-Agent: Mozilla Thunderbird
+From: Coldboot48 <fpestudios48@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Sebastian Reichel <sre@kernel.org>
+Cc: Aditya Choudhury <mail@inferno0230.in>, Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/2] Add OPLUS OTG VBUS quirk support
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: iris: unlocked vb2_get_num_buffers() in
-  iris_hfi_gen1_seq_unchanged()
---
+Rebased on linux-next next-20261221.
 
-commit 41672d139034cb241115953e6b7c227b653c1110
-Author: Alexandre Rapaille <alexandre@rapaille.org>
+Changes in v5:
+ - Address the sashiko-bot review of v4:
+   - Handle NOTIF_OTG_ENABLE/DISABLE only on the OPLUS-compatible quirk;
+     other firmware keeps the unknown-notification log.
+   - Serialize the OPLUS setup: enable_worker holds battmgr->lock across
+     the notification request, USB_OTG_AP_ENABLE and the initial VBUS
+     replay, and otg_worker waits for a setup-done flag.
+   - In otg_worker, recheck service_up and read otg_enable under
+     battmgr->lock. Bail out of setup if requesting notifications or
+     enabling the AP fails.
+   - Track a pending-notification flag, clear cached OTG state when the
+     service goes down, and replay VBUS only after an actual notification
+     from the current service session.
+   - Disable OTG VBUS and AP enable in release_client().
 
-media: iris: don't restart Gen1 decoding when the sequence is unchanged
+Changes in v4:
+ - Resend the unmodified series via SMTP: the v3 patches arrived with
+   their long lines hard-wrapped and did not apply. No code changes
+   from v3.
 
-This commit avoids restarting Gen1 capture when a sequence-changed event
-reports identical stream parameters and sufficient capture buffers,
-resuming decoding directly instead.
+Changes in v3:
+ - Resend the whole series after v2 patch 1/2 arrived with its
+   "diff --git" line wrapped and patch 2/2 never reached the list.
+   No code changes from v2.
 
-> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/=
-drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> index ffa98139f0eb8..91c676df01ce3 100644
-> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> @@ -172,9 +172,38 @@ static void iris_hfi_gen1_read_changed_params(struct=
- iris_inst *inst,
->  	}
->  }
-> =20
-> +static bool iris_hfi_gen1_seq_unchanged(struct iris_inst *inst,
-> +					const struct v4l2_pix_format_mplane *old_ip,
-> +					const struct v4l2_pix_format_mplane *old_op,
-> +					const struct iris_hfi_rect_desc *old_crop,
-> +					u32 old_fw_min_count)
-> +{
-> +	const struct v4l2_pix_format_mplane *ip =3D &inst->fmt_src->fmt.pix_mp;
-> +	const struct v4l2_pix_format_mplane *op =3D &inst->fmt_dst->fmt.pix_mp;
-> +	struct vb2_queue *dst_q =3D v4l2_m2m_get_dst_vq(inst->m2m_ctx);
-> +
-> +	return ip->width =3D=3D old_ip->width && ip->height =3D=3D old_ip->heig=
-ht &&
-> +		op->width =3D=3D old_op->width && op->height =3D=3D old_op->height &&
-> +		op->plane_fmt[0].bytesperline =3D=3D old_op->plane_fmt[0].bytesperline=
- &&
-> +		op->plane_fmt[0].sizeimage =3D=3D old_op->plane_fmt[0].sizeimage &&
-> +		op->colorspace =3D=3D old_op->colorspace &&
-> +		op->xfer_func =3D=3D old_op->xfer_func &&
-> +		op->ycbcr_enc =3D=3D old_op->ycbcr_enc &&
-> +		op->quantization =3D=3D old_op->quantization &&
-> +		inst->crop.left =3D=3D old_crop->left && inst->crop.top =3D=3D old_cro=
-p->top &&
-> +		inst->crop.width =3D=3D old_crop->width && inst->crop.height =3D=3D ol=
-d_crop->height &&
-> +		inst->fw_min_count =3D=3D old_fw_min_count &&
-> +		vb2_get_num_buffers(dst_q) >=3D inst->buffers[BUF_OUTPUT].min_count;
-> +}
+Changes in v2:
+ - Use the board-specific "oneplus,salami-pmic-glink" compatible instead
+   of the boolean qcom,oplus-otg-properties property.
+ - Rebase onto next-20261221: BATTMGR_USB_PROPERTY_SET is already handled
+   by the driver and the work items follow the current enable_work life
+   cycle (INIT_WORK + disable_work_sync).
+ - Resend without long-line wrapping so the patches apply with git am.
 
-[Severity: Medium]
-Can vb2_get_num_buffers(dst_q) race with concurrent buffer removal or
-creation on the capture queue?
+Testing:
+ - Patch 2/2 applies (0001+0002) and compiles against next-20261221
+   (qcom_battmgr.o, clang 23.1.5); checkpatch reports 0 errors and
+   0 warnings for both patches.
+ - The quirk itself was previously validated on a OnePlus 11 (SM8550,
+   salami) running mainline 7.3.0-rc5: with an OTG adapter and a USB mass
+   storage device attached, the port switched to host mode and xHCI
+   enumerated 058f:6387 (usb-storage, sdg); unplugging it returned the
+   gadget side.
+ - The locking, state tracking and teardown changes added in v5 have not
+   been tested on hardware; only compile and checkpatch were run on them.
 
-iris_hfi_gen1_handle_response() only holds inst->lock, not dst_q->lock
-(inst->ctx_q_lock) or dst_q->mmap_lock.  Because iris_v4l2_ioctl_ops_dec
-exposes VIDIOC_REMOVE_BUFS and VIDIOC_CREATE_BUFS, userspace can mutate
-dst_q->bufs_bitmap while streaming:
+This series was prepared with the help of an AI coding assistant; the
+submitter reviewed the code and takes responsibility for the submission.
 
-CPU0                                 CPU1
-iris_hfi_gen1_handle_response()      v4l2_m2m_ioctl_remove_bufs()
-  mutex_lock(&inst->lock)              mutex_lock(&inst->ctx_q_lock)
-  ...                                  vb2_core_remove_bufs()
-  iris_hfi_gen1_seq_unchanged()          mutex_lock(&dst_q->mmap_lock)
-    vb2_get_num_buffers(dst_q)           __vb2_queue_free()
-      bitmap_weight(bufs_bitmap)           clear_bit(..., bufs_bitmap)
-                                             <-- data race
+Signed-off-by: Coldboot48 <fpestudios48@gmail.com>
 
-This causes a data race on dst_q->bufs_bitmap and lets
-session_resume_drc() resume decoding even as capture buffers are removed
-below inst->buffers[BUF_OUTPUT].min_count.
+Coldboot48 (2):
+  dt-bindings: soc: qcom: pmic-glink: add OnePlus salami compatible
+  power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
 
-Note that taking inst->ctx_q_lock here would invert the lock order used
-by vb2 callbacks, which acquire inst->ctx_q_lock before inst->lock.
+ .../bindings/soc/qcom/qcom,pmic-glink.yaml    |   1 +
+ drivers/power/supply/qcom_battmgr.c           | 120 +++++++++++++++++-
+ 2 files changed, 117 insertions(+), 4 deletions(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223-iris-gen1-=
-seq-unchanged-v1-1-3daa31ff751e@rapaille.org?part=3D1
+-- 
+2.56.1
+
+
