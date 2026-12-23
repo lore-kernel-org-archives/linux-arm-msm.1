@@ -1,143 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045054;
-	b=txhFkaNAz2wotwCnIuMVZ1c1ccsloaCmCNIsZQThDH24KzLkY7IVHC8CuK6Yqzc+PLNm
-	 U/sHphN+UIiYUYr39L3TBBFyGQRCKhOTYpQR6TAbncBa6BfnPvDwm87D0ey/L1HP5hr/S
-	 Fj9HRhD8zq+TIIOlysZmR3yVOSR4L+M2Q5cVv29rRozBKJrpcr+QbT8VtskeeQFtjO44X
-	 0bJ0Rpte6BKCmyArL+IXD3bih9XXpUGVU31jMqm0i3D4sdhHQRn/Veb+1c7+RtdyR+hWh
-	 Lrd8Cg5arjuR1wEs4JfcH1dL7u6E3py2QivgwkDOTrKtYRLWqxqaOhgYWnQAWNmX1hQ==
+	t=1798045137;
+	b=nfvB2gr2gGdLQhhQTyaLiUcOuASez8svllOnYfJN6ZHgHlvKkpxqYfOYnrQomeduqq93
+	 GHaLuclaTjd+hNLavt7aGc33wPCsdqFSha539BHM/sXAht0mo96Pt4SZ1n9y3Lpmv73Ru
+	 2qEvgrJl6369JGjBjZTU8fxcaqWbJ1lWOq9PSIThVQSRxv+tglhrIVfrv8PpmP2Q3iEEC
+	 99wDiHI+K7MeMDo2mZqHZJoSWOQyFFPAQMBtsfEePUynno4vkIs0resyeGKTgrQmy5deb
+	 le+vhuAd+w4ENuagCXDKzwsbZkjd2X9AP0sY6NA9p22Bh1awwy8gtqXHvyILqnfs2qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045054;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Y0WropaZLbZR1ZE1l7UVpFir7Kd1xQc/QdYoejEEPyM=;
-	b=QTKggnaBewb84jy6PQM+HtBH5xhcGg0GC7ce3XOtW/C5WEuuhbJR88vy7tosgZeQQpLQ
-	 jQxh3UYeDDOftDw0mb5FVu8VrZu66smLfMS1JF9CNuKc6MIx46q0yVZtyjXdW1xcGiVNq
-	 IHlCET9aaJsKYpoleZe6y9utnH1000BqTt/I1XlLFilwH+DfAtX2ZOyxoZKuROvoi03Ml
-	 chyqe6AVJIhjU7SghMOS/RbcSjbhrRPj0BKfah6mZ3O7zfiaZL135UDm2+vDDU3OIMzSo
-	 o7EcZhn01qVRx9VsDKznaCW44GTAEGunElF26LQGqW1L1qQ7+7xo+EUehTlbK4Ip4Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045137;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=zdrPmzKjRnLryDtk21K55PkqnEXkkZSrmMnACty7RL8=;
+	b=3+n2KD7tsiJIXfu86e8nZvHJVsiZI46ll553R7knQkBupmIpPFU+KVICLbVdDB7qIgin
+	 gKvwHvOJpWpnAOnZMnRA+l9B1dAqOaP9L0sbwxouFbDQ2aMgDDj9t4RhywjjcFfb2IIjR
+	 eHnCfFZf4UOh9JfjdCyj8/YwsSV23QCemC7Evf8E9EQKgxrwo0+9ENPS1JDZRsA7Bpd8R
+	 rc7afdqxhAd6VJF53aQ9e6NPYsar9urCOAWBl8usKw215WHyBD0NU4X94i1H91/3UtKgu
+	 nI0IC6q4yuxLiJPGAuv76MWxBLoW0F8hrHltAoaWWLjIArrL6mv4YJbBmT2az1XTLAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=COK+q0uu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EVCclfds;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDieUFMi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9E9606A33A
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 16:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F9E9606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96255606A31A
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 16:58:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=COK+q0uu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EVCclfds
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFqBhS2942104
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 16:57:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=Y0WropaZLbZR1ZE1l7UVpFir
-	7Kd1xQc/QdYoejEEPyM=; b=COK+q0uuDqv7EVSI0izshsoiXfGXENGJ/YN2/0DN
-	QpDLAvUOUkeT5riw0Gs1/TX7K2y0IhqJYmWsrWiWUADwI5eu6mDQh9+Iz5bG03aT
-	7gxZsVjnmRGG2JYFGzgLzsFuDqGtyGwolbXekzW1g8rPE09yRs5Cdv/KIyDBgyH1
-	GSGPAKGh2OS/MLUk5R06ZWsW7Vc9V/nqSIoNat2yzL0uW0hHtGbYCfLnUh0Q0L7l
-	1+IcLYFcZSAzLR6pn2zJjWAI3RswRkybOhgmz/RPkNvpJFG1t1zkVIL7yOg8T57P
-	KhXrPCyA87XLOjJw1oBuhstWRCgzsTavPknLXUMih1EUDQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr0bgbtrw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 16:57:32 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-95275a70b81so424162985a.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 08:57:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798045052; x=1798649852; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Y0WropaZLbZR1ZE1l7UVpFir7Kd1xQc/QdYoejEEPyM=;
-        b=EVCclfdsm2nh2hae18ax/GNf6mfAsmS8GQgJstArZ+OAd1SOPW99RjMhMj849n/ttY
-         VTTybOMCxoNblLASMZAvAPswvqzDMFliB4qbX8CnrrjVeCA/zaNSZlNvAFL8WCNCQLxY
-         jEJ3+VuO4KBQsoL2u423SlIR+vP1pGqFfPhWeQpTokIy9akUj6lRdWrQ5/VFFsDv2pTu
-         wVpJPV76eNmia2Ab8WHynPrV6lep0VqUCBrQ6a2zfNoEbRUf0KtmXjK86EAccd4v4y2r
-         0LPiXrwXbUcTQvt9+KiRw+zrqVeSTpKZmKoYY411la4i1wo2+aUJ917N+S79VSJZgmeL
-         oWIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798045052; x=1798649852;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y0WropaZLbZR1ZE1l7UVpFir7Kd1xQc/QdYoejEEPyM=;
-        b=h6limb6eAS/dBmKKAr2Q6KYtQNQd2W9hUDyf+gHUcCuGBlYw86snIxGtzkF7pXm19h
-         JTVpRiVNA5pbPTNN+hZ8xV28kwccilpeygobYyOxZnNfe1sbcvxzX+YxYnFisumum54A
-         o3w0wD3FrQBoLVYxVolDayA1cZF+O5r27LFB/qklqp+pkAKoDGhoVHrdG95cRNByjd3x
-         lgV+id2D9vv+e4L/zyRkqdw+eRj/G5DkL8vxQrDNpXCy7rFJSAfChHFFXSxj/6K0oPy+
-         QEw3LDONUGPWuLAMW/WyLvgLbdg70dGbC3q25S1hb4sD4GbKy/pr5eyLTcc9LJ+YtDKf
-         kZNQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4YYCjY1nlIC/6+cwWWjqKUX3UCuP8zQXqQRsuxVnpOBontQcJLBLSeKUEgoygkNF5/zo7gX86CmaeuHhN@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKVKfbwzpD4ZgGGcDCRdfV2QRqroOifeGthSPMhloJ77FWzs8g
-	HeStS+lg/W7BzXEBJ3XDdQ33DH+o861nDoBOJQmPLcHtVSIiIXOGp67xcZW/LDALMoj+hw3qvgq
-	GSz2EGap0wD6dLbb7bbrsiqHbSz9uipUU90VDLhIqzgtBWtcmH9QnmAhwvzve7659iGev
-X-Gm-Gg: AZFdTZeTEnvnxhDwGX3wYziVGVKjFOo90uH3mr9CugwWuXMb8HZnxJwMsjmvTkG1rrY
-	fi0zGzItNkKy87ywBP+gSBa8Y/7E54voS73llkrFrSFSizJ5Eonuh9jcssxBMA1Z2BG0Cm8xWPx
-	Er6yULqOJzfbB2pTrmdjw2DSlmjREovoV758K8TZ1zveB8GSX/xYCbNHPIid543/WAw2U+fo9a3
-	iHQJef0hv9ZputwlPUNm/msxcTkdoMiNTcb2ltxdGmHoQpcfBz/xEG3RyM6BJknlEh1dWtf3cts
-	OtVqGDFX1Ev6kykiORai4PkI2P63EM/kYcyNnFmVjuTIZly+dJkHZfkk+UqioVsaO9tPIiPTPpV
-	CHb6eaqS4IZA63kK+d6rQ1xQgs5tnkP91ggny27enO7DiUiPisDkqUqa7qBNjwjVYqFHPFRZTh5
-	8=
-X-Received: by 2002:a05:620a:404b:b0:94c:a422:4ddf with SMTP id af79cd13be357-955a2258177mr1365186485a.28.1798045051591;
-        Wed, 23 Dec 2026 08:57:31 -0800 (PST)
-X-Received: by 2002:a05:620a:404b:b0:94c:a422:4ddf with SMTP id af79cd13be357-955a2258177mr1365181485a.28.1798045050993;
-        Wed, 23 Dec 2026 08:57:30 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm445842315e9.2.2026.12.23.08.57.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 08:57:29 -0800 (PST)
-Date: Wed, 23 Dec 2026 17:57:28 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH RFC net-next v2 05/11] net: pcs: Add Qualcomm XPCS
- platform driver
-Message-ID: <ayv9eM9Nx7-jIz40@lore-desk>
-References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-5-8c0578d96f8a@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDieUFMi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAD6D1F000D9;
+	Wed, 23 Dec 2026 16:58:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798045137;
+	bh=zdrPmzKjRnLryDtk21K55PkqnEXkkZSrmMnACty7RL8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lDieUFMiUH9G8PP2Dql4Noz6rWQjxJl2ulgtO+p2x8f73vxYuBG0XD2Z9vLsr94Ja
+	 g3EoCINPt6woLdn/Rw7bjATnSqYkccL0FG1CtIHrsCRX96TTTiIf72WNPGcmIAqEjL
+	 VJuro0e43+RawC9rGXPGhoXL3uWV5v6u1vZ2Yt0L5HenlCQu+fCFO8zb+u1jiwgO/E
+	 /ejqDwC6952oojnCC0+aj576VeZTCVoR8Xzix8aPz8VRyHtmKjObjnWkvaqaARe88c
+	 Bh67onh5R98+fVw4+OzdvsZIKHySDr8bfnGxdssg6Gc49f9et26Pq69qciK/nq979m
+	 fTgRi6NF0yj4Q==
+Date: Wed, 23 Dec 2026 22:28:49 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+	Christian Cortner <ccortner@gmail.com>, Burke Cates <burke.cates@gmail.com>, 
+	Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org
+Subject: Re: [PATCH v2 0/2] phy: qcom: edp: Update v8 programming sequence
+Message-ID: <ayv9wldh_7iWeDE-@debian>
+References: <20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -147,510 +59,37 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="HbYcKkNbS1blOA9k"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-5-8c0578d96f8a@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: _kkZKAfQLjRZ_SYvKblGtw4FwlVf0P0z
-X-Authority-Analysis: v=2.4 cv=c/0+0h9l c=1 sm=1 tr=0 ts=6b2bfd7c cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=qh24eU0xhTbhELOcnyEA:9 a=CjuIK1q_8ugA:10 a=bodszLi_rmDpzCimioIA:9
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-GUID: _kkZKAfQLjRZ_SYvKblGtw4FwlVf0P0z
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NSBTYWx0ZWRfX9Gf9JdcTgDhB
- gxkZjfG0YaswbaW40CoQMWj5Qb+Z6X3POhBwXgwYaldhGGLeKlQLkO6cAWvtkh/rIL7+0Iu5RVT
- dCoctM/7yXjZNKcYmA1SjhH8ZWux7M0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NSBTYWx0ZWRfXxU+lkx8E9p+n
- Ue4Ia8zeaGunNxz8uUrtp+uWIHOLN67Gzxr1+vq76Zx7QG8Y33zHvFi0BYhriUFTmNN7Op7QxMS
- 2aG+QWDQp+caXZcb3Ni5XgFXa7ghM9AMdrOK2zmyzrv6iFwcLXHCs5ZeCeNtQt1y4RlObbXAIov
- h67bXsaXRkF9XCkPmqeyuAcnDZ5cckDwgoeL3HEk0tK+5Oc3aZPG02++DxVo/9KEmmCFhhAPEX3
- AufP8rFlE6G7zgUeuLm8UiqO+pxhzk6mZ2zgaKkirVvqyR6j6Bt0LTnLyHFHy+rxwrc1ct532LL
- 6BBU+o1hNeKt3TJSXZ52TDC92TTs7yMz7bdC03SYQ3bs1pJbcyT+A8GTrnwRGkCwTwTfAd8+Hax
- zNYPfTNvAqMyoozHxcJpIu1DYift2543oJXYrkQYUJvmFdmXBPYwKd+YS5Y4bDmIQbSwVIMajpA
- QdmO22BUdbod/B8SRBQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
- impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230065
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com>
 
---HbYcKkNbS1blOA9k
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Mon, Dec 07, 2026 at 01:57:25PM -0600, Bjorn Andersson wrote:
+> The programming sequences introduced for v8 doesn't work other than for
+> 4-lane 8.1Gbps. For 2-lane 5.4Gbps link training fails and for 2.7 and
+> 1.62Gbps PLL lock isn't reached.
+> 
+> Update the driver to match the documentation (and Windows driver for the
+> 1.62Gbps PLL settings), to get past the link training on lower
+> resolution monitors.
+> 
+> Changes in v2:
+> - Write swing settings (DRV_LVL) to the correct register
+> - Configure TX LANE_OFFSET
+> - Fail when asked to perform after-PLL with a single lane, since
+>   expected values aren't clear.
+> - Correct confusion between LDO_CONFIG and LDO_CFG, make sure LDO_CONFIG
+>   values rate-specific
+> - Drop 0x20 bit from LDO_CFG
+> - Initialize correct DRV_LVL registers
+> - Fix bogus AUXLESS_CFG1 write
+> - Link to v1: https://lore.kernel.org/all/20260622-glymur-edp-phy-v1-0-814b45089ac9@oss.qualcomm.com/
+> 
+> Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 
-On Dec 22, Mohd Ayaan Anwar wrote:
-> Add support for the Qualcomm XPCS driver that accesses memory-mapped PCS
-> registers through a virtual MDIO bus. It has a very specific translation
-> mechanism to convert MDIO read/writes to the actual MMIO location.
-> Additionally, ensure that the accesses don't cross the 0x5100 size
-> aperture.
->=20
-> The list of implemented registers in this IP is added as a comment to
-> make reviewing it easier.
->=20
-> The XPCS provider owns its CSR clock and keeps the optional eee clock
-> enabled for the provider lifetime.
->=20
-> While the IP supports additional modes such as 10GBASE-R, 5GBASE-R and
-> even SGMII, the current implementation only advertises support for
-> USXGMII. Since it supports USXGMII with CL37 AN, it sets the platform
-> flag to select it. Support for additional modes is deferred until they
-> can be tested on actual hardware.
->=20
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-> ---
->  drivers/net/pcs/Kconfig         |  11 ++
->  drivers/net/pcs/Makefile        |   1 +
->  drivers/net/pcs/pcs-xpcs-qcom.c | 367 ++++++++++++++++++++++++++++++++++=
-++++++
->  3 files changed, 379 insertions(+)
->=20
-> diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
-> index 108d47257bee..c11b677c99d5 100644
-> --- a/drivers/net/pcs/Kconfig
-> +++ b/drivers/net/pcs/Kconfig
-> @@ -33,6 +33,17 @@ config PCS_XPCS_ROCKCHIP
-> =20
->  	  If you have a Rockchip SoC with this interface, say Y or M here.
-> =20
-> +config PCS_XPCS_QCOM
-> +	tristate "Qualcomm XPCS controller support"
-> +	depends on OF && (ARCH_QCOM || COMPILE_TEST)
-> +	select PM_GENERIC_DOMAINS if PM
-> +	help
-> +	  Support for the memory-mapped DesignWare XPCS on Qualcomm Nord.
-> +	  This driver provides a register access bus for the XPCS core and
-> +	  manages the clocks needed for USXGMII link operation.
-> +
-> +	  If you have a Qualcomm SoC with this interface, say Y or M here.
-> +
->  endif # PCS_XPCS
-> =20
->  config PCS_LYNX
-> diff --git a/drivers/net/pcs/Makefile b/drivers/net/pcs/Makefile
-> index f9f6cf2578d7..95d404d46aba 100644
-> --- a/drivers/net/pcs/Makefile
-> +++ b/drivers/net/pcs/Makefile
-> @@ -5,6 +5,7 @@ pcs_xpcs-$(CONFIG_PCS_XPCS)	:=3D pcs-xpcs.o pcs-xpcs-nxp.=
-o pcs-xpcs-wx.o
-> =20
->  obj-$(CONFIG_PCS_XPCS)		+=3D pcs_xpcs.o
->  obj-$(CONFIG_PCS_XPCS_PLATFORM) +=3D pcs-xpcs-plat.o
-> +obj-$(CONFIG_PCS_XPCS_QCOM)	+=3D pcs-xpcs-qcom.o
->  obj-$(CONFIG_PCS_XPCS_ROCKCHIP) +=3D pcs-xpcs-rk.o
->  obj-$(CONFIG_PCS_LYNX)		+=3D pcs-lynx.o
->  obj-$(CONFIG_PCS_MTK_LYNXI)	+=3D pcs-mtk-lynxi.o
-> diff --git a/drivers/net/pcs/pcs-xpcs-qcom.c b/drivers/net/pcs/pcs-xpcs-q=
-com.c
-> new file mode 100644
-> index 000000000000..7b8d8d344491
-> --- /dev/null
-> +++ b/drivers/net/pcs/pcs-xpcs-qcom.c
-> @@ -0,0 +1,367 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Qualcomm Nord DesignWare XPCS platform driver
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#include <linux/atomic.h>
-> +#include <linux/clk.h>
-> +#include <linux/device.h>
-> +#include <linux/io.h>
-> +#include <linux/mdio.h>
-> +#include <linux/module.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm_domain.h>
-> +#include <linux/pm_runtime.h>
-> +#include <linux/property.h>
-> +
-> +#include "pcs-xpcs.h"
-> +
-> +/* Byte offsets and sizes of the 32-bit register windows. */
-> +#define QCOM_XPCS_SR_PCS_BASE	0x0000
-> +#define QCOM_XPCS_SR_PCS_SIZE	0x2000
-> +#define QCOM_XPCS_VR_PCS_BASE	0x2000
-> +#define QCOM_XPCS_VR_PCS_SIZE	0x1000
-> +#define QCOM_XPCS_SR_MII_BASE	0x4000
-> +#define QCOM_XPCS_SR_MII_SIZE	0x1000
-> +#define QCOM_XPCS_VR_MII_BASE	0x5000
-> +#define QCOM_XPCS_VR_MII_SIZE	0x0100
-> +#define QCOM_XPCS_REG_SIZE	0x5100
-> +#define QCOM_XPCS_VENDOR		0x8000
-> +
-> +struct qcom_xpcs {
-> +	struct device *dev;
-> +	void __iomem *base;
-> +	struct clk *csr_clk;
-> +	const struct dw_xpcs_platform_data *pdata;
-> +};
-> +
-> +/*
-> + * Temporarily document all registers implemented by this IP to aid revi=
-ew.
-> + *
-> + * MMD 3 (PCS), standard register window: 38 registers
-> + * C45     MMIO    Register
-> + * 0x0000  0x0000  SR_XS_PCS_CTRL1
-> + * 0x0001  0x0004  SR_XS_PCS_STS1
-> + * 0x0002  0x0008  SR_XS_PCS_DEV_ID1
-> + * 0x0003  0x000c  SR_XS_PCS_DEV_ID2
-> + * 0x0004  0x0010  SR_XS_PCS_SPD_ABL
-> + * 0x0005  0x0014  SR_XS_PCS_DEV_PKG1
-> + * 0x0006  0x0018  SR_XS_PCS_DEV_PKG2
-> + * 0x0007  0x001c  SR_XS_PCS_CTRL2
-> + * 0x0008  0x0020  SR_XS_PCS_STS2
-> + * 0x0009  0x0024  SR_XS_PCS_STS3
-> + * 0x000e  0x0038  SR_XS_PCS_PKG1
-> + * 0x000f  0x003c  SR_XS_PCS_PKG2
-> + * 0x0014  0x0050  SR_XS_PCS_EEE_ABL
-> + * 0x0015  0x0054  SR_XS_PCS_EEE_ABL2
-> + * 0x0016  0x0058  SR_XS_PCS_EEE_WKERR
-> + * 0x0018  0x0060  SR_XS_PCS_LSTS
-> + * 0x0019  0x0064  SR_XS_PCS_TCTRL
-> + * 0x0020  0x0080  SR_XS_PCS_KR_STS1
-> + * 0x0021  0x0084  SR_XS_PCS_KR_STS2
-> + * 0x0022  0x0088  SR_XS_PCS_TP_A0
-> + * 0x0023  0x008c  SR_XS_PCS_TP_A1
-> + * 0x0024  0x0090  SR_XS_PCS_TP_A2
-> + * 0x0025  0x0094  SR_XS_PCS_TP_A3
-> + * 0x0026  0x0098  SR_XS_PCS_TP_B0
-> + * 0x0027  0x009c  SR_XS_PCS_TP_B1
-> + * 0x0028  0x00a0  SR_XS_PCS_TP_B2
-> + * 0x0029  0x00a4  SR_XS_PCS_TP_B3
-> + * 0x002a  0x00a8  SR_XS_PCS_TP_CTRL
-> + * 0x002b  0x00ac  SR_XS_PCS_TP_ERRCTR
-> + * 0x0708  0x1c20  SR_PCS_TIME_SYNC_PCS_ABL
-> + * 0x0709  0x1c24  SR_PCS_TIME_SYNC_TX_MAX_DLY_LWR
-> + * 0x070a  0x1c28  SR_PCS_TIME_SYNC_TX_MAX_DLY_UPR
-> + * 0x070b  0x1c2c  SR_PCS_TIME_SYNC_TX_MIN_DLY_LWR
-> + * 0x070c  0x1c30  SR_PCS_TIME_SYNC_TX_MIN_DLY_UPR
-> + * 0x070d  0x1c34  SR_PCS_TIME_SYNC_RX_MAX_DLY_LWR
-> + * 0x070e  0x1c38  SR_PCS_TIME_SYNC_RX_MAX_DLY_UPR
-> + * 0x070f  0x1c3c  SR_PCS_TIME_SYNC_RX_MIN_DLY_LWR
-> + * 0x0710  0x1c40  SR_PCS_TIME_SYNC_RX_MIN_DLY_UPR
-> + *
-> + * MMD 3 (PCS), vendor-specific register window: 23 registers
-> + * C45     MMIO    Register
-> + * 0x8000  0x2000  VR_XS_PCS_DIG_CTRL1
-> + * 0x8001  0x2004  VR_XS_PCS_DIG_CTRL2
-> + * 0x8002  0x2008  VR_XS_PCS_DIG_ERRCNT_SEL
-> + * 0x8004  0x2010  VR_XS_PCS_XAUI_CTRL
-> + * 0x8005  0x2014  VR_XS_PCS_DEBUG_CTRL
-> + * 0x8006  0x2018  VR_XS_PCS_EEE_MCTRL0
-> + * 0x8007  0x201c  VR_XS_PCS_KR_CTRL
-> + * 0x8008  0x2020  VR_XS_PCS_EEE_TXTIMER
-> + * 0x8009  0x2024  VR_XS_PCS_EEE_RXTIMER
-> + * 0x800b  0x202c  VR_XS_PCS_EEE_MCTRL1
-> + * 0x8010  0x2040  VR_XS_PCS_DIG_STS
-> + * 0x8011  0x2044  VR_XS_PCS_ICG_ERRCNT1
-> + * 0x8015  0x2054  VR_XS_PCS_GPIO
-> + * 0x8018  0x2060  VR_XS_PCS_CDT_STS
-> + * 0x8019  0x2064  VR_XS_PCS_MISC_STS
-> + * 0x801f  0x207c  VR_XS_PCS_NSNPS_EEE_CTRL
-> + * 0x80f0  0x23c0  VR_XS_PCS_SFTY_UE_INTR0
-> + * 0x80f1  0x23c4  VR_XS_PCS_SFTY_ERR_INJ
-> + * 0x80f2  0x23c8  VR_XS_PCS_SFTY_CE_INTR
-> + * 0x80f3  0x23cc  VR_XS_PCS_SFTY_DBG_CTRL
-> + * 0x80f4  0x23d0  VR_XS_PCS_SFTY_DISABLE
-> + * 0x80f5  0x23d4  VR_XS_PCS_SFTY_TMR_CTRL
-> + * 0x80f8  0x23e0  VR_XS_PCS_SFTY_UE_INTR1
-> + *
-> + * MMD 31 (VEND2), SR_MII register window: 8 registers
-> + * C45     MMIO    Register
-> + * 0x0000  0x4000  SR_MII_CTRL
-> + * 0x0001  0x4004  SR_MII_STS
-> + * 0x0002  0x4008  SR_MII_DEV_ID1
-> + * 0x0003  0x400c  SR_MII_DEV_ID2
-> + * 0x0004  0x4010  SR_MII_AN_ADV
-> + * 0x0005  0x4014  SR_MII_LP_BABL
-> + * 0x0006  0x4018  SR_MII_AN_EXPN
-> + * 0x000f  0x403c  SR_MII_EXT_STS
-> + *
-> + * MMD 31 (VEND2), VR_MII register window: 5 registers
-> + * C45     MMIO    Register
-> + * 0x8000  0x5000  VR_MII_DIG_CTRL1
-> + * 0x8001  0x5004  VR_MII_AN_CTRL
-> + * 0x8002  0x5008  VR_MII_AN_INTR_STS
-> + * 0x8004  0x5010  VR_MII_DIG_CTRL3
-> + * 0x800a  0x5028  VR_MII_LINK_TIMER_CTRL
-> + *
-> + */
-> +static int qcom_xpcs_reg_offset(int devad, int reg)
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-nit: I guess we can use u32 for reg
+- Mani
 
-> +{
-> +	unsigned int base, size;
-> +
-> +	if (reg < 0 || reg > 0xffff)
-> +		return -EINVAL;
-> +
-> +	switch (devad) {
-> +	case MDIO_MMD_PCS:
-> +		if (reg & QCOM_XPCS_VENDOR) {
-> +			base =3D QCOM_XPCS_VR_PCS_BASE;
-> +			size =3D QCOM_XPCS_VR_PCS_SIZE;
-> +		} else {
-> +			base =3D QCOM_XPCS_SR_PCS_BASE;
-> +			size =3D QCOM_XPCS_SR_PCS_SIZE;
-> +		}
-> +		break;
-> +	case MDIO_MMD_VEND2:
-> +		if (reg & QCOM_XPCS_VENDOR) {
-> +			base =3D QCOM_XPCS_VR_MII_BASE;
-> +			size =3D QCOM_XPCS_VR_MII_SIZE;
-> +		} else {
-> +			base =3D QCOM_XPCS_SR_MII_BASE;
-> +			size =3D QCOM_XPCS_SR_MII_SIZE;
-> +		}
-> +		break;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +
-> +	reg &=3D ~QCOM_XPCS_VENDOR;
-> +	if ((unsigned int)reg >=3D size / sizeof(u32))
-> +		return -EINVAL;
-> +
-> +	return base + reg * sizeof(u32);
-> +}
-> +
-> +static int qcom_xpcs_read_c45(struct mii_bus *bus, int addr, int devad, =
-int reg)
-> +{
-> +	struct qcom_xpcs *xpcs =3D bus->priv;
-> +	int offset, ret;
-> +
-> +	if (addr !=3D 0)
-> +		return -ENODEV;
-> +
-> +	/* IEEE 802.3 clause 45.2: undefined registers read as zero. */
-> +	offset =3D qcom_xpcs_reg_offset(devad, reg);
-> +	if (offset < 0)
-> +		return 0;
-> +
-> +	ret =3D pm_runtime_resume_and_get(xpcs->dev);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	ret =3D readl(xpcs->base + offset) & 0xffff;
-> +	pm_runtime_put(xpcs->dev);
-> +	return ret;
-> +}
-> +
-> +static int qcom_xpcs_write_c45(struct mii_bus *bus, int addr, int devad,=
- int reg,
-> +			       u16 val)
-> +{
-> +	struct qcom_xpcs *xpcs =3D bus->priv;
-> +	int offset, ret;
-> +
-> +	if (addr !=3D 0)
-> +		return -ENODEV;
-> +
-> +	offset =3D qcom_xpcs_reg_offset(devad, reg);
-> +	if (offset < 0)
-> +		return 0;
-> +
-> +	ret =3D pm_runtime_resume_and_get(xpcs->dev);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	writel(val, xpcs->base + offset);
-> +	pm_runtime_put(xpcs->dev);
-> +	return 0;
-> +}
-> +
-> +static int qcom_xpcs_read_c22(struct mii_bus *bus, int addr, int reg)
-> +{
-> +	return qcom_xpcs_read_c45(bus, addr, MDIO_MMD_VEND2, reg);
-> +}
-> +
-> +static int qcom_xpcs_write_c22(struct mii_bus *bus, int addr, int reg, u=
-16 val)
-> +{
-> +	return qcom_xpcs_write_c45(bus, addr, MDIO_MMD_VEND2, reg, val);
-> +}
-> +
-> +static void qcom_xpcs_exit_pm(void *data)
-> +{
-> +	struct qcom_xpcs *xpcs =3D data;
-> +
-> +	pm_runtime_disable(xpcs->dev);
-> +	if (!pm_runtime_status_suspended(xpcs->dev))
-> +		clk_disable_unprepare(xpcs->csr_clk);
-> +	pm_runtime_set_suspended(xpcs->dev);
-> +	if (IS_ENABLED(CONFIG_PM))
-> +		dev_pm_genpd_rpm_always_on(xpcs->dev, false);
-> +}
-> +
-> +static int qcom_xpcs_probe(struct platform_device *pdev)
-> +{
-> +	static atomic_t id =3D ATOMIC_INIT(-1);
-> +	struct device *dev =3D &pdev->dev;
-> +	struct mdio_device *mdiodev;
-> +	struct qcom_xpcs *xpcs;
-> +	struct resource *res;
-> +	struct mii_bus *bus;
-> +	struct clk *eee_clk;
-> +	int ret;
-> +
-> +	xpcs =3D devm_kzalloc_obj(dev, *xpcs);
-> +	if (!xpcs)
-> +		return -ENOMEM;
-> +	xpcs->dev =3D dev;
-> +	platform_set_drvdata(pdev, xpcs);
-> +	xpcs->pdata =3D device_get_match_data(dev);
-> +	if (!xpcs->pdata)
-> +		return -EINVAL;
-> +
-> +	res =3D platform_get_resource(pdev, IORESOURCE_MEM, 0);
-> +	if (!res || resource_size(res) < QCOM_XPCS_REG_SIZE)
-> +		return dev_err_probe(dev, -EINVAL, "Invalid register aperture\n");
-
-nit: some 'new lines make it easier to follow the code ;)
-
-> +	xpcs->base =3D devm_ioremap_resource(dev, res);
-> +	if (IS_ERR(xpcs->base))
-> +		return PTR_ERR(xpcs->base);
-> +
-> +	/* Keep the optional EEE clock enabled while the PCS provider is active=
-=2E */
-> +	eee_clk =3D devm_clk_get_optional_enabled(dev, "eee");
-> +	if (IS_ERR(eee_clk))
-> +		return dev_err_probe(dev, PTR_ERR(eee_clk), "Failed to enable EEE cloc=
-k\n");
-> +	xpcs->csr_clk =3D devm_clk_get(dev, "csr");
-> +	if (IS_ERR(xpcs->csr_clk))
-> +		return dev_err_probe(dev, PTR_ERR(xpcs->csr_clk), "Failed to get CSR c=
-lock\n");
-> +
-> +	ret =3D clk_prepare_enable(xpcs->csr_clk);
-> +	if (ret)
-> +		return ret;
-
-nit: why not using devm_clk_get_enabled()?
-
-> +	ret =3D pm_runtime_set_active(dev);
-> +	if (ret)
-> +		goto err_clk;
-> +
-> +	/* Gate CSR access at runtime without losing the PCS state. */
-> +	if (IS_ENABLED(CONFIG_PM)) {
-> +		ret =3D dev_pm_genpd_rpm_always_on(dev, true);
-> +		if (ret)
-> +			goto err_clk;
-> +	}
-> +	pm_runtime_enable(dev);
-> +	ret =3D devm_add_action_or_reset(dev, qcom_xpcs_exit_pm, xpcs);
-> +	if (ret)
-> +		return ret;
-> +
-> +	bus =3D devm_mdiobus_alloc_size(dev, 0);
-> +	if (!bus)
-> +		return -ENOMEM;
-> +	bus->name =3D "Qualcomm Nord DW XPCS MCI/APB3";
-> +	bus->parent =3D dev;
-> +	bus->priv =3D xpcs;
-> +	bus->phy_mask =3D ~0;
-> +	bus->read =3D qcom_xpcs_read_c22;
-> +	bus->write =3D qcom_xpcs_write_c22;
-> +	bus->read_c45 =3D qcom_xpcs_read_c45;
-> +	bus->write_c45 =3D qcom_xpcs_write_c45;
-> +	snprintf(bus->id, MII_BUS_ID_SIZE, "qcom-xpcs-%x", atomic_inc_return(&i=
-d));
-> +	ret =3D devm_mdiobus_register(dev, bus);
-> +	if (ret)
-> +		return ret;
-> +
-> +	mdiodev =3D mdio_device_create(bus, 0);
-> +	if (IS_ERR(mdiodev))
-> +		return PTR_ERR(mdiodev);
-> +	device_set_node(&mdiodev->dev, fwnode_handle_get(dev_fwnode(dev)));
-> +	dev_set_of_node_reused(&mdiodev->dev);
-> +	/* Consumers find this child with xpcs_create_fwnode(). */
-> +	mdiodev->dev.platform_data =3D (void *)xpcs->pdata;
-> +	ret =3D mdio_device_register(mdiodev);
-> +	if (ret) {
-> +		mdio_device_free(mdiodev);
-> +		return ret;
-> +	}
-> +
-> +	pm_runtime_idle(dev);
-> +	return 0;
-> +
-> +err_clk:
-> +	clk_disable_unprepare(xpcs->csr_clk);
-> +	pm_runtime_set_suspended(dev);
-> +	return ret;
-> +}
-> +
-> +static int qcom_xpcs_runtime_suspend(struct device *dev)
-> +{
-> +	struct qcom_xpcs *xpcs =3D dev_get_drvdata(dev);
-> +
-> +	clk_disable_unprepare(xpcs->csr_clk);
-> +	return 0;
-> +}
-> +
-> +static int qcom_xpcs_runtime_resume(struct device *dev)
-> +{
-> +	struct qcom_xpcs *xpcs =3D dev_get_drvdata(dev);
-> +
-> +	return clk_prepare_enable(xpcs->csr_clk);
-> +}
-> +
-> +static DEFINE_RUNTIME_DEV_PM_OPS(qcom_xpcs_pm_ops,
-> +				qcom_xpcs_runtime_suspend,
-> +				qcom_xpcs_runtime_resume, NULL);
-> +
-> +static const struct dw_xpcs_platform_data qcom_nord_xpcs_data =3D {
-> +	.info =3D {
-> +		.pcs =3D DW_XPCS_ID_NATIVE,
-> +		.pma =3D DW_XPCS_PMA_ID_NATIVE,
-> +	},
-> +	.flags =3D DW_XPCS_USXGMII_C37_AN,
-> +};
-> +
-> +static const struct of_device_id qcom_xpcs_of_match[] =3D {
-> +	{ .compatible =3D "qcom,nord-dw-xpcs", .data =3D &qcom_nord_xpcs_data },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, qcom_xpcs_of_match);
-> +
-> +static struct platform_driver qcom_xpcs_driver =3D {
-> +	.probe =3D qcom_xpcs_probe,
-> +	.driver =3D {
-> +		.name =3D "qcom-xpcs",
-> +		.of_match_table =3D qcom_xpcs_of_match,
-> +		.pm =3D pm_ptr(&qcom_xpcs_pm_ops),
-> +	},
-> +};
-> +module_platform_driver(qcom_xpcs_driver);
-> +
-> +MODULE_DESCRIPTION("Qualcomm Nord DesignWare XPCS platform driver");
-> +MODULE_LICENSE("GPL");
->=20
-> --=20
-> 2.34.1
->=20
-
---HbYcKkNbS1blOA9k
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayv9eAAKCRA6cBh0uS2t
-rKY+AP0Xe1MJHcngtPfBID1o1cPnUc0AK8+W6XH8ZNjUxMdFuAD+OwexrWhDYhRP
-cjLnhOucvkCKvIK0D5KKvVeM4bjG2gw=
-=hnLB
------END PGP SIGNATURE-----
-
---HbYcKkNbS1blOA9k--
+-- 
+மணிவண்ணன் சதாசிவம்
