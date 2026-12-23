@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798030524;
-	b=4aYbg9DUUvzfGoRSYnw9MPEiIHnKuzrG36R7yI33FIYjKF9amPTVwwMWkBxJxtdKaLzg
-	 GBlDhyHLO5VH/wUDUf3vMVAdpCeljIovYxdG21lkxNdZVJVcvGP1HXwljDsinPT91EIZO
-	 Mh40FnU3bWk1Zti30wRQUF0quoJq0kXD8G3hnO58m0/nrmlkZO/9O02/w44cV5E8idFzV
-	 wniC4tW9q5CWSp/BW0Y/40grlN6mCz4cpGSpKirFRnxiKZBC9n+hcn8gXjsiOm80QHPH5
-	 8AhSOP335qcZnMgmyugZmaOS9vqy49mjZWNZnnxhPRuC4ucCB08FR/zNVbVpcviW6rQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030524;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I1DhaYYdfM06mS+ZveOH2xOVIz9Ot91NHV0JhC7FxQw=;
-	b=KmhIDg5wK1V5m/T+by7Fkv20vKAJhTkN178/G7xmOu3Xju7NbGVfu4DeY9vMWhCCkj0X
-	 Defi3m8dBGj97GYe7mGQHuWjKIIUhFFt4yK+aOUWDYsuA8NRZYWukPJS3XxZrLhf1xYt7
-	 Lwa2OgY0kYalgn3xPpVSMM1qkNi8XAJWZ4q+x7eqb0GrpkJNm8vsheZh5iJR8oHUuRBKL
-	 gcO/kIONIS6A89MjF2Vr3sz2O7gBqQf8wDUCPxeM3qowB4GSDXX8OsxMTr7y5QdZ3VTKZ
-	 yvL/r4vsual9vwsDsMwZR9v6wiHszknF0nWSr5MxfzdSAcIXEpgukFmRPGJvYIBn3fg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICpCUzGK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798030771;
+	b=hCfaZV+nJeDjg/RAeIVUsitDV/IEDPhbHqRdDOuZmMfPrzWTD+hySXVy748e/nVZEC7E
+	 6BKBjSJrgEjjVtvx8ZDkyIf45cynJUDU/YCscX9y9qWjvI97XjiZzvunw9F+zcAQvhmZf
+	 MHIi9iK3QXFNlBIfLueqL6x8kfdJU/Uf/VmCzMZIOFVPB0GhkoUq5LRAqBoDPDfUxIbXQ
+	 EXyMFsvEn8wCWxIsUKTNtCq4Ud4KIuQQogxHTWTlj5jLnqm1c4j4ORVGoro8DEsp/iUyJ
+	 dLkFHEN2UBnElI7qd+QU9qB+3ErxkBUXfUbhwMLGaE/nakO+ZQ1Gl9hLrE3Pzw2aabA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798030771;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hwO9fEjiEg7rFVfyqnqwmmULyh3fN0onegryBlsQwBc=;
+	b=Jr3RQA7OL6bDLw+iP43rt49D+XAF9pjpA37jZ06s53mfDEjnn4KPRosvjgsgyrb6ZZJz
+	 0ZTRGPbC3vnZtGPtF4gQkDxcpqbV7OcWrq1d5Xr6jmFD78BHsUmMtAdP1JNsBaOqW45RM
+	 5u0xvvFRjhhecjKtXfizFB+KMQ5z3+KTub9VRg1adcmT2Hl8IGGKfjoJb0v/BSWa+uLBW
+	 X79PsoVmHUIs0ZB221PCRBHLmSqD9MQJZRVRrX1N52OIHCOBH7tDPQAw+OUI7FeBUduxX
+	 UElB3bGjVdBkLuqhf2D6RsFhMG8TUO3H8TKbabk8+2tebt/GFAGhzzfkvy3D+xFBpdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtYPpIPB;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A62606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 12:55:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB049606A31A;
+	Wed, 23 Dec 2026 12:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ICpCUzGK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798030524;
-	b=OqFY7iL9q5l8m3qBzBe3XIjJ8xKuEVP8EjeMRYzc9iCmDuiB8gFMn/wDBOe974+jdvlV
-	 9sljoIb/I0FzsQA2e1sLTw4U9He9GaQKLbohlvONjKH/kToDMAzbFN25bhkJahlei5Fi4
-	 MBWAIhsCK64ret6ajYKuaJedULTvUgNIGCklO9OUu9mmKsIldgDcaYFygHEh4SQF9G1vW
-	 +HxyW/DJK+zF0dYc/EBZvcN8+EqTxR7oTnVnhLwjq5nlRs/d1Z3KDtSZmt8ZjwwjeN0jl
-	 0MGHA+ZmPVMx3cUZ7H6WForuqgOgUyBraSsYh0qoLRsNRhWCWk0LXjM4IqTj2lzdt1g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798030524;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I1DhaYYdfM06mS+ZveOH2xOVIz9Ot91NHV0JhC7FxQw=;
-	b=jtH1Q8KXvPi9uHq8QcIz7ABNOO/fipHimnNZ6aQBFTxuZ5Jmi2lw79i9FGImvI9m0jYX
-	 q53dBcU/ydDopt3X6NdDux9nfDiObrQPpJi76LTyPGFvGFQYUQObLkXDz8Kq9ZAG1ChgA
-	 0nnZFCv1vhOvF7X/QpBEmQmXZE1P0KIB2oLsM9/WNh2b5h+UCOxJajL+hD0mW7MH3XM2M
-	 SAtP8raQwcR0LunNdbPoiCXMgpR9c2VHH+P3JGKTnNgcrMdtUlo/bb2g+rbcRIPZDIFBs
-	 ZRyVqpmyD+1GeB8oFew736vtibMxyYS8o+Boj6nfMzQ48ZS19lnq76A5Hfn8hfCc7SA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C593E1F000D9;
-	Wed, 23 Dec 2026 12:55:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtYPpIPB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649991F000DA;
+	Wed, 23 Dec 2026 12:59:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030524;
-	bh=I1DhaYYdfM06mS+ZveOH2xOVIz9Ot91NHV0JhC7FxQw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ICpCUzGKhxJ6GxyKrvemsFxUKKvcI2Ez/xWgosNcg1NCwdqCN5HMPzv2H1BSNGvPl
-	 0+8eah5JhcaTk7c2JUXXu9njNQQ8cfUBAnC/i0cshnEARBrmo3AfDJyUDwJkRTXJhS
-	 rkb+IfzJHBon+RfAjDCK6iB92aOiW0b0oIvW7rmEI2UQfR6EKYKjNn/1LsmwRNnI+A
-	 HYy9GBG9XqJ6p0N28dB6u5mRqmrq90MswsR7nuHw5Ir2GbSHSxGeYzVp2RlU4gM3gZ
-	 lOtJAXvp1a9k3ID/czjGUPw9AIftMwmaE/G80h2/hVADSo+RFwvbX6kQFuWoq+x3xw
-	 NCZNltHgcnvRg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 40F5C56F1B;
-	Wed, 23 Dec 2026 12:55:23 +0000 (UTC)
-From: Dzmitry Padvinski via B4 Relay <devnull+schinerea.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 15:55:17 +0300
-Subject: [PATCH] drm/msm/dsi: Fix the link clock of 10 bpc DSC command mode
- panels
+	s=k20260515; t=1798030770;
+	bh=hwO9fEjiEg7rFVfyqnqwmmULyh3fN0onegryBlsQwBc=;
+	h=From:To:Cc:Subject:Date;
+	b=TtYPpIPB0JNpo7fPVX7q/0AkXcn1kL8aodYszpMYhsCeR92+MtEK5bNQBTIz3voWl
+	 QeF68uh6PsXhnuQT2QHIRXIgAJ5lRqo8GkWsQbtPpQL7xsDnocGBRlsEKxBYJr5l3e
+	 T04sgI0qYYccx+EEHCiX/ngqOrvGJHWHsJc5gsnDy9rCGIkz/NFn7UEUQZbanyaqXr
+	 dX9i0MoFGkWIv/fUMxZUNO2mzLlXulap8TbmCSTYIWMkHzGRPptUi5eUfJHrdbv2M+
+	 G1tJD0lTHYLyeuGPYiz+pVFMHcC0NfncliRI9AUerHaLcCVAjAo31+Xr+2L+BG/4oN
+	 SXylhWnWk1tkg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	imx@lists.linux.dev,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Lina Iyer <lina.iyer@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Luca Weiss <luca@lucaweiss.eu>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Zhang Rui <rui.zhang@intel.com>
+Subject: [PATCH v4 0/5] thermal: Fix 5 remaining critical and high bugs across thermal drivers
+Date: Wed, 23 Dec 2026 12:58:25 +0000
+Message-ID: <20261223125922.157209-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,180 +89,96 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-dsi-link-clock-v1-1-c8c567de449f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIALTEK2sC/yXMQQqDMBBA0avIrDuQRLHYq0gXmox2qkTJqAiSu
- xt1+Rb/HyAUmAQ+2QGBNhaefIJ+ZWB/je8J2SWDUabUxuTohHFkP6AdJztgWRRKV29HedVBiuZ
- AHe/3sP4+lrX9k12uC8R4AtUYB3tyAAAA
-X-Change-ID: 20261223-dsi-link-clock-6440197de39f
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- Pengyu Luo <mitltlatltl@gmail.com>, Jonathan Marek <jonathan@marek.ca>, 
- Eugene Lepshy <fekz115@gmail.com>, Danila Tikhonov <danila@jiaxyga.com>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, Dzmitry Padvinski <schinerea@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798030522; l=6702;
- i=schinerea@gmail.com; s=atropa-linux; h=from:subject:message-id;
- bh=GmhZMmkEPsAA1Zs7xXBXZHFBllWalT6/YCe7LkwZpGA=;
- b=ASsKLAKTjjDJBCb1XFrjkNhySsqdtQIyDHjiFhOfJK5Lx2kfucaVL4Dezzm4KurGuoMKzGNY4
- gYqOd+w62KQBAg00RPinGjuxE3EPdt+wqoF/g/fFKMY5Tzy0Tm+iBtB
-X-Developer-Key: i=schinerea@gmail.com; a=ed25519;
- pk=5CASicq8nCBab3igHJGIWqYExRitYvFBiS1VGSn10js=
-X-Endpoint-Received: by B4 Relay for schinerea@gmail.com/atropa-linux with
- auth_id=1978
-X-Original-From: Dzmitry Padvinski <schinerea@gmail.com>
-Reply-To: schinerea@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Dzmitry Padvinski <schinerea@gmail.com>
+These issues were reported by Sashiko.
 
-dsi_adjust_pclk_for_compression() scales hdisplay down by the depth of the
-DSC source, bits_per_component * 3. dsi_byte_clk_get_rate() then turns the
-pixel clock into the byte clock with the bpp of the DSI format. The two
-differ for a panel which takes a 10 bpc DSC stream with
-MIPI_DSI_FMT_RGB888: the compressed line is divided by 30 bits, multiplied
-by 24, and the link ends up with too little bandwidth.
+This series resolves the five remaining bugs across the Qualcomm TSENS,
+Renesas R-Car, and i.MX91 thermal drivers.
 
-On the Nothing Phone (1), visionox-rm692e5 at 1080x2400 and 120 Hz, the
-byte clock is 85.88 MHz, or 687 Mbit/s per lane. A frame takes about 7.6 ms
-of the 8.33 ms period to transfer. A commit which starts slightly late then
-misses the next refresh, and 1.6-3.3% of the frames are lost during
-continuous motion.
+v3 => v4:
+ - Rebase onto latest linux-next
+ - rcar (patch 4): switch from devm_request_irq()/devm_free_irq() to
+   plain request_irq()/free_irq() and cap the probe loop with
+   min(chip->nirqs, RCAR_THERMAL_MAX_IRQS) per Niklas Söderlund
+ - imx91 (patch 5): collect Reviewed-by tag from Frank Li
 
-The discussion linked below already suspected this calculation of giving a
-20% lower clock, though for an RGB101010 panel, which is not affected.
+v2 => v3:
+ - Rebase onto latest linux-next and drop the two already-applied
+   patches (intel_hfi and imx91 pm_runtime_resume_and_get())
+ - qcom/tsens-v1 (patch 1): only fall back to legacy calibration when
+   tsens_calibrate_common() returns -ENOENT, propagating 0,
+   -EPROBE_DEFER, and other nvmem errors
+ - rcar (patch 4): disable delayed work via disable_delayed_work_sync()
+   first, then disable hardware interrupts and call devm_free_irq() per
+   Niklas Söderlund
+ - imx91 (patch 5): drop redundant pm_runtime calls from
+   imx91_tmu_get_temp() per Frank Li and clarify disabled-zone clock
+   gating in the commit message
 
-In command mode pclk does not describe any timings of the panel, it only
-sets the speed of the link. Use the bpp of the DSI format there, so that
-the conversion to the byte clock cancels out. The byte clock of the panel
-above becomes 101.77 MHz, the same as for an 8 bpc source, and a frame
-takes 6.45 ms.
+v1 => v2:
+ - Rebase onto thermal/linux-next
+ - Drop 3 patches already applied (intel_hfi alloc_pages_exact byte size,
+   int3400, tmon)
+ - Rework intel_hfi to keep info->hfi_instance linked for DPTI recovery
+   and publish hdr with release/acquire semantics
+ - Track thermal zone mode in imx91_thermal and return -EAGAIN when
+   disabled
+ - Collect Reviewed-by and Tested-by tags
 
-Video mode keeps using the source depth, which matches what the hardware
-consumes per pclk. Panels with an 8 bpc source or with
-MIPI_DSI_FMT_RGB101010 get the same clocks as before.
+Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: "Matti Lehtimäki" <matti.lehtimaki@gmail.com>
+Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Amit Kucheria <amitk@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Eduardo Valentin <edubezval@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: imx@lists.linux.dev
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: Lina Iyer <lina.iyer@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: Luca Weiss <luca@lucaweiss.eu>
+Cc: Lukasz Luba <lukasz.luba@arm.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: Peng Fan <peng.fan@nxp.com>
+Cc: Pengfei Li <pengfei.li_1@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Stephan Gerhold <stephan.gerhold@kernkonzept.com>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>
+Cc: Zhang Rui <rui.zhang@intel.com>
 
-Tested on the phone with Linux 7.2.9: the byte clock is 101.77 MHz, and the
-lost frames drop to 0.5% (4 runs of 9 s, against two series of 4 runs
-before).
+Lee Jones (5):
+  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
+    calibration
+  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
+  thermal/drivers/rcar: Disable delayed work and free IRQs on remove
+  thermal/drivers/imx91: Return -EAGAIN when disabled in
+    imx91_tmu_get_temp()
 
-Link: https://lore.kernel.org/r/7fb9dd9d-13f9-7bba-93d1-08f42dd6ee38@marek.ca
-Fixes: b0e71c2637d1 ("drm/msm/dsi: Allow values of 10 and 12 for bits per component")
-Signed-off-by: Dzmitry Padvinski <schinerea@gmail.com>
----
-An AI coding assistant, Claude Code (Claude Opus 5.6), was used for most
-of this work, in one long interactive session. It started from my
-report that a phone UI drops frames while scrolling. The assistant recorded
-ftrace on the phone, found that the panel transfer takes almost the whole
-refresh period, traced that to the clock calculation, and wrote the patch
-and the changelog. I decided what to look at, approved the steps on the
-phone and checked the picture on its screen.
+ drivers/thermal/imx91_thermal.c        |  7 +++
+ drivers/thermal/qcom/tsens-v0_1.c      | 73 ++++++++++----------------
+ drivers/thermal/qcom/tsens-v1.c        | 60 ++++++++-------------
+ drivers/thermal/qcom/tsens-v2.c        |  2 +-
+ drivers/thermal/qcom/tsens.c           |  2 +-
+ drivers/thermal/renesas/rcar_thermal.c | 20 +++++--
+ 6 files changed, 76 insertions(+), 88 deletions(-)
 
-The patch was tested on a Nothing Phone (1) with sc7280-mainline 7.2.9,
-built with clang and booted with "fastboot boot". The panel ran at 120 Hz,
-with no artifacts seen and no new DSI or DPU messages in the log. Lost
-frames were counted from the compositor's frame times. The changed functions
-were also compiled in userspace before and after the patch: 8 bpc sources,
-MIPI_DSI_FMT_RGB101010, video mode, bonded DSI, C-PHY and no DSC give the
-same byte clock. Those cases, other panels and the 60 and 90 Hz modes were
-not tested on hardware. On mainline the patch was checked to apply, but was
-not built or booted there.
----
- drivers/gpu/drm/msm/dsi/dsi_host.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index 486cbc5..74b8107 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -585,6 +585,7 @@ void dsi_link_clk_disable_v2(struct msm_dsi_host *msm_host)
-  * dsi_adjust_pclk_for_compression() - Adjust the pclk rate for compression case
-  * @mode: The selected mode for the DSI output
-  * @dsc: DRM DSC configuration for this DSI output
-+ * @uncompressed_bpp: Bits which one pclk cycle accounts for
-  * @is_bonded_dsi: True if two DSI controllers are bonded
-  *
-  * Adjust the pclk rate by calculating a new hdisplay proportional to
-@@ -604,7 +605,7 @@ void dsi_link_clk_disable_v2(struct msm_dsi_host *msm_host)
- static unsigned long
- dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
- 				const struct drm_dsc_config *dsc,
--				bool is_bonded_dsi)
-+				u32 uncompressed_bpp, bool is_bonded_dsi)
- {
- 	int hdisplay, new_hdisplay, new_htotal;
- 
-@@ -619,7 +620,7 @@ dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
- 		hdisplay /= 2;
- 
- 	new_hdisplay = DIV_ROUND_UP(hdisplay * drm_dsc_get_bpp_int(dsc),
--				    dsc->bits_per_component * 3);
-+				    uncompressed_bpp);
- 
- 	if (is_bonded_dsi)
- 		new_hdisplay *= 2;
-@@ -629,15 +630,28 @@ dsi_adjust_pclk_for_compression(const struct drm_display_mode *mode,
- 	return mult_frac(mode->clock * 1000u, new_htotal, mode->htotal);
- }
- 
--static unsigned long dsi_get_pclk_rate(const struct drm_display_mode *mode,
--		const struct drm_dsc_config *dsc, bool is_bonded_dsi)
-+static unsigned long dsi_get_pclk_rate(const struct msm_dsi_host *msm_host,
-+				       const struct drm_display_mode *mode, bool is_bonded_dsi)
- {
-+	const struct drm_dsc_config *dsc = msm_host->dsc;
- 	unsigned long pclk_rate;
-+	u32 bpp;
- 
- 	pclk_rate = mode->clock * 1000u;
- 
--	if (dsc)
--		pclk_rate = dsi_adjust_pclk_for_compression(mode, dsc, is_bonded_dsi);
-+	if (dsc) {
-+		/*
-+		 * In CMD mode pclk only sets the speed of the link. Use the bpp
-+		 * which dsi_byte_clk_get_rate() turns it into the byte clock with,
-+		 * or the link gets too slow for sources deeper than the format.
-+		 */
-+		if (msm_host->mode_flags & MIPI_DSI_MODE_VIDEO)
-+			bpp = dsc->bits_per_component * 3;
-+		else
-+			bpp = mipi_dsi_pixel_format_to_bpp(msm_host->format);
-+
-+		pclk_rate = dsi_adjust_pclk_for_compression(mode, dsc, bpp, is_bonded_dsi);
-+	}
- 
- 	/*
- 	 * For bonded DSI mode, the current DRM mode has the complete width of the
-@@ -657,7 +671,7 @@ unsigned long dsi_byte_clk_get_rate(struct mipi_dsi_host *host, bool is_bonded_d
- 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
- 	u8 lanes = msm_host->lanes;
- 	u32 bpp = mipi_dsi_pixel_format_to_bpp(msm_host->format);
--	unsigned long pclk_rate = dsi_get_pclk_rate(mode, msm_host->dsc, is_bonded_dsi);
-+	unsigned long pclk_rate = dsi_get_pclk_rate(msm_host, mode, is_bonded_dsi);
- 	unsigned long pclk_bpp;
- 
- 	if (lanes == 0) {
-@@ -676,7 +690,7 @@ unsigned long dsi_byte_clk_get_rate(struct mipi_dsi_host *host, bool is_bonded_d
- 
- static void dsi_calc_pclk(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
- {
--	msm_host->pixel_clk_rate = dsi_get_pclk_rate(msm_host->mode, msm_host->dsc, is_bonded_dsi);
-+	msm_host->pixel_clk_rate = dsi_get_pclk_rate(msm_host, msm_host->mode, is_bonded_dsi);
- 	msm_host->byte_clk_rate = dsi_byte_clk_get_rate(&msm_host->base, is_bonded_dsi,
- 							msm_host->mode);
- 
-
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-dsi-link-clock-6440197de39f
-
-Best regards,
---  
-Dzmitry Padvinski <schinerea@gmail.com>
-
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
