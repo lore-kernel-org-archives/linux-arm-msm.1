@@ -1,87 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.165.47.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798008382;
-	b=rFLEcFZY94NXBdzAP3NdcD3gVyr+c9js6kxs6tDS27N5vyW0JaOex637dbXyA2IiRcaQ
-	 NUgKb1N1lZPqyTsKwlOMDBzLN5gdpBLrlJDfmndeiVHfqUoR/77bEEaWVgJNQY60G5sbu
-	 /vUkqMHMuCQjg5Kzmj26S886mj9vSVQJPwofcM7FoeZSuDA8vezMNUTD2c+W9FeVKluhf
-	 xqu0B1VAGo0+DerQMntkbuDoaWUaj7OBlmW35V2q3cDvavQ9yo2bLuGO3e88OyV0aDc8i
-	 RUR1Lu5yPhX2SFH8UrCDubmEwfSgq2+K4+bCDQChRes4RVCjoKNicfGpD3MSIKS/8lQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798008382;
-	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
-	 To:CC:Subject:Thread-Topic:Thread-Index:
-	 X-MS-Exchange-MessageSentRepresentingType:Date:Message-ID:References:
-	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-Exchange-Organization-SCL:X-MS-TNEF-Correlator:
-	 X-MS-Exchange-Organization-RecordReviewCfmType:msip_labels:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:x-ovh-tracer-id:
-	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=rBE+mWXYUc9DOro4irwn/MDJCSOnPeV8Ok5cd8K1fnQ=;
-	b=YzhIyYcwo7s0LBR9jXtQdn9FpHcKXTIVDQrfxt/8ZrBOH49k8OzAPMMIclYBD5XUn6gY
-	 Po/VmApB3SIntwoIJKZiuWnF1oCCifSQTaJgo3wix0d0iQV6cufvayF3Cx+VH3uGEoiE4
-	 4km+1y/sLXjlDv8rZMtiz0oXio8x8iu+UiVAKpeKIkxmHvYamciTqe3Mwzv8rcZ0Mntu0
-	 +8dErLsIcmb0WKGlFAofkm0DIBL2I7BzS7g0nPZ6ksLMO5/6HPZW854Uep4VDkq0xBgcP
-	 mLdYH9ov3dJ4tG/HL8xCEOFi/E7Nmcsv6bQq7FyOe+quUEaVJQDOpndRzupaNhcogWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rapaille.org;
-	spf=pass smtp.mailfrom=rapaille.org;
-	dkim=pass header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=YffeDAqZ;
-	arc=none smtp.remote-ip=188.165.47.174
-Received: from 9.mo533.mail-out.ovh.net (9.mo533.mail-out.ovh.net [188.165.47.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798010390;
+	b=Xwt5PA8wX9m8UeyYBipEfKyYwNyVXfIjTnrjf08V/jMygAIcYH9CTe/GNQS9BHvODhGc
+	 xA/49Mc9OkgRMH466t5O/I4N758vlsjZptw45isL+xlxU/VEhzWHhDvWK0aQ1Z2CU+NLP
+	 bV2HZYeveqAoZamyFOOAfnBRDyO11hKDdjyxXNJMnL2YlHHyRc/WBin0dZOVjZs8+z0PP
+	 M639z8pkYlOlENodj8SJeBYFfh6bTZoPHKO4NrIne3krQasPaubVVkFZAr1zXV3JaZD0/
+	 xpkmJSC4cu6GsHRglbNsKafIrzqMB7ZEogmlKcnX6ckBSSYQzLNHCqNB+2JE2bMj0RA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798010390;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=xK6CLJ8t3Sbw1bvJ65qn/i5717mguNdbS/Z+2uDXHYY=;
+	b=Q9elbOnl8wuMKVF3P6C3O4hAcO8tZ4UvsyHv6/OFSi26tBzgVsAee7IQ8ljVlO8TY+2C
+	 dTMfuu3nTUmXpLGG8TyH3NiyM0X4n0DEDShNqEHXInfT8pKitj5f8piRYAuKBFZkQK9pF
+	 JSGJTDC4nUeb7pemnAlImUdzsqcJ0L4N25ivwG4b7dqpdWJ39KelIQ38D0ceAIBgssMSo
+	 OuxDTF0PPYUPD9+NdbahFQuqdxUgFOb7ZrELTPBSeXSAYc+346hCR9Nw9MnJGNFwnXPW6
+	 QpQ0Na5D6w3FM5MuSFa3ICExGbKpBGrHwpbsgGPnxmzL6ZpMrfVEAE9cyY8baipb+fg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dqWRV2Rx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D6D606A334
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 06:46:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1D6D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rapaille.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rapaille.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB77606A336
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 07:19:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB77606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=YffeDAqZ
-Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net [79.137.60.36])
-	by mo533.mail-out.ovh.net (Postfix) with ESMTPS id 4jvMw51Y88z60KN;
-	Wed, 23 Dec 2026 06:46:13 +0000 (UTC)
-Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net. [127.0.0.1])
-        by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
-        for <mani@kernel.org>; Wed, 23 Dec 2026 06:46:13 +0000 (UTC)
-Received: from mta11.priv.ovhmail-u5.ea.mail.ovh.net (unknown [10.110.37.33])
-	by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jvMw50rSGz2HLH;
-	Wed, 23 Dec 2026 06:46:13 +0000 (UTC)
-Received: from rapaille.org (unknown [10.1.6.5])
-	(Authenticated sender: alexandre@rapaille.org)
-	by mta11.priv.ovhmail-u5.ea.mail.ovh.net (Postfix) with ESMTPSA id A76812643317;
-	Wed, 23 Dec 2026 06:46:12 +0000 (UTC)
-Authentication-Results:garm.ovh; auth=pass (GARM-111S00596dd0dda-f953-4690-b0b9-3b2589eaa806,
-                    82BB309BF8BC57A3F30C8689C060817D1C15B998) smtp.auth=alexandre@rapaille.org
-X-OVh-ClientIp:40.104.30.141
-From: "alexandre@rapaille.org" <alexandre@rapaille.org>
-To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, "Rafael J. Wysocki"
-	<rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, Manivannan
- Sadhasivam <mani@kernel.org>
-CC: "linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>, Dmitry Baryshkov
-	<dmitry.baryshkov@oss.qualcomm.com>
-Subject: RE: [PATCH] cpufreq: qcom-hw: Fix reported frequency when not
- throttled
-Thread-Topic: [PATCH] cpufreq: qcom-hw: Fix reported frequency when not
- throttled
-Thread-Index: ATcwdmh1YLHQNmY0b9VDJiOR3Iec8zNiODRjyylTmWk=
-X-MS-Exchange-MessageSentRepresentingType: 1
-Date: Wed, 23 Dec 2026 06:46:11 +0000
-Message-ID:
-	<LO0P123MB7954D38502861CD7A6F46553FA27A@LO0P123MB7954.GBRP123.PROD.OUTLOOK.COM>
-References: <20261222-cpufreq-lmh-limit-v1-1-d9702a795417@rapaille.org>
- <7d740b6c-702e-4bac-ab8c-d18cb8b56bb3@oss.qualcomm.com>
-In-Reply-To: <7d740b6c-702e-4bac-ab8c-d18cb8b56bb3@oss.qualcomm.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-Exchange-Organization-SCL: -1
-X-MS-TNEF-Correlator:
-X-MS-Exchange-Organization-RecordReviewCfmType: 0
-msip_labels:
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dqWRV2Rx
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so1912219a12.2
+        for <linux-arm-msm@vger.kernel.org>; Tue, 22 Dec 2026 23:19:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798010388; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Uk2ZxLE28HN+yPm6V0347wzR47iuwbinl266IbsLtu/LlvJBuKcqUdHQ9zKZ00HPiN
+         btu7151AzDBm+kGK75hgg2SH4DQVmMxWr3Eg5ZJZqDBGEjFDdAXq8zrukNfwp0nVmasP
+         nO4ynnLVenMs0c2s8tdKR5bNpdlGxuprCgT/hUiEt0z9SoprNaNAwP4sEbcJQRRC08xL
+         fwt0aMy1ygFV7gmBNQmjAhbABq8cDpM2HV8tn8bWm9JUAf+nJw9MQEekdwrm8+IVjRWG
+         +cFy+19Z8IH13ltCQnDT87oKUuK4rwU9tiuGivQG94DH6vBg/hnU4zFJBTNj3pEWtWZS
+         UNcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=xK6CLJ8t3Sbw1bvJ65qn/i5717mguNdbS/Z+2uDXHYY=;
+        fh=DA1dtrNt+OtQxntEvOLbRJp/CuVQE5q6E2EZv6KYUl8=;
+        b=fSSkoLR+KAwpxL2yIP8uaOyRvNetAqb/X7LW7bsBhiXeMc2toinRHEqGJgNthtO6fw
+         Q+pvhmp8nfL4iSJA8VY6nhPbC9bEJN0ZFPu+ClGkgqBDDFIcY2TW6uJdhI2D/NGOZH1D
+         tCYP1lLexVdZC3A8TreYtqzXROeUSF3yJMSa0LitINbl0q5GCC/oQ1mOa7+czhXuBP4I
+         Ml8Ip0Ri0NX0B47IODnGDgSxC51E2MxKBfKehYIYPX/nWg0oqfnVDwonByBijRazc+ih
+         bRLfhhLMou3GsAMw0BthfWbD1v1yUj1P8zZ2zkvWn0+xX01L5Wl5OtWCBl0nzfNaMoQZ
+         R6tQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798010388; x=1798615188; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xK6CLJ8t3Sbw1bvJ65qn/i5717mguNdbS/Z+2uDXHYY=;
+        b=dqWRV2RxMXbqt7UcSZQ+Z5kt6YMpYMf0S3ro/aXbaapbbDLjVb5d6rLRkY+gynMLYg
+         CPlyP7EJQyCxIb7AIidP/iKe6ptDmrpO4XByibJTfGC6uWDCv8hEwz+Kf4ktPEpaJD5r
+         j5XMzjfUyVO+7OZGzbyCunbyJWIgyUsxi9hkiS0GN8znGFI4dAeliA4+6cY0VxBVLRQJ
+         hBAPdHq8vWr/5N1jM7Ti5zBS3VSPcyGPdga+kW0j1/fEYpATaGpr6ahcw71FgXNmbUWY
+         DvXvjDMjX3s95k6IDsgwg5LrDzvqQSpI1dJtr0mXtPIcZgI0ctZfg5JVCCiVinUAultw
+         gnPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798010388; x=1798615188;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xK6CLJ8t3Sbw1bvJ65qn/i5717mguNdbS/Z+2uDXHYY=;
+        b=l17Ns4VfOneOrOzHfCrxqQeLnlzYGJw/tAfSAc9BPq+h+NavCjYin61zShUqvH4ezt
+         QID6NfCWNTFMrWb0/cxCYgx4wAOjp/nIHyOT9W1/KD75HZLSAW2PSuz2XVCf7HK6JBHV
+         7/xOCBQ2BmaTrHOqIEbPz+PItQKRlvP/0TRXrF48EWJBQwsA+gn08blri4GJfL3pr5C2
+         AuGMU1cxn4C1v8eDNSSrzj24n2HEGf1/9JT7N3lpzoIGv1ER0acRYh7iry5al0c4X3tq
+         jyVC/gvJyZeEWeQkCptYwTOZW9/JPzI24Wx2PN7QC3w6fIJzWJBsmmQFaY9cMMQLesQQ
+         /OpA==
+X-Forwarded-Encrypted: i=1; AL+hErGnI6MZzdm3Fa3notlHWuskPqtvuhDsLsoqr9XHLjmxHxeLFxrOO6FBHbUUGRB64QUs20Y51/erfvMoxrql@vger.kernel.org
+X-Gm-Message-State: AB4q+uHq7R/IBHDdUKvyr3ZxqrFuMR1oB9d7vRUZymgU3E2n3cTNr7NX
+	Usr+wEeCgFFuuw8NPYZS+fR8014bh5XI9hTfg8n7ee5y+ux2kgx56r2wQ2kz+Nhxfacf6RVqaYl
+	keq9fqI9JgFr2TRXaGyQMYouK3XQh6ag=
+X-Gm-Gg: AZFdTZcy6wWrhFtxO+89VVzomTKmmv28jXGQqAiTgHiFB1OUgEoDJHLx5ahe+2x54HT
+	zcOQ0QLPvY4CwkJldluxq4JtUk74Dhc9PyaDBZayMSh6VwJB3nUc0y6SxjaUKrTc11yuCoAvDl0
+	cSXz53NumAasWj0ZPKlcs8oPkQYA8dKUlZbFk3z5ENofVIY8hJQ+rI6fz/yYqsLkxTRf6C7Zmme
+	UEt0mwSMM7lolcnciwp3YE5MLlJxKi1/8Inq41gvSE6jKYtcrgYHEqUpvr6JUN/O9HzUeRlb5+6
+	4OuEotfxILcNy8pZz5T3avHFX+AHfkpq7Zrmqy4P2yYF5SIfiXErt64GoJVoL1qi+dowM9bhTIv
+	TqMJ3gHH+Npf7zqlKphFrvRkN2JZHrFPdZNQ8sSJVlv+zmS4ZzcCMek1EweevLlmSGDcsQeusQA
+	rVVBaDnvVsDgkiTZkxNLLnseLYzP8FY8MR0+7xjEf9rT++JQS3bqVY9ErJ/SMHKugpBUhmeDHQt
+	1lyIzeyoycw3BOvc2uYSeqbfJCVhsRf7zHFB5nXcqM6RBzfCPG1zx5swPX/rigcovIz7Wbmhu5n
+	UfRiaQ==
+X-Received: by 2002:a05:6402:c709:20b0:6d1:acb4:fb95 with SMTP id
+ 4fb4d7f45d1cf-6d300c1a874mr1934998a12.45.1798010387559; Tue, 22 Dec 2026
+ 23:19:47 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,56 +104,54 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-x-ovh-tracer-id: 7941253518878245228
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTEIHaj3rjAED3SpODokA1MSYz3oKp7xLn75Szkbz8zONiwqOqqNphUG16iX4gCNlEZSe3Q1Ono7nMHT148kAtWr5V7xW8Svj5+OR1ov+JdCFJms8VaH9nfXwqvz6FeZoAKh0rqry4y4FrpHtI3A99D6pTsCQilCTLmY8+GwvsddjWUGYYyq/pvjjYOTelWScufDTYHzFe7Kt/AulKxPz1lOl6TgOr9dDNUJlXSDczyw8eXAFe+LJNrzH94fn4eKB6gSxsIJFJK+kxZbwNly6CcE0G5bs0mWqcO3qc1GI5cf3c7CVGIWhlZAvop4mzC45l+FhioZml3gG8Eg6MAyr6QQQHg5g0hn1RYnKQabSA/7N/5U5d16+NxAKr3dtUdTEb3jAgONvYpMnLYvStGw+9eqHde6A4fJ6tXvh/tVslc+CvMplJkNnZfAr/Ns6ufxANTgBzX+vLk+KXCwYF02317ngl/YfSTj681w9g5jiPAzDFSfpQmFoBQA+Nt7XfxjXSmOcqo7P0pnzvTjNKA9a/sH4fRpls1rWYfPl9CYmO827g1I61GVF/PJRohVDVrk0KnurMTOpx+PgNhcFJO+Xna3jXaXn2uSH0UNidw/HydoWPx7L7g+FEUsO5h3c06eTy7HDSHkYadY6CxXqkkSjQqPqWcS8TNzY0asjde6DaalNw
-DKIM-Signature: a=rsa-sha256; bh=rBE+mWXYUc9DOro4irwn/MDJCSOnPeV8Ok5cd8K1fnQ=;
- c=relaxed/relaxed; d=rapaille.org; h=From; s=ovhmo349621-selector1;
- t=1798008373; v=1;
- b=YffeDAqZHlQYic2/jq4GYGLnRBQGpY9hrskfBrfwLSi5eT4m/NGVJPlhGR1ixuk9TpByvvcW
- Fv2d19OniTBZ9Yb+CpJCwjrF6a2OH3fDh+/lrUnVsvCKP98y/RsCvYCqD7hF5oQeMHH3mnePbGg
- QmDR2VUmQ4/1uNy0gb2wZqTvuwGqVbiN/5UAlcMU2DDnt3k9DlqXRI0Y3EtrJsvH6opceCI6wsO
- E43lmKEOjIXxYvcUPE4MOgK8pzOW60yC4binCcXByVrbqTPWC0PcjZXiLDlLqig9QE9qjiU/Gb/
- nyvzBi7pW3cLIw7DsBeLTkOH8fsl38JtHPyn8WuX+HOJA==
+From: Coldboot48 <fpestudios48@gmail.com>
+Date: Wed, 23 Dec 2026 08:19:35 +0100
+X-Gm-Features: Aa3M54rjyepaoxQl4sGHXwuDgI-8iMJPvBVI2AX9DaIkyIE_W-vy6gvQ_7qhT_E
+Message-ID: <CAKtGcbmYRfRSFY=AFrnkiVU11tgRM1DZBz8FzHz5Z7-1BEJjBQ@mail.gmail.com>
+Subject: [PATCH v2 0/2] Add OPLUS OTG VBUS quirk support
+To: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sebastian Reichel <sre@kernel.org>
+Cc: Aditya Choudhury <mail@inferno0230.in>, Abel Vesa <abelvesa@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Zhongqiu,=0A=
-=0A=
-Thanks for the review.=0A=
-=0A=
-On 12/23/2026 5:15 AM, Zhongqiu Han wrote:=0A=
-> Could you please check whether your patch conflicts with the following=0A=
-> tree?=0A=
-=0A=
-It applies for me on cpufreq/arm/linux-next at 79ae9560bd25. I get the=0A=
-same error on top of Dmitry's series, posted after my patch:=0A=
-=0A=
-https://lore.kernel.org/r/20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@=
-oss.qualcomm.com=0A=
-=0A=
-Patch 2 there fixes the same bug by reading the applied frequency from=0A=
-the hardware. That is better than my min(), so please drop my patch.=0A=
-=0A=
-> would min_not_zero() be worth using here, or is a valid index always=0A=
-> guaranteed at handoff?=0A=
-=0A=
-I can't guarantee it, so min_not_zero() would have been needed. Dmitry's=0A=
-patch doesn't use freq_table on this path.=0A=
-=0A=
-> Is the data->policy move to avoid a NULL freq_table dereference from a=0A=
-> concurrent clk_get_rate() during ->init()?=0A=
-=0A=
-Yes, the changelog should have said so.=0A=
-=0A=
-> Sashiko reported a memory ordering issue. Could you please check whether=
-=0A=
-> this patch increases the risk of hitting it?=0A=
-=0A=
-It does: my patch makes the CPU clock read freq_table on OSM with an LMh=0A=
-interrupt, which it did not do before.=0A=
-=0A=
-I will test Dmitry's cpufreq patches on the Arduino UNO Q (QCM2290) and=0A=
-report in that thread.=0A=
-=0A=
-Thanks,=0A=
-Alexandre=
+Rebased on linux-next next-20261221.
+
+Changes in v2:
+ - Use the board-specific "oneplus,salami-pmic-glink" compatible instead
+   of the boolean qcom,oplus-otg-properties property.
+ - Rebase onto next-20261221: BATTMGR_USB_PROPERTY_SET is already handled
+   by the driver and the work items follow the current enable_work life
+   cycle (INIT_WORK + disable_work_sync).
+ - Resend without long-line wrapping so the patches apply with git am.
+
+Testing:
+ - The driver patch applies and compiles against next-20261221
+   (qcom_battmgr.o built with clang 23.1.5); the binding passed checkpatch.
+ - The compatible-based logic was tested on a OnePlus 11 (SM8550, salami)
+   with mainline 7.3.0-rc5. Boot log: "OPLUS OTG quirk enabled
+   (compatible)", "OPLUS OTG AP enable sent", "OPLUS OTG VBUS replay 0
+   sent".
+ - Plugging an OTG adapter with a USB mass storage device: "OPLUS OTG
+   VBUS enable sent", the port switches to host mode and xHCI enumerates
+   the device (058f:6387, usb-storage, sdg). Unplugging it sends "OPLUS
+   OTG VBUS disable sent" and the USB gadget comes back.
+ - No screenshot is attached; the dmesg excerpts above are the proof.
+
+v2 was prepared with the help of an AI coding assistant; the submitter
+reviewed the code and takes responsibility for the submission.
+
+Signed-off-by: Coldboot48 <fpestudios48@gmail.com>
+
+Coldboot48 (2):
+  dt-bindings: soc: qcom: pmic-glink: add OnePlus salami compatible
+  power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
+
+ .../bindings/soc/qcom/qcom,pmic-glink.yaml    |  1 +
+ drivers/power/supply/qcom_battmgr.c           | 80 +++++++++++++++++++-
+ 2 files changed, 79 insertions(+), 2 deletions(-)
+
+-- 
+2.56.1
