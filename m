@@ -1,105 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798018694;
-	b=lTmSieIkm+NMftger2gimAJL2IZU/JUn+vnrG1F47Aw67JAD5e8JDieC5ifQW0sveN+r
-	 TpuEmew4dC7xIDroTn3BbFjpwEoziB9/oY+pS7SVq5bhS7EvZ9xFjEHDgMcLfv0Xb/mpd
-	 MlmDeBmwdHINJsZ2Nr8yfGEusp90Cf0AW5XFUOPo30gyugJvL2ZhX2TGIntJNRjSKEpLq
-	 Lml1d/DY6i81VDeXhb3+Em8Gn1U5dnUFgW20jUOAVGL8U81WsGCDWugtoORSG1leNgmyL
-	 cNvF5Rem2x84e1/iDZXgqaFhhWGVJQkweyLe8zqTULeHfhZuzHis4EMJYM6xn2B7YXQ==
+	t=1798018698;
+	b=hDrJoxyhW5c19PtyRVzxc4KFSTHj9umE4VEo8TgXWWVGKCFFNUpnd7O2ZG5N8CbrKiQC
+	 RtaRYbNXNnxgT65JcGVsIwb0fzYxX0zvNx/NFu/hQIr6Q1nJ5oUxn7w4RlQLovEGyujGy
+	 +RdVmYr0Lob5bzzhEaUNYbxtcnJcwVP48uo7M2QcRQDt0leOLcUrT3S8IpQe0R9t8WW5S
+	 FMBibNSNAKapgYOdsc10RDt4OkpN4pmyxmKbjqUErPcbtGyZisVHPz2NbO04TZkH1yZtr
+	 ZP5j/j5hGPTzp6qHPssbAFXT7/gjRKjQi7VSE2AkIIl3Sl79bmFsb0Ju3k8hoOmknJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798018698;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=g0esm/Qyu0Hvz7DWL15XBTsLfURl526SSLiSR6CYL6Q=;
-	b=iX2Uhw1r028At7g5Yxx8bL1oM0d+fZKI8ywjkQukdOCE7vSVIDfGgxhGRZzlN19F9uvN
-	 MFRZzdQUVW8MBuKCqPLORsPcvBDQ79+MG0mVqvi3ibkDlmHLXRzELFHy3431lcZ1A/bdn
-	 9CE9rMhOJAiOrszQJ8a9GtVNfPgaeub/lWsE8ZKDME2J/lO8lOmY0ZE4dVQ1iSJZ3tGFC
-	 6dUGQK48+7MTkHdYdL0Ao+07FBQfwcxteWw2F1s6gfbdPQ345Re6eqgdG5auxD4o7qgPB
-	 1LeYK8HCbciOVFNwQSxjVuiSrWtIejgi+JLn3pOpFboUaMD0Gt5jJ6TQSmbM0Gsw1TQ==
+	bh=pBMuMKqwIrZoDUiEMejyK96y91C8nHAdxH5MUFR20mc=;
+	b=yMlsMXW5u8pWeFxVeG0OpvwZdqlXU4IDE9Xh609pGpO63wHpOERzb1xGLPcCvvHbiksm
+	 EbZjWVJh5r5YrexbgKZsLuDzrmRJ+7zQlIJEE7YR96OA1JCjb8VMvmmnYVRcX0xms87GD
+	 PPaGBfJ57mWZGI/hfWImllD+5WjL1f7KH/epBCa2ODBeQxeUhW/YzsHRLILkuf/53dd4S
+	 AJn/oDxN5jIkq/hTmHX3jdhQ0bs6+fP+Toi8Jqk8qLiL3yjQYGyMueIawxekUz4OqDY4i
+	 qHTOMMs+9qMn73Ey6uieAra2WfO72vRNGFug65g0UV7FxocmYbN0LsB5l8JLacRjGYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MeMtckVc;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YIuFDGs8;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QVx2gkLc;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NgPfMh18;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F32E606A33D
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F32E606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0432606A333
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0432606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MeMtckVc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YIuFDGs8
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QVx2gkLc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NgPfMh18
 Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pEpP1019991
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:38:12 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pDrT1019912
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:38:17 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=g0esm/Qyu0Hvz7DWL15XBTsLfURl526SSLi
-	SR6CYL6Q=; b=MeMtckVc/XokLK86uPYZk7+M5rLxfgK4fKNNBpAz6OYW4YkqISs
-	yBuXx0gqCMFPk0MAI+4Ps2RzlVkEAh6HPuG5g/COYZOoXvU/cwNpL3R3/uQ8pdHq
-	HrbY6KvpwoMiMLa2a8AXvdc+7c9LPwp7r34saugue+NVwUjYwNnRU69xaYoi9ja8
-	H8sKYdCXxyKndqQi7PvjBeRkQbfvZde12vFN/NFa9JD6dJNEWvsc/YXsn6kk/pJX
-	QkHxv9Bf/zHL46GRn3AnRLl81r5tYyxKSgxrpAubrNW4iZ3KXL56oBuy95WxSTXb
-	d6S07oJdCdQIgmgGNA40RpI+c2ENc7yRF0A==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr8q1rq5n-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=pBMuMKqwIrZ
+	oDUiEMejyK96y91C8nHAdxH5MUFR20mc=; b=QVx2gkLcHYJaVvSv+TbN5FuB5A/
+	g3InVQTW/67XHwJqrjOBiMwZAxWCP76DXptZcrbVzw48A6b6yEkjlBmes7WqpXFm
+	BIKL8BtUvKQM7HxZKrW0KZjRdgt1SsoA1W1WUdHAKrC9Bvafv3wkgDHitDS8XTaE
+	OhxsWEQfScxckPO+71NsTNY4RzWWN6vP9aq9lTScDas8BXXtCt1YdtFJpwg88He5
+	x5caZFvFV2VYhwvP1fq3tgOPAA4bze18ziFXqROGRZfAc1KSbstdF0nnQ7Sa9MVr
+	Zy3HajA3wqIXIitIKqMdIftcqrGLCK6qrApXxYJW8HlKYIOz5AnuQtlsojA==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr8q1rq5w-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:38:12 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38abcd4209eso2714446eec.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 01:38:12 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:38:16 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38abcd4209eso2714534eec.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 01:38:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798018691; x=1798623491; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g0esm/Qyu0Hvz7DWL15XBTsLfURl526SSLiSR6CYL6Q=;
-        b=YIuFDGs8XAm3tiixCoTjao4Pq6XvUUJXZVDtymHdR4Cag/L3iSa69FtlalTsa08x4S
-         DrPmaDJ10G56sVCBvrH7CDhTwnLLy/S2+LFsWcfcX/jbPkyYQU1qlWXEs5xOzLXrgFRE
-         T6i+SF2W7yRMnpOPPs3Pf6oQNkjBIWvKo/7nxiNiKXDK0Jvu3g+9w948q0bApnLhoO3m
-         osOcsTz1aO6wy3/ZEezIaWUSbuHCMMasP9hNjFJcHXmZd8+zGvBJyWlfdEGYrQtiUUtN
-         1YEGxxwyJUqqtuj0IG3fGbx1YjMyWmoTctStW2SWEX/VYj8ADlzNgEcBrPYF/4ORddg+
-         MuSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018691; x=1798623491;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1798018696; x=1798623496; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=g0esm/Qyu0Hvz7DWL15XBTsLfURl526SSLiSR6CYL6Q=;
-        b=lBjMkwBkoe/RL9vb/Ack46gaqjI2tx8h/CVSbrQiffqge70cXdVhyk/S2FG1PbgzUo
-         XIXmRlkU6ujIqPPO9qHj/i7Akim8fTi60KCVYHs1Dlj29r2UHlaKdXQT1gUn4owtMh8n
-         Vo5x5JQy6v0IRJ7NbimZBaTy1AmJMu/oUzr6DoUgfXvujr+shUgqH5xLzkA/Wlahx7IQ
-         XQus013wCuvrjvSFO0hM28QIl/2r1BXrP2ODtSLyZRc3iHq5dzvIK1fLYSEbn30EwGoT
-         PwMGFFf8tra94FL5Sjk9uie0qrrtaxe04CFWDyeDeXpfCpM7CQmTH4bQvNdlFsn8UTz1
-         vKmQ==
-X-Forwarded-Encrypted: i=1; AL+hErHa1mwioUKQhpNoFjrqxBu8FsBRZuc5pYCmyhDzZASayVFFbAkLe+tlPNMElDhvNHWvqHHGf/fZdZiwyE+T@vger.kernel.org
-X-Gm-Message-State: AB4q+uErJiNSRHvpH46USHm+sbss9ouh1uJX3o14p36mawNIsf3Ht7bU
-	93DwzKSXRYDD4H/p/k48tc9iHo0hayZzVrruJ6WdALliGJJPAClFxjD7jWq3StohJC22q3z07k1
-	ooTkStmORnzPOJfYaoo5tr/qMeOJwGlPgVq0sTlru/LudhLkp/0TS+kZxM5YOKdKEGR4r
-X-Gm-Gg: AZFdTZcTavSyRDQBHROjcKrcv+eGJDC09kpViIwbfOoStDmsl4mfDjKV5pcSpymYI/q
-	xvALEpe6D+0SgLGEKP3fiHwC1SoVf507ivOZ0azfxlHRmLBuzLLGYWpotHXFYKoCOE08Z+juBRP
-	fernFllP3vCwBCuvWhTIdtv+yVHnQpz4dNF8lUU5UMLNCKbgvSddTFmEDGD+AY6tx9QLXb5nwnF
-	oTPL2GoQQXhBjXhuwgMrsJktfKNs4in7acem5UpWsHOcQZJitEjxAq4L8Gr6ZKlDHZMHvHAsnQC
-	agT22fsvEnzqO9Xa3MwAz1X1D5sxtzPFQbChFBKs7LGiSHn1o+uQnV3rzf4Co1NcYI4eG9IKA7L
-	LvqQXnW2Eb+P12axQeNZaYGdPr8kNzcKocQETXoLw+cUn7kFPCthaBT9R9wOY50Qfsv5/ntWajO
-	s96ppeZQ+fCotuWlts9TtVm4zQIqJ7SiBcZ+Z0eUXrmYw=
-X-Received: by 2002:a05:7300:7312:b0:387:217d:98d with SMTP id 5a478bee46e88-38b2795968bmr6223005eec.32.1798018691147;
-        Wed, 23 Dec 2026 01:38:11 -0800 (PST)
-X-Received: by 2002:a05:7300:7312:b0:387:217d:98d with SMTP id 5a478bee46e88-38b2795968bmr6222972eec.32.1798018690554;
-        Wed, 23 Dec 2026 01:38:10 -0800 (PST)
+        bh=pBMuMKqwIrZoDUiEMejyK96y91C8nHAdxH5MUFR20mc=;
+        b=NgPfMh18IN1ihTd3nw0CpyYXEXnpMK6iHE5sCqjjrbVZ4Gelnf9jdpbXRSWEESumIA
+         xkZHYII/l2XFCIACrsqKdNZnDDRuEf70XujJj3fSWJ3PctFU95sKD/LWPHS/Fekvnmg4
+         EXPb7ZtfABez6CH5LvfOF344ZqenlEg/RgzeLCoMYrp6Cnl+T+JwqzLyEiUuIt0jhsDm
+         QsX1ZbvKeVzBSwsLxrwydMrMfeS4+o7E8F01T2MQkrk4k3UgxIylmxqX56KyivuWBEIm
+         bHG08AIFENjg8p5LnH3RXdDn06S7PewC9+Xk9ifro84A8lYO+Aigd/e1z5lhFCDbc/E7
+         zFWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798018696; x=1798623496;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pBMuMKqwIrZoDUiEMejyK96y91C8nHAdxH5MUFR20mc=;
+        b=0HncdfGd+ABFNEttIoKy1iwoVI0eh7j44Z5HFf0A+e48Bfm5qG7Y72Z8FxmwviBK2g
+         nwz7ajBEZKxrBeyAu4Jcy7kzIz8b/1kUzNcTmw/EWt07vawbB064gZN5dRf21rcN0lAG
+         3EuvtH/K9KkigwZ4TgJas70A0xSrw7v1X8JHMyBO88pTa6yxQvAm+8mDQnY2iNqgEta2
+         RL6oBufRx2AvzAkQ0wgErmz7xfBQTxQVpgmC+00LTnCtOhKFPrU8ZJNyHWH6KFgIgtLF
+         DQYAlp+qBTDgC+iGo1fcHEu5IlbN8+er535SmYDC3jPxT5W7ToES0Zl0Zh6Tw3wbpEh3
+         j6+A==
+X-Forwarded-Encrypted: i=1; AL+hErFiR0h+JsK/0u313cZxb1C2ELEP7LeINGZhT5CdXkbduBM5MyaBV24USvxE7R5LuofMEfVgtRwQYS+2RX+S@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuIa658SQQQbf/w/NL0FGS9NBH+pScYaAHzB1cM8SGqBFSesbE
+	1qZ8WoXCelNHNA8zeED7fto+8z0Ky29pZeYmu3GZb6UnYL/PKiO77Se+61Zr0jMwe/mGpOHW+LM
+	ZWUgnXeSDBwcu2M/MBbRKkCO/e3fyxRfLQWL0BAX4KL+Va/iueBA1hqUBLi3MAtqV7/wd
+X-Gm-Gg: AZFdTZcAz6bo07c5P7/E9I041qXKo980Uzt4JDU/bsCi57zF8QF+LW35LFH6iyLkz9h
+	kcuK2MAuAigENwrX5B/WR8kHECp/UqfRrgyGTyuL5aRrDEyQqZolFEK1xgPE7DrL9Ut6+Key5pO
+	DRY4zsYd63GKadzBVKoMFG5jmTN8ul+h0s+/TXtDtPxWBiw8/1PKfCXn+x1QzlQgKVOpUF4pY1K
+	1u4+K7kudSteEXcDlKc0AyYkjIe11TtVaH6kB6FgeYe7bRS70MY8x4dpnYiXBC+mJ7ymnkisaza
+	xfKzPwjoSztt2t32uSJFKKnXOCyVJM8hvMlVsQwKS74Zd2ltKvg9QaS1FN59d8p9XIwG1wdY78G
+	Myd6guRjTwp30CWDN6iyRMkJCudnJ7AB15vZ9UnpccN3ssxBAMJUcsZuBvSi4X0x8ITtaD5BhW+
+	VR6CGdM7uPPK7qc23q85Ntk206FQMpBb81Z6c03MiuaMI=
+X-Received: by 2002:a05:7300:fe0b:b0:38a:a795:b881 with SMTP id 5a478bee46e88-38b278b2660mr6333149eec.14.1798018695708;
+        Wed, 23 Dec 2026 01:38:15 -0800 (PST)
+X-Received: by 2002:a05:7300:fe0b:b0:38a:a795:b881 with SMTP id 5a478bee46e88-38b278b2660mr6333114eec.14.1798018695067;
+        Wed, 23 Dec 2026 01:38:15 -0800 (PST)
 Received: from QCOM-aGQu4IUr3Y.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm2902617eec.8.2026.12.23.01.38.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm2902617eec.8.2026.12.23.01.38.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 01:38:10 -0800 (PST)
+        Wed, 23 Dec 2026 01:38:14 -0800 (PST)
 From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>
 Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
@@ -111,10 +112,12 @@ Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
         Bartosz Golaszewski <brgl@kernel.org>, devicetree@vger.kernel.org,
         linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
         Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH RFC v2 0/3] arm64: dts: qcom: Add Ethernet support for Nord
-Date: Wed, 23 Dec 2026 17:37:39 +0800
-Message-ID: <20261223093742.1029267-1-shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH RFC v2 1/3] arm64: dts: qcom: nord: Add Ethernet support
+Date: Wed, 23 Dec 2026 17:37:40 +0800
+Message-ID: <20261223093742.1029267-2-shengchao.guo@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223093742.1029267-1-shengchao.guo@oss.qualcomm.com>
+References: <20261223093742.1029267-1-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -125,24 +128,24 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: F0B0wVzfwtRsjL_gjn9_bWoUPKG-CBBE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX0G4OnBpJVKKg
- SHrDEwE3H4ryEvCtk2GAIfNFi5PEoiZKOKPKcUyYfHzIetjyfSgRaaKl3iTfCffJ2jVXhMkqc53
- y52iyv8smF4Myy4lQwQahZikZTh3HDI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX5X5bZTArVCBr
- wESRxanHquCfQvAGvYRyt94UDVSW6WBpIJrphblQfXxEmhKy6/qSvpCD+y/Rczmb618yREiUjOi
- wBM5sAY0eAwIHkcytPWu1bs4+KNabUxxeJUjR+8k1f48N5fOwMw1bef/gDEzXadYH6i+xxW+Usg
- qQ8E9+1QcIqSWOnZTpiKIpIJJwML77pgwuLu82mesqzrhyIxdI5wsCH1vD8pTZ9YwmmbQr+aRnT
- Liqn7+ortOuf/SUV+/PzL0T/9hxzlidNRojk7W0Gp87JG5e82qyjlONJsizsf/IgUdIsW9QgJGG
- MxP9JRJOi8YtV0AHw+GW+sFBrCb+Cd4969zh4Lv+xs77z9RI7snWiCm2AScJtqNXZeWOS5EVvQP
- oZvNZbclOUQqdK9n2kBp6IICqzer7lhY6g5QEsxxpbBn6wZLhkY0NbsBPMhd6gZKomy3loZuvTS
- ectokEJ1LRZZXts1FVA==
-X-Authority-Analysis: v=2.4 cv=eZ6o7LEH c=1 sm=1 tr=0 ts=6b2b9684 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+X-Proofpoint-ORIG-GUID: 5BDzPQXcyd4wMPX-1eedn_1TDgvN0bw4
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX9oVbbmnKQNIy
+ 0b3VPrOyaPJHugieN66k6sMdAyeaaHk7UDEwWppYB3WZZHun3pw7L1lAPePUd41+inasodbXp2D
+ x8RrPx83nFIcfboSQ1lV3JVGsU7JZyk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX47JpQUz9jUE6
+ FKgpq69PVzhZof/9tYDxzN//D+6wAdq6jPn672OaFQB1O9tpcWnU7BtNxU5l2LbA0a9wOoWU9sM
+ gJYSuDZTnNuMHYZE6UzPSI8IayAqCSMwZWd/qYuzznnKWeHYf3v3zHD9CJq+WfP4tJ0j5YwcCbp
+ 13+WmB3JkM6eQgy/jvmwLQ8Jl2sEdowKk6wixuSYo5xj+xS60x0OhhIf2+tBOvLrtPfyWzW4Lch
+ xmZxzyvpvrIrH73OiETFqytUzfC2sZHf4+xAih0CakfcZJD0sQxuquBFoNzMCqB4DDrZlsZ+D5u
+ jqdkSSXEENmMbLTB7gvvPCiNZ6IbvWtrtn0misnYfBLecE0o9HcLpDJj76Mgz9aZXC9rZ0pjU0t
+ uaSRnyTsSwWYYGeT4D58l9EbWHaago+0uLtfvB0vlhfV2e4y2Pr+e8glWQnOKDvzsiVOBbtrvVg
+ TogXUFHqBiUC7G2Deag==
+X-Authority-Analysis: v=2.4 cv=eZ6o7LEH c=1 sm=1 tr=0 ts=6b2b9688 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=JYa65rC_vMi4O3EB8X8A:9 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-GUID: F0B0wVzfwtRsjL_gjn9_bWoUPKG-CBBE
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
+ a=bJs3Ilj82-A7u6fHOY4A:9 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-GUID: 5BDzPQXcyd4wMPX-1eedn_1TDgvN0bw4
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
@@ -153,58 +156,476 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612230036
 
-Describe both 10-Gbps Ethernet controllers on Nord and enable them on the
-RRD and Ride embedded boards.
+From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-The SoC description adds the two EMAC instances (qcom,nord-ethqos) and
-their XPCS blocks, plus the SGMII/USXGMII SerDes PHYs they use. Each
-controller gets its clocks, reset, power domain, interconnect paths,
-SMMU stream IDs and DMA queue configuration.
+Describe both Nord 10-Gbps Ethernet controllers, including their XPCS and
+SerDes blocks, clocks, resets, power domains, interconnects, SMMU streams
+and DMA queues.
 
-Patch 2 enables both ports on Nord Ride in fixed-link USXGMII 10 Gbps mode,
-for the onboard firmware-driven Ethernet switch. Patch 3 enables both ports
-on Nord RRD, each connected over USXGMII to an Aquantia AQR113C PHY on the
-controller's MDIO bus. The PHYs are described as Clause 45, with their
-reset GPIO on the MDIO bus node so it is released before the bus scan
-reads the PHY IDs.
+Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+---
+ arch/arm64/boot/dts/qcom/nord-embedded.dtsi | 108 +++++++
+ arch/arm64/boot/dts/qcom/nord.dtsi          | 302 ++++++++++++++++++++
+ 2 files changed, 410 insertions(+)
 
-Dependencies:
-- [PATCH v4 0/5] phy: qcom: sgmii-eth: add Nord USXGMII support
-  https://lore.kernel.org/all/20261211-nord_ethernet_serdes-v4-0-b33a962f5daf@oss.qualcomm.com/
-- [PATCH v2 00/11] net: introduce Qualcomm XPCS support and add Nord Ethernet plumbing
-  https://lore.kernel.org/all/20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com/
-- [PATCH 0/3] Nord ethernet followup
-  https://lore.kernel.org/all/20260923084921.3942100-1-zhangfei.gao@oss.qualcomm.com/
-
-Changes in v2:
-- Move the EEE clock from the EMAC nodes to the XPCS nodes, following v2
-  of the Qualcomm XPCS binding ("csr", "eee").
-- Drop reg-names and reg-io-width from the XPCS nodes, which the v2 XPCS
-  binding no longer has.
-- Move the SerDes nodes and the EMAC phys/phy-names to nord.dtsi, as the
-  EMAC-to-SerDes pairing is common to both variants; only the TCSR
-  clkref clock stays in nord-embedded.dtsi (Konrad).
-- Enable the XPCS nodes by default in nord-embedded.dtsi and drop the
-  board overrides (Konrad).
-- nord-rrd: Describe the AQR113C PHYs as "ethernet-phy-ieee802.3-c45"
-  instead of by PHY ID, so their abilities are read from the Clause 45
-  registers rather than limited to 100M, and move the PHY reset GPIO to
-  the MDIO bus node.
-- Link to v1: https://lore.kernel.org/all/20261101080413.1428016-1-shengchao.guo@oss.qualcomm.com/
-
-Mohd Ayaan Anwar (2):
-  arm64: dts: qcom: nord: Add Ethernet support
-  arm64: dts: qcom: nord-ride-embedded: Enable Ethernet
-
-Zhangfei Gao (1):
-  arm64: dts: qcom: nord-rrd: Enable Ethernet
-
- arch/arm64/boot/dts/qcom/nord-embedded.dtsi   | 108 +++++++
- .../boot/dts/qcom/nord-ride-embedded.dts      |  36 +++
- arch/arm64/boot/dts/qcom/nord-rrd.dts         |  80 +++++
- arch/arm64/boot/dts/qcom/nord.dtsi            | 302 ++++++++++++++++++
- 4 files changed, 526 insertions(+)
-
+diff --git a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi b/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
+index bedbdac1dbde..429c4af3afac 100644
+--- a/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
++++ b/arch/arm64/boot/dts/qcom/nord-embedded.dtsi
+@@ -76,6 +76,50 @@ &crypto {
+ 	status = "okay";
+ };
+ 
++&ethernet0 {
++	clocks = <&segcc SE_GCC_EMAC0_AXI_CLK>,
++		 <&segcc SE_GCC_EMAC0_CNOC_APB_CLK>,
++		 <&segcc SE_GCC_EMAC0_PTP_CLK>,
++		 <&segcc SE_GCC_EMAC0_PHY_AUX_CLK>;
++	clock-names = "stmmaceth",
++		      "pclk",
++		      "ptp_ref",
++		      "phyaux";
++
++	resets = <&segcc SE_GCC_EMAC0_BCR>;
++
++	power-domains = <&segcc SE_GCC_EMAC0_GDSC>;
++
++	interconnects = <&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ALWAYS
++			 &config_noc SLAVE_PS_ETH_0 QCOM_ICC_TAG_ALWAYS>,
++			<&aggre2_noc_tile MASTER_EMAC_0 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "cpu-mac",
++			     "mac-mem";
++};
++
++&ethernet1 {
++	clocks = <&segcc SE_GCC_EMAC1_AXI_CLK>,
++		 <&segcc SE_GCC_EMAC1_CNOC_APB_CLK>,
++		 <&segcc SE_GCC_EMAC1_PTP_CLK>,
++		 <&segcc SE_GCC_EMAC1_PHY_AUX_CLK>;
++	clock-names = "stmmaceth",
++		      "pclk",
++		      "ptp_ref",
++		      "phyaux";
++
++	resets = <&segcc SE_GCC_EMAC1_BCR>;
++
++	power-domains = <&segcc SE_GCC_EMAC1_GDSC>;
++
++	interconnects = <&hscnoc MASTER_APPSS_PROC QCOM_ICC_TAG_ALWAYS
++			 &config_noc SLAVE_PS_ETH_1 QCOM_ICC_TAG_ALWAYS>,
++			<&aggre2_noc_tile MASTER_EMAC_1 QCOM_ICC_TAG_ALWAYS
++			 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>;
++	interconnect-names = "cpu-mac",
++			     "mac-mem";
++};
++
+ &i2c0 {
+ 	clocks = <&segcc SE_GCC_QUPV3_WRAP0_S0_CLK>;
+ 	clock-names = "se";
+@@ -1196,6 +1240,16 @@ &remoteproc_cdsp3 {
+ 			     "nsp";
+ };
+ 
++&serdes0 {
++	clocks = <&tcsrcc TCSR_UX_SGMII_0_CLKREF_EN>;
++	clock-names = "sgmi_ref";
++};
++
++&serdes1 {
++	clocks = <&tcsrcc TCSR_UX_SGMII_1_CLKREF_EN>;
++	clock-names = "sgmi_ref";
++};
++
+ &spi0 {
+ 	clocks = <&segcc SE_GCC_QUPV3_WRAP0_S0_CLK>;
+ 	clock-names = "se";
+@@ -2089,6 +2143,38 @@ aud_mclk0_mira_active: aud-mclk0-mira-active-state {
+ 		bias-disable;
+ 	};
+ 
++	ethernet0_default: ethernet0-default-state {
++		mdc-pins {
++			pins = "gpio47";
++			function = "emac0_mdc";
++			drive-strength = <16>;
++			bias-pull-up;
++		};
++
++		mdio-pins {
++			pins = "gpio48";
++			function = "emac0_mdio";
++			drive-strength = <16>;
++			bias-pull-up;
++		};
++	};
++
++	ethernet1_default: ethernet1-default-state {
++		mdc-pins {
++			pins = "gpio49";
++			function = "emac1_mdc";
++			drive-strength = <16>;
++			bias-pull-up;
++		};
++
++		mdio-pins {
++			pins = "gpio50";
++			function = "emac1_mdio";
++			drive-strength = <16>;
++			bias-pull-up;
++		};
++	};
++
+ 	qup_i2c0_default: qup-i2c0-default-state {
+ 		pins = "gpio111", "gpio112";
+ 		function = "qup0_se0";
+@@ -2972,3 +3058,25 @@ opp-403000000 {
+ 		};
+ 	};
+ };
++
++&xpcs0 {
++	clocks = <&segcc SE_GCC_EMAC0_CNOC_APB_CLK>,
++		 <&segcc SE_GCC_EEE_EMAC0_CLK>;
++	clock-names = "csr",
++		      "eee";
++
++	power-domains = <&segcc SE_GCC_EMAC0_GDSC>;
++
++	status = "okay";
++};
++
++&xpcs1 {
++	clocks = <&segcc SE_GCC_EMAC1_CNOC_APB_CLK>,
++		 <&segcc SE_GCC_EEE_EMAC1_CLK>;
++	clock-names = "csr",
++		      "eee";
++
++	power-domains = <&segcc SE_GCC_EMAC1_GDSC>;
++
++	status = "okay";
++};
+diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
+index ed6ef7bdc496..ccce8a02b61d 100644
+--- a/arch/arm64/boot/dts/qcom/nord.dtsi
++++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+@@ -1877,6 +1877,290 @@ rng: rng@10c3000 {
+ 			reg = <0x0 0x010c3000 0x0 0x1000>;
+ 		};
+ 
++		ethernet0: ethernet@1a00000 {
++			compatible = "qcom,nord-ethqos";
++
++			reg = <0x0 0x01a00000 0x0 0x14000>,
++			      <0x0 0x01a7f000 0x0 0x1000>;
++			reg-names = "stmmaceth",
++				    "rgmii";
++
++			interrupts = <GIC_SPI 821 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 704 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "macirq",
++					  "eth_lpi";
++
++			iommus = <&apps_smmu_2 0x1201 0x2>,
++				 <&apps_smmu_2 0x1202 0x0>,
++				 <&apps_smmu_2 0x1203 0x2>,
++				 <&apps_smmu_2 0x1204 0x0>,
++				 <&apps_smmu_2 0x1205 0x2>,
++				 <&apps_smmu_2 0x1206 0x0>,
++				 <&apps_smmu_2 0x1207 0x2>,
++				 <&apps_smmu_2 0x1208 0x0>,
++				 <&apps_smmu_2 0x1209 0x0>,
++				 <&apps_smmu_2 0x120a 0x0>;
++
++			pcs-handle = <&xpcs0>;
++
++			phys = <&serdes0>;
++			phy-names = "serdes";
++
++			dma-coherent;
++
++			rx-fifo-depth = <98304>;
++			tx-fifo-depth = <98304>;
++
++			snps,tso;
++			snps,pbl = <16>;
++			snps,axi-config = <&emac0_axi_setup>;
++			snps,mtl-rx-config = <&emac0_mtl_rx>;
++			snps,mtl-tx-config = <&emac0_mtl_tx>;
++
++			status = "disabled";
++
++			emac0_axi_setup: stmmac-axi-config {
++				snps,wr_osr_lmt = <16>;
++				snps,rd_osr_lmt = <16>;
++				snps,blen = <0 0 0 0 16 0 0>;
++			};
++
++			emac0_mtl_rx: rx-queues-config {
++				snps,rx-queues-to-use = <8>;
++				snps,rx-sched-sp;
++
++				queue0 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x0>;
++					snps,route-up;
++				};
++
++				queue1 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x1>;
++					snps,route-ptp;
++				};
++
++				queue2 {
++					snps,avb-algorithm;
++					snps,map-to-dma-channel = <0x2>;
++					snps,route-avcp;
++				};
++
++				queue3 {
++					snps,avb-algorithm;
++					snps,map-to-dma-channel = <0x3>;
++					snps,priority = <0xc>;
++				};
++
++				queue4 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x4>;
++				};
++
++				queue5 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x5>;
++				};
++
++				queue6 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x6>;
++				};
++
++				queue7 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x7>;
++				};
++			};
++
++			emac0_mtl_tx: tx-queues-config {
++				snps,tx-queues-to-use = <8>;
++
++				queue0 {
++					snps,dcb-algorithm;
++				};
++
++				queue1 {
++					snps,dcb-algorithm;
++				};
++
++				queue2 {
++					snps,dcb-algorithm;
++				};
++
++				queue3 {
++					snps,dcb-algorithm;
++				};
++
++				queue4 {
++					snps,dcb-algorithm;
++				};
++
++				queue5 {
++					snps,dcb-algorithm;
++				};
++
++				queue6 {
++					snps,dcb-algorithm;
++				};
++
++				queue7 {
++					snps,dcb-algorithm;
++				};
++			};
++		};
++
++		xpcs0: xpcs@1a14000 {
++			compatible = "qcom,nord-dw-xpcs";
++
++			reg = <0x0 0x01a14000 0x0 0x5100>;
++
++			status = "disabled";
++		};
++
++		ethernet1: ethernet@1a80000 {
++			compatible = "qcom,nord-ethqos";
++
++			reg = <0x0 0x01a80000 0x0 0x14000>,
++			      <0x0 0x01aff000 0x0 0x1000>;
++			reg-names = "stmmaceth",
++				    "rgmii";
++
++			interrupts = <GIC_SPI 820 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 512 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "macirq",
++					  "eth_lpi";
++
++			iommus = <&apps_smmu_2 0x11c1 0x8>,
++				 <&apps_smmu_2 0x11c2 0x1>,
++				 <&apps_smmu_2 0x11c3 0x1>,
++				 <&apps_smmu_2 0x11c4 0x3>,
++				 <&apps_smmu_2 0x11c5 0x3>,
++				 <&apps_smmu_2 0x11c6 0x3>,
++				 <&apps_smmu_2 0x11c7 0x3>,
++				 <&apps_smmu_2 0x11c8 0x2>,
++				 <&apps_smmu_2 0x11c9 0x8>,
++				 <&apps_smmu_2 0x11ca 0x2>;
++
++			pcs-handle = <&xpcs1>;
++
++			phys = <&serdes1>;
++			phy-names = "serdes";
++
++			dma-coherent;
++
++			rx-fifo-depth = <98304>;
++			tx-fifo-depth = <98304>;
++
++			snps,tso;
++			snps,pbl = <16>;
++			snps,axi-config = <&emac1_axi_setup>;
++			snps,mtl-rx-config = <&emac1_mtl_rx>;
++			snps,mtl-tx-config = <&emac1_mtl_tx>;
++
++			status = "disabled";
++
++			emac1_axi_setup: stmmac-axi-config {
++				snps,wr_osr_lmt = <16>;
++				snps,rd_osr_lmt = <16>;
++				snps,blen = <0 0 0 0 16 0 0>;
++			};
++
++			emac1_mtl_rx: rx-queues-config {
++				snps,rx-queues-to-use = <8>;
++				snps,rx-sched-sp;
++
++				queue0 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x0>;
++					snps,route-up;
++				};
++
++				queue1 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x1>;
++					snps,route-ptp;
++				};
++
++				queue2 {
++					snps,avb-algorithm;
++					snps,map-to-dma-channel = <0x2>;
++					snps,route-avcp;
++				};
++
++				queue3 {
++					snps,avb-algorithm;
++					snps,map-to-dma-channel = <0x3>;
++					snps,priority = <0xc>;
++				};
++
++				queue4 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x4>;
++				};
++
++				queue5 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x5>;
++				};
++
++				queue6 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x6>;
++				};
++
++				queue7 {
++					snps,dcb-algorithm;
++					snps,map-to-dma-channel = <0x7>;
++				};
++			};
++
++			emac1_mtl_tx: tx-queues-config {
++				snps,tx-queues-to-use = <8>;
++
++				queue0 {
++					snps,dcb-algorithm;
++				};
++
++				queue1 {
++					snps,dcb-algorithm;
++				};
++
++				queue2 {
++					snps,dcb-algorithm;
++				};
++
++				queue3 {
++					snps,dcb-algorithm;
++				};
++
++				queue4 {
++					snps,dcb-algorithm;
++				};
++
++				queue5 {
++					snps,dcb-algorithm;
++				};
++
++				queue6 {
++					snps,dcb-algorithm;
++				};
++
++				queue7 {
++					snps,dcb-algorithm;
++				};
++			};
++		};
++
++		xpcs1: xpcs@1a94000 {
++			compatible = "qcom,nord-dw-xpcs";
++
++			reg = <0x0 0x01a94000 0x0 0x5100>;
++
++			status = "disabled";
++		};
++
+ 		pcie0: pci@1b80000 {
+ 			compatible = "qcom,nord-pcie", "qcom,pcie-sa8775p";
+ 
+@@ -2379,6 +2663,24 @@ q6prmcc: clock-controller {
+ 			};
+ 		};
+ 
++		serdes0: phy@88f8000 {
++			compatible = "qcom,nord-dwmac-sgmii-phy";
++			reg = <0x0 0x088f8000 0x0 0x4000>;
++
++			#phy-cells = <0>;
++
++			status = "disabled";
++		};
++
++		serdes1: phy@88fc000 {
++			compatible = "qcom,nord-dwmac-sgmii-phy";
++			reg = <0x0 0x088fc000 0x0 0x4000>;
++
++			#phy-cells = <0>;
++
++			status = "disabled";
++		};
++
+ 		ipcc0: mailbox@9007000 {
+ 			compatible = "qcom,nord-ipcc",
+ 				     "qcom,ipcc";
 -- 
 2.43.0
 
