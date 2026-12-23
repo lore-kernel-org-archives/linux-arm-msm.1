@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798046130;
-	b=AaqW2D/XbebbZgfg5eq6IyP4qiowjOOtsEUVey1doigfB+ZyBt8Uf9bKt6HlVVIT6ABW
-	 THgymJ1gAmUn2+G1lK+j/whjitoydp9vMF2WX3v+dI/z4DpjSf0JAB6GN30/Y85Ko7KXO
-	 8rRieMqHhmmgQZUZOKkyTIMZERjBNfiXyCeVGPqxz1EVvwoGIaB+gYkkJDTuz+dLkGwd4
-	 sIR8/9tOeP1ypSYWWTATmD3L9ykpHesYvQZytdTSy86jHKJCPoduelYfCCCQy+6aXSH3y
-	 VH8tSAWWLuKC7bH7Kv/N2HCIuHv7rORqsB9P6mKHPnh6xLceYmsI6aIw1xmygWNm0xw==
+	t=1798046548;
+	b=MiUsd5WFtruy7GSh8GW0ZpsPeq+ssr/oD6bPVPyBaNuB2x3gXDYUtc1n+cxX5dkwdgs4
+	 Q2FR/HSEWcu5BtmfNC/6I08QvV1wE5/ly4RxNq/xlYr6Hy9RTjjg+yZh00tvbYrt0LWoQ
+	 DhkkBkyJ78QQPpzuLDmHq6gRnoiT+2Q40EiOHeFCblf0Oknf40UnxnZVKkUWcAjO1Na9a
+	 Y3hvm2MeGKNVk+4eaS6I6qAIWh5ALJHYYqsY41GBW4J6nK2x/QAJ+mnOpwrT2vwDpY2wn
+	 kN1RNI/9FciKrCrob8SfUq3FUpCDRHASSatJXZN0LRaRiV23X/ecXH4q/S7IO8XgRkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046548;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
@@ -16,93 +16,93 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=hh30xsOnIQxPWkXmf080N0dUWQD1dDC5NGbv8yRD30w=;
-	b=im/TqN9H7zl290qS5R/ix4jC5XxlHPX5j1j6jQ6uf3UhFZMYgP2d7CeEZHtZYUY26M8s
-	 yqQCdwSYFlZXTKga8LRJyUHPrN64p24FYXtEU9H6yYtfydAV7wy/SgjrhdSMrjhC/tDpM
-	 xL/nBqc7cJk6RigDWUDvohYxGCAx1VLZu1dnrzvHe+ifNxaLv7c9qCs9F0kQ/5SrGbF0/
-	 7/Zf9C5Kb3as0eYad++H0D/h6vJmiSF+98HE2V4v97rIJUfG9Ejk/xhcxuLXhPwiHziPV
-	 yPkQGLRR9pPueM+dBLK2W7GDtqV7AbB8QcrvEHJ1/0wlpwsWZjjw4E6QW448EYfNP3g==
+	bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
+	b=njBMsg2plyMrc7YYcvpRSqKPZ7UOAgUYcdfKTGU2EC8ATDNbSFf0H/G0A1Om8PozoRe3
+	 theS0VQ/t+FPP3f9fZ7eaeay0YbyAMV/CPaD/SOgfxyK4mNPxLt2ZEkGSK6R3RE9PonY6
+	 WJjfImjru5+V7p4Igv8H68g3acaUyB0sogR6ZVAi7DUWpw6idfztZQLla0aP+g1WRTIGv
+	 QpKWUMmspQWFWX7OqthstahAg01uoyzOkXouYGcgGj5m7jeIz7MLy2SyzSkO2vP4DEMuz
+	 M8vD9nbLuu22dT/N54Hy+r2pJNF2DPrf29mU3bHkeAN6UHV8JgY7Ls7rZ4DQ8pwXaFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LnovUAp0;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DiTxJqLI;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TOcVUKkz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5u2DCHM;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D6B0606A334
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 17:15:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D6B0606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16FD606A334
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F16FD606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LnovUAp0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DiTxJqLI
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TOcVUKkz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B5u2DCHM
 Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpQAP3882099
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 17:15:29 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFq2tn3882841
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=hh30xsOnIQxPWkXmf080N0dU
-	WQD1dDC5NGbv8yRD30w=; b=LnovUAp0IQT6s2OQ8QFpjJhD7GGZRkuSoYx9YJje
-	YFuDPq3RDIvAbMR6l9g0q2oBnFBLLmie8L8fhIVVzt5idyvYXp4FayPO+SDueL6A
-	K6nGvcZcLkxJwYPjIFRvW5428rQKuhk3qR5Z5/meAzHOKekmX6DAnRH9X7ha5HJ5
-	rAIqBY5N8oZpl5JRDYE9EFFkeriutmXSSc9xloIakPwcwOdn1v+lhMYVrNn1jc66
-	8uMUlyeckLCMNooLs9k3LxDdTgJ0KxLsTeqMVoJOj4a6H28OabJ2zympNN1/Gn7t
-	nMQTpLc/A5uUce4VpEkfeuxCA+Nx1lF/41pnzhMzZ4xZzg==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr6c5tq8x-1
+	:references:subject:to; s=qcppdkim1; bh=lJ9/+hlAN3Le6oMPCPOhMhYH
+	Z7Fj2+WM3ZWBavVnAIA=; b=TOcVUKkzZw9/nrDj1Wq6BpNQ0IA4CDMVwDgGY8bt
+	xxe+Jja3q8xT8VHwWzLfErXPEqSxk6GV+GEhR1ckgPNKG1YpyPWQ9TJOxbYxiCfU
+	YQt1976DXBQ34s5oDbm6+RBJ7BWtk3aoiKZ1av+StPYhGA8EpeJTiHUYikOCKbD2
+	kzdhhyB7zG8KvHlqmZoIsUR3pBzsJkr/d6KTLuGOYL88Hj3DaVuJrl1qWBZ14VBq
+	nVTyDDS6h/YQTKNd6BkU9QayTiingnXK5xB0MRfhbKHV2/UsDrl8Os+Y+zK4YXRO
+	i2xE8sHHum01X0UZwAT3oScJ7g3EB01GH6Rk3vlvhwTaLw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr6c5tqw7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 17:15:28 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9541f7a9888so296633485a.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:15:28 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 17:22:27 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94e82c0d587so303042285a.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 09:22:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798046128; x=1798650928; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798046546; x=1798651346; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=hh30xsOnIQxPWkXmf080N0dUWQD1dDC5NGbv8yRD30w=;
-        b=DiTxJqLIbG05+1uweH3ucUu/SRcPqvJ7DGrYuAOeUh3SGhG7SRBpEdFKB1VofQa9pb
-         XoSCTQuJH+drS0S2VaToqcd5n9hIUEcVqj2KC4kKjS8PL5FFgrWYmwfWNVkQrD7/BJcC
-         fIg3FLceTgWWy1d97fGVqcO2pfaCuJN4kDwANUAoLE3fYsIA2Cd4I0DYPTqS2abXXktn
-         FbvneuhV+oyvVM29lOLUm2Mfoek08lnYzRMNFNMiO2ZKYNjEUV46PgyR6bMaX43HLT5V
-         nura9r4Y+nbq6YMOrInMghZgSu7S5Ys4994aZjn4NSpMZRzkPES+y2QuZWzECvyT6LSy
-         FmPw==
+        bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
+        b=B5u2DCHMoGB1rWQnS1JUTZPIQa5Ov10q3uEqeNNlTmS73hgX9ozXtGo8Qc5EY1W9rk
+         sS2xzGrousKm/PYf99aL3HAs8eKl8Bo2X1bw7PgxQp5z6xXcwAmWklZ1AzeQMUs2WflR
+         mxr+Ow5EGavTyHy3blIjIjjFEWHnQaxECdJhBO9gVFPw/vyKKonrOW3Wjr8UCUZ8DADT
+         qW6FaDlywkMCZHPBlqLLbkSW6rmm2ynuDvMnJtmnkt4COIc/fjIqMIJv0P2ozYst83GN
+         ga/Yz+LGinVThIaUI9EH0aEkAuseVKZ9voNaIQKEpsILnU7DBobru7unIdwZAjDEXwA8
+         kchw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046128; x=1798650928;
+        d=1e100.net; s=20260707; t=1798046546; x=1798651346;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hh30xsOnIQxPWkXmf080N0dUWQD1dDC5NGbv8yRD30w=;
-        b=1zFMabcayuR/579Oy8gBl+AJuGDyj2rXIZseL35P64t/olIbW243PzsM4mTZ1a3TYQ
-         ITTLvH54pN6Y1HWc36jAQ5lSzl8olRq6zwPDNixuGSNB27BzR59Qpi8NIZ6YpbW4HPJm
-         Jtgig2YlhVUymAgEmPl4a8dyfcw1WPhlHauHZDLuIoblZO8IPt+wc8Uqh1AgRPT3uNZg
-         CFVwxdcwMlzepZpbWmhkl1KKos86/iSsxrgp+dzPSMy0FReDgyc0y6/Y6E+fDAmITevv
-         oz4VrIqwscumTkitU7hsHFxsk653PiBz/ZlP2BS7QM4vv4jXqik07gkRjbhCY5qSmlX9
-         Q0kA==
-X-Forwarded-Encrypted: i=1; AL+hErEOW2QZANsj0gUcp7/w3X/jKkXHQY/irEKKl8Q3EWwOW6Xu15/TKgS6NKjwuB2S0/F9NPMe+YId0fcbu/LT@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFmSHHoXtNE96Y7R0grsdbjN2GshB61cuiZpX1ZJkKdC27hIVQ
-	ujIN4o38HKkIPE56XONZ3jdF94M2TRw39YqHrW3SabBxswkZeWeb3XOU/hFQJScJqzUB3jnyBTt
-	nQRgfn3OFyb8l2UJVSl/hc84HDkWWtOx3b1LRRDb0ikL+zsD3fD5N4eLBX8Y17R2jBPim
-X-Gm-Gg: AZFdTZdQ59XJDt0yQOcEelzv8wwuG2DFE8ShlDna/3hT97htTCQW/1Ng31MmTiQeE+1
-	fa/mf4SzyNGlPBlIl6lJKtZXmZwxtzbhBOc/GA0jWo9b/Tflff5QAZDHfB8DXUqWny4L/2dXoy1
-	+nLufFIYOy07Lb89HhspzvanjEzO5Rm84BP8PAd32/azco0WmlDQ7jGs+cf1UNsnHgam7P2KKx+
-	AQHBoyZ26Z0zoJGGppNjp1q6oYZ2Tk3XFZK/Tht3+bEvu0RvZFNyH2Gx3UqtgWZj7xJsYBBAgt0
-	vBkfmvUygDp03tkCTWLNo0cdBaBr8+q/BwrMpRR7XJOdx124CkBSJ2ccQ93kmqegLc1yjbW/0vI
-	lhNPeYxREE50DRFIYZ4Q19kTvwU+wzKRscJTi2ATPeq+wuB4jXnOdzz/n+i+N8kSuvYvQll77sR
-	Y=
-X-Received: by 2002:a05:620a:290e:b0:94a:c232:5bf3 with SMTP id af79cd13be357-9562dffc72bmr1139534985a.48.1798046127044;
-        Wed, 23 Dec 2026 09:15:27 -0800 (PST)
-X-Received: by 2002:a05:620a:290e:b0:94a:c232:5bf3 with SMTP id af79cd13be357-9562dffc72bmr1139517685a.48.1798046125946;
-        Wed, 23 Dec 2026 09:15:25 -0800 (PST)
+        bh=lJ9/+hlAN3Le6oMPCPOhMhYHZ7Fj2+WM3ZWBavVnAIA=;
+        b=da9CcbK0e6D8KoFtlZ66MTks9UDeN9c0UfW+88dZi1iM0GpCDpE4+arEUo2NZtjyo0
+         fWcSj2XjRMZKhUOPqUv38ZCJHdZ2wPAW1IMTDZoQGcVx+nfTB9X7P9rKgiz7+zXHw3Eu
+         txZJG7xvQatU/I9l/H6lQcaVt8xHlHSWhrJTpbBvgXBETsUIqagO0AThDFWOnldu2UQE
+         GVOD8b/Zto/v0OreGPTetuZ4rKrydbeaIghwfULiOV7R0+ff40kzqAQ09nL/C6xI1xai
+         V/cVJuey4fI3xHa8AB6yBVnhz+XiasOXj51kL4UTw+TY9/7OGvI/M5654ACtETGguGJ3
+         ontA==
+X-Forwarded-Encrypted: i=1; AL+hErFjz3CPXvp+lA37//LQLilM4xupE5B30ljlGbcAPwJzlW4Zz4jOg0PU+ZKrygYQI5Mza+61u5yXjca1Cr3E@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8sGaDGA3FegbX+GltXLORneC0Zc6bP6wIuYiiu9QGrUtX9AlN
+	buTjSp3I8E08EevBDXpxf2QOGEu3dHIoYNZbmLYSW5nC+xanJVXivEjA+bBkbTeFbLxfPAVBwSx
+	xVn1QQp4fwgHlaKYq/JRKRNh3io54Kz+BSrYbgoryVYxuyaYIT2iCE+wlSBaSC5BuqEXB
+X-Gm-Gg: AZFdTZen+4J8uzqoaz/BLNnZp4Nz0MH56j9y0s/goxXupn/KD8a+xoSEXS+VNGUiUQh
+	hTlQP0RvLzd4L76M3vri/nsiOOZ61e+cbipIzzu565Frh9yT6e5vyDwjat3tceGZ2/JHX0ZaAwI
+	YrTgVwnjlFEUFqWZlgnafERaTE+m00Xri2hh9rlZqwsbmU28W1TCVmY8gnb1tJYIYG6siWJA0RR
+	oPF2a8ZBuXXhQWKgr4p7bDNQQG+i8cfK4na45KSKZZFjcKp8LarHraANaENWzTtIrL0Cr6VvyBU
+	Atr7dbrgIF6bebxdidUeVWOC8W2PDFD3bY8MsozdcjvIyvMMQBqZL9uLPTeEv5/zgnj6QbejmRl
+	xfY6VtOGexVzWv3/0UtzX1N5s0y1qRpUweNFqSAlZkLD2uyJ+LSDcx8FEVoDHLg1OyvaIgYAO0z
+	s=
+X-Received: by 2002:a05:620a:2848:b0:94e:5f64:c994 with SMTP id af79cd13be357-9562c9bb853mr1077004185a.47.1798046545912;
+        Wed, 23 Dec 2026 09:22:25 -0800 (PST)
+X-Received: by 2002:a05:620a:2848:b0:94e:5f64:c994 with SMTP id af79cd13be357-9562c9bb853mr1076995285a.47.1798046545287;
+        Wed, 23 Dec 2026 09:22:25 -0800 (PST)
 Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm15833218f8f.26.2026.12.23.09.15.24
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm7271440f8f.43.2026.12.23.09.22.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:15:24 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:15:24 +0100
+        Wed, 23 Dec 2026 09:22:24 -0800 (PST)
+Date: Wed, 23 Dec 2026 18:22:23 +0100
 From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -133,11 +133,11 @@ Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
         Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
         linux-rockchip@lists.infradead.org,
         bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH RFC net-next v2 07/11] net: stmmac: Support custom XGMAC
- MTL and DMA layouts
-Message-ID: <aywBrKz5BFgErESI@lore-desk>
+Subject: Re: [PATCH RFC net-next v2 09/11] net: stmmac: qcom-ethqos: Support
+ external XPCS
+Message-ID: <aywDTwRkzwSJcCsS@lore-desk>
 References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-7-8c0578d96f8a@oss.qualcomm.com>
+ <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -148,28 +148,28 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cE/xhcnbV5HpnzaN"
+	protocol="application/pgp-signature"; boundary="NieVKY1vO2kAtWpx"
 Content-Disposition: inline
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-7-8c0578d96f8a@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NiBTYWx0ZWRfX7uPSVs1dPmDo
- 7VbBtb6PeEUMI1BwL2UaYa5aN2dswkccyFsy32adYQ1VTS6ZxAg1TDYvQS225LroNMkvyVDrLlG
- TkIvy3C7+Sena+klkjLr+kcYlPNwJqUtRVPt5JwuG8TjdbByAieoNJlZ7qRax7TODsII+L0UpG4
- jyPgBbZEmbRPZrT0S2HSYjNVgI3geD7j/kkK+wlcpqR+5e7ffFeEBO9QIc50pcbJPdLKzvjy8qm
- vsrErRnRYXaTZF3u7+EMh61Q+X35KsdaaKD1m5QfXc0YCGmSrsLzSBUaUK4lTxAVPPYg4Pn1Xwo
- ZPW/f/IEUKUeleEc6Lp344gl9zpQnhh2zuk1we1VG+0F2FOFfvZvib3R8uvVWZ5AMi/4wEWd9ok
- IV8r5vzuVLK/aqquIHZ/ycvw+EfwKF5FxxBCjVPu0P+WOb7UGEU/Ndo1rFY46jzFgK4viCHVYex
- FiiLELlYB0V5jkp8Y1Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NiBTYWx0ZWRfX305lCG3Ecmri
- d6QyAkyB4kGaVunkCbMKziHfzCGhCs0Dh8n/giKSHY2LPonvOxqzxGgMpgRL64twmMALf0u0joh
- 54mXcF6dAc4kLHzQSX5NNjgo9wx8W0A=
-X-Proofpoint-GUID: -U9Sl-Bu4d3bPoBQbR0T2T6PHww5Zhey
-X-Authority-Analysis: v=2.4 cv=RbYFmFtv c=1 sm=1 tr=0 ts=6b2c01b0 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-9-8c0578d96f8a@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX3YRsljTBphyM
+ 4f+LtFSQYMjg0IEr+Y2D/sY+fN5NKRWigxlBSXonpUspC7nc/HF7Bx7gXC7RZW3DCUvff3XZIRV
+ N7b7Q2EXyIKnryEvRNjgw+W5hQJFSvky8kvtwvMdJOEOJSkDctM2jZ0frC5hCHV7ZbDZwiv7/6r
+ /1dJRF/Vzm3DBFxWipE+Hyp565Z0MTkM7jTmrASwfg5tt8ZmA0ouqSocNgzdZKhGy4jlGgCW8hY
+ wX+P3NWqDCPOnwr3ahr2qN42BBNOYI8r+r0XeYWt4FXwn/6jh8/Iovop+KJ9Sc3OvomM9qCtgvb
+ 5e/ztTPDIqNygIWIz4/22a5/PRTZdvWFSas4Dg3ORtS1RhK3D95KBuW9zb6Il5vxLMH8zqLWYEk
+ llLJnBDLcm7ksoAVEjeZy1Unws1zH1vktc25U6eqyxD1NINrATwUKw6Hl/wjuL4niBczryCxkym
+ Qk/eVIUzeDohm3+NXkA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfX1Z32oj0zRzgW
+ IN2Q6/shluF/P2LTneVmNKdvXyjYmXiTci2RLhiKm158O7Xtw0AinPyoPBmqzVb7vrJSxR5nyW1
+ GIqdm+ebefkSH1KCjr6R5JMHpaPriNs=
+X-Proofpoint-GUID: S9xuAMX_9fc5jOVGEKvfBiNj2tjD1B_I
+X-Authority-Analysis: v=2.4 cv=RbYFmFtv c=1 sm=1 tr=0 ts=6b2c0353 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=OlDmeYzIEVIJ3hIMvB0A:9 a=CjuIK1q_8ugA:10 a=Qbrs2a8JXpwYRu_Iy0EA:9
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-ORIG-GUID: -U9Sl-Bu4d3bPoBQbR0T2T6PHww5Zhey
+ a=jV6hWrzWnG3n0aLDe54A:9 a=CjuIK1q_8ugA:10 a=w9IuGzZL_JzChWB9GSEA:9
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-ORIG-GUID: S9xuAMX_9fc5jOVGEKvfBiNj2tjD1B_I
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
@@ -177,884 +177,128 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  spamscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0
  priorityscore=1501 malwarescore=0 bulkscore=0 suspectscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230066
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230067
 
---cE/xhcnbV5HpnzaN
+--NieVKY1vO2kAtWpx
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-> Some XGMAC integrations place their MTL queues and DMA channels at
-> different offsets from the standard register layout. Allow platform
-> data to override these addresses while retaining the standard layout
-> by default.
+> Add support for an external XPCS, following the Intel stmmac glue
+> driver.
 >=20
-> Nord uses separate even and odd DMA channel bases. Select the base by
-> channel parity and add the absolute channel index times the platform
-> stride. Apply the resolved layout to all XGMAC channel accesses,
-> including the new DW25GMAC functions.
+> Resolve pcs-handle in the PCS initialization callback and create the
+> XPCS with xpcs_create_fwnode(). Destroy it through the matching exit
+> callback and return the phylink PCS from select_pcs().
 >=20
 > Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+
+just a nit inline, fixing it
+
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+
+Regards,
+Lorenzo
+
 > ---
->  drivers/net/ethernet/stmicro/stmmac/common.h       |   1 +
->  drivers/net/ethernet/stmicro/stmmac/dw25gmac.c     |  18 +--
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  79 +++++++++----
->  .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |  26 +++--
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c | 127 +++++++++++++--=
-------
->  drivers/net/ethernet/stmicro/stmmac/hwif.c         |  32 ++++++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c   |   9 +-
->  include/linux/stmmac.h                             |   5 +
->  8 files changed, 199 insertions(+), 98 deletions(-)
+>  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 45 ++++++++++++++++=
+++++++
+>  1 file changed, 45 insertions(+)
 >=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/e=
-thernet/stmicro/stmmac/common.h
-> index 734e8fdab877..0282a54d354b 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
-> @@ -642,6 +642,7 @@ struct mac_device_info {
->  	const struct stmmac_mmc_ops *mmc;
->  	const struct stmmac_est_ops *est;
->  	const struct stmmac_vlan_ops *vlan;
-> +	struct dwxgmac_addrs dwxgmac_addrs;
->  	struct dw_xpcs *xpcs;
->  	struct phylink_pcs *phylink_pcs;
->  	struct mii_regs mii;	/* MII register Addresses */
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c b/drivers/net=
-/ethernet/stmicro/stmmac/dw25gmac.c
-> index e5485aec8448..64bc40482ad5 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
-
-This patch does not apply since we do not have dw25gmac.c yet.
-
-> @@ -108,6 +108,7 @@ void dw25gmac_dma_init_tx_chan(struct stmmac_priv *pr=
-iv,
->  			       struct stmmac_dma_cfg *dma_cfg,
->  			       dma_addr_t dma_addr, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
->  	int ret;
->  	u32 tc;
-> @@ -139,15 +140,15 @@ void dw25gmac_dma_init_tx_chan(struct stmmac_priv *=
-priv,
->  		return;
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7..a5f0be3dbfd1 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -5,9 +5,11 @@
+>  #include <linux/of.h>
+>  #include <linux/of_net.h>
+>  #include <linux/platform_device.h>
+> +#include <linux/pcs/pcs-xpcs.h>
+>  #include <linux/pm_domain.h>
+>  #include <linux/phy.h>
+>  #include <linux/phy/phy.h>
+> +#include <linux/property.h>
 > =20
->  	/* 1-to-1 VDMA to TC mapping */
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  	value &=3D ~XXVGMAC_TVDMA2TCMP;
->  	value |=3D FIELD_PREP(XXVGMAC_TVDMA2TCMP, tc);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	writel(upper_32_bits(dma_addr),
-> -	       ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(chan));
-> +	       ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(addrs, chan));
->  	writel(lower_32_bits(dma_addr),
-> -	       ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(chan));
-> +	       ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(addrs, chan));
+>  #include "stmmac.h"
+>  #include "stmmac_platform.h"
+> @@ -869,6 +871,43 @@ static int ethqos_scmi_setup(struct qcom_ethqos *eth=
+qos,
+>  	return 0;
 >  }
 > =20
->  void dw25gmac_dma_init_rx_chan(struct stmmac_priv *priv,
-> @@ -155,6 +156,7 @@ void dw25gmac_dma_init_rx_chan(struct stmmac_priv *pr=
-iv,
->  			       struct stmmac_dma_cfg *dma_cfg,
->  			       dma_addr_t dma_addr, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
->  	int ret;
->  	u32 tc;
-> @@ -186,13 +188,13 @@ void dw25gmac_dma_init_rx_chan(struct stmmac_priv *=
-priv,
->  		return;
-> =20
->  	/* 1-to-1 VDMA to TC mapping */
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value &=3D ~XXVGMAC_RVDMA2TCMP;
->  	value |=3D FIELD_PREP(XXVGMAC_RVDMA2TCMP, tc);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
-> =20
->  	writel(upper_32_bits(dma_addr),
-> -	       ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(chan));
-> +	       ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(addrs, chan));
->  	writel(lower_32_bits(dma_addr),
-> -	       ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(chan));
-> +	       ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(addrs, chan));
->  }
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
-/ethernet/stmicro/stmmac/dwxgmac2.h
-> index c637ff62d521..cc2f8cc8079d 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -292,37 +292,53 @@
->  #define XGMAC_MTL_ECC_INT_STATUS	0x000010cc
->  #define XGMAC_MTL_DPP_CONTROL		0x000010e0
->  #define XGMAC_DPP_DISABLE		BIT(0)
-> -#define XGMAC_MTL_TXQ_OPMODE(x)		(0x00001100 + (0x80 * (x)))
-> +/* Resolved MTL per-queue layout. */
-> +#define XGMAC_MTL_CHAN_BASE_ADDR	0x00001100
-> +#define XGMAC_MTL_CHAN_OFFSET		0x80
-> +
-> +static inline u32
-> +xgmac_mtl_chanx_base_addr(const struct dwxgmac_addrs *addrs, u32 x)
+> +static int qcom_ethqos_pcs_init(struct stmmac_priv *priv)
 > +{
-> +	return addrs->mtl_chan_base + x * addrs->mtl_chan_offset;
+> +	struct fwnode_handle *pcsnode;
+> +	struct dw_xpcs *xpcs;
+> +
+> +	pcsnode =3D fwnode_find_reference(dev_fwnode(priv->device),
+> +					"pcs-handle", 0);
+> +	if (IS_ERR(pcsnode))
+> +		return PTR_ERR(pcsnode);
+
+I do not think we need the check above, right?
+
+> +
+> +	xpcs =3D xpcs_create_fwnode(pcsnode);
+> +	fwnode_handle_put(pcsnode);
+> +	if (IS_ERR(xpcs))
+> +		return PTR_ERR(xpcs);
+> +
+> +	priv->hw->xpcs =3D xpcs;
+> +	return 0;
 > +}
 > +
-> +#define XGMAC_MTL_TXQ_OPMODE(a, x)		xgmac_mtl_chanx_base_addr(a, x)
->  #define XGMAC_TQS			GENMASK(25, 16)
->  #define XGMAC_Q2TCMAP			GENMASK(10, 8)
->  #define XGMAC_TTC			GENMASK(6, 4)
->  #define XGMAC_TXQEN			GENMASK(3, 2)
->  #define XGMAC_TSF			BIT(1)
-> -#define XGMAC_MTL_TCx_ETS_CONTROL(x)	(0x00001110 + (0x80 * (x)))
-> -#define XGMAC_MTL_TCx_QUANTUM_WEIGHT(x)	(0x00001118 + (0x80 * (x)))
-> -#define XGMAC_MTL_TCx_SENDSLOPE(x)	(0x0000111c + (0x80 * (x)))
-> -#define XGMAC_MTL_TCx_HICREDIT(x)	(0x00001120 + (0x80 * (x)))
-> -#define XGMAC_MTL_TCx_LOCREDIT(x)	(0x00001124 + (0x80 * (x)))
-> +#define XGMAC_MTL_TCx_ETS_CONTROL(a, x)	(xgmac_mtl_chanx_base_addr(a, x)=
- + 0x10)
-> +#define XGMAC_MTL_TCx_QUANTUM_WEIGHT(a, x)	(xgmac_mtl_chanx_base_addr(a,=
- x) + 0x18)
-> +#define XGMAC_MTL_TCx_SENDSLOPE(a, x)		(xgmac_mtl_chanx_base_addr(a, x) =
-+ 0x1c)
-> +#define XGMAC_MTL_TCx_HICREDIT(a, x)		(xgmac_mtl_chanx_base_addr(a, x) +=
- 0x20)
-> +#define XGMAC_MTL_TCx_LOCREDIT(a, x)		(xgmac_mtl_chanx_base_addr(a, x) +=
- 0x24)
->  #define XGMAC_CC			BIT(3)
->  #define XGMAC_TSA			GENMASK(1, 0)
->  #define XGMAC_SP			(0x0 << 0)
->  #define XGMAC_CBS			(0x1 << 0)
->  #define XGMAC_ETS			(0x2 << 0)
-> -#define XGMAC_MTL_RXQ_OPMODE(x)		(0x00001140 + (0x80 * (x)))
-> +#define XGMAC_MTL_RXQ_OPMODE(a, x)		(xgmac_mtl_chanx_base_addr(a, x) + 0=
-x40)
->  #define XGMAC_RQS			GENMASK(25, 16)
->  #define XGMAC_EHFC			BIT(7)
->  #define XGMAC_RSF			BIT(5)
->  #define XGMAC_RTC			GENMASK(1, 0)
-> -#define XGMAC_MTL_RXQ_FLOW_CONTROL(x)	(0x00001150 + (0x80 * (x)))
-> +#define XGMAC_MTL_RXQ_FLOW_CONTROL(a, x)	(xgmac_mtl_chanx_base_addr(a, x=
-) + 0x50)
->  #define XGMAC_RFD			GENMASK(31, 17)
->  #define XGMAC_RFA			GENMASK(15, 1)
-> -#define XGMAC_MTL_QINTEN(x)		(0x00001170 + (0x80 * (x)))
-> +#define XGMAC_MTL_QINTEN(a, x)			(xgmac_mtl_chanx_base_addr(a, x) + 0x70)
->  #define XGMAC_RXOIE			BIT(16)
-> -#define XGMAC_MTL_QINT_STATUS(x)	(0x00001174 + (0x80 * (x)))
-> +#define XGMAC_MTL_QINT_STATUS_OFFSET	0x74
-> +#define XGMAC_MTL_QINT_STATUS(a, x)		(xgmac_mtl_chanx_base_addr(a, x) + \
-> +						 XGMAC_MTL_QINT_STATUS_OFFSET)
->  #define XGMAC_RXOVFIS			BIT(16)
->  #define XGMAC_ABPSIS			BIT(1)
->  #define XGMAC_TXUNFIS			BIT(0)
-> -#define XGMAC_MAC_REGSIZE		(XGMAC_MTL_QINT_STATUS(15) / 4)
-> +#define XGMAC_MTL_MAX_QUEUES		16
-> +#define XGMAC_MAC_REGSIZE		((XGMAC_MTL_CHAN_BASE_ADDR + \
-> +					  XGMAC_MTL_CHAN_OFFSET * \
-> +					  (XGMAC_MTL_MAX_QUEUES - 1) + \
-> +					  XGMAC_MTL_QINT_STATUS_OFFSET) / 4)
-> =20
->  /* DMA Registers */
->  #define XGMAC_DMA_MODE			0x00003000
-> @@ -360,28 +376,41 @@
->  #define XGMAC_TCEIE			BIT(0)
->  #define XGMAC_DMA_ECC_INT_STATUS	0x0000306c
->  #define XGMAC_DMA_DPP_INT_STATUS	0x00003074
-> -#define XGMAC_DMA_CH_CONTROL(x)		(0x00003100 + (0x80 * (x)))
-> +/* DMA per-channel registers */
-> +#define XGMAC_DMA_CHAN_BASE_ADDR	0x00003100
-> +#define XGMAC_DMA_CHAN_OFFSET		0x80
-> +
-> +static inline u32
-> +xgmac_dma_chanx_base_addr(const struct dwxgmac_addrs *addrs, u32 x)
+> +static void qcom_ethqos_pcs_exit(struct stmmac_priv *priv)
 > +{
-> +	u32 base =3D x & 1 ? addrs->dma_odd_chan_base :
-> +			   addrs->dma_even_chan_base;
+> +	if (!priv->hw->xpcs)
+> +		return;
 > +
-> +	return base + x * addrs->dma_chan_offset;
+> +	xpcs_destroy(priv->hw->xpcs);
+> +	priv->hw->xpcs =3D NULL;
 > +}
 > +
-> +#define XGMAC_DMA_CH_CONTROL(a, x)		(xgmac_dma_chanx_base_addr(a, x))
->  #define XGMAC_SPH			BIT(24)
->  #define XGMAC_PBLx8			BIT(16)
-> -#define XGMAC_DMA_CH_TX_CONTROL(x)	(0x00003104 + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_TX_CONTROL(a, x)		(xgmac_dma_chanx_base_addr(a, x) =
-+ 0x04)
->  #define XGMAC_EDSE			BIT(28)
->  #define XGMAC_TxPBL			GENMASK(21, 16)
->  #define XGMAC_TSE			BIT(12)
->  #define XGMAC_OSP			BIT(4)
->  #define XGMAC_TXST			BIT(0)
-> -#define XGMAC_DMA_CH_RX_CONTROL(x)	(0x00003108 + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_RX_CONTROL(a, x)		(xgmac_dma_chanx_base_addr(a, x) =
-+ 0x08)
->  #define XGMAC_RxPBL			GENMASK(21, 16)
->  #define XGMAC_RBSZ			GENMASK(14, 1)
->  #define XGMAC_RXST			BIT(0)
-> -#define XGMAC_DMA_CH_TxDESC_HADDR(x)	(0x00003110 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_TxDESC_LADDR(x)	(0x00003114 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_RxDESC_HADDR(x)	(0x00003118 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_RxDESC_LADDR(x)	(0x0000311c + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_TxDESC_TAIL_LPTR(x)	(0x00003124 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_RxDESC_TAIL_LPTR(x)	(0x0000312c + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_TxDESC_RING_LEN(x)		(0x00003130 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_RxDESC_RING_LEN(x)		(0x00003134 + (0x80 * (x)))
-> -#define XGMAC_DMA_CH_INT_EN(x)		(0x00003138 + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_TxDESC_HADDR(a, x)	(xgmac_dma_chanx_base_addr(a, x)=
- + 0x10)
-> +#define XGMAC_DMA_CH_TxDESC_LADDR(a, x)	(xgmac_dma_chanx_base_addr(a, x)=
- + 0x14)
-> +#define XGMAC_DMA_CH_RxDESC_HADDR(a, x)	(xgmac_dma_chanx_base_addr(a, x)=
- + 0x18)
-> +#define XGMAC_DMA_CH_RxDESC_LADDR(a, x)	(xgmac_dma_chanx_base_addr(a, x)=
- + 0x1c)
-> +#define XGMAC_DMA_CH_TxDESC_TAIL_LPTR(a, x)	(xgmac_dma_chanx_base_addr(a=
-, x) + 0x24)
-> +#define XGMAC_DMA_CH_RxDESC_TAIL_LPTR(a, x)	(xgmac_dma_chanx_base_addr(a=
-, x) + 0x2c)
-> +#define XGMAC_DMA_CH_TxDESC_RING_LEN(a, x)	(xgmac_dma_chanx_base_addr(a,=
- x) + 0x30)
-> +#define XGMAC_DMA_CH_RxDESC_RING_LEN(a, x)	(xgmac_dma_chanx_base_addr(a,=
- x) + 0x34)
-> +#define XGMAC_DMA_CH_INT_EN(a, x)		(xgmac_dma_chanx_base_addr(a, x) + 0x=
-38)
->  #define XGMAC_NIE			BIT(15)
->  #define XGMAC_AIE			BIT(14)
->  #define XGMAC_RBUE			BIT(7)
-> @@ -392,9 +421,9 @@
->  					XGMAC_RIE | XGMAC_TIE)
->  #define XGMAC_DMA_INT_DEFAULT_RX	(XGMAC_RIE)
->  #define XGMAC_DMA_INT_DEFAULT_TX	(XGMAC_TIE)
-> -#define XGMAC_DMA_CH_Rx_WATCHDOG(x)	(0x0000313c + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_Rx_WATCHDOG(a, x)		(xgmac_dma_chanx_base_addr(a, x)=
- + 0x3c)
->  #define XGMAC_RWT			GENMASK(7, 0)
-> -#define XGMAC_DMA_CH_STATUS(x)		(0x00003160 + (0x80 * (x)))
-> +#define XGMAC_DMA_CH_STATUS(a, x)		(xgmac_dma_chanx_base_addr(a, x) + 0x=
-60)
->  #define XGMAC_NIS			BIT(15)
->  #define XGMAC_AIS			BIT(14)
->  #define XGMAC_FBE			BIT(12)
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> index 672842c360a2..af10db232091 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
-> @@ -218,6 +218,7 @@ static void dwxgmac2_prog_mtl_rx_algorithms(struct ma=
-c_device_info *hw,
->  static void dwxgmac2_prog_mtl_tx_algorithms(struct mac_device_info *hw,
->  					    u32 tx_alg)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &hw->dwxgmac_addrs;
->  	void __iomem *ioaddr =3D hw->pcsr;
->  	bool ets =3D true;
->  	u32 value;
-> @@ -245,11 +246,11 @@ static void dwxgmac2_prog_mtl_tx_algorithms(struct =
-mac_device_info *hw,
-> =20
->  	/* Set ETS if desired */
->  	for (i =3D 0; i < MTL_MAX_TX_QUEUES; i++) {
-> -		value =3D readl(ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(i));
-> +		value =3D readl(ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, i));
->  		value &=3D ~XGMAC_TSA;
->  		if (ets)
->  			value |=3D XGMAC_ETS;
-> -		writel(value, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(i));
-> +		writel(value, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, i));
->  	}
->  }
-> =20
-> @@ -257,9 +258,10 @@ static void dwxgmac2_set_mtl_tx_queue_weight(struct =
-stmmac_priv *priv,
->  					     struct mac_device_info *hw,
->  					     u32 weight, u32 queue)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	void __iomem *ioaddr =3D hw->pcsr;
-> =20
-> -	writel(weight, ioaddr + XGMAC_MTL_TCx_QUANTUM_WEIGHT(queue));
-> +	writel(weight, ioaddr + XGMAC_MTL_TCx_QUANTUM_WEIGHT(addrs, queue));
->  }
-> =20
->  static void dwxgmac2_map_mtl_to_dma(struct mac_device_info *hw, u32 queu=
-e,
-> @@ -284,18 +286,19 @@ static void dwxgmac2_config_cbs(struct stmmac_priv =
-*priv,
->  				u32 send_slope, u32 idle_slope,
->  				u32 high_credit, u32 low_credit, u32 queue)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	void __iomem *ioaddr =3D hw->pcsr;
->  	u32 value;
-> =20
-> -	writel(send_slope, ioaddr + XGMAC_MTL_TCx_SENDSLOPE(queue));
-> -	writel(idle_slope, ioaddr + XGMAC_MTL_TCx_QUANTUM_WEIGHT(queue));
-> -	writel(high_credit, ioaddr + XGMAC_MTL_TCx_HICREDIT(queue));
-> -	writel(low_credit, ioaddr + XGMAC_MTL_TCx_LOCREDIT(queue));
-> +	writel(send_slope, ioaddr + XGMAC_MTL_TCx_SENDSLOPE(addrs, queue));
-> +	writel(idle_slope, ioaddr + XGMAC_MTL_TCx_QUANTUM_WEIGHT(addrs, queue));
-> +	writel(high_credit, ioaddr + XGMAC_MTL_TCx_HICREDIT(addrs, queue));
-> +	writel(low_credit, ioaddr + XGMAC_MTL_TCx_LOCREDIT(addrs, queue));
-> =20
-> -	value =3D readl(ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(queue));
-> +	value =3D readl(ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, queue));
->  	value &=3D ~XGMAC_TSA;
->  	value |=3D XGMAC_CC | XGMAC_CBS;
-> -	writel(value, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(queue));
-> +	writel(value, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, queue));
->  }
-> =20
->  static void dwxgmac2_dump_regs(struct mac_device_info *hw, u32 *reg_spac=
-e)
-> @@ -347,18 +350,19 @@ static int dwxgmac2_host_irq_status(struct stmmac_p=
-riv *priv,
->  static int dwxgmac2_host_mtl_irq_status(struct stmmac_priv *priv,
->  					struct mac_device_info *hw, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	void __iomem *ioaddr =3D hw->pcsr;
->  	int ret =3D 0;
->  	u32 status;
-> =20
->  	status =3D readl(ioaddr + XGMAC_MTL_INT_STATUS);
->  	if (status & BIT(chan)) {
-> -		u32 chan_status =3D readl(ioaddr + XGMAC_MTL_QINT_STATUS(chan));
-> +		u32 chan_status =3D readl(ioaddr + XGMAC_MTL_QINT_STATUS(addrs, chan));
-> =20
->  		if (chan_status & XGMAC_RXOVFIS)
->  			ret |=3D CORE_IRQ_MTL_RX_OVERFLOW;
-> =20
-> -		writel(~0x0, ioaddr + XGMAC_MTL_QINT_STATUS(chan));
-> +		writel(~0x0, ioaddr + XGMAC_MTL_QINT_STATUS(addrs, chan));
->  	}
-> =20
->  	return ret;
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c b/drivers=
-/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
-> index 078e7c1c58ca..a88b4ec6be19 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
-> @@ -48,13 +48,14 @@ static void dwxgmac2_dma_init_chan(struct stmmac_priv=
- *priv,
->  				   void __iomem *ioaddr,
->  				   struct stmmac_dma_cfg *dma_cfg, u32 chan)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_CONTROL(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_CONTROL(addrs, chan));
-> =20
->  	if (dma_cfg->pblx8)
->  		value |=3D XGMAC_PBLx8;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_CONTROL(chan));
-> -	writel(XGMAC_DMA_INT_DEFAULT_EN, ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_CONTROL(addrs, chan));
-> +	writel(XGMAC_DMA_INT_DEFAULT_EN, ioaddr + XGMAC_DMA_CH_INT_EN(addrs, ch=
-an));
->  }
-> =20
->  static void dwxgmac2_dma_init_rx_chan(struct stmmac_priv *priv,
-> @@ -62,15 +63,16 @@ static void dwxgmac2_dma_init_rx_chan(struct stmmac_p=
-riv *priv,
->  				      struct stmmac_dma_cfg *dma_cfg,
->  				      dma_addr_t phy, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 rxpbl =3D dma_cfg->rxpbl ?: dma_cfg->pbl;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value =3D u32_replace_bits(value, rxpbl, XGMAC_RxPBL);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
-> =20
-> -	writel(upper_32_bits(phy), ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(chan));
-> -	writel(lower_32_bits(phy), ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(chan));
-> +	writel(upper_32_bits(phy), ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(addrs, ch=
-an));
-> +	writel(lower_32_bits(phy), ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(addrs, ch=
-an));
->  }
-> =20
->  static void dwxgmac2_dma_init_tx_chan(struct stmmac_priv *priv,
-> @@ -78,15 +80,16 @@ static void dwxgmac2_dma_init_tx_chan(struct stmmac_p=
-riv *priv,
->  				      struct stmmac_dma_cfg *dma_cfg,
->  				      dma_addr_t phy, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 txpbl =3D dma_cfg->txpbl ?: dma_cfg->pbl;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  	value =3D u32_replace_bits(value, txpbl, XGMAC_TxPBL);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
-> -	writel(upper_32_bits(phy), ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(chan));
-> -	writel(lower_32_bits(phy), ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(chan));
-> +	writel(upper_32_bits(phy), ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(addrs, ch=
-an));
-> +	writel(lower_32_bits(phy), ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(addrs, ch=
-an));
->  }
-> =20
->  static void dwxgmac2_dma_axi(void __iomem *ioaddr, struct stmmac_axi *ax=
-i)
-> @@ -121,14 +124,15 @@ static void dwxgmac2_dma_dump_regs(struct stmmac_pr=
-iv *priv,
->  {
->  	int i;
-> =20
-> -	for (i =3D (XGMAC_DMA_MODE / 4); i < XGMAC_REGSIZE; i++)
-> +	for (i =3D XGMAC_DMA_MODE / 4; i < XGMAC_REGSIZE; i++)
->  		reg_space[i] =3D readl(ioaddr + i * 4);
->  }
-> =20
->  static void dwxgmac2_dma_rx_mode(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 int mode, u32 channel, int fifosz, u8 qmode)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_MTL_RXQ_OPMODE(channel));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_MTL_RXQ_OPMODE(addrs, channel));
->  	unsigned int rqs =3D fifosz / 256 - 1;
->  	unsigned int rtc;
-> =20
-> @@ -150,7 +154,7 @@ static void dwxgmac2_dma_rx_mode(struct stmmac_priv *=
-priv, void __iomem *ioaddr,
->  	value =3D u32_replace_bits(value, rqs, XGMAC_RQS);
-> =20
->  	if ((fifosz >=3D 4096) && (qmode !=3D MTL_QUEUE_AVB)) {
-> -		u32 flow =3D readl(ioaddr + XGMAC_MTL_RXQ_FLOW_CONTROL(channel));
-> +		u32 flow =3D readl(ioaddr + XGMAC_MTL_RXQ_FLOW_CONTROL(addrs, channel)=
-);
->  		unsigned int rfd, rfa;
-> =20
->  		value |=3D XGMAC_EHFC;
-> @@ -179,16 +183,17 @@ static void dwxgmac2_dma_rx_mode(struct stmmac_priv=
- *priv, void __iomem *ioaddr,
->  		flow =3D u32_replace_bits(flow, rfd, XGMAC_RFD);
->  		flow =3D u32_replace_bits(flow, rfa, XGMAC_RFA);
-> =20
-> -		writel(flow, ioaddr + XGMAC_MTL_RXQ_FLOW_CONTROL(channel));
-> +		writel(flow, ioaddr + XGMAC_MTL_RXQ_FLOW_CONTROL(addrs, channel));
->  	}
-> =20
-> -	writel(value, ioaddr + XGMAC_MTL_RXQ_OPMODE(channel));
-> +	writel(value, ioaddr + XGMAC_MTL_RXQ_OPMODE(addrs, channel));
->  }
-> =20
->  static void dwxgmac2_dma_tx_mode(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 int mode, u32 channel, int fifosz, u8 qmode)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_MTL_TXQ_OPMODE(channel));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, channel));
->  	unsigned int tqs =3D fifosz / 256 - 1;
->  	unsigned int ttc, txqen;
-> =20
-> @@ -226,45 +231,48 @@ static void dwxgmac2_dma_tx_mode(struct stmmac_priv=
- *priv, void __iomem *ioaddr,
->  	value =3D u32_replace_bits(value, txqen, XGMAC_TXQEN);
->  	value =3D u32_replace_bits(value, tqs, XGMAC_TQS);
-> =20
-> -	writel(value, ioaddr +  XGMAC_MTL_TXQ_OPMODE(channel));
-> +	writel(value, ioaddr +  XGMAC_MTL_TXQ_OPMODE(addrs, channel));
->  }
-> =20
->  static void dwxgmac2_enable_dma_irq(struct stmmac_priv *priv,
->  				    void __iomem *ioaddr, u32 chan,
->  				    bool rx, bool tx)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
-> =20
->  	if (rx)
->  		value |=3D XGMAC_DMA_INT_DEFAULT_RX;
->  	if (tx)
->  		value |=3D XGMAC_DMA_INT_DEFAULT_TX;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_disable_dma_irq(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 chan,
->  				     bool rx, bool tx)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
-> =20
->  	if (rx)
->  		value &=3D ~XGMAC_DMA_INT_DEFAULT_RX;
->  	if (tx)
->  		value &=3D ~XGMAC_DMA_INT_DEFAULT_TX;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_dma_start_tx(struct stmmac_priv *priv,
->  				  void __iomem *ioaddr, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  	value |=3D XGMAC_TXST;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	value =3D readl(ioaddr + XGMAC_TX_CONFIG);
->  	value |=3D XGMAC_CONFIG_TE;
-> @@ -274,11 +282,12 @@ static void dwxgmac2_dma_start_tx(struct stmmac_pri=
-v *priv,
->  static void dwxgmac2_dma_stop_tx(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  	value &=3D ~XGMAC_TXST;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	value =3D readl(ioaddr + XGMAC_TX_CONFIG);
->  	value &=3D ~XGMAC_CONFIG_TE;
-> @@ -288,11 +297,12 @@ static void dwxgmac2_dma_stop_tx(struct stmmac_priv=
- *priv, void __iomem *ioaddr,
->  static void dwxgmac2_dma_start_rx(struct stmmac_priv *priv,
->  				  void __iomem *ioaddr, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value |=3D XGMAC_RXST;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
-> =20
->  	value =3D readl(ioaddr + XGMAC_RX_CONFIG);
->  	value |=3D XGMAC_CONFIG_RE;
-> @@ -302,11 +312,12 @@ static void dwxgmac2_dma_start_rx(struct stmmac_pri=
-v *priv,
->  static void dwxgmac2_dma_stop_rx(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value &=3D ~XGMAC_RXST;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  }
-> =20
->  static int dwxgmac2_dma_interrupt(struct stmmac_priv *priv,
-> @@ -314,9 +325,10 @@ static int dwxgmac2_dma_interrupt(struct stmmac_priv=
- *priv,
->  				  struct stmmac_extra_stats *x, u32 chan,
->  				  u32 dir)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	struct stmmac_pcpu_stats *stats =3D this_cpu_ptr(priv->xstats.pcpu_stat=
-s);
-> -	u32 intr_status =3D readl(ioaddr + XGMAC_DMA_CH_STATUS(chan));
-> -	u32 intr_en =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(chan));
-> +	u32 intr_status =3D readl(ioaddr + XGMAC_DMA_CH_STATUS(addrs, chan));
-> +	u32 intr_en =3D readl(ioaddr + XGMAC_DMA_CH_INT_EN(addrs, chan));
->  	int ret =3D 0;
-> =20
->  	if (dir =3D=3D DMA_DIR_RX)
-> @@ -355,7 +367,7 @@ static int dwxgmac2_dma_interrupt(struct stmmac_priv =
-*priv,
->  	}
-> =20
->  	/* Clear interrupts */
-> -	writel(intr_en & intr_status, ioaddr + XGMAC_DMA_CH_STATUS(chan));
-> +	writel(intr_en & intr_status, ioaddr + XGMAC_DMA_CH_STATUS(addrs, chan)=
-);
-> =20
->  	return ret;
->  }
-> @@ -504,105 +516,120 @@ static int dw25gmac_get_hw_feature(void __iomem *=
-ioaddr,
->  static void dwxgmac2_rx_watchdog(struct stmmac_priv *priv, void __iomem =
-*ioaddr,
->  				 u32 riwt, u32 queue)
->  {
-> -	writel(riwt & XGMAC_RWT, ioaddr + XGMAC_DMA_CH_Rx_WATCHDOG(queue));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
+> +static struct phylink_pcs *
+> +qcom_ethqos_select_pcs(struct stmmac_priv *priv, phy_interface_t interfa=
+ce)
+> +{
+> +	if (!priv->hw->xpcs)
+> +		return NULL;
 > +
-> +	writel(riwt & XGMAC_RWT, ioaddr + XGMAC_DMA_CH_Rx_WATCHDOG(addrs, queue=
-));
->  }
-> =20
->  static void dwxgmac2_set_rx_ring_len(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 len, u32 chan)
->  {
-> -	writel(len, ioaddr + XGMAC_DMA_CH_RxDESC_RING_LEN(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
+> +	return xpcs_to_phylink_pcs(priv->hw->xpcs);
+> +}
 > +
-> +	writel(len, ioaddr + XGMAC_DMA_CH_RxDESC_RING_LEN(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_set_tx_ring_len(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 len, u32 chan)
+>  static int qcom_ethqos_probe(struct platform_device *pdev)
 >  {
-> -	writel(len, ioaddr + XGMAC_DMA_CH_TxDESC_RING_LEN(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +
-> +	writel(len, ioaddr + XGMAC_DMA_CH_TxDESC_RING_LEN(addrs, chan));
->  }
+>  	struct device_node *np =3D pdev->dev.of_node;
+> @@ -956,6 +995,12 @@ static int qcom_ethqos_probe(struct platform_device =
+*pdev)
+>  	for (i =3D 1; i < plat_dat->tx_queues_to_use; i++)
+>  		plat_dat->tx_queues_cfg[i].tbs_en =3D 1;
 > =20
->  static void dwxgmac2_set_rx_tail_ptr(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 ptr, u32 chan)
->  {
-> -	writel(ptr, ioaddr + XGMAC_DMA_CH_RxDESC_TAIL_LPTR(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +
-> +	writel(ptr, ioaddr + XGMAC_DMA_CH_RxDESC_TAIL_LPTR(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_set_tx_tail_ptr(struct stmmac_priv *priv,
->  				     void __iomem *ioaddr, u32 ptr, u32 chan)
->  {
-> -	writel(ptr, ioaddr + XGMAC_DMA_CH_TxDESC_TAIL_LPTR(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +
-> +	writel(ptr, ioaddr + XGMAC_DMA_CH_TxDESC_TAIL_LPTR(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_enable_tso(struct stmmac_priv *priv, void __iomem *=
-ioaddr,
->  				bool en, u32 chan)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	if (en)
->  		value |=3D XGMAC_TSE;
->  	else
->  		value &=3D ~XGMAC_TSE;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_qmode(struct stmmac_priv *priv, void __iomem *ioadd=
-r,
->  			   u32 channel, u8 qmode)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_MTL_TXQ_OPMODE(channel));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, channel));
->  	u32 flow =3D readl(ioaddr + XGMAC_RX_FLOW_CTRL);
->  	unsigned int txqen;
-> =20
->  	if (qmode !=3D MTL_QUEUE_AVB) {
->  		txqen =3D 0x2;
-> -		writel(0, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(channel));
-> +		writel(0, ioaddr + XGMAC_MTL_TCx_ETS_CONTROL(addrs, channel));
->  	} else {
->  		txqen =3D 0x1;
->  		writel(flow & (~XGMAC_RFE), ioaddr + XGMAC_RX_FLOW_CTRL);
->  	}
-> =20
->  	value =3D u32_replace_bits(value, txqen, XGMAC_TXQEN);
-> -	writel(value, ioaddr +  XGMAC_MTL_TXQ_OPMODE(channel));
-> +	writel(value, ioaddr +  XGMAC_MTL_TXQ_OPMODE(addrs, channel));
->  }
-> =20
->  static void dwxgmac2_set_bfsize(struct stmmac_priv *priv, void __iomem *=
-ioaddr,
->  				int bfsize, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value;
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  	value =3D u32_replace_bits(value, bfsize, XGMAC_RBSZ);
-> -	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(addrs, chan));
->  }
-> =20
->  static void dwxgmac2_enable_sph(struct stmmac_priv *priv, void __iomem *=
-ioaddr,
->  				bool en, u32 chan)
->  {
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	u32 value =3D readl(ioaddr + XGMAC_RX_CONFIG);
-> =20
->  	value &=3D ~XGMAC_CONFIG_HDSMS;
->  	value |=3D XGMAC_CONFIG_HDSMS_256; /* Segment max 256 bytes */
->  	writel(value, ioaddr + XGMAC_RX_CONFIG);
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_CONTROL(chan));
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_CONTROL(addrs, chan));
->  	if (en)
->  		value |=3D XGMAC_SPH;
->  	else
->  		value &=3D ~XGMAC_SPH;
-> -	writel(value, ioaddr + XGMAC_DMA_CH_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_CONTROL(addrs, chan));
->  }
-> =20
->  static int dwxgmac2_enable_tbs(struct stmmac_priv *priv, void __iomem *i=
-oaddr,
->  			       bool en, u32 chan)
->  {
-> -	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
-> +	u32 value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
->  	if (en)
->  		value |=3D XGMAC_EDSE;
->  	else
->  		value &=3D ~XGMAC_EDSE;
-> =20
-> -	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
-> +	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan));
-> =20
-> -	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan)) & XGMAC_EDSE;
-> +	value =3D readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(addrs, chan)) & XGMAC_=
-EDSE;
->  	if (en && !value)
->  		return -EIO;
-> =20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/eth=
-ernet/stmicro/stmmac/hwif.c
-> index 5594fbadf219..f893d6265e76 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
-> @@ -391,6 +391,38 @@ int stmmac_hwif_init(struct stmmac_priv *priv)
->  	mac->est =3D mac->est ? : entry->est;
->  	mac->vlan =3D mac->vlan ? : entry->vlan;
-> =20
-> +	if (priv->plat->dwmac4_addrs && priv->plat->dwxgmac_addrs) {
-> +		dev_err(priv->device,
-> +			"GMAC4 and XGMAC address maps cannot both be set\n");
-> +		return -EINVAL;
+> +	if (fwnode_property_present(dev_fwnode(dev), "pcs-handle")) {
+> +		plat_dat->pcs_init =3D qcom_ethqos_pcs_init;
+> +		plat_dat->pcs_exit =3D qcom_ethqos_pcs_exit;
+> +		plat_dat->select_pcs =3D qcom_ethqos_select_pcs;
 > +	}
 > +
-> +	if (core_type =3D=3D DWMAC_CORE_XGMAC) {
-> +		const struct dwxgmac_addrs *addrs =3D priv->plat->dwxgmac_addrs;
-> +
-> +		mac->dwxgmac_addrs.dma_even_chan_base =3D
-> +			XGMAC_DMA_CHAN_BASE_ADDR;
-> +		mac->dwxgmac_addrs.dma_odd_chan_base =3D
-> +			XGMAC_DMA_CHAN_BASE_ADDR;
-> +		mac->dwxgmac_addrs.dma_chan_offset =3D XGMAC_DMA_CHAN_OFFSET;
-> +		mac->dwxgmac_addrs.mtl_chan_base =3D XGMAC_MTL_CHAN_BASE_ADDR;
-> +		mac->dwxgmac_addrs.mtl_chan_offset =3D XGMAC_MTL_CHAN_OFFSET;
-> +		if (addrs) {
-> +			struct dwxgmac_addrs *layout =3D &mac->dwxgmac_addrs;
-> +
-> +			layout->dma_even_chan_base =3D addrs->dma_even_chan_base ?:
-> +				layout->dma_even_chan_base;
-> +			layout->dma_odd_chan_base =3D addrs->dma_odd_chan_base ?:
-> +				layout->dma_even_chan_base;
-> +			layout->dma_chan_offset =3D addrs->dma_chan_offset ?:
-> +				layout->dma_chan_offset;
-> +			layout->mtl_chan_base =3D addrs->mtl_chan_base ?:
-> +				layout->mtl_chan_base;
-> +			layout->mtl_chan_offset =3D addrs->mtl_chan_offset ?:
-> +				layout->mtl_chan_offset;
-> +		}
-> +	}
-> +
->  	priv->hw =3D mac;
->  	priv->fpe_cfg.reg =3D entry->regs.fpe_reg;
->  	priv->ptpaddr =3D priv->ioaddr + entry->regs.ptp_off;
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c b/drivers/n=
-et/ethernet/stmicro/stmmac/stmmac_fpe.c
-> index b6b5ef7c8fc4..ebd18b26f214 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
-> @@ -260,14 +260,15 @@ int dwxgmac3_fpe_map_preemption_class(struct net_de=
-vice *ndev,
->  {
->  	u32 val, offset, count, preemptible_txqs =3D 0;
->  	struct stmmac_priv *priv =3D netdev_priv(ndev);
-> +	const struct dwxgmac_addrs *addrs =3D &priv->hw->dwxgmac_addrs;
->  	int num_tc =3D netdev_get_num_tc(ndev);
-> =20
->  	if (!num_tc) {
->  		/* Restore default TC:Queue mapping */
->  		for (u32 i =3D 0; i < priv->plat->tx_queues_to_use; i++) {
-> -			val =3D readl(priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(i));
-> +			val =3D readl(priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, i));
->  			writel(u32_replace_bits(val, i, XGMAC_Q2TCMAP),
-> -			       priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(i));
-> +			       priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, i));
->  		}
->  	}
-> =20
-> @@ -288,9 +289,9 @@ int dwxgmac3_fpe_map_preemption_class(struct net_devi=
-ce *ndev,
->  			preemptible_txqs |=3D GENMASK(offset + count - 1, offset);
-> =20
->  		for (u32 i =3D 0; i < count; i++) {
-> -			val =3D readl(priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(offset + i));
-> +			val =3D readl(priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, offset + i));
->  			writel(u32_replace_bits(val, tc, XGMAC_Q2TCMAP),
-> -			       priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(offset + i));
-> +			       priv->ioaddr + XGMAC_MTL_TXQ_OPMODE(addrs, offset + i));
->  		}
->  	}
-> =20
-> diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
-> index fc7f468b8e10..eef2473e1e8c 100644
-> --- a/include/linux/stmmac.h
-> +++ b/include/linux/stmmac.h
-> @@ -189,6 +189,11 @@ struct dwmac4_addrs {
->  };
-> =20
->  struct dwxgmac_addrs {
-> +	u32 dma_even_chan_base;
-> +	u32 dma_odd_chan_base;
-> +	u32 dma_chan_offset;
-> +	u32 mtl_chan_base;
-> +	u32 mtl_chan_offset;
->  	u32 timestamp_base;
->  };
+>  	return devm_stmmac_pltfr_probe(pdev, plat_dat, &stmmac_res);
+>  }
 > =20
 >=20
 > --=20
 > 2.34.1
 >=20
 
---cE/xhcnbV5HpnzaN
+--NieVKY1vO2kAtWpx
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywBrAAKCRA6cBh0uS2t
-rMPJAP9HgmWtV4sE1o16R7fRAHJCDs0TGOg60J+GqV46bGpqCAEA1pdcHDfpaiwQ
-HccH/lysHqNnce9sCj/YyxbAfSzL5g0=
-=SU4/
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywDTwAKCRA6cBh0uS2t
+rP77AP9m5gjsd9Z1z2W0WfmUDhPqXCq5+fuH+YoIHOhS91U0VgEA5wukiZzSiYxP
+9icBzmIAGwFz6ZVjD0oHhwL8bGcDuw4=
+=3//p
 -----END PGP SIGNATURE-----
 
---cE/xhcnbV5HpnzaN--
+--NieVKY1vO2kAtWpx--
