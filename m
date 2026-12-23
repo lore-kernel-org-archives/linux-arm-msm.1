@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798025763;
-	b=G6GrxotAo4mDM6vtSDhX83Svrd+NrXyEFUG5yX5nsaoy7SgRDt1+GHaeEFzVV1pIWlky
-	 V69LiBZl17yacQA1xn0JLoG7x3z2C7Ghqer28PWvFW+Nc1xJ+EkAcYEZuB3F8fgpk0rfV
-	 STVeKhLf00Lxv/ozMaHNQH9IMx5LntouVkcMS7Sh/RJcszFBgPHSvPH7iJX3zY/TnhNPt
-	 MCbF9libOkY7Pr4GIIVwO9NruKfr3Ou/GjgN+grdru+QwAeiIMZh2LRac7FtR6WyGVg1u
-	 fk8mo+YPB8HVKaZBTfAKfiG47LpL4xNprphR4lZsGy/uu+OkMiEBSURA9ntL1NvYvZg==
+	t=1798026017;
+	b=3oTsUXjrIhp8ZhXg3s6IAAYSdryzIfB0kRbGr0zYxcNeW/SYTDg5gu2Ae4XcY5okwyyI
+	 TY67NKY80u6/1kFsxrlpUXoKTVhM6Xdcni/W/th/LjEcFW8DNNw3ZTnbTybRIgh/BeUcc
+	 aGBqrmUd5vS+z55AQszwb/xHY3zT4mYrdu9DjwqRb4Av20G45HOapb97HSgiFo05cYeh7
+	 I7V5aRoPpI7JgUAb1Kl23lwiwl1DDgpXVQu+UaxPCvP0NwMn0379Oq7F7vB7j5wYk2BFK
+	 ShzKnA5YTmtR5q08w07OtvWnoGLfu7CF8uxzzcIGkTrn3HGDK7OziOhOzgk77vFqo1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798025763;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ZKZI7GQzE8hv3as0JdA8wiZJdZXru7VOrBF5vcbd3eE=;
-	b=fF+0zShpZa1TMPyppMrgpb74PC13Az/bOcaHwduDNxWmPxocHeSVi1D11TOB3fhP1iw5
-	 G9DY9UiYXpw405zyYZ31/a3H0aAf7KUya5j+FkuLJlCc72WN+HkbmeLziTnkIIzzi28bs
-	 gMWJl86w/4g0RzBloAfaJqkEhkicpxYEQE5bqlVNlnGNzOu58WkYYzA4p+80gaCZbH0O0
-	 veouvfWt9UOWohvTYRoBYQSZrp2IJCEBNWuBcmw/tiBBo57DsyU2GdbvWMMKUbL8de8eI
-	 NDFh52yv37KNOJmdU1Kek2Sa7gUEZXiUtg3Obmr27egArzxVuenI1jo4kE/91jUTSrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026017;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9OsGL6RL7yqU5TOFi9tzrT4hd21bYi27Fk1vMgVl6DY=;
+	b=NfYPTPn9eaksrh8aY4S9xyjg2p6i5HRZlG/WwaqaymO3p5tg/pxqJO+J7iP9RBYOao3h
+	 wIi5DFhEFZMZCyTmPc/OlnIBEghZvoJ17UGeJg7zYQ9z7yRw8rZWuyGM20ZGoI6jFaSMg
+	 GGwFm8B2EhlxUooquY6OJfYPmlH7z0A0YowOa28+6Y9n9PLnVZlnu+Crdr5Dz6GCtfacG
+	 n9pLhxLSNKLDskZmlvauUKDgYS9oYTwE9IPrW1gxHRAtzXPLA2ZxZFhMKO6EiUBq3aeMV
+	 Ox7GrBjH1BVeY4aID7O1nzPL9UMi0ZE7ULJu+7DcvKwOVuypYYoQVVPnN+bCfl5Q5kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1qcqjCR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZX1NFc4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F0A606A31A;
-	Wed, 23 Dec 2026 11:36:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1D85606A31A
+	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 11:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1qcqjCR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92501F000D9;
-	Wed, 23 Dec 2026 11:36:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZX1NFc4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35F5B1F000D9;
+	Wed, 23 Dec 2026 11:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798025763;
-	bh=ZKZI7GQzE8hv3as0JdA8wiZJdZXru7VOrBF5vcbd3eE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=F1qcqjCRPuigLg9Il4IAKvYzYb2BxX9VymQk/gbY4EUdCnt2hN422/VFyM6HxM9Af
-	 C0Ijce6G/JKYaF6Fiwon7PqBHRbfN2r8rY6WQgJH9g9f7Pi6ZyBcRX1kiSJKG3VOMz
-	 UZyTl8QLElrrlV3ccCtjjOj7ZPsKgJ8D3kFj47WDPCiMG/ENWbH+KUKGJviK9uv3iU
-	 XTUMa0H1d+3/o1UH2FooP/IwN61ejpfDbcAcCqtnBTSTmI7JGMntL+7Y0YmNIYixG4
-	 xQGjCA18ETA2p47dSGjkFZGwchnoarMpbt0DdutXuPzbVizb3msmYq7ZO2qxsnwS48
-	 G4OQS+nyR/Pbw==
-Message-ID: <79d082a8-8d42-42ea-8b67-8a2a6bff00f6@kernel.org>
-Date: Wed, 23 Dec 2026 11:35:59 +0000
+	s=k20260515; t=1798026017;
+	bh=9OsGL6RL7yqU5TOFi9tzrT4hd21bYi27Fk1vMgVl6DY=;
+	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
+	b=iZX1NFc4/KStmU8OsHuXJOTyJf+HYpbp0B59BkRDHX5cLhS02+U7kPhU3W8EF1VaI
+	 kK7Q7Vs3aZcSlIKGvkt828/XadgaOLSJXFNKShSTCs3+S/BksGIhie16ZracPCucl2
+	 v81D/A2OTnYPe9yGkq20FDt/8lkfTc1urntzs90jFvtBZy0XaGdJCvzTPL5Z+VBHr/
+	 3X7AnJ0p9OsQ3gf4dHVs/78ACb+nYx+9o7bnfBh70D80L4xxihjNyOsVs6nI91UE6k
+	 LAOR4SJiuwsk5PJO/9ZHGBnb9QSIfqtEzSltKPTI9gGcBt87lfnMiVghazawaftagc
+	 MLIsMrTuvqoGQ==
+Message-ID: <sashiko-outbox-286008@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 03/10] tee: qcomtee: Validate QTEE message buffer
+ offsets and sizes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lee Jones" <lee@kernel.org>, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261223112206.439748-4-lee@kernel.org>
+References: <20261223112206.439748-1-lee@kernel.org>
+ <20261223112206.439748-4-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -51,91 +60,135 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] arm64: dts: qcom: msm8937: add Venus video codec
- node
-To: devopenm@proton.me, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>
-References: <20261223-b4-msm8937-venus-v2-0-f29e4eb6e7ec@proton.me>
- <spY81qA9j8omNnnJIvBIBO4xYi582foVcr-4BTgp1tNVsckT5iATQOtYXirbFCYp-Fky--_RR10KiM4IOHhVRQ==@protonmail.internalid>
- <20261223-b4-msm8937-venus-v2-4-f29e4eb6e7ec@proton.me>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20261223-b4-msm8937-venus-v2-4-f29e4eb6e7ec@proton.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Wed, 23 Dec 2026 11:40:16 +0000
 
-On 23/12/2026 11:13, Devon Openheim via B4 Relay wrote:
-> From: Devon Openheim<devopenm@proton.me>
-> 
-> Add the video-codec@1d00000 node and its venus_opp_table matching
-> ftbl_vcodec0_clk_src_msm8937 to msm8937.dtsi, disabled by default.
-> 
-> Switch iommu-ctx@16000 (VENUS_NS) from qcom,msm-iommu-v1-ns to
-> qcom,msm-iommu-v1-sec. On MSM8937, using qcom,msm-iommu-v1-ns prevents
-> qcom_iommu_sec_ptbl_init() from running, causing
-> qcom_scm_pas_auth_and_reset(VENUS_PAS_ID=9) to fail with -EINVAL. With
-> qcom,msm-iommu-v1-sec, the secure page table initializes cleanly
-> (pgtable size 135168) and Venus boots with the default
-> qcom/venus-3.0/venus.mbn firmware and 4 MiB venus_mem region.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] tee: qcomtee: __counted_by(counts) bypasses READ_ONCE() in
+  async_release()
+- [Low] tee: qcomtee: unused unsafe shared-memory iterator macros in
+  qcomtee_msg.h
+--
 
-Two changes that are ajudicable on their individual merits. The iommu 
-change should go first and have a well argued, human grokkable 
-explanation of what fails, why and when the proposed change is correct.
+commit 803145982f12b4350435c27b34fe54dd0e2ff199
+Author: Lee Jones <lee@kernel.org>
 
-Please also update the iommu change log part to make a bit more sense, 
-describing in straight forward terms. 'Firmware runs in secure mode so 
-we need the compatible = "qcom,msm-iommu-v1-sec";' perhaps.
+tee: qcomtee: Validate QTEE message buffer offsets and sizes
 
----
-bod
+This commit snapshots shared-memory QTEE message fields with READ_ONCE()
+and validates buffer offsets, sizes, and argument counts in the callback
+and async message paths.
+
+> diff --git a/drivers/tee/qcomtee/async.c b/drivers/tee/qcomtee/async.c
+> index 5849e51612033..80ede1cbdcfdb 100644
+> --- a/drivers/tee/qcomtee/async.c
+> +++ b/drivers/tee/qcomtee/async.c
+
+[ ... ]
+
+> @@ -108,16 +141,24 @@ static size_t async_release(struct qcomtee_object_i=
+nvoke_ctx *oic,
+>  {
+>  	struct qcomtee_async_release_msg *msg;
+>  	struct qcomtee_object *object;
+> -	int i;
+> +	size_t msg_size;
+> +	u32 counts;
+> +
+> +	if (size < sizeof(*msg))
+> +		return 0;
+> =20
+>  	msg =3D (struct qcomtee_async_release_msg *)async_msg;
+> +	counts =3D READ_ONCE(msg->counts);
+> +	msg_size =3D struct_size(msg, object_ids, counts);
+> +	if (msg_size > size)
+> +		return 0;
+> =20
+> -	for (i =3D 0; i < msg->counts; i++) {
+> -		object =3D qcomtee_idx_erase(oic, msg->object_ids[i]);
+> +	for (u32 i =3D 0; i < counts; i++) {
+> +		object =3D qcomtee_idx_erase(oic, READ_ONCE(msg->object_ids[i]));
+>  		qcomtee_object_put(object);
+>  	}
+> =20
+> -	return struct_size(msg, object_ids, msg->counts);
+> +	return msg_size;
+>  }
+
+[Severity: Low]
+Does __counted_by(counts) on struct qcomtee_async_release_msg bypass the
+READ_ONCE() snapshot of msg->counts here?
+
+drivers/tee/qcomtee/async.c:struct qcomtee_async_release_msg {
+	struct qcomtee_async_msg_hdr hdr;
+	u32 counts;
+	u32 object_ids[] __counted_by(counts);
+};
+
+With CONFIG_CC_HAS_COUNTED_BY and CONFIG_UBSAN_BOUNDS enabled, indexing
+msg->object_ids[i] causes the compiler to emit an implicit bounds check
+that reloads msg->counts directly from shared memory on each iteration.
+If QTEE concurrently shrinks msg->counts after the READ_ONCE() snapshot,
+the bounds check sees i >=3D msg->counts while the loop continues up to
+counts, triggering a UBSAN out-of-bounds splat or a kernel trap under
+CONFIG_UBSAN_TRAP.
+
+Dropping __counted_by(counts) from struct qcomtee_async_release_msg would
+prevent the compiler from re-reading msg->counts from shared memory.
+
+[ ... ]
+
+> diff --git a/drivers/tee/qcomtee/core.c b/drivers/tee/qcomtee/core.c
+> index 2f85fbaad4f69..2d9bc70bd8dbf 100644
+> --- a/drivers/tee/qcomtee/core.c
+> +++ b/drivers/tee/qcomtee/core.c
+
+[ ... ]
+
+> @@ -540,37 +553,75 @@ static int qcomtee_prepare_args(struct qcomtee_obje=
+ct_invoke_ctx *oic)
+>  static int qcomtee_prepare_args(struct qcomtee_object_invoke_ctx *oic)
+>  {
+>  	struct qcomtee_msg_callback *msg;
+> +	unsigned int n_args;
+>  	int i, ret =3D 0;
+> +	u32 counts;
+> =20
+>  	/* Use the output message buffer in 'oic'. */
+>  	msg =3D oic->out_msg.addr;
+> +	if (oic->out_msg.size < sizeof(*msg)) {
+> +		oic->u[0].type =3D QCOMTEE_ARG_TYPE_INV;
+> +		return -EINVAL;
+> +	}
+> +
+> +	counts =3D READ_ONCE(msg->counts);
+> +	n_args =3D qcomtee_msg_idx_oo(counts) + qcomtee_msg_num_oo(counts);
+> +	if (struct_size(msg, args, n_args) > oic->out_msg.size) {
+> +		oic->u[0].type =3D QCOMTEE_ARG_TYPE_INV;
+> +		return -EINVAL;
+> +	}
+> +
+> +	qcomtee_msg_for_each(i, qcomtee_msg_idx_ib(counts),
+> +			     qcomtee_msg_num_ib(counts)) {
+> +		size_t offset =3D READ_ONCE(msg->args[i].b.offset);
+> +		size_t size =3D READ_ONCE(msg->args[i].b.size);
+> +		size_t end;
+> =20
+> -	qcomtee_msg_for_each_input_buffer(i, msg) {
+
+[Severity: Low]
+Should the now-unused qcomtee_msg_for_each_input_buffer(),
+qcomtee_msg_for_each_output_buffer(), qcomtee_msg_for_each_input_object(),
+qcomtee_msg_for_each_output_object(), and qcomtee_msg_args() macros in
+drivers/tee/qcomtee/qcomtee_msg.h be removed or converted to take a
+snapshotted counts value?
+
+After converting the callers in async.c and core.c, all five macros have
+no remaining callers and still perform un-snapshotted reads of (m)->counts
+from shared memory, while qcomtee_msg_idx_oo(counts) +
+qcomtee_msg_num_oo(counts) is now duplicated inline in both
+qcomtee_get_async_buffer() and qcomtee_prepare_args().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223112206.4397=
+48-1-lee@kernel.org?part=3D3
