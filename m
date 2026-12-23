@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798027109;
-	b=xMM++LiODB3DLdoJzWx/uHE4gLgBfmrKsX+ykyenZQ0HUI79R64uu+3ciWwVISppCS34
-	 Ti8/RX8o5CNg9TFbdSD+OQEC4MdzU0eaRgq6jsOxHmhAxW+i6QBu+6xL/yYhJRyk2QdMy
-	 JKpYIIEqu20L92/FRMZ+FXopDOe3lNjDFBgNWL6RwE9CQXgRNcR/eYidyeihYh+JXBXc/
-	 ZbNm3n6KtvywIndNiMrEN2nfXu9mZn2YijC/V6pZfReBphnFRXEC1D1qY3uTI7gIBUvU0
-	 x1OQA2pBLYU6/kIVPmK4TwGTlh0qqU27usP7zVwo9+svKedDjiYuYcTk4XUJcN22GVA==
+	t=1798027125;
+	b=BlZ5pzBJOtd0phGLQDXm/8m89GOQYTxdkfDF1K6sIGZbneCltDqFrAGQSC/O2hItlUTB
+	 dmiFIlx8dXxJf2BEPYxReTyzpbySi4Pa8WgAdtk8f8k3T8ZhomiVVXkp2c109/Rn3pQcu
+	 7UmRayERyQTKJu1NCXozuf2RETZslzjBgqH2/Hg99znkfTx+WJWlGYyfmJYtaEZZ3GZw1
+	 glHCwlnYBL/B56dMB/nIy/iyFALw941XLO6yChQaKUkIQTPHS+SDfvSzgvkUGqtekEApF
+	 QKEd+0zVIZjiQKkyvw1SXVmpoWAUWVebfJF+RXkTbfq4Dp38zn+auqswUY7NyAqggUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798027109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798027125;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XpHnMhoHgCauzzeD/tzIlfakFuLTdmtcm4+q/BEqvqc=;
-	b=SZjQL+hw+K+zK9Hlj2WVdzOjMGxM0yIPkZlT9mR0+6peVwQ3suGRPOYEHs/IzoKTEHpI
-	 RhPXB3kgVwILhn442X5S/0GCQU7qD4Xor1uE5ne9a9E5Tu+3TSP5V0kpCZdSZkH1HgsI+
-	 NjxPzATUff5yEgMUM7cjo9QYwbSSsW/Q0u8vXbY6ojFj2y/6JvdHvT4R8Pjn+m8YASZg7
-	 LSsvklH4RIXTSKjprt/l/m3K4rSe0ZcNhlik/2O1Cpd6hW2FAXwV1Od+7tCZOOPS0QWZQ
-	 0nYy0VMZSNGZdftR9B3KFP2UErgqHtR2mfUYqFFRd6J1tMAvz/3gMFxBWm8baQq3oKA==
+	bh=DGCS9UpRvVuJrk1ObBdW16TDPFaBEvAbsKEgJmW23qE=;
+	b=EQDuX22EiqAsBZJXH7Fr6AxMOik+wUmaVCqmr9awELnvEMUQZS+wSk8bNNz7uOOu64YD
+	 giw9AVECuSKEk7LIcNp4FOsFkVw2qiTyiRj2W2HqyZR3DPZsNXbgSu6eODwGjpViS+Ji5
+	 +xm+iP7H+B0Q5/6Q78zF9BWf9UKC8BmIX0i+DhfVektGLWaXIugtRmioWpZn7o3z/jA2C
+	 ELLS69Q/Lr9NurDjJudAtSbFWvc7aN6jwSAmT7QclQezmC11JKh0jLMFwlIPVLP+Y6dgh
+	 wEndzru7iVYb/03HPi/R9lY1gf/+ux2j75H5vQDegAwxQVQrvCIM1tr/LadlEPI5iRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc98Z+2t;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSkLFBIZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C1C606A337;
-	Wed, 23 Dec 2026 11:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82142606A683;
+	Wed, 23 Dec 2026 11:58:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc98Z+2t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CCCD1F000D9;
-	Wed, 23 Dec 2026 11:58:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cSkLFBIZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 049A91F000D9;
+	Wed, 23 Dec 2026 11:58:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798027108;
-	bh=XpHnMhoHgCauzzeD/tzIlfakFuLTdmtcm4+q/BEqvqc=;
+	s=k20260515; t=1798027125;
+	bh=DGCS9UpRvVuJrk1ObBdW16TDPFaBEvAbsKEgJmW23qE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Mc98Z+2t3V5Ff0qVik/zq9g32cGDOtwP+vcerfBIkIRrgtpbOLGu1U0YyQywT8FY4
-	 RMxkgGOO0qqlUpLGDZvUYgrHEyipm47+md4SpjSi9hl0+PfWD3srg43PCGDBYOCrLw
-	 uwQ3Wk5xySOUo+l+B5l8IFATmUnkIxr0/2RqUmJj1ixYQ7EnBo5xPAARlu6ckt6Gte
-	 MnS86pCXpCodYBkp4TESrYAspKrsmTcB3vXdgD7HvF7O/4BPDXSMVfra3ie4fcH6qr
-	 chP1dUPUph78tEK81qD+JW5lkG+R/CR0p/zPU0Iz4/pNFCM4brx9YFUBTn86ktpELB
-	 gVla5oXhPGkLg==
-Message-ID: <sashiko-outbox-286034@kernel.org>
+	b=cSkLFBIZMsuG+2EodZWMiF4OL6cczM0rMamM+wVOnuHhWLPCgN+iNDan97KwytVsm
+	 okDmIlqUgL7U9vfrfJNp1ZfR51CeST06Hn9IdLK9fj+GgPHBe2u/+LI+r9OzCKiA49
+	 IHsU9Og8+f3ZiG0JJv3YJw8nJabYhQHUrY1dUap+vKVhYz/El+ugHx4P0HZT7np8Is
+	 4X95te8ntd2qAyQ7g2xINapEU50hG20ZUqEwEXFci3M9nTtPoW41NCjj2Ks9uLndTs
+	 pQmqHqj0AozQScTPYr1RRNpkrFkkjNmiNlInd7lG8MGwqCwfFwOHW4oshEvm2hy6gj
+	 xKb64AlVSssbw==
+Message-ID: <sashiko-outbox-286035@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH V1] scsi: ufs: qcom: Add qcom,nord-ufshc match entry
+Subject: Re: [PATCH v4 2/7] usb: typec: ucsi: Disable notifications after
+ unregistering the connectors
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ram Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261223114805.2357464-1-ram.dwivedi@oss.qualcomm.com>
-References: <20261223114805.2357464-1-ram.dwivedi@oss.qualcomm.com>
+To: "Vladyslav Tymoshchuk" <tvlad744@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org
+In-Reply-To: <e3e6175614d3b51ae83f81de942a016692b6fc32.1798025833.git.tvlad744@gmail.com>
+References: <cover.1798025833.git.tvlad744@gmail.com>
+ <e3e6175614d3b51ae83f81de942a016692b6fc32.1798025833.git.tvlad744@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -59,74 +61,96 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 11:58:28 +0000
+Date: Wed, 23 Dec 2026 11:58:44 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: ufs: qcom: nord entry enables
-  UFSHCD_QUIRK_BROKEN_LSDBS_CAP
-- [Low] scsi: ufs: qcom: missing Fixes trailer for Nord UFS suspend fix
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] usb: typec: ucsi: ucsi_reset_ppm() runs before ntfy check in
+  ucsi_role_cmd()
 --
 
-commit 42e0f50623e7fed8c4cbb275b9468acf74babe14
-Author: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
+commit 1bb75d69a3c8208bc54c56c849c09154b750ed59
+Author: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 
-> scsi: ufs: qcom: Add qcom,nord-ufshc match entry
->
-> Nord's UFS controller does not retain its PHY state across system
-> suspend. The "qcom,nord-ufshc" compatible string has no matching
-> entry in the driver's match table, so no driver data is assigned and
-> hba->spm_lvl remains at the default UFS_PM_LVL_3. As a result,
-> ufshcd_uic_hibern8_exit() fails to bring the link out of Hibern8
-> during resume because the PHY state was not retained.
->
-> Add the "qcom,nord-ufshc" compatible entry to reuse the existing
-> ufs_qcom_sm8550_drvdata, which enables no_phy_retention and selects
-> UFS_PM_LVL_5 for system suspend. This ensures that the device and
-> link are powered down instead of relying on PHY state retention.
->
-> Signed-off-by: Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
+usb: typec: ucsi: Disable notifications after unregistering the connectors
 
-[Severity: Low]
-This fixes a system resume failure on Nord platforms.  Should it
-include:
+This commit moves the async UCSI_SET_NOTIFICATION_ENABLE command in
+ucsi_unregister() to run after the connector teardown loop, so in-flight
+connector work and partner tasks can still receive command-complete
+notifications while connectors are being unregistered.
 
-  Fixes: 5e97460df08d ("arm64: dts: qcom: Add device tree for Nord SoC seri=
-es")
-
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 6afb8498b8c26..7744f9baac314 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -3063,6 +3063,7 @@ static const struct of_device_id ufs_qcom_of_match[=
-] __maybe_unused =3D {
->  	{ .compatible =3D "qcom,sm8550-ufshc", .data =3D &ufs_qcom_sm8550_drvda=
-ta },
->  	{ .compatible =3D "qcom,sm8650-ufshc", .data =3D &ufs_qcom_sm8550_drvda=
-ta },
->  	{ .compatible =3D "qcom,sa8255p-ufshc", .data =3D &ufs_qcom_sa8255p_drv=
-data },
-> +	{ .compatible =3D "qcom,nord-ufshc", .data =3D &ufs_qcom_sm8550_drvdata=
- },
+> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+> index 0ef695cdeceaa..b76a528b4a45f 100644
+> --- a/drivers/usb/typec/ucsi/ucsi.c
+> +++ b/drivers/usb/typec/ucsi/ucsi.c
+> @@ -2511,18 +2511,15 @@ void ucsi_unregister(struct ucsi *ucsi)
+> =20
+>  	ucsi_debugfs_unregister(ucsi);
+> =20
+> -	/* Disable notifications */
+> -	ucsi->ops->async_control(ucsi, cmd);
+> -
+> -	if (!ucsi->connector)
+> -		return;
+> -
+> -	for (i =3D 0; i < ucsi->cap.num_connectors; i++) {
+> +	for (i =3D 0; ucsi->connector && i < ucsi->cap.num_connectors; i++) {
+>  		cancel_work_sync(&ucsi->connector[i].work);
+>  		ucsi_unregister_port(&ucsi->connector[i]);
+>  		lockdep_unregister_key(&ucsi->connector[i].lock_key);
+>  	}
+> =20
+> +	/* Disable notifications, no command waits for one any more */
+> +	ucsi->ops->async_control(ucsi, cmd);
 
 [Severity: Medium]
-Does reusing ufs_qcom_sm8550_drvdata unintentionally enable
-UFSHCD_QUIRK_BROKEN_LSDBS_CAP on Nord?
+Can a concurrent ucsi_role_cmd() timeout still reset the PPM and disable
+notifications while this connector teardown loop is running?
 
-ufs_qcom_sm8550_drvdata sets both no_phy_retention and
-UFSHCD_QUIRK_BROKEN_LSDBS_CAP, which ufs_qcom_advertise_quirks() copies
-into hba->quirks.  In ufshcd_hba_capabilities(), that quirk ignores
-MASK_LSDB_SUPPORT and forces hba->lsdb_sup to true.
+ucsi_unregister() clears ucsi->ntfy to 0 before the loop, while sysfs writes
+to data_role or power_role can still enter ucsi_dr_swap() or ucsi_pr_swap()
+until typec_unregister_port() completes for each connector.  In
+ucsi_role_cmd(), ucsi_reset_ppm() runs before checking ucsi->ntfy:
 
-Unlike SM8550 and SM8650, Nord's UFS controller is MCQ-capable.  If Nord
-does not support legacy single-doorbell mode and MCQ is disabled (for
-example via ufshcd_core.use_mcq_mode=3D0), forcing hba->lsdb_sup to true
-bypasses the check in ufshcd_add_scsi_host() that should return -EINVAL.
+drivers/usb/typec/ucsi/ucsi.c:ucsi_role_cmd() {
+    ...
+	if (ret =3D=3D -ETIMEDOUT) {
+		u64 c, ntfy;
 
-If Nord only needs no_phy_retention as described in the commit message,
-should this use ufs_qcom_milos_drvdata (or a shared
-no_phy_retention-only drvdata) instead?
+		/* PPM most likely stopped responding. Resetting everything. */
+		ucsi_reset_ppm(con->ucsi);
+
+		scoped_guard(spinlock_irqsave, &con->ucsi->ntfy_lock)
+			ntfy =3D con->ucsi->ntfy;
+		if (!ntfy)
+			return ret;
+    ...
+}
+
+CPU0                              CPU1
+ucsi_unregister()
+  ucsi->ntfy =3D 0
+  ucsi_unregister_port(&con[0])
+                                  ucsi_dr_swap() -> ucsi_role_cmd()
+                                    ucsi_send_command() -> -ETIMEDOUT
+                                    ucsi_reset_ppm()  <-- clears ntfy bits
+                                    if (!ntfy) return ret;
+  ucsi_unregister_port(&con[1])
+    ... pending command           <-- times out
+
+ucsi_reset_ppm() clears all PPM notification enable bits, including
+command-complete notifications, and ucsi_role_cmd() then returns without
+re-enabling them because ntfy is 0.  In-flight connector work or partner
+tasks on remaining connectors then time out, stalling teardown.
+
+The same ordering affects ucsi_init(), where connectors are exposed before
+ucsi->ntfy is set, wiping out the basic notifications needed by subsequent
+initialization commands.
+
+Checking con->ucsi->ntfy under ntfy_lock before calling ucsi_reset_ppm()
+(while keeping the check after the reset) would avoid resetting the PPM
+during teardown or initialization.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223114805.2357=
-464-1-ram.dwivedi@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798025833.gi=
+t.tvlad744@gmail.com?part=3D2
