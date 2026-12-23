@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798031840;
-	b=bkyCI+EjRtd+ChjAZEprBuKZ6RXW4qA8iIYsqXNtGFvmHjg8FYMSq7xKSCy5VvJ/4oGD
-	 qO7L46sgobAgHVVgRQ5MnQho1SYz8Y+2Ob255FuHrVUAPiAfTfB7RwCX5hc/gyNd0aOI7
-	 vYMhb32l5q517iQcYKjjY2LvvAZ2WJzDlTiYXJoKkDcVzzCqRohIkzFcEFhBj4ZeYNOPG
-	 5iuPCJZamVTTnEIZNgnrH+vYnU05yN9/KKjHu2bzdgzjM+ld8w9pS4rxHr99YrRu8T0IO
-	 7Yas0RQhqbjrXuwvDBo4Eik/Y6BxbSaWl188ebJiWW5ZNVVPVT4X1kWNYlyyJGYUIVQ==
+	t=1798031888;
+	b=ydwY9BzDnGTCTBsexYIod48CNUI8lcEuxRUZY+UFBZ+SxKRWCsKtw5m6vXufRmg6Wos2
+	 n5tTOAi3jkAO+qX87TXOikYSvnwMQ8HdpnCsUfFZ1izUyQ8/DrE42p4Ty2HG14e86SXTb
+	 F2tQMUtKVj4NpU/+TLON0OzSNrGAqDEk7d7c6W5PqcwspwZ693xEpEwRFmD7ntaT49j2T
+	 41COniXeypWNkIm54FrekirJzJmlE54mNFv2q8GEcvdY3PBADJAi/klVQO8MqE29yJ+KF
+	 03097ZW8RO/gTUgGXsPK43oVS6syhOH0pdfN2fysoFw3qAsOO0qRQj+IgSbDxMAfMGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798031840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798031888;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=aYoF2GQk4PlHEr4icJk6/OeXVR1g3QWZkgcpQSw/Mpo=;
-	b=Ltd/EIEG9oKfyOx4ErL5MRch9y4lyvtOKRbnUgL2EAweZzeq9yTskBWKLISBcC4Epj/E
-	 SGEkwWFAyKY2zthAGeHN+9LRQtW+VDQee+JxB/eYRyZOaHnXNdg2df9FtkneZTCo9X+jI
-	 QJM++a93jYjRzNokBAKppGWSVLbz0lJW8Hk1j7gKCMzaVubu5DE3dG3qBvwQgdnpzNSu1
-	 cdbQzhdf1zeye7v8hVIotCigX9m3FA8ejWlTX2jhe/Thd3HKk34Yi6/AVmIbTluK7OAko
-	 P/JWBVK+u88l6zWIWkfkBLiv3nceB5/+t26eG0lhO5G5xF1w16vF/XyXq9hStIz7geg==
+	bh=ymIsMPepDg84VbOdyxK5CoCN5ZuEYHKELtIV4DLmXQk=;
+	b=cMdCQna4UJx7oRxvQgUvChUVMol6kzKE7D44OOp0Gfa+kN2Yj0bZ+e111xAfo0AmMqIf
+	 qt0TGJtenfwRq1Gy6+hBQmdGhuCrJI7Wgt6pVcZ1nQNOC7GVdUvZBwnYl0R4FB4qfyK+8
+	 7tefyqTYLtKP2ayUT/idbzd9lSj7wo0w1kwKgYkv1aF/+wsfOBEgAhLtgxZU9nfFaw4kl
+	 1ehFoviMB/YXCzH0zAmqsDA6AmjRzrr/4FfKcOzekf09iA4Y6pkNwQFxlCjVF98/Yxbme
+	 iTD4kT0PkJ+HaxvUMb2fsMErsZmFxYlqV8vM1VDH9cerEKLc/iOxaBEqXO0294WkTfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaylGmSg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWLS9pOT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5B9606A31A
-	for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 13:17:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1399606A31A;
+	Wed, 23 Dec 2026 13:18:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oaylGmSg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708EF1F000D9;
-	Wed, 23 Dec 2026 13:17:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWLS9pOT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FF311F000D9;
+	Wed, 23 Dec 2026 13:18:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031840;
-	bh=aYoF2GQk4PlHEr4icJk6/OeXVR1g3QWZkgcpQSw/Mpo=;
+	s=k20260515; t=1798031887;
+	bh=ymIsMPepDg84VbOdyxK5CoCN5ZuEYHKELtIV4DLmXQk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oaylGmSgYC4VwrOsVo0R4oKwTAvslWrgAW/v+IZyn2dTp853K1on+uyGBfhPr10AL
-	 M3quD9XJ0wZzhHHKAK9zSKu4sr1v7NaG5xVYDfxKLjmYlc6+7ihwUE6WCQEVZGaM5v
-	 D5RAa+xaSdhG4UjqTitItsgv34y0nHPnRtTQ0GV7l8JxjP/ssiMgzQ3CdsCAQpfZAV
-	 TjP14+OFL+xFMLTGycerco5qsE4qL3lpYQkxV73zcs43nAkWmE9ES3fYmwKBo1qLdo
-	 ZzQ1m/4AjuKFYXOd6Op0yZdjgQisEo0u0jX/dORajh2/s1iXDAcOCad3rBg2JFe7Tu
-	 RFwF/uWV+thPw==
-Date: Wed, 23 Dec 2026 18:47:12 +0530
+	b=IWLS9pOTls/Vi447FS0l29s2QXQxYEWsj4bXGzAwINsow3tVA0Wno3ljZ5gCHszE6
+	 cY8PeghBuXgi57ZukjdwluAxqC2KqlErdt7jZXwBqwkDw+SJcdB6Hay31qSwk4Wqec
+	 Fm/siM2Fbiq5EbNL48KNcs41kFXAIzmgNIRBpF89AbkJgciKxZamyntO7fmr9OgB7l
+	 +S9XVnEFzVNvJzq8kwMYchLDUTB7XLIwmZmdlccTSKycxwzsByJYye7oXbjJwPvhnU
+	 eHExMU/ZgL19O/Rg2PHhDxihGD+l4f+H7uFJAcbcvZPsSsDqvHeuiJa2FS9EVbJrkr
+	 mT22XeC6+lNNA==
+Date: Wed, 23 Dec 2026 18:47:59 +0530
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>, Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org
-Subject: Re: [PATCH] phy: qcom: qmp-pcie: Fix missing shared
- vdda-phy-a/vdda-pll-a votes on Nord
-Message-ID: <ayvJoHKl2k3W24jQ@debian>
-References: <20261127-nord_rc_fix-v1-1-2cddab95b91e@oss.qualcomm.com>
+	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: document
+ the QMP UFS PHY for Seca
+Message-ID: <ayvKAduhuFcMewVt@debian>
+References: <20261127-seca-ufs-phy-v1-1-75379cbdc641@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,30 +63,14 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261127-nord_rc_fix-v1-1-2cddab95b91e@oss.qualcomm.com>
+In-Reply-To: <20261127-seca-ufs-phy-v1-1-75379cbdc641@oss.qualcomm.com>
 
-On Fri, Nov 27, 2026 at 03:19:40PM +0530, Hariharan Sreedhar wrote:
-> The regulator lists for port B, C, D, CD and BCD only contained the
-> per-lane vdda-phy-x/vdda-pll-x supplies and never included the shared
-> vdda-phy-a/vdda-pll-a rails that back the common PCS/common block.
+On Fri, Nov 27, 2026 at 12:44:25PM +0100, Bartosz Golaszewski wrote:
+> Document the QMP UFS PHY for Seca SoC. This is the same IP as Nord.
 > 
-> When a board enables only ports B, C or D (or a combination that does
-> not include port A), the shared vdda-phy-a/vdda-pll-a regulators are
-> never voted. The PHY common block, which backs the DBI register
-> space, is therefore left improperly powered. Accessing the DBI
-> registers from that under-voted rail during suspend/resume crashes.
-> 
-> Add vdda-phy-a and vdda-pll-a to the port B/C/D/CD/BCD regulator
-> lists so the shared supply is always voted whenever any of these
-> ports is active.
-> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Someone really needs to add devm_regulator_bulk_get_all()...
-
-> Fixes: e397c8507e36 ("phy: qcom: qmp-pcie: Add Nord Gen5x16 PCIe multi-PHY support")
-> Signed-off-by: Hariharan Sreedhar <hariharan.sreedhar@oss.qualcomm.com>
-
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Acked-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
 - Mani
 
