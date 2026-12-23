@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798019091;
-	b=n6yse1wmMwFaLtKJyOfZnqiKNtbXzUTrhwGykORHegOtKRI97vCAv+SDxfpGAnLsyDEB
-	 98QxdBw/EPozIIDxC0hwA7GyOCepleNPdGF5mX17hSNVmIiNNmxvsxwh3yxE2OqGPkymm
-	 eClcjrIJaQNAAaS3rfAKUg9WeaZRCb3D7alBGDD/x/lWTBoH+fmkSHM/QqAT45FZW2YW9
-	 EXo1WhtWX/v4b4kd1h6NuGqzBKkrNOZcVp1xzfSDnfN70jAxm/h6VavDWWQGTw2ogv6oX
-	 2Vv1WfbKoOE8eEL6mr44hT24Q7ZAeCsUIHg/sEJBCZZkym/By3CJ2/x9Sb/GajCjEwA==
+	t=1798019204;
+	b=YcrlqavMEK94AfNY8Bql/1ImiFcSuiJxlqxzPjAdda7DPF6ktlKUz45itg23lipgRQh3
+	 KgU2kw5rtflF/CJgKGgaNn/Aby4Br9kvwmSr9FKWdacX4OH12P8s1zJiChloNosJtTuwQ
+	 qW9+Z3NgXhWgapHjQFI/ymG1rJ1o40asfiymOz+RmpE2pIAtW6y9plC3ppOQ7FbZ59+v4
+	 PvmhqC/wcmmiCEuhW7maLOgKn5xvFI6j0ByDAsq9hUmkV03uZWneM6xqyW2fZfNvjh/uy
+	 KhccB/+VAfKRlZjDPcHuzyOGlf1hDGw7eNMeKdfGde9LpcarUJSrum3VKGsPurqHcKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798019091;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iRDcdiJdijyAUPLW4OrNtKfG6sg3eLPznYZxZufmsuA=;
-	b=y+nwZ7hlSay8HLuqXRkvwyUBZ/yo9O6ggp9Pl97cgQdVEX2B0DMdei9KZv5a2lxHi0e+
-	 h7iLStjg4ee1JNqe8GjXzEPACLNXuaaZ3O5dLQ5fcULKZS0jguCkCMGrOp0zSXDbIg9XN
-	 0Hb6CvPhNypP7Bp9RnlX0Kjtiz3uIhA6g6PTPzjMn/vOag5z5df3OnixE8eah3gkJGlyv
-	 GRlb5KGulJImhwmVmWfbOh1fGKCZCzUV/4L/hMtMp4AfYtJJw+t85/NAAZR9wnRU4lCPK
-	 ZUTOfovWitsgevpmCmlL69oHWYPcWAnW/dJn38TbBgn7gJzW6G9O0LeAoBwf86Z9/fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798019204;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5X6uMuXjIxifPueisrcpQGsF8KU+bfHWbkncc1qgrn4=;
+	b=m8ZqZ7pdc+kLhGXPPK+swsPi9hET+nNbzU47eH3g2c4mDqH2NXnLlIQN0O9ObDFQtbTs
+	 yFtDD+KwxCyUtj/KCsAaxZdz8yc6fvMmpcvQ+gttDze1PZFjHYTOa5Pjr590wxeRGclvR
+	 +mRcuxdiHS1tEf/XZ8wwdarWSOD6CL9cfiQiv4tHDlVLbSBSWqp3PJqkPWs5ImQKoR8Dg
+	 Ww6n1CgTnWR2sNVil2noCDQeLnqHFISSVQnZKjjfFfReoij/bP9GeRGodVXydPjPWUImK
+	 PgqAiHel8yCqea4/YrcSrdwCBLKkqrwCunq4Do9TZP4QdkQnAO+e0W0S2ct1r/idI8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikd7gDKx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWgOeEXM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E332D606A31A;
-	Wed, 23 Dec 2026 09:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D2E606A31A;
+	Wed, 23 Dec 2026 09:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikd7gDKx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 461761F000D9;
-	Wed, 23 Dec 2026 09:44:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWgOeEXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C261F000D9;
+	Wed, 23 Dec 2026 09:46:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798019090;
-	bh=iRDcdiJdijyAUPLW4OrNtKfG6sg3eLPznYZxZufmsuA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ikd7gDKxdIuiDWsDWSRg9NR3MiAJldvuLFr/VlTkkgxSlPXrTXU8GLdexdXlvZXCu
-	 MNB38Dg7PIbT8D/0+Q5phK14EmPzhaVrPM696CgQReJoeJJck0E3x3LpHhs7KBj1zR
-	 GmtBWU/6PHhF+sbMHpEudDGfYcroD99ZHhzsmnC2nnPJmakcE/RtEGyPFq1rYEz4OU
-	 UzKkxPQWTzTA0rA6I53lk0dVc/d5h10lrcr36qzHjBP/hQ0MD2yisji9CHWeQxKz55
-	 KMEraqwQ0/CaUjzS7FCT9TgIfjAdgmSTGOYgY9hLBmL74QozzEmgKuk5Zx2pllJLok
-	 Wg5W46tHtn1Hw==
-Message-ID: <sashiko-outbox-285877@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/2] power: supply: qcom_battmgr: add OPLUS OTG VBUS
- quirk
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Coldboot48 <fpestudios48@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <179801817593.382350.12904699340527986988@gmail.com>
-References: <179801817593.382350.17491054554636592651@gmail.com>
- <179801817593.382350.12904699340527986988@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798019204;
+	bh=5X6uMuXjIxifPueisrcpQGsF8KU+bfHWbkncc1qgrn4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gWgOeEXMeYnUjBUDZehHi8KVggiHukZON63Ra5ERwb6VksV8ynhVlEkXO3KnCMFOP
+	 k0e70s1kpzM816JcoJCtkna5s0fZIov2Foa8MJXwd1XdHrPURdF5dH8317XqFIMz1A
+	 YGyZ0xq3MYTUp6L1sjDh5nqZBQlK+HUzLRCyOn4apELRMrrau5zyg3g8pCzUIB+Mqr
+	 +XWFzeo5MD6udJDpIM5e5jFzmwq4vmrY0B0hqeTqlAb/O4HdHaSJLxaaUwVfpl94ok
+	 rL2BcRzrSppExnyi4wGip3P7Nv+u8gZLr24Jog96t5ezD+lP8RKDT5FZfCG0QWFCjr
+	 AwUmOutfMc/5Q==
+Message-ID: <7e196197-252e-41ac-a793-bc716d18e3a5@kernel.org>
+Date: Wed, 23 Dec 2026 09:46:40 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,230 +51,88 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 09:44:49 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: iris: don't restart Gen1 decoding when the
+ sequence is unchanged
+To: alexandre@rapaille.org, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>,
+ Stefan Schmidt <stefan.schmidt@linaro.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
+References: <yY8yHndl9ce3farLR__foRnCwK3cSxf7von4H1PYgjP5YpHMS5AZAnILIRhLiJINlh1Ajctz0Bfsz6UmVCNEFw==@protonmail.internalid>
+ <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261223-iris-gen1-seq-unchanged-v1-1-3daa31ff751e@rapaille.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] power: supply: qcom_battmgr: out-of-session OTG notifications
-  replayed
-- [Medium] power: supply: qcom_battmgr: PDR race corrupts
-  oplus_otg_ready and otg_pending
-- [Medium] power: supply: qcom_battmgr: qcom_battmgr_otg_worker()
-  ignores otg_pending
-- [Medium] power: supply: qcom_battmgr: missing barrier between
-  otg_enable and otg_pending
---
-
-commit 04364ada42abafa353835fa78e4a15ae5ea546ec
-Author: Coldboot48 <fpestudios48@gmail.com>
-
-power: supply: qcom_battmgr: add OPLUS OTG VBUS quirk
-
-This commit adds a board-specific OPLUS OTG quirk to qcom_battmgr for
-"oneplus,salami-pmic-glink" devices, setting USB_OTG_AP_ENABLE on service
-setup and handling NOTIF_OTG_ENABLE/DISABLE notifications via a workqueue
-to toggle USB_OTG_VBUS_REGULATOR_ENABLE.
-
-> diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/q=
-com_battmgr.c
-> index 9015e735941de..435d509143145 100644
-> --- a/drivers/power/supply/qcom_battmgr.c
-> +++ b/drivers/power/supply/qcom_battmgr.c
-
-[ ... ]
-
-> @@ -1333,6 +1351,18 @@ static void qcom_battmgr_notification(struct qcom_=
-battmgr *battmgr,
->  	case NOTIF_WLS_PROPERTY:
->  		power_supply_changed(battmgr->wls_psy);
->  		break;
-> +	case NOTIF_OTG_ENABLE:
-> +	case NOTIF_OTG_DISABLE:
-> +		if (!battmgr->oplus_otg) {
-> +			dev_err(battmgr->dev, "unknown notification: %#x\n",
-> +				notification);
-> +			break;
-> +		}
-> +		WRITE_ONCE(battmgr->otg_enable,
-> +			   notification =3D=3D NOTIF_OTG_ENABLE);
-> +		WRITE_ONCE(battmgr->otg_pending, true);
-> +		schedule_work(&battmgr->otg_work);
-> +		break;
-
-[Severity: Medium]
-Can an OTG notification that arrives while service_up is false be latched
-and replayed into the next service session?
-
-pmic_glink_rpmsg_callback() dispatches incoming messages without checking
-pg->pdr_state, while pg->ept is open before PDR is up and after PDR down.
-qcom_battmgr_notification() sets otg_pending without checking service_up,
-and qcom_battmgr_pdr_notify() only clears it on down, not on up.
-
-When the next session starts, qcom_battmgr_enable_worker() replays that
-stale request and can spuriously enable or disable 5V VBUS output.  This
-also contradicts the commit message and the inline comment in
-qcom_battmgr_enable_worker().
-
-Ignoring NOTIF_OTG_ENABLE/DISABLE while service_up is false (synchronized
-with qcom_battmgr_pdr_notify()) and aligning the comment would fix this.
-
-[Severity: Medium]
-Is a memory barrier or shared lock missing between writing otg_enable and
-otg_pending?
-
-qcom_battmgr_notification() writes otg_enable then otg_pending with plain
-WRITE_ONCE() under pg->client_lock.  qcom_battmgr_enable_worker() reads
-otg_pending then otg_enable with plain READ_ONCE() under battmgr->lock.
-
-On weakly ordered ARM64 CPUs, qcom_battmgr_enable_worker() can observe
-otg_pending as true with a stale otg_enable and send the inverted VBUS
-state to firmware.  Protecting both fields with a shared spinlock or using
-paired smp_store_release() and smp_load_acquire() would prevent this.
-
-[ ... ]
-
-> @@ -1739,6 +1769,28 @@ static void qcom_battmgr_callback(const void *data=
-, size_t len, void *priv)
->  		qcom_battmgr_sm8350_callback(battmgr, data, len);
->  }
-> =20
-> +static void qcom_battmgr_otg_worker(struct work_struct *work)
-> +{
-> +	struct qcom_battmgr *battmgr =3D container_of(work, struct qcom_battmgr=
-, otg_work);
-> +	bool enable;
-> +	int ret;
-> +
-> +	mutex_lock(&battmgr->lock);
-> +	if (!READ_ONCE(battmgr->service_up) ||
-> +	    !READ_ONCE(battmgr->oplus_otg_ready))
-> +		goto out;
-> +
-> +	enable =3D READ_ONCE(battmgr->otg_enable);
-> +	ret =3D qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SET,
-> +					    USB_OTG_VBUS_REGULATOR_ENABLE,
-> +					    enable ? 1 : 0);
-> +	if (ret)
-> +		dev_warn(battmgr->dev, "failed to %s OTG VBUS: %d\n",
-> +			 enable ? "enable" : "disable", ret);
-> +out:
-> +	mutex_unlock(&battmgr->lock);
+On 23/12/2026 09:17, Alexandre Rapaille via B4 Relay wrote:
+> +	return ip->width == old_ip->width && ip->height == old_ip->height &&
+> +		op->width == old_op->width && op->height == old_op->height &&
+> +		op->plane_fmt[0].bytesperline == old_op->plane_fmt[0].bytesperline &&
+> +		op->plane_fmt[0].sizeimage == old_op->plane_fmt[0].sizeimage &&
+> +		op->colorspace == old_op->colorspace &&
+> +		op->xfer_func == old_op->xfer_func &&
+> +		op->ycbcr_enc == old_op->ycbcr_enc &&
+> +		op->quantization == old_op->quantization &&
+> +		inst->crop.left == old_crop->left && inst->crop.top == old_crop->top &&
+> +		inst->crop.width == old_crop->width && inst->crop.height == old_crop->height &&
+> +		inst->fw_min_count == old_fw_min_count &&
+> +		vb2_get_num_buffers(dst_q) >= inst->buffers[BUF_OUTPUT].min_count;
 > +}
 
-[Severity: Medium]
-Should qcom_battmgr_otg_worker() check and clear otg_pending before sending
-USB_OTG_VBUS_REGULATOR_ENABLE?
+This hallucinatory compound clause isn't upstreamble.
 
-If otg_work is queued before a PDR down-to-up restart,
-qcom_battmgr_pdr_notify() clears otg_pending and otg_enable without
-cancelling the work item.  Once the new session sets oplus_otg_ready, the
-leftover otg_work sends a spurious USB_OTG_VBUS_REGULATOR_ENABLE =3D 0.
+Functional decomposition, control flow, if/else whatever but that is a 
+complete unreadable splat.
 
-Similarly, if a notification arrives while qcom_battmgr_enable_worker()
-holds battmgr->lock, enable_worker sends the replay inline and clears
-otg_pending, then the queued otg_work runs and sends the same request a
-second time (normal otg_work runs also leave otg_pending set until down).
-
-Making qcom_battmgr_otg_worker() the sole sender that consumes and clears
-otg_pending under a shared spinlock, and having enable_worker schedule
-otg_work when otg_pending is set, would avoid both issues.
-
->  static void qcom_battmgr_enable_worker(struct work_struct *work)
->  {
->  	struct qcom_battmgr *battmgr =3D container_of(work, struct qcom_battmgr=
-, enable_work);
-> @@ -1750,19 +1802,69 @@ static void qcom_battmgr_enable_worker(struct wor=
-k_struct *work)
->  	int ret;
-> =20
->  	mutex_lock(&battmgr->lock);
-> +	if (!READ_ONCE(battmgr->service_up))
-> +		goto out;
-> +
->  	ret =3D qcom_battmgr_request(battmgr, &req, sizeof(req));
-> -	mutex_unlock(&battmgr->lock);
-> -	if (ret)
-> +	if (ret) {
->  		dev_err(battmgr->dev, "failed to request power notifications\n");
-> +		goto out;
-> +	}
-> +
-> +	if (battmgr->oplus_otg) {
-> +		/*
-> +		 * OPLUS firmware requires the AP-side OTG enable property before
-> +		 * it reports an attached OTG adapter through UCSI. Keep @lock
-> +		 * held so otg_work cannot run before that prerequisite is sent.
-> +		 */
-> +		ret =3D qcom_battmgr_request_property(battmgr, BATTMGR_USB_PROPERTY_SE=
-T,
-> +						    USB_OTG_AP_ENABLE, 1);
-> +		if (ret) {
-> +			dev_warn(battmgr->dev, "failed to enable OTG AP: %d\n", ret);
-> +			goto out;
-> +		}
-> +
-> +		WRITE_ONCE(battmgr->oplus_otg_ready, true);
-> +
-> +		/*
-> +		 * A NOTIF_OTG_ENABLE/DISABLE notification may have arrived before
-> +		 * the service was up; replay the last requested VBUS state once.
-> +		 */
-> +		if (READ_ONCE(battmgr->otg_pending)) {
-> +			ret =3D qcom_battmgr_request_property(battmgr,
-> +							    BATTMGR_USB_PROPERTY_SET,
-> +							    USB_OTG_VBUS_REGULATOR_ENABLE,
-> +							    READ_ONCE(battmgr->otg_enable) ? 1 : 0);
-> +			if (ret)
-> +				dev_warn(battmgr->dev, "failed to replay OTG VBUS: %d\n",
-> +					 ret);
-> +			else
-> +				WRITE_ONCE(battmgr->otg_pending, false);
-> +		}
-> +	}
-> +out:
-> +	mutex_unlock(&battmgr->lock);
->  }
-
-[Severity: Medium]
-Can a concurrent PDR restart race with qcom_battmgr_enable_worker() and
-leave oplus_otg_ready stuck true or drop a new session's otg_pending?
-
-qcom_battmgr_pdr_notify() resets the OTG state under pg->client_lock,
-while qcom_battmgr_enable_worker() holds only battmgr->lock and sleeps
-across GLINK requests:
-
-CPU0 (enable_worker)              CPU1 (pdr_notify / otg_worker)
-mutex_lock(&battmgr->lock)
-qcom_battmgr_request_property(
-  ..., USB_OTG_AP_ENABLE, 1)
-                                  qcom_battmgr_pdr_notify(DOWN)
-                                    service_up =3D false
-                                    oplus_otg_ready =3D false
-oplus_otg_ready =3D true  <-- stale
-mutex_unlock(&battmgr->lock)
-                                  qcom_battmgr_pdr_notify(UP)
-                                    service_up =3D true
-                                    schedule_work(&enable_work)
-                                  qcom_battmgr_otg_worker()
-                                    sees service_up && oplus_otg_ready
-                                    sends USB_OTG_VBUS_REGULATOR_ENABLE
-                                      <-- before USB_OTG_AP_ENABLE
-
-Because qcom_battmgr_pdr_notify() does not clear oplus_otg_ready on up, a
-stale true flag lets qcom_battmgr_otg_worker() bypass the
-USB_OTG_AP_ENABLE prerequisite (and stays stuck true if the new session's
-enable_work fails).
-
-The same disjoint locking allows WRITE_ONCE(battmgr->otg_pending, false)
-to wipe out a new session's pending notification after a PDR down-to-up
-cycle, permanently dropping it.  A PDR down between reading otg_pending
-and otg_enable can also send a spurious USB_OTG_VBUS_REGULATOR_ENABLE =3D 0
-while the service is down.
-
-Protecting service_up, oplus_otg_ready, otg_pending, otg_enable, and a
-session generation counter under a shared spinlock would close all three
-races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179801817593.382350=
-.17491054554636592651@gmail.com?part=3D2
+---
+bod
