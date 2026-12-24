@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798091759;
-	b=rywbZgdxJtzqZuKA5FBp+DuIhDWabNaxyTyq1sJBJhUwb9/b+0SfPGZpGQdvVz5SzRR9
-	 zqPdrRcLsOaSKJv8+T7EIvjI7QMNabzITryqf+ayd3bboxrNq8PcmDMdjYlLaQktdMlbV
-	 evR/hnT4Jkll+2MbaZeaxc4OVeSRpKKN+17s539TCDF+0NjuWaPCs55vBFgdgCZbAL8dH
-	 cBw7Arm6rDo7oHVyfPBF8kfD9rSfzJYIimm2ztgpRY0lAUspL+YiIlcMC8d7R7VVNO+zC
-	 QBNbwijJ0HvPGAAsSifqwlhreQDXP91i1xVI1TTV+O2pWpWgbABoQF4e+U3oM+b0Bxw==
+	t=1798091763;
+	b=MQwaDpN+x6fzmFlMmkm2gLJRR3Nioz2xrLrvb1um7TjW6TXbeemHa/HFW01pRB8ZlBcV
+	 QY6vpOK3Csmeo/kr0qRv1dFva99U4maGVBCyxOM3cu6Jpp9e56JQ9CkTGgP6taD5WHe58
+	 IVK/d0eGgL+K2BMeSg6cfaIhxB/dwsHRk5mykUSbebamUHelFlxAnad1VToDOteeUSFB8
+	 bukesrf+X0UB7aN2eiiApstIlDBFTvrdgfswajeZm+a4YovkKV4zUkbX11jJ8rUHvPadV
+	 6Il1ymytkliW5K7rushol+CrCEUcIsWmLYhksnwsuEI9le20yE9/dYo2N34sq3r458g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798091759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798091763;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=esyPvAPATQb+Nq6mRfr+4Ht+x7VZ6VcTupp+2lH0JtI=;
-	b=Z0rzN05EMigBTqxb11Zv4C74mMpMjXzKtHIjH3GNdSTxwYczlBkhcOQN798GvOSen14W
-	 38DfvObFyOFqyMJhXuJlFmzF8NKt6OZtDohIPomCOPdIso7gkhI4QoSdPm15C9gKD6M8R
-	 w9fJNR7fvFtsOxd2nDWteGwjzZBfC41+Li+PAfhzgxlp5zQUnNCUZ52/bUwXeCXW+/zaU
-	 l3B7MSBfa3hTQIfZA0mZHeVApacbXrbzknbYJho7JWJFYm/KAbHxHVfMtVzAJw2b9S1k/
-	 9LDJG9ZJO3wUukJqFz+gAGplDoYl557/Jd1HVeeTBumyRxZoDXw+fLY7rBgAztdXQ/A==
+	bh=vOaDSuQP/d3YrLN234gYtTR8oQ1iLKpC57abPn3JY+E=;
+	b=5tuagqJZE2qNSwEeu3PPOvF7wmhbZDNVFyU737kfalTJiEo1aezBhch0k+osMqLWECax
+	 93LCFrkxbbiZ5rMjoXGtVfWu+5Z2yofF5Rqx/1UbGVC1WYya85QzMglH6y0DckhM2ujBK
+	 yTe1QbotQLN0cFu2cVuUtyc1RK/JhMImMjc8pUQx2GFlmUUkunV370CkeOs0dTLzph0s7
+	 bjudRkLX5orXReT/a+RdXBaoD+G9qy9Z9/SoIfgLRVsQ3wQ2+3nSPW8kZvIhL7XOxAU6U
+	 Q6Yt3khL14XFudsiasXduhdYG6ormyf6TWEulnOHUelJYfZgGubbBCHItHHeH+cLx6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtEb8cO8;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GSZPmfpt;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PCtLMe+m;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KL+GZINy;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D21606A31F
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 05:55:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D21606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21260606A33E
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 05:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21260606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LtEb8cO8;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GSZPmfpt
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PCtLMe+m;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KL+GZINy
 Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SltN805206
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 05:55:57 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5STRf804769
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 05:56:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=esyPvAPATQb+Nq6mRfr+4H
-	t+x7VZ6VcTupp+2lH0JtI=; b=LtEb8cO8mCBLgD8g7VEjAAvMytB/PXUMurWEt6
-	gnoFBplhArQoLvTcWcn6rixsHbfxLtHu3hX7DBRKyvFH8sH1WqOaeIqyCdliGCH0
-	CKpUCcECtWfpiOqGWkoS4s8XuuowAFo+WjmuhbsfRvIjWbpA14RSW4VWRWbt3sXK
-	nVYXPoK0nRXUdJaoTj+SnPXau2/45ltO0Nsv/NU0pa8dI9dDIgPrK9ThJaEyvr5Y
-	wTKmCtMfSa5cgsNL9v0OKMdCydDxEwIL2hbyuejvZIsaosG57ekIVDBy4TLbUIu2
-	xM7TwioLWZPOtIkoF73Yo1h903opKjnpUuD4erKC3NQDOs2w==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9stbqcy-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	vOaDSuQP/d3YrLN234gYtTR8oQ1iLKpC57abPn3JY+E=; b=PCtLMe+mlcN8+Gr8
+	BgN6TfEFujV1Ha6LRVI6tG+85MlAD+kkOITGt6Y+CjUaK5aaOfRdCIz8uS6hGCBl
+	fSpry09LpsnaF72dMAyRtNsKIRDm7RligLG4tYQagTFNttl5KiHmrFDwdQHWLHIp
+	0Jl9XT2n3ksrBj1HtdrDCoJSHZqusNMpT/qZCk9XvPZKxuoo3oYy1exIFj+afyLo
+	6e51xup6vNz3F4SZUroLgZbgygvzrZDrGJXeM2nzqkwyRk4hVpbrH0g5N7glia6j
+	aQSK3CxBtzUZjk8hiSGX919lA5Dqey2O4G9tSb9Q28IJq0ykYNAT+2TKaSROCIjQ
+	9xeMmg==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9stbqd2-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 05:55:57 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38aa164ef9bso1140305eec.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 21:55:57 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 05:56:01 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so3571495eec.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 21:56:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798091757; x=1798696557; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=esyPvAPATQb+Nq6mRfr+4Ht+x7VZ6VcTupp+2lH0JtI=;
-        b=GSZPmfptgna7BCmj3H9JdmBaohKOjSfjz3/btT7yKF/6I7zmA8mmut/egGJWWstGLr
-         s4B3LOHTScKASp2R0BdoIXBRpAK00MzHYEcD/AYw4hAkXcRQnJvsbmU0FM+Lr6ZnV2MS
-         PZS0ocK6MvbNGF4zumjQCcak/HgfUeMVMMjpNeDr0J0xRO4AhD9jFzdMgYPTVFDLrTVq
-         EjLuqtA6cem3tqXIg32AnBEDIdAaG85FMBfqqaph8r48Ru/UVUNcThuQjQXxwyOX4nnt
-         thp2XBOJpjMKjPUA2X9vMhf284Jl6yCmWQ/MKoyz2CLBFqvddichpkHS1IHxL6qL2US1
-         WwwA==
+        d=oss.qualcomm.com; s=google; t=1798091760; x=1798696560; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vOaDSuQP/d3YrLN234gYtTR8oQ1iLKpC57abPn3JY+E=;
+        b=KL+GZINyVAKL+AixLtEf7Tejmgqwp0k25BetGiN36wyihtKwfdav02BvpH4XGv3bnJ
+         uUyAFYN0Bz2s1M4dg0kJvvfDgZFruCTRs1Spp1D3wwSR1Hxlx6Yc3bTwUNX7wfZQLQ2U
+         t0RlnF2gQFZsNx1gIm0WyQQ69USdqGDeW2GzbUplfwX27qBh0kYg9+qB6sb2Djxa/1LA
+         Qz6g0pifKpg13xMRTDGdOGOcvXdd+Lw3z91JF/1KLLKLiqztXK5+I+xiHgvf50URxgPY
+         xIgqMUAiafI9Mgp12mMkLMUqiVMZV4WKKvvD9PNQM0i1N/wTW2Q0lLMNKtHgFn4FBecA
+         cNpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798091757; x=1798696557;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=esyPvAPATQb+Nq6mRfr+4Ht+x7VZ6VcTupp+2lH0JtI=;
-        b=ALvpsFxaNZCmIRUrZ05NDXxWCCDP4m7nYNJFmXsynoBwiw9P1jqZSfu+j66Fo8P4Aw
-         B0SJhzn/QKaUDXYLnxzjrDTLG2qI34SMBn+cR0J6HnnxK0lFtEkhulW7dwfjbFWoqfS4
-         ZnFpPTFbKr+Ph3DhiEkjWPcPyoSdWtNajAihckYVBTEY04Nm1860nzYTWGgNO9g2BpHz
-         dB+7s2SoZkIS0jwTiMDyqV5tXL73rovhbPy7DnS0vk0p6kdghk5TS1y5WPmpaQAd2soz
-         cK2dGrOUV392ahXPAl/YMuAEf8jpLmTHJ0A8xi+Y3Q6838fbdj2yuk27IQzQNKESQetU
-         zTJA==
-X-Gm-Message-State: AB4q+uG6G4SpEn+2BNmk7QWojN+Z3nzNrTvmAd9odNtsMhqq4HadhHFW
-	KELJrmXR4iwNn53VlFudpTs5AxnXzad8izBKtpADmprPj5KG+ZQKddcTSe31aRNoXOsBkD6lExp
-	dlzepclLUCXVdOok8gmyplZM7GmypCBaVlhMD9THJHsqdUy7SYXK964ZMW7wGaRhNxvdvT9NFjH
-	Oe
-X-Gm-Gg: AZFdTZcZe5ciXGDyo/053zxRmMHhjfHyzn87fYX7henP6+KyN5oHasDKl6luH3wPpOy
-	f4Q7A41VMo/EA/z0JCI6rUo4Rp6fYcTk0U0ktBvdye3HSidKsMNrIm3FgOk90AA2ujxOKtDnvQA
-	dI/QOYH+mCXXTIKVDDP9da3ddfrfsaYsoUBKob38u+bFkmGHahBI6ztAntRE+07oQMAvKt8gZuy
-	Z5hUp9VOZkKcQFSS5+aztaZeKRYy93AkigeOEfUHREWCLQhNeL+elAqStjG4KSjg65YVmsWVQ/1
-	O/wARu+7J92BfIsYoxG5+wmvIug2y2NArHFER4KGxOeH3WpiGhCMzgu47f5hdzrJYuc8iTqDUR4
-	76oe7Sehf4iaSXEUqTeVyZGs6KUOveu6LPkNyfxRs31XVCagQLXNG1ZGZz7prBtA4xCLPR9gq14
-	EOzu6jo7OFu5gRRUA=
-X-Received: by 2002:a05:7300:7312:b0:389:aa56:1ec8 with SMTP id 5a478bee46e88-38b27895f0bmr10621020eec.15.1798091756457;
-        Wed, 23 Dec 2026 21:55:56 -0800 (PST)
-X-Received: by 2002:a05:7300:7312:b0:389:aa56:1ec8 with SMTP id 5a478bee46e88-38b27895f0bmr10620965eec.15.1798091755914;
-        Wed, 23 Dec 2026 21:55:55 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798091760; x=1798696560;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vOaDSuQP/d3YrLN234gYtTR8oQ1iLKpC57abPn3JY+E=;
+        b=rSQgzOCSFs3p03YP6ra1eZwf97MXxxGuj9kPJCmQVfgSppvyk5NtDAys8vXBhP3FqL
+         zVtx/mCq6A+BzjdWY8U6KSEp7YO/DRCOKjkxcgKm9dz4HCNt6iuv72Hc9N/q36J95ksl
+         F6pSe9NVnOeRQm/oQJaB4MyEe9VduGKFeNfzk4b7Zws8b79nU43eHY92JfGBcDKtY0i3
+         kRZXilOWCnjPzOnyxNXl5MqFp6PjCuEYDxzaWac1RFLfxF1x2XhtJ7Rxv1FHOwUXqRc/
+         8LEdNbZfs8wZVArmmur7J20w6PJvC8VNNfMcVhNbcWOLtEpkS5SlLwhWUmMdJx39Ms/m
+         CdGw==
+X-Gm-Message-State: AB4q+uFPJ9l5x+3gUL00B02DBx7t6zc44sekEgPrPiOthYl1sJs/ASru
+	mIUnIYg5Wcy6jGrs+chdL3mo9EjtmP7jFJuq47ynBVMSJq8hLscqvR/yfXaRLVJQOi7+MgPJO65
+	fN4K5S9GWalRcCyCMTr2x1+qrL0CaQPvtmf5bYeWDZxEipcJqU2Dm47LF5253iGrD3EUQ
+X-Gm-Gg: AZFdTZePl7+wVqgbW+FoOcfoRvSVirWbpLY9DqXSxYEoYMwM/DmFfdTG+21ssqzhU05
+	WJSmXHsiox4F8hin0Cth9CVd9zftSpvUffrJWQwAVURjn0/qDLr3mb/mDZvNrvnRQh/jfL4ftY/
+	8gVGiKMh+R5mjaMaCc4CvTC0/yJC5RvrPQ+GIbvGW6LqYoTEkaueIn7kcnePM0fp186xpiTyLob
+	xeV6dgDwdC94dh1HKmhr+ZUQCT5WfUBadx5kHI6/VaRH2aAhfoHNl25Fa77OuB3NNgyrDk2oqgI
+	0CU21psMZBs/B5tnAi7C6P4SaUBwvm22taTN+ZOUa46VpwO2I8+CxIJQJhugnJPhYt8koIkHQJQ
+	hZv+ztBU82ft0SrhkTLkjAp6bmT+glKvbvtxOSGBuUqGDPdJvpCNkiVHEwTetDCG8un9CT6FBZp
+	hJ8cMk9jscP/99N/A=
+X-Received: by 2002:a05:7300:8c2a:b0:38a:7bc2:f802 with SMTP id 5a478bee46e88-38b182e1c50mr10207608eec.21.1798091760016;
+        Wed, 23 Dec 2026 21:56:00 -0800 (PST)
+X-Received: by 2002:a05:7300:8c2a:b0:38a:7bc2:f802 with SMTP id 5a478bee46e88-38b182e1c50mr10207584eec.21.1798091759576;
+        Wed, 23 Dec 2026 21:55:59 -0800 (PST)
 Received: from hu-junlzhan-sha.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30030bsm51160905eec.9.2026.12.23.21.55.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30030bsm51160905eec.9.2026.12.23.21.55.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 21:55:55 -0800 (PST)
+        Wed, 23 Dec 2026 21:55:59 -0800 (PST)
 From: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
-Subject: [PATCH 0/2] Add QCA6595 Bluetooth support
-Date: Thu, 24 Dec 2026 13:55:48 +0800
-Message-Id: <20261224-qca6595-bt-support-v1-0-a03ed9e00cf6@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 13:55:49 +0800
+Subject: [PATCH 1/2] dt-bindings: bluetooth: add qcom,qca6595-bt
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,10 +116,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOSzLGsC/yXMMQ6DMAxA0asgz1jCFkFqr1IxhGBad4A0DggJc
- XfSdnzD/weYJBWDe3VAkk1Nl7mA6grCy89PQR2LgRvuiLnFT/CduzkcMtoa45IyMk0+ELVubDy
- UMCaZdP9NH/3ftg5vCfl7gvO8AMF2yeZ2AAAA
-X-Change-ID: 20261224-qca6595-bt-support-21fac1145d0a
+Message-Id: <20261224-qca6595-bt-support-v1-1-a03ed9e00cf6@oss.qualcomm.com>
+References: <20261224-qca6595-bt-support-v1-0-a03ed9e00cf6@oss.qualcomm.com>
+In-Reply-To: <20261224-qca6595-bt-support-v1-0-a03ed9e00cf6@oss.qualcomm.com>
 To: Bartosz Golaszewski <brgl@kernel.org>,
         Marcel Holtmann <marcel@holtmann.org>,
         Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
@@ -132,32 +131,33 @@ Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         Junlin Zhang <junlin.zhang@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091752; l=1223;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798091752; l=2162;
  i=junlin.zhang@oss.qualcomm.com; h=from:subject:message-id;
- bh=PwnekVCH15tiUi2WruesSlC0RVOkiGSoCHB2ybBATUI=;
- b=LLqIi08OpkOG4y/mauNdoD5slYEOIgG28Nfv9Mu0wDe3pFpOGCY4zi5mzI3ftXG7+JYklBH60
- hucWGj25O24CbAtxWC7e3hhqmG3dMm2NY/mTepAA8SUWdXVCpP9bgjn
+ bh=//I9r4G3/EBjXq2OpCRnjyTXPlqjpE4HCEHyqJCRSrY=;
+ b=EclPFvNjTis2PLCJRb9A1GJAL39wm73geWgs/IlqEc6d1TFUBdISRSqvKN+nzVlosRB2H8DjS
+ 5siyd6MIZbwBPrLVyf0Kg8d70mNtAOS6x04Duc9i9M8dt8eECTouKYh
 X-Developer-Key: i=junlin.zhang@oss.qualcomm.com; a=ed25519;
  pk=ZA4/lUSk8PQ4+0CiVBCGwtV36u4sz9Xbuz/4rpeoVw8=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX25SW8JgrLlNV
- 1zAFgEI5hazIxuRXiX4jjqxOZQjoV7bDyrbA1fapf71PpRijzyvqySTtJ3rEzS+jvtOBFx08Nof
- hW+FRUVZwOWGTVsqueIlSic+tu8ECs4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX0ROBorY6TsAC
- UwmdSTEliwWM/+o2GxmTpiHzlAf0fcPkPGLyQonfGje3BFyOQ0aEuFpj3xib2NhwPX/FZzo7IYl
- 4Sovko1mqGxFGoBqB/OBlq46l4tLe0gOX13xq+YEFFdPpVcUHIKZqhr2Sk/FzU2H4L8q7QRgKhp
- FEjbZ1B55BYs02YHgw4adlNcOOnmxfrPmG+vuhMAARajZjHwWgJHNwKE0pURgY4R/ItP8YlFcHh
- ljLlFV/2By6frz7RL3x5N+yfh1gvpZt2W79OF2+gWV42vj14VHPqPuwVyFLWo3vbT+Hgc9wrbUa
- 4UZ6Cawwnqkatz69O0kWeGCgpdd/3Hgeh/7hezzMl3lKKht0SKFekQx4fGyiu0LadudSjISnXzv
- HsnlWxXb9r7jwcS7JRRycO/JPEyEjNlqcbAhi1GTMhcneM/m3Mx6I7VVTxvuFKuXZl0EYOzSEG3
- jAi+INVEDSKlt0qSjIw==
-X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2cb3ed cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX74ZBlUrWCk/P
+ vXN6as+iLaIS00eF678WavqWszbqoLTzgWO4zQSI+CSwbY9NFwmcOQ1EuEPUGxLri+8UtFuxrlj
+ Lh0d8C/fJhT1PuYOo5Ig+ZvZRBJ4SC4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAyMyBTYWx0ZWRfX/0solW0jPfBQ
+ Vgo347FO6Odvvv/zK52mFmcSVbnBqSJb/FIyfVVGTRY0QWNqf9R2+DyhQLNe+B7kzMq41iKlvOq
+ ARfmRvrEiYQBlpgtvKd0hQEWZqVRre+gp/l/6YgTFIzibEd4linHgvAW2zCQiQ1oRRK1G6Y6oV4
+ +GSezpVJq/C7yFZyboL3qJhdl6AmQBnPyrlh2o5RtHDYNuIf+a0LL7ZhYwtvFczSGuuqKQBnja4
+ 7lXt2AfzLbVuTz16VKRe+wC+KWR1p99aBXeyyghIiWQFBr6xqEDspi0hreaPf0gv5poES/fBJc/
+ iUreNAuGGU67KUTr/L7rc7UwTLcqvBUU5A/vyqEZfsWfnPFXncCaP4VR25vf26WUPpfV3G3oRb8
+ xOhiBJcfCFs1RbltWswZKJkvmafmpdgoPlFY4L0q4GvW7H246woOjAFGXgG3JtDDxEk4QxTqJx4
+ bs2CK5hdFAQY3IfYXgA==
+X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2cb3f1 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=qDYLbBkia_Ydw4uMt0QA:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-ORIG-GUID: TaVJGdu3OVuW5lWQrFwZZywTghrqsiLv
-X-Proofpoint-GUID: TaVJGdu3OVuW5lWQrFwZZywTghrqsiLv
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8 a=7hAoJUSlNsUySIfc23sA:9
+ a=QEXdDO2ut3YA:10 a=6Ab_bkdmUrQuMsNx7PHu:22 a=sptkURWiP4Gy88Gu7hUp:22
+ a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-ORIG-GUID: 089esHNrNOHE5-x1e_07eb9vBlpAEMfz
+X-Proofpoint-GUID: 089esHNrNOHE5-x1e_07eb9vBlpAEMfz
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
@@ -167,33 +167,69 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240023
 
-Add support for the Qualcomm QCA6595 (Genoa) Bluetooth controller,
-a UART-based Bluetooth controller in M.2 Key-E form factor. When
-the PCIe device (0x17CB:0x1102) is enumerated, the pwrseq-pcie-m2
-driver automatically creates a serdev child node; no manual Device
-Tree configuration is required.
-
-Patch 1 adds the DT binding schema for the auto-generated serdev node.
-Patch 2 adds driver support in hci_qca and btqca, including firmware
-loading with the "gn" prefix and wideband speech / valid LE states
-capabilities.
+Add device tree binding documentation for the Qualcomm QCA6595
+(Genoa) Bluetooth controller. QCA6595 is a UART-based Bluetooth
+controller in M.2 Key-E form factor. When the PCIe device
+(0x17CB:0x1102) is enumerated, the pwrseq-pcie-m2 driver
+automatically creates a serdev child node; no regulator supplies
+or enable GPIOs are needed in the Device Tree.
 
 Signed-off-by: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
 ---
-Junlin Zhang (2):
-      dt-bindings: bluetooth: add qcom,qca6595-bt
-      Bluetooth: qca: add QCA6595 support
-
  .../bindings/net/bluetooth/qcom,qca6595-bt.yaml    | 44 ++++++++++++++++++++++
- drivers/bluetooth/btqca.c                          | 14 ++++++-
- drivers/bluetooth/btqca.h                          |  1 +
- drivers/bluetooth/hci_qca.c                        | 21 ++++++++++-
- 4 files changed, 78 insertions(+), 2 deletions(-)
----
-base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
-change-id: 20261224-qca6595-bt-support-21fac1145d0a
+ 1 file changed, 44 insertions(+)
 
-Best regards,
---  
-Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+new file mode 100644
+index 000000000000..a2db04ca91ea
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+@@ -0,0 +1,44 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/bluetooth/qcom,qca6595-bt.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm QCA6595 Bluetooth
++
++maintainers:
++  - Balakrishna Godavarthi <quic_bgodavar@quicinc.com>
++  - Rocky Liao <quic_rjliao@quicinc.com>
++
++description:
++  Qualcomm QCA6595 (Genoa) is a UART-based Bluetooth controller in M.2
++  Key-E form factor. When the PCIe device (0x17CB:0x1102) is enumerated,
++  the pwrseq-pcie-m2 driver automatically creates a serdev child node with
++  compatible "qcom,qca6595-bt". Power sequencing is managed by the M.2
++  connector; no regulator supplies or enable GPIOs are needed in the
++  Device Tree.
++
++properties:
++  compatible:
++    enum:
++      - qcom,qca6595-bt
++
++required:
++  - compatible
++
++allOf:
++  - $ref: bluetooth-controller.yaml#
++  - $ref: qcom,bluetooth-common.yaml
++  - $ref: /schemas/serial/serial-peripheral-props.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    serial {
++        bluetooth {
++            compatible = "qcom,qca6595-bt";
++            max-speed = <3200000>;
++            firmware-name = "qca/gnbtfw20.tlv", "qca/gnnv20.bin";
++        };
++    };
+
+-- 
+2.43.0
 
