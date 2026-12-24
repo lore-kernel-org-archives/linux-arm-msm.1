@@ -1,64 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798128050;
-	b=gk4HTsM37pT5aDQE+VBYWmGLiQZcKwfQFkrEf2IDs6wfrFOFxaDpZUsE/Az4LhwRYsWz
-	 Jow/5gauPjjOtn9K8N3aGoqyGc1iJIp6UN+/GFNIe3/9kafnfVDa2OtSTLxEwNBJ8kJW9
-	 oGD8xd/DJt0tDvfm63RFlFQPi+fOmO96k197x23mUR9ZB7+YH3O0ab447vsokQPrKFcZ6
-	 DkJql9fJf48wVKl69+UpGFvs3wvRDhGcoQwztd5C5OqjPPWQoi7BYTIom6txh9GIYRxBs
-	 ztg70f7+Wpbq/5vcO0qKXSotdn3Mg7t+41bcATXMQpfi+oLUiBc/zEopneITbgAkpeg==
+	t=1798128194;
+	b=npqqkYzvl/VkFvItqg2C1+wH/VD7FeknJav5MOEjnT2WTqlVtvtI7LVArqEP2SKx1fPR
+	 C4s0GEvN0ZaewWRy9xeJG9L5M4MyZujBQiycr2t8+VSQxRE0Edpmb93e795C/q12aGfqe
+	 Ug+yUiPtXu+D/1QCC/wuLflGEiDR7+UThFW5Z2hxHHCAf1/emST/MIfr8sxEXN9zTPZKX
+	 OuyxQIi0Bju6Hre0pdGw5P2mC2QWBfqEhvZ0BE/0Xt4OLa15TEVnQ8n+RhzRNIAfZEHRk
+	 JNHkJtTmho2HC1qa5eVdv+YG2AGzDU3K1qjfo6XAaZgFrXypKmey9SCCRRp/q4Xrfsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798128050;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5qHHdBMkpnfnJRBYCIIOoswAzU3FqljPO11xqIpgaFY=;
-	b=E5E9GLW6nN2CD3cNw0eT8SOKP/HQKv98/F7iH2Tek+QzKoTkeYO6RG8rChwYE9IYhsxH
-	 Nz1X+TWPR8ab2xh/l0YJ6DKuJu1yI0IJC7PiCAmAy+Bam5olmPcr+5uESgII77+qAqL+v
-	 YWAivdVnrg6jtMQO2Wq5/r8n1veNcKXuQ7B43rwbG3Xl4Q86lL1o4cxzy256lIzRpBzqD
-	 O8HpZD7MRPWsxxGVkCbW/xhL6EQ+T0QUzjD0Q/Ct+HZA4t9a3HKlJb97II4UdBWoktUAI
-	 ld/hx99kXK0cBIiSYS4oJ7r9GQHN3RoJdVil2VkxmV7GmkBCYpoXatPzqRvozb7+yBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128194;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=lZxHi/E29u45tHJJKl80MZbLbE7uTF7YglWM7oFw1BM=;
+	b=zV2UPAmY73n2Nbuolo+dBlzbaxkdd5mGJ/cWFWis++yGukcWb1Mam8TS3/1YHAIxmppT
+	 SDbvPJALpWODKxg1445CKodevIWhp9JutcUzKSdRKh0qxhL9VCXhTsjEqfnAqMjyGPbT/
+	 j2sZpQ0//uwoB0lrk3GPak/1Je/c5AkngWlrbwxaeYj+OPDxoZ6hw9sYMMBLpi0BU3Rut
+	 rWkmGER/fiLljdKfn7yhsJe5JDaKCs7XkCi8PdzBi/KlI4/gfRN7+v+79CYNP/wvCmVqh
+	 FWCM5sFkaFEV272XICQsKPm0GbHzANlhVee9RJ2HXp0DRyJnOwPu7xAKPJTzGiq24Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dmOjzqtO;
-	arc=none smtp.remote-ip=115.124.28.148
-Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DGR/DAXX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82698606A31A;
-	Thu, 24 Dec 2026 16:00:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82698606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BCB606A31A;
+	Thu, 24 Dec 2026 16:03:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dmOjzqtO
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798128039; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=5qHHdBMkpnfnJRBYCIIOoswAzU3FqljPO11xqIpgaFY=;
-	b=dmOjzqtOmgwUZOUGxg/GddpjOuFSTJfziQ3B2xU/dmRXIguc/uBEwhw9/G22B8in0PweT03E08asfwoL5mHePjeP9J/OrxavghmdCWD2YNr79ruX9EX/aBeAi1YK++045Yyu3rVs3j6G1R3G62MPCB0aBl7+5E4siIp6zFgWEuo=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07454472|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.342189-0.000706034-0.657105;FP=9458336669431817078|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kVNlj.K_1798128038;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kVNlj.K_1798128038 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 25 Dec 2026 00:00:38 +0800
-From: Liu Weibin <liuwb@xiaopeng.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Val Packett <val@packett.cool>,
-	linux-arm-msm@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] phy: qcom-edp: bound the DP voltage and pre-emphasis levels
-Date: Fri, 25 Dec 2026 00:00:37 +0800
-Message-ID: <20261224160037.3257691-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGR/DAXX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E5D1F000DA;
+	Thu, 24 Dec 2026 16:03:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798128193;
+	bh=lZxHi/E29u45tHJJKl80MZbLbE7uTF7YglWM7oFw1BM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=DGR/DAXXBHwIh8UFuilyZWpRrq8oP370VUSKuml0spcXIx6GdW5kb4RxlzKNqO3Mq
+	 6ltZX1xdxIlbLepIQiPGWjL2rC1E/QnMx6MYdIdVJixF16lb1vFMyudqhSXQIf6PmM
+	 zXM7VtMqPsj1G4/y4SqGHD8rbzAPuhogDB8DKUWXNPQpW/2cyfpPtr8qt7qF/G64zO
+	 pEJm3Bwn2V98qnbtEIamjuf5EjlDai/BAhS79XYxuklwGF/FbVbeXqj4Rmu0AWHrYk
+	 PaovLRvEJ8N6w+dpgLA9b5OhMpNl+mqdsNr5ABeGwjNp538O7dGDeXgZnsy2hdIL/D
+	 4qdoN0s4vY56Q==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 63EC53E34925;
+	Thu, 24 Dec 2026 16:03:10 +0000 (GMT)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,80 +52,63 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] regulator: qcom-labibb: disable OCP IRQ while
+ regulator is disabled
+From: Mark Brown <broonie@kernel.org>
+To: Devon Openheim <devopenm@proton.me>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261215-b4-labibb-ocp-irq-v2-1-2cebe432aeb2@proton.me>
+References: <20261215-b4-labibb-ocp-irq-v2-1-2cebe432aeb2@proton.me>
+Date: Thu, 24 Dec 2026 16:03:09 +0000
+Message-Id: <179812818956.962067.1837538421615360033.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1370; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=mCLzd0le5ZMfH8Uz1DjLlV03gC5mtZbpVHYibsTRwtQ=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1neyeXH7J0XstokPKy2jDlmldDCpqu22OckjOvGPAp
+ jafV/NrRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZi4c3IMPV8dcbLSxPvuWb9
+ lZT4/X51Ufrk4I/2k653+iRvPeBXf5CRYUeLTdv6yw/b+Hdc+JVWX1R2QaTr6/KmFxckdGM/Fbd
+ GMAMA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-qcom_edp_set_voltages() indexes 4x4 lookup tables with the maximum per-
-lane voltage and pre-emphasis levels from dp_opts, and walks
-dp_opts->lanes entries of the four-element voltage[] and pre[] arrays.
-Out-of-range lanes or levels cause out-of-bounds reads.
+> On PMI8950/PMI8998, the LAB over-current protection (OCP) interrupt is
+> configured as a level-low interrupt on VREG_OK (REG_LABIBB_STATUS1 bit 7).
+> Because qcom_labibb_set_ocp() leaves the OCP IRQ enabled across regulator
+> disable/enable transitions, VREG_OK drops to 0 whenever LAB is disabled
+> (for example when the display blanks) and the PMIC continuously asserts
+> the level-low OCP interrupt.
 
-Bound dp_opts->lanes and both levels before use, selecting the table set
-for the requested link rate and checking both dimensions.
+> +static void qcom_labibb_ocp_irq_disable(struct labibb_regulator *vreg)
+> +{
+> +	mutex_lock(&vreg->ocp_lock);
+> +	if (vreg->ocp_irq_done && vreg->ocp_irq_enabled) {
+> +		vreg->ocp_irq_enabled = false;
+> +		disable_irq_nosync(vreg->ocp_irq);
+> +	}
+> +	mutex_unlock(&vreg->ocp_lock);
+> +}
 
-No hardware testing was possible; verified with a userspace replica of
-the affected code path in QEMU.
+There's a sashiko report on this which seems worth looking at:
 
-Fixes: 2300d1cb24b3 ("phy: qcom: edp: Introduce support for DisplayPort")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
+  https://sashiko.dev/#/message/20261215-b4-labibb-ocp-irq-v2-1-2cebe432aeb2@proton.me
 
-v2:
- - select the RBR/HBR or HBR2/HBR3 table set before validation
- - check both axes of the selected lookup tables
+(and some others)
 
- drivers/phy/qualcomm/phy-qcom-edp.c | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+> @@ -192,6 +228,14 @@ static void qcom_labibb_ocp_recovery_worker(struct work_struct *work)
+>  			    ocp_recovery_work.work);
+>  	ops = vreg->rdev->desc->ops;
+>  
+> +	if (!ops->is_enabled(vreg->rdev)) {
+> +		qcom_labibb_ocp_irq_disable(vreg);
+> +		qcom_labibb_ocp_hw_disable(vreg->rdev);
+> +		vreg->ocp_irq_count = 0;
+> +		vreg->fatal_count = 0;
 
-diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
-index 5e773843d6e6..d3fa5f18ff7e 100644
---- a/drivers/phy/qualcomm/phy-qcom-edp.c
-+++ b/drivers/phy/qualcomm/phy-qcom-edp.c
-@@ -351,6 +351,8 @@ out_disable_supplies:
- static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configure_opts_dp *dp_opts)
- {
- 	const struct qcom_edp_swing_pre_emph_cfg *cfg;
-+	const u8 (*swing_table)[4][4];
-+	const u8 (*pre_emph_table)[4][4];
- 	unsigned int v_level = 0;
- 	unsigned int p_level = 0;
- 	int ret;
-@@ -363,19 +365,31 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
- 	else
- 		cfg = edp->cfg->dp_swing_pre_emph_cfg;
- 
-+	if (dp_opts->lanes > ARRAY_SIZE(dp_opts->voltage))
-+		return -EINVAL;
-+
- 	for (i = 0; i < dp_opts->lanes; i++) {
- 		v_level = max(v_level, dp_opts->voltage[i]);
- 		p_level = max(p_level, dp_opts->pre[i]);
- 	}
- 
- 	if (dp_opts->link_rate <= 2700) {
--		swing = (*cfg->swing_hbr_rbr)[v_level][p_level];
--		emph = (*cfg->pre_emphasis_hbr_rbr)[v_level][p_level];
-+		swing_table = cfg->swing_hbr_rbr;
-+		pre_emph_table = cfg->pre_emphasis_hbr_rbr;
- 	} else {
--		swing = (*cfg->swing_hbr3_hbr2)[v_level][p_level];
--		emph = (*cfg->pre_emphasis_hbr3_hbr2)[v_level][p_level];
-+		swing_table = cfg->swing_hbr3_hbr2;
-+		pre_emph_table = cfg->pre_emphasis_hbr3_hbr2;
- 	}
- 
-+	if (v_level >= ARRAY_SIZE(*swing_table) ||
-+	    p_level >= ARRAY_SIZE((*swing_table)[0]) ||
-+	    v_level >= ARRAY_SIZE(*pre_emph_table) ||
-+	    p_level >= ARRAY_SIZE((*pre_emph_table)[0]))
-+		return -EINVAL;
-+
-+	swing = (*swing_table)[v_level][p_level];
-+	emph = (*pre_emph_table)[v_level][p_level];
-+
- 	if (swing == 0xff || emph == 0xff)
- 		return -EINVAL;
- 
+How do we ensure nothing else is running while the recovery worker is
+running?
+
 -- 
-2.50.1
+Mark Brown <broonie@kernel.org>
