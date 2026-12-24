@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798083156;
-	b=KPcP1qpZWGOC1iq89CmCYzPdn8zy3xIoZSgM+ySc/SzzhPQg/ThEI4I6HdOlOqvEDv9n
-	 AWBxr0jOs5fQZVMgmIhGoQYtVm316qaoGV5Xs0ESzIYc1fE5JuvZxqxs2N7ryzafTvbtf
-	 ijX2B2FX4FDunGVGFV7chu7oZkCzJjfGhvbH29tcYQHpl3fVX13t69x64EeI2sUqqUbog
-	 QCW8ze5RHI3F0at/nfFeRm0+bO3ULfukEf5SBiuQLVdat6Vv0yXUdlKyuqceaDM/wttZH
-	 tJfvrkXfj2c9QuclX5t0OsEJTQ1YklqrY46RiJ1iA1yRJ20V/TJfwZt889d8MkU+5tA==
+	t=1798083302;
+	b=04wCs3Ek/SDESQp6yE/xzGRDS8bMQKFDy+Q7vayjn5E1CClu5jmLPU8QF2H4VtR9Bc5f
+	 ZP332Xq3OjEjMSOKSQsvX8LQXCLhyehWSArZgFv4IL4+mbAeYPEx1CzxoqfPLgBjvPmvQ
+	 gDmZ5pSmObJH0EeYJSKg5p39Kc/7Ho9eyfYAZwkkbubBjA+cxkNUu3hql3rPbO+yfyQUb
+	 7V8Uw+OouFRm72qSvZf6P3Ml2x5vx2QE5xPLgdli5WwM8a4Ly4yAzGOUooFy5MaXnd70E
+	 ep//sy/4fctJOUYcAQMjT19UZFjyA4h+wwm5CRksi4qXmVwYP9AVoRiayegHjl2ZsCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798083156;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=57wxhqlyL2goL/7QsRptvsBBSuPEJemFKsF4JletG5o=;
-	b=yOUcVzjrygcPWyHoonN4Pxo/t/gWF1/Xc2Y0ETtGd7e2rVBhhxhNvS0tzkGiHEQlfIGp
-	 BqlDOlpgpy/ZvNpb+hJuT6pnx03SRqdNrAVBwWmc2gNFYhPUUXmXN/CbaG4at14ygHtXq
-	 Boj18s6ps8mMyHt3I8oHU5OuvxUmjSEEakjiweplkgMAd6UckGO9uUFa+NFWIYLhtuXxz
-	 p1bropPa8f7Aj+AMRY+3DSsnNYBKSEabwgCtY58NqL0spZ92mVCKZpoFZ/i7DgVvs0lqR
-	 M86nbOrLgrDwoT0x8UpJV6aPzMgJ2SmOzLEPO/sdDdr/SjtLiKpGA8O9LoR0SUTUqfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083302;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wV9vem0U22eYSvUL4nWwNMejY8gV7TrfirUB93WIMMw=;
+	b=cOJVng0tCSfwoifsETpDK6ZO37UZdhJSDQQ2V4tAtGcKml08Yg9ywzykjf2vTED7FrWp
+	 MOSCOghhUeo5c1gidiH5yXPsPXidD17nM+R8WJgbbCVzq6ZYm+axIUHuIi0axt/lJKFvB
+	 BLGt2QtYN8SiLD0JwrIsf5Yv3zWarm5IUYlW2B5cVMWbN/+w2mNLMBOtwVOOSrWSff0et
+	 SFGa14A8/al9iegnUs8hG5kjjlxvbmxGtX74HGV+vX3A/rziZck/cbeeIEmYPCWN3DcVz
+	 FNe/NNw2WB+Rn9re7c9XXkTWGY90wrwwT2WrPwX7phmegbFOA919kZar8cRpRhLWa6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="UGO/EXga";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ERXVt+hc;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyBD9NPF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610B4606A333
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:32:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 610B4606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B152606A334;
+	Thu, 24 Dec 2026 03:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UGO/EXga;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ERXVt+hc
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO1aJKI298364
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:32:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	57wxhqlyL2goL/7QsRptvsBBSuPEJemFKsF4JletG5o=; b=UGO/EXgalnZzsHQw
-	XEP2saZ2p2L/lVauhQzvlYU2SE9Ob2k88WE/3GTlx1jqSMh+eCKgkwrKiqP6zRkp
-	qnAYcM3u0PznIGqDX2VTDKiw/YsH4EQ+i8vExtR0I0dI/1nnyfR9rtGboLN4Nw/y
-	gy0kmxXleY4rWkncDd0K/HZ4m/LXdA4KcQ6EWCH2umuwTFZI6BVZUlNcTUhrxkAa
-	jQ3l4lU1AYLVcZtrf1VhNs1/G/AdieIcTR1Gc1b+MkJMzmxB7al1eWjm1G0+kxTX
-	KAm6CjXHWhurrGmOfbaQrCiFAE1g01vCdKXh8eJJZ5kljbwkH6IKQMtYWjzAfduO
-	xGFu+A==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9stbcrv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:32:34 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9534bc86563so88581485a.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 19:32:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798083154; x=1798687954; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=57wxhqlyL2goL/7QsRptvsBBSuPEJemFKsF4JletG5o=;
-        b=ERXVt+hcfAM6O1DL7RvdK0cUs9lvVGzAsCYSHFNML31EEj3+Etk+wXaK0tGUYixtnY
-         OCPIzSVJ6dfwcqzf57jN6IW5d+5agsYmZf5yQ2QZbhsZazXL8dqpAnZDoFt6QUDhrISM
-         h4xU8D612/oEuSN6lRR9JX53gIh/GsIRWmkQKbu2FvtD5cPkdNvQ5LciYjo0ngZ1gDoF
-         flPwc8QltZxrufdJ8xDJEdSIiqOQe1zt4aA6IiPL67zS/8mS/w6UtJ/IA0kVlTOyB2D7
-         XiwMlQRzLe9PGK3uliOhNHKEDaHlNB0XhcosBevcrO9sCXmTLho0sn9c19WqttLxkwAl
-         GlQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798083154; x=1798687954;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=57wxhqlyL2goL/7QsRptvsBBSuPEJemFKsF4JletG5o=;
-        b=kIZD85ehQcqxSu3N3rzI7W6q4SoG/8tfiud3FnL76gS2E1NwzMLb/1oMghqKrYPiAx
-         QzS3g/Q+m1kTbH6IWu0R8AYVX93zj+C27I3LXWBfm6JLP/bH+jsPnw1df2Nr3cZAIzY1
-         VD+w7RfLh0KLe5ahC5pXPekM/iovUS071HN5g9hACh8JWg9F3iTFJucRLah/IfTf28dZ
-         Fy23XBfy8GMWE/mcX9gKjTcgk5FJKpty5ECT6aAxr90IAUoAuatQholtJLoisKRD/GCC
-         eIEHkFwn+UTh3H+5QLuoIp5esHpL7NzMhP1aiDghavtnMQEUVcnFEmf0T4t4f3KSThNL
-         NOuA==
-X-Forwarded-Encrypted: i=1; AL+hErF4upVU75RDfJeQ30DIKeV0Jn5U9b8vIPv6S24ZGuPFYhIPJj0fR9QDPZj2h5+pKcP8rsA7V+J8ajkMxzbO@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjZEbH4TrB3ue0m9ULWGLZBKKM+kSVo6mZOATWUiJUwFAxkPl5
-	FHZ1ovBFCFPsI7XS+ZlpeGVV5k0MPcLhAxHlSKOVtajfMvx58O7qp7d93Z3s81SJPdMonNPpEME
-	Z9qdiq6CvCBNO8brcTLqLUNyYTe9e09vK4wPDw8MA+MFeDGuI5jdc05A3X+b+w9FP1HVE
-X-Gm-Gg: AZFdTZcos8prXKTE/VCmlMQ3wDxyPwlkcwB8B22rH8IxEuBchwmYr6/253btB+3f8fW
-	wWEqWMcEyWlVFmRTDsCTXgMyeD0KM/DK1sFxDr/BPNd4XcnlZJbTsq2Tx8dBUsKg2GN07DTcIcX
-	r3zHvJS0FhHpg8USGn3v50kkyxnXT0mvYHE6zZ2CFSAI/i1w1rhKcwaXHz7WjPUQvGaXHSr4Wsm
-	hO4GIvGZLjbp334kOi0O+l8MPs6Ilb/MrSU2AzoS5C87K8Q9eb7E3nibAjDJC8Wx5LCeSVqHokF
-	j6ot2JFi6ymXFdoELB3/3jzuMtvd+90Qk6kx9wgwfO99cvXcUpY5Oa296vo19RsthLPkEUtjEwZ
-	epCPdRNdGC+bRsselsrPoVX4ls52X8Gvb81FHVkjvISctESamptpwypAjLOIOU6vdT3LtlAohOB
-	AxiUC3cq7+SvmDlHFu2yS8muzfW2p1Velv6PV7gVzyYSZAfy9SW8bATve3k0QXYI4rjmDbKOcE
-X-Received: by 2002:a05:620a:690e:b0:94e:4830:40b3 with SMTP id af79cd13be357-9562cf91760mr1423098085a.66.1798083153712;
-        Wed, 23 Dec 2026 19:32:33 -0800 (PST)
-X-Received: by 2002:a05:620a:690e:b0:94e:4830:40b3 with SMTP id af79cd13be357-9562cf91760mr1423093785a.66.1798083153008;
-        Wed, 23 Dec 2026 19:32:33 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9b8b3fsm2833270e87.27.2026.12.23.19.32.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 19:32:27 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 05:32:20 +0200
-Subject: [PATCH 2/2] arm64: dts: qcom: drop the second PM8010 where it is
- absent
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyBD9NPF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1781F000D9;
+	Thu, 24 Dec 2026 03:35:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798083301;
+	bh=wV9vem0U22eYSvUL4nWwNMejY8gV7TrfirUB93WIMMw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gyBD9NPFA+2fbBkMAjdZYftaNMeHg5dSuJSNcezbNSpoZ8JvHYi5eF00jeT5uGAf/
+	 z42FgdBHOWbL+EUrKEPSpI+tu/hhNr/PkDaDFGqKPStnhlBUiD0YXPS5CQHXkDBg2L
+	 0yMfr+8l9zUycJV8wauQCXjschJj9QLsJnrQPaxW8aQY5p4Z9H7rM1I8kxWAqo/vdj
+	 HAQhrJU4QLprJrIcH7WMruh1QmOkO72xH0vM+62BshEw5L5GAwL9n1Z2B8lSA9rB6e
+	 4Mv5mA7DtVFhSaSkQVxSqu0uiWPhj8PwbfXxi/KXdK1WMRWSFLCs4xVzH+yZdGR3j7
+	 7AppHA562ojpA==
+Message-ID: <sashiko-outbox-286816@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/3] Input: synaptics-rmi4 - keep supplies on in
+ suspend if wakeup is enabled
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Erik Peterson" <emcp@enser.io>
+Cc: linux-input@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
+References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+ <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -117,501 +61,82 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-rb5gen2-absent-pmics-v1-2-70304eb7c0dd@oss.qualcomm.com>
-References: <20261224-rb5gen2-absent-pmics-v1-0-70304eb7c0dd@oss.qualcomm.com>
-In-Reply-To: <20261224-rb5gen2-absent-pmics-v1-0-70304eb7c0dd@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Joe Sandom <jsandom@axon.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14345;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=qccjSqkAjmyocAB6I6cDQQdhIh8cDyXsTKE+ke2LEbs=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrLJJHG1zlCJJ7iqRdK2S3bzctQS3GTiO1UN8uu
- qf0bSXLV32JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayySRwAKCRCLPIo+Aiko
- 1UAvCACq/p3v+siLr0+ZWSCvTFQy1PUI2elcNnvmKUlTPLLvFxq/v1etq1spfJZwS/0LtTPBaqu
- 7ML/HiW6lsmcYm/QCHsbdKERbGZZoY3AteVzDL4bwr6apEPjSLQ19QWs/MRf7xYm/NSCSMVvhRq
- pIKFRkKbCBM30CbDcgtCnxei/CBLzp0LdzNOydxsPcVnBMMWtNQkZNUg+sUKN2mlcnCu8vOAreo
- nuGhCmYZ3R0I7gG9j+PEFEIpIX2UBWgf82uTcqxF5UxOJ/6xfQyM+6DnH50k5oWOrdMbj3T/D5R
- qM9XW5bCzo7eoGiVK3u/+dGq3wCu3XOuQDDiVlztl9/myZWa
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAxMyBTYWx0ZWRfX8GAvRrZrYcWP
- vI8KDw5YdoaUzPjtA7lanDWJCG93JpgyXKRcTcyFm/z8kf8WrTmuuzGkhc0s/uKbIBEmTxKAxIO
- 4VvrMTE8YknZYuteiVfq7tKr0NYHuNc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAxMyBTYWx0ZWRfX8aZtrr//lzGd
- u5GbRQB0nZsKZ8hLnvB18PnLOJ8cvU0p/hi6HVFaUsyoWgnT+MDWQtRBg7thHpMWVW7FKRV9Y21
- Z3qqXrz3GZ5l6X8CFbwY6q9GTX63VYjoUWEbGkpHUgNgXcFh/C9ywmOL2tV/bdSvvTVAWzcmm8i
- Id+Xm1EJmQIvWupIIbAQwlgb1CkYcJFRitKINFQYFc9uZKrjaSWo82tYjlASWDf1n/oV+mKfl5o
- aRbeyUlfCB05uU4iKMg9lDQyhqVjakNFk3U3x2HvM2e8aKaOgregGjM1zym0sq+Q/pttPJ1tE/K
- 2IlUwSlfwR+1JLcYKgWs352lveDVaTywws3IGdHVyUxl2DP6RKWORJMOracRFx4esGQnVZQwV8J
- EtdBgzWyKsPbbYaMYYYeSngD+i1nn6aOJSUPuijwGA52uKGNsQnCJAANbCvq7B7OZx3wZ2BwZsL
- roS9vD2PtDIOZn0RzGQ==
-X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2c9252 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=1rJRr5MF01lVANQczkEA:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: yOXBRVxsLpnkRqkp18lra0u5elz8IraV
-X-Proofpoint-GUID: yOXBRVxsLpnkRqkp18lra0u5elz8IraV
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_01,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240013
+Date: Thu, 24 Dec 2026 03:35:00 +0000
 
-pm8010.dtsi describes two PM8010 PMICs, but neither the RB5 Gen 2 nor
-the Xiaomi 13 Ultra has the second one (SPMI SID 0xd, RPMh PMIC "n").
-The Xiaomi disables it and deletes its thermal zone. The RB5 Gen 2
-keeps it: every SPMI transaction to it fails, pmic@d and its GPIO and
-temperature alarm don't probe, and the RPMh regulator driver finds no
-resources for its LDOs.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] Input: rmi4: skipping regulator control breaks hibernation
+  restore
+--
 
-Split pm8010.dtsi into one file per PMIC, as is done for PMR735D, and
-let both boards include only the first one. Drop the regulators of the
-second PMIC from the RB5 Gen 2 too. The other users include both files
-and their DTBs don't change.
+commit 51461b5b821272fa89525788974f32ffbd9edd0e
+Author: Erik Peterson <emcp@enser.io>
 
-Fixes: 33cae252054a ("arm64: dts: qcom: qcs8550: add QCS8550 RB5Gen2 board support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- .../boot/dts/qcom/{pm8010.dtsi => pm8010_m.dtsi}   | 45 --------------
- arch/arm64/boot/dts/qcom/pm8010_n.dtsi             | 57 ++++++++++++++++++
- arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dts   |  3 +-
- arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts       | 69 +---------------------
- arch/arm64/boot/dts/qcom/sm8550-hdk.dts            |  3 +-
- arch/arm64/boot/dts/qcom/sm8550-mtp.dts            |  3 +-
- arch/arm64/boot/dts/qcom/sm8550-qrd.dts            |  3 +-
- .../dts/qcom/sm8550-sony-xperia-yodo-pdx234.dts    |  3 +-
- arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts  | 11 +---
- arch/arm64/boot/dts/qcom/sm8650-hdk.dts            |  3 +-
- arch/arm64/boot/dts/qcom/sm8650-mtp.dts            |  3 +-
- arch/arm64/boot/dts/qcom/sm8650-qrd.dts            |  3 +-
- arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts  |  3 +-
- arch/arm64/boot/dts/qcom/sm8750-mtp.dts            |  3 +-
- arch/arm64/boot/dts/qcom/sm8750-qrd.dts            |  3 +-
- 15 files changed, 81 insertions(+), 134 deletions(-)
+Input: synaptics-rmi4 - keep supplies on in suspend if wakeup is enabled
 
-diff --git a/arch/arm64/boot/dts/qcom/pm8010.dtsi b/arch/arm64/boot/dts/qcom/pm8010_m.dtsi
-similarity index 55%
-rename from arch/arm64/boot/dts/qcom/pm8010.dtsi
-rename to arch/arm64/boot/dts/qcom/pm8010_m.dtsi
-index 031fcf38f3d1..e19f37fb1aad 100644
---- a/arch/arm64/boot/dts/qcom/pm8010.dtsi
-+++ b/arch/arm64/boot/dts/qcom/pm8010_m.dtsi
-@@ -27,30 +27,9 @@ trip1 {
- 				};
- 			};
- 		};
--
--		pm8010-n-thermal {
--			polling-delay-passive = <100>;
--
--			thermal-sensors = <&pm8010_n_temp_alarm>;
--
--			trips {
--				trip0 {
--					temperature = <95000>;
--					hysteresis = <0>;
--					type = "passive";
--				};
--
--				trip1 {
--					temperature = <115000>;
--					hysteresis = <0>;
--					type = "hot";
--				};
--			};
--		};
- 	};
- };
- 
--
- &spmi_bus {
- 	pm8010_m: pmic@c {
- 		compatible = "qcom,pm8010", "qcom,spmi-pmic";
-@@ -75,28 +54,4 @@ pm8010_m_gpios: gpio@c000 {
- 			#interrupt-cells = <2>;
- 		};
- 	};
--
--	pm8010_n: pmic@d {
--		compatible = "qcom,pm8010", "qcom,spmi-pmic";
--		reg = <0xd SPMI_USID>;
--		#address-cells = <1>;
--		#size-cells = <0>;
--
--		pm8010_n_temp_alarm: temp-alarm@2400 {
--			compatible = "qcom,spmi-temp-alarm";
--			reg = <0x2400>;
--			interrupts = <0xd 0x24 0x0 IRQ_TYPE_EDGE_BOTH>;
--			#thermal-sensor-cells = <0>;
--		};
--
--		pm8010_n_gpios: gpio@c000 {
--			compatible = "qcom,pm8010-gpio", "qcom,spmi-gpio";
--			reg = <0xc000>;
--			gpio-controller;
--			gpio-ranges = <&pm8010_n_gpios 0 0 2>;
--			#gpio-cells = <2>;
--			interrupt-controller;
--			#interrupt-cells = <2>;
--		};
--	};
- };
-diff --git a/arch/arm64/boot/dts/qcom/pm8010_n.dtsi b/arch/arm64/boot/dts/qcom/pm8010_n.dtsi
-new file mode 100644
-index 000000000000..69f04c8fb36b
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/pm8010_n.dtsi
-@@ -0,0 +1,57 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2022, Linaro Limited
-+ */
-+
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/spmi/spmi.h>
-+
-+/ {
-+	thermal-zones {
-+		pm8010-n-thermal {
-+			polling-delay-passive = <100>;
-+
-+			thermal-sensors = <&pm8010_n_temp_alarm>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <95000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <115000>;
-+					hysteresis = <0>;
-+					type = "hot";
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&spmi_bus {
-+	pm8010_n: pmic@d {
-+		compatible = "qcom,pm8010", "qcom,spmi-pmic";
-+		reg = <0xd SPMI_USID>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		pm8010_n_temp_alarm: temp-alarm@2400 {
-+			compatible = "qcom,spmi-temp-alarm";
-+			reg = <0x2400>;
-+			interrupts = <0xd 0x24 0x0 IRQ_TYPE_EDGE_BOTH>;
-+			#thermal-sensor-cells = <0>;
-+		};
-+
-+		pm8010_n_gpios: gpio@c000 {
-+			compatible = "qcom,pm8010-gpio", "qcom,spmi-gpio";
-+			reg = <0xc000>;
-+			gpio-controller;
-+			gpio-ranges = <&pm8010_n_gpios 0 0 2>;
-+			#gpio-cells = <2>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+	};
-+};
-diff --git a/arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dts b/arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dts
-index 2e2e46f214c7..db7bfe35c182 100644
---- a/arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs8550-aim300-aiot.dts
-@@ -7,7 +7,8 @@
- 
- #include <dt-bindings/leds/common.h>
- #include "qcs8550-aim300.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pmr735d_a.dtsi"
- #include "pmr735d_b.dtsi"
- 
-diff --git a/arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts b/arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts
-index 336ec6eaf97d..bd147e46fd7c 100644
---- a/arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts
-@@ -9,7 +9,7 @@
- #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "qcs8550.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 5
-@@ -817,73 +817,6 @@ vreg_l7m_2p9: ldo7 {
- 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
- 		};
- 	};
--
--	regulators-7 {
--		compatible = "qcom,pm8010-rpmh-regulators";
--
--		vdd-l1-l2-supply = <&vreg_s4g_1p25>;
--		vdd-l3-l4-supply = <&vreg_bob2>;
--		vdd-l5-supply = <&vreg_s6g_1p86>;
--		vdd-l6-supply = <&vreg_bob1>;
--		vdd-l7-supply = <&vreg_bob1>;
--
--		qcom,pmic-id = "n";
--
--		vreg_l1n_1p1: ldo1 {
--			regulator-name = "vreg_l1n_1p1";
--			regulator-min-microvolt = <1104000>;
--			regulator-max-microvolt = <1200000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--			regulator-allow-set-load;
--			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
--						   RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l2n_1p1: ldo2 {
--			regulator-name = "vreg_l2n_1p1";
--			regulator-min-microvolt = <1104000>;
--			regulator-max-microvolt = <1200000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--			regulator-allow-set-load;
--			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
--						   RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l3n_2p8: ldo3 {
--			regulator-name = "vreg_l3n_2p8";
--			regulator-min-microvolt = <2800000>;
--			regulator-max-microvolt = <3000000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l4n_2p8: ldo4 {
--			regulator-name = "vreg_l4n_2p8";
--			regulator-min-microvolt = <2800000>;
--			regulator-max-microvolt = <3300000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l5n_1p8: ldo5 {
--			regulator-name = "vreg_l5n_1p8";
--			regulator-min-microvolt = <1800000>;
--			regulator-max-microvolt = <1800000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l6n_3p3: ldo6 {
--			regulator-name = "vreg_l6n_3p3";
--			regulator-min-microvolt = <3200000>;
--			regulator-max-microvolt = <3200000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--
--		vreg_l7n_2p96: ldo7 {
--			regulator-name = "vreg_l7n_2p96";
--			regulator-min-microvolt = <2800000>;
--			regulator-max-microvolt = <2960000>;
--			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
--		};
--	};
- };
- 
- &gpi_dma1 {
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-hdk.dts b/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
-index 23302eec7858..69c3984990e3 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-hdk.dts
-@@ -8,7 +8,8 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8550.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 5
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-mtp.dts b/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
-index 7b191c9553f0..ebe4a6361134 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-mtp.dts
-@@ -7,7 +7,8 @@
- 
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8550.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 5
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-qrd.dts b/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
-index dccd6fdfe5cf..0dba7530846b 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-qrd.dts
-@@ -8,7 +8,8 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8550.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 5
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dts b/arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dts
-index a23ebd3cd065..5c6e3280c86b 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-sony-xperia-yodo-pdx234.dts
-@@ -11,7 +11,8 @@
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include <dt-bindings/sound/cs35l45.h>
- #include "sm8550.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 5
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-index 29260a2145d7..74fff7d030a8 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-@@ -9,7 +9,7 @@
- #include <dt-bindings/input/input.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8550.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 5
-@@ -132,10 +132,6 @@ llcc_lpi_mem: llcc-lpi-region@ff800000 {
- 		};
- 	};
- 
--	thermal-zones {
--		/delete-node/ pm8010-n-thermal;
--	};
--
- 	vph_pwr: vph-pwr-regulator {
- 		compatible = "regulator-fixed";
- 		regulator-name = "vph_pwr";
-@@ -664,11 +660,6 @@ wifi@0 {
- 	};
- };
- 
--/* The second PM8010 is not populated on this board */
--&pm8010_n {
--	status = "disabled";
--};
--
- &pm8550_gpios {
- 	volume_up_n: volume-up-n-state {
- 		pins = "gpio6";
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-hdk.dts b/arch/arm64/boot/dts/qcom/sm8650-hdk.dts
-index 6eeb1c9f7ab6..9bca515f91a4 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-hdk.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-hdk.dts
-@@ -8,7 +8,8 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8650.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 8
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-mtp.dts b/arch/arm64/boot/dts/qcom/sm8650-mtp.dts
-index f3ed42f81b0b..463a0920608b 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-mtp.dts
-@@ -7,7 +7,8 @@
- 
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8650.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 8
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-qrd.dts b/arch/arm64/boot/dts/qcom/sm8650-qrd.dts
-index 11c58a4aba5c..268fa97b2e16 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-qrd.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-qrd.dts
-@@ -8,7 +8,8 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8650.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 8
-diff --git a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-index 789da3ad2d6c..1e69420c2a32 100644
---- a/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts
-@@ -10,7 +10,8 @@
- #include <dt-bindings/phy/phy.h>
- #include <dt-bindings/usb/pd.h>
- #include "sm8650.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #include "pm8550b.dtsi"
- #define PMK8550VE_SID 8
-diff --git a/arch/arm64/boot/dts/qcom/sm8750-mtp.dts b/arch/arm64/boot/dts/qcom/sm8750-mtp.dts
-index b0097715aee4..318b04cf2bb3 100644
---- a/arch/arm64/boot/dts/qcom/sm8750-mtp.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8750-mtp.dts
-@@ -9,7 +9,8 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8750.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #define PMK8550VE_SID 8
- #include "pm8550ve.dtsi"
-diff --git a/arch/arm64/boot/dts/qcom/sm8750-qrd.dts b/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
-index 75927e1f7b9a..27e97b38b9a7 100644
---- a/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8750-qrd.dts
-@@ -9,7 +9,8 @@
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8750.dtsi"
--#include "pm8010.dtsi"
-+#include "pm8010_m.dtsi"
-+#include "pm8010_n.dtsi"
- #include "pm8550.dtsi"
- #define PMK8550VE_SID 8
- #include "pm8550ve.dtsi"
+This commit skips disabling the vdd and vio regulators in
+rmi_i2c_suspend() and skips re-enabling them and waiting startup_delay
+in rmi_i2c_resume() when device_may_wakeup(dev) is true.
 
--- 
-2.47.3
+> diff --git a/drivers/input/rmi4/rmi_i2c.c b/drivers/input/rmi4/rmi_i2c.c
+> index b0b36ddb2760d..b522f2fd73d90 100644
+> --- a/drivers/input/rmi4/rmi_i2c.c
+> +++ b/drivers/input/rmi4/rmi_i2c.c
+> @@ -296,8 +296,9 @@ static int rmi_i2c_suspend(struct device *dev)
+>  	if (ret)
+>  		dev_warn(dev, "Failed to resume device: %d\n", ret);
+> =20
+> -	regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
+> -			       rmi_i2c->supplies);
+> +	if (!device_may_wakeup(dev))
+> +		regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
+> +				       rmi_i2c->supplies);
+> =20
+>  	return ret;
+>  }
+> @@ -308,12 +309,14 @@ static int rmi_i2c_resume(struct device *dev)
+>  	struct rmi_i2c_xport *rmi_i2c =3D i2c_get_clientdata(client);
+>  	int ret;
+> =20
+> -	ret =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
+> -				    rmi_i2c->supplies);
+> -	if (ret)
+> -		return ret;
+> +	if (!device_may_wakeup(dev)) {
+> +		ret =3D regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
+> +					    rmi_i2c->supplies);
+> +		if (ret)
+> +			return ret;
+> =20
+> -	msleep(rmi_i2c->startup_delay);
+> +		msleep(rmi_i2c->startup_delay);
+> +	}
+> =20
+>  	ret =3D rmi_driver_resume(rmi_i2c->xport.rmi_dev, true);
+>  	if (ret)
 
+[Severity: Medium]
+Can skipping regulator control break hibernation restore when wakeup is
+enabled?
+
+rmi_i2c_pm uses SYSTEM_SLEEP_PM_OPS(rmi_i2c_suspend, rmi_i2c_resume), so
+these callbacks also run for .freeze, .poweroff, and .restore.  With
+device_may_wakeup(dev) set, .freeze skips regulator_bulk_disable() and
+snapshots the hibernation image with vdd and vio still marked enabled.
+
+After power-off and boot to restore the image, regulator_pm_ops has no
+.restore callback to turn the rails back on if the boot kernel did not
+enable them (such as a GPIO fixed regulator when rmi_i2c is not loaded
+in initramfs).
+
+rmi_i2c_resume() then skips regulator_bulk_enable() and
+msleep(rmi_i2c->startup_delay) before calling rmi_driver_resume().  I2C
+transfers then fail against an unpowered controller, leaving the
+touchscreen non-functional until module reload or reboot.
+
+Defining separate hibernation callbacks that still disable and re-enable
+the supplies would avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-rmi4-wa=
+keup-v2-0-a8e05f66d2ff@enser.io?part=3D2
