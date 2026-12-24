@@ -1,87 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798074953;
-	b=Vq6hGeeNOP3mkwCR04z7/W/ZOJ26+p7kdein4ft70sHS6Y7cMeW9SUySEtQE59TArlei
-	 86pj75STOiVwtg1B8+VJp7STGQST1pvmlwMvFYKnb4DWVaJpUXal0sybXIxC0TxERKfht
-	 0vPk/OTCAo9a9C4XV8IyyX0hRqFPkusC+RE2xF+7188IsFXLy6uZ5KB9isLjowpM+OhRg
-	 40nFhs37FnIyXkWroG4TqHFgz36G1n3xuTT06pG/bnoDAfT2BUscNwtTPpaqwJmJlmTri
-	 t9JB7zL67fV8Kf4h8kDBd43PzNcnVU3osy25IDNifDi9CBy3I40pbD6M6i0wb4z4lUw==
+	t=1798075873;
+	b=DWhuU1vsdA13MlP9URMrdd3GiMXFACBQ5agwDEzAm9tLGdBTVwR8738MmEVAotLUVWQy
+	 a6zi+wvKUvY+UErakaUrvOLERjjpLZJs1++C7tl0MM1GMC+ggugHdRV43OtTyntohPicI
+	 c+RJ0YTkaAkhqd+Kk4FWHgnbwix3EzMPPR8Kp2/7NjRbZVaJZxiqs+T3MA/F+dQYL+sRU
+	 fzFZ4PxlHpsyihVuPcRYFZEHpFoPr7JDou+Z+4dHtsW6dC72XmQ+oKBex+AFnGAWxTPN7
+	 f2SC7mRNrrH4di/5g/pZsK1qLFQwCFBn0Vifoh0qddaoznQ/Xl4Dtf20Y5QJUcpjMuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074953;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=X+eaAYOXDSTecZcVEWn9wRQDs9y6yzZrPLHJu4tVy04=;
-	b=Zst8hrGLyrJ4AsGK0PSa8tINmwbXnJnPQ5IJpuAnHW6ac7uLAg7Dn8ct/xZiSsrEs9YQ
-	 9BlP3naWudFR+XGlUjQYzN8SjVVd5oSRyNFJ4EPLa/bD54OR7+uV7uNCO6HONrcQS9Ji1
-	 dTeZg60ibg7z4u8cUKrNPuIbH1Om5IBWWHRVBGx3mywfxQeG4o5veZwcJJCEv5uXw3+rn
-	 WF6ybrfa4Yx8v8LQTfn9A8Snp9MWm/MNjwwz022924mixiAnahZQH8UxBCZdtE2ZV1LT7
-	 YSj7es3Q8S7Omq/yU/Fieedw1EZ6lQI02ne96FocgqMyGi+s/aL7YpO02xy+RD6kpTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798075873;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dd2GfcY7tv2wy55xMbmLfU7HC9QxPvo0aC2BazPgSf0=;
+	b=Mox12ggxew4PJOj7V6cFHSQ6i09ummEDsyaSa7K114j8el8KdBLrxsRq5/WftC0/m3zf
+	 yRm5Qfdj6FQCJpmhQF4zYHBfqI67qH8rLSXjQ9JYaIps7waOYP5tNgZGJZ9Br9MQ2to0v
+	 gd7dXIBDVs/2SCJg1uuPU6SwGc8YJVVnVjza8wWGchN6TV67IlIa1Q5WIECK6mdGnHDLY
+	 HgBMtrF3GTFNa1vZYy8ZAhPXUyxz24st+s9VnELP2insHfHTbKmev1helPD5ol5WyMvLi
+	 r9H/PAzPEcwFqwhrvUioi3idQ24RgTLe+aOVXZCIuv25KgFSBKkevWXhucG4eY4Abzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BzNBktvp;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a9Ir28Qn;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED454606A31A;
-	Thu, 24 Dec 2026 01:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED454606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB76606A336
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 01:31:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FB76606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BzNBktvp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a9Ir28Qn
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-86649c36fa0so2141637a34.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 17:31:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798074953; x=1829610953;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=X+eaAYOXDSTecZcVEWn9wRQDs9y6yzZrPLHJu4tVy04=;
-  b=BzNBktvpD6TdKmyCdtF0f2BMWzJSwL0PntElol5OgstSStsuvDBOkOEa
-   TrM3aTr5FZZUvq+zsmYgT9B5hm5y+d2BYHO11Dbo/YExNsyW3E2lvmk0s
-   OvF1H7oiTTiAqvvhC23dzbibJ+PkJwMOQ1reu41W1MJlq9NJrHnxzhnXt
-   vhDPk6Sr0wES99MiqxROgZsOFIsQ4Lvm9jK96Ls8m6x3WVvi2WvpxJxHR
-   DezrFMISXUts0FaSJwXJ7OLNMlirfQI4WwGfxOzewd06g8QNmcAax3w9o
-   eKeX74ecVZfLCGO7w3YJTaXmDXpsKJtdl7IdVEExcsNvJ5J1J2aLjuAex
-   A==;
-X-CSE-ConnectionGUID: R3yVVreeTKWDD95IJcHK3Q==
-X-CSE-MsgGUID: hpE8Al0wTdeT6jfcjkJ3rg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7053839"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7053839"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 17:15:53 -0800
-X-CSE-ConnectionGUID: JSbaNLgQSHiMAZ+ycswIXA==
-X-CSE-MsgGUID: swXZuPqOR8ekwdGxBoweNg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19948656"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 23 Dec 2026 17:15:48 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgXQn-000000001cR-2KUn;
-	Thu, 24 Dec 2026 01:15:45 +0000
-Date: Thu, 24 Dec 2026 02:15:05 +0100
-From: kernel test robot <lkp@intel.com>
-To: Robert Marko <robimarko@gmail.com>, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andersson@kernel.org, konradybcio@kernel.org,
-	abelvesa@kernel.org, ilia.lin@kernel.org, rafael@kernel.org,
-	viresh.kumar@linaro.org, zhongqiu.han@oss.qualcomm.com,
-	ulfh@kernel.org, lgirdwood@gmail.com, broonie@kernel.org,
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, Robert Marko <robimarko@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
-	Konrad Dybcio <konrad.dybcio@linaro.org>,
-	Julius Bairaktaris <julius@bairaktaris.de>
-Subject: Re: [PATCH v2 2/6] pmdomain: qcom: add CPRv4 power domain driver for
- IPQ8074
-Message-ID: <20261224021409.soxEvoX7-lkp@intel.com>
-References: <20261222191825.1086039-3-robimarko@gmail.com>
+        d=gmail.com; s=20260707; t=1798075871; x=1798680671; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dd2GfcY7tv2wy55xMbmLfU7HC9QxPvo0aC2BazPgSf0=;
+        b=a9Ir28QnIKyXpQ4xTcTc5Oo5wKhwjwNx7z0ed37oUkFXTBvXZqT5M5UvOS2xBzDmHz
+         Ck3J8NrpAkflIZxg+LitXmNibdpOwbEEdALP4BPoAxcNtd2r4J4dgHpvFjNsT5Ud/MSk
+         66iFNquam3Zyy/T/X/kHJF9WZRNRmPcOPCmjbwX6NaRWrM2KlusjNiIGVifENtvk+2F4
+         BrFojBgSAJs9XSnH9ZZ+JMyFTK9HDZH+4OUyPq/ba+Zb9AdEHdOwL25QagtT7KYmOGl9
+         cWa7dJ+XlQjm5hW6+973rbjrkE0OBluKsys/eukxACC+66veWSUvjBLhOpyq6c8dJ++w
+         Oibw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798075871; x=1798680671;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dd2GfcY7tv2wy55xMbmLfU7HC9QxPvo0aC2BazPgSf0=;
+        b=roFt53T5f3zLlncbRHAmnnu1Zcsrm+JefNeGZuXM9nXdFTjgIJtRQvkOcAOBG/jcxZ
+         QVKntRyACBv9Ypv3qmU0K8xfoaFbx2b2HEQ7X1R94sfn0AZdRHJenCOE7g0XZJJWAFDV
+         TSz86l2m6PVYCXiHkyZVOKia6aKlp6KpN2EfyGzOMKOTyFzz/Ha6p6ZEZUY9xIuvpGWV
+         la7ctmh7I8ggxgjhKJ09L5U4SGmVVfnzYPw22VOo5j8hOaWw/OnFigAUYnvHM6V8cBqh
+         xyvLRjVbjbvJ2FR3l9qM661mS0J88JoljPDN+njg62YTPQaqZrbYOhxVaB1Qq2wPYYwx
+         g0lQ==
+X-Forwarded-Encrypted: i=1; AL+hErE48uPMR/MG1tua3F+YCJmTbcnXsRdk+cvcL8UmgzURCzVkDZqihokIUgCS/I/ABOGVBgQUU66U/KIfZEKB@vger.kernel.org
+X-Gm-Message-State: AB4q+uFA+cSaoF4r/g3ZpJ3SRDUo8YWmkt03SWdigJGJdb7DmiVMN/yk
+	Ve28/fT+WOirWJO5BtM4HqKWdo6wFR3rwiTp6msiIUPbu9AUzRNq4FTI
+X-Gm-Gg: AZFdTZctO3NsBT1TEYPihP5F2B+CR39W9Lj+3VChOCK/0NM9EpapUPNuHjn8dznPYNB
+	eqT9P3m0bnGUYwqg4lqQF52xwmYmpf9jPo51IbKGB3fS6mJ+ZNAKC8S8rFZ/Q57AS5+FiKQl/pc
+	TfyBC2nvKWwNXqZnEy0CXx9uSybjOpvGBtao4V4clMpkcOwMyJtFJu9FxZMl5VKGtxAkXVrmCKj
+	Dxv+6Z2OH93Te3dvqEkLFp48/q7ujCZqm3FKSyqMvhA6hJHBgfjb2U2/KfPznC8EZ1x3f3NbUty
+	yqNsSFnEUaQhO3TZvn0jujFHftHD9hAdKVlKWJ8l8SyidorvczYCaUarNAYMMkh+oW0NMEpdxnN
+	nrorl52d+NQTWOC9TbUZB7g+2c1OtQD7SqWkMNYlAhsX03hvbtR+q1Slr1TgysuR7qbTvkY8UyJ
+	ItqhWRLDR7AtIyXBUnsmE5uOCsBxW623xnHTgHB2AQMYP20Mq7OToJBI9b9xCl5fyQmlQBhTTbr
+	CLB1UatwK6Z3KQNH5WKY8eFEY/1C0cUqfYYl144AK+DkQlGvJpxIKaNyN0LrV6C7CNY44mby4he
+	+q3tFRyU+/0aeo3LWBUnDESO4DlrmJTNmRn43v8ezAa8OguQPOzwT1UiAEf5zMfeQIuBQs+coq6
+	PVtCXeC2w6BSq/zlf2mee+yjSP/z1avqxiJDT3F+en07AQ1fpZjV9q+FHxczMOt2ymLA49HNra5
+	hVMRJV1K6xVfXH
+X-Received: by 2002:a05:6830:4414:b0:866:1c56:2e3b with SMTP id 46e09a7af769-8667b3eff94mr6333829a34.17.1798075871514;
+        Wed, 23 Dec 2026 17:31:11 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866802b66b6sm6477851a34.16.2026.12.23.17.31.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 17:31:10 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Linus Walleij <linusw@kernel.org>,
+	Alexander Kochetkov <al.kochet@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Vineet Gupta <vgupta@kernel.org>,
+	linux-snps-arc@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH 00/12] clocksource/drivers: Release clocks and mappings on init errors
+Date: Thu, 24 Dec 2026 01:30:16 +0000
+Message-ID: <20261224013057.3518964-14-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,92 +116,63 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222191825.1086039-3-robimarko@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Robert,
+Several timer drivers return from their init function without releasing
+a clock or a mapping that they got before.
 
-kernel test robot noticed the following build warnings:
+The first three patches fix leaks that happen on every boot: the tick
+clock of the Exynos MCT and the unused third timer of Integrator/CP and
+Integrator/AP. The others are about the error paths. The boards have
+other timers and go on booting there, with the clock left enabled or
+referenced.
 
-[auto build test WARNING on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
+The patches do not depend on each other.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Robert-Marko/dt-bindings-power-document-Qualcomm-CPRv4/20261222-201704
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261222191825.1086039-3-robimarko%40gmail.com
-patch subject: [PATCH v2 2/6] pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
-config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261224/20261224021409.soxEvoX7-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224021409.soxEvoX7-lkp@intel.com/reproduce)
+An LLM helped write this letter and the reproduction tests, and run
+the tests.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224021409.soxEvoX7-lkp@intel.com/
+All patches except the one for arc_timer were tested on next-20261221,
+on the QEMU arm "virt" machine with test-only device tree nodes whose
+registers are plain RAM, and exynos_mct on QEMU's smdkc210 board.
+Before, clk_summary in debugfs still lists the consumer handle, or
+/proc/vmallocinfo the mapping, after boot; with the patches they are
+gone. For the error paths a test-only kprobe or an incomplete node makes
+the init function fail. arc_timer is compile-tested only. Nothing was
+tested on real hardware.
 
-All warnings (new ones prefixed by >>):
+Yuho Choi (12):
+  clocksource/drivers/exynos_mct: Put the tick clock after reading its
+    rate
+  clocksource/drivers/timer-sp804: Release the clocks of unused timers
+  clocksource/drivers/integrator-ap: Put the clock of the unused timer
+  clocksource/drivers/imx-tpm: Release the clock when timer_of_init()
+    fails
+  clocksource/drivers/orion: Put the clock on init errors
+  clocksource/drivers/pistachio: Put the clocks on init errors
+  clocksource/drivers/qcom: Unmap the event registers on errors as well
+  clocksource/drivers/rockchip: Put the clocks on init errors
+  clocksource/drivers/timer-ti-32k: Put a clock that cannot be enabled
+  clocksource/drivers/timer-ti-dm: Release the systimer clocks on errors
+  clocksource/drivers/arc_timer: Put a clock that cannot be enabled
+  clocksource/drivers/arm_global_timer: Put the clock on init errors
 
-   drivers/pmdomain/qcom/cpr4.c:1362:6: warning: variable 'ring_osc_mask' set but not used [-Wunused-but-set-variable]
-    1362 |         u32 ring_osc_mask = CPR4_RO_MASK, min_quotient = U32_MAX;
-         |             ^
->> drivers/pmdomain/qcom/cpr4.c:1566:25: warning: result of comparison of constant 4294966784 with expression of type 'const u8' (aka 'const unsigned char') is always false [-Wtautological-constant-out-of-range-compare]
-    1566 |             desc->count_repeat > CPR4_CPR_CTL_COUNT_REPEAT_MASK)
-         |             ~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/pmdomain/qcom/cpr4.c:1563:27: warning: result of comparison of constant 7936 with expression of type 'const u8' (aka 'const unsigned char') is always false [-Wtautological-constant-out-of-range-compare]
-    1563 |             desc->down_threshold > CPR4_THRESH_DOWN_THRESH_MASK ||
-         |             ~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/pmdomain/qcom/cpr4.c:1562:25: warning: result of comparison of constant 253952 with expression of type 'const u8' (aka 'const unsigned char') is always false [-Wtautological-constant-out-of-range-compare]
-    1562 |             desc->up_threshold > CPR4_THRESH_UP_THRESH_MASK ||
-         |             ~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/pmdomain/qcom/cpr4.c:1815:32: warning: result of comparison of constant 4032 with expression of type 'const u8' (aka 'const unsigned char') is always false [-Wtautological-constant-out-of-range-compare]
-    1815 |             tdesc->step_quot_init_max > CPR4_CPR_STEP_QUOT_MAX_MASK)
-         |             ~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   5 warnings generated.
+ drivers/clocksource/arc_timer.c            |  1 +
+ drivers/clocksource/arm_global_timer.c     |  4 +++-
+ drivers/clocksource/exynos_mct.c           |  1 +
+ drivers/clocksource/timer-imx-tpm.c        |  5 ++++-
+ drivers/clocksource/timer-integrator-ap.c  |  1 +
+ drivers/clocksource/timer-orion.c          |  4 +++-
+ drivers/clocksource/timer-pistachio.c      | 16 ++++++++++++----
+ drivers/clocksource/timer-qcom.c           | 15 +++++++++++----
+ drivers/clocksource/timer-rockchip.c       | 10 ++++++++--
+ drivers/clocksource/timer-sp804.c          | 15 +++++++++++----
+ drivers/clocksource/timer-ti-32k.c         |  1 +
+ drivers/clocksource/timer-ti-dm-systimer.c | 15 ++++++++++++---
+ 12 files changed, 68 insertions(+), 20 deletions(-)
 
 
-vim +1566 drivers/pmdomain/qcom/cpr4.c
-
-  1535	
-  1536	/**
-  1537	 * cpr4_init_parameters() - Initialize CPR global parameters
-  1538	 * @drv: Main driver structure
-  1539	 *
-  1540	 * Initial "integrity" checks and setup for the thread-independent parameters.
-  1541	 *
-  1542	 * Return: Zero for success, negative number on error
-  1543	 */
-  1544	static int cpr4_init_parameters(struct cpr_drv *drv)
-  1545	{
-  1546		const struct cpr_desc *desc = drv->desc;
-  1547		struct clk *clk;
-  1548	
-  1549		clk = devm_clk_get(drv->dev, NULL);
-  1550		if (IS_ERR(clk)) {
-  1551			dev_err(drv->dev, "Couldn't get the reference clock: %ld\n", PTR_ERR(clk));
-  1552			return PTR_ERR(clk);
-  1553		}
-  1554	
-  1555		drv->ref_clk_khz = clk_get_rate(clk);
-  1556		do_div(drv->ref_clk_khz, 1000);
-  1557	
-  1558		devm_clk_put(drv->dev, clk);
-  1559	
-  1560		if (desc->timer_cons_up > CPR4_THRESH_CONS_UP_MASK ||
-  1561		    desc->timer_cons_down > CPR4_THRESH_CONS_DOWN_MASK ||
-  1562		    desc->up_threshold > CPR4_THRESH_UP_THRESH_MASK ||
-  1563		    desc->down_threshold > CPR4_THRESH_DOWN_THRESH_MASK ||
-  1564		    desc->idle_clocks > CPR4_CPR_CTL_IDLE_CLOCKS_MASK ||
-  1565		    desc->count_mode > CPR4_CPR_CTL_COUNT_MODE_MASK ||
-> 1566		    desc->count_repeat > CPR4_CPR_CTL_COUNT_REPEAT_MASK)
-  1567			return -EINVAL;
-  1568	
-  1569		dev_dbg(drv->dev, "up threshold = %u, down threshold = %u\n",
-  1570			desc->up_threshold, desc->down_threshold);
-  1571	
-  1572		return 0;
-  1573	}
-  1574	
-
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
