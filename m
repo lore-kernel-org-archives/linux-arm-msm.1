@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798149929;
-	b=aW2x9EQpnhTX0OPMxIKqNe3gN4uK6XyWHGFifgVPYHE7KNEG3TMXLNAU/Sv8xfOym7k/
-	 0JmoFmwfG7DL53/ziNqeh2WnYPl6FFtbxVFcGIcU6M7OJvQ7i3vR5KpAx2UIYabwA13px
-	 HillBAsRncuBoiCYrGIZs7rpf6rbBxJ4HTBrFXsRbNgsDa74euUeMgFjs3drRtQ6l25/Q
-	 /SQEtl1v8Bd1wLEwdo/fyIbXoeyb7Wc2VmR8RBDqb36HQTikgfGMWa6Z1P/h7kWiE7Fwn
-	 GboAKWPcZrX38Pz5yf5c+Xj+1KS5E4TRNOiLewsfMpEQr21VDB71m6YxzkcftnojyUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798149929;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798150027;
+	b=iguU7kmXa4PU1uresGZhTZy3W5C3XoMd6NCl/LfTD0OSqN09OgjAVaAT7vgsMayqubFq
+	 0H/9BgJaaJZF6XI96Hu3Ka0hheVmrNTX2nrWuVdNcGwE8ya0FJYG2Pb5M2zww/ZNt4lG0
+	 OAFoHOMNKy90273fu5t5hJgZDFSJlesdQUk3nyLEb1kdrvC0rmneLeStuGAEnyENOGj0E
+	 HzsbIaxas06dCasmpBB9VOSLro6vtP9lgMTiI3cM3MeqDnDqMo8H68JdvZVtmtpPRaKIi
+	 hHaJrmk/SQ23Pl3UoRtMRqp0l85ERQtmEEKKMPkvsY6/rXmB0may2U5e6XDmgFLtYvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798150027;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nGU7zbsKh5GytQSRVDWwDPzPgfS6KNntqG2jIe7fm/I=;
-	b=mnBaDpmJtAy9aONmHmaP8Gma2ZVeo04qpEv8q8g62zrKekzubkh4pwhq8d9Uwl0RhHTb
-	 zv9llRWw4YH+Qow5COaRy+gpyFjupiienAnfiNvX3OH8TNIPKJZCfUvX/iYFmJssVxyta
-	 8aoISQbsSbvz6KfywtKiLV8qo2R+FXE/xDYfkbqj5ZPPnkulVQkujrkezCCKIYZL7TrI0
-	 DYP+dpybeBocMCaalHqFeJJvokl+Kgz0zoSiH8SV0rhVUuIiIU5zxbstDwa2k8QHuIK11
-	 QvF8j9AhFevfqAi2TXayIyTdoLBrlPHZqhW4rkQdFsIGsaNGCeQ7Wq5BiRynyDjS+lA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pKTRqosPLQtf/QSbB4uuaXi2BZpoKvA0J+UeUgFAA2s=;
+	b=zvozewcc+WWwwhdJ6RTaFtUJe6ulmnTnhI96Erv8eOj/zACY4WGkQlwFrFwjPVdLjndc
+	 yXMXO+sljCFpxpFi4c2qBIB7i3ojFLrCiYYARZTgWQd4uhO/CPwK1FNn7n0klcaGQfKLd
+	 SDFI57sGweUqESZ0Izvq8YsqnX5gnka1IGAOmkwmUraHmZMluVwOtK0/ciUhh7VFQIsa3
+	 QwbHwxvqT9YmE8ohZuEwYYXlp+Cb9kSP8+eeLqIw9XYYXOUBt5bTAckuF2UDoGIbtTHje
+	 bqJtTO3nNE1KOUwq9aSiq8Ns1PI8EmZA/jMqYU3Gx4hxH7Gpj6RnAvqGrCoP3XrUzEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FmNw0tyk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejQpqp9y;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78FEA606A31F
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 22:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78FEA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4EC6606A31A
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 22:07:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4EC6606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FmNw0tyk
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59f8a10782so297476066b.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 14:05:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798149928; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HMBgQiV4b+iuK6fIImUUlfztQLPBPpFfHYqrpwnpv+Rrcw2GnzdCAjpGYpjrQNPD6c
-         ccxnNQAIn3yok0i2lYx/jmYmE22XkomW4qTFm+S5qQ7jUWXWkhR4uj3Id6Ap6uFdsusU
-         lzqkyjCZ4h6xkp6hq9CZNhWxyIskMjaMOvDM9UWk3XF2cvbocCJNUPgmcT4qTkSPoNNp
-         S/xv7Abx4VnLM9jIZBWT5YCyIyHaAUAX0zzGWt9Nyet2ZYRE865ZWk5Se3Hpkg5HEL++
-         9VOV/TjHkaHAUkuqpxc7iE3cmPm6Z9JJTYsMt2e6BBd8Qoo6LDtUEw/1dx0yV3R4vRHL
-         KMwA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nGU7zbsKh5GytQSRVDWwDPzPgfS6KNntqG2jIe7fm/I=;
-        fh=0/BcPpO0HE3vj1/ZZu1b+J8pwqi63LilGI7Z/J/+WQo=;
-        b=iaDuLQX+bwPGzqxJkb201h75Z1Tz6j6soGnLwcIdZwdmHrNfSfP3xqPUvRisSrJleT
-         I/OoT91EcTlq0SBw7khIaxfq4F4J16grR+Luam5AJ0rX0/8hh8ARiXdVux8TpWQ4PflE
-         uJxaVXKrBtPldEjj40bvo4Poh8AyhZKr5SchI8PCTpp6d8NZo4NIGWMniu+gkm9WFC5W
-         ujWtGoFvxnDHBZF76Jb6Su69/igKIy3eXZjqaroygsMTEv2Y1ssnjPBjH2n2gIU0k1Zt
-         wTl2JGcONScmMNoIK2wMdeY5oQ/cT+GKIH1cLttiB5RNKi2dJfF4PW3LGxedeteGEtWH
-         Ygag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ejQpqp9y
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efce145bdbso1837029f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 14:07:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798149928; x=1798754728; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nGU7zbsKh5GytQSRVDWwDPzPgfS6KNntqG2jIe7fm/I=;
-        b=FmNw0tykbF+gyHoNLjtAvzIthHUwN7p8xHd+2upOgLjOQTnUrZYakuSbfhFZONzg/G
-         NHtysR1TAXt8ZNU+hoUOSymhYJQskNOw6Isau1X8L8fazhkkUIgOBU75Z+BIvbIg9CyO
-         TultUbUbNXA6dqRNQs7SrBeCxz3jA6fd173lzoX9k6wx++uzvx1ndyIiSm6+RpJpZGYs
-         3B6uVsaAYusUCAWBoMWybX2LvQzWzYFgEWJDU51I1sDYwgn//YMYi2ASCoP8fg/+hY6X
-         A8LEaEEO8jByRYeCtHOl7ZGidEA4c+NHvBj8hldDRFAtaG5CjJWZpdEH0IwE7V5iuP+w
-         RZ0Q==
+        d=gmail.com; s=20260707; t=1798150025; x=1798754825; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pKTRqosPLQtf/QSbB4uuaXi2BZpoKvA0J+UeUgFAA2s=;
+        b=ejQpqp9yCdp9tcm/w20bWRfhKQ3FIy7OjEx/NCIznvrwHgkO9fNX70vnA8k0dtPTqD
+         SKzl4QFXTjyoJingWLhAd5mlUhZ5Dg9rvZn6TVyajswv5CP628KccjGOA64asQpZFkZH
+         fMM7ogda9Mv4VAsVSWuDBFhstLVJXRjrqF39vlQPAt13g+SbRzzHanS6yDY8M8qaqRO0
+         NeOvVl9nXmJc/qOkitUIuKmE9y4le82fZo/VLj70DEkrfrerwfuS5CPgg9OHEGDbR7qh
+         o5Le/e73jqV6sAJbmmty3kzwWfuPbF4bQjLslif2ImvrWpE2AGIGy0vNo1caoihY8TwV
+         PNHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798149928; x=1798754728;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nGU7zbsKh5GytQSRVDWwDPzPgfS6KNntqG2jIe7fm/I=;
-        b=JMe1s8Zw2HEwCM7GumCRItiLye2HcqETM56uJi2acjG28dZqJ9iBoAIas/nuZBcsd/
-         dk0b8N36bupyI0I2fUqGzQ9cpwvBJ1muwTwS6wasd4tUR0wsTXUi6sHO2/7WZjSzcUC+
-         HAeNck4PA0ynNPbYaAaCd8YscdvDZXwM3F6prQ7pk5AXvh50I5AfrA6eboHndFWJWQCA
-         XtehYiYJ/wbejOBpXr79oFOW1JbWuGpfPgAR/oOa/MVzYTq3/KBSJKWZS70cqjJF1o73
-         Cl6Rzqro9r5UTKOMHLVGw/nrO5stABUsXp66XAIV+dSjsMPKKydgGd8+M3V70TcGh1G6
-         3nww==
-X-Forwarded-Encrypted: i=1; AL+hErHXR3P9S1c7k3Rre32nLVL2CIDxxYr78tXx3rVo4XWIaaqtJ80pmgLB53L4Npvo7IZgZmUgbItPNj5WWdsP@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYm2ivxtuvvpKIvCO2b3GsRTpvwRYf2CxcPdHQf1cZtLckvzMe
-	4XMEgvBy9me8Ex+O0+lRvAefHlNrTT0pLb1ALvQUYZ8/7ch7j8/cA4BoTGhURzNmbkQ8/A4enE8
-	laKhJoXcZgDEk38Xhr3nqI00FSSwXtRg=
-X-Gm-Gg: AZFdTZdKaKSu1EPGx9kX5Nab6gUMNvz1+tdgl4kRlpmJO/swJvBAsy1UGf76yWpBVqw
-	LgHNiYmcNt3dVC+op9IWN+qLWLnRjTrCQIMfScSU9mp3/kS+uSO+n4Gj/+OjiyY953LiabzhkkV
-	Hr/2UcpMwnTcNB+ftsnO18uZmV8XvhbcBy6jK6HosZqR7Vr2d1uis1uZ7L7bG5+rQGoXbu5C9XE
-	k7NWXXVCnXvrrDMUT/3BmbmfbEutqLlp8NzGqGhKKKB0ULTg3FrruYRi3TJrbVs+jfLQoonSytq
-	t0SMWNilqUq3tFqxaTI8+mnR+Hh3tQMX62MlaRdMuyANRJwz3lAxFcyCRvlnUgO3mIdEOjcpFch
-	bZkQ6fJUlsNFZtGtxfXcAoY/py/Z3MrWDY388CAx+pqM4Kj5ZTs+L+4ytRVorYkfPplZ/NvavlW
-	6xNvoxBiTukGg/vhE=
-X-Received: by 2002:a17:907:928b:b0:c56:2fb7:7d50 with SMTP id
- a640c23a62f3a-c59ea82731amr675918266b.45.1798149927590; Thu, 24 Dec 2026
- 14:05:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798150025; x=1798754825;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pKTRqosPLQtf/QSbB4uuaXi2BZpoKvA0J+UeUgFAA2s=;
+        b=uzAF8843J5urqt9jNd1Rss7pUPXFK+63gSeEPtCw+5TDq/27N2v7/6XFmR/xEyUtqL
+         7+fqG8EWAkLg/5aT9kS0QkGsRsJp78U2d8Ful0wkxVWDI1j94JCAMXJsxkZiosZsbc5l
+         xwnNWakP0PvONszQEzaBF7hfLJEaDWWoRgvg0KnzXPs8YyngmtsW+n/jl/8Nv4kM5vrL
+         /5TFvYe9AYFY8DKgvdb9tu+9RANw8fmJ/WGB43nVQUOdbpD3FU1StmeAejn9v35Bh4k9
+         qYzda2Euu0NeSMGhJ1QLoaG4W6ChpfRGwKyUk/1BALzmPmXdSJJZ5EMyYRz+u4gxQFYg
+         BFfA==
+X-Forwarded-Encrypted: i=1; AL+hErGiY7TMWbGkLBbHO0AL2Rj2G3cuMPoIXIfoJPWtdcfVP4RWvT6MP0U4Ll65OmTZawzZ2rbz0mPNViZPjfDE@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxzGt1mnfRD1B+kmAxwGgo0mTFaIqWwBWJotZv8ilUqbPJkhEr
+	MT+vSB76MRBkbFOFrw9Ttx4lPPDEQoUoniEhNHwPvOTAISBXRHy1YQCl
+X-Gm-Gg: AZFdTZfylNh7gaFrYYUWUAsh87RNcGayz0hiw7dk6VmZqQ/6uamNUWfwngWUY69KgaK
+	gr1vd01+3NtXUpPOcDInNWncR/fjwtgGAXxUCn09dZvFumLS80ru5N8wuRVKCW9S2ISDVQTYvKD
+	uIwzACmY8TYYTx1Jh4mQjsrHBvQ5/ocO090xN4TMz2Bsvo6uPgLU3kKylzxX7bILSlcs2474/nA
+	9TeN1hjoVrIOr/Jt/BzSIaxdwfB/i5JM480Bu3UxcdzNrzFKl5KEFzssvRMwoDt6tO7efgNC/UA
+	BBwZDfIwqxsR9ONDuG9XeIGB4Btf8oJVjpY5lFASoapfpefWqYOFFaiyJxe3izF7X5moNp/RseD
+	vJU8zCG0NMoT1F85nZRs/kifbaewF16kxmdAZ8n09dZOViCx9apdxNVM+ZWFW612U9Dq8CQ7kQ1
+	q+F51Vt+k/zFnPLXJR5Heko/pPS6SBimn0pPwziez3ZevKWygNHlKYgPDzO9Nh7fCvC3moXdHLQ
+	62Nj1N/FHr+kJKgAD4Af7EOBROkl7qxRTTbBwe4mwF+fZGojoYKD8s+hQpkBGVfy/0Hiwyt309R
+	kkhu7GDv2n+OgzgmiOw3luLtZdw9wQMdU2q/0AvX32IkZ/LEHymK0UhZrNIQUwoKk7q6aMTN/X/
+	gw1m1NFuJlMVFQ9nKeIPtS2tDqeC96Zvg1FcFV0+C1I63n+avHUJEkM1vJSxji8jWcF9Y
+X-Received: by 2002:a05:6000:2dc7:b0:4a7:35af:c83c with SMTP id ffacd0b85a97d-4f00dc04f6fmr18071279f8f.43.1798150024972;
+        Thu, 24 Dec 2026 14:07:04 -0800 (PST)
+Received: from hermes-agent.lan (136.red-80-29-143.dynamicip.rima-tde.net. [80.29.143.136])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13f133095sm10981280f8f.14.2026.12.24.14.07.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 14:07:04 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Subject: [PATCH] misc: fastrpc: do not use the DMA API after the channel is removed
+Date: Thu, 24 Dec 2026 22:06:47 +0000
+Message-ID: <20261224220647.289033-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,141 +100,243 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212211059.95984-1-ramonjesusmiranda@gmail.com> <aykpKweg8E9AuAZw@black.igk.intel.com>
-In-Reply-To: <aykpKweg8E9AuAZw@black.igk.intel.com>
-From: =?UTF-8?B?UmFtw7NuIEplc8O6cyBNaXJhbmRhIEhlcm7DoW5kZXo=?= <ramonjesusmiranda@gmail.com>
-Date: Thu, 24 Dec 2026 23:05:16 +0100
-X-Gm-Features: Aa3M54qZsFO6draEiZ7K6HqP3ThssAqiSE2kf2flfRHDvQzCxqGXTmZ6Lb52u6k
-Message-ID: <CAP08=V01B5fJvKK7w+OO2dF70c1-JD5Rtwu7cJstT9H7hZLmEQ@mail.gmail.com>
-Subject: Re: [PATCH v2] usb: typec: mux: ps883x: Clear the connection status
- after power-up
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>, Josh Pozzolo <sweatshopking@gmail.com>, 
-	linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026, Heikki Krogerus wrote:
-> I can't apply this. Can you please rebase.
+From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
 
-Greg already picked it up on Dec 14, it is in usb-next as
+A fastrpc_user outlives the channel while its file is open. Its maps and
+buffers are then released through session devices that
+fastrpc_rpmsg_remove() has already removed and that have lost their
+IOMMU: dma_direct_unmap_sg() takes the IOVA for a physical address, and
+dma_free_coherent() would free the wrong pages. On a Surface Pro 11
+(X1E80100) this is an Oops in dcache_inval_poc() when the CDSP is stopped
+while cdsprpcd is blocked in an invoke.
 
-  640d4a56958f ("usb: typec: mux: ps883x: Clear the connection status
-after power-up")
+It was hidden while the pending context of such a daemon was leaked on
+channel removal, which kept the user alive for ever.
 
-so there is nothing left to apply. Thanks for looking at it.
+Take a rwsem for reading around the DMA API calls on those devices, and
+mark the channel dead under the write side before they are removed. After
+that maps are only detached, and buffers are leaked: user space may still
+have them mapped.
 
-Ramon
+Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
+Written with the help of an AI coding assistant (Claude).
 
-El lun, 21 dic 2026 a las 14:27, Heikki Krogerus
-(<heikki.krogerus@linux.intel.com>) escribi=C3=B3:
->
-> On Sat, Dec 12, 2026 at 09:10:59PM +0000, Ram=C3=B3n Jes=C3=BAs Miranda w=
-rote:
-> > From: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> >
-> > Since the retimer is powered off while nothing is connected, it gets it=
-s
-> > final configuration right after power-up. On a Surface Pro 11, a USB 3
-> > device plugged in with the reversed orientation is then not detected at
-> > all. The normal orientation works.
-> >
-> > Write a disconnected state and wait 10 ms before the real configuration=
-.
-> >
-> > sweatshopking reported the problem on the same machine and proposed a
-> > similar fix.
-> >
-> > Written with the help of an AI coding assistant (Claude).
-> >
-> > Link: https://github.com/dwhinham/archiso-aarch64-sp11/issues/42
-> > Fixes: b38fa168a848 ("usb: typec: mux: ps883x: Power the retimer off wh=
-en not in use")
-> > Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-> > Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
-> > ---
-> >
-> > Notes:
-> >     Applies on top of Jens' "usb: typec: mux: ps883x: add VDDIO
-> >     stabilizing delay on power-up". The tests below already had his del=
-ay:
-> >     it does not fix the reversed case on its own.
-> >
-> >     Changes in v2:
-> >     - Rebased on top of Jens' patch.
-> >     - Put the retimer back in reset if clearing fails (sashiko).
-> >     - Added Jens' Tested-by.
-> >     - v1: https://lore.kernel.org/all/20261212091405.4182165-1-ramonjes=
-usmiranda@gmail.com/
-> >
-> >     Tested on a Surface Pro 11 (X1E80100), 7.3.8 based kernel, USB 3 SS=
-D
-> >     at 10 Gbps, with the delay as a module parameter:
-> >     - reversed, port 1: 0/3 without the change; 5/5 with 100 ms, 1/1 wi=
-th
-> >       10 ms, 1/1 with 1 ms
-> >     - reversed, port 0: 0/1 without, 1/1 with
-> >     - normal orientation: works with and without
-> >
-> >  drivers/usb/typec/mux/ps883x.c | 17 +++++++++++++++++
-> >  1 file changed, 17 insertions(+)
->
-> I can't apply this. Can you please rebase.
->
-> Thanks,
->
-> > diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps8=
-83x.c
-> > index 9c0a78e19546..988c7a6b259e 100644
-> > --- a/drivers/usb/typec/mux/ps883x.c
-> > +++ b/drivers/usb/typec/mux/ps883x.c
-> > @@ -190,6 +190,7 @@ static int ps883x_configure(struct ps883x_retimer *=
-retimer, int cfg0,
-> >                           int cfg1, int cfg2, bool reset)
-> >  {
-> >       struct device *dev =3D &retimer->client->dev;
-> > +     unsigned int reg;
-> >       int ret;
-> >
-> >       if (reset) {
-> > @@ -204,6 +205,22 @@ static int ps883x_configure(struct ps883x_retimer =
-*retimer, int cfg0,
-> >               ps883x_release_reset(retimer);
-> >
-> >               retimer->in_reset =3D false;
-> > +
-> > +             /*
-> > +              * Start from a disconnected state. Without it, a USB 3
-> > +              * device plugged in with the reversed orientation is not
-> > +              * detected.
-> > +              */
-> > +             for (reg =3D REG_USB_PORT_CONN_STATUS_0; reg <=3D REG_USB=
-_PORT_CONN_STATUS_2; reg++) {
-> > +                     ret =3D regmap_write(retimer->regmap, reg, 0);
-> > +                     if (ret) {
-> > +                             dev_err(dev, "failed to clear conn_status=
-_%u: %d\n", reg, ret);
-> > +                             ps883x_reset(retimer);
-> > +                             return ret;
-> > +                     }
-> > +             }
-> > +
-> > +             fsleep(10000);
-> >       }
-> >
-> >       ret =3D regmap_write(retimer->regmap, REG_USB_PORT_CONN_STATUS_0,=
- cfg0);
-> > --
-> > 2.43.0
->
-> --
-> heikki
+Signed-off-by: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+---
 
+Notes:
+    Tested on 7.3.10 with this change backported, except the hunk in the probe
+    error path: 2 test_resume cycles and 3 hibernations, no Oops; without it,
+    the Oops above. On linux-next, and for that hunk, it is only compile tested.
 
+ drivers/misc/fastrpc.c | 99 ++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 91 insertions(+), 8 deletions(-)
 
---=20
-Ram=C3=B3n Jes=C3=BAs Miranda Hern=C3=A1ndez
-Nefrolog=C3=ADa
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index 283521a70ecf..dca90e442de9 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -19,6 +19,7 @@
+ #include <linux/sort.h>
+ #include <linux/of_platform.h>
+ #include <linux/rpmsg.h>
++#include <linux/rwsem.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+ #include <linux/firmware/qcom/qcom_scm.h>
+@@ -336,6 +337,13 @@ struct fastrpc_channel_ctx {
+ 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
+ 	struct fastrpc_device *secure_fdevice;
+ 	struct fastrpc_device *fdevice;
++	/*
++	 * Read side: DMA API calls on the session devices and on the rpmsg
++	 * device. Write side: fastrpc_dma_kill(), which sets dma_dead before
++	 * those devices go away.
++	 */
++	struct rw_semaphore dma_sem;
++	bool dma_dead;
+ 	bool secure;
+ 	bool unsigned_support;
+ 	bool poll_mode_supported;
+@@ -393,6 +401,47 @@ static inline u64 fastrpc_sid_offset(struct fastrpc_channel_ctx *cctx,
+ 	return (u64)sctx->sid << cctx->soc_data->sid_pos;
+ }
+ 
++/*
++ * A fastrpc_user, and with it its maps and buffers, can outlive the channel:
++ * the file stays open after fastrpc_rpmsg_remove() has removed the session
++ * devices. The DMA API must not be used on them from then on, so buffers
++ * that are still around at that point are leaked.
++ */
++static bool fastrpc_dma_get(struct fastrpc_channel_ctx *cctx)
++{
++	down_read(&cctx->dma_sem);
++	if (cctx->dma_dead) {
++		up_read(&cctx->dma_sem);
++		return false;
++	}
++	return true;
++}
++
++/* For callers that may hold a dma-buf reservation lock */
++static bool fastrpc_dma_tryget(struct fastrpc_channel_ctx *cctx)
++{
++	if (!down_read_trylock(&cctx->dma_sem))
++		return false;
++	if (cctx->dma_dead) {
++		up_read(&cctx->dma_sem);
++		return false;
++	}
++	return true;
++}
++
++static void fastrpc_dma_put(struct fastrpc_channel_ctx *cctx)
++{
++	up_read(&cctx->dma_sem);
++}
++
++/* Wait for DMA API calls in flight and refuse new ones */
++static void fastrpc_dma_kill(struct fastrpc_channel_ctx *cctx)
++{
++	down_write(&cctx->dma_sem);
++	cctx->dma_dead = true;
++	up_write(&cctx->dma_sem);
++}
++
+ static void fastrpc_free_map(struct kref *ref)
+ {
+ 	struct fastrpc_map *map;
+@@ -417,8 +466,11 @@ static void fastrpc_free_map(struct kref *ref)
+ 				return;
+ 			}
+ 		}
+-		dma_buf_unmap_sgt_unlocked(map->attach, map->table,
+-					   DMA_BIDIRECTIONAL);
++		if (fastrpc_dma_get(map->fl->cctx)) {
++			dma_buf_unmap_sgt_unlocked(map->attach, map->table,
++						   DMA_BIDIRECTIONAL);
++			fastrpc_dma_put(map->fl->cctx);
++		}
+ 		dma_buf_detach(map->buf, map->attach);
+ 		dma_buf_put(map->buf);
+ 	}
+@@ -486,8 +538,15 @@ static void fastrpc_buf_free(struct fastrpc_buf *buf)
+ 	if (!buf)
+ 		return;
+ 
+-	dma_free_coherent(buf->dev, buf->size, buf->virt,
+-			  fastrpc_ipa_to_dma_addr(buf->fl->cctx, buf->dma_addr));
++	if (fastrpc_dma_get(buf->fl->cctx)) {
++		dma_free_coherent(buf->dev, buf->size, buf->virt,
++				  fastrpc_ipa_to_dma_addr(buf->fl->cctx,
++							  buf->dma_addr));
++		fastrpc_dma_put(buf->fl->cctx);
++	} else {
++		pr_warn_ratelimited("fastrpc: channel removed, leaking a %llu byte buffer\n",
++				    buf->size);
++	}
+ 	kfree(buf);
+ }
+ 
+@@ -511,8 +570,11 @@ static int __fastrpc_buf_alloc(struct fastrpc_user *fl, struct device *dev,
+ 	buf->dev = dev;
+ 	buf->raddr = 0;
+ 
+-	buf->virt = dma_alloc_coherent(dev, buf->size, &buf->dma_addr,
+-				       GFP_KERNEL);
++	if (fastrpc_dma_get(fl->cctx)) {
++		buf->virt = dma_alloc_coherent(dev, buf->size, &buf->dma_addr,
++					       GFP_KERNEL);
++		fastrpc_dma_put(fl->cctx);
++	}
+ 	if (!buf->virt) {
+ 		mutex_destroy(&buf->lock);
+ 		kfree(buf);
+@@ -889,9 +951,14 @@ static int fastrpc_dma_buf_attach(struct dma_buf *dmabuf,
+ 	if (!a)
+ 		return -ENOMEM;
+ 
++	if (!fastrpc_dma_tryget(buffer->fl->cctx)) {
++		kfree(a);
++		return -ENODEV;
++	}
+ 	ret = dma_get_sgtable(buffer->dev, &a->sgt, buffer->virt,
+ 			      fastrpc_ipa_to_dma_addr(buffer->fl->cctx, buffer->dma_addr),
+ 			      buffer->size);
++	fastrpc_dma_put(buffer->fl->cctx);
+ 	if (ret < 0) {
+ 		dev_err(buffer->dev, "failed to get scatterlist from DMA API\n");
+ 		kfree(a);
+@@ -936,11 +1003,17 @@ static int fastrpc_mmap(struct dma_buf *dmabuf,
+ {
+ 	struct fastrpc_buf *buf = dmabuf->priv;
+ 	size_t size = vma->vm_end - vma->vm_start;
++	int ret;
+ 
+ 	dma_resv_assert_held(dmabuf->resv);
+ 
+-	return dma_mmap_coherent(buf->dev, vma, buf->virt,
+-				 fastrpc_ipa_to_dma_addr(buf->fl->cctx, buf->dma_addr), size);
++	if (!fastrpc_dma_tryget(buf->fl->cctx))
++		return -ENODEV;
++	ret = dma_mmap_coherent(buf->dev, vma, buf->virt,
++				fastrpc_ipa_to_dma_addr(buf->fl->cctx, buf->dma_addr), size);
++	fastrpc_dma_put(buf->fl->cctx);
++
++	return ret;
+ }
+ 
+ static const struct dma_buf_ops fastrpc_dma_buf_ops = {
+@@ -983,14 +1056,21 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
+ 		goto get_err;
+ 	}
+ 
++	if (!fastrpc_dma_get(fl->cctx)) {
++		err = -EPIPE;
++		goto attach_err;
++	}
++
+ 	map->attach = dma_buf_attach(map->buf, sess->dev);
+ 	if (IS_ERR(map->attach)) {
+ 		dev_err(sess->dev, "Failed to attach dmabuf\n");
+ 		err = PTR_ERR(map->attach);
++		fastrpc_dma_put(fl->cctx);
+ 		goto attach_err;
+ 	}
+ 
+ 	table = dma_buf_map_sgt_unlocked(map->attach, DMA_BIDIRECTIONAL);
++	fastrpc_dma_put(fl->cctx);
+ 	if (IS_ERR(table)) {
+ 		err = PTR_ERR(table);
+ 		goto map_err;
+@@ -2909,6 +2989,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 	rdev->dma_mask = &data->dma_mask;
+ 	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
+ 	INIT_LIST_HEAD(&data->users);
++	init_rwsem(&data->dma_sem);
+ 	spin_lock_init(&data->lock);
+ 	idr_init(&data->ctx_idr);
+ 	data->domain_id = domain_id;
+@@ -2982,6 +3063,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 		fastrpc_notify_users(user);
+ 	spin_unlock_irqrestore(&data->lock, flags);
+ 
++	fastrpc_dma_kill(data);
+ 	of_platform_depopulate(rdev);
+ 	fastrpc_remote_heap_release(data, rpdev);
+ 	fastrpc_channel_ctx_put(data);
+@@ -3014,6 +3096,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
+ 
+ 	fastrpc_remote_heap_release(cctx, rpdev);
+ 
++	fastrpc_dma_kill(cctx);
+ 	fastrpc_cb_devices_destroy(rpdev);
+ 
+ 	fastrpc_channel_ctx_put(cctx);
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.43.0
+
