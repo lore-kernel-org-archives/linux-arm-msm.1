@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322987;
-	b=HZQZEL/ZNZ0Xaz7WoSD4xMUvIQpvKwv4Yjxtf5Hw/Xg/PFdCctuA+Jssn3CGGPeeSQky
-	 n7h7S4d1VzdDrqwjrbTo1+N2+szemyTVRCzEEwKw3Z8tPUMuTnmWDuXQ3N6em1uZ1ZHyb
-	 6iNjRltR2XNFRnkuIfWBbV7xa/Sr222eo5jMTBGvl/tI/wFV2WI92tus0GydK8w02fqg5
-	 6wgndKY9bFFGBIyTJI8C0cXOYKMElQXdx48dffaIco7SbP59DiiHk1hmtvovWDyEse8Mp
-	 9uJFg3SUOJv9ay7cDz3LXZA+1JqmoU/NT+dFAog5TLNY4lih3X36gOVRuOu0eFqRt9w==
+	t=1798322983;
+	b=IYI8qlVIcj3taxQi1ZJvSsK+kEZeSAkFEebUBMUzb3Y11HbdgPbK0NuDhuWcIEP/noaP
+	 u7UrLCfVmfl9TaEim2RQUaEumtgqr1uGpT0rpobYX29jszISIIlrGhIbX+jIf5wOtXFq2
+	 Dk9IPaHQj44ne66ClDkVGW8Z2GsTRchmQ3NOUpFhwFQk2V7m6YJAe0tlBHTtt3ke0/Kwn
+	 AUjf2Z3zwCoO1oWAtiazbJZWOVJwqDmzjuliojbDlkDiZfuYMQyIlMczfg9ox9Dnu26Rc
+	 eDHb8uJnAZARdWJtUCQ2vNefpTdrB1B6YAYEssQamSRD0z3sePtmgwGBe1gLgp3A8Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322983;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=u04QWwWHBTUNLYDWmX7eN9hxp8WKSYfEqCrseGvlzik=;
-	b=gfA4laUZI3d94JaV0pLtbyRUkX6idvRL7Wvzch9nQOHIsY6i/EpvslCoI7l+nt/tD+8t
-	 cXIAlkCWs7mGJkXD62KYsPwCT1Dzpd0fDy5xTHpg79CdUjPZCOof5DqL2Yx0CgE6s8CUm
-	 Davyzmh4/3c/IGqrDQ/5QVZdMQNBrVzMjtaNS1khyyxjrkiTrs5ptEg4YPH5mu6C+AcFx
-	 /Z4tkFTeGBgdJjLrgKHcUaG94fnYdmzPgjE/HCO0FaFVF54cU2cyO4/7gWX+PBgMKZBpp
-	 ac53XgzI3AM1pIiPjOaClJtPQWJ92KuQH7r/QycBmnEFbC3Y9a7maS9Jl2rWnz/gOFQ==
+	bh=OIed/Yw9rVNxJW8gjqKLjx11YUR4LGaVfGc1AdTxGo4=;
+	b=G2qjDioaWJpxof+gShL65nua1WSlwHJrgU+WIm2NEakgKNjufUhaZZOI1vY2osHpt+TM
+	 5FAFXLivD3bY4fL56Q8P9OlVDkp5I6qcSINt57lme6sm5ue6vzkXGpTLu/+7Bf+H/koBw
+	 mkmR3NrrOyqOzZkfT9KvAdDEsyH7N+Zd6JMiZGjpCcCRRwYuYrBNH7uXgT/K1GLDlfGUT
+	 4TuXBXLdA8rGqyJFQ/tV/AdK5IFkCOwG8cxD47WL4vTWCliEgI2RKZvuDHwFwghJRG3aO
+	 N0uobwKXEQwey0efT1ea61hrnijSlAH6BzZ/GKIEZhIhtwVq6didQtiUrTy6L801CSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtGn58wd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yqnx26V8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5E9606A331;
-	Sat, 26 Dec 2026 22:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9518E606A32A;
+	Sat, 26 Dec 2026 22:09:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtGn58wd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1E31F000E4;
-	Sat, 26 Dec 2026 22:09:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yqnx26V8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1170D1F000D9;
+	Sat, 26 Dec 2026 22:09:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798322987;
-	bh=u04QWwWHBTUNLYDWmX7eN9hxp8WKSYfEqCrseGvlzik=;
+	s=k20260515; t=1798322983;
+	bh=OIed/Yw9rVNxJW8gjqKLjx11YUR4LGaVfGc1AdTxGo4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=WtGn58wdYtv+S526v/fNqsQHIRVmXLuimQNicte18B88jT9FQPQ9TRhd4GFuIOAk4
-	 NwEsrTnghtNLIt0fddaqACpYMQaf6z+ZJZvpb/1AqvbmJlq53lbofU13uHMKCzIFs8
-	 ZN/3A8MOoOluHPp9kZFnwi4yj4w/CuYoW9DblAn0s8BGzibwTj2iUgm6+t/+BjZvd+
-	 gFLsTAgGn+eS84773ZnOZUBU096Us3jQ/tKXatSUjhKJCphC+xieclqdU+lwickzOL
-	 NmLsIv+P3aKYp6YV+6T9136xg5RW1enysJoTegU4T/UM7A8LC8ow9hpNAZTlc16OB1
-	 lAULEtZkI5AEQ==
+	b=Yqnx26V8M97WZhMzh4oqKmw7p+IMRNyeEc9w1eSbSbi/jgbWKc5BqqRdGW5m7gtfd
+	 r+3SkoXR/dLapWvZcwyPFiEdiLWj9mJV1+jHTHCk4zHZQYFOtKODOJsXO0TVatGLwS
+	 6+zs8NaCxIk8I/K9T8Q9Zscnhikbo2koh3hvK3zpaCapbp5iSSKtTirEo2jqpyM5qC
+	 Z0BE/gZQaBn9pvPlhCmQ8orYDa3m1QsaLIPWfZLkdd6g1Oy2tOA0CjqGmsAejt82TP
+	 +gOqk9lFWAdpCdVS6T4y+ryU4zZhq7+F2CCjgX6JFwfrqetzhApasYzFDHcxQJxu00
+	 P4Jkc2JTA1nRw==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id E803A3EE0848;
-	Sat, 26 Dec 2026 22:09:45 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 282663EE0800;
+	Sat, 26 Dec 2026 22:09:41 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, 
- devicetree@vger.kernel.org
-In-Reply-To: <20261224-seca-sndcard-v1-0-5591d3c2f757@oss.qualcomm.com>
-References: <20261224-seca-sndcard-v1-0-5591d3c2f757@oss.qualcomm.com>
-Subject: Re: [PATCH 0/2] ASoC: qcom: Add Seca sound card support
-Message-Id: <179811715190.962067.7436944065280956998.b4-ty@b4>
-Date: Thu, 24 Dec 2026 12:59:11 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Yan Junzhe <yan_kernel@163.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>, 
+ Jizhou Tong <fqwqf@fqwqf.xyz>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
+References: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
+Subject: Re: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read
+ without a regmap
+Message-Id: <179812626539.962067.7455501718550164356.b4-ty@b4>
+Date: Thu, 24 Dec 2026 15:31:05 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,26 +68,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1553; i=broonie@kernel.org;
- h=from:subject:message-id; bh=6Zm2CFAAA6XENC99JY9yQLNvkm7zHw0YwnG9ur8dlvU=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrDVtNy7ldZk/d4+zzvJA3SNee9LzWhpntTx2dpGTd
- /q8btOHjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExESpnhv2fEo3Bh0U08pte/
- KneyvDRSiIg6L/K6dt1B3dnr/kxXYGFkaJcVWfdg666cWTt5ujgnP3y3SOzT39DLh6XWqqz6JPj
- HlBMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1150; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=QL0ewMRgEW4kdN1rjwWzHss3sXCn1jO2TJk8rp0+Ac0=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrFWZHlhMNVLcZev9pfPP4+Xekw2TdVP6UyVLLbYuj
+ P8QOrezo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABP5fp3hr7iI3sILfKa73TYn
+ PXwb9+jk0cbrRUrrNp66qi+1We4GxxmGv4Ju/6Q3nvtQu+vBDCXJkm6dxjfPZuxIXXuj/9SPe5J
+ ey5kB
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Thu, 24 Dec 2026 12:32:04 +0530, Ravi Hothi wrote:
-> ASoC: qcom: Add Seca sound card support
-> 
-> Seca is a derivative of the Nord board and carries the same audio
-> configuration, so the sound card support closely follows Nord.
-> 
-> This series only adds the device tree binding and the machine driver
-> support. The device tree enablement will be sent separately, once the
-> binding has been reviewed.
-> 
-> [...]
+On Sat, 12 Dec 2026 12:44:59 +0800, Yan Junzhe wrote:
+> ASoC: codecs: wcd-common: skip the IRQ status read without a regmap
 
 Applied to
 
@@ -96,10 +86,8 @@ Applied to
 
 Thanks!
 
-[1/2] ASoC: dt-bindings: qcom,sm8250: Add Seca sound card
-      https://git.kernel.org/broonie/sound/c/26af74491dd0
-[2/2] ASoC: qcom: sc8280xp: Add Seca sound card support
-      https://git.kernel.org/broonie/sound/c/41c3f1ca951c
+[1/1] ASoC: codecs: wcd-common: skip the IRQ status read without a regmap
+      https://git.kernel.org/broonie/sound/c/f5feef456695
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
