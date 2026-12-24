@@ -1,109 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130184;
-	b=hNs3Jp1vpZAnH5bj7JecjIQNJuy3GnO3nfCVijv29B9RtqfmUeHitTiKQLCIJZNTyLBb
-	 OPb6ZYLnwWq6XlWk/B03XWhanOs8c3P7dVmaD0pJuMeaREVAVOJK9D5y/DYwdv/GDPXyC
-	 e6HoZLzF9jXHuZ4bE18nYm5YipbpGv1pIs1TymmIhl9ojNXl3lbV1pT5jsfVKbj7Xo1uq
-	 TfwlmzOnP7JB/jr+A1+Ai5oMP2xdXxe5V66wF5nMUCWxZOFzwXr0FGxhCcW1jF//E+jiW
-	 K74laCvLayNmRSCeaLjgOOiXysvifSGF00xRFAKW1rBkO18i00Pja8nV2U0IRwRS4Qg==
+	t=1798130767;
+	b=YYZaKYayB3hXrika6nk0gk5CecDqEwfw7n754QowOgtA2juPPL0/u2vif25iJYpIBQwE
+	 kUvxBKilHHbr4BLIus3TXyEQ6QRtk8EoQKo5MnheKGvun5xaQ4BHe8w5dqhcDvxlgv9UQ
+	 8CtDj2k2XzsJGeZ44UElrhfenq+JImhnllJRr/VpdN/pdlurDszmkdJ4n5Sl9BDtBRU4j
+	 aZi7kRaKF2yZnewgzOp60iqx6X/DDv0mKur0kcbe2aKKK4giPht3iZSmKtRKrg7AL2mKU
+	 SOEZx4wN2tbx8jZFvih/UT+brR5dISi0flPh1fnShCXYxOut3Y3bGRYnq46YePThj6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798130767;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=33RMEgGJCSI4kpXAbBWifQGtLtOcmrDrSAbkkNu7Fpk=;
-	b=qGf4VUMCb/3TL+r2Ar/DnLPO6N+K9sGmv7NShqew9IoGfqEwDYfp40RKpP10XLV0HneH
-	 4yD95Hh9dqHa3i3A1dNIlabNMpkRf4m6dDR6vqt7JVgiQzu2fn5PO+CJzA6u336Dw5Csa
-	 +I9fORA1BtyhBiu+9hWmDCBRcJYpZPcRe/uF3+ByBujf+TWBBNB0rKcSfJYgz8zZRdNX3
-	 HTaefhUHu3ktWLM1AQ++OAsVENohkSrz35qCrJogh1eh/oTqLS3mrnoZnm1j4sSkj7k16
-	 IjNebKgPyP4lxumtBo3KTZIEO+ZPHafhO3IGokSH+auU39hLyahVdwIXbBu4Ps3wKkw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cKKqcUO16eX8hFM5kD6ZtLGSmCLfdccorxQcMB4mm/o=;
+	b=OperjlCPgC8A/E/j5q+DDgEXrTUoFnHG5a6Z81PRZcRqhnwfB19aKeNyhkcnKihuy9LD
+	 f7fSmpWwWa5VWbdtXpLKt3pjcfmTpo0Goged+v/a4/d0NXyTEfn5lSiEQDrkYPAU4DMSv
+	 54weulgriTZYLsNXYMqR9Kyt2bF8PbTYMAFl+bZa2ecHCkU6PA+F7VbglU1kQOqm+lmBO
+	 IEOsbl1z6yepl1XeuhLXjGold/PgMWYHfCYcHF5gwqEHSWrN7uvvSn0gKrcazuARnAwI1
+	 epJBP48O1rf1RrAkHbSSuiM2gD3nCZhqdIwBLfGm75LZez/3Mwo1PiIOODtmNs+SdlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Loo8++W8;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p3/xRZqU";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E2D606A31A
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 16:36:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E2D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DE4606A321
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 16:46:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17DE4606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Loo8++W8
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1d1abd4ecfdso581944c88.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 08:36:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3/xRZqU
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso18707615e9.3
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 08:46:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798130183; x=1798734983; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=33RMEgGJCSI4kpXAbBWifQGtLtOcmrDrSAbkkNu7Fpk=;
-        b=Loo8++W8HhjZBKVI3QTn8hz+xJn2xvLo7/Z1V28T0FKN/SNrLIJmET2Qt5qNL+wwPG
-         BuIb89Eyk/0+40kv6whn3Ri8LeXiosICEhJVES04XcFQ6wwiIIbgSNgO0DNnQ2NjRmr5
-         lvofetnCj20/P3GsgBksfFGNMgnBAOa+OhrtopHJUbh5CUCC+SyQPQMarAKkpdbN4tpN
-         OiRKUtVJ+coiV9TeI0VXbFyAnj6eyFi0FmXAfx2PW5kbWXA4GkabPjAG6duPxulDcJse
-         pNTOMZ9U++qy9uJN1JZ+yl2JjeQOiDOuFiNPGgUkoFj0DT3rtGi92M4NzEenBLE5SX/h
-         tv5g==
+        d=gmail.com; s=20260707; t=1798130765; x=1798735565; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cKKqcUO16eX8hFM5kD6ZtLGSmCLfdccorxQcMB4mm/o=;
+        b=p3/xRZqUAdDEQMGF89KrokCPtlnxMZitAVjeOtUVcIZBmGcJJqGj/FtUIaHuAudBLS
+         09co19lzArikhnUs4fZRhpxpmbJV5Nglbe/IhklKHNQP8x5EZ+rdV5Y18dvmhfIP7MpA
+         odY/O0teahonTUjCiHGtbDsWptyfAxeLgq0vCHdsxIl6crKC2isLDFBRtTIJoTY1kQXt
+         gYcUKDBkKSAxbOWd9omk5yW+ngsFwIYhyGpdOl2kSfjQCAQyITUeN9ABMOIpR4urlObY
+         GcJAQNlOgAOaLXHlHVOnO97u1Q4DAGiP+i7/UvN0/r9wYP9/B/KFAPEPAj8thaggM7kR
+         HxeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798130183; x=1798734983;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=33RMEgGJCSI4kpXAbBWifQGtLtOcmrDrSAbkkNu7Fpk=;
-        b=WioJGNfg+xx/EpOehWzyxORVK7texSRa1TrjK+7IoiVkZj550PDtAk7tGXXuGlJn2g
-         j79KDrGK5XvXFeuYvemWHAzoMlMZJf0teBSePzGGUn5TD6U0oEXGtR9Rsxi/oXvNuKJP
-         eJ5ZekBv86C/di2xLF36gbzjPHZc1edB1zUCmt8deaOuxwyMrQOpuvNHRwWUwger7hNd
-         tBTI3pOmYnNI2i30tIJqzlMsnyWVpfn+nINiyZU1bCXk5OSxMSFko+DvDWGSx/hhUq5N
-         4pM74NMzsv1YUzPoeUsSqEfvAAXvpj5WFQlTxy9oyywUlqxBOwptV6YAfVqlrfLwPJ0Z
-         vSzg==
-X-Forwarded-Encrypted: i=1; AL+hErFkZa6opeSnehrID+ze7NKFETakVy/uNKEdexLP1KhnKEdvrz3JnK4riyhlm1urplAF/FZhiHPPnYtNUaCT@vger.kernel.org
-X-Gm-Message-State: AB4q+uGru6jmTgSycF6j8qKuIQwgnujUzyGUzLsdeVUz7O0qF67xV7a6
-	DlvAOnOVMR2Gg6xUI4sb7/4AI9oI7fNc4KNWBNJ5R0Seu8p4vje0s4mr
-X-Gm-Gg: AZFdTZf9eMviejvVTOGNTpHSAnC118++6DL4NwGjtr/GWduvkJlo15gbAFe5qKwfsp8
-	0cWLr8EYdXR5W7X4eyf/0oKSDWk/SO6zWAfQv5UdmfON1LwEVhY0Vd4IHG0IEj6EhwdNTE/MS9L
-	lTXj2jiZCtN6EtLgpP+xBxDCYrNDyUNpQjkT4lTSOBVjgjolTeEO5PyaRA6Zbqf/4GSJF+6v0y+
-	twxa6SbWQ8lgI8CmiKQQSegxVHP4gi/5ca+0D+owOFrbhuUT9TOlTdBn9Yw8ytaJ+5DF7F4BjYT
-	F7BjaXIYvnDB4Irge/Rnosmo9I11866rfCafJKO0yNESTOeS8iD0beA6tUhF7cr3o9nzZ3s2Ru1
-	haat7VVZ83gQ3l8jSUAFgR/dNbyI6Aha/dpaFP3a/PIsfqXGMXHzEOdd52BQF+NddzW2pIA0HZq
-	k9krh7PYbN9D7hd51Ko2btXWe0sRS1pcWGZeCSQD/F6SOdjgc67UI0gOXNs1Pr8/pTkwCWzyBrk
-	5R+bM+xR6KUF4o2+UmGecUMQiy9ArxP+d8s8P0bc4FUaw0RzzAdperut95ImXhAiLNAaBg9l6N2
-	63XK1fI7QXcWOE/hk5tCRt+aZ3KvSupW8P5CYJpEmgey2TEy70dX4eX8C3lnU62tbnnhugXEqjz
-	geNe8D78wLghHXAKRgKz/jZep2iaTJTxqmdJA5VDlKd2f3EYv4oEM9H5/wlhHEVoge27qUxFUOn
-	NTuCkI6CeZ7A==
-X-Received: by 2002:a05:701a:cbc5:20b0:1b5:f62f:962c with SMTP id a92af1059eb24-1c9b60cecafmr8187967c88.5.1798130182683;
-        Thu, 24 Dec 2026 08:36:22 -0800 (PST)
-Received: from rahuls-x2elite ([14.139.157.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c153320c87sm53521117c88.0.2026.12.24.08.36.16
+        d=1e100.net; s=20260707; t=1798130765; x=1798735565;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cKKqcUO16eX8hFM5kD6ZtLGSmCLfdccorxQcMB4mm/o=;
+        b=EhbZ+Y95BA1r97a0IAsPEZ9daqJRxAz2CJUl0sfCGPZiiR1HRLBlXMvsFQ/G5hx8VH
+         3OPV2oFqUCQzcEAXvfoijnLqJlKq0M2FUSH9VL931JLwvVNemc1DyQH1kSRGYD6+qSUs
+         K/5GXJONwACA9xZhbexzRTEtd213e55f1kMwOQrxgddbteqjvQYmrFVFWh+EQHnKF1Xj
+         6RItLWhe0QIObK6ofUEvmTO8WkO/9KxjI14qzy1V2rh96qQrQp7BWXS2W0L0yLqnXvsu
+         XFTRZYWni+tB6jHRvw8INTP145ieCqbxJmdWqfLnT3q8Dx76huyZDLD+xzSfT+rqH9cF
+         ABIA==
+X-Forwarded-Encrypted: i=1; AL+hErG4SDdEIbS7I2jkyz3nsduf01RKT74533e3MvM6oipb6Sq+8Z/oWjme22d8DPJ9NV+48EZI2jttBJTPCxJb@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8w2BxZOUE+DdUlErtpD/aEesMEAGFKSAj5W0rYWcrD2tzvjOi
+	bf5j73SFuLR0dnMx5hlSNNwSS3kg8Jo+3MJEyusUuGikYmiSi9G4UBgI
+X-Gm-Gg: AZFdTZfX7ZzdWBS+o+ou7/jTKD+DL1//t6yEasPzxFd5lo6/kgjHoV2lccWbuGLesNd
+	8UW2EdGWR+BAIrV30ocdaV+zQs9C+ir7X4+A5ug9k7YZI8e6gCeSGePbjxq8VA9MfD0quTr/78R
+	qioBIJ5SF/LAvbhkz0oe6hpgHYCSfoXRlxqIqHj0iSCNaVRV5b6g9qlsN6d6U+BapEyALFKbqbW
+	zVL1Aeq9bJXV+MujhvV3o8Ie7MYKt/a/QKI6kZWRtpcMMy/UZoYuN0fdOF1FzpGWAjmHcpxGo+w
+	oVQa8ZzbxHSJKICCzq/JUh6ocBlpPfxxjXBP9sgyfhmH2SO6wHn7M1g0FpzmOHu8acCk7ACE+Q1
+	0fsl8VphUvrMQyaXgdTR4UI/Uu6ShK/IF3FjGo31embIBVOYpYvAYjbOFPm7i+w+CLpp7ZShy+q
+	An6wCdXIDlukR8wMUTJ479RZJkJQOuDJuJQ1X1ulilfGdfpMjxcOPIWhGVk1gN6iGq23iTKVOuY
+	H+5mB5YlycIYD/noJ5nmIVUl0xxcO8tb8aEXE3J5CjNCD4K0yR3XWkAZ2Zl/2GKgau1Vf2Aedqe
+	mSiEFCeBhs+z/ZX3aA5JyhNoxREhEhJsbkoKQB3wrYYKbcKvc4+D5vlmbkFuqtUKwc6E0oC6nPw
+	KiHr898zEt2lgmtBNHHdpqzLVAhPwupaP3iuafP1efGhcyg0NNT8+y0YEvPWv57EN4+LsleHIDz
+	Ouv7dOolAQlYyQgwLs7DeZ/r80QYHKtUk3yg+WV4NJnlLbTjiQM257lI8=
+X-Received: by 2002:a05:600c:1d01:b0:4bd:8156:d080 with SMTP id 5b1f17b1804b1-4bdcf8ba139mr162381285e9.7.1798130765242;
+        Thu, 24 Dec 2026 08:46:05 -0800 (PST)
+Received: from threadripper-fedora-workstation (cpe-109-60-82-196.zg3.cable.xnet.hr. [109.60.82.196])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm268156125e9.1.2026.12.24.08.46.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 08:36:22 -0800 (PST)
-From: Rahul Pon <theflyingrahul@gmail.com>
-To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+        Thu, 24 Dec 2026 08:46:04 -0800 (PST)
+From: Robert Marko <robimarko@gmail.com>
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	ilia.lin@kernel.org,
+	rafael@kernel.org,
+	viresh.kumar@linaro.org,
+	zhongqiu.han@oss.qualcomm.com,
+	ulfh@kernel.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
 	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 2/3] media: iris: add mahua platform data and enable qcom,mahua-iris
-Date: Thu, 24 Dec 2026 22:06:12 +0530
-Message-ID: <20261224163612.294-1-theflyingrahul@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261216-mahua_iris_enable-v5-2-524f89fa4c91@oss.qualcomm.com>
-References: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com> <20261216-mahua_iris_enable-v5-2-524f89fa4c91@oss.qualcomm.com>
+	linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Cc: Robert Marko <robimarko@gmail.com>
+Subject: [PATCH v4 0/7] Add APSS CPRv4 support for IPQ8074
+Date: Thu, 24 Dec 2026 17:44:31 +0100
+Message-ID: <20261224164554.970498-1-robimarko@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,62 +113,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Deepa,
+This series enables CPU frequency scaling on IPQ8074. The four
+Cortex-A53 CPUs share a clock and a single APSS Core Power Reduction
+v4 (CPRv4) power domain. Each CPU OPP requests a voltage corner.
+The SoC ID selects the Acorn or Hawkeye OPPs, with maximum frequencies
+of 1.3824 GHz and 2.208 GHz respectively.
 
-On Wed, Dec 16, 2026 at 11:15:57AM -0800, Deepa Guthyappa Madivalara wrote:
-> +	if (platform_data->num_cores == 1) {
-> +		if (select_core0) {
-> +			inst->core_id = IRIS_VCODEC0;
-> +			return 0;
-> +		}
+The driver derives voltage limits and ring oscillator targets from
+the calibration fuses. In closed-loop mode it uses the oscillator
+measurements to adjust the CPU supply within those limits.
 
-On my HP OmniBook 5 16-bf1xxx (X2E-84-100, Mahua) the video firmware
-refuses this core, so H.264 decode and encode both fail.
+Dmitry Baryshkov's parallel CPR series[1], provides also CPRv3, CPRh as
+well as GPU support, those are not provided by this series.
 
-I tested with qcom-next (tag qcom-next-7.4-20261222), which carries v1
-of this series. The code of this patch is the same in v5. The firmware
-boots and the decoder and encoder register, but every H.264 session
-fails with:
+Tested on a QNAP 301W (IPQ8072A) with linux-next, and in OpenWrt with
+multiple boards using Hawkeye or Acorn SoC models.
 
-  qcom-iris aa00000.video-codec: session error received 0x4000003: fatal error
+Changes in v4
 
-An earlier 7.3-rc4 based kernel, with a local one-core change that sent
-the same core ID, failed with the same error. It had the firmware's
-messages enabled, and they give the reason:
+- Mask interrupts and stop the loop before clearing IRQ status.
+  Clear stale results again before unmasking at the new corner.
+- Limit voltage interpolation to the fuse frequency range and use
+  a 64-bit divisor on 32-bit builds.
+- Track regulator votes separately from thread state. Restore the
+  IRQ mask and loop state if power-off fails.
+- Look up the APCS regmap before adding the device link, keeping
+  the supplier locked across both operations.
+- Return -EOPNOTSUPP when CPR is required but CONFIG_PM is disabled
+  to avoid deferring the CPUFreq probe indefinitely.
+- List clocks before interrupts in the binding example and DTS.
 
-  vDec_SetProperty_c2(2421): Configured core 1 is not supported, Monitor=88000800.
-  vDec_Start(2951): Configured core 0 is not supported, Monitor=88000800.
+Changes in v3
 
-The firmware is the one HP ships for this laptop, qcvss8480.mbn:
+- Use a zero-cell specifier for the single APSS power domain.
+- Order CPR and CPUFreq removal using device links. Keep the CPUFreq
+  domain attachment separate and retain Viresh Kumar's Acked-by.
+- Restore supply and mux state on failed transitions and track
+  closed-loop voltage changes only after successful regulator votes.
+- Validate fuse data and register fields, widen timer and quotient
+  calculations and report the loop state in debugfs.
+- Distinguish QFPROM cells sharing a byte and correct the size of
+  the third oscillator selector.
 
-  QC_IMAGE_VERSION_STRING=video-firmware.3.6-aeb98f00ce9fd019d4902f480bfe2f73a56f7c4d
-  BUILD_TIME: Jan  5 2026 14:07:39
+Changes in v2
 
-"Monitor" appears to be WRAPPER_EFUSE_MONITOR. My reading is that the
-firmware takes bits 28:27 as a mask of disabled cores, and bit 27 is set
-here. That fits what I see: HFI_PROP_CORE_ID 1 is refused, while 2 is
-accepted but never returns a frame, as vcodec1 does not power up on this
-chip.
+- Include IPQ8074 support in the initial driver patch.
+- Move the fuse corner mapping into the driver and use a standard
+  OPP table for CPR performance levels.
+- Apply fuse revision adjustments, interpolate corner voltages and
+  honor the CPR mode selected by firmware.
+- Handle dropped performance votes and release resources on detach
+  and probe failure. Register the shared IRQ after controller setup.
+- Include the PMP8074 PMIC on HK10 before referencing its S3 supply.
 
-vcodec0 itself works. Windows decodes H.264 on this laptop with the same
-firmware build. In a trace of its driver, it powers only mvs0 and sends
-core ID 1, and the firmware accepts it. The Windows driver uses the DX
-variant of the HFI properties, so the check seems to be only in the path
-that Linux uses.
+Previous versions
 
-Could you help with these questions?
+v3 https://lore.kernel.org/r/20261223203117.1652562-1-robimarko@gmail.com
+v2 https://lore.kernel.org/r/20261222191825.1086039-1-robimarko@gmail.com
+v1 https://lore.kernel.org/r/20261201213534.343361-1-robimarko@gmail.com
 
-1. Is bit 27 expected to be set on Mahua, and does it mean that vcodec0
-   is disabled?
-2. Which value does WRAPPER_EFUSE_MONITOR have on the board you tested,
-   and which firmware build did you use? I have not tried
-   vpu36_p4_s7.mbn, as I expect this laptop to accept only firmware
-   signed for HP.
-3. If the firmware check is wrong for Mahua, can it be fixed, and can the
-   fix reach HP's signed image? Or is there something the driver should
-   do differently?
+[1] https://lore.kernel.org/r/20261219-cpr3-gfx-v16-0-34de6f321794@oss.qualcomm.com
 
-I can test patches or collect more logs on this laptop.
+Sashiko flagged issues in v2 and v3. I used Codex to help review and
+implement the fixes, test failure paths with mocks and prepare the
+patches.
 
-Thanks,
-Rahul
+Signed-off-by: Robert Marko <robimarko@gmail.com>
+
+AngeloGioacchino Del Regno (1):
+  pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
+
+Robert Marko (6):
+  dt-bindings: power: document Qualcomm CPRv4
+  cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
+  cpufreq: qcom: detach IPQ CPUs before CPRv4 removal
+  arm64: dts: qcom: ipq8074: describe APSS CPRv4 fuses
+  arm64: dts: qcom: ipq8074-hk10: include PMP8074 PMIC
+  arm64: dts: qcom: ipq8074: add APSS CPRv4 and OPPs
+
+ .../bindings/power/avs/qcom,cpr4.yaml         |  148 +
+ arch/arm64/boot/dts/qcom/ipq8074-hk10.dtsi    |    1 +
+ arch/arm64/boot/dts/qcom/ipq8074.dtsi         |  222 ++
+ drivers/cpufreq/qcom-cpufreq-nvmem.c          |   52 +
+ drivers/pmdomain/qcom/Kconfig                 |   20 +
+ drivers/pmdomain/qcom/Makefile                |    1 +
+ drivers/pmdomain/qcom/cpr4.c                  | 2392 +++++++++++++++++
+ 7 files changed, 2836 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
+ create mode 100644 drivers/pmdomain/qcom/cpr4.c
+
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.56.1
+
