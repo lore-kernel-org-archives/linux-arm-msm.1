@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798156059;
-	b=3f0Lba6OX8mU4qLE7BNafMp4lbACD6sHaZriEqkD41sO28bG+yvqWgYl2FpnokWZnjyM
-	 s7DFWE/hAJHcs7XViTUs6ShEjlVy8kDVn0EUqQMp6SkfGCEx9wxRBkwd7tg7eJOsHluT1
-	 gQ0MdS4nV0cRpQl0ULWKQU4pXwjG+aaCkPYKYVHsksmHk/++P42HUodeTxt4L3wh6gCqD
-	 k7HjA6lDOqvbjqoLank10BvFoUWz9RCczo3idqVoVjxCJsyam99pNLqQY1Jbjzgn1Prp6
-	 BPQnG4iQAjDGrRoWsXARg3aq1o5Vi59MWwIdc+MIBk8/LwBtoWlFVy3gacQv7TE61qQ==
+	b=kj59yVjdOFSlILJXLYUbDb8HgdeI7bEYMe6/oDtADPNZ9qBMDKk2qVh/5bM2mRDk3tn4
+	 qifOP2od1B/kHiF10TDljRpkeZh7VDKBZiLDXu11uUOTxHBMd6B7cHX6ah4g9itt88VxD
+	 0e5PHXSG3p0UfO73Jaaj7L/GHQedaUqi11x6y1+Teh+ihvRchagcr/5Ow97ie8Df9I0im
+	 2n9DndAvOXEB/i4JK0nNKJTAQmMBrybKfLoWnK5goXKoUEj+pYo+fxTWpzPCH0l+qwgM8
+	 FuVi27Rx9O4FDFoU5TdAaOy+BD0f9QDOcZ8tusTrb6khQ3HxUluT0bP+CmuGB0Fw4sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798156059;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iW7qi6CrDRKzaKzxEb+T8CHWWAyDxDuPt4kKaxSW+4A=;
-	b=uGwUG6Huj1Kt6dIQ0Jzt94x8Y9JueJ4c4zsTSetrfeyn/lRXOJGRSeL4ndAWnQHQJjkS
-	 0vtHnn4PB/qYmXn0qsiuuJFU8p9ZZ+0tBn34j+gFeW7PnVh0rRH5cRcQhLKClEKWm14Zu
-	 1foKNKk6gVBL+amv0NfQ+fzRJCola4OrVxl8MENIHK0ZIXRLFHYwYzg+5N/cunhjaAuyo
-	 +dcJPS/34BLTwh+GtSEo5v5XR/1oKk9RHi6GYZgkcESEirMGCb+RkCPi/K8BgUuFF4Tmr
-	 ZdpbgAE3ry3jS0aIkwZYwRBYafd6xZdvfWOGeRNfXR33PrhCQeX39I0arTxVR3SyUHA==
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=+klLZMI3XZ4jvX1rZJErzunb1jVTQXJEblafBN2nlMY=;
+	b=RxA/bBWaadus1J1g7eec6oPE8sP+BmYvb1PJCo3PpgQEEjlkATDyKoMpfc1xjm1LFOzA
+	 LMcYGiyxzwfDF0FoVPtGvcmE+NNzAYx9s7r0f5OSGP2mm8VafN8wLjvZi4HvuDaYBEnDS
+	 EJA+OWx7aM25GrA9J9RzRTgqS0tF9n3L14PcFmg/Lsy7D3K0/Ql3MXsNiHMY6VlO3DrX0
+	 Vc4NRY3Y4d3B9+tIqWjI3WNaUvX6UZGnmjnpFWz9OfYlneqThLIR99ktBFnpfwc/D3wBw
+	 TZj277ABFJ1WQlrmEYanrBc3hY80u2WCiEHlB70qGtiBVtOvC5vrn/pIsjS/EiAJbCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qCL9Su4z;
-	arc=none smtp.remote-ip=209.85.219.50
-Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Azi4GYkj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5DD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5A5606A321
 	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 23:47:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5DD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qCL9Su4z
-Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9264bb8f4d1so21172526d6.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 15:47:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798156057; x=1798760857; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iW7qi6CrDRKzaKzxEb+T8CHWWAyDxDuPt4kKaxSW+4A=;
-        b=qCL9Su4zblrm7V1jrTIz0cvx1fZBx2xxN/8nvJcaWeXxLn946bNLft2IIjTjMAPKkY
-         o+p77OEnRBPn2UuUeOd6BaP3EMZjA4xstsHHlotox4wCDBq8OWaXA8WNagNvJlyiTe5n
-         NtL8wKkbS7v0et3yT+uAPG025ICehU1HT6TNpQGhvMfFZWMMpnYrmhruvmRD9rAspxct
-         qUsraIIsqBgReQX9SvFEa3z9ef8YDw9p8x5FO0a8P2Nle6K8rg8w8L5fDkgBX7YPmU3o
-         jvVyFhQGWpkbRJa7x7kgDRgnMkAo4ds2iBGyrWiiPuCdevwp4j2oRX+RIB/0iJtZXbMe
-         P4Zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798156057; x=1798760857;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iW7qi6CrDRKzaKzxEb+T8CHWWAyDxDuPt4kKaxSW+4A=;
-        b=pyUNuCDxFFYczGRWVU43un76C3H/B/Dl8fh8BbR8zHg3EKH5gdifRvWienXRRI98Ok
-         8bDNPG/SdsXsxFb7b/GluH86sbO5Ak1N1Sy2SwJYPNDrQQbXnmZXdgIJeucx8rQ51bXQ
-         r0EOPOUXGWBNy4nABSUSAEcEN+FK5Bi+jQDhfv9N8KJkvA62ggVRcuKmIfuF4Ig4RogG
-         a8/AR3b4d4l14rCTrqXKjA4/DM4j+UHQRgICj+Gt7Fo29FTPAuJMH4vdVJW7eXPwgr30
-         7TInz3c4HFvekg0/yAHqyb6DZNjVWfDFn/3jCQOr9Wpr+I6mevfU8VVrTBZfpbHY+bQb
-         QoHA==
-X-Forwarded-Encrypted: i=1; AL+hErFYZrJmPed1rAoAX+89xrENz+VgU1ymuoLtX2yQgUp1EynsV6skMIZ3pDGuQj2CTARkj6TTa9dXLNmQJeTd@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtHXsoiBMIvzzS8h7ApqrX3tEr3GrNjeofADATUcF1Tt/nHDmD
-	V83KrAKBl2ymRpPgA8Jcn/+yQX9TnQLzRUv0aZiKZHxRs8g/9h9xlr6Wjw1otTN0um8=
-X-Gm-Gg: AZFdTZegqZrKPY7221kLphnn2OsdUMX4kYIMj5SSM6538A1XwC6hQMI7TYMS/shpZIA
-	+LK1lQCf2Yj6AeAyhzHepqxiA0xVCb4Wpy8VFjfbvhaQDkWZx5OW4r/sg4KGyS+9547nkYa2Q+c
-	ost4xKltdEwMv8YOJ5Xb8SYCogx/c8/k5glA2wYMT/FthwEEu9wK0SKXlPOlnJzp/SZZNhu1HGz
-	vDXYuiSVs0ekmbHmKVI4Lf4UmIUN7RNqVUpIPc4ppg6OAtAFJMO1S6Bj3eI2JnVWwnNYbdrjOkn
-	Kpa77X2MK1dFlMnm3854tnKhPavoRpvnzmf6D6qchJysq8Bus3j6X1YNkex7NUsFnPnHV1ymLaB
-	LqnKPTEiupirpBjlMLilOcGxw393hyihj2zBH6J6F/ecDRwH6oiV8kxTGPeDYv1ElywOvGA7938
-	YccAvQqnBqf4QEV0lIn4O/pIj8Xpi059qtXxTwp0yfQaY9UjseC/pyAw/yd8a/UKZbZTvXxJHMC
-	ge46fsgRiSDqgz699/k6dXKyBZFUSs+Gdf7HCKheCMZpqfoSDWsJEpTgIJwLu707lBdUgeGmuHj
-	D6T6k32lh1z1Bzdz/UGcPm3tcv+lSJX6KCyRaQxTQrVM+eEj
-X-Received: by 2002:a05:6214:dce:b0:923:c549:788c with SMTP id 6a1803df08f44-9249fdada53mr184377426d6.37.1798156057427;
-        Thu, 24 Dec 2026 15:47:37 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249eee1920sm86210086d6.1.2026.12.24.15.47.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 15:47:37 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] soc: qcom: pmic_glink_altmode: synchronize port state between notify and worker
-Date: Thu, 24 Dec 2026 18:47:20 -0500
-Message-ID: <20261224234720.26254-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Azi4GYkj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F2B1F000DC;
+	Thu, 24 Dec 2026 23:47:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798156058;
+	bh=+klLZMI3XZ4jvX1rZJErzunb1jVTQXJEblafBN2nlMY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Azi4GYkjAbamv9SUA04K5X9nAxFV3YwA/4zm/L2QoAWWW7TsP9Qz9ujvIfd7k8TYu
+	 f2dJH8hxrDFiaynq02U16oUWIWn+yCS++KhGkHt42AzSjXP+AOvimq+AYqkyckMlnz
+	 I31RYAXirrBQp67BHo8eOkgkvMqtfTRdnVA614bxv3d0f7Wvxgo8EZDur1FxmDP3h9
+	 Yn9fhErHnMCo1tDF377dYWAc/Mv+Z7rNIae4gI3vPqJnOPNiN8CWNvDOEi/YlbzHSB
+	 h0GibTvLSRbaatXYgRPMytXU7DJn+9No4DqnXl2l5EOKvpr1MYRwp2HQhYRmQmymTe
+	 /g0x9hBLK+qjA==
+Message-ID: <sashiko-outbox-287760@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 4/6] iommu/msm: tie the page table lifetime to the
+ domain
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261225-fix-qcom-smmu-v3-4-66f5809aaf3d@oss.qualcomm.com>
+References: <20261225-fix-qcom-smmu-v3-0-66f5809aaf3d@oss.qualcomm.com>
+ <20261225-fix-qcom-smmu-v3-4-66f5809aaf3d@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -97,240 +61,167 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 23:47:38 +0000
 
-pmic_glink_altmode_sc8180xp_notify() and
-pmic_glink_altmode_sc8280xp_notify() update the per-port notification
-fields (orientation, svid, mux_ctrl, mode, hpd_state, hpd_irq, tbt_data)
-from the GLink RX callback without locking, while
-pmic_glink_altmode_worker() concurrently reads those fields across
-typec_switch_set(), mux/retimer updates, and HPD notifications.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] iommu/msm: msm_iommu_domain_free() triggers list corruption in
+  __flush_iotlb()
+- [High] iommu/msm: multi-device attach double-adds dom_node forming a
+  list self-loop
+- [High] iommu/msm: direct domain switch leaves context bank 0 on freed
+  page tables
+- [Medium] iommu/msm: unlocked priv->iop check in msm_iommu_attach_dev()
+  races on init
+- [Medium] iommu/msm: partial multi-IOMMU attach failure leaves active
+  TTBR0 on free
+- [Medium] iommu/msm: __flush_iotlb() and __flush_iotlb_range() lack
+  msm_iommu_lock
+--
 
-During rapid back-to-back Type-C attach, disconnect, or HPD events, the
-worker can observe a torn combination of fields from two different
-notifications.
+commit 8e703b344b37e452a3b0ba86a34a06a949a67d10
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Protect the per-port notification fields with a per-port spinlock and
-snapshot them into local variables at the start of
-pmic_glink_altmode_worker().
+iommu/msm: tie the page table lifetime to the domain
 
-Fixes: 080b4e24852b ("soc: qcom: pmic_glink: Introduce altmode support")
-Assisted-by: LLM
-Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
----
+This commit moves page table teardown from msm_iommu_identity_attach() to
+msm_iommu_domain_free() and guards msm_iommu_domain_config() in
+msm_iommu_attach_dev() so page tables are allocated only on the first
+attach.
 
-Notes:
-    Tested on v7.4-rc5 on Dell XPS 13 9345 (X1E80100) across repeated Type-C DisplayPort Alt Mode hot-unplug/replug and orientation-flip cycles; build-tested on qcom/for-next.
+> diff --git a/drivers/iommu/msm_iommu.c b/drivers/iommu/msm_iommu.c
+> index ece7b2d4913e5..31eae65abdbf0 100644
+> --- a/drivers/iommu/msm_iommu.c
+> +++ b/drivers/iommu/msm_iommu.c
+> @@ -327,11 +327,12 @@ static struct iommu_domain *msm_iommu_domain_alloc_=
+paging(struct device *dev)
+> =20
+>  static void msm_iommu_domain_free(struct iommu_domain *domain)
+>  {
+> -	struct msm_priv *priv;
+> +	struct msm_priv *priv =3D to_msm_priv(domain);
+>  	unsigned long flags;
+> =20
+> +	free_io_pgtable_ops(priv->iop);
+> +
+>  	spin_lock_irqsave(&msm_iommu_lock, flags);
+> -	priv =3D to_msm_priv(domain);
+>  	kfree(priv);
+>  	spin_unlock_irqrestore(&msm_iommu_lock, flags);
+>  }
 
- drivers/soc/qcom/pmic_glink_altmode.c | 108 ++++++++++++++++----------
- 1 file changed, 67 insertions(+), 41 deletions(-)
+[Severity: High]
+Can free_io_pgtable_ops() walk a corrupted priv->list_attached here and
+crash in __flush_iotlb()?
 
-diff --git a/drivers/soc/qcom/pmic_glink_altmode.c b/drivers/soc/qcom/pmic_glink_altmode.c
-index 1fc96d878ad6..d4f5edc0d809 100644
---- a/drivers/soc/qcom/pmic_glink_altmode.c
-+++ b/drivers/soc/qcom/pmic_glink_altmode.c
-@@ -11,6 +11,7 @@
- #include <linux/of_device.h>
- #include <linux/mutex.h>
- #include <linux/property.h>
-+#include <linux/spinlock.h>
- #include <linux/soc/qcom/pdr.h>
- #include <drm/bridge/aux-bridge.h>
- 
-@@ -116,6 +117,8 @@ struct pmic_glink_altmode_port {
- 	struct typec_altmode tbt_alt;
- 
- 	struct work_struct work;
-+	/* Protects notification fields shared between notify and worker */
-+	spinlock_t lock;
- 
- 	struct auxiliary_device *bridge;
- 
-@@ -213,9 +216,10 @@ static void pmic_glink_altmode_enable_dp(struct pmic_glink_altmode *altmode,
- }
- 
- static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
--					  struct pmic_glink_altmode_port *port)
-+					  struct pmic_glink_altmode_port *port,
-+					  const struct usbc_sc8280x_tbt_data *tbt,
-+					  u8 mode)
- {
--	struct usbc_sc8280x_tbt_data *tbt = &port->tbt_data;
- 	struct typec_thunderbolt_data tbt_data = {};
- 	u32 cable_speed;
- 	int ret;
-@@ -255,7 +259,7 @@ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
- 
- 	port->state.alt = &port->tbt_alt;
- 	port->state.data = &tbt_data;
--	port->state.mode = TYPEC_MODAL_STATE(port->mode);
-+	port->state.mode = TYPEC_MODAL_STATE(mode);
- 
- 	ret = typec_mux_set(port->typec_mux, &port->state);
- 	if (ret)
-@@ -263,7 +267,7 @@ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
- 
- 	port->retimer_state.alt = &port->tbt_alt;
- 	port->retimer_state.data = &tbt_data;
--	port->retimer_state.mode = TYPEC_MODAL_STATE(port->mode);
-+	port->retimer_state.mode = TYPEC_MODAL_STATE(mode);
- 
- 	ret = typec_retimer_set(port->typec_retimer, &port->retimer_state);
- 	if (ret)
-@@ -271,9 +275,9 @@ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
- }
- 
- static void pmic_glink_altmode_enable_usb4(struct pmic_glink_altmode *altmode,
--					   struct pmic_glink_altmode_port *port)
-+					   struct pmic_glink_altmode_port *port,
-+					   const struct usbc_sc8280x_tbt_data *tbt)
- {
--	struct usbc_sc8280x_tbt_data *tbt = &port->tbt_data;
- 	struct enter_usb_data data = {};
- 	int ret;
- 
-@@ -356,43 +360,60 @@ static void pmic_glink_altmode_worker(struct work_struct *work)
- {
- 	struct pmic_glink_altmode_port *alt_port = work_to_altmode_port(work);
- 	struct pmic_glink_altmode *altmode = alt_port->altmode;
-+	struct usbc_sc8280x_tbt_data tbt_data;
- 	enum drm_connector_status conn_status;
-+	enum typec_orientation orientation;
-+	u16 svid;
-+	u8 mux_ctrl;
-+	u8 mode;
-+	u8 hpd_state;
-+	u8 hpd_irq;
- 
--	typec_switch_set(alt_port->typec_switch, alt_port->orientation);
-+	scoped_guard(spinlock_irqsave, &alt_port->lock) {
-+		orientation = alt_port->orientation;
-+		svid = alt_port->svid;
-+		mux_ctrl = alt_port->mux_ctrl;
-+		mode = alt_port->mode;
-+		hpd_state = alt_port->hpd_state;
-+		hpd_irq = alt_port->hpd_irq;
-+		tbt_data = alt_port->tbt_data;
-+	}
-+
-+	typec_switch_set(alt_port->typec_switch, orientation);
- 
- 	/*
- 	 * MUX_CTRL_STATE_DP4LN/USB3_DP may only be set if SVID=DP, but we need
- 	 * to special-case the SVID=DP && mux_ctrl=NO_CONN case to deliver a
- 	 * HPD notification
- 	 */
--	if (alt_port->svid == USB_TYPEC_DP_SID) {
--		if (alt_port->mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
-+	if (svid == USB_TYPEC_DP_SID) {
-+		if (mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
- 			pmic_glink_altmode_safe(altmode, alt_port);
- 		} else {
--			pmic_glink_altmode_enable_dp(altmode, alt_port,
--						     alt_port->mode,
--						     alt_port->hpd_state,
--						     alt_port->hpd_irq);
-+			pmic_glink_altmode_enable_dp(altmode, alt_port, mode,
-+						     hpd_state, hpd_irq);
- 		}
- 
--		if (alt_port->hpd_state)
-+		if (hpd_state)
- 			conn_status = connector_status_connected;
- 		else
- 			conn_status = connector_status_disconnected;
- 
- 		drm_aux_hpd_bridge_notify(&alt_port->bridge->dev, conn_status);
--	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
--		if (alt_port->svid == USB_TYPEC_TBT_SID)
--			pmic_glink_altmode_enable_tbt(altmode, alt_port);
-+	} else if (mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
-+		if (svid == USB_TYPEC_TBT_SID)
-+			pmic_glink_altmode_enable_tbt(altmode, alt_port,
-+						      &tbt_data, mode);
- 		else
--			pmic_glink_altmode_enable_usb4(altmode, alt_port);
--	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_USB3_ONLY) {
-+			pmic_glink_altmode_enable_usb4(altmode, alt_port,
-+						       &tbt_data);
-+	} else if (mux_ctrl == MUX_CTRL_STATE_USB3_ONLY) {
- 		pmic_glink_altmode_enable_usb(altmode, alt_port);
--	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
-+	} else if (mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
- 		pmic_glink_altmode_safe(altmode, alt_port);
- 	} else {
- 		dev_err(altmode->dev, "Got unknown mux_ctrl: %u on port %u, forcing safe mode\n",
--			alt_port->mux_ctrl, alt_port->index);
-+			mux_ctrl, alt_port->index);
- 		pmic_glink_altmode_safe(altmode, alt_port);
- 	}
- 
-@@ -452,11 +473,13 @@ static void pmic_glink_altmode_sc8180xp_notify(struct pmic_glink_altmode *altmod
- 	}
- 
- 	alt_port = &altmode->ports[port];
--	alt_port->orientation = pmic_glink_altmode_orientation(orientation);
--	alt_port->svid = svid;
--	alt_port->mode = mode;
--	alt_port->hpd_state = hpd_state;
--	alt_port->hpd_irq = hpd_irq;
-+	scoped_guard(spinlock_irqsave, &alt_port->lock) {
-+		alt_port->orientation = pmic_glink_altmode_orientation(orientation);
-+		alt_port->svid = svid;
-+		alt_port->mode = mode;
-+		alt_port->hpd_state = hpd_state;
-+		alt_port->hpd_irq = hpd_irq;
-+	}
- 	queue_work(system_freezable_wq, &alt_port->work);
- }
- 
-@@ -491,21 +514,23 @@ static void pmic_glink_altmode_sc8280xp_notify(struct pmic_glink_altmode *altmod
- 	}
- 
- 	alt_port = &altmode->ports[port];
--	alt_port->orientation = pmic_glink_altmode_orientation(orientation);
--	alt_port->svid = svid;
--	alt_port->mux_ctrl = notify->mux_ctrl;
--
--	if (svid == USB_TYPEC_DP_SID) {
--		dp = &notify->extended_data.dp;
--
--		alt_port->mode = dp->pin_assignment - DPAM_HPD_A;
--		alt_port->hpd_state = dp->hpd_state;
--		alt_port->hpd_irq = dp->hpd_irq;
--	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
--		/* Valid for both USB4 and TBT3 */
--		tbt = &notify->extended_data.tbt;
--
--		alt_port->tbt_data = *tbt;
-+	scoped_guard(spinlock_irqsave, &alt_port->lock) {
-+		alt_port->orientation = pmic_glink_altmode_orientation(orientation);
-+		alt_port->svid = svid;
-+		alt_port->mux_ctrl = notify->mux_ctrl;
-+
-+		if (svid == USB_TYPEC_DP_SID) {
-+			dp = &notify->extended_data.dp;
-+
-+			alt_port->mode = dp->pin_assignment - DPAM_HPD_A;
-+			alt_port->hpd_state = dp->hpd_state;
-+			alt_port->hpd_irq = dp->hpd_irq;
-+		} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
-+			/* Valid for both USB4 and TBT3 */
-+			tbt = &notify->extended_data.tbt;
-+
-+			alt_port->tbt_data = *tbt;
-+		}
- 	}
- 
- 	queue_work(system_freezable_wq, &alt_port->work);
-@@ -646,6 +671,7 @@ static int pmic_glink_altmode_probe(struct auxiliary_device *adev,
- 		alt_port->altmode = altmode;
- 		alt_port->index = port;
- 		INIT_WORK(&alt_port->work, pmic_glink_altmode_worker);
-+		spin_lock_init(&alt_port->lock);
- 
- 		alt_port->bridge = devm_drm_dp_hpd_bridge_alloc(dev, to_of_node(fwnode));
- 		if (IS_ERR(alt_port->bridge)) {
--- 
-2.56.1
+msm_iommu_identity_attach() never unlinks iommu->dom_node on detach.  Once
+a device attaches to another domain on the same IOMMU, list_add() moves
+iommu->dom_node onto the new domain while the old domain's list_attached
+still points to it.
 
+free_io_pgtable_ops() calls io_pgtable_tlb_flush_all() -> __flush_iotlb(),
+which follows iommu->dom_node.next onto the other domain's list head and
+passes an out-of-bounds msm_iommu_dev pointer to __enable_clocks().
+kfree(priv) also leaves iommu->dom_node pointing at freed memory.
+
+[Severity: High]
+Does freeing the page tables here cause a hardware page-table walker
+use-after-free after a direct domain switch?
+
+msm_iommu_attach_dev() ignores its old domain parameter and checks
+if (master->num) to detect an existing attachment.  Because context bank 0
+is falsy, moving a device directly to another paging domain allocates a
+new context bank without freeing or resetting context bank 0.
+
+When the old domain is then freed, free_io_pgtable_ops() releases its page
+tables while hardware context bank 0 still has translation enabled and
+TTBR0 pointing to them, and context bank 0 is leaked.  If master->num is
+non-zero, the direct switch fails with -EEXIST instead.
+
+[Severity: Medium]
+Can __flush_iotlb() race with concurrent attach or master registration
+when called from msm_iommu_domain_free()?
+
+CPU0                              CPU1
+msm_iommu_domain_free()
+  free_io_pgtable_ops()
+    __flush_iotlb()               msm_iommu_attach_dev()
+                                    spin_lock_irqsave(&msm_iommu_lock)
+      walk priv->list_attached      list_add(&iommu->dom_node, ...)
+      walk iommu->ctx_list            <-- data race on lists/master->num
+
+Moving free_io_pgtable_ops() here runs __flush_iotlb() outside both
+group->mutex and msm_iommu_lock, while writers to priv->list_attached,
+iommu->ctx_list, and master->num hold msm_iommu_lock.  __flush_iotlb_range()
+has the same missing lock during map/unmap TLB flushes.
+
+Acquiring msm_iommu_lock inside __flush_iotlb() and __flush_iotlb_range()
+would serialize these traversals with attach, detach, and of_xlate.
+
+[ ... ]
+
+> @@ -413,9 +414,11 @@ static int msm_iommu_attach_dev(struct iommu_domain =
+*domain, struct device *dev,
+>  	if (!iommu)
+>  		return -ENODEV;
+> =20
+> -	ret =3D msm_iommu_domain_config(priv, iommu);
+> -	if (ret)
+> -		return ret;
+> +	if (!priv->iop) {
+> +		ret =3D msm_iommu_domain_config(priv, iommu);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: High]
+Will attaching a second device on the same IOMMU to this domain corrupt
+priv->list_attached into a self-loop?
+
+struct msm_iommu_dev embeds a single dom_node.  Once the first device
+attaches, iommu->dom_node is already at priv->list_attached.next, so the
+second attach falling through to list_add(&iommu->dom_node,
+&priv->list_attached) points iommu->dom_node.next at itself.
+
+Any subsequent walk of priv->list_attached in __flush_iotlb(),
+__flush_iotlb_range(), or msm_iommu_identity_attach() then loops forever
+with IRQs disabled.
+
+[Severity: Medium]
+Is this unlocked priv->iop check safe against concurrent attaches of two
+devices in different IOMMU groups to the same domain?
+
+Because generic_device_group puts each device in its own group,
+iommu_attach_group() only holds per-group group->mutex.  Two concurrent
+attaches can both see !priv->iop and sleep inside alloc_io_pgtable_ops(),
+overwriting priv->iop and re-initializing priv->pgtlock while in use.
+
+That leaks the first page table and its l2_tables slab cache and leaves
+the first device's TTBR0 on the leaked PGD.  Without barriers, a reader
+seeing a non-NULL priv->iop can also observe stale priv->cfg fields on
+ARM.
+
+Allocating priv->iop and initializing priv->pgtlock in
+msm_iommu_domain_alloc_paging(), or serializing lazy init with a
+per-domain mutex, would avoid this race.
+
+> =20
+>  	spin_lock_irqsave(&msm_iommu_lock, flags);
+>  	list_for_each_entry(iommu, &qcom_iommu_devices, dev_node) {
+
+[Severity: Medium]
+If this loop fails on a second IOMMU for a multi-IOMMU device, does
+msm_iommu_domain_free() free page tables still active in hardware?
+
+Devices such as apq8064 mdp4 span multiple msm_iommu_dev instances.  When
+the first iteration programs TTBR0 and enables translation and a later
+iteration jumps to fail:, the earlier IOMMU's context bank is never reset
+or freed and its dom_node stays linked.
+
+Callers such as msm_iommu_new() immediately call iommu_domain_free() on
+attach failure, so free_io_pgtable_ops() now releases the page tables while
+the first IOMMU's context bank still points to them.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-fix-qcom-s=
+mmu-v3-0-66f5809aaf3d@oss.qualcomm.com?part=3D4
