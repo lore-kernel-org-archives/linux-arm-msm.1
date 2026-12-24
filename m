@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798155932;
-	b=HAFG2OL2OZq9TNKxD/K61SlERVfv6h9TUeJtscj8ErmA23VvxSatJZnZpv/2SHcE3Mby
-	 LrnRdqVwvrI5Ij/IaQb5wQucmlF+mC4aYcui/txcfslcMVmZ/amedgYqy7Vbxf90XL96C
-	 3HwLW7Hsljb+xlb6HIbAzlxX6SoMJDrk87FBclWfnMdd8QP19WOsrUnLi8dfqEseOwqYM
-	 hmrNwxSafUxN0pGLxgva+QpQIJrtFodveZY+/XW85LDj/THtC3woBva6XBLPrKffJuGjq
-	 yzRzRgyIEj4pZJMe7gdgpszyQBiW5xxegCK0iXQfUXFRgWNlGzFQe8DgtsrneyCL/3A==
+	t=1798155953;
+	b=AIOYe1K9lxFUvimbIOgG8MXLhdzTfBPmAu+RX43TrlrWxXPpXnBLOtMr2gxgfBObHgrc
+	 PYD0liqXcpRR2aByK+iMsBkP38AIcLEcLeCoV8A1aWYMd8wBYuJbDfEDruWeHgRJWEA6H
+	 Y9B44suiX2XSVGdgosPZUeZXVHg3Mp0L7qCbdaKp4AuzxiOayDeWf83hU4PnKIcXrlA+0
+	 wlhovuLqilKN1YAZBLzQ9lJbmEmeQEL2ceWjrm0wvCq/aqo3wqE4kXPsaS3pw5ME2U/lw
+	 2BeAN20SwwNwdX3T5w7iImQV8ZS9U0mSJM7m/SUK6ssTl5vt9LzL+AWrCNBD4N+BnmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798155932;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=0lYHS873t7nYnRinUxi643505VLhUPJxFe0a2/VbL6I=;
-	b=JMhEn9jCPRI1AXElnhtCOcyY2lSDHBSBPpP9EachhbAr1yQSTJmGgffIoupmg2G0hduz
-	 Ug2J7xMtIfI5zMzXOtL+wY7pIN1rNdffjyziMArdHW3MwH+rwAJaWfjI79rgzG/6zCaSq
-	 Bohq7HASL2P/xQxbMx61006qVQPqgnOaMYainjLK9kp/xcyggdoYjLkATjTqBMH50sUb+
-	 pvWZYdvywKLCzHf/lCxe646GN69CJWlZ89w2LVsnzLcmtAxiYQgRIjO0+AOLuU9SguaO7
-	 xIGyFGZHJR10jDYpndWO3bum1Psrwua4z6I7fjHyHzARUpHdtJB3uGeH/0vzyKsXBxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798155953;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=oL7w/rrF4IgQfIq5gEbfSH+bhRLZkIj7thXSTT4UmiQ=;
+	b=4tlRTk+//5qqjx/zl5ToRDc8sEnCwcC1ZMkSsJyeNqCDjz9MulqKXega4BY62avYPXtI
+	 Tbe5x8/e0//MbVkXbhgzhPZssu0qhbUPwBhTZE4/NwgxkKV2MrzCFCcNlk1l78TjbviH6
+	 QUtedKEm6HRZDbRITmj5NgMx/EU0FktyIYdjSVH4podh3nMg1HwuBfza47jDrZHDDQLUV
+	 3XyswwLX9oCYq9Z8fHZJoe0j0mLIzXtqFrizEPBO9LDKCzdHFrps9UhL7Pva4qSjdSYWv
+	 hNG4kJ4FeaINki8BQq6d38AezddOLB+CeoN2KFN0Bqqt2lVZqUEdmocR+WJlsrihZPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uz6BTRQg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="IQtW+Y/9";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7D2606A31A
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 23:45:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC3F3606A31A;
+	Thu, 24 Dec 2026 23:45:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC3F3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uz6BTRQg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DEFC1F000D9;
-	Thu, 24 Dec 2026 23:45:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798155932;
-	bh=0lYHS873t7nYnRinUxi643505VLhUPJxFe0a2/VbL6I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Uz6BTRQgqMiZiauJMi1+CbdkZKb9TtbDbPDRBH9fMsIzP2TAY8V6Hw+dhY4cmjqPI
-	 988kXc/iE9v+6GX8aTsEqtd+7LS5QqS310KX6NBSpa27zdM9At7og0oBMZ1yj5Chba
-	 8xKZ5zM3iwgtzLizCpkSu2qEAQPitG5sN2R5owqJer0AIiKN3HSs+z/KND3jaIXEHu
-	 6Hz/uB4kBFCCHVmJqQDdEd1sf9A9oLaoX3yabD4uNrRwbF5LsIQ2eJexF3PgBfrzOp
-	 WHbrvjZtpT+2cNFXopnfR+WUWNs0Js1bqgSRYsm7W2eoaF8m0VPfo6PP2q3N6cHBRC
-	 hZByJABK/zdkQ==
-Message-ID: <sashiko-outbox-287759@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/6] iommu/msm: look up the context master that
- belongs to the device
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261225-fix-qcom-smmu-v3-1-66f5809aaf3d@oss.qualcomm.com>
-References: <20261225-fix-qcom-smmu-v3-0-66f5809aaf3d@oss.qualcomm.com>
- <20261225-fix-qcom-smmu-v3-1-66f5809aaf3d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IQtW+Y/9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=oL
+	7w/rrF4IgQfIq5gEbfSH+bhRLZkIj7thXSTT4UmiQ=; b=IQtW+Y/9S1N/IxlBBb
+	lsQsyq/WN6WJStevGkIaCuAlk7SJC233EVqArCcfOuOWpn0VSOOaJ76vs/qYkrvy
+	p9eC5cYT0i2fbdABfEJjzpvw1o2uunCdPb2YyG+UFHTkF7YYh52uXWVSysLmMBB2
+	Nb7MV3K8p7RJzz9sGEnfPVw8Q=
+Received: from shaos.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgCn74Wnri1rBV9gMQ--.678S2;
+	Fri, 25 Dec 2026 07:45:44 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: sre@kernel.org
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [PATCH] power: supply: qcom_battmgr: reject overflowing capacity
+Date: Thu, 24 Dec 2026 23:45:43 +0000
+Message-Id: <20261224234543.2358139-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,188 +59,87 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 23:45:32 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgCn74Wnri1rBV9gMQ--.678S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAF17trW7Jw15Jr1UXF4DCFg_yoW5tF47pa
+	yqkFWaq34rZF47G3srZr45Zwn3KrZrCFy3KFyxJ34ayF9xtw1v9a4Y9a45ArW8JrZ7trW0
+	9rWYq34DWF4UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UnAwsUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwj7Cmstrqh64QAA3t
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] iommu/msm: single dom_node corrupts list_attached on
-  multi-device attach
-- [High] iommu/msm: stale M2VCBR_N CBNDX routing after
-  msm_iommu_identity_attach()
-- [Medium] iommu/msm: flush and iova_to_phys callbacks ignore per-device
-  master ownership
---
+The SC8280XP callback multiplies last_full_capacity by 1000 in a
+32-bit value. A large firmware value can wrap the stored capacity, making the
+subsequent divisor last_full_capacity / 1000 equal zero and causing a divide
+error while processing a status response.
 
-commit 45f01d661a9ba0583a7260326b7066bb8671b99a
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reject values that cannot be represented after the unit conversion. Compute
+the percentage numerator in 64 bits and cap the reported percentage at 100.
 
-iommu/msm: look up the context master that belongs to the device
+Fixes: 3f87baacea4d ("power: supply: qcom_battmgr: Report battery capacity")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Tested: QEMU/KUnit: the unmodified callback hits a divide-error Oops for the overflow case; after this change both capacity-overflow and percentage tests pass (2/2). The production bzImage build succeeded.
+Patch and validation summary: https://gist.github.com/shaos26/c2ba02e793c49c317434ae30118774a2
 
-This commit adds find_master_for_dev() to match a device's of_node against
-an IOMMU's ctx_list instead of inspecting only the first entry, and updates
-find_iommu_for_dev(), msm_iommu_attach_dev(), and
-msm_iommu_identity_attach() to use it.
+drivers/power/supply/qcom_battmgr.c |   21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-> diff --git a/drivers/iommu/msm_iommu.c b/drivers/iommu/msm_iommu.c
-> index 4e73e5d6c40d6..3c5e3e4f738d8 100644
-> --- a/drivers/iommu/msm_iommu.c
-> +++ b/drivers/iommu/msm_iommu.c
-> @@ -359,22 +359,28 @@ static int msm_iommu_domain_config(struct msm_priv =
-*priv)
->  }
-> =20
->  /* Must be called under msm_iommu_lock */
-> -static struct msm_iommu_dev *find_iommu_for_dev(struct device *dev)
-> +static struct msm_iommu_ctx_dev *find_master_for_dev(struct msm_iommu_de=
-v *iommu,
-> +						     struct device *dev)
->  {
-> -	struct msm_iommu_dev *iommu, *ret =3D NULL;
->  	struct msm_iommu_ctx_dev *master;
-> =20
-> -	list_for_each_entry(iommu, &qcom_iommu_devices, dev_node) {
-> -		master =3D list_first_entry(&iommu->ctx_list,
-> -					  struct msm_iommu_ctx_dev,
-> -					  list);
-> -		if (master->of_node =3D=3D dev->of_node) {
-> -			ret =3D iommu;
-> -			break;
-> -		}
-> -	}
-> +	list_for_each_entry(master, &iommu->ctx_list, list)
-> +		if (master->of_node =3D=3D dev->of_node)
-> +			return master;
-> =20
-> -	return ret;
-> +	return NULL;
-> +}
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 9015e735941de..6572436c659a5 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -13,7 +13,9 @@
+ #include <linux/property.h>
+ #include <linux/soc/qcom/pdr.h>
+ #include <linux/soc/qcom/pmic_glink.h>
++#include <linux/limits.h>
+ #include <linux/math.h>
++#include <linux/math64.h>
+ #include <linux/units.h>
+ 
+ #define BATTMGR_CHEMISTRY_LEN	4
+@@ -1395,6 +1397,8 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
+ 	unsigned int power_state;
+ 	unsigned int source;
+ 	unsigned int state;
++	u32 last_full_capacity;
++	u64 capacity_percent;
+ 	size_t payload_len = len - sizeof(struct pmic_glink_hdr);
+ 
+ 	if (payload_len < sizeof(__le32)) {
+@@ -1419,11 +1423,19 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
+ 			goto out_complete;
+ 		}
+ 
++		last_full_capacity = le32_to_cpu(resp->info.last_full_capacity);
++		if (last_full_capacity > U32_MAX / 1000) {
++			dev_warn(battmgr->dev,
++				 "ignoring battery information with out-of-range capacity\n");
++			battmgr->error = -ERANGE;
++			goto out_complete;
++		}
++
+ 		battmgr->unit = le32_to_cpu(resp->info.power_unit);
+ 
+ 		battmgr->info.present = true;
+ 		battmgr->info.design_capacity = le32_to_cpu(resp->info.design_capacity) * 1000;
+-		battmgr->info.last_full_capacity = le32_to_cpu(resp->info.last_full_capacity) * 1000;
++		battmgr->info.last_full_capacity = last_full_capacity * 1000;
+ 		battmgr->info.voltage_max_design = le32_to_cpu(resp->info.design_voltage) * 1000;
+ 		battmgr->info.capacity_low = le32_to_cpu(resp->info.capacity_low) * 1000;
+ 		battmgr->info.cycle_count = le32_to_cpu(resp->info.cycle_count);
+@@ -1479,9 +1491,10 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
+ 			 * and convert the divider back to m{W/A}h, which can be
+ 			 * done without any loss of precision.
+ 			 */
+-			battmgr->status.percent =
+-				(100 * le32_to_cpu(resp->status.capacity)) /
+-				(battmgr->info.last_full_capacity / 1000);
++			capacity_percent =
++				div_u64(100ULL * le32_to_cpu(resp->status.capacity),
++					battmgr->info.last_full_capacity / 1000);
++			battmgr->status.percent = min_t(u64, capacity_percent, 100);
+ 		} else {
+ 			/*
+ 			 * Let the sysfs handler know no data is available at
 
-[Severity: Medium]
-Should msm_iommu_iova_to_phys(), __flush_iotlb(), and __flush_iotlb_range()
-also be updated to respect per-device master ownership?
-
-On an IOMMU shared by multiple devices, msm_iommu_iova_to_phys() still
-picks list_first_entry(&iommu->ctx_list, ...), so a domain attached to a
-non-head device translates through the wrong context bank and returns an
-incorrect physical address or 0.
-
-__flush_iotlb() and __flush_iotlb_range() likewise still iterate every
-entry in iommu->ctx_list, invalidating TLBs of unrelated domains and
-unattached masters.
-
-[ ... ]
-
-> @@ -406,34 +412,31 @@ static int msm_iommu_attach_dev(struct iommu_domain=
- *domain, struct device *dev,
-> =20
->  	spin_lock_irqsave(&msm_iommu_lock, flags);
->  	list_for_each_entry(iommu, &qcom_iommu_devices, dev_node) {
-> -		master =3D list_first_entry(&iommu->ctx_list,
-> -					  struct msm_iommu_ctx_dev,
-> -					  list);
-> -		if (master->of_node =3D=3D dev->of_node) {
-> -			ret =3D __enable_clocks(iommu);
-> -			if (ret)
-> -				goto fail;
-> -
-> -			list_for_each_entry(master, &iommu->ctx_list, list) {
-> -				if (master->num) {
-> -					dev_err(dev, "domain already attached");
-> -					ret =3D -EEXIST;
-> -					goto fail;
-> -				}
-> -				master->num =3D
-> -					msm_iommu_alloc_ctx(iommu->context_map,
-> -							    0, iommu->ncb);
-> -				if (IS_ERR_VALUE(master->num)) {
-> -					ret =3D -ENODEV;
-> -					goto fail;
-> -				}
-> -				config_mids(iommu, master);
-> -				__program_context(iommu->base, master->num,
-> -						  priv);
-> -			}
-> -			__disable_clocks(iommu);
-> -			list_add(&iommu->dom_node, &priv->list_attached);
-> +		master =3D find_master_for_dev(iommu, dev);
-> +		if (!master)
-> +			continue;
-> +
-> +		ret =3D __enable_clocks(iommu);
-> +		if (ret)
-> +			goto fail;
-> +
-> +		if (master->num) {
-> +			dev_err(dev, "domain already attached");
-> +			ret =3D -EEXIST;
-> +			goto fail;
->  		}
-> +
-> +		master->num =3D msm_iommu_alloc_ctx(iommu->context_map,
-> +						  0, iommu->ncb);
-> +		if (IS_ERR_VALUE(master->num)) {
-> +			ret =3D -ENODEV;
-> +			goto fail;
-> +		}
-> +
-> +		config_mids(iommu, master);
-> +		__program_context(iommu->base, master->num, priv);
-> +		__disable_clocks(iommu);
-> +		list_add(&iommu->dom_node, &priv->list_attached);
->  	}
-
-[Severity: High]
-Can this list_add() corrupt priv->list_attached when two devices share an
-IOMMU?
-
-struct msm_iommu_dev has only a single dom_node list_head.  When a second
-device on the same IOMMU attaches to another domain, adding iommu->dom_node
-to the second domain's list_attached overwrites its pointers without
-unlinking it from the first domain's list.
-
-Later traversals of the first domain's list_attached in __flush_iotlb() or
-msm_iommu_identity_attach() then walk into the second domain's list head
-and treat it as a struct msm_iommu_dev, causing out-of-bounds accesses or
-use-after-free.  Attaching both devices to the same domain instead creates
-a self-loop and spins forever under msm_iommu_lock.
-
-[ ... ]
-
-> @@ -460,14 +463,16 @@ static int msm_iommu_identity_attach(struct iommu_d=
-omain *identity_domain,
-> =20
->  	spin_lock_irqsave(&msm_iommu_lock, flags);
->  	list_for_each_entry(iommu, &priv->list_attached, dom_node) {
-> +		master =3D find_master_for_dev(iommu, dev);
-> +		if (!master)
-> +			continue;
-> +
->  		ret =3D __enable_clocks(iommu);
->  		if (ret)
->  			goto fail;
-> =20
-> -		list_for_each_entry(master, &iommu->ctx_list, list) {
-> -			msm_iommu_free_ctx(iommu->context_map, master->num);
-> -			__reset_context(iommu->base, master->num);
-> -		}
-> +		msm_iommu_free_ctx(iommu->context_map, master->num);
-> +		__reset_context(iommu->base, master->num);
->  		__disable_clocks(iommu);
->  	}
-
-[Severity: High]
-Does detaching here leave M2VCBR_N routing master->mids[] to the freed
-context bank?
-
-config_mids() programs SET_CBNDX() in the global M2VCBR_N register for each
-MID in master->mids[], which __reset_context() does not clear.  Once
-msm_iommu_free_ctx() returns master->num to iommu->context_map, a second
-device attaching on the same IOMMU can reuse and enable that context bank.
-
-DMA from the detached identity-domain device will then be translated
-through the second device's page tables instead of bypassing, causing
-faults or cross-device DMA into another device's mappings.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-fix-qcom-s=
-mmu-v3-0-66f5809aaf3d@oss.qualcomm.com?part=3D1
