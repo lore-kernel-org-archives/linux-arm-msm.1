@@ -1,100 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798153397;
-	b=1QZh7S8HgyelJTTFjbwEtcrUK81O5QHh1GzXyoF7KCzg5pZtfa5gukkcqHcEgbxFhJfy
-	 JkKa/kdg2Uj5JO8waZW0+Yb7UGXSLGBxDA3eBzrMKeGPVJjZehEUSEUW5jCs/GvAgjr/q
-	 g3BHA9nbkFUSG3jiU9lRWotkEb7b5Zc61oTMc0YK/NPR19Y8Ghm3CxJvmHYVj/RDRCz0j
-	 K/rOXPd2YI/AXiLlrADvnDQpp5x26+3hGv402Tu3ht/XaTUUewaGr08ZWsAVctM4BpHt8
-	 3gHk/xeYzP2V6UXk/GUsNIHRhyinMdkEJrekkTME8XWJ9bexhZFs+2pAn3FymQNYSaw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798153397;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798154946;
+	b=5OyWn2DrVfHYLcrSqpNSxCVoaqa0wHNfRzddzjyVxUXeZRno5v3sqjX9cb1lLulgjLhn
+	 fGJNroOvp5lHtjqUOBY5pZQickENxzQNZHEWr4F7MrJ+oSCwR754XPQ0hjiWHqSSAe8ZE
+	 ckGA5guj+DadQyIaOlk7PF5kvM6T4lYDrNCnf/IlKZpwXCHKGnCZRkb018PrMrMtaoPd3
+	 vxN1rfuZKd6BzNHCQIO2tAHks6Tkn4iqhQ04cq+r7l/2qQ3Nk/PYtmzmV8+XrNfiIE2Dh
+	 opFJEfEugSiBTtJqGVZb3z3j3H4Lby59/XJcXyY2KlHy6G8uI2pPwsKkbi6LV/iZY/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798154946;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=I9XpLL8qg5qJG6tH+HwnxXksYNubKssH3uoz14jzh+g=;
-	b=1Y+6YTdSeqhU28U3xYJ50QZ8BKOeFRjuLVaSQ60Ab1HfPiHIjJdT/0++pCL8iAnYDGdR
-	 ZmCGdyffu3lsliIKMNvrkMMdnvKDTVrT4cTC38swUUEIcMZ6ZiM+J00X2DgrPhDkNY6bC
-	 U9lHJDlmEHFoiWp9oW8zYInZImJj4Vo+80DE/cWibccNVv6cSlrcJWiAfha5it591KUck
-	 un6fPZkcfLoBPjxcqvDd4mQ3NyCT+XKV7OrNqBK02J5HUZW6dYoXhWYchrENNjXYhloQE
-	 DtrHQwnhVRWDAuDDCeySncpz9i47xfsNDeSYW9pzg4n9ls27fIGsYxD2x4eYz1STFXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WU2C/asP";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8Nu2zw222nlsJRHrgI+EZ94+fFzFmjERV7ObLbICEbc=;
+	b=tu6Ms+svlW4peelbg/7Dsuu2FUIV7zZsyjSyvYy5ZRwtS+WX1tqSnBphWW7/WG1mU/RJ
+	 fBOjZG14EFa4ayMc3IiikicSUbKnrABEaZr9sjci0/XV5yXBVLOWRtKixEUkU8/g4/QvG
+	 jwHGcSCtw1klAqrFkEBtSiUGkl07lLQpoJutEDoWI7BFQUqZq9fRUMlQUxJNdWQFXtYOG
+	 FHqoQf0QApec5VFejfb56qnIet6sljTJiTgvM6fNwJSBUfdWlhqfcIPzBcOrk50YF3KAq
+	 jk644l+/0+kwmoOCSfydLp4wW5SqQx4Vqw4PCWLMpAsi3Z+tZVdFM3Dx/sC0exmCc/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=poKhGwza;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F4B606A31F
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 23:03:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62F4B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AB3606A320
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 23:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8AB3606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WU2C/asP
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b8f37c79b2so32250107b3.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 15:03:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798153396; cv=none;
-        d=google.com; s=arc-20260327;
-        b=iLUzInsfS6O1iQHc5XfMYG4dfzf3Lzh1KOgDKRxB2plZlr3WXoBtMBW8IC/N7Or7bG
-         HQmBWeJWAv9NLdeXzcD1eUFXhHEZLvf+FI+HKnrjo2Rlhf2d1rHqX20x02G2MoAPdBIq
-         MTVA2YZEhei50wEnzoc4I8HmAc6YpmNYR9Zov0znTdI4GBiUWx1Iu9FadAc/vDq08WIj
-         VJ8KAneYqHp+VrAhPgEh4wWiB7d1efaN/OLE0t2fVvrSRGv98ebjZXb2Dxfh8HsWSHy/
-         +QStsg1S/cebePWZhZunc7MI7O3yYfp9uQIYQDDWSrXFgXwKtW7wizFLHHJjhyEyj/fE
-         HQYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=I9XpLL8qg5qJG6tH+HwnxXksYNubKssH3uoz14jzh+g=;
-        fh=At1/IdrWJhbJCySSn+v0Wa5pU+JCViXdO5mPXg8y1tw=;
-        b=nx3O1dOXZFgCGcY1fAXbX1DsDIlfYlV6mDNhKenbBD6JqIUI5l+dlqQDY1kNe0CmTD
-         f2Kti3aIksrJIddDX4uS7MPK/6JIAe9JI/JiYO/mxo8iFdW9q4yNuNBuiwu4uiW8Wlh2
-         /xxGEgDbd5oqYcl1Xp2YnBhoWhwDBy3xKbLUw+Du4eTGR3sc1KFpUFmi+2TKCqrKvrBp
-         idH5aLWh2v/Sic+K1jzifHEeu3Osyzct9S6oK7OnfogFMK9NL4bGRb5HJVDdLXc5JlGZ
-         BWEuYzw8A61/2wo/pNcjL8TFmiba2gsf9SR97SIZcEFFCjxuyyoOTPcSl83ArwYT25Ri
-         70Bg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=poKhGwza
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94c649bfee7so234508385a.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 15:29:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798153396; x=1798758196; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I9XpLL8qg5qJG6tH+HwnxXksYNubKssH3uoz14jzh+g=;
-        b=WU2C/asPGquENLMoStsW+7ZI7d5XB79H1BYKGRXk2dnDEySREgNmRqVMmz/Bon+3+7
-         7/+8np0AruwGL1iomzhig4XxXNfsZ/YsopMbKSCv6Bue+hbGWmE3zORYBbUJ39ylnxo+
-         aDZ7aMHL06smtwnCogyVeSu5L+k30hGQPHn/Plml8em6lGsOGS4SwGl0L/06oGyylDKq
-         M3DlRApYe8K7VR4f0GTY8o+O24qSu4ZpDU++kGfjVwyibZFJBkrINyEKD68zGwcHMrfJ
-         8yOTDghWP2C/660kS4W5IRuZvi6b0Wt/h5aKcfJL96d9aa2noxgjJGJwsTnuFgeAoJ1P
-         SQEg==
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798154944; x=1798759744; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8Nu2zw222nlsJRHrgI+EZ94+fFzFmjERV7ObLbICEbc=;
+        b=poKhGwza5heoqCYAR52DcYRXYdmlqjCXU4fhzrSFU4W11KFprIKmhsPGsWHdMAJ3x1
+         KIb8HZCKasj45YJ775P6EZpHVNro6M+NnMbtIuNj8KYgOxDM2ow9Kla8v6rZP1Eu9PY3
+         +X8hi2V0GgeXO7b0nDrWhzS8GKUpn4//GjfXXQzGzoV32DlPk7xT4SmxnqCr/6uu/8c9
+         RjO/fEYJm0ZbBwK1CQ62uxN7/eRjLYfI8Fzo3Z/AmCj027CtotWKvrPK5nDF5ShA2wRM
+         jv67t0efx4TNPPDyC8TjnCyR0erpUpoS3z/GEQoeHE7qBK4p2jusylp3vn+Ge0fqeZ5x
+         N55g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798153396; x=1798758196;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I9XpLL8qg5qJG6tH+HwnxXksYNubKssH3uoz14jzh+g=;
-        b=C6zRIvO3I3NzeTww1XM2PWAO7zLFS9iUzuvX/51GBb5EULmr9QUlquQswGpWCKmVIf
-         3EzNTY+5hIVrfm/rcifJmmqToE1vDgk4+ORMoUj2nA6t5E2eIHKnSL4+00jioWBHrY13
-         DaTDDLlj0q/PfbscCz3/zVFDRjxm16oadrNjRzxCfz2aMbp/ahuWzBPewBw16ZIGAfuy
-         Yua6fvXUpb5mBVeEfzG3TFKl9P2xtsZxZ4ZIqBlugBx0GH758cgtLQ3WDZr3aRVcx0Fp
-         dE56aD5nm8si/bTYaqkJQmdgUQFqdN6pHC0Uo16IUku/mjJkLD6RIG0kgS/GCUYMLpFj
-         ttBw==
-X-Gm-Message-State: AB4q+uHXvtCu/rmsa555eXDSWgZ1wdJdSiGi+nVhyekoirgNLlR7Inuv
-	ONSRutbuLZP3muc/X3s2EnZzj7eyBP3zBJNtLQ60mCGuivfrBrlIFP8Wsq75ShFAzZlI/lquU+8
-	qvJn13LepMNw3lMklVC6wsCWP7qmuWS8=
-X-Gm-Gg: AZFdTZf3AFIhWM02BcbzLGQEDmbipgNd9yVwmPGtmDeiVDSa6sLYNi6+9EZqzNvIeWs
-	Cb1wzNoSY2h6rPBFWxW61YcowCpcI7i0xCeoO3+r6wOtZtuLJ/liObfMmITh5hYHAEhl72rGkPt
-	CmPt9DFPyXao3zMwtnXCy0wYfyzd4herxWerjzlRwFHg4vOxvVQM3/i5YMNH/i4eO0c+Df4Feh+
-	55dY47Gy9GQmWhA37LwjT6dUdMiZfjZkQ1+TXB5APu7nh53Ek2LbuDaZ8q1/OoF+L8R8/KIqJ/h
-	Hc1pLkVUk199N4G2t2dWpuu04uUtwLHR07I+rtzld+kJwQbAgHpTHN2Ps3BfWpAGXVp+WHRKBhN
-	dsnCOKK6EMxzVC6O3m2OIhuhu3NXOeMBhqe26Ew//1rsS8x66faO06xegh9usnvPG0r0zBJpyd4
-	cdMEqD3Y6SpY8HcTdWlEHByVbX14AxKFyRnGyxkOPsqCuTWg==
-X-Received: by 2002:a05:690c:ec2:b0:8b8:ff0e:4307 with SMTP id
- 00721157ae682-8b911a6d8c2mr41398427b3.25.1798153396279; Thu, 24 Dec 2026
- 15:03:16 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798154944; x=1798759744;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8Nu2zw222nlsJRHrgI+EZ94+fFzFmjERV7ObLbICEbc=;
+        b=eCnTCWizZJHWe+h+92mGFra6cvZLFXBp5N9dw/adAICOgU+rNtOgoh6gPErYgxGhcv
+         r+u6B2UTQqevnqICoSYflW5pNY1X7mCE9xeu8FNw6D4BalgZNdwpu+pTsvfiRmf1PLdO
+         w6spUTctHpkkDZrgAz/9kv6EXPPU/szXOzg9B7XqVsmlLg59xR83b9RTq93Bn0kNAUoO
+         2yT/E4P1qCNST3A8EEG7f7ptnIkcVFWpkzHAvO36Qy6OIV3gtoDQ3NQr+OxdKqCswtaa
+         He/Iub9DKueku5A1amywSjpEBFHPLl1XTNNNGCnSeqNs06EURtzJUhIQfmrhZj3VWY5l
+         2xNQ==
+X-Forwarded-Encrypted: i=1; AL+hErELsigPEuHztQ/CzCkM4zIdgde0jDcc5jBgrgGAP9Oz7W8XcNGwG/8OTeXSrhyMOkbr+yccV2PXjBp/nkBs@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwnsi52cP1/A0vY4ABUOu9VeCI1qWDx53Zu7w4SNawz3lYH1Zc
+	hHk3GHcBkrR+CsGNLyWYimpEpOiu15NDyTm523jab27vcGNz4uwkQI7YvNkWunVtu70=
+X-Gm-Gg: AZFdTZcTG/0D4y9dRZN+AaQjO+q4rcZ+WFPr0QL+GvE+Z7o14O1wyyJXTadQwk3dR5k
+	TJ5EGsKxD347L29/AO0iQ3rjMOEt8AmHpCjP0kFXFrlHuzbnEjpyR0fjf9Z9/eoTlRS5vrF78nJ
+	7+moVjSt6SEuSpW1qa52Bmme77N1GlWmiZCw0dzIoGGAXoDQSZsUbM9Xv5hJrzsQBEIwWeDh5MS
+	ds9lKMpZaygbnLYJZBWA9jqmX6otbUOCLHnNwxwC5HShh6BsNnnYZ2IVOn5BC+mTSoskWk/I73j
+	XhL2az25Q4tcP+I9J/RU4UmjS02/MqyQcKCc1uVbkwlq9o+LOE2mjaKofxujAj7J9JTZ2WbPcC3
+	zt/8Z9YZd161/OK/NUIzWgpQ6Gjazzy2nHnU9xyCllOP5po0MF/Q8a7D3vJtS9YniFrsLW6xylr
+	o4sCImiy1wx1qVxlbRKoVAZiCIGeWcib7V5tTCW+yDhyv6wTlD83ButHBhyP0EjjzItTO71Z7Qa
+	3FVAcFhhH5tnk4I4/3Zoz4p1dhDmDVvR/PeB+qRlfWxpWKD0uf7iIg0rM50gY2vlo6Bu5zjOkOe
+	79uN1JM18aI8V72ITBLuDcEAiGQ=
+X-Received: by 2002:a05:620a:44cd:b0:94e:c429:1f15 with SMTP id af79cd13be357-95629a30f96mr1834215485a.2.1798154944550;
+        Thu, 24 Dec 2026 15:29:04 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfafaadbsm1417784585a.30.2026.12.24.15.29.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 15:29:04 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Burke Cates <burke.cates@gmail.com>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Simona Vetter <simona@ffwll.ch>,
+	David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	robin.clark@oss.qualcomm.com,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Xilin Wu <sophon@radxa.com>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Date: Thu, 24 Dec 2026 18:28:57 -0500
+Message-ID: <20261224232857.5670-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
+References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -104,83 +113,28 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224-mica-adsp-v1-0-798e8b7f7390@gmail.com>
- <20261224-mica-adsp-v1-3-798e8b7f7390@gmail.com> <sashiko-outbox-287679@kernel.org>
-In-Reply-To: <sashiko-outbox-287679@kernel.org>
-From: Chia-I Wu <olvaffe@gmail.com>
-Date: Thu, 24 Dec 2026 15:03:04 -0800
-X-Gm-Features: Aa3M54rKwCnW3lBzg4d5b76jD_4EI0EPtLls3hYVqHHYWMAQTxPi30kDjZlcN5E
-Message-ID: <CAPaKu7REhJUTDyS3F6hnki7vqrQdfR+5UNHActBzRqDLfkFMAQ@mail.gmail.com>
-Subject: Re: [PATCH 3/3] remoteproc: qcom_q6v5_pas: decouple has_iommu and use_tzmem
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 24, 2026 at 12:45=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] remoteproc: qcom_pas_probe() clears has_iommu under global
->   IOMMU passthrough
-> --
->
-> commit 6f23b40746d03d1c8dc153c62cf172647805de9a
-> Author: Chia-I Wu <olvaffe@gmail.com>
->
-> remoteproc: qcom_q6v5_pas: decouple has_iommu and use_tzmem
->
-> This commit separates use_tzmem from rproc->has_iommu in qcom_pas_probe()
-> and clears rproc->has_iommu when the device's current IOMMU domain is
-> IOMMU_DOMAIN_IDENTITY.
->
-> > diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qc=
-om_q6v5_pas.c
-> > index ff2483529d739..eda35ee2ed6dd 100644
-> > --- a/drivers/remoteproc/qcom_q6v5_pas.c
-> > +++ b/drivers/remoteproc/qcom_q6v5_pas.c
->
-> [ ... ]
->
-> > @@ -948,6 +949,18 @@ static int qcom_pas_probe(struct platform_device *=
-pdev)
-> >       }
-> >
-> >       rproc->has_iommu =3D of_property_present(pdev->dev.of_node, "iomm=
-us");
-> > +     use_tzmem =3D desc->needs_tzmem;
-> > +
-> > +     if (rproc->has_iommu) {
-> > +             const struct iommu_domain *domain =3D
-> > +                     iommu_get_domain_for_dev(&pdev->dev);
-> > +
-> > +             if (domain && domain->type =3D=3D IOMMU_DOMAIN_IDENTITY)
-> > +                     rproc->has_iommu =3D false;
-> > +
-> > +             use_tzmem =3D true;
-> > +     }
->
-> [Severity: High]
-> Can this clear rproc->has_iommu unintentionally on systems booted with
-> iommu.passthrough=3D1?
->
-> For Qualcomm EL2 PAS remoteprocs where qcom_smmu_def_domain_type() return=
-s
-> 0, the IOMMU core attaches an IOMMU_DOMAIN_IDENTITY default domain before
-> probe when global passthrough is active.
->
-> Clearing rproc->has_iommu in that case causes qcom_pas_parse_firmware() t=
-o
-> return early without loading the resource tables, and rproc_enable_iommu(=
-)
-> to skip attaching an IOMMU_DOMAIN_UNMANAGED paging domain and fault
-> handler, leaving the remoteproc in SMMU bypass.
->
-> Could qcom_pas_probe() check the firmware capability directly instead of
-> inferring the fallback from the active default domain type?
-Will do in v2. It can also fail early when get_rsc_table is not available.
+On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
+> A Tested-by would help if you find the time.
 
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-mica-ads=
-p-v1-0-798e8b7f7390@gmail.com?part=3D3
+Following up on my earlier status note: the organic
+disp_cc_mdss_dptx1_link_clk -16 failure has now hit repeatedly on this
+patched v7.4-rc5 kernel on Dell XPS 13 9345 (X1E80100) during external
+DisplayPort hotplug stress testing (12+ occurrences across two builds:
+7 times on 2026-12-24 during one hot-replug storm, and 5+ more times on
+a later build). Every instance logged:
+
+  disp_cc_mdss_dptx1_link_clk status stuck at 'off'
+  Failed to enable clk 'ctrl_link': -16
+  Unable to start link clocks. ret=-16
+  Failed link training (rc=-16)
+  DP display prepare failed, rc=-16
+
+and survived post_disable cleanly with zero EL1 synchronous external
+abort and zero reset.
+
+Tested-by: Liviu Nicoara <lnicoara@thinkoid.org>
+
+Best,
+Liviu
