@@ -1,55 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798085313;
-	b=XydvhMRGchnhprnwYWaDtBZwunrf1NG4rvpN9kruNQbT8KifykU3Iq1YFv1Efw4txVTk
-	 tpB4140MPWLrPWzfJwCuqJEO6R6ZT691A/NMXs/paB63a4mIFNnGOjbdE5S0Jsg8VUcbJ
-	 YuSKCROBj5xaByYUWpkY12vMpNZYScPv3KQF7hbH0I1poPTtGSh81eTdNWym7g83+BK/E
-	 0zeSx7hFjeBa6fi23qFUX/mBfWiGWqMRPHvnu/JHO+2AWCzHpDkk8mbWJ9EZ0zuYkN/iB
-	 m9Accw2o0Kyi1AbPk+df7uMFa7Nm1h2nPPQnFiJ8Cno9VcVTB/MKtL//emNM5wxsOVw==
+	t=1798087015;
+	b=UQv054qpxXKnz6hIVhfGSLoq+kci5nxFUiOORXH2RMGdGujpEi0u/UxO8OrD9pUYyyOK
+	 HPJVxrBYMBjio+Wc3VU0UssFClWdmLcb91o0e5fxAnBel5h4pW5OgKVOHVwrhp8s3iAmk
+	 +44GOfTrWrCGajej1PnCJZcOZsVVofMcMkwoJp6uNE6TZuBAImkeYKQruKdyzMO7J6QMk
+	 uX1L6YLFzkHcozcw+jLMScE5gNidImYCjcm46etKGc9veHTBFYIqQw4OxqzjPSFxMJC/s
+	 XxPm5rzy7oBB7aVFWBfoxSlLIQktNdpI2KynkscqAaJOwRNvpuK+Bb0raALDMVksQ7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798085313;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HjxkVDDstMF4kGIeH8M1x/HRCCPxjQm7MAxVzXDuVYM=;
-	b=O7PZ3YkyaHimRErfGUCBl1+z95Xw583Y8V36k4Q53t1Kmd/uigIDqWCAdXAEs58j1FoA
-	 ceaa11n07JVcP2ux8CWp+QCxU+pvYebvj60WuRQrYUpAa6vQb2EahepQ+NbksLNG6hOxD
-	 bXMdmY5PQVZ+XnOmXOq8Jly8QVCOhrQp3LSY+HJACc1Utxj0e0kTKzboP8wtv5nQnPdf4
-	 LU+8q27OCCEeHz3OTy1Ll8OtTuYUM2qDBPBbfd8GB13tGsXHojhc82WfeSUjrsm35B5KT
-	 chIh+n0Qt1JLzriTrj2l3aXBD4ERu1zEgf5IvK5HSRPQhFSqeEhyYJpfOtzb8cCr00Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798087015;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fWDi/lQBlzEjLx7dxCLLibjXaoma9j/kDFJSb3huMWo=;
+	b=CbMQFnnfhjzPn9jkC5qgUNcWy7n/eLR27zRyL/FdWkynqSLEHFqlSfWQRcnwQqOCkYdG
+	 kIqj2ACs76hirsNBM82JDAExPYTL7M61ystHiDPkaPJzYUiJnp6WDWwSySVlqt+35nqaF
+	 s0jJdFrA+Kx0iRnvO+j09V6k1dRMfeiLj5cb7Pkx2tKWPneKGBkKFNgRKeFxVi39yd9v4
+	 /NwHhUVMISByXb7miOe4rmeBBqstl7zsP/W9T1K03Mw3ZrOmwiloWTMeFju2RU1GrbXGD
+	 UZLWwUaPtSk3LwHX98M+AD5siw5QIwEFuxfBlXS3l5Yig5znztnqsqkyf2mFUaxOr2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xm+OL26c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jWR8HSCY;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD1BE606A31A;
-	Thu, 24 Dec 2026 04:08:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5EA606A31A;
+	Thu, 24 Dec 2026 04:36:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A5EA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xm+OL26c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636C01F000D9;
-	Thu, 24 Dec 2026 04:08:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798085313;
-	bh=HjxkVDDstMF4kGIeH8M1x/HRCCPxjQm7MAxVzXDuVYM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xm+OL26cOYOOHUBk4oPEsT9l6sgBfWTNgxhNUBf3g/z8Wjhua9GhFs/e/NJldT0Qf
-	 pa2IwShmiEwgP4YcICAfKJuldNvo70DT39HkFNcYsyIVECM6dWGbKioWvbZ5V6pZ7C
-	 s9NbA+D+KJ6mfmSOGTSROLsNVe1NjcrR8o3XP42EMFNc1yflIeQH7tzDaRiLkN6+Eq
-	 eSrOxFu0VhgQGrA23puzaa+mvab3OnGjVJ4B0pMn5IgoheuUxgoQTb4Ekve2RjQFjd
-	 5qX64Fc781ymPdJTSpaQ0Lbotud2eZnsdwhYR+qq+tZG1BnQY76lwOTm4p6UJ/J5Fr
-	 jWjrtFEAqKUlA==
-Message-ID: <sashiko-outbox-286846@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: msm8916-ufi: Enable GPU
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ho Jie Feng" <hjf3108@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224035858.3782329-1-hjf3108@gmail.com>
-References: <20261224035858.3782329-1-hjf3108@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jWR8HSCY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=fWDi/lQBlzEjLx7dxCLLibjXaoma9j/kDFJSb3huMWo=;
+	b=jWR8HSCYRiTR8jWOvIWRzzZgeDuq2hGeXs2O/xgaIfJ3xYncBDU3ip2U9A52/e
+	TXvPyE4e8iwj5eoY3d9CmqCIgRusnR4TYQlKZBFkz2TyLa+j8h40rVAwhJB7eAO7
+	949AdwUVYJzcb6lY6+xMvtr7K2Zk1PlOhhVEnwgURrvX8=
+Received: from arm-ubuntu2604-20260523.apptest.webapptest.oraclevcn.com (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD318YroSxr9uAQQA--.1839S2;
+	Thu, 24 Dec 2026 12:35:59 +0800 (CST)
+From: Yan Junzhe <yan_kernel@163.com>
+To: Xin Liu <xin.liu@oss.qualcomm.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Jizhou Tong <fqwqf@fqwqf.xyz>, linux-sound@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read
+ without a regmap
+Date: Thu, 24 Dec 2026 12:35:54 +0800
+Message-ID: <179808695436.154218.10228006734580096223@163.com>
+In-Reply-To: <20261224023902.952642-1-xin.liu@oss.qualcomm.com>
+References: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
+ <20261224023902.952642-1-xin.liu@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,55 +68,22 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 04:08:32 +0000
+X-CM-TRANSID:_____wD318YroSxr9uAQQA--.1839S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUTUDJUUUUU
+X-CM-SenderInfo: 51dqsyphuqvzi6rwjhhfrp/xtbC-A9Ze2ssoS+iBQAA3-
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: msm8916-ufi: enabling gpu leaves OXILI_GDSC
-  powered on
---
+Hi Xin,
 
-commit ea5f60ef35fbc09d8be8e141c185c6f6ef09757f
-Author: Ho Jie Feng <hjf3108@gmail.com>
+Thanks for chasing this down and for offering to take it over; please
+go ahead.  I won't send a v2.  I couldn't test the RX path on my
+hardware, so your setup is the right place to verify it.
 
-arm64: dts: qcom: msm8916-ufi: Enable GPU
+Agreed on the Fixes tag.  One detail that may be useful: the original
+driver rechecked the status through the codec-level TX regmap, so RX was
+covered before b90d9398d6ff switched to a per-slave lookup.  RX still
+has the codec pointer after bind, so that approach remains available.
 
-This commit enables the GPU node in the shared msm8916-ufi device tree
-include so that headless MSM8916 USB sticks can use it with
-msm.separate_gpu_kms=3D1.
+Thanks,
+Yan
 
-> diff --git a/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi b/arch/arm64/boot/=
-dts/qcom/msm8916-ufi.dtsi
-> index 5719933fa8e01..1224235ab5e38 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8916-ufi.dtsi
-> @@ -83,6 +83,10 @@ &gcc {
->  	clocks =3D <&xo_board>, <&sleep_clk>, <0>, <0>, <0>, <0>, <0>;
->  };
-> =20
-> +&gpu {
-> +	status =3D "okay";
-> +};
-
-[Severity: Medium]
-Does enabling &gpu leave the OXILI_GDSC power domain powered on permanently
-during idle?
-
-When the GPU device probes, platform_probe() calls dev_pm_domain_attach()
-with PD_FLAG_ATTACH_POWER_ON, which powers on OXILI_GDSC via
-__genpd_dev_pm_attach() -> genpd_power_on() before adreno_probe() runs.
-
-In adreno_device.c, pm_runtime_enable() is only called lazily in
-adreno_load_gpu() on the first drm_open().  With the default
-msm.separate_gpu_kms=3D-1 and MDSS disabled, adreno_load_gpu() never runs;
-even with msm.separate_gpu_kms=3D1, it waits until a client opens the node.
-
-Because runtime PM remains disabled on the GPU device, pm_runtime_suspended=
-()
-returns false, so genpd_power_off_unused() -> genpd_power_off() never powers
-off OXILI_GDSC.  This causes an idle power and thermal regression on every
-boot for these thermally constrained MSM8916 USB modem sticks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224035858.3782=
-329-1-hjf3108@gmail.com?part=3D1
