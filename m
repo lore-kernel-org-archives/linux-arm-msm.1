@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135736;
-	b=VJi7vthRh590UKcirqgwVkQJxDs0JAKEpR9+yb0dHol63831qVt33WEYqZAYDvMoTCDp
-	 bJVNVyihidP/Zt4SevLlzBMBQCt2ed47qI0RYYYKLcTXG8LNkUXQbFNzR5ee/t4NbyArS
-	 nfyzbEjFqpkQpMs831kglYNasMWzG8lIxL4r2mzZRQUCQIQzhksmbhb1enioPOtlLBSlo
-	 y0x/Nx/u6/L8eez1gv2aSqy43HE6h2AlN9exqNOi+IXXhc8vsQGENuOEFNCm8Y79i3KDM
-	 LzWLZ4qHp4Z30HbYMVjiqJ6J9qO/7RfIq14WbQ2Uztr1J4WKoe1toms8QhFTk1KN/5w==
+	t=1798135739;
+	b=lagXhDbSggZSaRDLZ2lScL6BhAxxvd+tSb58Rwkxwj8SbKUzbpdT65aLf8a6TceOwqf2
+	 mHx5nE4HXrTJQ7hYox6hoaJ+w+Mj/ILQQ8d5FdBEBlb8Ttv3DhcTX9VHKQPc3l9hzGD4d
+	 JMU7TIRWZhUChUGGJlXbBUZ1R2+DGBUMgKjZjDA+F4SFdwZpZkaSMJIpfbe6DHdqPcnV2
+	 SHgAaWMSd/mFi9l2Bk+x2XE/l+5anqK40EiYNmtjtMxN4Hxwl/Z2OuZMRft2w6Z9+ccoy
+	 bolJGmyOlbRch/KSHaS9LNMYLWGnERvII5W6t8PunnX7theRHCcV3Sr7rILuaNnLYbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135736;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4XKRsELpZgMNM4eo8HOOyWizoEfyZzpVoYEeJLA4IZI=;
-	b=Asjx/y1q/fz8MGgvvsjF9CEVzptvF9GkmRl4q+IC3Q7TT908t9uylPxGQFh6W9PFFeEh
-	 5+KbpINzY7bH9+NPkNZM3cH9dhl6JEJhWH6Qv+2abKxlUpT9JkR4KqjCM4kMKglI8cBD5
-	 DSElt0OXJGt9v4f377QY37z/msxD4wyCdqeNvwwOg90dUUnsxk5IzLI4Df12kI4ezqHIW
-	 qQUmb73Wc2JBeA5U9QHogQq0cieYw/ONlZK0N1+OuSD2Xoa/YKaoybRGnS2ijKGzPteVR
-	 0KNqz2CmbM1b87Z8qFoREscivpKddCLz6vgG4iLQkQOI3fi0VPdvs1jNdGI+lO29fiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135739;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nQGpUlqPRJ1mif/FPp8WnrsxTc3w+wBzKw1Oazp3S1s=;
+	b=K4SD311znt5CyVqZYhl46rGFaPDsoVaCz2YjuY3ofi3cWnBck66kcuEgIlUhJBdNWhhL
+	 8VwTyXQZQU7NE8zFU0lBUP7tYnIVPpmzmWE3qG5yY7z/Jt5N7K8H5+PqmmzjsN1w0xNjL
+	 43DIb96FmICq6UDTlfY0l1+V5gK4euIqjM4TDFjP+wFvTKGi1LsHlKqEyoVST+yiV/1XB
+	 UUNyQApur4mp4a9GRqUb+zv7tTM7lLcQKKsRZHFxqTVykJmwXvfp6inWL71TyfKo/Vn3N
+	 ole7NB+RK1tIw0DlRtVGyC2DKh1u4nPVLn+x0kpFuUTUijeUbi2BzjNeKCCKk0LnmCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R134+p6P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=rtV+HkxB;
+	arc=none smtp.remote-ip=185.70.43.98
+Received: from mail-4398.protonmail.ch (mail-4398.protonmail.ch [185.70.43.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50FD5606A322;
-	Thu, 24 Dec 2026 18:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D129606A321;
+	Thu, 24 Dec 2026 18:08:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D129606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R134+p6P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B31FB1F000DA;
-	Thu, 24 Dec 2026 18:08:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798135735;
-	bh=4XKRsELpZgMNM4eo8HOOyWizoEfyZzpVoYEeJLA4IZI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R134+p6P8P8v1DeLZ+zdy2M8SbtHmupDpZ5TVTkDBMAKfq90qGKl40sc8v47sHqVP
-	 cWjhJFuo75fRaFOnzet1AOBbtNBisc0qAcrLy5HjljyrGKyWRE6vkNcEbfoudauF1b
-	 kNbIPOEDRFluxIxyQP3oEo27lxNxxLfWHmIqXLe9c6uINl/Wdr78MaBbWdNh+TQrOP
-	 tu4w6WsAzPeC20mfwvg3eE/N+bN/sT6h9fC39KxPn6oFgAlnGbefAeH/lf7lhkpKV7
-	 WRlxrrR6NUB/ooM0tcQy+/ZQyyioEIc1zyEZTqmFrmGC2jMl02iODskQYDX6tcl0j6
-	 7/Tjl82y35+Qg==
-Message-ID: <sashiko-outbox-287585@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] arm64: dts: qcom: sdm630: Add the MMSS SMMU's
- interconnect path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fabricio Akio" <fabricioakio@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224-sdm630-mmss-smmu-path-v1-4-59eb5f9fc6d7@gmail.com>
-References: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
- <20261224-sdm630-mmss-smmu-path-v1-4-59eb5f9fc6d7@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=rtV+HkxB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798135736; x=1798394936;
+	bh=nQGpUlqPRJ1mif/FPp8WnrsxTc3w+wBzKw1Oazp3S1s=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rtV+HkxBQOubUyPaca6Vd3Q3gX+JUDKXcpU0OBgmEq4oS8dpw/CGMW3AGoA7DeyJU
+	 vWjNqhUg34wzYkepPMEJnKRz4qFy3Oaoa8e5rDg4C8X5Ur1dCb7m+8R5uxHcfidkj1
+	 YQ7RSTsNen5z70LdC2wiH5cZ8Hf5zAPXSgoYNPhAE81I2DzLIkC8MWkIHefyXLlwx5
+	 g97C0azvJ7JhErZ0V3z82Icyu7Vsn1JWjL3TUN9e04DocnrCUgcFTW/XfwG4oVdw4q
+	 B7MJlDLHRMJaMjOxy6AnITUra2BJ0wpywYOVVgMC/BlLYhdv5/8KbS88Ja61UR+fvC
+	 wOxbRF542ZFYQ==
+Date: Thu, 24 Dec 2026 18:08:50 +0000
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
+Subject: [PATCH 6.1.y 0/2] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <20261224180843.4019872-1-arsenova@a7snv.com>
+In-Reply-To: <2026-12-23-1-daily-reply-0005@kernel.org>
+References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 56b103a53c8e7b463e02280b1fdd69a43ae6d128
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,98 +64,69 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 18:08:55 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] iommu/arm-smmu: inverted clock vs interconnect order in
-  probe/suspend/shutdown
-- [Low] arm64: dts: qcom: sdm630: missing Fixes trailer for mmss_smmu
-  regression
---
+These are the backports for 6.1.y, on top of 6.1.196.
 
-commit eb72c0aa03c1145f49b61a3f3a68366fd379b3c0
-Author: Fabricio Akio <fabricioakio@gmail.com>
+6.1.196 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+hci_uart_unregister_device()"). It fixes the oops I reported, but now
+unbinding hci_uart_qca while the controller setup is still running can
+hang forever. Patch 2 fixes that. Upstream it comes after ee43bade37c4
+("Bluetooth: hci_serdev: serialize flush with transmit work") and
+62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing the
+port"). Both need disable_work(), which 6.1.y does not have, so patch 2
+is adapted to work without them. Patch 1 keeps hci_qca from writing to
+the serial port after it is closed; 7.3 and 6.18 already have it.
 
-> arm64: dts: qcom: sdm630: Add the MMSS SMMU's interconnect path
->
-> The MMSS SMMU sits behind the multimedia NoC and needs its bus clock:
-> the vendor kernel lists MMSSNOC_AXI_CLK among that SMMU's clocks. With
-> no vote on that NoC a Motorola Moto X4 hangs in system resume when the
-> SMMU's clocks are enabled again.
->
-> Add the path from the CPU to the SMMU's registers.
->
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+Tested on 6.1.196 in arm64 QEMU with KASAN and lockdep, hci_uart_qca
+bound to an emulated WCN3990 on a serdev UART. Boots that hung while
+unbinding during setup:
 
-[Severity: Low]
-This fixes the regression from commit 283730be6bbb ("arm64: dts: qcom:
-sdm630: Drop RPM bus clocks"), which removed RPM_SMD_MMSSNOC_AXI_CLK
-from mmss_smmu without adding a replacement interconnect path.  Should
-this include:
+  Unbinds per boot                    6.1.196    with the series
+  10, at fixed delays after bind       2 of 8         0 of 8
+  14, aimed at the baudrate change     4 of 4         0 of 4
 
-  Fixes: 283730be6bbb ("arm64: dts: qcom: sdm630: Drop RPM bus clocks")
+Unbinding after setup works too, in 3 boots with the series: adapter up,
+adapter down, HCI socket and "ibs" debugfs file held open, and 10
+bind/unbind cycles.
 
-> diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/q=
-com/sdm630.dtsi
-> index 327a8049f7072..1f628bf5151be 100644
-> --- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-> @@ -2289,6 +2289,10 @@ mmss_smmu: iommu@cd00000 {
->  				 <&mmcc BIMC_SMMU_AXI_CLK>;
->  			clock-names =3D "iface-mm", "iface-smmu",
->  				      "bus-smmu";
-> +
-> +			interconnects =3D <&gnoc MASTER_APSS_PROC
-> +					 &mnoc SLAVE_SMMU_CFG>;
-> +
->  			#global-interrupts =3D <2>;
->  			#iommu-cells =3D <1>;
+Unbinding during setup can leave the regulators on and print a warning
+from _regulator_put(), because setup turns them on again after the
+driver has turned them off. Before 21139b3ac62a that was so too. 6.1.196
+did not do it in my tests (0 of 15 boots), because setup fails there
+when it is interrupted; with the series setup can finish again, and the
+warning is back (15 of 15 boots). Powering off in qca_close(), as
+upstream does since 9ff5ff0b9175 ("Bluetooth: hci_qca: Fix BT not
+getting powered-off on rmmod"), makes it go away. That is not part of
+this series. A rarer warning, from _regulator_disable(), was in 1 of 15
+boots both with and without the series.
 
-[Severity: Medium]
-Can activating the interconnect callbacks here expose an inverted clock
-versus interconnect order in drivers/iommu/arm/arm-smmu/arm-smmu.c?
+The older use-after-free I mentioned on December 15 is still there:
+qca_serdev_remove() powers the chip off while setup may be reopening the
+port. KASAN reported it in 1 of 15 boots without the series and in 0 of
+15 with it. Michael McAllister's pending series "Bluetooth: qca: Power
+off WCN3950 safely" (v4) [1] fixes it.
 
-While arm_smmu_runtime_resume() votes on MNOC before enabling smmu->clks,
-arm_smmu_device_probe() enables the clocks before voting, and
-arm_smmu_runtime_suspend() drops the vote before disabling the clocks:
+The backports and the tests were done with the help of an AI assistant
+(Claude).
 
-drivers/iommu/arm/arm-smmu/arm-smmu.c:arm_smmu_device_probe() {
-	...
-	err =3D clk_bulk_prepare_enable(smmu->num_clks, smmu->clks);
-	if (err)
-		return err;
+[1] https://lore.kernel.org/all/179571958163.81221.3368253997777320112.wcn3=
+950-poweroff-v4-0@michaelmcallister.org/
 
-	if (smmu->impl && smmu->impl->runtime_resume) {
-		err =3D smmu->impl->runtime_resume(smmu);
-	...
-}
+Ibrahim Abdelkader (1):
+  Bluetooth: hci_qca: Do not write to the serial port after it is closed
 
-drivers/iommu/arm/arm-smmu/arm-smmu.c:arm_smmu_runtime_suspend() {
-	...
-	if (smmu->impl && smmu->impl->runtime_suspend) {
-		ret =3D smmu->impl->runtime_suspend(smmu);
-		if (ret)
-			return ret;
-	}
+Michael McAllister (1):
+  Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
 
-	clk_bulk_disable(smmu->num_clks, smmu->clks);
-	...
-}
+ drivers/bluetooth/hci_qca.c    | 14 ++++++++++----
+ drivers/bluetooth/hci_serdev.c | 18 ++++++++++++++----
+ 2 files changed, 24 insertions(+), 8 deletions(-)
 
-arm_smmu_device_shutdown() (in the !pm_runtime_enabled() branch) and the
-err_impl_suspend unwind in arm_smmu_device_probe() have the same inverted
-suspend order.
 
-If mmss_smmu is the last active MNOC voter during suspend or shutdown, or
-probes without an active MNOC vote such as on module reload, enabling or
-disabling the SMMU clocks through MMCC without the MNOC vote can hang the
-SoC.
-
-arm_smmu_device_probe() should call smmu->impl->runtime_resume() before
-clk_bulk_prepare_enable(), and the suspend, shutdown, and probe-error
-paths should disable clocks before calling smmu->impl->runtime_suspend().
-
+base-commit: bba45698ca6fbf59c8640ade52f99d6085ef2b71
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-sdm630-mms=
-s-smmu-path-v1-0-59eb5f9fc6d7@gmail.com?part=3D4
+2.98.0
+
+
