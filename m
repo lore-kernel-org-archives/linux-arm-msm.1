@@ -1,56 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798151093;
-	b=Cu8EgDZtqz/RPyyaXZ1QNOPXfT/hjoVnNCw/ZyMbOpn89NGB2KMGndAjZ8q3OLfRqq1a
-	 dWxk+Uk3/OsyZphPHzSYIXfzwm6qHlmoU2BXeA7gAhZnPynRt+Rb3YnzO8RNbcKu2T4Lb
-	 1M/uxy+YtHZAzFzpQkQHgB1+VNCaGKAQdQ2yi0j9vmYRJQeeTK1FvVDUuYKdzIQ4yYmr7
-	 jNrelG7xT7lt/rncAXldoKhZCMEqPTXbtP0K9k10r/BJx4wmlk36mUlzuGcqksi3sGj4K
-	 jntHJQATLRzJCYrncrw1YN789eTvjaDT0Di8Xj7DXav5dxQ5mbXxBNPfZZIBVGbYodQ==
+	t=1798151509;
+	b=qqJAQuRgtgn+TeqKQDwsMOUolzJs/P3WYWgkmaJrk+PEIIZa9rxxB/33QalNlRbw2On2
+	 vuU/FRcvrIcyNDaBaa7ve8KCFXKA8BlvKUATJweJLi4rz/oAkf1c9CKwSDmNG8r2MnIiq
+	 B1vweeB2IYedYhBGbpyFMyButDW5HIAW6ILhcqgthZkxBVUa+xgXaBryJWii8FEWm/mm5
+	 2diQax3kfniiWc5EMJfBf1P8yumIRgj1/12UyEUjnsERRuokvT80xhR0ymr/tIxyx4tyh
+	 60k14isUirndwk62Xa9akuDiktRDaUrHPGhkNBmpgykpPIrkJERnbDwalt4AZ5gjd9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798151093;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Zn+qMUV7/2NMA6fPaE1jnGWA38Bs5gtQILn7Edzvzx8=;
-	b=LIFdsPIPgw+LuFfb44LNp0B+VMYqovUfpnO+LT3fdXnqj+hCyjSvInVasFkvZw3foIZo
-	 agcgh1oKSLFH6th8IR3THw57g53FOTw05e3FYE03vJvoWp4m9wR5FzQKIkEFHN4XELz76
-	 Mwt3p7BaNFF9R0ielpjAyVwyp+sLgtLbHSVBUU8OQ+0WgbeL6DDlxOzsaAgrQYVkGQwls
-	 /Lod4zvMvNeTIb0p+CLNreo9HzHXm0NtvSrgnB3qzUNO526PKVaJlJqsaXcsYasA8X7d7
-	 90c1hFxC4rB5l/4pgJzkbXBN+BTZHYQ7a+bmUtZ/wpe08VAGP8yx6zOUXQfmwmFd28w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798151509;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=AQ9QNkCxDUIfqr6JkxxrmwKpNR0RSmzCSI0x0SnG6tY=;
+	b=k6b6vVqdH8JWfhvd10xRPPEvRACSfwu8S5aQFKF/Ft0R4ejrlisZIsu1NTjpiyGicusB
+	 EujJimCmkDVv8HNSiYdg6KjAIxr9rQ62wokru5zxTOTMnjJRDQv0ioyDtsnnV4+SCHDO8
+	 khV2Vw68cNxbdpn4Z+jgk/6OnXmOCyOqYs/C7J/Qypm+DL2ar4m6QsJ1wVvyBqox78qXU
+	 YhkPIxnW0f5g7a5WQH4HIEUwxkJAQ5UFAJOW8DdaBerynw+QCaSDKG1tBU9uSqI8PIUSu
+	 24ruU38C8i5d+85mHDBEwDNKzziJNMbZNf8ZLKZVHjr/4zOSlhdzMOB2H2tEA3EaBxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqkAmCXx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bydra.dev;
+	spf=pass smtp.mailfrom=bydra.dev;
+	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=QTLjF0fr;
+	arc=none smtp.remote-ip=136.175.108.169
+Received: from mail-108-mta169.mxroute.com (mail-108-mta169.mxroute.com [136.175.108.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB0B606A31A
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 22:24:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9825606A31A
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 22:31:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9825606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqkAmCXx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D94401F000DA;
-	Thu, 24 Dec 2026 22:24:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798151093;
-	bh=Zn+qMUV7/2NMA6fPaE1jnGWA38Bs5gtQILn7Edzvzx8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LqkAmCXxQOGRMhuEM9HWsC70ga2ZpfiLklHiGiNu3te6UWd0qy926GSNpjaFM/hIS
-	 wGYp9Jx0bVjdWsXoPdimYDHnc69Zj8jRxzILQOlHHvHpHtKk4wvcPK8d7deIQD8m2J
-	 TbeUjFaNoOBnmQA62uf1dXM2/m5X3sjre89M78I1HbrowLqcsSkYFzxBoKczXFZpfJ
-	 1cpSctsUie8rI+ksMr8LNH9KYUgtLzNNtWCrjLwQiwn+qLrnrv7HhXm17Gl6U8yDai
-	 Nh4YDcEGGGfnrjJSS8Z2kllePDIiUoRwS0zm9gBLTaEIz8/Wvl4ggj/+2+V5QqUXxs
-	 9WZ4gzNVLMYdA==
-Message-ID: <sashiko-outbox-287720@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] misc: fastrpc: do not use the DMA API after the channel
- is removed
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?UmFtw7NuIEplc8O6cyBNaXJhbmRh?= <ramonjesusmiranda@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261224220647.289033-1-ramonjesusmiranda@gmail.com>
-References: <20261224220647.289033-1-ramonjesusmiranda@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=QTLjF0fr
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta169.mxroute.com (ZoneMTA) with ESMTPSA id 1a2aa2e7632000b42b.00c
+ for <linux-arm-msm@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Thu, 24 Dec 2026 22:31:41 +0000
+X-Zone-Loop: dcd1580c7cf81356522dc11eb81913027eba7e5537ab
+Received: by filter007.mxroute.com (Postfix) id 4jwNrR3XMwzWZYy;
+	Thu, 24 Dec 2026 22:31:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
+	s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=AQ9QNkCxDUIfqr6JkxxrmwKpNR0RSmzCSI0x0SnG6tY=; b=QTLjF0
+	frOI2sE0bLjaInwp5dcnfJfzorn5GX8C55Q4kvzc4ICrAl3P9ihL0KhqI3rWnEXUdQWKWUsG31jW3
+	ld0jktyIJKJDVN7jGMmsatkj1VTh6VXiKizSD89RRSsERtqtnOudjAcDK0JDqpyv1C3YdVL0/44i+
+	I6Bi82Z44v0k0DSYzhNzUa35H4zcaFQv6PhnmJfFfZ1ha1i1u3xQSEjb3dLZ9TH/Sl2R2LJt3k+Vf
+	z12oX516FtTk0cRdTOacBWQQZXBVP9B5kolrfyTHx6IMKQpekx4iIYTaa9PUDNUrri9xMXROx0N5r
+	vKpgKXddCP970GKgNH8bGlFpqf+A==;
+Received: from submission.mxroute.com
+	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <oss@bydra.dev>)
+	id 1xgrLP-00000009ukz-36Zo;
+	Thu, 24 Dec 2026 23:31:32 +0100
+From: Dra <oss@bydra.dev>
+To: prcups@krgm.moe
+Cc: andersson@kernel.org,
+	abelvesa@kernel.org,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	taniya.das@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/4] clk: qcom: Add the Netrani global clock controller
+Date: Fri, 25 Dec 2026 09:31:21 +1100
+Message-ID: <20261224223121.97870-1-oss@bydra.dev>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261125-netrani-clock-v3-v3-2-9b19d320f422@krgm.moe>
+References: <20261125-netrani-clock-v3-v3-2-9b19d320f422@krgm.moe>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,133 +89,33 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 22:24:52 +0000
+Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: oss@bydra.dev
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] misc: fastrpc: fastrpc_buf_free() permanently leaks coherent
-  DMA/CMA buffers
-- [High] misc: fastrpc: fastrpc_free_map() skips unmap but still calls
-  dma_buf_detach()
-- [Medium] misc: fastrpc: dma_sem contention and false sharing in
-  fastrpc_channel_ctx
---
+On 25 Nov 2026, SignKirigami wrote:
+> +static const struct freq_tbl ftbl_gcc_ufs_phy_ice_core_clk_src[] = {
+> +	F(100000000, P_GCC_GPLL0_OUT_MAIN, 6, 0, 0),
+> +	F(200000000, P_GCC_GPLL0_OUT_MAIN, 3, 0, 0),
+> +	F(403000000, P_GCC_GPLL4_OUT_MAIN, 2, 0, 0),
+> +	{ }
+> +};
 
-commit 71328333e432f485a93d415b5294c299ecbe10bd
-Author: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>
+Is the 403 MHz UFS ICE rate specific to SM7435?
 
-misc: fastrpc: do not use the DMA API after the channel is removed
+I'm investigating mainline support for the Motorola Moto G57 (SM6435).
+Motorola's related parrot driver lists 75, 150 and 300 MHz for the
+clock at the same register offset (0x87074) [1]. Its device tree
+specifies 300 MHz as the maximum for core_clk_ice [2].
 
-This commit adds a rwsem (dma_sem) and a dma_dead flag to
-fastrpc_channel_ctx to gate DMA API calls on session and rpmsg devices,
-marking the channel dead before those devices are removed.
+With the ceiling lookup, a 300 MHz request would select the 403 MHz
+entry in this patch. Do you know whether the two SoCs need different
+rate tables here?
 
-> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-> index 283521a70ecfa..dca90e442de98 100644
-> --- a/drivers/misc/fastrpc.c
-> +++ b/drivers/misc/fastrpc.c
+I compared the sources with AI assistance and haven't tested this
+driver on hardware.
 
-[ ... ]
+Thanks,
+Dra
 
-> @@ -336,6 +337,13 @@ struct fastrpc_channel_ctx {
->  	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
->  	struct fastrpc_device *secure_fdevice;
->  	struct fastrpc_device *fdevice;
-> +	/*
-> +	 * Read side: DMA API calls on the session devices and on the rpmsg
-> +	 * device. Write side: fastrpc_dma_kill(), which sets dma_dead before
-> +	 * those devices go away.
-> +	 */
-> +	struct rw_semaphore dma_sem;
-> +	bool dma_dead;
->  	bool secure;
->  	bool unsigned_support;
->  	bool poll_mode_supported;
-
-[Severity: Medium]
-Does taking a channel-wide rw_semaphore on dma_sem introduce unnecessary
-cacheline contention on every FastRPC invocation?
-
-Every fastrpc_internal_invoke() acquires and releases dma_sem in
-__fastrpc_buf_alloc() and again in fastrpc_buf_free(), even though the write
-side fastrpc_dma_kill() only runs once during teardown.
-
-In struct fastrpc_channel_ctx, dma_sem also shares a 64-byte cacheline with
-the read-mostly flags and atomic_t ctx_seq, which fastrpc_context_alloc()
-increments on every invoke.  This causes cacheline bouncing across CPUs and
-sessions sharing a DSP channel.
-
-A per-CPU read-side primitive such as percpu_rw_semaphore or SRCU would
-avoid shared-cacheline bouncing on the invoke path.
-
-[ ... ]
-
-> @@ -417,8 +466,11 @@ static void fastrpc_free_map(struct kref *ref)
->  				return;
->  			}
->  		}
-> -		dma_buf_unmap_sgt_unlocked(map->attach, map->table,
-> -					   DMA_BIDIRECTIONAL);
-> +		if (fastrpc_dma_get(map->fl->cctx)) {
-> +			dma_buf_unmap_sgt_unlocked(map->attach, map->table,
-> +						   DMA_BIDIRECTIONAL);
-> +			fastrpc_dma_put(map->fl->cctx);
-> +		}
->  		dma_buf_detach(map->buf, map->attach);
->  		dma_buf_put(map->buf);
->  	}
-
-[Severity: High]
-Can skipping dma_buf_unmap_sgt_unlocked() leak exporter pins and sg_tables,
-while the following dma_buf_detach() triggers a use-after-free on sess->dev?
-
-When an imported dma-buf is freed after fastrpc_dma_kill(), bypassing
-dma_buf_unmap_sgt_unlocked() skips ops->unmap_dma_buf() and ops->unpin().
-For static attachments to exporters such as DRM GEM, this leaves the backing
-memory permanently pinned and leaks the exporter's sg_table.
-
-The dma_buf_detach() call immediately afterward still passes the freed
-session device (map->attach->dev) to dmabuf->ops->detach() and
-trace_dma_buf_detach() (which calls dev_name()), causing a use-after-free.
-
-[ ... ]
-
-> @@ -486,8 +538,15 @@ static void fastrpc_buf_free(struct fastrpc_buf *buf)
->  	if (!buf)
->  		return;
-> =20
-> -	dma_free_coherent(buf->dev, buf->size, buf->virt,
-> -			  fastrpc_ipa_to_dma_addr(buf->fl->cctx, buf->dma_addr));
-> +	if (fastrpc_dma_get(buf->fl->cctx)) {
-> +		dma_free_coherent(buf->dev, buf->size, buf->virt,
-> +				  fastrpc_ipa_to_dma_addr(buf->fl->cctx,
-> +							  buf->dma_addr));
-> +		fastrpc_dma_put(buf->fl->cctx);
-> +	} else {
-> +		pr_warn_ratelimited("fastrpc: channel removed, leaking a %llu byte buf=
-fer\n",
-> +				    buf->size);
-> +	}
->  	kfree(buf);
->  }
-
-[Severity: High]
-Does skipping dma_free_coherent() here cause an unbounded leak of coherent
-DMA/CMA memory across suspend/resume or DSP restart cycles?
-
-Whenever a daemon such as cdsprpcd holds /dev/fastrpc-* open across
-fastrpc_rpmsg_remove(), every buffer freed afterward loses its backing pages
-permanently, eventually exhausting finite CMA or reserved DMA pools.
-
-Although the commit message notes that userspace may still have buffers
-mapped, fastrpc_fops has no .mmap callback.  Kernel-only buffers such as
-fl->init_mem (at least 2 MiB per user PD) and fl->mmaps cannot be mmapped by
-userspace, yet fastrpc_user_free() leaks them along with exported dma-bufs.
-
-Releasing kernel-only buffers before destroying the CB devices and
-decoupling exported dma-buf backing storage from those transient devices
-would allow the pages to be freed instead of leaked.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224220647.2890=
-33-1-ramonjesusmiranda@gmail.com?part=3D1
+[1] https://github.com/MotorolaMobilityLLC/kernel-msm/blob/b51ed36a9427c98d59eec120854b9c68611fdefe/drivers/clk/qcom/gcc-parrot.c#L1076-L1103
+[2] https://github.com/MotorolaMobilityLLC/kernel-devicetree/blob/64a11ce2c479de36e0fb0a4bc036cfd2780cd182/qcom/parrot.dtsi#L1918-L1947
