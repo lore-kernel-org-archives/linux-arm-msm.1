@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798156059;
-	b=kj59yVjdOFSlILJXLYUbDb8HgdeI7bEYMe6/oDtADPNZ9qBMDKk2qVh/5bM2mRDk3tn4
-	 qifOP2od1B/kHiF10TDljRpkeZh7VDKBZiLDXu11uUOTxHBMd6B7cHX6ah4g9itt88VxD
-	 0e5PHXSG3p0UfO73Jaaj7L/GHQedaUqi11x6y1+Teh+ihvRchagcr/5Ow97ie8Df9I0im
-	 2n9DndAvOXEB/i4JK0nNKJTAQmMBrybKfLoWnK5goXKoUEj+pYo+fxTWpzPCH0l+qwgM8
-	 FuVi27Rx9O4FDFoU5TdAaOy+BD0f9QDOcZ8tusTrb6khQ3HxUluT0bP+CmuGB0Fw4sQ==
+	t=1798156338;
+	b=ft9bUwp0tHE5dbDwS4ZCocnYXCB8o8IUklouhhqfU+JtpPJl1mQFjx90C7g3odLIvLNk
+	 G9Y2qlviyOSGupRe59Nrs1TO08EXSU9SpSlPDRnfzA6Nn2s+1u5icXRmgHk7jhq8+PuGd
+	 ANNgNmK6Zbcw87KiRVS2Mq3LXPBy0GsMghdyn8dc4jElWkFIElgBSj3maTzqdZJEogqiw
+	 O6mBKXiy1ibfcqQRYAgx/fJPaVYdx/wW+L5qHYdiVOjMmWIR4EWldYa6IMlxFxMoPPVaL
+	 YSnj0WGxubuVNR9xE32WqKwQ9ZSnxhR5L/0gTKOErR8tp4dQ4lmlxaLg36iSfBhxlJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798156059;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+klLZMI3XZ4jvX1rZJErzunb1jVTQXJEblafBN2nlMY=;
-	b=RxA/bBWaadus1J1g7eec6oPE8sP+BmYvb1PJCo3PpgQEEjlkATDyKoMpfc1xjm1LFOzA
-	 LMcYGiyxzwfDF0FoVPtGvcmE+NNzAYx9s7r0f5OSGP2mm8VafN8wLjvZi4HvuDaYBEnDS
-	 EJA+OWx7aM25GrA9J9RzRTgqS0tF9n3L14PcFmg/Lsy7D3K0/Ql3MXsNiHMY6VlO3DrX0
-	 Vc4NRY3Y4d3B9+tIqWjI3WNaUvX6UZGnmjnpFWz9OfYlneqThLIR99ktBFnpfwc/D3wBw
-	 TZj277ABFJ1WQlrmEYanrBc3hY80u2WCiEHlB70qGtiBVtOvC5vrn/pIsjS/EiAJbCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798156338;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2FMRhbZcsTkEO5O5L+BzvYdQmdJ26BZ6MDsq4Jw5Kf0=;
+	b=O9pop13Q6lI6ilcFFvoInS4hgalMJvxvpQO/WU8Z+Lo0dSxIV7Ut8lcMKFG+VzuGvcHt
+	 ii+m3Wa8Rfi0aI+7tiMpKmReiZtPiGQU8Uygwo+v/dDwekM6c5nmwPjlqIDkr2ToxrMKe
+	 5SqSsMVlaGDSvslo12UKDJvEUyc7nTotMtk+J95CD/Z5Y5WZWgj+p5ogWzJlEv9RHwweG
+	 wAOawRNnD+ckfuSl+WJ3pQbxivMsZEZ++/WoIu2+7zkrHd7l98o4OIn2lCMTMhRQXIL92
+	 PmPic8c39/Z5mOCdR+W9GiZF0A2TyC+xst1Rug5YhtoP+xA3H4iWv5rJaDUFtoojLlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Azi4GYkj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="ov/sSzDq";
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5A5606A321
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 23:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCEE606A320
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 23:52:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCEE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Azi4GYkj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F2B1F000DC;
-	Thu, 24 Dec 2026 23:47:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798156058;
-	bh=+klLZMI3XZ4jvX1rZJErzunb1jVTQXJEblafBN2nlMY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Azi4GYkjAbamv9SUA04K5X9nAxFV3YwA/4zm/L2QoAWWW7TsP9Qz9ujvIfd7k8TYu
-	 f2dJH8hxrDFiaynq02U16oUWIWn+yCS++KhGkHt42AzSjXP+AOvimq+AYqkyckMlnz
-	 I31RYAXirrBQp67BHo8eOkgkvMqtfTRdnVA614bxv3d0f7Wvxgo8EZDur1FxmDP3h9
-	 Yn9fhErHnMCo1tDF377dYWAc/Mv+Z7rNIae4gI3vPqJnOPNiN8CWNvDOEi/YlbzHSB
-	 h0GibTvLSRbaatXYgRPMytXU7DJn+9No4DqnXl2l5EOKvpr1MYRwp2HQhYRmQmymTe
-	 /g0x9hBLK+qjA==
-Message-ID: <sashiko-outbox-287760@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/6] iommu/msm: tie the page table lifetime to the
- domain
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261225-fix-qcom-smmu-v3-4-66f5809aaf3d@oss.qualcomm.com>
-References: <20261225-fix-qcom-smmu-v3-0-66f5809aaf3d@oss.qualcomm.com>
- <20261225-fix-qcom-smmu-v3-4-66f5809aaf3d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ov/sSzDq
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9248f394562so31602366d6.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 15:52:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798156337; x=1798761137; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2FMRhbZcsTkEO5O5L+BzvYdQmdJ26BZ6MDsq4Jw5Kf0=;
+        b=ov/sSzDqJuXc2xGCs824/8g+RQWDQAYzmHYy8HWsRmkmJhrJkF/fcZj8+Azqemhfju
+         nSD/cKrjWznk4+RSsNrSU2IiNfDKoe2P5Plp8s+2/pPsnpSCct683hdX8FMHo5mm8gn7
+         zQcytvY+hwDN5ZnGAsm+aacDbMezX3aOVN0am6VIWNTPC0M/W9YUVO99BnlYPvTw12JV
+         LTAqDQWA8vlF8hYnWS+gFImapatyJSK76khHaxlzWj0UGcqVscPIexHHB5Q2AgCn7GmF
+         /4m6JIX0DGuMu9sryGK7s5kYehu9rF9vdq64AorAIFtJ08fHm1nYzBqk4uWNZSfswaxu
+         USEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798156337; x=1798761137;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2FMRhbZcsTkEO5O5L+BzvYdQmdJ26BZ6MDsq4Jw5Kf0=;
+        b=eXMoaNseOUT5XdUAoNizGJ47Zlg+gm2YJCWQTpII3jBqPQ3aFRgUOXBe0T+pPi+bAu
+         f9mS/76aafDBwUSPwVRLl3g0XeTSyNZ/KL9wuV23r+4v+AxRvuc2zCRvef73XkDskzew
+         bE6OwyT9kal+0FFUVKKrre4ixfIM+39XyAER5rVuvoeJpswn83DEc1RPlfRQ0HijJPcF
+         SIkUWY1Jfm4NwHRwYFVKW2vhC8ChP8ElLNKhZloOyacHhW7E9aOmFKF0ihkSq+2seQmq
+         6FH/nVUzVOp8e+BnMI27E1ffXG4nvEE0Jmup7gjtZNnDe/2IU91Fp1wgonTfld0iKy8L
+         tvmA==
+X-Forwarded-Encrypted: i=1; AL+hErGIujLJLmzOctQFEoeFCwvi563emrdmLreR19JvQjDmy1IbtF7TNud3d8Dj8VjNYmk0QYQV3kgIN7V4IiPk@vger.kernel.org
+X-Gm-Message-State: AB4q+uGh4JLbs4XDfNRpBVheEnrt0RF3U/FZP+h+7MaHTGGF8pNsvqnS
+	hiinreOrUsp2ncEmmR+EhqZ8vRQrqQfVZ1Hg8v+qb6hnTBel4ynntfTw7aJRXGcRsNk=
+X-Gm-Gg: AZFdTZcLuWSitBE3MQhh0d4cwPi8C6UdKIXml5AG7HOzf3IzzZTAcPYjX9kokIlPBER
+	xfNp7K29FgIDzxJJ/xu2jempuOHNdsDiHuxvBPDINhRqUx0rc0x4ZS5DlX5It/hMINQzoYQ2bQc
+	kLlH0TvYx2MVjzEhKwDKnH7/GfohsCeA/cQzCvKXToCuX08B+FiqxFh8LISkzPWQVtCv1G8J2q3
+	0a1f6t4zim8zZ1ZSNXe2SAwBYJ2hsEqgl0GlKmL2+CDJYAA5VyFnZUm1v1Q3YRwZ9npmluFgylC
+	k9IIVFe8X1yrJkX/kaaOylHpJz2Cw/eI8hMD6tIURpYfJIuXS1+qqxh0qAVRL/iLaxsvK5N03AO
+	D6b4/2m81C34ME2PiWsCGf6TsDFlhT36pnT/Rml0iEQYZtV774O60rbwdTjU7dWPQlduyjgi90O
+	MlqnQlN1IwXc/tWHHmrz5weLdJ1H4WYmNQLRk5PbldVl8KKV33yPQ13sGAB4VJRSrRsrjKMqbyZ
+	NTSzLjG23vSsIJmW1WF82ZtzFmEaDIxLehtCnB592F/nfJ5jCwH7RTUanBoploWBYUwRzJoyD/d
+	QkveDHGRBuAloN8/yGrXcKBcIEY=
+X-Received: by 2002:a05:6214:4b0c:b0:924:975d:52d0 with SMTP id 6a1803df08f44-9249fcca468mr196603066d6.11.1798156336707;
+        Thu, 24 Dec 2026 15:52:16 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm139890546d6.9.2026.12.24.15.52.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 15:52:16 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	Stephan Gerhold <stephan.gerhold@linaro.org>,
+	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH] usb: typec: mux: ps883x: omit CONN_STATUS_1_DP_SINK_REQUESTED on DP Pin C/D/F
+Date: Thu, 24 Dec 2026 18:52:10 -0500
+Message-ID: <20261224235210.29073-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,167 +101,54 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 23:47:38 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] iommu/msm: msm_iommu_domain_free() triggers list corruption in
-  __flush_iotlb()
-- [High] iommu/msm: multi-device attach double-adds dom_node forming a
-  list self-loop
-- [High] iommu/msm: direct domain switch leaves context bank 0 on freed
-  page tables
-- [Medium] iommu/msm: unlocked priv->iop check in msm_iommu_attach_dev()
-  races on init
-- [Medium] iommu/msm: partial multi-IOMMU attach failure leaves active
-  TTBR0 on free
-- [Medium] iommu/msm: __flush_iotlb() and __flush_iotlb_range() lack
-  msm_iommu_lock
---
+ps883x_set() currently sets CONN_STATUS_1_DP_SINK_REQUESTED (BIT(1)) in
+REG_USB_PORT_CONN_STATUS_1 (writing 0x87 instead of 0x85) for DisplayPort
+Pin Assignments C, D, and F.
 
-commit 8e703b344b37e452a3b0ba86a34a06a949a67d10
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+On a Dell XPS 13 9345 (Snapdragon X1E80100) connected over Type-C to a
+Dell U2720QM 4K60 monitor in 4-lane DisplayPort Alt Mode, live hot-replug
+consistently fails when 0x87 is written: DP AUX EDID reads fail, LTTPR
+link training fails (-6/-104), disp_cc_mdss_dptx1_link_clk gets stuck
+off (-16), and the monitor's internal USB hub disconnects in a loop
+until the monitor is power-cycled.
 
-iommu/msm: tie the page table lifetime to the domain
+Omitting CONN_STATUS_1_DP_SINK_REQUESTED (writing 0x85) resolves the
+failure completely: cold boot and repeated live hot-replugs across both
+cable orientations attach cleanly at 3840x2160 with zero DP AUX, LTTPR,
+clock, or vblank errors.
 
-This commit moves page table teardown from msm_iommu_identity_attach() to
-msm_iommu_domain_free() and guards msm_iommu_domain_config() in
-msm_iommu_attach_dev() so page tables are allocated only on the first
-attach.
+Sending as an RFC because I do not have access to the Parade PS8830
+datasheet to verify whether BIT(1) is a UFP_D/sink-direction flag that
+should never be set for DFP_D hosts, or whether other PS8830 boards or
+docks depend on it.
 
-> diff --git a/drivers/iommu/msm_iommu.c b/drivers/iommu/msm_iommu.c
-> index ece7b2d4913e5..31eae65abdbf0 100644
-> --- a/drivers/iommu/msm_iommu.c
-> +++ b/drivers/iommu/msm_iommu.c
-> @@ -327,11 +327,12 @@ static struct iommu_domain *msm_iommu_domain_alloc_=
-paging(struct device *dev)
-> =20
->  static void msm_iommu_domain_free(struct iommu_domain *domain)
->  {
-> -	struct msm_priv *priv;
-> +	struct msm_priv *priv =3D to_msm_priv(domain);
->  	unsigned long flags;
-> =20
-> +	free_io_pgtable_ops(priv->iop);
-> +
->  	spin_lock_irqsave(&msm_iommu_lock, flags);
-> -	priv =3D to_msm_priv(domain);
->  	kfree(priv);
->  	spin_unlock_irqrestore(&msm_iommu_lock, flags);
->  }
+Fixes: 257a087c8b52 ("usb: typec: Add support for Parade PS8830 Type-C Retimer")
+Assisted-by: LLM
+Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
+---
 
-[Severity: High]
-Can free_io_pgtable_ops() walk a corrupted priv->list_attached here and
-crash in __flush_iotlb()?
+Notes:
+    Tested on v7.4-rc5 on Dell XPS 13 9345 (X1E80100) with Dell U2720QM (4/4 clean 3840x2160 attaches across cold boot, same-orientation hot-replug, and 180-degree cable flips without monitor power-cycling; regmap 7-0008 verified at 0x03/0x85/0x00 and 0x01/0x85/0x00); build-tested on linux-next.
 
-msm_iommu_identity_attach() never unlinks iommu->dom_node on detach.  Once
-a device attaches to another domain on the same IOMMU, list_add() moves
-iommu->dom_node onto the new domain while the old domain's list_attached
-still points to it.
+ drivers/usb/typec/mux/ps883x.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-free_io_pgtable_ops() calls io_pgtable_tlb_flush_all() -> __flush_iotlb(),
-which follows iommu->dom_node.next onto the other domain's list head and
-passes an out-of-bounds msm_iommu_dev pointer to __enable_clocks().
-kfree(priv) also leaves iommu->dom_node pointing at freed memory.
+diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
+index 988c7a6b259e..e93be3ebd246 100644
+--- a/drivers/usb/typec/mux/ps883x.c
++++ b/drivers/usb/typec/mux/ps883x.c
+@@ -277,8 +277,7 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
+ 				cfg0 |= CONN_STATUS_0_USB_3_1_CONNECTED;
+ 				fallthrough;
+ 			case TYPEC_DP_STATE_C:
+-				cfg1 |= CONN_STATUS_1_DP_SINK_REQUESTED |
+-					CONN_STATUS_1_DP_PIN_ASSIGNMENT_C_D;
++				cfg1 |= CONN_STATUS_1_DP_PIN_ASSIGNMENT_C_D;
+ 				break;
+ 			default: /* MODE_E */
+ 				break;
+-- 
+2.56.1
 
-[Severity: High]
-Does freeing the page tables here cause a hardware page-table walker
-use-after-free after a direct domain switch?
-
-msm_iommu_attach_dev() ignores its old domain parameter and checks
-if (master->num) to detect an existing attachment.  Because context bank 0
-is falsy, moving a device directly to another paging domain allocates a
-new context bank without freeing or resetting context bank 0.
-
-When the old domain is then freed, free_io_pgtable_ops() releases its page
-tables while hardware context bank 0 still has translation enabled and
-TTBR0 pointing to them, and context bank 0 is leaked.  If master->num is
-non-zero, the direct switch fails with -EEXIST instead.
-
-[Severity: Medium]
-Can __flush_iotlb() race with concurrent attach or master registration
-when called from msm_iommu_domain_free()?
-
-CPU0                              CPU1
-msm_iommu_domain_free()
-  free_io_pgtable_ops()
-    __flush_iotlb()               msm_iommu_attach_dev()
-                                    spin_lock_irqsave(&msm_iommu_lock)
-      walk priv->list_attached      list_add(&iommu->dom_node, ...)
-      walk iommu->ctx_list            <-- data race on lists/master->num
-
-Moving free_io_pgtable_ops() here runs __flush_iotlb() outside both
-group->mutex and msm_iommu_lock, while writers to priv->list_attached,
-iommu->ctx_list, and master->num hold msm_iommu_lock.  __flush_iotlb_range()
-has the same missing lock during map/unmap TLB flushes.
-
-Acquiring msm_iommu_lock inside __flush_iotlb() and __flush_iotlb_range()
-would serialize these traversals with attach, detach, and of_xlate.
-
-[ ... ]
-
-> @@ -413,9 +414,11 @@ static int msm_iommu_attach_dev(struct iommu_domain =
-*domain, struct device *dev,
->  	if (!iommu)
->  		return -ENODEV;
-> =20
-> -	ret =3D msm_iommu_domain_config(priv, iommu);
-> -	if (ret)
-> -		return ret;
-> +	if (!priv->iop) {
-> +		ret =3D msm_iommu_domain_config(priv, iommu);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: High]
-Will attaching a second device on the same IOMMU to this domain corrupt
-priv->list_attached into a self-loop?
-
-struct msm_iommu_dev embeds a single dom_node.  Once the first device
-attaches, iommu->dom_node is already at priv->list_attached.next, so the
-second attach falling through to list_add(&iommu->dom_node,
-&priv->list_attached) points iommu->dom_node.next at itself.
-
-Any subsequent walk of priv->list_attached in __flush_iotlb(),
-__flush_iotlb_range(), or msm_iommu_identity_attach() then loops forever
-with IRQs disabled.
-
-[Severity: Medium]
-Is this unlocked priv->iop check safe against concurrent attaches of two
-devices in different IOMMU groups to the same domain?
-
-Because generic_device_group puts each device in its own group,
-iommu_attach_group() only holds per-group group->mutex.  Two concurrent
-attaches can both see !priv->iop and sleep inside alloc_io_pgtable_ops(),
-overwriting priv->iop and re-initializing priv->pgtlock while in use.
-
-That leaks the first page table and its l2_tables slab cache and leaves
-the first device's TTBR0 on the leaked PGD.  Without barriers, a reader
-seeing a non-NULL priv->iop can also observe stale priv->cfg fields on
-ARM.
-
-Allocating priv->iop and initializing priv->pgtlock in
-msm_iommu_domain_alloc_paging(), or serializing lazy init with a
-per-domain mutex, would avoid this race.
-
-> =20
->  	spin_lock_irqsave(&msm_iommu_lock, flags);
->  	list_for_each_entry(iommu, &qcom_iommu_devices, dev_node) {
-
-[Severity: Medium]
-If this loop fails on a second IOMMU for a multi-IOMMU device, does
-msm_iommu_domain_free() free page tables still active in hardware?
-
-Devices such as apq8064 mdp4 span multiple msm_iommu_dev instances.  When
-the first iteration programs TTBR0 and enables translation and a later
-iteration jumps to fail:, the earlier IOMMU's context bank is never reset
-or freed and its dom_node stays linked.
-
-Callers such as msm_iommu_new() immediately call iommu_domain_free() on
-attach failure, so free_io_pgtable_ops() now releases the page tables while
-the first IOMMU's context bank still points to them.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-fix-qcom-s=
-mmu-v3-0-66f5809aaf3d@oss.qualcomm.com?part=3D4
