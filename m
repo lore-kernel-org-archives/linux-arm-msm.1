@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135453;
-	b=ZFWnZ+RAHtDvHs4+tnHMhjG+BkFY4FSrJQRUDYHjRwDAiE7Sktl0mWqRVhQgZzYymhCl
-	 I4uDoThEJsXr3FMnFf599WNf0NP8yZp8QWNjbmG0bU6eNJzV8ZgYzSYCOIEPLQxhfZ7k9
-	 c+EzMH2azDeG41+OivDKLssAYnx0yC6h9uWOxY0KwETpozUs4PnSnSsHJSFOeKCrHagy9
-	 NcPb3bL0JRDSOgvJJC70hcrpozCx9kDXGM3QFkXK6qdIhZJQ8A86d7xv0kUw/xuxPhO3x
-	 0N4wDzr4FulHlJd8/hyZOnCTTL10JobS2W7ptPfDv/pXwS/181ludQsI2MqRsf9+NVw==
+	t=1798135710;
+	b=b7B41DyPrPhdG6eijKcmWf/qCF2AuSj9bUmXwtGV/zWbmfhPL9xiGkGlagLFIFD7iUOp
+	 Lqjz9U2ig1SOuEEnTxdbQxuREoRuMARED5iMkrFQvx7SLl6eJFEWDl1FEiieArag93WNp
+	 n4UYFOabSOANALk/8P0J/n4VE2hvi+Ji96iOitURmuNOSL4F2eQFYKzTmH+QvzXJkjE+F
+	 FXxR8HWWiZZjOw9hYuMOaIbe1fKQ3828FtQ6TS5qeLciC0GngEZxjyS3+pMxsqoRO911F
+	 GCwFDyWCzYE5pwmCLPrWzBqV9Y1Xp4x7XAc8UHNyFoa3BvL6BJ2DsoSSfvz24NASMug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135453;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4NCShBs+R9ajNEtPs+QP5sa3TePHClLtKjHoTG5qE8k=;
-	b=QPFdBxjaK5iVZUz4GYWpFDpDIKvIhqpxQZS8uzM38ss7N5FMg5N/b1QFLW25Pm5ylBSX
-	 xATjzby1YMUQCsx9jPRWttpYB7jBtxgiCx4AHOcvY9SQA3lsSIQTwwdMZ7o1upFGOX8LU
-	 fRrWzzVWL3uNi/nQ6Q3e8tUqzfWgYqKfLTJZLsoy3AdX5MeYKO7qfSJkNvZS+sJh7Qfm/
-	 47hNO6TBQ53oZKFTLEjw7xJ+vpAJtB93xEbj4KMRP8FF/WYSos34ZwsuyGn84sOvvYEkY
-	 q2JudMbiLvY1+xSjINiD5Q2x6aZyCZrzMetjRWcOmx68PlUP131hwkZ6HhJSkL0o5Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798135710;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DU5pXMuZkkallhnT1HE3qxlTQczjdDwMAauB5k11O2k=;
+	b=hAJmWdqSwzUSd8ov4b2W3XzycqT3L7DPETfice8jphCl9l4Cep2y+n6L0zPtrmNb1F6Y
+	 SkimGS+HZIH8xqcMp+1f73gtR/4oZhNmjS9ZcQBGDfSitCOy7z8LOfTsBJhsadBcWWf7k
+	 z4HipBvvILvj4i/UAcPMuLTKalHJghSW6gFFtS89H34RlQaLn22R3ZNTcsI7FVQvntETs
+	 Fs34alx7J4Q5tZM7CLNY46crPXh8wZXyig+lE5wi//KgWws+aMhnMQGvqLKGY9uetfeUE
+	 IPoP60rqFAuSYlcCR/a6LBvpsgL/LDpz+xzmsky81sgCp5p/k9AOxfzIz200lGIqxXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Zvwo4i+Q;
-	arc=none smtp.remote-ip=79.135.106.26
-Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIaockxr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B27E1606A321
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 18:04:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B27E1606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADF70606A32A;
+	Thu, 24 Dec 2026 18:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=Zvwo4i+Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798135448; x=1798394648;
-	bh=4NCShBs+R9ajNEtPs+QP5sa3TePHClLtKjHoTG5qE8k=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Zvwo4i+QRj5q/hRLeSkHtfdz9eOxTJ2OpphaUI7kscyXeEMf3/LGQLSoj0wU2WB9y
-	 i+5vG0BL7TDGjZNI6LeWO2LPd7tYrue/koDuWNTQsAgG1lhBAwRGwERWVW8SvXVxQs
-	 4QQgLpwYU3PNWRc3NKApbOZLQTQKAt7VWgl57tPVG27T9OeveAvSwWRMtoTYiI9E7M
-	 FAv0SlPJMckYM3cQhvO4K2+09Q5umm7ngIMn2VWNUwxnV0QK7xPNnn8tndB2B/ksaT
-	 1U5BiEq9ppU+GWNrXPLWdpAXcU7pNjK9YhJgIXcihhFLqSUiM4qsGIu0YB/diLX4iS
-	 y4QXK2lVy5/Qg==
-Date: Thu, 24 Dec 2026 18:04:02 +0000
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
-Subject: [PATCH 6.6.y 2/2] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-Message-ID: <20261224180335.3999269-3-arsenova@a7snv.com>
-In-Reply-To: <20261224180335.3999269-1-arsenova@a7snv.com>
-References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org> <20261224180335.3999269-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 9be719135d3fc07c2153abec9c37eda8a973c105
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YIaockxr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06F1D1F000DA;
+	Thu, 24 Dec 2026 18:08:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798135710;
+	bh=DU5pXMuZkkallhnT1HE3qxlTQczjdDwMAauB5k11O2k=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YIaockxrkxydgf2+rMlHL3MlJe5Mv4etXC5ncawoQLjoziwBSMDfy0oAXLdBzvc0X
+	 XxF/R3ApKNs+tBrkdPpwk2sF8l8i6y+IDkWAcXn80hTOb9gFHwg5bnC7d2LMuYYkPi
+	 eF6YcBfqdsCxqx07Q432TOGCeEYRyLe7nC9+pbPUKMv2I7iCVH3bxwAqF8pCaxQ9fK
+	 KyndWKI6mPOmGY28Dnqwm6zhMlzj90FPSMK/fyX39alS86qFZwJGOnzZfHaQXxQlog
+	 8CWiIB9z7ha4pSBuXZsjNbNkf661QJTEt1SjXX1Ypdycn04m+pzVGYJwun9OYR+aMN
+	 K3ldGul43pyzg==
+Message-ID: <sashiko-outbox-287584@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 3/4] iommu/arm-smmu-qcom: Vote for the interconnect path
+ of SMMU-v2
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Fabricio Akio" <fabricioakio@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-sdm630-mmss-smmu-path-v1-3-59eb5f9fc6d7@gmail.com>
+References: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
+ <20261224-sdm630-mmss-smmu-path-v1-3-59eb5f9fc6d7@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,98 +61,93 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 24 Dec 2026 18:08:29 +0000
 
-From: Michael McAllister <me@michaelmcallister.org>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] iommu/arm-smmu: probe enables clocks before
+  impl->runtime_resume() icc vote
+- [Medium] iommu/arm-smmu: suspend and shutdown drop icc vote before
+  disabling clocks
+--
 
-commit 0b70f26a31f3ffd2e4fa3f29f23a0da86dcb1bf5 upstream.
+commit eb7e79e1a4054ee007f80a5445ff4710ce628feb
+Author: Fabricio Akio <fabricioakio@gmail.com>
 
-Unregister frees hu->tx_skb before hci_unregister_dev() waits for an
-in-flight HCI close or reset. That path can still flush the same frame,
-causing a use-after-free or double free.
+iommu/arm-smmu-qcom: Vote for the interconnect path of SMMU-v2
 
-Unregister HCI first, before clearing protocol readiness and cancelling
-write_work. Skip the HCI flush and close callbacks during unregister;
-the transport teardown frees the frame and closes the protocol and port
-once setup and HCI close have finished.
+This commit wires qcom_smmu_v2_impl to qcom_smmu_icc_runtime_resume() and
+qcom_smmu_icc_runtime_suspend(), and sets qcom_smmu_icc_init() on
+qcom_smmu_v2_data.
 
-Flush controller TX after stopping UART work, before protocol and port
-close, so previously accepted bytes are discarded rather than drained.
+> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/a=
+rm/arm-smmu/arm-smmu-qcom.c
+> index 106dfd4032c8e..63bdaec4235a2 100644
+> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> @@ -687,6 +687,8 @@ static const struct arm_smmu_impl qcom_smmu_v2_impl =
+=3D {
+>  	.def_domain_type =3D qcom_smmu_def_domain_type,
+>  	.write_s2cr =3D qcom_smmu_write_s2cr,
+>  	.tlb_sync =3D qcom_smmu_tlb_sync,
+> +	.runtime_resume =3D qcom_smmu_icc_runtime_resume,
 
-Fixes: 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in hci_uart=
-_unregister_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ ee43bade37c4 and 62fd917f6d2d are not in this tree, they need
-  disable_work(). Put the HCI_UNREGISTER check into hci_uart_flush() and
-  hci_uart_close() as they are here. ]
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
----
- drivers/bluetooth/hci_serdev.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+[Severity: High]
+Can arm_smmu_device_probe() hang the SoC by enabling the SMMU clocks before
+qcom_smmu_icc_runtime_resume() places the interconnect vote?
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.=
-c
-index 33ccf87623ea..2289b56846d0 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -97,6 +97,9 @@ static int hci_uart_flush(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p serdev %p", hdev, hu->serdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb); hu->tx_skb =3D NULL;
- =09}
-@@ -142,6 +145,9 @@ static int hci_uart_close(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p", hdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
- =09=09return 0;
-=20
-@@ -400,6 +406,10 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09/* Wait for init_ready to finish to prevent registration races */
- =09cancel_work_sync(&hu->init_ready);
-=20
-+=09/* Drain HCI setup before clearing protocol readiness. */
-+=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+=09=09hci_unregister_dev(hdev);
-+
- =09proto_ready =3D test_bit(HCI_UART_PROTO_READY, &hu->flags);
- =09if (proto_ready) {
- =09=09/* Clear HCI_UART_PROTO_READY under the write lock so a
-@@ -421,16 +431,16 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09cancel_work_sync(&hu->write_work);
-=20
- =09/* Free any partially transmitted frame left over by write_work now
--=09 * that the transmit path is fully quiesced. hci_uart_close() would
--=09 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+=09 * that the transmit path is fully quiesced. The HCI close and flush
-+=09 * callbacks leave transport teardown to us during unregister.
- =09 */
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb);
- =09=09hu->tx_skb =3D NULL;
- =09}
-=20
--=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--=09=09hci_unregister_dev(hdev);
-+=09if (proto_ready)
-+=09=09serdev_device_write_flush(hu->serdev);
-=20
- =09/* Close the protocol before freeing hdev (intrinsically purges queues)=
-.
- =09 * Some protocol close handlers (e.g. qca_close) may still access the
+Unlike arm_smmu_runtime_resume(), arm_smmu_device_probe() enables clocks
+first:
+
+drivers/iommu/arm/arm-smmu/arm-smmu.c:arm_smmu_device_probe() {
+	...
+	err =3D clk_bulk_prepare_enable(smmu->num_clks, smmu->clks);
+	if (err)
+		return err;
+
+	if (smmu->impl && smmu->impl->runtime_resume) {
+		err =3D smmu->impl->runtime_resume(smmu);
+	...
+}
+
+When probe runs after icc_sync_state() has dropped boot votes (such as
+loading arm-smmu as a module or rebinding the device) and no other MNOC
+client holds a vote, enabling the SDM630 MMSS SMMU clocks without an active
+sdm660_mnoc vote can hang the system.
+
+Calling smmu->impl->runtime_resume() before clk_bulk_prepare_enable() and
+unwinding on clock enable failure would match arm_smmu_runtime_resume().
+
+> +	.runtime_suspend =3D qcom_smmu_icc_runtime_suspend,
+
+[Severity: Medium]
+Does arm_smmu_runtime_suspend() drop the interconnect vote too early, before
+disabling the SMMU clocks?
+
+All three teardown paths in arm-smmu.c (arm_smmu_runtime_suspend(),
+arm_smmu_device_shutdown() when runtime PM is disabled, and err_impl_suspend
+in arm_smmu_device_probe()) call smmu->impl->runtime_suspend() first:
+
+drivers/iommu/arm/arm-smmu/arm-smmu.c:arm_smmu_runtime_suspend() {
+	...
+	if (smmu->impl && smmu->impl->runtime_suspend) {
+		ret =3D smmu->impl->runtime_suspend(smmu);
+		if (ret)
+			return ret;
+	}
+
+	clk_bulk_disable(smmu->num_clks, smmu->clks);
+	...
+}
+
+On SDM630, both SMMU configuration and MMCC configuration sit behind
+sdm660_mnoc, and mmcc holds no interconnect vote of its own.  On system
+suspend, if the MMSS SMMU is the last active voter, dropping the vote before
+clk_bulk_disable() lets RPM gate the bus clock during MMCC register writes.
+
+Disabling the clocks before calling smmu->impl->runtime_suspend() in those
+paths avoids an unclocked bus access or hang and mirrors resume.
+
 --=20
-2.98.0
-
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-sdm630-mms=
+s-smmu-path-v1-0-59eb5f9fc6d7@gmail.com?part=3D3
