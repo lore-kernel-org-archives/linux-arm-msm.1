@@ -1,151 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798081611;
-	b=BgTWykKEpJt4qYcWguNA+wqDKckJK2DhlanKy8HSokBMxuHTLJPnuCyNL9lfD/7zDimR
-	 0Y2iDByRB+fvq9zi3ncItKcCnrKnuMDLv+EMUtdo4PlPFty0gXjZMDbrmK6ZfudZvfGwx
-	 mht8YqeabIqAvLOBP/hY4sZklxS3WNdT8p6tFKICz9oL1pa99PWCWIAL007f+t9PuTEeQ
-	 avM1nALRGFnEkX7lp++sh3ysg1jD7cCzkFbTtMEbLVhHH6jy3c23n0XKA1Z19b2Ae6+Rg
-	 l2oQltwTWgnyy5X9ZffQwNiBHm+VsauIuEG5HzLLTIEO0gMiP9yHCRbzMYGAoXnJKMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798081611;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 Date:Message-ID:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=rD2obwAKBG3qg+Dk4ZLfNQF0IlpvG6t5Rwfr5V4A4gI=;
-	b=yNNzLxGhpM4jywBqH1EDFq3+gbv8rSXrm6aHC4gMxDZw9DMoA5JAjfEu9r04UKfIGY7A
-	 Unko4b7xgiDFosOHRWsJUmLi5Zripwebah0At9N3gWzqs083Ohj5ctufRaGZG2yoZ4bmf
-	 dRF/wozcegmjnxi0bgFaWXjk4Umktz/o/yqNLlHdV1rUnPvr1BWUWPzklWDNDGi0xd4xs
-	 0vqqDKq3fIfY+S3X7cjEmNKFkaZAV6NG/U6bQ1ARvGWpYZpbOgF6x1KJ9DO3IYXSVxw26
-	 C7VTGVWrKqIlZzc0jNXbVGb0OH3en2uDvbd7/DanyxEjtKeFeJWv/VtFR+hP8sPL9Sw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="mK/Y+5IH";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gSDixX8T;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798082502;
+	b=yFGEiPP5V8iXYVqeFdRQPtR1YaA46k+HGgIHg1YBFqIy6S9RNHz4h0JMgyp8hfjkPsW3
+	 oQno/YK2fRByJkVry8GerLsEks216Vtx6u1B3G7SkqQf2Vb1o6CE+rKMZbMv8CW7Jamn/
+	 xD3fORwfsaUm/IBQNxU1qllWANnOsYn1ibtUEKjQMxUNsgHpywH+t9PzrzVrMdxQnsger
+	 je/T+ztLPEyMpLOpijxUQMqGUtG8zTdLU73u9kznNeQf4oco+jKjrPFzrkujT1IaJp0Kk
+	 6nYDR2Oo1340rsZlrbC08daKw9naJzf/Wyto81QOMf7mhvjoBUeC6rAvzkl7xRaURLw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082502;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yvgkPvweoyHeUBT0e+T6D91N1Y0YdTjLPzIwCqLTZdU=;
+	b=BWVByC44SyFkQ1CBW82gkrQqZlHu/42+RuZ4+hxV8bUAF3PF0ndG9C7Xj/ZA7B6Ck13l
+	 sgxc8qsFSVYqicFtYtkTLzAwoA0bXV8lcmBjAf+E2tBPvGGQY3OwDDxHqz7u+5ny1VkHy
+	 JyrVCV97BHwx3Ef+BIWp/muR1rBj8/Zw+vo4xyCkZzxnu24zqgNOt2tACMKNt9gslcz/S
+	 RKNHpHE36qv4kakhGIy29Dyk5plI9nfK0DCK97hcVFcHBrkMYFeWNMF2aANCZ7lr5/bZJ
+	 QWsPSwdcU4j/PcvTBMmsCBLPaBpi8yuRm9T3KrbKwcznbApvlgsEuLrJe7amte8ps5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ub5woFvA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9181D606A31A;
+	Thu, 24 Dec 2026 03:21:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ub5woFvA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798082502;
+	b=f0fSz/yOuJk/pnAqd6/F8ZUaBDzvJEoOMm9GmRDHvrh9Q8aEq17OQ4NN62cW4IT8ZdzM
+	 5whePN7Vb2+zKOIaAWW2hr8qwqIMwbfQ8oyrZxjlLplhI0xvKH0jNJ9vXbGRIZESOIhTR
+	 +z26VDXF46pXkq3bHNXALMYSv3kVHVtX7UxIJxQpZ/xL4PtnIVtc+R5JcngU4xmI9nbrI
+	 O4YV3Ekw9C+8ZJn93N4/Uc4rPzu/WBa8vMzwEzMspid3Em4H4ZLB2dHQT+jmoV25B8+F4
+	 miEHjuuhMSvr0yIbvrSYBETXkkF7eQsdxH2mS21+ipwtr2ZG1pjTL6DPLKZebTf6wiQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798082502;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yvgkPvweoyHeUBT0e+T6D91N1Y0YdTjLPzIwCqLTZdU=;
+	b=T4sLW3ihAG7V8qbbfDyRV0oLWFOd7JB+4UO4SubJVMO3bEzkqsUQM8UGSaScf+JcQJ3Y
+	 X46V+ky7SWkjpx6pkwc7bule2LV53t+CQMHGXKe5K5WBlS6HcwAy6V/Ovh3CSMGatMTJX
+	 FLj+ntFjQqVd6t3gsvpfZOSeATI9RzjwxttWinn7vhN6zQzxe+wy59Crs7zGmoC76czre
+	 yR2FQfIS38KWDFE0VfTzw4MIIF0DtSa7CDzGzqeFpj0ofJoUUAzXBVWG9DjFicnOMTatq
+	 SkCszIARSGcH1KvMMyd7skR3m42ah+ftaRPUdhvjdtNt7PKgkcCLZrnCzxIpBllJI6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060DC606A31A
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:06:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 060DC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mK/Y+5IH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gSDixX8T
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO1aBTa3349127
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:06:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:references:subject:to; s=qcppdkim1; bh=rD2obwAKBG3qg
-	+Dk4ZLfNQF0IlpvG6t5Rwfr5V4A4gI=; b=mK/Y+5IHy6DpVcgqQP2v0XH/1HzGJ
-	gT/Vnlgd0NYdYm+7xBeQ4YCSso87YUXei0T4OygcLqhjfzbHDsiyM3l6uUH/dXUc
-	1KunE8Qy9bUEcs2YriQwQq0K00DNLaey42FRWtljkQmGipHE8fzp+842SLLRVk/A
-	fHWsWniki4RWeBA1XXqZYt0R+oOfxPb7m/i7znEmaYp2uFAjDkcopA5gWCSD4g8v
-	3bw7mo0S6BWXqJvC7RCF/EWnGkvjTGG6cEDa992jNzmGNfGAaG1v/Luf10M16HoH
-	EaMXY2uJHCVBdCdSh12oqhMcmOJ5rjPEbdbI50OEMuaWBX3+1OJIkN9uA==
-Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmb2h132-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:06:43 +0000 (GMT)
-Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b74d3a1521so38238857b3.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 19:06:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798081602; x=1798686402; darn=vger.kernel.org;
-        h=message-id:date:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rD2obwAKBG3qg+Dk4ZLfNQF0IlpvG6t5Rwfr5V4A4gI=;
-        b=gSDixX8TV/f8pVeD4TaLPxrcfzzFaqO72xXm8J4yOEgRjY50xQVaRpCSNHHmYwB/3e
-         9glRKCEZeRB/GpO+Yav82xKoQoNYKQ5rHj7dswYSPnR6HjYldhKFC4t+JdyZhnLLL/8+
-         BPOMwppi8TG8AGhmluv5et+FBrZACggYjK904V0qapU6sY1BjCxFOQpg9IQ58bCrVjSJ
-         CL/A29Agiu52SFC4jZHa/FpR2pHuI+3eake8bct50kyVGWQJfGv3psyx/ZGJpT/wikTF
-         vV6A6KKsEACDbGIVsvw4E6QKC2JWIbZeri8ZtUqfD8FVMEYybuS6IyfOPwBb3rDofA+E
-         UeeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798081602; x=1798686402;
-        h=message-id:date:content-transfer-encoding:content-type:references
-         :in-reply-to:subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=rD2obwAKBG3qg+Dk4ZLfNQF0IlpvG6t5Rwfr5V4A4gI=;
-        b=bhdxk57EkCHysn2nnb9aFAH+/Uio/TKBYuOEBD3wxSvjdycHGobEcdGh9nJL29VwD8
-         iNvokxNGqh3BiupzYhm3GhWbXEtdn7emzwFAHI8Nz7TYyaYAsjxGlW80RKjT2MsrxMEo
-         eIeTB1eNztZFvMpjpnUYGF/1n00qP/A4LrfTXExFmDIXzUXX2HrXejbjKdQaqqCduZVn
-         qPJtHUb9P8viPDPDULOzV83fuoMg7briuC4MbieE3gQbI5cup+GdQ2S0rmpyeWIg8k0H
-         e2uDpChs9Bbn22zLpfbRtVoYCxMp+v7G/1Y2sIjKeaLunTQdcVjdYtwaDx2RZ1MzWGco
-         cCvA==
-X-Forwarded-Encrypted: i=1; AL+hErEg1kB8LXW4EJ7hrQpXU0xWyzjb63kw8Jpbu2QkvXCrUipPmagJXZtcNHyEJYNp5ypiIvZOKa603kqU8U+x@vger.kernel.org
-X-Gm-Message-State: AB4q+uGv4h9PheNXCfKClYH9xhS4y7MVa5fkkMS62XsnnE/mIkeiQqbS
-	dv4VFWXmBBr7HTPqdkbfQ0UZdQzZnBrfLEW09TjCiKqyXjYNJpIdCyfeUkEx7mEz1y/jFpSXZBm
-	Qp9yjZmFwaZtiJjW+2FOSd9X4pEEwpqAq7ptuwrpu9exUyBjlsNd7bI2vyWQNvW3R5lEU
-X-Gm-Gg: AZFdTZejX30ZCXmY2A/A2r4kA9r4pCy94oJJCN6B4e4t4yEn4lfDEGxU+p9Z5lPpFFm
-	HWIcq3d1Q5C47OoSNX2KI702nnEtreMI71Y93n/EbvYIcjYEkgeVzxCvk1GAVR+g4tMixchDdXw
-	WHa7K7FoFDZSsY2l+/eqzSjB91bFX67kqN8gfJLWyQMYD/bP/SKzCnlG4/BdQ0Yb4KV0gzr9lsM
-	P0AZ3xeWylIPzC4n6wG3PbrBVmcIW7707OVkwq7/FGGPvGY/WIKH/L/J2CT4RctISOFRjYLHSVh
-	h2VZ9rWLhOAxzzsiSM9DdQ259HYF3LG0qv70SpqrejFO5HY0eq9iPW+C5xyHy9WDiEfRIq2oG09
-	OUW5gmTa3hBHOm8eI7UARHTQN5wnwQ3kP9/JZ93qtWRa9RMvDti0nWD3Q4QZe5iPEFOJPgpcaob
-	+1VFW2j92uMR4vltjR35FSdYdi3plD4c6MCaMCeWXouREbWsVKXW0HivQ=
-X-Received: by 2002:a05:690c:312:b0:8b9:267:bf65 with SMTP id 00721157ae682-8b91934f6c4mr28534457b3.41.1798081602158;
-        Wed, 23 Dec 2026 19:06:42 -0800 (PST)
-X-Received: by 2002:a05:690c:312:b0:8b9:267:bf65 with SMTP id 00721157ae682-8b91934f6c4mr28534107b3.41.1798081601421;
-        Wed, 23 Dec 2026 19:06:41 -0800 (PST)
-Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b91da9b7b6sm28215897b3.21.2026.12.23.19.06.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 19:06:40 -0800 (PST)
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>, linux-sound@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org
-Cc: Vladyslav Tymoshchuk <tvlad744@gmail.com>,
-        Srinivas Kandagatla <srini@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH v1 1/4] soundwire: qcom: Honour the irq trigger type from DT
-In-Reply-To: <e3b383f2364363a710ef5e971f3749c4e4f14c05.1797612032.git.m.szyprowski@samsung.com>
-References: <cover.1797612032.git.m.szyprowski@samsung.com> <e3b383f2364363a710ef5e971f3749c4e4f14c05.1797612032.git.m.szyprowski@samsung.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
-Date: Wed, 23 Dec 2026 22:06:39 -0500
-Message-ID: <179808159917.553390.11922393941508368547@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAxMSBTYWx0ZWRfX38V3L+dfiHWR
- oKY+jqqn47WIT2xInFkywMFJ24UzGHkGZ/fQ2pvA3QebQX9FqzOXaBDc/eGvuAcWaBe+YuEQczk
- bdnheX//FOaatfhxUX7/mwISP3/vOUfY/tK3iRVHkYhmlKrKrFvxizR9BiCDb1yATO/yEwe8Gl9
- 7LTpHvGw/SDDLu6tHgooicaXl6fzZf7HV1ET6fr+2HrvH6tZTaYvIjznEUgF0Iv95Gsi4g5h3Ff
- 04DiYpXLlYYti/Y0EbEu1c9amXBtfe5x04Nozh+jZaQ2AUPOrc/tHwMJkqwSDFO6yberQuYDoh+
- owyezj2NBRm/YazYBCCgFb+XJaICKRVaVAwUa6FSu0DjJ+cUuiaywR+yIgxe5lfocqiOfQ7d99f
- CYsh/OJF3LRqqjskZ+pNSz1WWy7upnkcyvQ2qIBhMyLPY6l+Rd6nSRK+S/Gy0Vnx3HXmH7w4f9i
- TIuhEGkoXLDEfflSRww==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAxMSBTYWx0ZWRfX6PM/c9+61+pR
- JaxLSNeujJdseN03Nt9w5jTsanN4mWpjqaGyh9SFs+SO5i/U2+yDcZP0y8STodjj9ouRF8zytwc
- 4Ai79UNV/c9cpi1CdSzl+gs72Q8bYzU=
-X-Proofpoint-GUID: hsIcrj0xY0vs5eqiJb_cNoyxBgBg6rT4
-X-Authority-Analysis: v=2.4 cv=P5ivFSAu c=1 sm=1 tr=0 ts=6b2c8c43 cx=c_pps
- a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=6jbKIeu7AAAA:8 a=akPGWcyDQ8dKvUNR93kA:9
- a=QEXdDO2ut3YA:10 a=kLokIza1BN8a-hAJ3hfR:22 a=-0VUF4iAjVmhXKmeMUOz:22
-X-Proofpoint-ORIG-GUID: hsIcrj0xY0vs5eqiJb_cNoyxBgBg6rT4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_01,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 impostorscore=0 spamscore=0 priorityscore=1501
- clxscore=1015 malwarescore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240011
+	by smtp.kernel.org (Postfix) with ESMTPS id 71F2D1F000D9;
+	Thu, 24 Dec 2026 03:21:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798082502;
+	bh=yvgkPvweoyHeUBT0e+T6D91N1Y0YdTjLPzIwCqLTZdU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ub5woFvADe1wfp6Ls8MZUoETcUP5M4mwJxwCeTeoMFI0LTfJ8u+HsPJsnUQLw756o
+	 J76m8bB99lWHILcoo/OXSgWd/ne9BCqryowdz0FgJJntnm3OTF4Oqmp0b569UdlXQg
+	 fNU38OE6d+Ii4fvpK40ViagSHaEPrjTcjZ6c9hI6KXYtyVeirJW/PUlQkkoZdSPUwd
+	 Q43TEhOjeRPGzUAy15gwS4heeSB5nT35geo8JdAl+jfnpl289Mkn7o58f/4HUqhnCH
+	 mhFG6SZ6WENN3/06ggYVxbBxEo62Ij+aftS+kESTMr+iIrrPh0t3SySNBRLPWEdUbz
+	 qVCO3ogAwLnKA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C841E572DB;
+	Thu, 24 Dec 2026 03:21:40 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Thu, 24 Dec 2026 03:21:37 +0000
+Subject: [PATCH v2] drm/msm/mdp5: Assign new pipes to planes restored on
+ resume
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -154,18 +82,113 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261224-b4-drm-msm-mdp5-resume-pipes-v2-1-90b1f682e7ca@enser.io>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32PQQ6CMBBFr2K6drQtFoIr72FY0HaQmlBIBwiGc
+ HdbDFsXs3iTnzd/VkYYHBK7n1YWcHbkeh9Bnk/MtLV/ITgbmUkucyGlAH0DGzroKI4dFASkqUM
+ Y3IAEJdZK5UrajHMWFUPAxi27/ln9mCb9RjMmZ0romhB0qL1p0yrh1eMywnEwhVpHYx8+e8lZJ
+ NnRR/7vMwsQYJqyKHiGQhT6gT4+fHE9q7Zt+wLhYTbY/gAAAA==
+X-Change-ID: 20261221-b4-drm-msm-mdp5-resume-pipes-9ea55652d300
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Daniel Mack <daniel@zonque.org>, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082500; l=3303;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=CKBeRdhDAAAudv29VNdQoN8uzaNhtI0hIghtxVSzc/o=;
+ b=Y7Nfbo7bJArFiSosg9ZooRQVuU23uPZQjEYm06l3UOZBRXz4iVVWNQbxrQxlEeVDxwFe4rIoJ
+ HffrSnEXOZ9Ccd1AgGhGObGMomvHIxc8redWERIyGgyEFskHtVVhgyO
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Reply-To: emcp@enser.io
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 22, 2026 at 06:07:07PM +0100, Marek Szyprowski wrote:
+From: Erik Peterson <emcp@enser.io>
 
-[...]
+drm_atomic_helper_suspend() commits a state with all planes disabled,
+which releases their hardware pipes in the MDP5 global state.
+drm_atomic_helper_resume() then commits the plane states saved before
+that, and these still point at the released pipes. The plane check
+keeps a pipe the plane state already has, so after resume the planes
+scan out from pipes that the global state records as free. Another
+plane can then be given the same pipe, and the next suspend releases
+a pipe that no plane owns:
 
-> Do not force a trigger type, so the one from DT is used.
+  WARNING: drivers/gpu/drm/msm/disp/mdp5/mdp5_pipe.c:138 at mdp5_pipe_release+0xf8/0x104
+  msm_mdp fd900100.display-controller: PM: device_prepare(): msm_kms_pm_prepare returns -22
 
-Vladyslav sent a fix for the same problem last month and Srini has
-reviewed it:
-https://lore.kernel.org/r/20261129151323.1879-1-tvlad744@gmail.com
+On an LG Nexus 5 (MDP5 v1.2) every system suspend after the first one
+fails this way.
 
-It keeps the rising edge when DT does not give a type, as in
-sdm845-wcd9340.dtsi, so I would go with that one. Your patch fixes the
-rebind on the UNO Q as well:
-https://lava.infra.foundries.io/scheduler/job/744328#L5333
+When checking a duplicated state, take the pipes from the current plane
+state instead of the saved one. After a suspend it has none, so the
+check assigns new pipes.
+
+Fixes: ec446d09366c ("drm/msm: call drm_atomic_helper_suspend() and drm_atomic_helper_resume()")
+Signed-off-by: Erik Peterson <emcp@enser.io>
+---
+Tested on an LG Nexus 5 (MDP5 v1.2, video-mode DSI panel) with
+next-20261221 plus the pending MSM8974 IOMMU series v3 [1], which the
+display needs, and other Nexus 5 fixes. 10 of 10 s2idle cycles with the
+screen on and 3 of 3 with it off succeeded without the warning, and the
+plane had a pipe again each time the screen was on. Without a fix, tested
+with v2 of that series, the first of three cycles succeeded and the other
+two failed as above.
+
+[1] https://lore.kernel.org/r/20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com
+---
+Changes in v2:
+- When checking a duplicated state, take the pipes from the current plane
+  state instead of looking them up in the global state. That lookup did
+  not hold the global state's lock and could use it after free (Sashiko)
+- Both pipes now always come from the same state, so neither can be
+  leaked (Sashiko)
+- Link to v1: https://lore.kernel.org/r/20261222-b4-drm-msm-mdp5-resume-pipes-v1-1-cf97703e117b@enser.io
+---
+ drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
+index 7e878c698247..3ee19561e0cc 100644
+--- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
++++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
+@@ -336,6 +336,20 @@ static int mdp5_plane_atomic_check(struct drm_plane *plane,
+ 	if (WARN_ON(!crtc_state))
+ 		return -EINVAL;
+ 
++	/*
++	 * A duplicated state holds the pipes the plane had when it was saved.
++	 * Suspend has released those since, so go by the current plane state.
++	 */
++	if (state->duplicated) {
++		struct mdp5_plane_state *old_state =
++					to_mdp5_plane_state(old_plane_state);
++		struct mdp5_plane_state *new_state =
++					to_mdp5_plane_state(new_plane_state);
++
++		new_state->hwpipe = old_state->hwpipe;
++		new_state->r_hwpipe = old_state->r_hwpipe;
++	}
++
+ 	return mdp5_plane_atomic_check_with_state(crtc_state, new_plane_state);
+ }
+ 
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261221-b4-drm-msm-mdp5-resume-pipes-9ea55652d300
+
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
+
+
