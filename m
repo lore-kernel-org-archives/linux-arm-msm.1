@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798099152;
-	b=NmF3SGUNs6RuzM5vBzA4PiF6afdxJlfdoCjdrp5+lNCNuZ+iJC76lxHStQ+R4SB3vGi/
-	 aMaKBAzl9hwQYP28FK9+IARijpwZNIiEMML2qalpeI5i4BicN+Dot4TK3t/oSXnMPeCG2
-	 2ch+nvABPC5gJgZKnz0nAKWpzl8rRwZJhLrGlDBn59nMuQhkLGNnVFWLfnaPAgQpFjY+V
-	 AA7x5WIDQJ+IIAYqCC92GOHXoHd39ZDUTvkTgwUC6YDrZv/f/4e4/dTVcP2Y2iYJe2ymO
-	 bFnkP3to3EK6e4OijjltzBypvi20X4glyJB7js5aGoYo6uVbdf9bbNFmbHJoHKw3yFg==
+	t=1798099596;
+	b=ta3B/+98paeX1cDoLd2yoFi7j3AZUgXBblLMZLwXD6pv93GQlLgN/llSdnBVEEdnqCWa
+	 RClQIBd7cGli/utaHaWDVj0AWSuU5S5pzzh/X2KRfMwWh58EFJmtWFMU6/asNq2utv9Tz
+	 x52aWlEbGjrlccFclVgbZ2j4n4B74KM6dEue6exyIisWZjlDI+PDQDrCq9V7f4CFPbyAy
+	 D7s55Dg3uTtweA8/kwDMVSCXEInlpNM8L11HOovgYtU+OnkXoQma0kWr60JWVDDQzTlZ1
+	 18gE7/WKvVPtii7t9uJnXHroxg6sY5kxWIZt+9pFinNv3Z5uuo1fFMDimYsuY3t754Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798099152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798099596;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0Jq0i4E0ppNdgoutAVp+K79w1Vmb5QM0SdY50wzbt4c=;
-	b=BL0jwx6YH1MpoaYnIP5f3G/B4Ja1vPNjiKQRITZIn41TmncC+P6+oB8g07wvG86JMFHz
-	 9aORD4tqZ8dA6xT4B4Yr6Fz/0V11/qBvOX0zys2pAcKgwo2h77D8OupoIbGn9zRpBF6pg
-	 VRcnYqNcheJu+5dOT3rEbWrUr1F52nTsKtpipDYdejuLPPwozpyTnRn5rEpAShAYU8IvP
-	 dAqdIsDbjYqiwGvj9Y51ZYZh3bXsKyRNf1QMyHrmwtXDSf5//UPMF/FtN65amRDqVQZul
-	 ShBVMhaExgJ5Y0LfqJGwcWr5Ir6ga5PcaTw/YxUPZdNlcl9kv75iVxLQakHfYulg40A==
+	bh=wspfA5jTUvwiLPKcocBzszh4F7Lb6XMA5ejaM5D7x78=;
+	b=HmH5sK8znfrAzFsASS0KcIvTCaw+HlcTSf/XbTUStRnJJWIZJnigLpOJGSwtpVYBAkxg
+	 +PjU0xGNI2ugCKVcnMBPvOfua/Hzl2HsMMBrR4cWzIJDCKi2OMHvOswADfCyFuYBThOCD
+	 KCN07Eow15QfS207bZ7Y1mrOZcmEvvCAmu26Ip2MVl89P9L9En+kl2Ym41vOISkiHyo0/
+	 DnROB4ujry7mooKskkDr3yOPpoVHuxZbHo78iGDJ6l6lqg8od1xwGjmbAEzncdnFYqcBy
+	 2px4MSy6Oy+N5E7c5kahx813ghewuqzXSv6M0jkmvBTjdTh0Gk9imEv9QVhBvDQmsZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcRoKaRh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9+7gBYS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D85606A31A;
-	Thu, 24 Dec 2026 07:59:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C99606A31A;
+	Thu, 24 Dec 2026 08:06:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AcRoKaRh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F8101F000D9;
-	Thu, 24 Dec 2026 07:59:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9+7gBYS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77EB71F000D9;
+	Thu, 24 Dec 2026 08:06:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798099151;
-	bh=0Jq0i4E0ppNdgoutAVp+K79w1Vmb5QM0SdY50wzbt4c=;
+	s=k20260515; t=1798099595;
+	bh=wspfA5jTUvwiLPKcocBzszh4F7Lb6XMA5ejaM5D7x78=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AcRoKaRhDUuNAR8XygXN28JSaC/KlNb9acM3W/4Q5ZNu/Xd9a9wNWwzMqHR+0462p
-	 H2nW4WPAQNfbuf0S9CLIeMhvNcDORTdnC6MYuhvqF1xY/SB7eDDAd9i4wDks9NcaUv
-	 7IcKyYYPB+CZYs60JVzVgRQcqmSFXed74vF00xV5fqfAkgcnP0mVDknhfAlIvpHwLG
-	 MXOD+EsW3rDI3Aj3KJQeVEcc6Jeyc9L4K4UdSqQu/LpaD+QFkYMZ4xaecDNgD/suz2
-	 0ANVDBpYKnHhjlsFi+cy6MFNhRcJ0sovBRkuCxtf/lzLMdX4FWBYvwWKSbZns9tk0n
-	 Q12qUrhClYCBw==
-Message-ID: <sashiko-outbox-287041@kernel.org>
+	b=K9+7gBYSYHFXET6E6OR37ud9ZYZH4DLOIjtF+k0xSxuA345zdhrR8wiZxDZKsOXro
+	 m02bMyHMge9o7h7WXKMjtRFs5GDg+mFK2R7VK10qKuAyYD07XKeuSppySrCH9XjE7K
+	 WsKMmggqj//Y2mWtwBIcAZZig/dLguhwu93+rAIv5jWYf/3rEuw5tXYTfmSYp9awN3
+	 KPrftjHBBIUjXmMMDd7VIpl/LspA64SBdt25+1OxpJk/s19aeuodkLc2eBX0CxRcjL
+	 wvQp/bC1sL9/PhMO+k/XFes2XYozTXrZZiH3bDsRszwmf14X0tysM2+JXpFkGu9xh7
+	 JVwbwuUPeS4tQ==
+Message-ID: <sashiko-outbox-287049@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/6] media: venus: add MSM8937 resources
+Subject: Re: [PATCH v3 3/6] media: venus: pm_helpers: support OPP power
+ domain on v1/v3
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Devon Openheim" <devopenm@proton.me>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261224-b4-msm8937-venus-v3-4-9e01cb0176b4@proton.me>
+In-Reply-To: <20261224-b4-msm8937-venus-v3-3-9e01cb0176b4@proton.me>
 References: <20261224-b4-msm8937-venus-v3-0-9e01cb0176b4@proton.me>
- <20261224-b4-msm8937-venus-v3-4-9e01cb0176b4@proton.me>
+ <20261224-b4-msm8937-venus-v3-3-9e01cb0176b4@proton.me>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -60,64 +61,103 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 07:59:10 +0000
+Date: Thu, 24 Dec 2026 08:06:35 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] media: venus: core_power_v1() fails on MSM8937 HW_CTRL
-  venus_core0_gdsc
+- [High] media: venus: unsynchronized dev_pm_opp_set_rate() race in
+  core_power_v1()
 --
 
-commit 3ba01e7206df34ebb14b7804c479a3a0af64b7f7
+commit 65180041ae6a7e933eefbe6bb5202e4d687ba91a
 Author: Devon Openheim <devopenm@proton.me>
 
-media: venus: add MSM8937 resources
+media: venus: pm_helpers: support OPP power domain on v1/v3
 
-This commit adds the MSM8937 frequency, bandwidth, and resource tables to
-the Venus driver and registers the qcom,msm8937-venus compatible in
-venus_dt_match[].
+This commit attaches the OPP power domain and registers the device tree
+OPP table in core_get_v1(), and votes for or drops the OPP performance
+state in core_power_v1() during power transitions.
 
-> diff --git a/drivers/media/platform/qcom/venus/core.c b/drivers/media/pla=
-tform/qcom/venus/core.c
-> index ad10d9746d1da..ac27ff209c501 100644
-> --- a/drivers/media/platform/qcom/venus/core.c
-> +++ b/drivers/media/platform/qcom/venus/core.c
-> @@ -753,6 +753,73 @@ static const struct venus_resources msm8916_res =3D {
-
-[ ... ]
-
-> +static const struct venus_resources msm8937_res =3D {
+> diff --git a/drivers/media/platform/qcom/venus/pm_helpers.c b/drivers/med=
+ia/platform/qcom/venus/pm_helpers.c
+> index 6031c36704696..8f9ed96207da9 100644
+> --- a/drivers/media/platform/qcom/venus/pm_helpers.c
+> +++ b/drivers/media/platform/qcom/venus/pm_helpers.c
 
 [ ... ]
 
-> +	.vcodec_clks =3D { "vcodec0_core" },
-> +	.vcodec_clks_num =3D 1,
-> +	.vcodec_pmdomains =3D (const char *[]) { "venus", "vcodec0" },
-> +	.vcodec_pmdomains_num =3D 2,
-> +	.opp_pmdomain =3D (const char *[]) { "cx" },
-> +	.opp_pmdomain_num =3D 1,
-> +	.max_load =3D 352800, /* 1080p@30 + 720p@30 */
-> +	.hfi_version =3D HFI_VERSION_3XX,
+> @@ -425,9 +442,23 @@ static int core_power_v1(struct venus_core *core, in=
+t on)
+>  	int ret =3D 0;
+> =20
+>  	if (on =3D=3D POWER_ON) {
+> +		if (core->opp_pmdomain) {
+> +			unsigned long freq =3D 0;
+> +			struct dev_pm_opp *opp;
+> +
+> +			opp =3D dev_pm_opp_find_freq_ceil(core->dev, &freq);
+> +			if (IS_ERR(opp))
+> +				return PTR_ERR(opp);
+> +			dev_pm_opp_put(opp);
+> +
+> +			ret =3D dev_pm_opp_set_rate(core->dev, freq);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +
+>  		ret =3D vcodec_domains_enable(core);
+>  		if (ret)
+> -			return ret;
+> +			goto fail_opp;
+> =20
+>  		ret =3D core_clks_enable(core);
+>  		if (ret)
+> @@ -451,6 +482,10 @@ static int core_power_v1(struct venus_core *core, in=
+t on)
+>  		}
+>  		core_clks_disable(core);
+>  		vcodec_domains_disable(core);
+> +
+> +		/* Drop the performance state vote */
+> +		if (core->opp_pmdomain)
+> +			dev_pm_opp_set_rate(core->dev, 0);
+>  	}
 
 [Severity: High]
-Does core_power_v1() fail during probe and runtime resume on MSM8937 with
-the current venus_core0_gdsc flags?
+Can these dev_pm_opp_set_rate() calls race with load_scale_v1()?
 
-With HFI_VERSION_3XX, core_power_v1() enables vcodec_pmdomains first, then
-vcodec_clks, and only hands the domain to hardware afterward via
-vcodec_domains_set_hw().  However, venus_core0_gdsc in
-drivers/clk/qcom/gcc-msm8917.c sets HW_CTRL instead of HW_CTRL_TRIGGER.
+core_power_v1() runs from venus_runtime_resume() and
+venus_runtime_suspend() without holding core->lock.  load_scale_v1()
+calls dev_pm_opp_set_rate() under core->lock, and callers such as
+venus_helper_vb2_stop_streaming() do not hold a runtime PM reference.
 
-Because of HW_CTRL, gdsc_enable() immediately puts venus_core0_gdsc into
-hardware-controlled collapse during vcodec_domains_enable(), before the
-Venus firmware has booted.  When vcodec_clks_enable() then enables
-gcc_venus0_core0_vcodec0_clk, clk_branch_wait() warns and returns -EBUSY.
+CPU0                              CPU1
+venus_runtime_resume()            venus_helper_vb2_stop_streaming()
+  core_power_v1(POWER_ON)           ...
+    dev_pm_opp_set_rate()             load_scale_v1()
+      _set_opp()                        dev_pm_opp_set_rate()
+        old =3D current_opp                 _set_opp()
+                                            old =3D current_opp
+        dev_pm_opp_put(old)
+                                            dev_pm_opp_put(old)
+                                              <-- use-after-free
+        current_opp =3D get(opp0)             current_opp =3D get(opp1)
 
-In addition, gdsc_init() only sets set_hwmode_dev for HW_CTRL_TRIGGER
-GDSCs, so vcodec_domains_set_hw() gets -EOPNOTSUPP and silently does
-nothing on both power on and power off.  Switching venus_core0_gdsc in
-gcc-msm8917.c from HW_CTRL to HW_CTRL_TRIGGER first should fix this.
+The OPP core does not serialize _set_opp() internally.  Both callers can
+read the same opp_table->current_opp and drop its reference twice,
+causing a kref underflow and use-after-free while leaking a reference on
+the overwritten OPP.
+
+On the POWER_OFF path, dev_pm_opp_set_rate(core->dev, 0) racing with
+load_scale_v1() can either drop the required OPP voltage while clocks
+scale up or miss opp_table->enabled being set, leaking the performance
+state vote while suspended.
+
+core_power_v1() cannot take core->lock because venus_sys_error_handler()
+holds core->lock across pm_runtime_put_sync() and pm_runtime_get_sync().
+Serializing dev_pm_opp_set_rate() with a dedicated lock or holding a
+runtime PM reference around venus_pm_load_scale() would avoid the race.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-msm8937=
--venus-v3-0-9e01cb0176b4@proton.me?part=3D4
+-venus-v3-0-9e01cb0176b4@proton.me?part=3D3
