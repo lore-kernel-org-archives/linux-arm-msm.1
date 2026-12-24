@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082556;
-	b=SkN2cJ5Gu6lDrrmxExTm/KCENTNoePg4pwfQyViYPbHzMUVk2aLr+1gFIwfitAdFVVfy
-	 Uu2/ZjrnfIPMJrtN3si0XUbaqzv+6fmh4QvD/HxvjYMGnTSZSIbXr6f5mTgBTremNdxuI
-	 xwsi0Bw8nmKe+9LH2SX/GYFkslPyWCOtle1moGI1hb67inUpCAWc8EaTh5J2mORR5w7mu
-	 F3p+g47VjujWu13XJPxNCWGLnSS7aniksldFnrjkY53RLtx3SCKCRka56uwQAyyKXrgBy
-	 w7pyn4+ktreRFtbW3sGu1w+XMb8mmo3gKgHlOKTI1uDccwGizrT6NSTfYhOFVpby3Vg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082556;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MR5/0+myCjvyd69Mf80L1M912o8iTcSwZd8uFe5zhpQ=;
-	b=CFehHqG/0ARhuS7phcT9GfOs8VWWkdnJ3nOEaNfiE4Foov54ndk/mBh3NuANujadnONO
-	 tu9x/j+wrXeNBb14gvl4goW5gWdOJZGSEhiT2jzkIQZ7R9XLOqnl1pRZ0HGcRuKfOeClE
-	 QZa8ZwjI5wNeTNnG0v4o72AxWeEopQAzGcNp3vFBvXibqi2iTAH+2/HN+NyFfhQmdVHOj
-	 hdKAWk0BjBMnqvdgqn3d6FmZKTiWI8QFZpG4v9KGQH5E9bnIiarnVMeaYijt+RwjDl54V
-	 tbjah7aZmDlY8vSqFjBjOBuNVo5VEXSahoBSlS2a7gsvGQOoZ3NRe/0Y1bYK6zRDC0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPcJEIee;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E1B606A68B;
-	Thu, 24 Dec 2026 03:22:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPcJEIee
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082556;
-	b=1YexPQ5k1niz8f/nL5AmzxftC6ZSIX0sgfi88W/qCLj9VHJJ48eZqUkPJ4Gb8xmiwgGo
-	 LZCewBdlbHBGYByX+XuI70Kv3VPAlYvJPykNh90MdSZrjmgkwS8TzdseR4eJq1xsY0Lpn
-	 qaBNb9Kx0G/3CJxwjPeDhvXCSa/qwWszVNV18WGkIaHAKKMgE6lkEvSCWkE0832BTA033
-	 edEw/C3hZf8JNozv+T8yQFyX6blnvbdeaoqJT3NVNeju0764v2eJGcoE/JxtsnVuxApDR
-	 Pov6LxW5OIxn8myzLsq50jc7kmQ0ARtV60zVedbN4rtNWp3A5aVBmd4Uj+LC94S4jkw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082556;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MR5/0+myCjvyd69Mf80L1M912o8iTcSwZd8uFe5zhpQ=;
-	b=G1YylYpxORrGsQAKWKbnSWVsSch3mL8WyJTtPNzwl8ANhExr7j3ljlXoOgDOnIx15ZJq
-	 au58F5yxnOTH1tZ/dvHx23qKTghMTuYqKMwsmMfanwDcAKhyswysYyaAxVhrt/tixaKpr
-	 1Gx5Lem1hV4/3REuGAOYVqTcrsUKwPjHXQuhxK/jvgwngj4P3XIMClmrqW9vqfZ3KEGzx
-	 CE0/2B6PaAG8jXBFY5y4+JdUYiX8f2lBNKDOSrwn87Wm7lXZ7WSvdSC0duVZClCps2Yc8
-	 CGcLm3WCLolTW6QRT3FBE/QjPk639DbiyEQ0NUeMv0DksXoKtMfmZMvBCLr7R9Jy+6Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798082862;
+	b=ZZCSeQGXgtVUnGIAkMHtyhRIfdW3dI4pELJMS/PjxdZXlcKYjz+NH50jzGKgfba5oTcF
+	 LZUURDwfZMWPQJwk36CmJ+eXktQBARlOr26AiQmXmBjmiLUbg5RlLvMHCGwUqOG6h4jIr
+	 FEmeI34CV1hv/o8tSKq48NjNx5jkZayUCY9Pbo5Nqbv8h5P9r6QdSoNLTkSG3EgtQt/Be
+	 JbCBi7MPvZOmicaC6vMe81PuCkCGsvjX2NW7LxwozOrBiJ+5sjBCEhmCzo9EOvP9gt8mR
+	 uUo/G0+MTXEe1MwgeZ/U4+TqCTeJ9JEeNH/YouZnFQfRaTTrcxmZrO4ohHH+e0bCytw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082862;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=PpOrm34y22nXGLouZysQ27xKVO4FYMSljMjseaJilVU=;
+	b=SuZXmLZQH8n2sqgGjimRqJOC/7X6RHEOatOCNN8cFue8r4wiQr9J4mvGGC7ProsPsdUV
+	 UKFmWIB+qEGjM3SahD8GYxdxdyRztX5iFF3BEhofJHv+pYH+2SsDSoTF40yZH03okVuVc
+	 c6BOr+CuB7mHosVBEDk0a/xCm2D26GQ0w1rvhF9G7A0SLqhpl3uaTAZjwvITzMRBYiF8f
+	 HznrD6rO6CpgVHQrxCmuBlA7GIuwU9s5YIEepF8O6iPi0l5dOAEvATy5moEZkc0LL1SNo
+	 YM8jziFlRUz7TwSLUAr3gxRdPrDzFvWy9MXtyPwI08em5TfcV9D25M3JtXFBG5qwMKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TuSK84Vz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D2Dxujjy;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A61B21F008B5;
-	Thu, 24 Dec 2026 03:22:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082556;
-	bh=MR5/0+myCjvyd69Mf80L1M912o8iTcSwZd8uFe5zhpQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QPcJEIeeT49QeHA2gLNyESoAEWYfck/R5O1GilfuoP/QD9V7Gc0Rp+JPHpsU52NUn
-	 olyOem3MDERdvbSU9+imZpCr0rwJ43XIeijnrhhL0pYa0nXal134stokMYujsjKCsd
-	 D7bO2DbpLyBOcjjBgiPJoEEfNUNHqnHIX+JD9Oe2WWhFDyARJDQfueb2zB/f/IOmcq
-	 bv2QVUUpoWKUTUt/+E0M865CNMq7wAWBDMKMsjx0Kqa8Mp/eg8A66nIkvfY3w4GsAE
-	 UXmAR9XTBYXBm8Jjvr1lGRM9UHqMIqFVVaUpSSzs7JjaLlA/MCCQyP2LdeZpYPam4/
-	 R7x4hJ77/pbcQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 37CE2572E9;
-	Thu, 24 Dec 2026 03:22:35 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:22:31 +0000
-Subject: [PATCH v2] arm64: dts: qcom: sdm845-oneplus-fajita: Route the
- microphones to MCLK
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E8A606A333
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:27:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6E8A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TuSK84Vz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D2Dxujjy
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO1aMj01772486
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:27:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	PpOrm34y22nXGLouZysQ27xKVO4FYMSljMjseaJilVU=; b=TuSK84VzV9CT9ByP
+	eH8yAovMdK2zZvS3dhAvBomvewE1R88tEy+0Cwqt+VSfjpCADEEmdK/+ddcJ9lqi
+	IayHs2Xzo2PWf0MMdJlGn/W6ykgdxLWxfirFDztlP8vLlCs+Edf1GpIee18vQUSG
+	88oDS1iOof5BmOjO13cB8EhzzPrXrjNuEAJzS5cav1gDw+hiytUQbtX6LnpXak2L
+	lnio3+1GlmGea5phWDvO67fbgJu1VkQj3L5wpPwrSmfSxnkF/8Yz/dBWqqFDDItK
+	trPbAtjYfCIMX3USzjwrF8527rPrmvmMXF9RKPiBnec9gf1Lv+8x5fMrElClPxFj
+	464JGw==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrnw70tu5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:27:40 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e0e9e61bc9so1948882b3a.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 19:27:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798082860; x=1798687660; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PpOrm34y22nXGLouZysQ27xKVO4FYMSljMjseaJilVU=;
+        b=D2DxujjytSKP6fyqkXV7usOZjjREttTpz2DoEhon5bI6Hl5Sw8QdTPhWAH66OY8QxH
+         DIM2qJmCTMnv4BuEZdArSsYzCmlOv1CbGG3iq7Oe4xmB82TDJ+4OeQQZ7hAUGRlmOOXy
+         Lu8Hp8/EDgTlgEem5lF2/x7IumSdMKZhn9PEOSioiNy5XOgd4rKz0OuMNBGwZUaIv5Ok
+         80+vC/EWzDVWvvQVZt0xOuoar3tr3HIPS1KFb1oobl/i4BszK9QN9xVIhv81LhImoTF9
+         uRtaiJljn/ykiQrY/69sDutPFvztjeznaW/AbfIaWK+0If3J9auNTew+NRFH0Ds6xoOx
+         XEgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798082860; x=1798687660;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PpOrm34y22nXGLouZysQ27xKVO4FYMSljMjseaJilVU=;
+        b=rk5auQOSTMbBvnRE56yFlEOOPS+uQYyGpGRlN+HMmeV1jqKfG5zjnLAS4bJsWyfOGp
+         oB/RqpTDEx/OGe36UCF22GUBMo48EAf+mS2CLUUbhbXIRfEFsG22BoBKoMl7+b9qZ8/4
+         oQD7j/ChF4ldaUZmbv0Ie4LWJCDQxucBoa2rPpeO8sbh2BpXodmkdhAS3G747xaDYU+/
+         jdcwRdIKwimH4xgrEm4sEgJv9NHGQXq71+5tZK6IuQeTNa4bOc6gbqHSkwzU3DCOCg+G
+         2Hjt1duGcOnhc/jo3GO1mnokf7BlNufhaCtY+W0ejEfm/s1BNUQVVqoLUhA/8gsKwK0i
+         89ug==
+X-Forwarded-Encrypted: i=1; AL+hErGSPJ4HBPJIINYvcZFncrVmHpwZUllOLeJwm/UsQLXooAHsdOiVsI7/yG1cdgrmZdIO5MrT2iYkym2ZBb66@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcEuMUgdgGC+Sc8c25E4yxi6LcxsMj7cdwzCZ53J/O434zUO1B
+	yhPPLkc5f4A+3M0a14/WWMzN3UG9557w9yFYZAao1V71p33JE9QCmls9YwGpqnD620yYBYYnIYx
+	vYR69c5/1ALFx37k5xtmE27gzaTG0xgFTsn6IXjbybtJCj1uAPmeCRxSvtGnaJhiKEdoF
+X-Gm-Gg: AZFdTZc0sZUkFWf48uY7pQjT4NDB3wUA0+I8AdScZbPeY9rNYJM5fh2Zfk0iMQBRyUc
+	LD/MUJ0zmObH5w2wfg9l+173z/xvTliiQvi+on7HApWAUahkNaRMk4eInBw7HDGiFIPoh6pCEma
+	cfLb1JzBdl27nDtOZ4hzHlYWetTC3JVKzNy+BWYn+Mf7hrd9S6y4rVlgyGfzffdx7Tn0c+4eG2K
+	bYLOhj03LDQPCpbj4HEy9KA52KKljcVGC6LWjlytvFMew7mV31rRcWv/0X2/43Spi+U2ELX8Wc8
+	MhhZQxEuz3VUzsEJT7dgj9npVC3s0AjJfXH5YS11S1afgs/wwdNggIiVdOZInKT1mJ8NCOj8oHm
+	5ms66njtVn5Ofu1OdWiljCuN6yt/UE3GpnWwh0n1pA51FOxIG61sAGXg3l90vKrZzeM49P3QNZW
+	kItIP8ScIqOljOww==
+X-Received: by 2002:a05:6a00:99c:b0:8e9:5d4b:4346 with SMTP id d2e1a72fcca58-8f274da62e9mr6422412b3a.16.1798082859562;
+        Wed, 23 Dec 2026 19:27:39 -0800 (PST)
+X-Received: by 2002:a05:6a00:99c:b0:8e9:5d4b:4346 with SMTP id d2e1a72fcca58-8f274da62e9mr6422388b3a.16.1798082859033;
+        Wed, 23 Dec 2026 19:27:39 -0800 (PST)
+Received: from [10.231.216.253] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm12139053b3a.22.2026.12.23.19.27.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Dec 2026 19:27:38 -0800 (PST)
+Message-ID: <10afbdee-1e4e-41ad-95c4-85bb6b5ed4f1@oss.qualcomm.com>
+Date: Thu, 24 Dec 2026 11:27:33 +0800
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,95 +116,107 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-fajita-codec-mclk-v2-1-ea85fb076a64@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WPQRKCMAxFr8J0bZRUZNSV93BYtCVIUFunrQwOw
- 91t8QAuX+bn5WcWgTxTEOdiFp5GDuxsArkphOmVvRFwm1jIUtaIUoKuoFMDRwXGtWTgaR53wD1
- 2qjrpri4PIq2+PHU8rdpr8+Pw1gOZmF05oVUg0F5Z0+dRxp2lKcJ6SErMoZ5DdP6zlhsxy/70G
- BEQiCptlMT2qNWFbHpwy040y7J8AdQuEuzuAAAA
-X-Change-ID: 20261122-b4-fajita-codec-mclk-131fa49bf605
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Casey Connolly <casey.connolly@linaro.org>, 
- Dylan Van Assche <me@dylanvanassche.be>, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082554; l=2321;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=TUA0CbmkHM1JB9Kq8fx4NVdHYn1sXY1xLTp4XrDW9XM=;
- b=okJFIhbjr22n37evR6xhQrkVQJaOgGzHQEAgAgo5rqJjXHIewwdXp+cSsaTCXbamz0mQMMdoq
- vsBvCzO1gbqCVKTvy6QGGbnmpPaGW9T6pC+OMqFqkHcQwbyTahaR1Iy
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: venus: Fix OPB buffer size update on resolution
+ change
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab
+ <mchehab@kernel.org>,
+        Stanimir Varbanov <stanimir.varbanov@linaro.org>,
+        Tomasz Figa <tfiga@chromium.org>, Hans Verkuil <hverkuil@kernel.org>,
+        Alexandre Courbot <acourbot@chromium.org>
+Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
+        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org
+References: <20261216-fix_drc_issue-v1-1-b71aec516a0e@oss.qualcomm.com>
+Content-Language: en-US
+From: Renjiang Han <renjiang.han@oss.qualcomm.com>
+In-Reply-To: <20261216-fix_drc_issue-v1-1-b71aec516a0e@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: _xyHS7s6MSznF7zwItmkPct_8qCy-f1U
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAxMyBTYWx0ZWRfX1/6Q/f/Q7lsG
+ 5ZXq+at6w9rIEQVqtyVUIoinyE7Io1SYNYIQJ+KfuU1w7859gNIVGlGnTrjp47datQCQBPISjzS
+ 1gRe5OJa3g9DhVoUtaTmvQ/8Wjc7ocfmIExPUp3MUlnSdbA3KoLAsUJ1GDds8zFxShGNoYVyzRN
+ oxrrVxW6MPGFejn9ykgSVTHgt/hGm7r5ErCjFCCKsG9qYJCm4EKIA4sl2g8dLyY10uQKFY3mUKi
+ 308y6MBhShjo9BMr8jn33P7lEb5A2J6Arlw4wYTXf3wX2bZz6RlQm2/SPRbOVf7mpEFPEGnedia
+ JdEnMaTbZMd7cvaZ4e7/ZXYRjz8LczZzlv2FRQV/B1wvsL3PLA1A++DPjPRoEoNUVvbkmsMpKIp
+ RV6NmIXRsb4oSS14hOI42csuPMimEN0OpHU1RhcSuWjMqxotN0jVkMs37wunVY9ubfWNG4uoXPI
+ R8jUYd5NiEOHMI0Gbnw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAxMyBTYWx0ZWRfX3ruPMA9OE+fp
+ YS7HMP6NlVVWWN6VJE7m5s0t943MIJEOR0VCFp6tG33/M+cMaZBT0oPyvwt34kOzrncQJiyDkqU
+ woCnXe8Knqe9NKqfCvO/AdnpINVzt9s=
+X-Proofpoint-ORIG-GUID: _xyHS7s6MSznF7zwItmkPct_8qCy-f1U
+X-Authority-Analysis: v=2.4 cv=dNQzC+Zb c=1 sm=1 tr=0 ts=6b2c912c cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=yZoyXs4di9v815XzTpIA:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_01,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240013
 
-From: Erik Peterson <emcp@enser.io>
+Hi,
 
-The WCD934x MCLK is a DAPM supply widget that the codec driver connects
-to nothing, so boards route to it whatever needs it. fajita routes only
-RX_BIAS, which only the playback paths use. A capture-only stream
-therefore powers the microphone input, ADC, decimator and SLIMbus TX
-path, but not the clock they run from, and records digital silence
-until a playback stream has been started.
+Gentle ping on this patch. Since this is a bug fix, I would appreciate
+it if you could take a look when you have a chance. Thanks!
 
-Route each analog microphone input to MCLK, as starqltechn and
-matebook-e-2019 already do for their digital microphone inputs.
+On 12/16/2026 3:14 PM, Renjiang Han wrote:
+> During decoder resolution changes, vdec_queue_setup() updates
+> output_buf_size regardless of which output buffer type is used
+> for the output picture buffer (OPB).
+>
+> When the OPB uses HFI_BUFFER_OUTPUT2, the new buffer size is
+> stored in output_buf_size instead of output2_buf_size. As a
+> result, venus_helper_get_opb_size() continues to return the
+> buffer size from the previous resolution.
+>
+> Fixes: 130c0117e853 ("media: venus: helpers: add a helper to return opb buffer sizes")
+> Signed-off-by: Renjiang Han <renjiang.han@oss.qualcomm.com>
+> ---
+> During capture queue reconfiguration, vdec_queue_setup()
+> unconditionally updates output_buf_size. However,
+> venus_helper_get_opb_size() uses output2_buf_size when the
+> selected OPB type is HFI_BUFFER_OUTPUT2.
+>
+> Consequently, the buffer size from the previous resolution
+> is used during capture buffer validation, causing VIDIOC_QBUF
+> to fail with -EINVAL.
+> ---
+>   drivers/media/platform/qcom/venus/vdec.c | 5 ++++-
+>   1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
+> index 4b8bd5cda2dbac88aac3ef638243ba8be1b6b45c..3dd98eea8911537c92b8887f2b8ba3a024c9f9d7 100644
+> --- a/drivers/media/platform/qcom/venus/vdec.c
+> +++ b/drivers/media/platform/qcom/venus/vdec.c
+> @@ -1011,7 +1011,10 @@ static int vdec_queue_setup(struct vb2_queue *q,
+>   		sizes[0] = venus_helper_get_framesz(inst->fmt_cap->pixfmt,
+>   						    inst->width,
+>   						    inst->height);
+> -		inst->output_buf_size = sizes[0];
+> +		if (inst->opb_buftype == HFI_BUFFER_OUTPUT2)
+> +			inst->output2_buf_size = sizes[0];
+> +		else
+> +			inst->output_buf_size = sizes[0];
+>   		*num_buffers = max(*num_buffers, out_num);
+>   		inst->num_output_bufs = *num_buffers;
+>   
+>
+> ---
+> base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+> change-id: 20261216-fix_drc_issue-4b9aef18b432
+>
+> Best regards,
 
-The OnePlus 6 (enchilada) has the same routing and probably the same
-problem; it is left alone because it could not be tested.
-
-Fixes: b7b734286856 ("arm64: dts: qcom: sdm845-oneplus-*: add audio devices")
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
-Tested on a OnePlus 6T on v7.4-rc3: with no playback stream open, the
-MCLK widget powers up while RX_BIAS stays off, and the bottom
-microphone records signal instead of all zeros.
----
-Changes in v2:
-- Each MCLK route before its bias route, as starqltechn and matebook-e-2019 order them;
-  the routes themselves are unchanged
-- Test results below the --- line, not in the commit message
-- Changelog: those boards route digital microphones to MCLK, not analog ones
-- Sent under my real name; v1 went out as EMCP333
-- Link to v1: https://lore.kernel.org/r/20261122-b4-fajita-codec-mclk-v1-1-ee4bca21d8ba@enser.io
----
- arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
-index e9d1a1c6ac59..7c5a1575e278 100644
---- a/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
-+++ b/arch/arm64/boot/dts/qcom/sdm845-oneplus-fajita.dts
-@@ -50,10 +50,15 @@ &bq27441_fg {
- &sound {
- 	model = "OnePlus 6T";
- 	audio-routing = "RX_BIAS", "MCLK",
-+			"AMIC1", "MCLK",
- 			"AMIC1", "MIC BIAS3",
-+			"AMIC2", "MCLK",
- 			"AMIC2", "MIC BIAS2",
-+			"AMIC3", "MCLK",
- 			"AMIC3", "MIC BIAS4",
-+			"AMIC4", "MCLK",
- 			"AMIC4", "MIC BIAS1",
-+			"AMIC5", "MCLK",
- 			"AMIC5", "MIC BIAS3";
- };
- 
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261122-b4-fajita-codec-mclk-131fa49bf605
-
+-- 
 Best regards,
---  
-Erik Peterson <emcp@enser.io>
-
+Renjiang Han
 
