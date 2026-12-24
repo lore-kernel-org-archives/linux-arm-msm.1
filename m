@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798106978;
-	b=zHCzjz5ZkgWtgiqGKP8xNQOYV/gfhHmjfkl/cCCEaidhMfIauekuqa+Pq7MEKwsCl26o
-	 9pRKhtl9UpSwZFIrLgdPdXWy/lpJEAznMfU8B2oH0M8m5Et+yE95yeA/5C5LxECy2zNTh
-	 BRg/Rp1quPRpba8C0viO/aVWA09MSYlURURUkfDJ3j0oGtKsZfWvuZDfEIydB/zHy7CIe
-	 xGHZ7Mu67A/uCXuQ6h5fVF2S8B6nIhVAx6eHeVkZzvbGpta2BV9apTnL6+pG3EqiBpAbG
-	 maFF/3XkDDBDuRDBlGPfo6RaH1zJSc5gY/YyRF4TX9GzdNrl0UpTaPXL2nd6YrWWihQ==
+	t=1798107150;
+	b=b2AxM9rLeG8iXsVvACbBx8ykL0x8IMDNpoX6GSZKkUXHao4PlWr2OVIsSXYTa62S+9j0
+	 4eptWzkgjwyTFWMBXonsupzFqvg9rHQM5JAP0U81KuvXrv/FLXTIkz305KYgUdnbIibV0
+	 qp4EvLWvY4vlZNUC/xmjUS7x5oonnzWRTpkJ/0f9jTVLdk9qxHXVn+FMPvXmIdqp27ioS
+	 XR0xU+gQ6xkKmpyMDo66BX/LdIXspNhcgdtb2Eb0Be+Hqk7UWVb1qnZT/5BUYGuBfHMI4
+	 aMoEG9S/jh3HI4Ejj8tCAwu29J4PhvzU8EYBSQAAKylnDApT2x/gdd6Nvrwb+VtydtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798106978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107150;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YRHmnGlvr4ZYjdatH2sc6R97/wAxCZbrWfl2EnQ9oO8=;
-	b=nuUE2f8THO41ENNBE2hcqx9CqfN1zk7h1Ysi7LZqTo8JT9CxUslfS7zYiCBk/zgyJhHu
-	 3pPh3Z2++K/RmOGvNnziuC89BAadqyyrgT5u4PbT6Rpn6Y3PnENLCNMWgVJqNd4MqJOOm
-	 g38zVTikbmGLW8kybA9ML4msfc8z2qJQySftpxFcG2l+Etp4ScMFvx7zw2QYo7lpF1mmm
-	 uXlejSwOJEeTkzvyEPItvqmYYzx62GhKfv41cdHq0yBX08C1iPjZySvYEW70KWZVga5VB
-	 Qo/+20lJAJuTyxUgkj6qn0b4O4Vj2+BI18ew2M6hRH7Go4xBOqcWzGTSPQ40tRAIzzw==
+	bh=ITgegXVxGIF8UoEB02jlQjkeMbnqVWc9obAMRmHQruE=;
+	b=yGrQqnLTkYiWSe53b6gy6JG99obM/b/cuUsF34n97lmhBdVr3s3N0qLIsjjyiJ0znsPp
+	 PAROOThBohtHyVtZcb64LwWeKSKB+ZhbytT0caOWeVi5ZA0XXsb8jGkSOIJB9Mk6SXF3U
+	 Wc9/V/qwY/rcbC2LgNwuOK52WpfBU/PeuzO4iVvRDM15yDnpq6K8SYz/4olx+Z9HGrMIk
+	 AIH2Ehp2GijWE5qSc+THsWA6xewSnUl0cK7NPjDOvdF+oAhCFnytlkD7HC2j/nmoO+IMr
+	 A3d9pEfqQ/lEI2r2W6KP84tZWr093bKPTkBSXP2pHfQYQqw7FXmMbnHF1HPp0igAKqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYPAt8wf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWH1aKa3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB23606A326;
-	Thu, 24 Dec 2026 10:09:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06918606A31A
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 10:12:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lYPAt8wf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4AA51F000D9;
-	Thu, 24 Dec 2026 10:09:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BWH1aKa3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80AE11F000D9;
+	Thu, 24 Dec 2026 10:12:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798106977;
-	bh=YRHmnGlvr4ZYjdatH2sc6R97/wAxCZbrWfl2EnQ9oO8=;
+	s=k20260515; t=1798107149;
+	bh=ITgegXVxGIF8UoEB02jlQjkeMbnqVWc9obAMRmHQruE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lYPAt8wf42G3HytjUOs8pb85j5Pcpa2jf4W8Ew2KyRI22vjO0N1A3qlUOTcHfYncW
-	 oZUDOEhXinRXWINukIh7vHjpr6eBwOB7cHY/OXXD1mbdA/+oKgUysu+Hwqv4gK5xW9
-	 6VLB/GognmmltVxiEodBHJx6ROJz5hi250CUpUxJDRrc/chtZIg3QZgakG4kuMJKEa
-	 GduJRHj/bQtIAgbHAyj1qlp1OV9A/lK4EjeokHTSSegwgy+5LGNdWui7pYykVwu19+
-	 jTj0LGN83XRDp2O+DLgCesBnKeWu8rQj5Qqe54f/jcVV8qolcv/Mn8Z8QHvJcAs9Jq
-	 dTGgnXs5nnhEg==
-Message-ID: <sashiko-outbox-287177@kernel.org>
+	b=BWH1aKa3WmYzyaI038R5v+phhaPGBj+XI6Be2wVQQZKT0gyEgDwu34LiXz+eGaEg4
+	 /rm+bAcf59S74cioe8HWAUm4rp3ekDTdwHjrw5r3QBbjW8iUR4uB7mcKjcxXbBD4e5
+	 4E6QcZzeZDmIou6rxrARGMFFEmc/6xFrjtwIN6Kh7fIuOMfEDxX+QaeJV+B9jRyKzF
+	 idgLBrwPZJkUAqFTI9GMYzHmMSCS2QK8Q/QFAZJoac8qemOecF9At9PetHz0TzVlkm
+	 17RQuEM0nwIGTG8oijhI4ApWxfNOgD7kI3dd3CwnVn3z2Tc+RmctMp6RMT1O6d1uQ6
+	 10pasaLMto7PQ==
+Message-ID: <sashiko-outbox-287178@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/msm/dpu: stop the timing engines the bootloader
- left running
+Subject: Re: [PATCH] iommu/qcom: program the context banks on every attach
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Petr Hodina" <petr.hodina@protonmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261224-beryllium-dpu-v1-2-0b1ce731df8f@protonmail.com>
-References: <20261224-beryllium-dpu-v1-0-0b1ce731df8f@protonmail.com>
- <20261224-beryllium-dpu-v1-2-0b1ce731df8f@protonmail.com>
+To: "Yijie Yang" <yijie.yang@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261224-qcom-iommu-reattach-v1-1-1b0459c6c65d@oss.qualcomm.com>
+References: <20261224-qcom-iommu-reattach-v1-1-1b0459c6c65d@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,115 +59,111 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 10:09:36 +0000
+Date: Thu, 24 Dec 2026 10:12:29 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] drm/msm/dpu: dpu_kms_stop_running_intfs() skips frame wait on
-  DPU < 5.0
-- [Medium] drm/msm/dpu: dpu_kms_stop_running_intfs() runs after IOMMU
-  attachment
+- [Medium] iommu/qcom: re-attach error frees live pgtbl_ops via
+  out_clear_iommu
+- [Medium] iommu/qcom: re-attach races with concurrent map/unmap and TLB
+  ops
 --
 
-commit 0162eaa1ab3a6fe2c9fc117791d8e93491781ec8
-Author: Petr Hodina <petr.hodina@protonmail.com>
+commit 4e67ed87582172d33f4a2caf05bd80e94295ef1a
+Author: Yijie Yang <yijie.yang@oss.qualcomm.com>
 
-drm/msm/dpu: stop the timing engines the bootloader left running
+iommu/qcom: program the context banks on every attach
 
-This commit adds dpu_kms_stop_running_intfs() to dpu_kms_hw_init() to
-disable any INTF timing engines left running by the bootloader and poll
-until they stop.
+This commit updates qcom_iommu_init_domain() so that re-attaching a device
+to an already initialized domain jumps to program_ctx to reprogram the
+context banks instead of returning early.
 
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/ms=
-m/disp/dpu1/dpu_kms.c
-> index 63ced16ff436f..71272079a62fc 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-
-[ ... ]
-
-> @@ -1168,6 +1169,39 @@ static void dpu_kms_setup_dp_phy_intf_sel(struct d=
-pu_kms *dpu_kms)
->  						     (unsigned int[]){ 1, 2, });
->  }
+> diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/=
+arm-smmu/qcom_iommu.c
+> index 7ecbf659c6260..8e93e98241503 100644
+> --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+> +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+> @@ -227,8 +227,19 @@ static int qcom_iommu_init_domain(struct iommu_domai=
+n *domain,
+>  	u32 reg;
 > =20
-> +static bool dpu_kms_intf_is_running(struct dpu_hw_intf *intf)
-> +{
-> +	struct dpu_hw_intf_status status =3D {};
+>  	mutex_lock(&qcom_domain->init_mutex);
+> -	if (qcom_domain->iommu)
+> -		goto out_unlock;
+> +	if (qcom_domain->iommu) {
+> +		if (qcom_domain->iommu !=3D qcom_iommu ||
+> +		    qcom_domain->fwspec !=3D fwspec)
+> +			goto out_unlock;
 > +
-> +	intf->ops.get_status(intf, &status);
-> +
-> +	return status.is_en;
-> +}
-> +
-> +static void dpu_kms_stop_running_intfs(struct dpu_kms *dpu_kms)
-> +{
-> +	for (int i =3D INTF_0; i < INTF_MAX; i++) {
-> +		struct dpu_hw_intf *intf =3D dpu_rm_get_intf(&dpu_kms->rm, i);
-> +		bool running;
-> +
-> +		if (!intf || !intf->ops.get_status || !intf->ops.enable_timing)
-> +			continue;
-> +
-> +		if (!dpu_kms_intf_is_running(intf))
-> +			continue;
-> +
-> +		drm_dbg_kms(dpu_kms->dev, "stopping INTF_%d left running by the bootlo=
-ader\n",
-> +			    i - INTF_0);
-> +		intf->ops.enable_timing(intf, 0);
-> +
-> +		/* the engine stops at the end of the frame it is sending */
-> +		if (read_poll_timeout(dpu_kms_intf_is_running, running, !running,
-> +				      1000, 100 * USEC_PER_MSEC, false, intf))
-> +			drm_warn(dpu_kms->dev, "INTF_%d did not stop\n",
-> +				 i - INTF_0);
-
-[Severity: High]
-Does this poll actually wait for the in-flight frame to finish on DPU < 5.0,
-including SDM845?
-
-dpu_hw_intf_enable_timing_engine() writes 0 to INTF_TIMING_ENGINE_EN, and
-on DPU < 5.0 (SDM845 has core_major_ver =3D 4), dpu_hw_intf_get_status()
-reads back that same register instead of INTF_STATUS:
-
-drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c:dpu_hw_intf_get_status() {
-	...
-	if (intf->mdss_ver->core_major_ver >=3D 5)
-		s->is_en =3D DPU_REG_READ(c, INTF_STATUS) & BIT(0);
-	else
-		s->is_en =3D DPU_REG_READ(c, INTF_TIMING_ENGINE_EN);
-	...
-}
-
-As a result, the first poll in read_poll_timeout() immediately sees
-running =3D=3D false and returns with zero delay.  dpu_kms_hw_init() then d=
-rops
-runtime PM and lets DSI host and PHY setup proceed while the timing engine
-is still mid-frame.
-
-[ ... ]
-
-> @@ -1279,6 +1313,8 @@ static int dpu_kms_hw_init(struct dpu_kms *dpu_kms)
->  		goto err_mmu_destroy;
->  	}
+> +		/*
+> +		 * The context banks may have been switched to another domain
+> +		 * since this one was set up: program them again.
+> +		 */
+> +		pgtbl_ops =3D qcom_domain->pgtbl_ops;
+> +		pgtbl_cfg =3D io_pgtable_ops_to_pgtable(pgtbl_ops)->cfg;
+> +		goto program_ctx;
+> +	}
 > =20
-> +	dpu_kms_stop_running_intfs(dpu_kms);
+>  	pgtbl_cfg =3D (struct io_pgtable_cfg) {
+>  		.pgsize_bitmap	=3D domain->pgsize_bitmap,
 
 [Severity: Medium]
-Should dpu_kms_stop_running_intfs() run before _dpu_kms_mmu_init() attaches
-the new IOMMU domain?
+Can an error in the program_ctx loop free the domain's live page tables on
+re-attach?
 
-_dpu_kms_mmu_init() calls msm_kms_init_vm() -> msm_iommu_disp_new() ->
-msm_iommu_new(), which immediately attaches an empty paging domain via
-iommu_attach_device().  When the bootloader leaves splash scanout active,
-SSPP DMA reads hit unmapped IOVAs in that domain and trigger unhandled SMMU
-faults before dpu_kms_stop_running_intfs() disables the timing engines.
+If a qcom-iommu-ctx device is rebound via sysfs, its new ctx has secure_init
+set to false.  If qcom_scm_restore_sec_cfg() then fails on re-attach,
+out_clear_iommu frees the live pgtbl_ops and clears qcom_domain->iommu while
+leaving qcom_domain->pgtbl_ops dangling:
 
-Neither dpu_rm_init() nor dpu_kms_stop_running_intfs() depends on
-_dpu_kms_mmu_init(), so running them before attaching the IOMMU (as
-mdp5_kms_init() does before msm_kms_init_vm()) would avoid these faults.
+drivers/iommu/arm/arm-smmu/qcom_iommu.c:qcom_iommu_init_domain() {
+    ...
+out_clear_iommu:
+	free_io_pgtable_ops(pgtbl_ops);
+	qcom_domain->iommu =3D NULL;
+    ...
+}
+
+Subsequent qcom_iommu_unmap() calls then pass the !ops guard and hit a NULL
+pointer dereference on qcom_domain->iommu->dev, while qcom_iommu_map() hits
+a use-after-free on pgtbl_ops.  Factoring context bank programming into a
+separate helper avoids freeing live page tables on re-attach errors.
+
+> @@ -251,6 +262,7 @@ static int qcom_iommu_init_domain(struct iommu_domain=
+ *domain,
+>  	domain->geometry.aperture_end =3D (1ULL << pgtbl_cfg.ias) - 1;
+>  	domain->geometry.force_aperture =3D true;
+> =20
+> +program_ctx:
+>  	for (i =3D 0; i < fwspec->num_ids; i++) {
+>  		struct qcom_iommu_ctx *ctx =3D to_ctx(qcom_domain, fwspec->ids[i]);
+> =20
+
+[Severity: Medium]
+What serializes reprogramming the context banks here against concurrent
+unmap or TLB maintenance on the same domain?
+
+Because qcom_domain->pgtbl_ops is already published on re-attach, an
+asynchronous unmap or TLB flush can access the same ctx registers without
+holding init_mutex:
+
+CPU0                              CPU1
+qcom_iommu_init_domain()
+  mutex_lock(&init_mutex)
+  iommu_writel(ctx, SCTLR, 0)     qcom_iommu_unmap()
+  iommu_writeq(ctx, TTBR0, ...)     spin_lock_irqsave(&pgtbl_lock)
+                                    ops->unmap_pages(...)
+                                      qcom_iommu_tlb_inv_range_nosync()
+                                        iommu_writel(ctx, reg, addr)
+                                        <-- concurrent ctx MMIO
+  iommu_writel(ctx, SCTLR, reg)
+
+In addition, falling through to qcom_domain->pgtbl_ops =3D pgtbl_ops perfor=
+ms
+a redundant plain store concurrent with unlocked plain loads of
+qcom_domain->pgtbl_ops in qcom_iommu_map() and qcom_iommu_unmap(), creating
+a data race.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-beryllium-=
-dpu-v1-0-0b1ce731df8f@protonmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-qcom-iommu=
+-reattach-v1-1-1b0459c6c65d@oss.qualcomm.com?part=3D1
