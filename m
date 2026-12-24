@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798133888;
-	b=u7x3CzF1SdgKJb/J7Vu8cYcMaZLYd6s3GFln1ZRX5pXoOBolFKZZ4jr7IxvKw2JESPtu
-	 TQC3krVIOIsRVd+XrJ2/MWXET9dXDTWAhf92m7ZHu7KG964AKe3iy0+htFaTSQ2X6EkHH
-	 7nhSa8KLq0tgfA48m3U6hQP8IULTi/vbTtzfz1jbr1MFmBfBY4GWlZ4WIihFUFolElpmg
-	 6TmscdpnnLC3DEQctZwI5mkgKj3tko80dTchOppKIDczseBjPjjvVdwSGy6NGXnyR3etI
-	 HgWeYIZXyj1DWaY31tyiOQ71WdpPoKxvIgyTMedv4U+4CXEzweQfCE9E54LyieisgqA==
+	t=1798133897;
+	b=5RTjUbDVAYYczdrEyYGu4vz2Q++lLmTVDeRzyltsPoTWjCbFnqf2bpNYsVG0lcyCtHIr
+	 fo396oTpy89eo026XjKLAumEgm6wVOkRe/o0iSq6xuKEKQWXx7cNlGEZAfVkN6w1YprqG
+	 E26rVzFiO44rIzZ/4LfrNVc/+Dq7rxZ90CaEe8umEheEkeyGgkxN3v3upEScFXX2yLHeU
+	 cY86PiKFtrH+0xupKy/cT+sVq7FN7muCuCTNeXi72Q8gJfDuJ9x66HJbaO69KxvvVNg7Y
+	 psF+CHV3Iz/agP+ZMZGgSMfkHIyowgfOiFQHsw+5DHB4UkrY1KVayWkeDXHQaLOkHkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798133888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798133897;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=xZBZpJOXrdkaHuOpn0w2zetzH5/HkJnAy7D1BBguuaY=;
-	b=US8Rcpo4k6Il9bNohPuF7kL63cC9GUppJascVfDZqaLdUaNhS9kan24d8FwiY87/WoNZ
-	 hzm7ghPhz3iqk+SUOHFrd9eKF+/e6Zw9Y9Rl6izHy6ovOslgfrkikQ4xrHNxOwZVxOx4j
-	 ekL3ejsfEfG4Yvbbxk+UBIZZdR+kOXuJ4BIhgBfbct5IIM6Hc8NhSmrcbESi46y3U0Xnl
-	 IXPWyX6Inl9AW0dfN3evEtedC1XHT1zknqgHPiFyP70Oe8XZrqFz6F256QANJuvrUVKP8
-	 RYxtGqx51d9DvMdVFiH3D0J/+j0HfrvjpbZiCpYKurEPhpLQkKtO9ZYLtrmovXJoFEw==
+	bh=s47TgodlgAoGhi27jgd2poUq5fKs9+yUV7yTbUVBZ9s=;
+	b=MQTrRXm6XsaVF3A4yxS6CEPoQKOjuvGlFbFcCGAxc2wX7wsFsHePE41I9o11AGmrmOCK
+	 WjljJ9zf7OdxCXYpQOJhHuAgLjnsow+Xc4FCTsGTfyvBr4umT7MNHNOmNc2+Gwn6Xm8fy
+	 9NzWfwiuQ7GpUonEAuD5aAt/jM2cemkuci0snfvE3YRdfRwcZ36TrKKmTVsj+gj7JttTE
+	 CtHpROMhZ1l0cg9nVYCMQ8Nr0B6r8wOq5g66d1ph/X5i3EKLvp5OH/vbcLJ5JF9J4KTI3
+	 oJJZ+E3rKh1wjFe/d0iCPB0OiBZ57BZ5YB1qyD0lpzZT6YRxKFz+VpBYyD+F7RWRi0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tiDBAagz;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGVa2tCG;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF84606A321
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 17:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AF84606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C47606A320
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 17:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06C47606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tiDBAagz
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1899917c88.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 09:38:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGVa2tCG
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2022902c88.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 09:38:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798133887; x=1798738687; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=xZBZpJOXrdkaHuOpn0w2zetzH5/HkJnAy7D1BBguuaY=;
-        b=tiDBAagzstFHT4fK5txzMRnGVrU/uTMsYmkYCZs9yrtZnqN4Okl51pX6r1j8uKO8cU
-         X7tV2j4OghCE6Wlp261R2HrixJTx4/x6w/1cFJ2+aP7CKC8H5CCGVAU7wevMat5ESVI1
-         ZLBzTUvCkRXRML//PaSYPSjge5qGVX4erbto6lFfnnSp9VRV6d9zTI26winIsAnteDnl
-         xXle3YB5Er9cDVpVvt3T1KCv3edJ7UTv/nJwzlmYpTg92R+GuOBanvpM9Hwewam69GlT
-         2JdGZ03YpsCajw1nShg6sOMHfMIVMD4uoOrechC7HZWMIxLKngeU7Cg1IaKGNHxtHTcX
-         Jvvw==
+        d=gmail.com; s=20260707; t=1798133896; x=1798738696; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s47TgodlgAoGhi27jgd2poUq5fKs9+yUV7yTbUVBZ9s=;
+        b=YGVa2tCG4Ni2lOwPI6rDXOUrvOdncAFAALAOtyNqixyHS+9yey2zKtF8QMbkpl8luU
+         b3kpQ1Bl+Sijf+VckTz7a/MyxGNxUeOFo0iClrPll8kzVlto4gxeV8EG0u0BplhHKZIY
+         op3DcKUBwyuAVkcEGdmjgGEYg5MGIU81/okDYR4L7YovdM84Xles5IeYyYe3Dj6dnOIi
+         uHlX3brYwTEB/c1olk3QrPd+VP/96H4Ka2QXwr3I5xsXtI/glcnM4ats9udKJuZRK9+E
+         zjul4Brhz84z7VhjXabPk+0g/VgWI+boWEGa5WLlJXo/LNOMV7+VBWpSmCmXqEh7sPTl
+         IQfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798133887; x=1798738687;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=xZBZpJOXrdkaHuOpn0w2zetzH5/HkJnAy7D1BBguuaY=;
-        b=FPG3UWKCZRS7lO0DiD/vI9c1LAoyjC44EUbbzTw+SlF+Y8fhh2I9bRBYNl5xRQ/mx/
-         3Y6msQNtAbuA9KHoaLUC6HT5xaGlgsPanklKO9m+aXaxj9qUzyep1e/f55m18S3eJc7Q
-         HuPLu2E4b0j6eK0eHytY4afOpStPwD6rqPLQg3aL5z54KNB39DeaYZfW9EXq345H2vcH
-         hw7iJ1YyHNbPlo798CV0SZVVJfEW+3aGjAq/YUNynX2Z3i0PwooxtbiQ5C8esMfY1r0q
-         fIfSNOua6koHg/kRlS73iOlsI7A1Cz1EO/ANpth3isTqX5mU0GT8AMWiE7OiaUmlHeUN
-         NI0A==
-X-Forwarded-Encrypted: i=1; AL+hErFwYmH+V/diTiDqku38reYJmxXWo5tja41+jqF1y5CIDP34JaNKLqVBNJTQiKSiHtbI/3U5Yb4ovgU8n2Ac@vger.kernel.org
-X-Gm-Message-State: AB4q+uGtMiF7MV+UDQ/lGkg/pSumty5XPT5t7JIdeegIW21HTTUhOj+w
-	1K88A5GYWc1x091yeX6WO1Kx0NFQWBNMZKf88+71Dq8haI4GM38D5pf6
-X-Gm-Gg: AZFdTZffQp46PynxHl6gN6EpB91BLflx50FP1bLjDRtJb4j39Kwl8fdKqmYaf6QcHrW
-	10z4UGyiB97aVPox73Pn6esmyGYpXrAjeoZuMHK+b9XxD+jGwD/kXR/kVMHUiz8fXViEo/RwFJ1
-	IXuDZaTktXOZAK4RpWS8soDUq1WgADiCZTLVZq5RVEGQL0jthPIT7tyVVMT9fP8GsOVxXvmv3o2
-	gUNnLHfPc2RTzJCEEo4Ab1fgrrK2p5th6DjmsNwYRcg8AF73FesH/GXPjpvhMLO2JpYKBbjyIlL
-	Yhv9rqWDpjt8fT8jeQJNjAPxsETXibxZbETQs77BkaXhj1z3mmG2XN2lGgc63WmCHYXJ5idVLsi
-	TtdQnMfAE7OyMb8okZtIb3cRbkZoQBc49k1eQ3tBOYkOJsE7iDLAlRo3z/0oZjdZwaQepMOofWp
-	xzgKgJPJBU6LdDPHXdnCOsXyPl4FvfxDyRtImbRkG1JKaJ3Jilbkpo81t/BK6CTkSCzuEjCHAoI
-	PFuM8fX5m7Nje6E2+BumHOermWhoGF78qp0zicLONOgbnyspafLtvb0JpinqPfV4iYFPj09G514
-	j2A9NuFzy4syXR3YL4YNh7Ie2oTAJlbK+zpKiFW5mab4nLRoHomJjuUJIRk5fs5dJBTF0Runm7j
-	amtDccQ==
-X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr8070641c88.1.1798133886452;
-        Thu, 24 Dec 2026 09:38:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798133896; x=1798738696;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s47TgodlgAoGhi27jgd2poUq5fKs9+yUV7yTbUVBZ9s=;
+        b=Iu9/LvNShw6KmQyXHE9zFd06t46WoiRX5TqdqurbWDP10vXKb13AbRGd8lFNSg5e9C
+         Q7Pzy8CXxWkk+eHPrfTE6j0f3Bi692VMQUSNzZwKQAKzO/T+yz1Da/aKqMCaxxrtbmnl
+         UWtAbuFoUOmqfnS59racGUQmc+8mFnt7W6RGvJXmd2b6Y3etc6qJWwsBx6FUA6+nPY2k
+         gkDA9A5SIeHCqr2HYDKaS5V76dR9XmP1wz9xSJmqamAg23EuaFyFC+sIw83ReXpU7wBt
+         PtRHQsS4ir9gPAHn/nWF9tnw7rx7r5Y0U2VBX+A8cUG0tUgC3rzbE4ZFbW51QoCFcYVF
+         WRfA==
+X-Forwarded-Encrypted: i=1; AL+hErEbzfwghTZg8oMat03mXMLpVq7nNBqlYOkFWJAyGiKinf5luhFVxSRxyuVhdKMLQJFuT5bFqN6zNcvr/CpN@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOmc7uJDwB+O46US8nrgRapkNkIHMpyeqWp5yhf7Z3gPqD+z9p
+	lTKA/KkfQQMMruXUJdJ4qLy6e2bBYoFSWUildmqUsqMRu2/pFOzq3krV
+X-Gm-Gg: AZFdTZdbQorWlGb21RuAlv3z1BMlMW/LsAiH3dhZ5L0Dbdg6xq+BRMGBEsF+VcHuDkF
+	lT7ENKMuA7e9kz8Rj3BA6sPTLLbU+84AmelBWWuxQoCfnhBRo0PClPgJIfHNv8pGBZ5jbpjLqIa
+	DkGH66Y5sum9EyAPvo4OWxDkS2bVSdie26UFAFWc+CfrHUMpMVzQzr5G90tS/GRQeExWrn+kRGb
+	2hrn06fyVzLBdRB1ksvpeQgc81gErzMGww6FRp1S5NnNJOYr7i5Dy3CsRHUxj+jKXy9yaizCqD0
+	dtNlRnU8M06s5YSzldm0tf37yb99gmGgKCv+ZkV7m63aU+6q59ya2W/IC/YvCH23kBYB/cLPh1h
+	IYxUhJADJBB8cMwQA6uvHN5ljTXySA4SMRNQOQNmTt605p2jGOXgisB8813Q9DBHnhyEqH+ShK/
+	dSw6GBhZuUu85zm0biKvDhxp8akFL5YTP3DP/lFQDK5G/8rHpBQrR2jAi+Rt2AFhpNA2hsKUEX3
+	3hahyuP5wPRNdcl2Mx0UBNMFBa5wwXm451GfUceU1lkrGuMmOVGt1f8hgGEZcN7DZeYZMu24TIx
+	8itucnGcKGMS0aDiTp7ORZEfqJ5ULH9higEirZzshBYnzQ8ZlAfPLgo+WsE7
+X-Received: by 2002:a05:7023:e4f:10b0:1c7:1da0:9928 with SMTP id a92af1059eb24-1c9b89494f1mr8356129c88.21.1798133896143;
+        Thu, 24 Dec 2026 09:38:16 -0800 (PST)
 Received: from [192.168.0.108] ([179.218.228.110])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm49907083c88.12.2026.12.24.09.38.01
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm49907083c88.12.2026.12.24.09.38.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 09:38:06 -0800 (PST)
+        Thu, 24 Dec 2026 09:38:15 -0800 (PST)
 From: Fabricio Akio <fabricioakio@gmail.com>
-Subject: [PATCH 0/4] iommu/arm-smmu-qcom: Vote for the MMSS SMMU's bus on
- SDM630
-Date: Thu, 24 Dec 2026 14:37:55 -0300
-Message-Id: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
+Date: Thu, 24 Dec 2026 14:37:56 -0300
+Subject: [PATCH 1/4] dt-bindings: iommu: arm,smmu: Allow interconnects on
+ non-Adreno SDM630 SMMUs
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,12 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2Oy2rDMBBFf8Vo3QnWw4+YUvofJQt5NGpUKjnRy
- KEQ8u+V42wGDty599wFUw7EYmruItMtcFhSBfnWCDzb9E0QXGWhWtVLpQywi71uIUZm4BhXuNh
- yhmPbjtY6ZaTXov5eMvnw9+z9Ou3M6/xDWLayVyLTda2DZY+J2TIBLjGGMjWDUTN2s5colTNox
- 96RdqbzqLUZhlFqrZzrzFYVidk+Tafm/SWqYTa7X0iFMi4p1XGoUnCTIMF67cirI444fC7Mh+t
- qf7fxQz0f4vR4/AP54RgvGwEAAA==
-X-Change-ID: 20261224-sdm630-mmss-smmu-path-9008aad241f3
+Message-Id: <20261224-sdm630-mmss-smmu-path-v1-1-59eb5f9fc6d7@gmail.com>
+References: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
+In-Reply-To: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
 To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
  "Joerg Roedel (AMD)" <joro@8bytes.org>, 
  Rob Clark <robin.clark@oss.qualcomm.com>, Rob Herring <robh@kernel.org>, 
@@ -118,68 +114,60 @@ Cc: Abel Vesa <abelvesa@kernel.org>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Fabricio Akio <fabricioakio@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798133881; l=2846;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798133881; l=1544;
  i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=AeXPuIUC+fY4tXXz8rAJBNjrgoI1hm85judL70Oy7n0=;
- b=9GVtwNtOr0dsQUTxmkwJ+BasndeEF0VNl7Vk7DXfzdYakLkYxNwmeZuA1ZBqWaOFGJ0+FQzZj
- cHfpJ8Y5kC9CYXiC3rgkvyDckG1zLUu+Jl4hZzIWT8Kut7AINRMvngB
+ bh=udpQj7HdhFOCCvNitOvoqoCcuUX2LmaFbvHTU6RoHfs=;
+ b=iUtqWxLHc7zfU+O6/AkTkKdXHGx+UoIqqv9y4zTihqWl8aveeqd1SIE2Xm8U7G5V+KrdavO+/
+ SQuiSd8MolgD3ctyIkqfLRWJen8Vz8JubIX5YnLZfneYqdhpHnyeFLG
 X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
  pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 
-On SDM630 and SDM660 the MMSS SMMU sits behind the multimedia NoC and
-needs that NoC's bus clock: the vendor kernel lists it,
-MMSSNOC_AXI_CLK, among the SMMU's clocks [1]. In mainline the
-interconnect driver manages that clock, and the SMMU has no path to
-request it with.
+The MMSS SMMU of SDM630 and SDM660 sits behind the multimedia NoC and
+needs that NoC's bus clock. The CPU reaches the SMMU's registers through
+the same NoC.
 
-With no other vote on that NoC, a Motorola Moto X4 (SDM630) hangs in
-system resume when the SMMU's clocks are enabled again.
-
-Give the SMMU its interconnect path, and vote on it with the helpers
-the driver has for the Adreno SMMU-500. Patch 1 allows the property in
-the binding, patch 2 renames the helpers, patch 3 uses them for
-Qualcomm's non-Adreno SMMU-v2 and patch 4 adds the path.
-
-Tested on the Moto X4, whose board file is not in mainline yet, on
-sdm660-mainline's 7.3 kernel with the helpers backported. To leave the
-NoC with no other vote, the test kernel releases the boot-time votes
-and has no bandwidth in the MDP's OPP table. It resumes from 3 of 3
-suspends; without patch 4 it does not come back from the first. No
-other SMMU-v2 platform was tested; a node without the property gets no
-path and no vote.
-
-Relation to other patches:
-
-- Mainline does not show the hang today: the SDM660 interconnect driver
-  never releases the boot-time votes. [2] proposes to, with a floor kept
-  on this NoC; the SMMU is the consumer that needs it.
-- The series applies on top of [3], which moves two lines that patch 2
-  changes. Without [3], patch 2 applies to the wrong struct with no
-  error.
-
-[1] https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/arch/arm/boot/dts/qcom/msm-arm-smmu-660.dtsi#L131
-[2] https://lore.kernel.org/r/20261009-sdm660-icc-sync-state-v1-1-77b8d2501cb2@gmail.com
-[3] https://lore.kernel.org/r/20261223-b4-smmu-interconnect-fix-v1-1-af3def29c8c7@oss.qualcomm.com
+Allow the interconnects property on SDM630's SMMUs, except on the Adreno
+one, to describe that path.
 
 Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
-Fabricio Akio (4):
-      dt-bindings: iommu: arm,smmu: Allow interconnects on non-Adreno SDM630 SMMUs
-      iommu/arm-smmu-qcom: Rename the interconnect voting helpers
-      iommu/arm-smmu-qcom: Vote for the interconnect path of SMMU-v2
-      arm64: dts: qcom: sdm630: Add the MMSS SMMU's interconnect path
-
  .../devicetree/bindings/iommu/arm,smmu.yaml          | 20 +++++++++++++-------
- arch/arm64/boot/dts/qcom/sdm630.dtsi                 |  4 ++++
- drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c           | 15 +++++++++------
- 3 files changed, 26 insertions(+), 13 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261224-sdm630-mmss-smmu-path-9008aad241f3
-prerequisite-message-id: <20261223-b4-smmu-interconnect-fix-v1-1-af3def29c8c7@oss.qualcomm.com>
-prerequisite-patch-id: 0396387d2b7662f98e51e6b6ab954be97a4c7717
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-Best regards,
---  
-Fabricio Akio <fabricioakio@gmail.com>
+diff --git a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
+index e486d369c760..b964fe92af95 100644
+--- a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
++++ b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
+@@ -670,15 +670,21 @@ allOf:
+         clocks: false
+ 
+   - if:
+-      allOf:
++      anyOf:
++        - allOf:
++            - properties:
++                compatible:
++                  contains:
++                    const: qcom,smmu-500
++            - properties:
++                compatible:
++                  contains:
++                    const: qcom,adreno-smmu
+         - properties:
+             compatible:
+-              contains:
+-                const: qcom,smmu-500
+-        - properties:
+-            compatible:
+-              contains:
+-                const: qcom,adreno-smmu
++              items:
++                - const: qcom,sdm630-smmu-v2
++                - const: qcom,smmu-v2
+     then:
+       properties:
+         interconnects:
+
+-- 
+2.56.1
 
