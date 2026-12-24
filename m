@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798136954;
-	b=I4DISG7L5lXml1ZFGuV2EgwVc/zezCu6tWHuMB0lTp1DgvgYgDzKpYkWrCMfO1u6GnTG
-	 hWOny0uMWr5jlA9TStC+V35Qgr97p3yoch8nOQEes3QN9s53gpwC0JOuXNE1zTtnAMnvj
-	 s21zVpx1nW1HndC3+Jxi7rxsUUghgClKCWkC1hDGZ3Ti9FzE+UnvM/BKIyRiqYeULXPKK
-	 uzNUV5G05hkr+9nuLC00Gpzh8NSIRtKJqjBiOYcclSSno6zAcfVF8rgQ/a/nJbp09o74G
-	 wNCvgL6LLC6FdhHuWZKnL91T/2eb7CDZSILu5dF9uP+fuTYbAWJGtRLEp4YOcQSGBOg==
+	t=1798137514;
+	b=ECfg2zA6q5tbQozeqamUsOdEGFS9Gvvjp88rSWUgHeU66jlAK/wmuvURce/O2O4YKWoC
+	 4pDk561n9iJqdRdOYuOyIABKkS5Wh7khnN35p3JZ9ZWCNA/w01c6V0iqL/NC2EQqmhwgt
+	 KMzzgnVubOy09pIAU11S8kLdWF/jPliumu4y0rtcORHFyZjmCtBrA918vY43ySjGWt4rc
+	 Jfwcra0lI5I45l9iygBozghA0kxC+ly9aLScEqh0tFwI3vDCR6b1QX3+xQuuZthVteFGt
+	 OmcZKkIsJtCYd3pHh3nvzmUy920FepYnPgoa2dfFd8kfOVW0u/ZShfaXr6OlW269eQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798136954;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VyLS34RJloFaZ2ibYB/zQYhAGKZ6G8Hi+kka7yptP1I=;
-	b=oSnmL4zDWmUrkNmTuhfRqKq97HjovrY/54GEIDOW3+yWReEUeWjSCeecTE9Egg9HP6+h
-	 zXmDtznsfEFyOWFHciIjKG/Ph2f1186k6RzhlNHADDeFfvl/oathj0pMalisPQ94bZAfy
-	 U7vTfPFd1ffpfgiAWGd//BV1ka889LE68nzx94ZEJ/Z/jy7A85RLTc1rSL7dHvOZGMzEa
-	 /wcAqXdt1IgZ6ZRk0AuR9POpquHxzHFkiQDx/tL6xn1dFplitcQwimzeE7cxYhXCAx2QT
-	 Au9yK19s9DLUxpiyoNF/3TbUiZbboZqZYNc1tmBWudfoPrkor1+nFhYnwMmb6N0Ke6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798137514;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=MU+6BKzSwjWsbl6ddLwOsrTcVhA34+8X95rL1PSrFwE=;
+	b=yCEaufIHnD4K6lwn663txJ0LeRqXLY7YT2fnyZpNfJ3UUXw60Bb86DWTNXv9YSGsmlVt
+	 V+BwEKybc9M45yR0AdWDfLbPLAVE1jWwM9wSVOFJby+s+/HlD/Jk48lqF79yNoRiHoaPJ
+	 L80LEMzdu8hXKw2m7TPxK34eE4YVxif7yUA4N6yZWJsaNtisPo4JGqCqrBG12Km61DURK
+	 hN8OZY27Y1LXj7U7umprvOGniQ0ECJzcRUl6Mj71Kx29ioISQa3fqQGXxHVQpelwmHBv4
+	 g0poQhTTOtVqOtdK+ELt3OqJSJfB9A1fWqPf2nRln1mLbcyGGrLx/KFTXfwmNAPGyfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=softbase.tech;
-	spf=pass smtp.mailfrom=softbase.tech;
-	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=b0R5yzOZ;
-	arc=none smtp.remote-ip=79.135.106.111
-Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahpgt1y4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE77B606A324
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 18:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE77B606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1C7606A33C
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 18:38:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=b0R5yzOZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
-	s=protonmail; t=1798136951; x=1798396151;
-	bh=VyLS34RJloFaZ2ibYB/zQYhAGKZ6G8Hi+kka7yptP1I=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=b0R5yzOZal8RRTI/iVjrKR5blTHM6u4YdmPG9QZXL8428PTUhCMvjnWnw6Zw+jkQP
-	 HYY6UliSycBGPX2ng4fTeTaWGxHNPobFF9F0t8qUy5FEYkZGiNBEPdN8LqZY4O8Zhg
-	 BvgQmOvn/RCiGbxFSfY1Uh3BzV2WhzJkN8mBVJjV1lvhKllwMX/vwJMZ28avCIGsZH
-	 uvOP6S0CrRkW/jVBhu9yBQ/NWfihPI+bsa9hsXaKHzNOOPJNsHhdEbMOf91PeiiOPO
-	 +Ggmtt0ciifLl/lFX2t7HjDRis7aIvIhAunC3U0pOVAnuMJZtHIkjr1/fSLtWvDjBG
-	 DwUcf6G0lMV+A==
-X-Pm-Submission-Id: 4jwHSj2nZWz1DF7h
-From: "Beat M. Liechti" <beat@softbase.tech>
-To: Zhongyuan Zhang <zhongyuan026@gmail.com>,
-	Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Tyler Baker <tyler.baker@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org
-Subject: Re: [PATCH v5 0/4] drm/msm: fix CTL/LM swap on color management changes
-Date: Thu, 24 Dec 2026 19:29:08 +0100
-Message-ID: <20261224182908.94099-1-beat@softbase.tech>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ahpgt1y4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1608D1F000D9;
+	Thu, 24 Dec 2026 18:38:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798137514;
+	bh=MU+6BKzSwjWsbl6ddLwOsrTcVhA34+8X95rL1PSrFwE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ahpgt1y48WyS6KC0PyC971f35bGDV2bRqijKyuJRDEjMLArRD9am0NVdXSIu/IBU4
+	 cpx4FTR5mKp1kWF22cA2b2RpdO01kIN/9GkZ6HKDUT3KvZnKa69wGE8Cx2AmEhfJhH
+	 /o/XVH/NzfntXwLEx4T7GywXbOYpwZj+pmRyEbkblsrSbTeIxz0yad5IG1Bon4EX0c
+	 8G4OxeSbAMRg+qKjlyi/DNVDJmUDRRi47LBRx2zv/OSiZES1DrYsHowewo4BafGHlb
+	 SpNp9wNlFkGUKw5EV5U918N24U7bMjrlt6wtvhPVDFPzYJYsHI2v85nMZRreaSqgu7
+	 gpIt8qCvIQkuQ==
+Message-ID: <sashiko-outbox-287592@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/4] drm/msm/dpu: always reserve the DSPPs wired to
+ the mixers of a CRTC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Beat M. Liechti" <beat@softbase.tech>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261224-dpu-no-resource-swap-v3-v5-1-986dfb46f037@softbase.tech>
 References: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
+ <20261224-dpu-no-resource-swap-v3-v5-1-986dfb46f037@softbase.tech>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -73,19 +61,70 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 18:38:33 +0000
 
-Hi Zhongyuan, hi Vladislav,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/msm/dpu: _dpu_rm_reserve_lms() exposes stale hw_dspp
+  before patch 2
+--
 
-v5 is out now, so if you have time, I would be glad if you could test it
-on your devices.
+commit e26560c7c57bc6307a2d284b273586706c8edffa
+Author: Beat M. Liechti <beat@softbase.tech>
 
-Zhongyuan: the DSPPs are now always reserved together with their mixers,
-so KWin's Night Light commits should no longer be rejected on mixers
-that have a DSPP. It would be great to know if that works on your
-device.
+drm/msm/dpu: always reserve the DSPPs wired to the mixers of a CRTC
 
-No hurry, enjoy the holidays!
+This commit changes _dpu_rm_check_lm_and_get_connected_blks() and
+_dpu_rm_reserve_lms() to reserve the DSPP hardwired to each assigned layer
+mixer even when CTM and GAMMA_LUT are unused.
 
-Kind regards,
-Beat
+Link: https://lore.kernel.org/r/179812256487.2039800.15463528572196046351@o=
+ss.qualcomm.com
+
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c b/drivers/gpu/drm/msm=
+/disp/dpu1/dpu_rm.c
+> index 7e77d88f89592..d905af876d0a7 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
+
+[ ... ]
+
+> @@ -418,8 +416,8 @@ static int _dpu_rm_reserve_lms(struct dpu_rm *rm,
+>  	for (i =3D 0; i < lm_count; i++) {
+>  		global_state->mixer_to_crtc_id[lm_idx[i]] =3D crtc_id;
+>  		global_state->pingpong_to_crtc_id[pp_idx[i]] =3D crtc_id;
+> -		global_state->dspp_to_crtc_id[dspp_idx[i]] =3D
+> -			topology->num_dspp ? crtc_id : 0;
+> +		if (dspp_idx[i] >=3D 0)
+> +			global_state->dspp_to_crtc_id[dspp_idx[i]] =3D crtc_id;
+> =20
+>  		trace_dpu_rm_reserve_lms(lm_idx[i] + LM_0, crtc_id,
+>  					 pp_idx[i] + PINGPONG_0);
+
+[Severity: Medium]
+Can always reserving the mixer's DSPP here expose a stale mixers[i].hw_dspp
+pointer before the next patch in the series is applied?
+
+Previously, a CRTC without CTM or GAMMA_LUT left mixers[i].hw_dspp NULL.
+With this change, assigning a DSPP-equipped mixer (such as LM_0 on sc7280)
+populates it.
+
+If a later modeset moves that CRTC to DSPP-less mixers,
+dpu_crtc_duplicate_state() copies the old pointer, dpu_rm_release() frees
+the DSPP for another CRTC, and dpu_crtc_assign_resources() leaves the stale
+mixers[i].hw_dspp entry behind for i >=3D num_dspp.
+
+Once a second CRTC reserves that DSPP, both CRTCs alias the same
+dpu_hw_dspp.  Because lock_crtcs() serializes commits per CRTC, the first
+CRTC's _dpu_crtc_setup_cp_blocks() can write PCC_DIS and GC_DIS into the
+second CRTC's active DSPP and stage DSPP flush bits on the wrong CTL.
+
+Commit "drm/msm/dpu: clear stale mixer state when reassigning CRTC resource=
+s"
+later in this series fixes this and does not depend on this patch.  Since
+this commit carries Cc: stable@vger.kernel.org, should that patch be ordered
+first to avoid breaking git bisect and standalone stable backports?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-dpu-no-res=
+ource-swap-v3-v5-0-986dfb46f037@softbase.tech?part=3D1
