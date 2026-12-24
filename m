@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798155953;
-	b=AIOYe1K9lxFUvimbIOgG8MXLhdzTfBPmAu+RX43TrlrWxXPpXnBLOtMr2gxgfBObHgrc
-	 PYD0liqXcpRR2aByK+iMsBkP38AIcLEcLeCoV8A1aWYMd8wBYuJbDfEDruWeHgRJWEA6H
-	 Y9B44suiX2XSVGdgosPZUeZXVHg3Mp0L7qCbdaKp4AuzxiOayDeWf83hU4PnKIcXrlA+0
-	 wlhovuLqilKN1YAZBLzQ9lJbmEmeQEL2ceWjrm0wvCq/aqo3wqE4kXPsaS3pw5ME2U/lw
-	 2BeAN20SwwNwdX3T5w7iImQV8ZS9U0mSJM7m/SUK6ssTl5vt9LzL+AWrCNBD4N+BnmQ==
+	t=1798156059;
+	b=3f0Lba6OX8mU4qLE7BNafMp4lbACD6sHaZriEqkD41sO28bG+yvqWgYl2FpnokWZnjyM
+	 s7DFWE/hAJHcs7XViTUs6ShEjlVy8kDVn0EUqQMp6SkfGCEx9wxRBkwd7tg7eJOsHluT1
+	 gQ0MdS4nV0cRpQl0ULWKQU4pXwjG+aaCkPYKYVHsksmHk/++P42HUodeTxt4L3wh6gCqD
+	 k7HjA6lDOqvbjqoLank10BvFoUWz9RCczo3idqVoVjxCJsyam99pNLqQY1Jbjzgn1Prp6
+	 BPQnG4iQAjDGrRoWsXARg3aq1o5Vi59MWwIdc+MIBk8/LwBtoWlFVy3gacQv7TE61qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798155953;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=oL7w/rrF4IgQfIq5gEbfSH+bhRLZkIj7thXSTT4UmiQ=;
-	b=4tlRTk+//5qqjx/zl5ToRDc8sEnCwcC1ZMkSsJyeNqCDjz9MulqKXega4BY62avYPXtI
-	 Tbe5x8/e0//MbVkXbhgzhPZssu0qhbUPwBhTZE4/NwgxkKV2MrzCFCcNlk1l78TjbviH6
-	 QUtedKEm6HRZDbRITmj5NgMx/EU0FktyIYdjSVH4podh3nMg1HwuBfza47jDrZHDDQLUV
-	 3XyswwLX9oCYq9Z8fHZJoe0j0mLIzXtqFrizEPBO9LDKCzdHFrps9UhL7Pva4qSjdSYWv
-	 hNG4kJ4FeaINki8BQq6d38AezddOLB+CeoN2KFN0Bqqt2lVZqUEdmocR+WJlsrihZPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798156059;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iW7qi6CrDRKzaKzxEb+T8CHWWAyDxDuPt4kKaxSW+4A=;
+	b=uGwUG6Huj1Kt6dIQ0Jzt94x8Y9JueJ4c4zsTSetrfeyn/lRXOJGRSeL4ndAWnQHQJjkS
+	 0vtHnn4PB/qYmXn0qsiuuJFU8p9ZZ+0tBn34j+gFeW7PnVh0rRH5cRcQhLKClEKWm14Zu
+	 1foKNKk6gVBL+amv0NfQ+fzRJCola4OrVxl8MENIHK0ZIXRLFHYwYzg+5N/cunhjaAuyo
+	 +dcJPS/34BLTwh+GtSEo5v5XR/1oKk9RHi6GYZgkcESEirMGCb+RkCPi/K8BgUuFF4Tmr
+	 ZdpbgAE3ry3jS0aIkwZYwRBYafd6xZdvfWOGeRNfXR33PrhCQeX39I0arTxVR3SyUHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="IQtW+Y/9";
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qCL9Su4z;
+	arc=none smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC3F3606A31A;
-	Thu, 24 Dec 2026 23:45:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC3F3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5DD606A31F
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 23:47:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5DD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IQtW+Y/9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=oL
-	7w/rrF4IgQfIq5gEbfSH+bhRLZkIj7thXSTT4UmiQ=; b=IQtW+Y/9S1N/IxlBBb
-	lsQsyq/WN6WJStevGkIaCuAlk7SJC233EVqArCcfOuOWpn0VSOOaJ76vs/qYkrvy
-	p9eC5cYT0i2fbdABfEJjzpvw1o2uunCdPb2YyG+UFHTkF7YYh52uXWVSysLmMBB2
-	Nb7MV3K8p7RJzz9sGEnfPVw8Q=
-Received: from shaos.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgCn74Wnri1rBV9gMQ--.678S2;
-	Fri, 25 Dec 2026 07:45:44 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: sre@kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH] power: supply: qcom_battmgr: reject overflowing capacity
-Date: Thu, 24 Dec 2026 23:45:43 +0000
-Message-Id: <20261224234543.2358139-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qCL9Su4z
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-9264bb8f4d1so21172526d6.2
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 15:47:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798156057; x=1798760857; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iW7qi6CrDRKzaKzxEb+T8CHWWAyDxDuPt4kKaxSW+4A=;
+        b=qCL9Su4zblrm7V1jrTIz0cvx1fZBx2xxN/8nvJcaWeXxLn946bNLft2IIjTjMAPKkY
+         o+p77OEnRBPn2UuUeOd6BaP3EMZjA4xstsHHlotox4wCDBq8OWaXA8WNagNvJlyiTe5n
+         NtL8wKkbS7v0et3yT+uAPG025ICehU1HT6TNpQGhvMfFZWMMpnYrmhruvmRD9rAspxct
+         qUsraIIsqBgReQX9SvFEa3z9ef8YDw9p8x5FO0a8P2Nle6K8rg8w8L5fDkgBX7YPmU3o
+         jvVyFhQGWpkbRJa7x7kgDRgnMkAo4ds2iBGyrWiiPuCdevwp4j2oRX+RIB/0iJtZXbMe
+         P4Zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798156057; x=1798760857;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iW7qi6CrDRKzaKzxEb+T8CHWWAyDxDuPt4kKaxSW+4A=;
+        b=pyUNuCDxFFYczGRWVU43un76C3H/B/Dl8fh8BbR8zHg3EKH5gdifRvWienXRRI98Ok
+         8bDNPG/SdsXsxFb7b/GluH86sbO5Ak1N1Sy2SwJYPNDrQQbXnmZXdgIJeucx8rQ51bXQ
+         r0EOPOUXGWBNy4nABSUSAEcEN+FK5Bi+jQDhfv9N8KJkvA62ggVRcuKmIfuF4Ig4RogG
+         a8/AR3b4d4l14rCTrqXKjA4/DM4j+UHQRgICj+Gt7Fo29FTPAuJMH4vdVJW7eXPwgr30
+         7TInz3c4HFvekg0/yAHqyb6DZNjVWfDFn/3jCQOr9Wpr+I6mevfU8VVrTBZfpbHY+bQb
+         QoHA==
+X-Forwarded-Encrypted: i=1; AL+hErFYZrJmPed1rAoAX+89xrENz+VgU1ymuoLtX2yQgUp1EynsV6skMIZ3pDGuQj2CTARkj6TTa9dXLNmQJeTd@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtHXsoiBMIvzzS8h7ApqrX3tEr3GrNjeofADATUcF1Tt/nHDmD
+	V83KrAKBl2ymRpPgA8Jcn/+yQX9TnQLzRUv0aZiKZHxRs8g/9h9xlr6Wjw1otTN0um8=
+X-Gm-Gg: AZFdTZegqZrKPY7221kLphnn2OsdUMX4kYIMj5SSM6538A1XwC6hQMI7TYMS/shpZIA
+	+LK1lQCf2Yj6AeAyhzHepqxiA0xVCb4Wpy8VFjfbvhaQDkWZx5OW4r/sg4KGyS+9547nkYa2Q+c
+	ost4xKltdEwMv8YOJ5Xb8SYCogx/c8/k5glA2wYMT/FthwEEu9wK0SKXlPOlnJzp/SZZNhu1HGz
+	vDXYuiSVs0ekmbHmKVI4Lf4UmIUN7RNqVUpIPc4ppg6OAtAFJMO1S6Bj3eI2JnVWwnNYbdrjOkn
+	Kpa77X2MK1dFlMnm3854tnKhPavoRpvnzmf6D6qchJysq8Bus3j6X1YNkex7NUsFnPnHV1ymLaB
+	LqnKPTEiupirpBjlMLilOcGxw393hyihj2zBH6J6F/ecDRwH6oiV8kxTGPeDYv1ElywOvGA7938
+	YccAvQqnBqf4QEV0lIn4O/pIj8Xpi059qtXxTwp0yfQaY9UjseC/pyAw/yd8a/UKZbZTvXxJHMC
+	ge46fsgRiSDqgz699/k6dXKyBZFUSs+Gdf7HCKheCMZpqfoSDWsJEpTgIJwLu707lBdUgeGmuHj
+	D6T6k32lh1z1Bzdz/UGcPm3tcv+lSJX6KCyRaQxTQrVM+eEj
+X-Received: by 2002:a05:6214:dce:b0:923:c549:788c with SMTP id 6a1803df08f44-9249fdada53mr184377426d6.37.1798156057427;
+        Thu, 24 Dec 2026 15:47:37 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249eee1920sm86210086d6.1.2026.12.24.15.47.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 15:47:37 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] soc: qcom: pmic_glink_altmode: synchronize port state between notify and worker
+Date: Thu, 24 Dec 2026 18:47:20 -0500
+Message-ID: <20261224234720.26254-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,86 +98,239 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgCn74Wnri1rBV9gMQ--.678S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAF17trW7Jw15Jr1UXF4DCFg_yoW5tF47pa
-	yqkFWaq34rZF47G3srZr45Zwn3KrZrCFy3KFyxJ34ayF9xtw1v9a4Y9a45ArW8JrZ7trW0
-	9rWYq34DWF4UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UnAwsUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwj7Cmstrqh64QAA3t
 
-The SC8280XP callback multiplies last_full_capacity by 1000 in a
-32-bit value. A large firmware value can wrap the stored capacity, making the
-subsequent divisor last_full_capacity / 1000 equal zero and causing a divide
-error while processing a status response.
+pmic_glink_altmode_sc8180xp_notify() and
+pmic_glink_altmode_sc8280xp_notify() update the per-port notification
+fields (orientation, svid, mux_ctrl, mode, hpd_state, hpd_irq, tbt_data)
+from the GLink RX callback without locking, while
+pmic_glink_altmode_worker() concurrently reads those fields across
+typec_switch_set(), mux/retimer updates, and HPD notifications.
 
-Reject values that cannot be represented after the unit conversion. Compute
-the percentage numerator in 64 bits and cap the reported percentage at 100.
+During rapid back-to-back Type-C attach, disconnect, or HPD events, the
+worker can observe a torn combination of fields from two different
+notifications.
 
-Fixes: 3f87baacea4d ("power: supply: qcom_battmgr: Report battery capacity")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+Protect the per-port notification fields with a per-port spinlock and
+snapshot them into local variables at the start of
+pmic_glink_altmode_worker().
+
+Fixes: 080b4e24852b ("soc: qcom: pmic_glink: Introduce altmode support")
+Assisted-by: LLM
+Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
 ---
-Tested: QEMU/KUnit: the unmodified callback hits a divide-error Oops for the overflow case; after this change both capacity-overflow and percentage tests pass (2/2). The production bzImage build succeeded.
-Patch and validation summary: https://gist.github.com/shaos26/c2ba02e793c49c317434ae30118774a2
 
-drivers/power/supply/qcom_battmgr.c |   21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Notes:
+    Tested on v7.4-rc5 on Dell XPS 13 9345 (X1E80100) across repeated Type-C DisplayPort Alt Mode hot-unplug/replug and orientation-flip cycles; build-tested on qcom/for-next.
 
-diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
-index 9015e735941de..6572436c659a5 100644
---- a/drivers/power/supply/qcom_battmgr.c
-+++ b/drivers/power/supply/qcom_battmgr.c
-@@ -13,7 +13,9 @@
+ drivers/soc/qcom/pmic_glink_altmode.c | 108 ++++++++++++++++----------
+ 1 file changed, 67 insertions(+), 41 deletions(-)
+
+diff --git a/drivers/soc/qcom/pmic_glink_altmode.c b/drivers/soc/qcom/pmic_glink_altmode.c
+index 1fc96d878ad6..d4f5edc0d809 100644
+--- a/drivers/soc/qcom/pmic_glink_altmode.c
++++ b/drivers/soc/qcom/pmic_glink_altmode.c
+@@ -11,6 +11,7 @@
+ #include <linux/of_device.h>
+ #include <linux/mutex.h>
  #include <linux/property.h>
++#include <linux/spinlock.h>
  #include <linux/soc/qcom/pdr.h>
- #include <linux/soc/qcom/pmic_glink.h>
-+#include <linux/limits.h>
- #include <linux/math.h>
-+#include <linux/math64.h>
- #include <linux/units.h>
+ #include <drm/bridge/aux-bridge.h>
  
- #define BATTMGR_CHEMISTRY_LEN	4
-@@ -1395,6 +1397,8 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
- 	unsigned int power_state;
- 	unsigned int source;
- 	unsigned int state;
-+	u32 last_full_capacity;
-+	u64 capacity_percent;
- 	size_t payload_len = len - sizeof(struct pmic_glink_hdr);
+@@ -116,6 +117,8 @@ struct pmic_glink_altmode_port {
+ 	struct typec_altmode tbt_alt;
  
- 	if (payload_len < sizeof(__le32)) {
-@@ -1419,11 +1423,19 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
- 			goto out_complete;
+ 	struct work_struct work;
++	/* Protects notification fields shared between notify and worker */
++	spinlock_t lock;
+ 
+ 	struct auxiliary_device *bridge;
+ 
+@@ -213,9 +216,10 @@ static void pmic_glink_altmode_enable_dp(struct pmic_glink_altmode *altmode,
+ }
+ 
+ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
+-					  struct pmic_glink_altmode_port *port)
++					  struct pmic_glink_altmode_port *port,
++					  const struct usbc_sc8280x_tbt_data *tbt,
++					  u8 mode)
+ {
+-	struct usbc_sc8280x_tbt_data *tbt = &port->tbt_data;
+ 	struct typec_thunderbolt_data tbt_data = {};
+ 	u32 cable_speed;
+ 	int ret;
+@@ -255,7 +259,7 @@ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
+ 
+ 	port->state.alt = &port->tbt_alt;
+ 	port->state.data = &tbt_data;
+-	port->state.mode = TYPEC_MODAL_STATE(port->mode);
++	port->state.mode = TYPEC_MODAL_STATE(mode);
+ 
+ 	ret = typec_mux_set(port->typec_mux, &port->state);
+ 	if (ret)
+@@ -263,7 +267,7 @@ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
+ 
+ 	port->retimer_state.alt = &port->tbt_alt;
+ 	port->retimer_state.data = &tbt_data;
+-	port->retimer_state.mode = TYPEC_MODAL_STATE(port->mode);
++	port->retimer_state.mode = TYPEC_MODAL_STATE(mode);
+ 
+ 	ret = typec_retimer_set(port->typec_retimer, &port->retimer_state);
+ 	if (ret)
+@@ -271,9 +275,9 @@ static void pmic_glink_altmode_enable_tbt(struct pmic_glink_altmode *altmode,
+ }
+ 
+ static void pmic_glink_altmode_enable_usb4(struct pmic_glink_altmode *altmode,
+-					   struct pmic_glink_altmode_port *port)
++					   struct pmic_glink_altmode_port *port,
++					   const struct usbc_sc8280x_tbt_data *tbt)
+ {
+-	struct usbc_sc8280x_tbt_data *tbt = &port->tbt_data;
+ 	struct enter_usb_data data = {};
+ 	int ret;
+ 
+@@ -356,43 +360,60 @@ static void pmic_glink_altmode_worker(struct work_struct *work)
+ {
+ 	struct pmic_glink_altmode_port *alt_port = work_to_altmode_port(work);
+ 	struct pmic_glink_altmode *altmode = alt_port->altmode;
++	struct usbc_sc8280x_tbt_data tbt_data;
+ 	enum drm_connector_status conn_status;
++	enum typec_orientation orientation;
++	u16 svid;
++	u8 mux_ctrl;
++	u8 mode;
++	u8 hpd_state;
++	u8 hpd_irq;
+ 
+-	typec_switch_set(alt_port->typec_switch, alt_port->orientation);
++	scoped_guard(spinlock_irqsave, &alt_port->lock) {
++		orientation = alt_port->orientation;
++		svid = alt_port->svid;
++		mux_ctrl = alt_port->mux_ctrl;
++		mode = alt_port->mode;
++		hpd_state = alt_port->hpd_state;
++		hpd_irq = alt_port->hpd_irq;
++		tbt_data = alt_port->tbt_data;
++	}
++
++	typec_switch_set(alt_port->typec_switch, orientation);
+ 
+ 	/*
+ 	 * MUX_CTRL_STATE_DP4LN/USB3_DP may only be set if SVID=DP, but we need
+ 	 * to special-case the SVID=DP && mux_ctrl=NO_CONN case to deliver a
+ 	 * HPD notification
+ 	 */
+-	if (alt_port->svid == USB_TYPEC_DP_SID) {
+-		if (alt_port->mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
++	if (svid == USB_TYPEC_DP_SID) {
++		if (mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
+ 			pmic_glink_altmode_safe(altmode, alt_port);
+ 		} else {
+-			pmic_glink_altmode_enable_dp(altmode, alt_port,
+-						     alt_port->mode,
+-						     alt_port->hpd_state,
+-						     alt_port->hpd_irq);
++			pmic_glink_altmode_enable_dp(altmode, alt_port, mode,
++						     hpd_state, hpd_irq);
  		}
  
-+		last_full_capacity = le32_to_cpu(resp->info.last_full_capacity);
-+		if (last_full_capacity > U32_MAX / 1000) {
-+			dev_warn(battmgr->dev,
-+				 "ignoring battery information with out-of-range capacity\n");
-+			battmgr->error = -ERANGE;
-+			goto out_complete;
-+		}
-+
- 		battmgr->unit = le32_to_cpu(resp->info.power_unit);
+-		if (alt_port->hpd_state)
++		if (hpd_state)
+ 			conn_status = connector_status_connected;
+ 		else
+ 			conn_status = connector_status_disconnected;
  
- 		battmgr->info.present = true;
- 		battmgr->info.design_capacity = le32_to_cpu(resp->info.design_capacity) * 1000;
--		battmgr->info.last_full_capacity = le32_to_cpu(resp->info.last_full_capacity) * 1000;
-+		battmgr->info.last_full_capacity = last_full_capacity * 1000;
- 		battmgr->info.voltage_max_design = le32_to_cpu(resp->info.design_voltage) * 1000;
- 		battmgr->info.capacity_low = le32_to_cpu(resp->info.capacity_low) * 1000;
- 		battmgr->info.cycle_count = le32_to_cpu(resp->info.cycle_count);
-@@ -1479,9 +1491,10 @@ static void qcom_battmgr_sc8280xp_callback(struct qcom_battmgr *battmgr,
- 			 * and convert the divider back to m{W/A}h, which can be
- 			 * done without any loss of precision.
- 			 */
--			battmgr->status.percent =
--				(100 * le32_to_cpu(resp->status.capacity)) /
--				(battmgr->info.last_full_capacity / 1000);
-+			capacity_percent =
-+				div_u64(100ULL * le32_to_cpu(resp->status.capacity),
-+					battmgr->info.last_full_capacity / 1000);
-+			battmgr->status.percent = min_t(u64, capacity_percent, 100);
- 		} else {
- 			/*
- 			 * Let the sysfs handler know no data is available at
+ 		drm_aux_hpd_bridge_notify(&alt_port->bridge->dev, conn_status);
+-	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
+-		if (alt_port->svid == USB_TYPEC_TBT_SID)
+-			pmic_glink_altmode_enable_tbt(altmode, alt_port);
++	} else if (mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
++		if (svid == USB_TYPEC_TBT_SID)
++			pmic_glink_altmode_enable_tbt(altmode, alt_port,
++						      &tbt_data, mode);
+ 		else
+-			pmic_glink_altmode_enable_usb4(altmode, alt_port);
+-	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_USB3_ONLY) {
++			pmic_glink_altmode_enable_usb4(altmode, alt_port,
++						       &tbt_data);
++	} else if (mux_ctrl == MUX_CTRL_STATE_USB3_ONLY) {
+ 		pmic_glink_altmode_enable_usb(altmode, alt_port);
+-	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
++	} else if (mux_ctrl == MUX_CTRL_STATE_NO_CONN) {
+ 		pmic_glink_altmode_safe(altmode, alt_port);
+ 	} else {
+ 		dev_err(altmode->dev, "Got unknown mux_ctrl: %u on port %u, forcing safe mode\n",
+-			alt_port->mux_ctrl, alt_port->index);
++			mux_ctrl, alt_port->index);
+ 		pmic_glink_altmode_safe(altmode, alt_port);
+ 	}
+ 
+@@ -452,11 +473,13 @@ static void pmic_glink_altmode_sc8180xp_notify(struct pmic_glink_altmode *altmod
+ 	}
+ 
+ 	alt_port = &altmode->ports[port];
+-	alt_port->orientation = pmic_glink_altmode_orientation(orientation);
+-	alt_port->svid = svid;
+-	alt_port->mode = mode;
+-	alt_port->hpd_state = hpd_state;
+-	alt_port->hpd_irq = hpd_irq;
++	scoped_guard(spinlock_irqsave, &alt_port->lock) {
++		alt_port->orientation = pmic_glink_altmode_orientation(orientation);
++		alt_port->svid = svid;
++		alt_port->mode = mode;
++		alt_port->hpd_state = hpd_state;
++		alt_port->hpd_irq = hpd_irq;
++	}
+ 	queue_work(system_freezable_wq, &alt_port->work);
+ }
+ 
+@@ -491,21 +514,23 @@ static void pmic_glink_altmode_sc8280xp_notify(struct pmic_glink_altmode *altmod
+ 	}
+ 
+ 	alt_port = &altmode->ports[port];
+-	alt_port->orientation = pmic_glink_altmode_orientation(orientation);
+-	alt_port->svid = svid;
+-	alt_port->mux_ctrl = notify->mux_ctrl;
+-
+-	if (svid == USB_TYPEC_DP_SID) {
+-		dp = &notify->extended_data.dp;
+-
+-		alt_port->mode = dp->pin_assignment - DPAM_HPD_A;
+-		alt_port->hpd_state = dp->hpd_state;
+-		alt_port->hpd_irq = dp->hpd_irq;
+-	} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
+-		/* Valid for both USB4 and TBT3 */
+-		tbt = &notify->extended_data.tbt;
+-
+-		alt_port->tbt_data = *tbt;
++	scoped_guard(spinlock_irqsave, &alt_port->lock) {
++		alt_port->orientation = pmic_glink_altmode_orientation(orientation);
++		alt_port->svid = svid;
++		alt_port->mux_ctrl = notify->mux_ctrl;
++
++		if (svid == USB_TYPEC_DP_SID) {
++			dp = &notify->extended_data.dp;
++
++			alt_port->mode = dp->pin_assignment - DPAM_HPD_A;
++			alt_port->hpd_state = dp->hpd_state;
++			alt_port->hpd_irq = dp->hpd_irq;
++		} else if (alt_port->mux_ctrl == MUX_CTRL_STATE_TUNNELING) {
++			/* Valid for both USB4 and TBT3 */
++			tbt = &notify->extended_data.tbt;
++
++			alt_port->tbt_data = *tbt;
++		}
+ 	}
+ 
+ 	queue_work(system_freezable_wq, &alt_port->work);
+@@ -646,6 +671,7 @@ static int pmic_glink_altmode_probe(struct auxiliary_device *adev,
+ 		alt_port->altmode = altmode;
+ 		alt_port->index = port;
+ 		INIT_WORK(&alt_port->work, pmic_glink_altmode_worker);
++		spin_lock_init(&alt_port->lock);
+ 
+ 		alt_port->bridge = devm_drm_dp_hpd_bridge_alloc(dev, to_of_node(fwnode));
+ 		if (IS_ERR(alt_port->bridge)) {
+-- 
+2.56.1
 
