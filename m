@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798147577;
-	b=jM0hyV/4vgJjfJdCwXHKZcnIdUtWnRAw8h5uiCwrzB8xMKdWldmDwzH14iX4TAZD5nTJ
-	 NO++IFz2DliQgJqUi5ap0M3GboPmJOpSTk23XF4eErP7jYmSht/fDYFzJP2rzClv+yq6i
-	 pZ2zM6WqGpOLFJ0F9QwIyYvxG6XlmKXi3TLzWkzhinFGG01GaYsRef42XtzzR0hBnqMxw
-	 Mqp735LVRIGugnDfvt+ye/4gM9Zxpjugwbpb8IkPDBlAuMIAad82/qXFFtNQsmabutDk9
-	 HOHLtKHTYrtxWdQqLHQ1oT2DmrGnzlLilkK9pPK2jqAVpHJkdTIK19JFcdOAraPHuxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798147577;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WoMR3otRNj+R6d3kv9w/WdBltqpN17F/IK7NdSOjoAM=;
-	b=NayY8lg/TixDiXz/RkdKJgdIRSiYaBH89y4HU2e8u09lgNwiJsT4ZFoUBwLXNCKThqkY
-	 HllAiPHs7iUPKVVsu1cXIWLXn5ZDBtuIo1CpZIzhsXEUxPiUo7uQ6v0uxql7DLRwD8sX8
-	 HINywOnyoXcT800O/kuq1Oi0yW5sD6W1TCsNVDx7WorIsgnaOa+1gxi0vlB9CiLnCeppP
-	 bLoKRTK3I6EynnSe5WfpdU8QuMG0RCgKsh8mTdgsdLX3IEMqRoG8616isBOQkF0XR4Zfo
-	 ILIpRztraJKruWUOJFAPyoYMDS6fd8ABOeA3pyfLq75U1Asw4aCJAHzJHAvcgGdigZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhh4EsnA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798148497;
+	b=Nm/8HB9H0imeElm9Z7Tv6pmDHvTKN0BqvTFvZmve7YujLTDAqNFPTWZfDH1sj/kDp2zF
+	 umf7fb1wEK9exN4JVMf7CJWlRYJGh5GWOd65XPM13g2TNVQyv9hNtOjThnHtq7Fl154vx
+	 KHZCyYHOKg7rcfh4fNIbvbfMDvzMWvlksEAD7A7KTzVnG1Lx0F2vqhrAQvruWAncd3Hxm
+	 +zwuHT6mjr8mkKJw7D6aphJUHYhNOwkkcJTStPG5hbdnvekIXqoSS8jvo6VLputWOnNDQ
+	 XTHPC0RpVPcw+lMu4BtKQ6HATpuIO/Jc2nWCbaWdB5d4ecdBPJ29Xg0940f94ccNngA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798148497;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=w3FX+FpuKw4rASJEdoIOoIT//8C+S576dxofNqfXLE4=;
+	b=O/WfMgoojKEE1u4AtN/SfwU5Z75ysmN07yiyPk5yzOvRxZBRk1lQoFcq0Xs+1px3UAoP
+	 TnBzppqQtqP9u0F4rpRRDaILOVgTFrtJSkO1naYGGH3Un8U/CsvyqNYL6dadnliAJllkf
+	 QrfVq/O1rCQLB+5tG+8Okyr1/pEtC2lZNg3jm/AITcnaAnDIT/OXIUaMpZhrTSvZ895/P
+	 UD/oKHQQrGxSxSrD1ZOx3/dQ8JYYtCBCSAkI8AO0ca8NSfRr4QDpEydpWtDzXhBqynYq0
+	 bDN2/sCQhNzQzzig/vLFHLn7cswYvXvch2EKqSLuEVZo1jf9nCXD9smmftn+fdW1Z0w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku9lUmKp;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C716606A31A;
-	Thu, 24 Dec 2026 21:26:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BD1606A31A;
+	Thu, 24 Dec 2026 21:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhh4EsnA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798147576;
-	b=XQCnBpHcwpVn7hzTIhyXZ/SXumW41HgZkFavDJxvgIs10Za9+Dc8HlIRWLY150XOdrYS
-	 H6NrUNNwOPkg1t0RCcELMBSdvBhXzxlP7mHdGPDHO4lWWmjBa3+aUhzCC5ZhcAlE3MLZi
-	 luh34eUFAQiShUM+HCeTFCUmDFMY2sVNt0xwW6n9sMPrxPiaW+gIv92nxqDhwQZJrKOjV
-	 md50zSQ8RDHltdClFcej4V3wMJsQ10SbDLe1HLkfsd8qV19qogHtdACPK98QybFvP79Il
-	 gcQ5xnOaQcr9XJ4XoZGXg0xaujeK2vF225L08v/HC3FF/31o1Hd9Z8Mv02lb2/1Q2ow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798147576;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WoMR3otRNj+R6d3kv9w/WdBltqpN17F/IK7NdSOjoAM=;
-	b=1ef4n+uCwhz99/yRnEQbIm4UAZ4TwHaIQvK/FMrqFaNlke1BeiV0iPLwlfZQNB2YHP37
-	 EPxNtGIVejEf2ILsVQjC+dlsjd2+IKLkbKPGJPE6QdJLv4AMVUWJmB2yyH1Ky/T1UdLwW
-	 YL04DO/1xZVF25lxlhyGSGYyoNS5Lzp3fn9vEZvdUDfOHE6SItyHTdwQmbCbI/DFJ+aQV
-	 Ttvfhyqe56zDrdtw6b8nNK3KIr2GxUtIgHqxs1dAZkC8HClTnvnzWVxzAd50Yk2LSV4Ea
-	 UFrrAPo/Xmw+2ZttNFohiZbdlqsK77YVytOs13w+HmjkED+ifep4jKArmXJ6tPpbAxw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 780FF1F000D9;
-	Thu, 24 Dec 2026 21:26:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku9lUmKp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AD341F000D9;
+	Thu, 24 Dec 2026 21:41:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798147576;
-	bh=WoMR3otRNj+R6d3kv9w/WdBltqpN17F/IK7NdSOjoAM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Nhh4EsnASHWXZAd7KZoz6k+ipLK42BGhoKd38obOLXDKpiqrg+B3yppHTlkGuLb74
-	 SvUKC3sfnwun6ngpagO/T+VMRUOY4MBLxLmkE+G0O4GPkZmYTUHYLNDgo3RifVh2bO
-	 xobOcEH/XIOeqptUclnJ5LIUupd2P3+gBnktshimFnWNx0s/R1iTKs5Tc+LpSQ/79S
-	 l5y/qnTniUlCwl+HAuNMOhn+YIFkTjEWneuvi3j14Yu1gnsTUhmKSlJrOfRX1tIbH0
-	 DxltYJAESZZ0nnNM340trQvkdV0lQBvao4reig51PbbPIyWySLFVywbXPYRjzcOCzg
-	 soHjOBmUDR+ag==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DA172576A7;
-	Thu, 24 Dec 2026 21:26:15 +0000 (UTC)
-From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Date: Thu, 24 Dec 2026 22:26:14 +0100
-Subject: [PATCH] arm64: dts: qcom: sm8550-samsung-gts9wifi: Reserve secure
- element GPIOs
+	s=k20260515; t=1798148497;
+	bh=w3FX+FpuKw4rASJEdoIOoIT//8C+S576dxofNqfXLE4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ku9lUmKp9ra3oDWKmiDwxkof9c/UwZaJXJ+etURPQ7IP4USX5rprogut2BJaqk1Gw
+	 QWEr+Esfus/+6hUZTujM1D4cnD2PEPUOMGCIFlseo30QVZqP8ThdKH4LVQN9nyCP79
+	 oLtGEhWe5CcDJC61g2pRsTpc6m1NUZ7e6ntxQvBLUJpA52kEJJA02xAQ+jpSlNOSzB
+	 GPvnW0sIA5x2ROOuz8pQq3VnYfmTGoR01jbSpwI8GlE98tHPIh82GKMcCCKwX4gl9u
+	 VPup9cXe2ABaIbpD0a+4teQJdcJ+un4Y/+KW6k7ZjgjP8LSKeEzkwtHemjtNpvY/Qz
+	 NH2IeIuGqJ7/Q==
+Message-ID: <sashiko-outbox-287703@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: display: panel: anapass,ana38407: Make
+ vddio-supply optional
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nizat Mikayilli" <nacht@dxdmail.cc>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-gts9wifi-enable-display-v1-1-59c9ce2acecd@dxdmail.cc>
+References: <20261224-gts9wifi-enable-display-v1-0-59c9ce2acecd@dxdmail.cc>
+ <20261224-gts9wifi-enable-display-v1-1-59c9ce2acecd@dxdmail.cc>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,68 +61,57 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-gts9wifi-reserve-gpios-v1-1-5e55770ec641@dxdmail.cc>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQ5AMBBA0avIrE1iGlVcRSykRs2mpCNIxN01l
- n/x/gPKSVihLx5IfIrKFnNQWYBfpxgYZc4NpjINGVNjOLS7ZBFMnOnJGHbZFImsb5vZdWQdZLw
- nXuT+x8P4vh8UWle8aAAAAA==
-X-Change-ID: 20261224-gts9wifi-reserve-gpios-115c86d79157
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- Nizat Mikayilli <nacht@dxdmail.cc>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798147575; l=1332;
- i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=+xzdR6P5cbUMnsnrurF+/yI8hRThruDgtt1jL8cQqz0=;
- b=loEgpv4DIN7QEUKKn/YdcVCNGfQMjDMczBBb9YlAfkf3rBWPOFcBp08Xov09CzOk2NYjvFw5Q
- JcOHqicXjyICwTD8YniBL1nCEhvtL+ElhGW5j1NAOuTX2YQGQcrYREa
-X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
- pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
-X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
- auth_id=1111
-X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
-Reply-To: nacht@dxdmail.cc
-Content-Transfer-Encoding: 7bit
+Date: Thu, 24 Dec 2026 21:41:36 +0000
 
-From: Nizat Mikayilli <nacht@dxdmail.cc>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: anapass,ana38407: optional vddio-supply lacks
+  hardware basis
+--
 
-GPIOs 64 and 65 are the I2C bus of the secure element, and Samsung's
-Android 17 device tree reserves them.
+commit 546af6a44d6ce89d5eae7697d413d943af0760ed
+Author: Nizat Mikayilli <nacht@dxdmail.cc>
 
-gpiolib reads the direction of every unreserved pin at boot, which can
-crash the board if the firmware protects the pin. The tablet boots
-without this change on the firmware tested so far (X710XXS5BYA5), so
-this is a precaution for newer firmware.
+dt-bindings: display: panel: anapass,ana38407: Make vddio-supply optional
 
-Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
----
- arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This commit removes vddio-supply from the required properties list and the
+example node in the Anapass ANA38407 panel binding, leaving it defined as an
+optional property.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
-index 4416d481eb76..ee87f2926185 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
-@@ -874,7 +874,8 @@ &sleep_clk {
- 
- &tlmm {
- 	/* GPIO36..39 (QUP1 SE2) are owned by TrustZone, likely for the fingerprint sensor. */
--	gpio-reserved-ranges = <36 4>;
-+	/* GPIO64..65 (QUP2 SE2) are the I2C bus of the secure element. */
-+	gpio-reserved-ranges = <36 4>, <64 2>;
- 
- 	bt_default: bt-default-state {
- 		bt-en-pins {
+> diff --git a/Documentation/devicetree/bindings/display/panel/anapass,ana3=
+8407.yaml b/Documentation/devicetree/bindings/display/panel/anapass,ana3840=
+7.yaml
+> index 7811ea3550261..78de96074074a 100644
+> --- a/Documentation/devicetree/bindings/display/panel/anapass,ana38407.ya=
+ml
+> +++ b/Documentation/devicetree/bindings/display/panel/anapass,ana38407.ya=
+ml
+> @@ -36,7 +36,6 @@ required:
+>    - compatible
+>    - reg
+>    - vci-supply
+> -  - vddio-supply
+>    - reset-gpios
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261224-gts9wifi-reserve-gpios-115c86d79157
+[Severity: Low]
+Should vddio-supply be made optional without confirming whether the hardware
+actually has a separate I/O supply?
 
-Best regards,
--- 
-Nizat Mikayilli <nacht@dxdmail.cc>
+Observing that the panel still works on the Galaxy Tab S9 Wi-Fi with L12B
+turned off only shows that L12B does not power the panel I/O rail, not that
+the supply is optional.  Bindings should describe the hardware rather than
+bringup uncertainty (Documentation/devicetree/bindings/writing-bindings.rst=
+).
 
+If the panel physically requires a separate I/O supply, removing vddio-supp=
+ly
+from required weakens schema validation.  If it does not have one, keeping
+vddio-supply in properties leaves an unverified property in the binding.
 
+Since there are no in-tree devicetree users yet, the actual hardware rails
+should be verified so vddio-supply can either stay required or be removed
+from properties as well.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-gts9wifi-e=
+nable-display-v1-0-59c9ce2acecd@dxdmail.cc?part=3D1
