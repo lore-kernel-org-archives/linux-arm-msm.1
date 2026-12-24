@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798135755;
-	b=LYWx0EqkmOZJcS62vlJcncGFRvWSve0HoXw3VDdZdwJWuZbJ8Lp/Vn9cZ5tnistr6L2p
-	 Mob1Nga8NcmF7sphqlSdbvrn7LEYCSaM4u4NFiS66UMoxngfbiEluXM6sqd8zkcSsK5TR
-	 eZjWNcQmt20rXiXROwfqmreIkg5V69QOw+mTVIiAX4oiVjS2xtOX7Pv+EBI0Jo6wmahV8
-	 9K7Ba5OnU2GPLUewHxYVNhYIM+vp8ZqUVRIPNdXGg24tXF+8rqCZWacBJeQPVh/6V4x3c
-	 RF/JypI0l6Eza2irrt8nsC7zIz33bHaojP9TbJtoSzxFo1w6H6y4Zx9VemUl4xeUUAA==
+	t=1798136905;
+	b=npMPUpmzan+Gv4PTbrNlsSnjDFPPHPbblv0BtRWaWPJmgynntL2x9L5pLU4331jEivtb
+	 GiyHzByiK1aiL+WHHuoVYvM8xo1EnUh64Krlz565hEL5O9vfmFCm0TzkU5AeHT6ab8+cB
+	 Tq4uEb2mccLl8yzJONpiTi87HFW5AchEuv4n7PRmgTmy4huD0fFOo1Kwfv7MUzIGL0Gee
+	 QNDuJn767kx1aa8QT8X/lq8i6SRe7o7HQzEnecACnHTV0WAn0ivpHH6eWRTi5VDB8T3Jn
+	 gJfAFfwHGQsjPoVz2rucoXQhC43f71ZbyUlpRtaY/zyS7zkI1A8V3kyUJ2+yTRYhWMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798135755;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4NCShBs+R9ajNEtPs+QP5sa3TePHClLtKjHoTG5qE8k=;
-	b=ddk1lpxD2C7R4ueKQiLPlFHIqeKpUVFIjJIEncnOJ5k8+RSYv99utICMIvNAkSyWPKzp
-	 3obX7YnU9agl1xoTww+5Sbj0X0Wic4O9og0ikokCphvRZh0lu+4Un2M16EZapkWoMrRZn
-	 Yn5Dd5ATN6Le2aw8Eiewy290BErpuQDg33zYI++T1IS5poQ/jaH2QYap8cBT7839gWCNg
-	 W9TaVCP6WOpr2yaOwdMXVdj4zrrrVde02kyINVr944of0bjiKiap129OZ0iUH54+dr6MX
-	 2xMjTb11BuyxSk3ozuhrRifcZxaUbFCo8zEULn/DAJM/OW6wToUxHFmN4XxM0BLK7tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798136905;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=EfKTbCTUKhP2+0Vmic7bhGLYmcBi7LXw34/PbuLJtj8=;
+	b=GWnXQlaDXjdiuzpOR8SGHMA8o1PKIZzbrQMVfY3ZS3aBIiJyDRIj1DW1IMgfRIK1seVl
+	 k8nHyChSXwDJ8tJi/YjCvFNJ75ZozMRCepEI+5m36xbLVwCVA9AtXpaX6ynsiy5kPoAnV
+	 01zKqe0meyYvAJaOPEnZkrvlM6N8uZGqHlXVfRACvSV4Z6HvfnYin3eAQWCbmZbkiRUxA
+	 I3mzXjOlFnqg9DAb82+zm7UeJcASSnqSoPmg/ki4QyAkru6xwYfMFh2iMSw+B4L/7hZx1
+	 dmxlIb4uZirONMvFGGYGvwtXL+c9WqTlAgTcJwIBjG8y2M03lHXtSiC11ivfchr2Wgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=dOWlFh7d;
-	arc=none smtp.remote-ip=109.224.244.20
-Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
+	dmarc=pass header.from=softbase.tech;
+	spf=pass smtp.mailfrom=softbase.tech;
+	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=h7gX5qGx;
+	arc=none smtp.remote-ip=185.70.43.171
+Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6AAA606A321
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 18:09:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6AAA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E74B5606A338;
+	Thu, 24 Dec 2026 18:28:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E74B5606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=dOWlFh7d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798135752; x=1798394952;
-	bh=4NCShBs+R9ajNEtPs+QP5sa3TePHClLtKjHoTG5qE8k=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=dOWlFh7dUuIIv8PICsANmcGnn64HoDSHF/feRc6rdg1lr3iGuPe/A7CmhlEo07L3k
-	 bL4ayyN4EdImD2Cete+0EKuvW9QvQ3xrBRa/MJd5PJGJmTIZt2VhZ8hUxfM853xUxC
-	 Vw1qHyYtRIoEjc1ExuPvHtA9BRsmnRNyBaM5g4nL9eUyA3zySzmkZYKy9/IagR/tBy
-	 gtwusbjDrrCRBp2XEx3KAd7kSflT+87efPt7VdD/MlIi6nRxpb+A0PHFyQQDvl2vQD
-	 PjJwRBaQId5/h9OFgy7yAtBYVT1zj4br9WgNBr/s1zmqvZVezIp4j9hzxrOhT33p4N
-	 sym1Y/TEyXDyw==
-Date: Thu, 24 Dec 2026 18:09:05 +0000
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
-Subject: [PATCH 6.1.y 2/2] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-Message-ID: <20261224180843.4019872-3-arsenova@a7snv.com>
-In-Reply-To: <20261224180843.4019872-1-arsenova@a7snv.com>
-References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org> <20261224180843.4019872-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: f8b9eb2007213b786a66d870ae24159916347d3d
+	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=h7gX5qGx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
+	s=protonmail; t=1798136901; x=1798396101;
+	bh=EfKTbCTUKhP2+0Vmic7bhGLYmcBi7LXw34/PbuLJtj8=;
+	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=h7gX5qGxJ726kOOjLSXpHXa6XAfhBXzw2Rj176ZXoUA4mcONh8JYQHC7iaHbs3S7v
+	 PydZUmSG9cHeBClj7jTZa/PtgxppOp3zc4vCOOz+WDYrcSAqKZG+lVmlIS8gIdcvUN
+	 oGk8K/FTSxdC4sxDfZypToiB9biJCi8JPwpHGhxHgXsENuonHJ8DbOe+w6Liy4evcD
+	 3SG5/GWXdoOH9+yxt37LeWPRz2Y0ei7pJYl63zVos5eAgYFORQC4oNZX9TG4+9NAyg
+	 pue85QqtlrIC3AAElGd1mHFLv+2G9uGuadmwFJiXFpIfsfVnFwv9GK0vVZ11qLPYjI
+	 kGYarT/M+HtpQ==
+X-Pm-Submission-Id: 4jwHRl0YZ0z1DF7v
+From: "Beat M. Liechti" <beat@softbase.tech>
+Date: Thu, 24 Dec 2026 19:28:14 +0100
+Subject: [PATCH v5 1/4] drm/msm/dpu: always reserve the DSPPs wired to the
+ mixers of a CRTC
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,98 +58,110 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261224-dpu-no-resource-swap-v3-v5-1-986dfb46f037@softbase.tech>
+References: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
+In-Reply-To: <20261224-dpu-no-resource-swap-v3-v5-0-986dfb46f037@softbase.tech>
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Federico Amedeo Izzo <federico@izzo.pro>, 
+ Zhongyuan Zhang <zhongyuan026@gmail.com>, 
+ Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>, 
+ Tyler Baker <tyler.baker@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, "Beat M. Liechti" <beat@softbase.tech>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-From: Michael McAllister <me@michaelmcallister.org>
+Every DSPP is hardwired to the output of one layer mixer. The DSPPs are
+only reserved when CTM or GAMMA_LUT is set, and
+_dpu_crtc_setup_cp_blocks() only programs reserved DSPPs. Nothing turns
+off PCC and GC when a DSPP is released, so a CRTC without CTM and
+GAMMA_LUT that gets a mixer whose DSPP was used before keeps applying
+the old color correction, until the MDSS loses power or the DSPP is
+programmed again.
 
-commit 0b70f26a31f3ffd2e4fa3f29f23a0da86dcb1bf5 upstream.
+This happens when a CRTC is disabled with color correction enabled and
+its mixers are then used without it, while another CRTC keeps the MDSS
+powered. If a CRTC drops CTM and GAMMA_LUT in a modeset, this is hidden
+by mixers[].hw_dspp still pointing to the released DSPP, which the next
+patch fixes.
 
-Unregister frees hu->tx_skb before hci_unregister_dev() waits for an
-in-flight HCI close or reset. That path can still flush the same frame,
-causing a use-after-free or double free.
+Reserve the DSPP together with its mixer whenever the mixer has one, so
+that every modeset programs it and disables PCC and GC if they are not
+used. Mixers without a DSPP are still rejected if CTM or GAMMA_LUT is
+set.
 
-Unregister HCI first, before clearing protocol readiness and cancelling
-write_work. Skip the HCI flush and close callbacks during unregister;
-the transport teardown frees the frame and closes the protocol and port
-once setup and HCI close have finished.
+This also stops _dpu_rm_reserve_lms() from clearing the reservation of
+DSPP_0, which may belong to another CRTC, when no DSPPs are requested.
 
-Flush controller TX after stopping UART work, before protocol and port
-close, so previously accepted bytes are discarded rather than drained.
-
-Fixes: 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in hci_uart=
-_unregister_device()")
+Fixes: e47616df008b ("drm/msm/dpu: add support for color processing blocks in dpu driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ ee43bade37c4 and 62fd917f6d2d are not in this tree, they need
-  disable_work(). Put the HCI_UNREGISTER check into hci_uart_flush() and
-  hci_uart_close() as they are here. ]
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
+Link: https://lore.kernel.org/r/179812256487.2039800.15463528572196046351@oss.qualcomm.com
+Assisted-by: LLM
+Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Signed-off-by: Beat M. Liechti <beat@softbase.tech>
 ---
- drivers/bluetooth/hci_serdev.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.=
-c
-index 33ccf87623ea..2289b56846d0 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -97,6 +97,9 @@ static int hci_uart_flush(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p serdev %p", hdev, hu->serdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb); hu->tx_skb =3D NULL;
- =09}
-@@ -142,6 +145,9 @@ static int hci_uart_close(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p", hdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
- =09=09return 0;
-=20
-@@ -400,6 +406,10 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09/* Wait for init_ready to finish to prevent registration races */
- =09cancel_work_sync(&hu->init_ready);
-=20
-+=09/* Drain HCI setup before clearing protocol readiness. */
-+=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+=09=09hci_unregister_dev(hdev);
-+
- =09proto_ready =3D test_bit(HCI_UART_PROTO_READY, &hu->flags);
- =09if (proto_ready) {
- =09=09/* Clear HCI_UART_PROTO_READY under the write lock so a
-@@ -421,16 +431,16 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09cancel_work_sync(&hu->write_work);
-=20
- =09/* Free any partially transmitted frame left over by write_work now
--=09 * that the transmit path is fully quiesced. hci_uart_close() would
--=09 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+=09 * that the transmit path is fully quiesced. The HCI close and flush
-+=09 * callbacks leave transport teardown to us during unregister.
- =09 */
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb);
- =09=09hu->tx_skb =3D NULL;
- =09}
-=20
--=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--=09=09hci_unregister_dev(hdev);
-+=09if (proto_ready)
-+=09=09serdev_device_write_flush(hu->serdev);
-=20
- =09/* Close the protocol before freeing hdev (intrinsically purges queues)=
-.
- =09 * Some protocol close handlers (e.g. qca_close) may still access the
---=20
-2.98.0
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
+index 7e77d88f8..d905af876 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_rm.c
+@@ -301,7 +301,7 @@ static int _dpu_rm_reserve_cwb_mux_and_pingpongs(struct dpu_rm *rm,
+  * @pp_idx: output parameter, index of pingpong block attached to the layer
+  *      mixer in rm->pingpong_blks[].
+  * @dspp_idx: output parameter, index of dspp block attached to the layer
+- *      mixer in rm->dspp_blks[].
++ *      mixer in rm->dspp_blks[], or -1 if the mixer has none.
+  * @topology:  selected topology for the display
+  * Return: true if lm matches all requirements, false otherwise
+  */
+@@ -332,13 +332,11 @@ static bool _dpu_rm_check_lm_and_get_connected_blks(struct dpu_rm *rm,
+ 	}
+ 	*pp_idx = idx;
+ 
+-	if (!topology->num_dspp)
+-		return true;
+-
++	/* The DSPP is wired to the mixer, so it always goes along with it */
+ 	idx = lm_cfg->dspp - DSPP_0;
+ 	if (idx < 0 || idx >= ARRAY_SIZE(rm->dspp_blks) || !rm->dspp_blks[idx]) {
+-		DPU_ERROR("LM_%d, invalid DSPP_%d\n", lm_idx, idx);
+-		return false;
++		*dspp_idx = -1;
++		return !topology->num_dspp;
+ 	}
+ 
+ 	if (reserved_by_other(global_state->dspp_to_crtc_id, idx, crtc_id)) {
+@@ -358,7 +356,7 @@ static int _dpu_rm_reserve_lms(struct dpu_rm *rm,
+ {
+ 	int lm_idx[MAX_BLOCKS];
+ 	int pp_idx[MAX_BLOCKS];
+-	int dspp_idx[MAX_BLOCKS] = {0};
++	int dspp_idx[MAX_BLOCKS];
+ 	int i, lm_count = 0;
+ 
+ 	if (!topology->num_lm) {
+@@ -418,8 +416,8 @@ static int _dpu_rm_reserve_lms(struct dpu_rm *rm,
+ 	for (i = 0; i < lm_count; i++) {
+ 		global_state->mixer_to_crtc_id[lm_idx[i]] = crtc_id;
+ 		global_state->pingpong_to_crtc_id[pp_idx[i]] = crtc_id;
+-		global_state->dspp_to_crtc_id[dspp_idx[i]] =
+-			topology->num_dspp ? crtc_id : 0;
++		if (dspp_idx[i] >= 0)
++			global_state->dspp_to_crtc_id[dspp_idx[i]] = crtc_id;
+ 
+ 		trace_dpu_rm_reserve_lms(lm_idx[i] + LM_0, crtc_id,
+ 					 pp_idx[i] + PINGPONG_0);
 
+-- 
+2.53.0
 
