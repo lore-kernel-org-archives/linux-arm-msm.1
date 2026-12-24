@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798127744;
-	b=upLyVGxbS+/nri+4kHkMBxkKjGw4IkRlv9ISZTHMtWyZnvtx2ZLazglRbeL3ryX4glqw
-	 +Ntd6ZmKV0+iHlx6/iuw1XTE+Fo0d/fh6LYohIr46tcGS3hCD6HakdeiQqWNJOYLG4ryh
-	 XIdsSV8UKv7be8LycLPzcBMETnmXQgSgm+GPFwTsqEqNuY1AzSmoWDrbBRD34/eKIrIjt
-	 Uw5OKISacVApsNn/f0+hNVZ/S7IfGaH1CdaF31Zt8vTWQi8h+ek6BGkp4LLQUJxrwP7Rf
-	 jZBoYrKcybBwvRt4gDmOXO7zFgWkVQagxZuMVg2b9s100m8J9Y/vgBs5VIVGtljscuA==
+	t=1798128050;
+	b=gk4HTsM37pT5aDQE+VBYWmGLiQZcKwfQFkrEf2IDs6wfrFOFxaDpZUsE/Az4LhwRYsWz
+	 Jow/5gauPjjOtn9K8N3aGoqyGc1iJIp6UN+/GFNIe3/9kafnfVDa2OtSTLxEwNBJ8kJW9
+	 oGD8xd/DJt0tDvfm63RFlFQPi+fOmO96k197x23mUR9ZB7+YH3O0ab447vsokQPrKFcZ6
+	 DkJql9fJf48wVKl69+UpGFvs3wvRDhGcoQwztd5C5OqjPPWQoi7BYTIom6txh9GIYRxBs
+	 ztg70f7+Wpbq/5vcO0qKXSotdn3Mg7t+41bcATXMQpfi+oLUiBc/zEopneITbgAkpeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798127744;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=f8T6ZNYmh4TLUANUEB6NyaDH8vXTVstfd4VFTDZyfVI=;
-	b=3ropS737SGEI7jo+K8VP2F13//ivJnIPt1AjyIVkMEuTh8bBKddGc0bcJMrcB1HaFavb
-	 sSDCwkDTcoIYiUms9egmRqx4UwG8Xa+i8ebBThXC3Nivmor+PnHQsY2Y+yetyy+L4flCR
-	 Fmxw7QQlzi9wysnNFa8O8L77txA4a1nlfgMlFIF0767XU3b6luTRsC70qy5yesPe3HxPq
-	 yQlD0BjOTqDZyYU1I1Q10EVdjFSM/UbR2H50YmhSOVZO0435Vws2xZgbCNvixNuo0FcyM
-	 l/PQBIcXVrM9KchG2ajVnor4ed6ThYcer/cCE9gCrF+xkcm4OPxD+oS8APRMW+vdFtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128050;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5qHHdBMkpnfnJRBYCIIOoswAzU3FqljPO11xqIpgaFY=;
+	b=E5E9GLW6nN2CD3cNw0eT8SOKP/HQKv98/F7iH2Tek+QzKoTkeYO6RG8rChwYE9IYhsxH
+	 Nz1X+TWPR8ab2xh/l0YJ6DKuJu1yI0IJC7PiCAmAy+Bam5olmPcr+5uESgII77+qAqL+v
+	 YWAivdVnrg6jtMQO2Wq5/r8n1veNcKXuQ7B43rwbG3Xl4Q86lL1o4cxzy256lIzRpBzqD
+	 O8HpZD7MRPWsxxGVkCbW/xhL6EQ+T0QUzjD0Q/Ct+HZA4t9a3HKlJb97II4UdBWoktUAI
+	 ld/hx99kXK0cBIiSYS4oJ7r9GQHN3RoJdVil2VkxmV7GmkBCYpoXatPzqRvozb7+yBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=o9aNfoIt;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dmOjzqtO;
+	arc=none smtp.remote-ip=115.124.28.148
+Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1CF0606A320;
-	Thu, 24 Dec 2026 15:55:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1CF0606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82698606A31A;
+	Thu, 24 Dec 2026 16:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82698606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=o9aNfoIt
-Received: from [11.0.0.10] (unknown [11.0.0.10])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id E3A9F53403A4;
-	Thu, 24 Dec 2026 16:55:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798127735;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=f8T6ZNYmh4TLUANUEB6NyaDH8vXTVstfd4VFTDZyfVI=;
-	b=o9aNfoIto4g6L3UamFXWx9iwZOTW+91unFzRBZwyO1gdvqMxbFbH74T4qU/gq1gTnN72jc
-	Du+IAThb1RP2yjhlPo+xSSs6T2ATCKEKtGh3eNWqkX9L3ppSPqIylJCLyGQSRWmcdmOHcp
-	r4pWERdl19KbQQR1nsep8ad3rRxZJGY=
-Message-ID: <b399b731-54d7-4401-a4dc-d67f3d49c41c@ixit.cz>
-Date: Thu, 24 Dec 2026 16:55:34 +0100
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dmOjzqtO
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1798128039; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=5qHHdBMkpnfnJRBYCIIOoswAzU3FqljPO11xqIpgaFY=;
+	b=dmOjzqtOmgwUZOUGxg/GddpjOuFSTJfziQ3B2xU/dmRXIguc/uBEwhw9/G22B8in0PweT03E08asfwoL5mHePjeP9J/OrxavghmdCWD2YNr79ruX9EX/aBeAi1YK++045Yyu3rVs3j6G1R3G62MPCB0aBl7+5E4siIp6zFgWEuo=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07454472|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.342189-0.000706034-0.657105;FP=9458336669431817078|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kVNlj.K_1798128038;
+Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kVNlj.K_1798128038 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 25 Dec 2026 00:00:38 +0800
+From: Liu Weibin <liuwb@xiaopeng.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Val Packett <val@packett.cool>,
+	linux-arm-msm@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] phy: qcom-edp: bound the DP voltage and pre-emphasis levels
+Date: Fri, 25 Dec 2026 00:00:37 +0800
+Message-ID: <20261224160037.3257691-1-liuwb@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,99 +68,80 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] Touchscreen wakeup for the OnePlus 6 and 6T
-To: emcp@enser.io, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
- Matthias Schiffer <matthias.schiffer@ew.tq-group.com>,
- Vincent Huang <vincent.huang@tw.synaptics.com>,
- Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-[...]
+qcom_edp_set_voltages() indexes 4x4 lookup tables with the maximum per-
+lane voltage and pre-emphasis levels from dp_opts, and walks
+dp_opts->lanes entries of the four-element voltage[] and pre[] arrays.
+Out-of-range lanes or levels cause out-of-bounds reads.
 
-> Tested on a OnePlus 6T on v7.4-rc3 with all three patches. With nobody
-> touching the phone, "rtcwake -m freeze -s 30" slept the full 30 seconds
-> with no attention interrupt (8 of 8), and "-s 600" the full 10 minutes
-> (11 of 11); without patch 2 it came back after 3 to 4 seconds, one
-> attention interrupt each time (3 of 3). Tapping the dark phone woke it
-> 18, 100 and 413 seconds into a 10 minute sleep (3 of 3). With wakeup
-> disabled the supplies are cut as before and it slept the full 30 seconds
-> (8 of 8). Not tested on the OnePlus 6. On next-20261221,
-> dt_binding_check, dtbs_check and a W=1 build of rmi_i2c.c add no
-> warnings.
-> 
+Bound dp_opts->lanes and both levels before use, selecting the table set
+for the requested link rate and checking both dimensions.
 
-Hello Erik,
+No hardware testing was possible; verified with a userspace replica of
+the affected code path in QEMU.
 
-Do I understand right that any tap now wakes the phone? If yes, that's mostly 
-undesired outcome.
+Fixes: 2300d1cb24b3 ("phy: qcom: edp: Introduce support for DisplayPort")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
 
-I sent RFC [1] which address the gestures (e.g. double tap, or swipe, etc.)
-as a separated input for system and compositor to listen to and wake up the 
-system from suspend, while accidental or normal interaction with touchscreen 
-keeps it off. This pattern was seen in at least three touchscreens used on 
-sdm845 phones, so I would assume Synaptics isn't an exception.
+v2:
+ - select the RBR/HBR or HBR2/HBR3 table set before validation
+ - check both axes of the selected lookup tables
 
-Thank for working on this
-David
+ drivers/phy/qualcomm/phy-qcom-edp.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-[1] 
-https://lore.kernel.org/all/20261104-ft5x06-double-tap-v1-0-5a1bd80449cc@ixit.cz/
-
-[...]
+diff --git a/drivers/phy/qualcomm/phy-qcom-edp.c b/drivers/phy/qualcomm/phy-qcom-edp.c
+index 5e773843d6e6..d3fa5f18ff7e 100644
+--- a/drivers/phy/qualcomm/phy-qcom-edp.c
++++ b/drivers/phy/qualcomm/phy-qcom-edp.c
+@@ -351,6 +351,8 @@ out_disable_supplies:
+ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configure_opts_dp *dp_opts)
+ {
+ 	const struct qcom_edp_swing_pre_emph_cfg *cfg;
++	const u8 (*swing_table)[4][4];
++	const u8 (*pre_emph_table)[4][4];
+ 	unsigned int v_level = 0;
+ 	unsigned int p_level = 0;
+ 	int ret;
+@@ -363,19 +365,31 @@ static int qcom_edp_set_voltages(struct qcom_edp *edp, const struct phy_configur
+ 	else
+ 		cfg = edp->cfg->dp_swing_pre_emph_cfg;
+ 
++	if (dp_opts->lanes > ARRAY_SIZE(dp_opts->voltage))
++		return -EINVAL;
++
+ 	for (i = 0; i < dp_opts->lanes; i++) {
+ 		v_level = max(v_level, dp_opts->voltage[i]);
+ 		p_level = max(p_level, dp_opts->pre[i]);
+ 	}
+ 
+ 	if (dp_opts->link_rate <= 2700) {
+-		swing = (*cfg->swing_hbr_rbr)[v_level][p_level];
+-		emph = (*cfg->pre_emphasis_hbr_rbr)[v_level][p_level];
++		swing_table = cfg->swing_hbr_rbr;
++		pre_emph_table = cfg->pre_emphasis_hbr_rbr;
+ 	} else {
+-		swing = (*cfg->swing_hbr3_hbr2)[v_level][p_level];
+-		emph = (*cfg->pre_emphasis_hbr3_hbr2)[v_level][p_level];
++		swing_table = cfg->swing_hbr3_hbr2;
++		pre_emph_table = cfg->pre_emphasis_hbr3_hbr2;
+ 	}
+ 
++	if (v_level >= ARRAY_SIZE(*swing_table) ||
++	    p_level >= ARRAY_SIZE((*swing_table)[0]) ||
++	    v_level >= ARRAY_SIZE(*pre_emph_table) ||
++	    p_level >= ARRAY_SIZE((*pre_emph_table)[0]))
++		return -EINVAL;
++
++	swing = (*swing_table)[v_level][p_level];
++	emph = (*pre_emph_table)[v_level][p_level];
++
+ 	if (swing == 0xff || emph == 0xff)
+ 		return -EINVAL;
+ 
+-- 
+2.50.1
