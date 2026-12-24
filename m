@@ -1,102 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798131891;
-	b=Pgglb4I60cD9LiIfJlNfGgiQjjysQC5URtMlRitfwjAmpYKzxsK3gvuUYGi4gq1Q5xHS
-	 t1SfvpoG5tq3HqG9M9Tm9OpeoAUoVsaEdEtO4ztX5FxpP7CqZBnTm93Oil8qj3yXqm2p8
-	 oX3dVB3g1VWURvrweRzqS7vYaR2yzA+U64I7WWkWlOJjD5LKZcDHQpXmvpdGByQnzriW5
-	 RriqygJ80AyWk1K5aceCLtGEq2DflhrYvyx3u7kghlcmObTcAnT4OXTSQl7pkM/FwZd04
-	 KHcWdgyB05D8s31wASR68n0EcQscjDkrydsfxGlpMAINVfkPKlSVKaJwrapAwbXZbyA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798131891;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/MvvPkYQp/ckSqwl3FYw2vh0rzS6PeY0UYCKvhecC+Y=;
-	b=ssglD8HiD8dAP01HT6aMMStgkNKykHqCFRQ9+UaVDaJE1j7Avc8ytXXhYMGoFTqQN7j1
-	 RfIoaia3Pn3W29XdCFe5vLKWKhdi+vMrHHd7uPiW+rhXUXM24C7QdV3iF9oIu0oPt7OC1
-	 1ELDBhEBzUSd1Lj3+AlksXLqwqDzT0M8MDZTAgzMmFAmcivgQzlbCnTDeGe8bLxBh6fBs
-	 TZFuRrY2V3UdWqs0XpL9mkt/JBZOGofapMj0Yn3FpG88ycf6gJNeMIa6huesBP4e3b6zf
-	 4yjx7AJPevTSoqiQeX24V/bi/+dfr5ErrdcVA/9WK06ycVf08RlObaci7RqpOn6WTcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kuigXWcs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798132822;
+	b=Wp20ckurZFUapQMy4YSQrkPH0T4ehWjT0Sx9rAnKJ/wY/MzP/0pPjR6UH6cjSeWtHFUZ
+	 2d58get0SaFVUyUWLSrxd/zM6nXtNkpLt8NsPqavP1/m5r1G3xyEB543b3Xj21MYT59o2
+	 llF+h9/RNLS6qtcURHXZDHwu/lr8NjcEYmLWlj9p3iAJPEMlS1gGtFl1AxHqGLrXKEGDP
+	 6DekXrhdd/l9tqRHIiAmWyqpvTcyPPQS43D7DtQtKu49o758k4ncQYs9OIshf13bO7NDK
+	 BHVrlLlFlddaTYD+fmnAcnLHR7KVgIDPZqXT3nbruCKSQmJAeGbgH6xqePpNHNnmWTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798132822;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0vIzLZzqYACvCuiFA/7YndOKiKOvXh3TR9vlHhVcueY=;
+	b=GVBKsqyDI8loxHM+OnpbMXU8nX1fmmBu+Lw920zUKOw+8oyDjVh2U823JFWdkovO+LqM
+	 XQ/HYqz75pGzTpbgemMZLD++cYQtFXwwx3KH5wlyR+gLB47v2+OBcP8D7FdeU7C8Vxf7v
+	 xJv2GqX+9yurXhXv3CsjKxym44KE/nwScdwRMGtuMXurOYAyBqJXjzebtWT3ypSYfeH84
+	 kDH3Ybfr8O2s45UL4IJWJiHzWpY4Yvy+uZ16ebIq4ul3I+IUTSQYmRPGbF5eidZ+8i+gr
+	 1EEvGLA+P00/1357xk/AQaVimY0dSoSId6GMvrlLp/thtUZXbC51wcm2Hxb0onp7l3Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E1caJ06g;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eCReGXKp;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF9B606A320
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 17:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF9B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50890606A31A
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 17:20:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50890606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kuigXWcs
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b9217a01f6so22190457b3.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 09:04:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798131889; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hyFCmXcdOgZvjOhmL8zsw0wGbJSDL5tMOFLjyxD9ZM5BZcZd+plhQNlgsehJYmasFP
-         gYeiSr33yTN6wIvLu1nPzJZCamQt5ZL9Y1rdb/tNHumligTmvAdJItduHgH6PJ3klym7
-         fOS6FujAqMrEqSRwwa5H/zb2lV2En1B4Mc3Yt5rL3JhyLYZk2Pl5LLmcHsTDwnXch2Ge
-         l1nP7SQLAkS0Mf7SWTogd7KhsTDDvFX49BlMFPVfNRh8UE9haDOv8Mh4aCyLa168Ys9U
-         a7w3EwlsunKpSAnaBImOBh0RWGPAunIq0rtU6fQ8EvzoVDA8h17XDzWJQ3kmg/5aoiqp
-         wU7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/MvvPkYQp/ckSqwl3FYw2vh0rzS6PeY0UYCKvhecC+Y=;
-        fh=6q0weJmoT+8FUWcRv/KltfRowu24le0BTe0dGUnA3So=;
-        b=RE18Hgw9GtotPE9zcGpb80arQ036wpoN+uBxxjUTNIhqs5pth9alGSWZdc9LsXlnt6
-         fny7HuX1jTLsU295sypHq3NV6CkdfwnflZlblYYGFyLuNwJSKUCoX3jCUGkRLQ+WcYtY
-         phGj1EO6qbvETjMgm/psGFeKcmBt5Ut32Ybfn0643OR2U6hEGnae6EfSGs+pDrRzrf8r
-         0LDN4M/PLGeD6QbGYURl6OPcza/lONpdyOALAU/ZsFn2lAJPsrxx2t2nkPzd+OCSJsAv
-         vzXW5nolnkzS2b7rDZ5HgazkdE9uR+H1gsa9bHs/zmIjUkcDAchAkkaE5B7d3XU6eFdW
-         WRAA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E1caJ06g;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eCReGXKp
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BOGQA8x018013
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 17:20:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:date:from:in-reply-to:message-id:references:subject:to; s=
+	qcppdkim1; bh=0vIzLZzqYACvCuiFA/7YndOKiKOvXh3TR9vlHhVcueY=; b=E1
+	caJ06gZZ0AcCmFz7nMDoOCozFeV1mSvqqCnNvqXoVXtcJ6aLpGXqM8fapq2pbquD
+	/cEilR+3xxTVIaFh8/TVULHgHPW7vJUwuNULeKEhcgfIvOHx4LSuprRxqlraFGkT
+	ze3Pm9q7SOd7vdU2JXtaf7ct8ZMlOzAjMMD/OW0HjGVdnBzTbvV0071vf1y/tzd+
+	/QCn/0GlPAjx348QLr38qOrptG3krAzBPJOBwbbUTMaMuy113fpqIQTpVhPIpLIM
+	XaZ2w8+MkYAbShRGuJYq/EZEhIrm0TTL32WFFSOVIn6lLj3XJceepT2SfNpnqmen
+	LAJJ7KpdsdWTrr8sQRjQ==
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrd4bw2s1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 17:20:21 +0000 (GMT)
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b903310cddso41468297b3.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 09:20:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798131889; x=1798736689; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/MvvPkYQp/ckSqwl3FYw2vh0rzS6PeY0UYCKvhecC+Y=;
-        b=kuigXWcsYoVPXdsPpunuOprjB5SMbPCAYD3tW5s9QwFPfYRm12jix5FgzHsmLNahdd
-         hdR+W2M0QHwPZ4t82DebupDe9H5sbAf1LAkCNQPJXVogmyufSocJsq4OBPWitrTaQwBy
-         EJAA02DpTRlmtc7hjcLwK1W4RFYN4ut+HFw3NsvkN7JTpe1VHpRWTp/F5UHuiISVzNRF
-         HPAweI/PVPSvKQEnA/b2dUMyMQzQzHCHk3wZmrE6VHXBWVlGO7+OKwCfTa1vdoB6CLTP
-         KTG8ujkjpuDrGCD4Pk7LlYiQhoBOIyceXLhHT/azY56U+pp+ki2HQveSQ/v42Ms5APFP
-         +pgQ==
+        d=oss.qualcomm.com; s=google; t=1798132820; x=1798737620; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=0vIzLZzqYACvCuiFA/7YndOKiKOvXh3TR9vlHhVcueY=;
+        b=eCReGXKpjla55JOcHbwSlFXnB7DpxRE383kuUGVjYHOjwxXHoa4HrnSq0phb2jC0Ev
+         DoGC8i1dCFqYxN3Nu3Du02uYoW0RjwOSzjxmiCCesGYCZk0BFyxxL25D0FxZiK18SqSj
+         nVcDwjB9fXrQyDQyl+E5QUqD5wuanoE0WcZqNEoQ6Ya1v4WcKtWdEGgo6LlnEGEu6cHL
+         gF4vnMqTEL/6TiUedgmSkwEbHE/Qzw0eqkgCietMcThes0i1hHSFvY6yAuJIWn5eR/Fa
+         jTXpeDQEvbQeZAqcoaLFy//mL8XzXlZd4+/SEXsbcegkYvhgsXzlXAxxf+ss0gZUKv0i
+         p/yQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798131889; x=1798736689;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798132820; x=1798737620;
+        h=message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/MvvPkYQp/ckSqwl3FYw2vh0rzS6PeY0UYCKvhecC+Y=;
-        b=RnZknfEQYgwUPaeL7aniEoUCTXmZsexMv3I4fXfcekdMNoFdbclb1ZxJtTI3thfFty
-         NWpY6GdmY9emUbcmlTiaBXd4ZXi9h0hAqGaJrpt87IWQb3qGg5CJt81k7miDdPMIiCZ2
-         0KBWgnAwc24USyjhdR+GVdNPmtiXjPZ6ZfFtObrkYC3eU2wk+4YA+VSNNUD6RUbG0090
-         TqZfaHOQyqQ7rsf8Fmwc0ew4QZ8PXNnbjvLVH4kMTOoLX4BsPtCzv5NC5aC6JIFJPmVs
-         mYimXwKCbCTXJm3QTqqOJmAEYwojuSRTPZ2KJAi22WmT22RHmvvvAkFt8LL1nc0H0wBD
-         UyhQ==
-X-Forwarded-Encrypted: i=1; AL+hErF4mYR6KcFTsJQQvN9pHbCa56MMci5KKvJrZ7V1RKqd9K/0TPPzi0CKEwKfhVWIgMHASrqbQbJQnEGpd/Y7@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4GTcFQEd8rHf2LdkJn0bNAOHbyzuSEulT84Rk4D8xLBbZlo06
-	iJHAUUFpibe8ipSg92w7fRE/XC4KHw2euG7gPP6JrtEC5Y7UDJkdUNNlBtvxGUnxNOpZl9zwVJ/
-	IgraUMaRg+q9wOndDi+VsPP8tK3K18Eo=
-X-Gm-Gg: AZFdTZeul2uxGT5RKR4IbrLCDKaMddWbiBGBcSP7ROqyYmceS/KlMmn7UO8aqPvV57B
-	juwN8r5QciHMqqjAyFPgWDDmZyEssliMRaV+3TUXzsBX2oVesAt2BT4MUoKZD1r0S/BKo4aQ9bl
-	d5nEpMb2KfYOKMTJvH5ivwOeC9byfSlAxtE2iaPD6ct46eTywI0LgpMyPqLpkatS6yyJ05MXHRe
-	G5DlgYM9v7CT50ySr/tvlzgXkshHJ1uVG6RAeUgdsl6LmbsyBEs+tthmt+Vea0Vs/di955fMSZk
-	pPqH2Ti2AMm/mbP1vVRvikQ7CkT36GfMt/RadCDsp++GnZ8aRm5TPqIynGuLQxDQCpoHH3YQVwK
-	uIgmmPvjMw3gN1qkoB5ZZ2MncoMQzUmG/xe+yvB0ijJnJQZoyvFl1x1sdX40s/DbkM/uDjiXnbn
-	uAqgTSINc0c/SeeriXJ8RKD86dl834JTtvTbcnni0OoQoS6fvephEw9gmSIOxTGr2GX2gL+/ZD+
-	SA=
-X-Received: by 2002:a05:690c:498f:b0:8b9:3834:15b6 with SMTP id
- 00721157ae682-8b9383419a7mr11158077b3.32.1798131889291; Thu, 24 Dec 2026
- 09:04:49 -0800 (PST)
+        bh=0vIzLZzqYACvCuiFA/7YndOKiKOvXh3TR9vlHhVcueY=;
+        b=UJfKTjsttR0xC2HWQMfacQuun6hTCk3v2LNvSkXpdFt2ZPyDFQgc3o4fNbFmkkiwvh
+         ynohFZagewYfGbS5HSz95K1u9WCZgC4vFXphsU6zKN5uzXTye0ziwLrm+36kJAqugwB8
+         ds2BEAEEWnR6jPMS6e+T6BwIjoOW8ZCmDiF+xpcT6ccPzluQrqWTLgvCuj3BzsDeNKSs
+         X2/72WavIY5hvur1uBr/8f/9jJFSjqg7MO3yt6Um4iRjd+HlR0XthGolAoHSKIQnj3Di
+         m1cmCdWC8FgPtxuoPXb/aemb7bertONmXXn16q7nMvboaGONQYs6H7JTLdDkRusMcd0Z
+         xcsQ==
+X-Forwarded-Encrypted: i=1; AL+hErEaSKtuX0/UG5w2TC2a774RLJvr6xyQ8garixEw/QIHtQAlp3loTgjmjNdCcVvlG4JEFXtIru9KBl9YtDGB@vger.kernel.org
+X-Gm-Message-State: AB4q+uGuBXAgpGdWoJ2gxfyzBD6REbEHsx7uVeLRozxwez5cE3aWR7qg
+	EJnbq9O5rOGo1YzmR1aZztgwJHx+6+WKNpE4p6eRfILOn5xVDSJsz67TruBVo3Q0uGbkbx049u3
+	DVkDxhf/inkMTA1oMYU6x/jaGAQCMdQ9fGgZtorDPTmcJpaLG166xW+GVuJr+j3um0Re5
+X-Gm-Gg: AZFdTZeJdAvsCO+KtmGdv1le9VdoLMwqlCnayC3e141HVaTH39mch1Bq5NlZ71YaAwp
+	VFhTdRqbZzxsRXyxvciWn344mTDrJIY0kroBwahb2RZWoQ7eA6bdkDko0d6+Q8/kXpkTQk7kCQ/
+	+MjvR+8BNGkTA2GuHaMVPQE4amrnColaXRRapzKdlBICJR/iQU+pnxyIi0bsRhfjKEag0z6tkRR
+	wSUru1Bnwnjr4oJGPZlzUY3luRb4t8hbm9S+mBLSVo7MbV7Exx9Q5+hWbEBSFoMZN1JqDjZAkdm
+	gZPT7ys84fjfWMKuWmu922n75+oJV78EZYy6LT2lfm5mqq7HaHYEdILxVlFS3fIzAsTMFDtgaz5
+	DYTgZ+c6JLJlup37GHOcw1w87+268N4XZ+XpxzlwPre7Re26DFg4Y9OA477tdsLkRs/9t0K8Dnh
+	QltXkqwdDaS29kbVLoLnHwjWZcO28rrQKTf5Ko/mWupFpKk9SxPg8+ccw=
+X-Received: by 2002:a05:690c:3509:b0:8b7:bff0:32d3 with SMTP id 00721157ae682-8b919378fdamr29518907b3.66.1798132820318;
+        Thu, 24 Dec 2026 09:20:20 -0800 (PST)
+X-Received: by 2002:a05:690c:3509:b0:8b7:bff0:32d3 with SMTP id 00721157ae682-8b919378fdamr29518717b3.66.1798132819603;
+        Thu, 24 Dec 2026 09:20:19 -0800 (PST)
+Received: from x2e.localdomain (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e5c50csm78379737b3.10.2026.12.24.09.20.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 09:20:19 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Beat M. Liechti <beat@softbase.tech>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        Zhongyuan Zhang <zhongyuan026@gmail.com>,
+        Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org
+Subject: Re: [PATCH v4 1/3] drm/msm/dpu: clear stale mixer state when reassigning CRTC resources
+In-Reply-To: <20261224165507.17702-1-beat@softbase.tech>
+References: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech> <20261219-dpu-no-resource-swap-v3-v4-1-bc2ca86ca387@softbase.tech> <sashiko-outbox-279606@kernel.org> <20261219154003.33024-1-beat@softbase.tech> <179812256487.2039800.15463528572196046351@oss.qualcomm.com> <20261224165507.17702-1-beat@softbase.tech>
+Date: Thu, 24 Dec 2026 12:20:17 -0500
+Message-ID: <179813281734.3790443.12955561586567685657@oss.qualcomm.com>
+X-Proofpoint-ORIG-GUID: iSZNwJd24CXlLiIRrSompKS8Oh3W70n3
+X-Proofpoint-GUID: iSZNwJd24CXlLiIRrSompKS8Oh3W70n3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA2OCBTYWx0ZWRfX5aZQj1bXBMvj
+ qpQMnbx25/6RVMGulYpguRvFDFXvUpPLlcpvS20PZWIcMLZOks7m4ydGMac9QjGVDmtaTRPsBwv
+ dxdryybUXO+DOgDhrh/rlT1qaymMQTc=
+X-Authority-Analysis: v=2.4 cv=ANQlMPdo c=1 sm=1 tr=0 ts=6b2d5455 cx=c_pps
+ a=0mLRTIufkjop4KoA/9S1MA==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=6jbKIeu7AAAA:8
+ a=EUspDBNiAAAA:8 a=dscvWBlgtspDXjuWGysA:9 a=WgItmB6HBUc_1uVUp3mg:22
+ a=-0VUF4iAjVmhXKmeMUOz:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA2OCBTYWx0ZWRfXwksEP7xXIUIE
+ +sDxlQMgneWFNbhh1GiFNCWWvhJt/sds7Y/dPqBk668+1Jq9n7qPepEVRsunOR/7IVX1o5kN1pn
+ viUge1zWvV9UE5aIrHIwTxppkvQh6GUjyzrRUJWxJyGkdD80LZE/Tmytwxz5bmj5mD3RcwmzQft
+ ku9QH0xuFporWYKV5iWUg88f/DTQ21sv6RkjJo1kRwI8796YK41TQqlXo+5h+Wp38r6hve9gF1x
+ Ixbnnfpg1vsKrluLdeQm7rBTPTryldGHP/tB7nM7nUXLY29YruWTpHIg0JztejgrezoCA9YtsNl
+ cUyI8GafXLxbulRLrVqnwdKRA6ihLNydSSqhWQqQWsZnzl6naf7fZnzGaUgbBuu2Nfgjg1Flx24
+ VFtqL+CCOWQgkB2CsWq6RZVoNb8V+HhkNLRG4+KctY7203RkBx+zjQ+X52bonlO8OaxEgq2l3+D
+ mL3hf1vZlQ4e6ELTE1w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_05,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 adultscore=0 malwarescore=0 phishscore=0
+ suspectscore=0 clxscore=1015 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612240068
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,156 +151,33 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261224164554.970498-1-robimarko@gmail.com> <20261224164554.970498-5-robimarko@gmail.com>
- <sashiko-outbox-287548@kernel.org>
-In-Reply-To: <sashiko-outbox-287548@kernel.org>
-From: Robert Marko <robimarko@gmail.com>
-Date: Thu, 24 Dec 2026 18:04:37 +0100
-X-Gm-Features: Aa3M54raBKTRb9UOyD9UtucpqVZzOXjKMC_U1h43Fl372ALcSoDsRyNPyNEZxWQ
-Message-ID: <CAOX2RU7SSBgBK_KNyDHuKPfT4KzACMzE_R-Ar+dq0wm1pUTCRQ@mail.gmail.com>
-Subject: Re: [PATCH v4 4/7] cpufreq: qcom: detach IPQ CPUs before CPRv4 removal
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, 
-	conor+dt@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, 24 Dec 2026 at 18:03, <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] cpufreq: qcom: indefinite probe deferral in
->   qcom_cpufreq_link_cpr()
-> - [Medium] cpufreq: qcom: qcom_cpufreq_link_cpr() breaks IPQ8074 DTBs
->   without CPR
-> - [Low] cpufreq: qcom: private links.status access in
->   qcom_cpufreq_link_cpr()
-> --
->
-> commit ef751649876f02ced3dffd7c1244c0452123d4bc
-> Author: Robert Marko <robimarko@gmail.com>
->
-> cpufreq: qcom: detach IPQ CPUs before CPRv4 removal
->
-> This commit adds a device link from the qcom-cpufreq-nvmem platform devic=
-e
-> to the IPQ8074 CPR power-domain provider before attaching CPU power domai=
-ns,
-> so CPUFreq tears down its attachments before the CPR provider is removed.
->
-> > diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qco=
-m-cpufreq-nvmem.c
-> > index 74abb3f47081a..eaac7e206ac62 100644
-> > --- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
-> > +++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
->
-> [ ... ]
->
-> > @@ -471,6 +473,7 @@ static const struct qcom_cpufreq_match_data match_d=
-ata_ipq8064 =3D {
-> >
-> >  static const struct qcom_cpufreq_match_data match_data_ipq8074 =3D {
-> >       .get_version =3D qcom_cpufreq_ipq8074_name_version,
-> > +     .link_cpr =3D true,
-> >       .pd_names =3D (const char *[]) { "cpr" },
-> >       .num_pd_names =3D 1,
-> >  };
-> > @@ -487,6 +490,44 @@ static void qcom_cpufreq_suspend_pd_devs(struct qc=
-om_cpufreq_drv *drv, unsigned
-> >               device_set_awake_path(pd_list->pd_devs[i]);
-> >  }
-> >
-> > +/*
-> > + * The domain attachments belong to the CPUs, but this driver tears th=
-em
-> > + * down. Order its removal before the shared IPQ CPR provider disappea=
-rs.
-> > + */
-> > +static int qcom_cpufreq_link_cpr(struct device *dev, struct device_nod=
-e *cpu)
-> > +{
-> > +     struct of_phandle_args args;
-> > +     int index, ret;
-> > +
-> > +     /* CPR cannot bind without PM and the CPU OPPs require its voltag=
-e votes. */
-> > +     if (!IS_ENABLED(CONFIG_PM))
-> > +             return -EOPNOTSUPP;
-> > +
-> > +     index =3D of_property_match_string(cpu, "power-domain-names", "cp=
-r");
-> > +     if (index < 0)
-> > +             return index;
->
-> [Severity: Medium]
-> Can this break existing IPQ8074 DTBs that do not describe a CPR power
-> domain?
+On Thu, Dec 24, 2026 at 05:55:07PM +0100, Beat M. Liechti wrote:
+> [...]
+> I have folded it into v5, including the check of all mixers in
+> dpu_crtc_check_mode_changed(). It passes my tests on the T14s Gen 6
+> (X1E78100), including the leftover color case that failed with v4.
 
-No upstream IPQ8074 tree has CPUFreq support of any kind, so there is
-no regression.
+Thanks for picking it up. One correction: my test kernel had other
+display patches on top of v4. With only v4 on next-20261221, the same
+CRTC still keeps the old gamma if it stays on [1]. If MDSS stays
+powered, another CRTC gets it on plain next too [2], so v4 did not
+introduce that. The gap in dpu_rm.c dates back to e47616df008b, in case
+you want a Fixes tag for it.
 
-Regards,
-Robert
+> Is Suggested-by fine for you, or would you prefer Co-developed-by with
+> your Signed-off-by? I will send v5 once I know.
 
->
-> Commit 0b9cd949136f ("cpufreq: qcom-nvmem: add support for IPQ8074")
-> enabled CPUFreq on IPQ8074 without requiring a CPR power domain.  With
-> .link_cpr set unconditionally on match_data_ipq8074, qcom_cpufreq_link_cp=
-r()
-> now fails probe with -EINVAL when power-domain-names lacks "cpr" (or
-> -EOPNOTSUPP when CONFIG_PM is disabled, before even checking the CPU node=
-),
-> disabling CPUFreq scaling on older IPQ8074 DTBs.
->
-> > +
-> > +     ret =3D of_parse_phandle_with_args(cpu, "power-domains", "#power-=
-domain-cells",
-> > +                                      index, &args);
-> > +     if (ret)
-> > +             return ret;
-> > +
-> > +     struct platform_device *cpr __free(platform_device_put) =3D
-> > +             of_find_device_by_node(args.np);
-> > +     of_node_put(args.np);
-> > +     if (!cpr)
-> > +             return -EPROBE_DEFER;
-> > +
-> > +     guard(device)(&cpr->dev);
-> > +     if (cpr->dev.links.status !=3D DL_DEV_DRIVER_BOUND)
-> > +             return -EPROBE_DEFER;
->
-> [Severity: Medium]
-> Can qcom_cpufreq_link_cpr() still defer probe indefinitely when CONFIG_PM
-> is enabled?
->
-> CONFIG_QCOM_CPR4 is a built-in-only bool option requiring QCOM_SMEM=3Dy,
-> while ARM_QCOM_CPUFREQ_NVMEM allows QCOM_SMEM=3Dm and does not select
-> QCOM_CPR4.  When CONFIG_PM=3Dy and CONFIG_QCOM_CPR4=3Dn, the CPR device n=
-ever
-> binds and qcom_cpufreq_link_cpr() returns -EPROBE_DEFER forever.
->
-> That leaves qcom-cpufreq-nvmem on the deferred probe list, retrying setup
-> on every subsequent driver bind while suppressing errors.  The same occur=
-s
-> when the CPR DT node is disabled or fails probe permanently.
->
-> Checking of_device_is_available(args.np) and returning
-> driver_deferred_probe_check_state(dev), as __genpd_dev_pm_attach() does,
-> would bound deferral cleanly.
->
-> [Severity: Low]
-> Should a consumer driver take device_lock(&cpr->dev) and read
-> cpr->dev.links.status directly during probe?
->
-> struct dev_links_info and its status field are internal driver-core state
-> updated under device_links_write_lock() in drivers/base/core.c.  Reading
-> links.status without driver-core locking while holding another device's
-> lock couples this driver to undocumented driver-core invariants.
->
-> If atomic supplier-bound verification with link creation is needed here,
-> would a driver-core helper or device_link_add() flag be a better fit?
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224164554.97=
-0498-1-robimarko@gmail.com?part=3D4
+Co-developed-by works for me:
+
+Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+
+> It would be great if you could test it on Eliza then.
+
+Will do once it is out.
+
+[1] https://lava.infra.foundries.io/scheduler/job/748590#L7571
+[2] https://lava.infra.foundries.io/scheduler/job/748793#L4052
+
+Tyler
