@@ -1,89 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798133897;
-	b=5RTjUbDVAYYczdrEyYGu4vz2Q++lLmTVDeRzyltsPoTWjCbFnqf2bpNYsVG0lcyCtHIr
-	 fo396oTpy89eo026XjKLAumEgm6wVOkRe/o0iSq6xuKEKQWXx7cNlGEZAfVkN6w1YprqG
-	 E26rVzFiO44rIzZ/4LfrNVc/+Dq7rxZ90CaEe8umEheEkeyGgkxN3v3upEScFXX2yLHeU
-	 cY86PiKFtrH+0xupKy/cT+sVq7FN7muCuCTNeXi72Q8gJfDuJ9x66HJbaO69KxvvVNg7Y
-	 psF+CHV3Iz/agP+ZMZGgSMfkHIyowgfOiFQHsw+5DHB4UkrY1KVayWkeDXHQaLOkHkQ==
+	t=1798133905;
+	b=wjbGdiujrgL4+h9dHgeg6A+fvEYMqhVFXJQQPHpDMbe27WzCVKlYO4+mx/ZvHVRJ7lsu
+	 BCfM8bqmui8TAejIj3I6DOQPLpbS7Hl3Sn/TA+3GnyqLIb21Ck3zrI+SiGby9VBVDLYrw
+	 nRLPTT+nR6ZRO9F7xtfRkYMIs0SJppfAc+2tZ952EOBozs0I3h1pSpPhEo/3iOz5JwunQ
+	 TOG8IAZsb8pBu+4K4+kbeyXd6+wfyBBLA3RjSlyLuh3HPxL26hX1A5lKRrWHY/3fOh6MB
+	 QbCxwFUgC3Ctz70AD8KipwrsEM5aisH/86mZN7ECJyp50EpQ69o3vFJCGPFn8GvRI2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798133897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798133905;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=s47TgodlgAoGhi27jgd2poUq5fKs9+yUV7yTbUVBZ9s=;
-	b=MQTrRXm6XsaVF3A4yxS6CEPoQKOjuvGlFbFcCGAxc2wX7wsFsHePE41I9o11AGmrmOCK
-	 WjljJ9zf7OdxCXYpQOJhHuAgLjnsow+Xc4FCTsGTfyvBr4umT7MNHNOmNc2+Gwn6Xm8fy
-	 9NzWfwiuQ7GpUonEAuD5aAt/jM2cemkuci0snfvE3YRdfRwcZ36TrKKmTVsj+gj7JttTE
-	 CtHpROMhZ1l0cg9nVYCMQ8Nr0B6r8wOq5g66d1ph/X5i3EKLvp5OH/vbcLJ5JF9J4KTI3
-	 oJJZ+E3rKh1wjFe/d0iCPB0OiBZ57BZ5YB1qyD0lpzZT6YRxKFz+VpBYyD+F7RWRi0g==
+	bh=uPpXkESONllPcnhHEMXGsZOSLpUzN5WUt9jYRJk9zXk=;
+	b=TjJBGj12yQyXypcRdZGLMfJ2Th70fCp3Hkq2wRDTqK+13tOC+DuDYp8x0pz2C+I/qc+J
+	 /3LoFqAGE5K63b5otP43wMcGqFz3lTLWSXE9SDMDvVawYqX/UHxIRTqP1Ot0+0SJsVouW
+	 8QlKAQNxVRTxW47fAGsfdLojTuAIO6gT2WcXLBcGdxU1OzNRoew5BuBA9mpHM0RAPLHsA
+	 64zJmEj5dLRRwyAuUmiDZhdgLfVTy/1hgpBLDIj6fSNJk76qEGCw2bk2BnYh8DEv9yzce
+	 97hPH2SdMjx2AOzdMgmhxXHrfn342de6w+a050YRhEVYDsPasLMIhc006XHHitkZ+6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGVa2tCG;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J6AJoiBr;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C47606A320
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 17:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06C47606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B80606A322
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 17:38:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B80606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YGVa2tCG
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2022902c88.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 09:38:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J6AJoiBr
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1cd844d8719so681947c88.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 09:38:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798133896; x=1798738696; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798133904; x=1798738704; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s47TgodlgAoGhi27jgd2poUq5fKs9+yUV7yTbUVBZ9s=;
-        b=YGVa2tCG4Ni2lOwPI6rDXOUrvOdncAFAALAOtyNqixyHS+9yey2zKtF8QMbkpl8luU
-         b3kpQ1Bl+Sijf+VckTz7a/MyxGNxUeOFo0iClrPll8kzVlto4gxeV8EG0u0BplhHKZIY
-         op3DcKUBwyuAVkcEGdmjgGEYg5MGIU81/okDYR4L7YovdM84Xles5IeYyYe3Dj6dnOIi
-         uHlX3brYwTEB/c1olk3QrPd+VP/96H4Ka2QXwr3I5xsXtI/glcnM4ats9udKJuZRK9+E
-         zjul4Brhz84z7VhjXabPk+0g/VgWI+boWEGa5WLlJXo/LNOMV7+VBWpSmCmXqEh7sPTl
-         IQfw==
+        bh=uPpXkESONllPcnhHEMXGsZOSLpUzN5WUt9jYRJk9zXk=;
+        b=J6AJoiBrdeElILsHLtcv6iXysxwKbjxVLjOInBswXHYQmId9zRtrinUsaI8ytXRbCn
+         ABv3XwlgAI6pzI3SNUss7uU5Hmdwv9h7z239OPhcAKAcT7ydjsCrMbD1FAv4od6X20B6
+         gdGjK/3xIF3mFWp4eXSbhcWxjtZg1A2yFbDYfk9HF+GHACL26E+K8kTp1SKK9bTasdIm
+         +RmB//QmgLMq3Ip84Tj6Lb+7Ax1XkUfQT3ZOje4Fl1eYo/Ik9kSuKIGG53E3YfoDnF7/
+         Ea+c0n5kV7Yg0wP5Qd6XpL5zKeNAEB1xGlvRB/QEAfrLbPVfvGVUX+JulHcchmfhFwvW
+         Dqow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798133896; x=1798738696;
+        d=1e100.net; s=20260707; t=1798133904; x=1798738704;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=s47TgodlgAoGhi27jgd2poUq5fKs9+yUV7yTbUVBZ9s=;
-        b=Iu9/LvNShw6KmQyXHE9zFd06t46WoiRX5TqdqurbWDP10vXKb13AbRGd8lFNSg5e9C
-         Q7Pzy8CXxWkk+eHPrfTE6j0f3Bi692VMQUSNzZwKQAKzO/T+yz1Da/aKqMCaxxrtbmnl
-         UWtAbuFoUOmqfnS59racGUQmc+8mFnt7W6RGvJXmd2b6Y3etc6qJWwsBx6FUA6+nPY2k
-         gkDA9A5SIeHCqr2HYDKaS5V76dR9XmP1wz9xSJmqamAg23EuaFyFC+sIw83ReXpU7wBt
-         PtRHQsS4ir9gPAHn/nWF9tnw7rx7r5Y0U2VBX+A8cUG0tUgC3rzbE4ZFbW51QoCFcYVF
-         WRfA==
-X-Forwarded-Encrypted: i=1; AL+hErEbzfwghTZg8oMat03mXMLpVq7nNBqlYOkFWJAyGiKinf5luhFVxSRxyuVhdKMLQJFuT5bFqN6zNcvr/CpN@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOmc7uJDwB+O46US8nrgRapkNkIHMpyeqWp5yhf7Z3gPqD+z9p
-	lTKA/KkfQQMMruXUJdJ4qLy6e2bBYoFSWUildmqUsqMRu2/pFOzq3krV
-X-Gm-Gg: AZFdTZdbQorWlGb21RuAlv3z1BMlMW/LsAiH3dhZ5L0Dbdg6xq+BRMGBEsF+VcHuDkF
-	lT7ENKMuA7e9kz8Rj3BA6sPTLLbU+84AmelBWWuxQoCfnhBRo0PClPgJIfHNv8pGBZ5jbpjLqIa
-	DkGH66Y5sum9EyAPvo4OWxDkS2bVSdie26UFAFWc+CfrHUMpMVzQzr5G90tS/GRQeExWrn+kRGb
-	2hrn06fyVzLBdRB1ksvpeQgc81gErzMGww6FRp1S5NnNJOYr7i5Dy3CsRHUxj+jKXy9yaizCqD0
-	dtNlRnU8M06s5YSzldm0tf37yb99gmGgKCv+ZkV7m63aU+6q59ya2W/IC/YvCH23kBYB/cLPh1h
-	IYxUhJADJBB8cMwQA6uvHN5ljTXySA4SMRNQOQNmTt605p2jGOXgisB8813Q9DBHnhyEqH+ShK/
-	dSw6GBhZuUu85zm0biKvDhxp8akFL5YTP3DP/lFQDK5G/8rHpBQrR2jAi+Rt2AFhpNA2hsKUEX3
-	3hahyuP5wPRNdcl2Mx0UBNMFBa5wwXm451GfUceU1lkrGuMmOVGt1f8hgGEZcN7DZeYZMu24TIx
-	8itucnGcKGMS0aDiTp7ORZEfqJ5ULH9higEirZzshBYnzQ8ZlAfPLgo+WsE7
-X-Received: by 2002:a05:7023:e4f:10b0:1c7:1da0:9928 with SMTP id a92af1059eb24-1c9b89494f1mr8356129c88.21.1798133896143;
-        Thu, 24 Dec 2026 09:38:16 -0800 (PST)
+        bh=uPpXkESONllPcnhHEMXGsZOSLpUzN5WUt9jYRJk9zXk=;
+        b=jR0mPOlICgW4h0GgxnkKbzICpOFz1MsWwYfe/c/OWvLTz+GummUhDvmcPWlplmiR+Z
+         lkUrye1LNOCvCbR9LQTRid4JkrY8kCJ8QtJOwoTaqtHXJe8sARDvTdsUHnYUYvLKltqa
+         +BSvtYfjv7rLOflyUQDwgoQkqnovVZGiul0IEhBVkX4ILR1OfeyKw9Kg5ax0PzMTITCU
+         /5XrbmmRtm4Kh5I4UDjuC6AobMJ0Ad9EExc5WwgD50FW35vOBvp6NGaW4KcxotAJLOnt
+         yJuOc5Gkyw24NVhc+U8ScbCqu/5JmVH8KnD0qbUySVUSmLBfhGek6MNuCYlYwjxOjftY
+         SmPw==
+X-Forwarded-Encrypted: i=1; AL+hErGI1gruL/kvT0fee38jmNQ1gFYYHO+ISFRRf46u1eS6r4naLvf7IWZxLLhoo5NKAu+q4W4+wxgk+S1/yd55@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMCtrUbDqfXxAXmKUJrkB9n2GB0iL3ysalzz51GaWz6aV2C0vy
+	xn6yUH317BPfBrVyqKWxdsbZOAlqRRKIfnccyk5iWNp63igVcX92cJjHmLA0cCdy
+X-Gm-Gg: AZFdTZdiYlgXkHfqBmjm3AixdvSKDn36w+OJutgwQ6xNufcwxY4RovJDl8jRSfE3oyu
+	3mPxFtWpMZaiSZxIUSuFO+R5gs1DCk5HyMYAWqDr7ony+Zm+NRpKGmWVMZNb3FiN6dWOQuHD2wt
+	06fp5PJ9BHBoP/rTyjiUwu/RVb6trTg/SWesjLvQmAQmw9/Ow/H9GuNfmo/ca9VmxzFUTQVpoG3
+	fJo5LowFQjPOTfZvkjKp15Y4msK+6XBJgnXrEVS92VyCxpoh3eLWoPmHALocMMkiZ9oh8a/z1zE
+	KFOiQK+ESmTs04GSwFSuqKCdQZszT1P13iAFkHjYT76aRFqaYHobBh/U+xRXJtpVvHnBJMZF821
+	oFycueXXsQJW5r3Q/qws1OzE/t7BYjPXSylJOXDQBLNv0z+CzzCGfIsTeMBYdUFhLSR0DXCigQc
+	2j4Ci6md4rG6wEX8vdjxNfUQOLIsVoZZ2igzBBvmptDtnyr1y2jZ7ykcfZeI56OPzU/aDuzs9ky
+	qh5Vt/8ku3qvWQhCYUlJ0gawNEojloR8lDNt+IrfracPKstJ7rTARLXcBbheoU0wDb5asO6nCVg
+	VJlZX7ayFlQJTwEt8TOiJ+ORQa/lg1EbXRXfOFiaGCkLmtl2bEXDerRY2g3AWd8uKDPL/ovwkV+
+	nB/raDw==
+X-Received: by 2002:a05:7022:281:20b0:1c3:4d6e:973f with SMTP id a92af1059eb24-1c9b5ed8760mr8161670c88.10.1798133903947;
+        Thu, 24 Dec 2026 09:38:23 -0800 (PST)
 Received: from [192.168.0.108] ([179.218.228.110])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm49907083c88.12.2026.12.24.09.38.06
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm49907083c88.12.2026.12.24.09.38.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 09:38:15 -0800 (PST)
+        Thu, 24 Dec 2026 09:38:23 -0800 (PST)
 From: Fabricio Akio <fabricioakio@gmail.com>
-Date: Thu, 24 Dec 2026 14:37:56 -0300
-Subject: [PATCH 1/4] dt-bindings: iommu: arm,smmu: Allow interconnects on
- non-Adreno SDM630 SMMUs
+Date: Thu, 24 Dec 2026 14:37:57 -0300
+Subject: [PATCH 2/4] iommu/arm-smmu-qcom: Rename the interconnect voting
+ helpers
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -95,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-sdm630-mmss-smmu-path-v1-1-59eb5f9fc6d7@gmail.com>
+Message-Id: <20261224-sdm630-mmss-smmu-path-v1-2-59eb5f9fc6d7@gmail.com>
 References: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
 In-Reply-To: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
 To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
@@ -114,59 +115,76 @@ Cc: Abel Vesa <abelvesa@kernel.org>,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Fabricio Akio <fabricioakio@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798133881; l=1544;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798133881; l=2526;
  i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=udpQj7HdhFOCCvNitOvoqoCcuUX2LmaFbvHTU6RoHfs=;
- b=iUtqWxLHc7zfU+O6/AkTkKdXHGx+UoIqqv9y4zTihqWl8aveeqd1SIE2Xm8U7G5V+KrdavO+/
- SQuiSd8MolgD3ctyIkqfLRWJen8Vz8JubIX5YnLZfneYqdhpHnyeFLG
+ bh=aTBkXfJgTzE+m+j7doluZDwqI1MeIvlcHsO+D9otby0=;
+ b=siO0V5PjZBs4jgMHcn9JuZlDNKQEso/TfUpNHL45l0Y3sBb2tHufzfi3590C+cFlh7Nxx4oEK
+ bnHq8S6ObnzCL0aGd1CgfUV9vkIqDI3TwEWTL+RP0iM773D7OlZtbpb
 X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
  pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
 
-The MMSS SMMU of SDM630 and SDM660 sits behind the multimedia NoC and
-needs that NoC's bus clock. The CPU reaches the SMMU's registers through
-the same NoC.
+The helpers that get an SMMU's interconnect path and vote on it at
+runtime resume and suspend do nothing specific to the Adreno SMMUs.
+Name them qcom_smmu_icc_*, so another SMMU can use them.
 
-Allow the interconnects property on SDM630's SMMUs, except on the Adreno
-one, to describe that path.
+No functional change.
 
 Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 ---
- .../devicetree/bindings/iommu/arm,smmu.yaml          | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
-index e486d369c760..b964fe92af95 100644
---- a/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
-+++ b/Documentation/devicetree/bindings/iommu/arm,smmu.yaml
-@@ -670,15 +670,21 @@ allOf:
-         clocks: false
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 2ea0daed70d2..106dfd4032c8 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -642,7 +642,7 @@ static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
+ 	return ret;
+ }
  
-   - if:
--      allOf:
-+      anyOf:
-+        - allOf:
-+            - properties:
-+                compatible:
-+                  contains:
-+                    const: qcom,smmu-500
-+            - properties:
-+                compatible:
-+                  contains:
-+                    const: qcom,adreno-smmu
-         - properties:
-             compatible:
--              contains:
--                const: qcom,smmu-500
--        - properties:
--            compatible:
--              contains:
--                const: qcom,adreno-smmu
-+              items:
-+                - const: qcom,sdm630-smmu-v2
-+                - const: qcom,smmu-v2
-     then:
-       properties:
-         interconnects:
+-static int qcom_adreno_smmu_icc_init(struct arm_smmu_device *smmu)
++static int qcom_smmu_icc_init(struct arm_smmu_device *smmu)
+ {
+ 	struct qcom_smmu *qsmmu = container_of(smmu, struct qcom_smmu, smmu);
+ 	int err;
+@@ -661,7 +661,7 @@ static int qcom_adreno_smmu_icc_init(struct arm_smmu_device *smmu)
+ 			     "failed to get interconnect path\n");
+ }
+ 
+-static int qcom_adreno_smmu_runtime_resume(struct arm_smmu_device *smmu)
++static int qcom_smmu_icc_runtime_resume(struct arm_smmu_device *smmu)
+ {
+ 	struct qcom_smmu *qsmmu = container_of(smmu, struct qcom_smmu, smmu);
+ 	int ret;
+@@ -671,7 +671,7 @@ static int qcom_adreno_smmu_runtime_resume(struct arm_smmu_device *smmu)
+ 	return ret;
+ }
+ 
+-static int qcom_adreno_smmu_runtime_suspend(struct arm_smmu_device *smmu)
++static int qcom_smmu_icc_runtime_suspend(struct arm_smmu_device *smmu)
+ {
+ 	struct qcom_smmu *qsmmu = container_of(smmu, struct qcom_smmu, smmu);
+ 	int ret;
+@@ -736,8 +736,8 @@ static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
+ 	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
+ 	.write_sctlr = qcom_adreno_smmu_write_sctlr,
+ 	.tlb_sync = qcom_smmu_tlb_sync,
+-	.runtime_resume = qcom_adreno_smmu_runtime_resume,
+-	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
++	.runtime_resume = qcom_smmu_icc_runtime_resume,
++	.runtime_suspend = qcom_smmu_icc_runtime_suspend,
+ 	.context_fault_needs_threaded_irq = true,
+ };
+ 
+@@ -821,7 +821,7 @@ static const struct qcom_smmu_match_data qcom_smmu_500_impl0_data = {
+ 	.adreno_impl = &qcom_adreno_smmu_500_impl,
+ 	.cfg = &qcom_smmu_impl0_cfg,
+ 	.client_match = qcom_smmu_actlr_client_of_match,
+-	.icc_init = qcom_adreno_smmu_icc_init,
++	.icc_init = qcom_smmu_icc_init,
+ };
+ 
+ /*
 
 -- 
 2.56.1
