@@ -1,112 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798082862;
-	b=ZZCSeQGXgtVUnGIAkMHtyhRIfdW3dI4pELJMS/PjxdZXlcKYjz+NH50jzGKgfba5oTcF
-	 LZUURDwfZMWPQJwk36CmJ+eXktQBARlOr26AiQmXmBjmiLUbg5RlLvMHCGwUqOG6h4jIr
-	 FEmeI34CV1hv/o8tSKq48NjNx5jkZayUCY9Pbo5Nqbv8h5P9r6QdSoNLTkSG3EgtQt/Be
-	 JbCBi7MPvZOmicaC6vMe81PuCkCGsvjX2NW7LxwozOrBiJ+5sjBCEhmCzo9EOvP9gt8mR
-	 uUo/G0+MTXEe1MwgeZ/U4+TqCTeJ9JEeNH/YouZnFQfRaTTrcxmZrO4ohHH+e0bCytw==
+	t=1798083097;
+	b=gI0AdY7u5bSGWllixu2hbH1y+8I75aEaIWLxMRcyavQtTcntcv8vHcNtEzNFRQc3rI1J
+	 cxBT0Ibz2AEVEATS38R4ZBrWW+oWxEeLZMSxb/FLYOxnAZ8AJZfSRoYNsKGnJvTulqA5i
+	 xiMyRdZKBQOH04Nl5x+vry1uLFzUJ09eVr0dD49cOhfhiOQCp6S13pyyPPcAn39BNeRCm
+	 fB7j4pYlyO53dRTkkU0U+PyUPGyA1YcJad4dRR8Ez4Z9aDiE94WXtffo1+6BFKSS/FXDo
+	 nR0f/GcKHbqZTgXdv2RylVJR0uiiBC9gg5h1MjXmhw/d8HwA2G2N5FAbSt1K+vs5oEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082862;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=PpOrm34y22nXGLouZysQ27xKVO4FYMSljMjseaJilVU=;
-	b=SuZXmLZQH8n2sqgGjimRqJOC/7X6RHEOatOCNN8cFue8r4wiQr9J4mvGGC7ProsPsdUV
-	 UKFmWIB+qEGjM3SahD8GYxdxdyRztX5iFF3BEhofJHv+pYH+2SsDSoTF40yZH03okVuVc
-	 c6BOr+CuB7mHosVBEDk0a/xCm2D26GQ0w1rvhF9G7A0SLqhpl3uaTAZjwvITzMRBYiF8f
-	 HznrD6rO6CpgVHQrxCmuBlA7GIuwU9s5YIEepF8O6iPi0l5dOAEvATy5moEZkc0LL1SNo
-	 YM8jziFlRUz7TwSLUAr3gxRdPrDzFvWy9MXtyPwI08em5TfcV9D25M3JtXFBG5qwMKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083097;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bBfHI4a/mw0Wr3lWD5MBK+JUmbb70tmDpN6ng93u/2A=;
+	b=xzfm6uvUKUWfi+unip9112hCVo/aSf+dGWbthYMpE2xboG8+FEa02DkjXTJQ0IknZq3L
+	 tOFaWz6KtIds/jYwXv1nqCGfO/x5XQ01PqPVBWLAIy7eD+WTyEL526ndT61DcJ1xHPm1n
+	 28y8jz2cCMuFN1kL3PWTemzHNXsT4JPE7JoNmGJK457fHGr0bJy782zKhCVzNpMMboelP
+	 CAspGk7dJS1Lluy6BFWznx1PNpkhjc216eMPLNc1YbVCtmG4EOb9uodjGcQotmEpy7uWo
+	 Dsa3n6GVRobmKQOAEWIPUeREdl+2UlhNoUSBi3eqR0glIGQIr/nrqx9l45GtRtgXn1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TuSK84Vz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D2Dxujjy;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dDy32/Vu";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6E8A606A333
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:27:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6E8A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C29606A31A
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TuSK84Vz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D2Dxujjy
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO1aMj01772486
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:27:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	PpOrm34y22nXGLouZysQ27xKVO4FYMSljMjseaJilVU=; b=TuSK84VzV9CT9ByP
-	eH8yAovMdK2zZvS3dhAvBomvewE1R88tEy+0Cwqt+VSfjpCADEEmdK/+ddcJ9lqi
-	IayHs2Xzo2PWf0MMdJlGn/W6ykgdxLWxfirFDztlP8vLlCs+Edf1GpIee18vQUSG
-	88oDS1iOof5BmOjO13cB8EhzzPrXrjNuEAJzS5cav1gDw+hiytUQbtX6LnpXak2L
-	lnio3+1GlmGea5phWDvO67fbgJu1VkQj3L5wpPwrSmfSxnkF/8Yz/dBWqqFDDItK
-	trPbAtjYfCIMX3USzjwrF8527rPrmvmMXF9RKPiBnec9gf1Lv+8x5fMrElClPxFj
-	464JGw==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrnw70tu5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 03:27:40 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e0e9e61bc9so1948882b3a.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 23 Dec 2026 19:27:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798082860; x=1798687660; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PpOrm34y22nXGLouZysQ27xKVO4FYMSljMjseaJilVU=;
-        b=D2DxujjytSKP6fyqkXV7usOZjjREttTpz2DoEhon5bI6Hl5Sw8QdTPhWAH66OY8QxH
-         DIM2qJmCTMnv4BuEZdArSsYzCmlOv1CbGG3iq7Oe4xmB82TDJ+4OeQQZ7hAUGRlmOOXy
-         Lu8Hp8/EDgTlgEem5lF2/x7IumSdMKZhn9PEOSioiNy5XOgd4rKz0OuMNBGwZUaIv5Ok
-         80+vC/EWzDVWvvQVZt0xOuoar3tr3HIPS1KFb1oobl/i4BszK9QN9xVIhv81LhImoTF9
-         uRtaiJljn/ykiQrY/69sDutPFvztjeznaW/AbfIaWK+0If3J9auNTew+NRFH0Ds6xoOx
-         XEgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798082860; x=1798687660;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PpOrm34y22nXGLouZysQ27xKVO4FYMSljMjseaJilVU=;
-        b=rk5auQOSTMbBvnRE56yFlEOOPS+uQYyGpGRlN+HMmeV1jqKfG5zjnLAS4bJsWyfOGp
-         oB/RqpTDEx/OGe36UCF22GUBMo48EAf+mS2CLUUbhbXIRfEFsG22BoBKoMl7+b9qZ8/4
-         oQD7j/ChF4ldaUZmbv0Ie4LWJCDQxucBoa2rPpeO8sbh2BpXodmkdhAS3G747xaDYU+/
-         jdcwRdIKwimH4xgrEm4sEgJv9NHGQXq71+5tZK6IuQeTNa4bOc6gbqHSkwzU3DCOCg+G
-         2Hjt1duGcOnhc/jo3GO1mnokf7BlNufhaCtY+W0ejEfm/s1BNUQVVqoLUhA/8gsKwK0i
-         89ug==
-X-Forwarded-Encrypted: i=1; AL+hErGSPJ4HBPJIINYvcZFncrVmHpwZUllOLeJwm/UsQLXooAHsdOiVsI7/yG1cdgrmZdIO5MrT2iYkym2ZBb66@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcEuMUgdgGC+Sc8c25E4yxi6LcxsMj7cdwzCZ53J/O434zUO1B
-	yhPPLkc5f4A+3M0a14/WWMzN3UG9557w9yFYZAao1V71p33JE9QCmls9YwGpqnD620yYBYYnIYx
-	vYR69c5/1ALFx37k5xtmE27gzaTG0xgFTsn6IXjbybtJCj1uAPmeCRxSvtGnaJhiKEdoF
-X-Gm-Gg: AZFdTZc0sZUkFWf48uY7pQjT4NDB3wUA0+I8AdScZbPeY9rNYJM5fh2Zfk0iMQBRyUc
-	LD/MUJ0zmObH5w2wfg9l+173z/xvTliiQvi+on7HApWAUahkNaRMk4eInBw7HDGiFIPoh6pCEma
-	cfLb1JzBdl27nDtOZ4hzHlYWetTC3JVKzNy+BWYn+Mf7hrd9S6y4rVlgyGfzffdx7Tn0c+4eG2K
-	bYLOhj03LDQPCpbj4HEy9KA52KKljcVGC6LWjlytvFMew7mV31rRcWv/0X2/43Spi+U2ELX8Wc8
-	MhhZQxEuz3VUzsEJT7dgj9npVC3s0AjJfXH5YS11S1afgs/wwdNggIiVdOZInKT1mJ8NCOj8oHm
-	5ms66njtVn5Ofu1OdWiljCuN6yt/UE3GpnWwh0n1pA51FOxIG61sAGXg3l90vKrZzeM49P3QNZW
-	kItIP8ScIqOljOww==
-X-Received: by 2002:a05:6a00:99c:b0:8e9:5d4b:4346 with SMTP id d2e1a72fcca58-8f274da62e9mr6422412b3a.16.1798082859562;
-        Wed, 23 Dec 2026 19:27:39 -0800 (PST)
-X-Received: by 2002:a05:6a00:99c:b0:8e9:5d4b:4346 with SMTP id d2e1a72fcca58-8f274da62e9mr6422388b3a.16.1798082859033;
-        Wed, 23 Dec 2026 19:27:39 -0800 (PST)
-Received: from [10.231.216.253] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246252457sm12139053b3a.22.2026.12.23.19.27.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 23 Dec 2026 19:27:38 -0800 (PST)
-Message-ID: <10afbdee-1e4e-41ad-95c4-85bb6b5ed4f1@oss.qualcomm.com>
-Date: Thu, 24 Dec 2026 11:27:33 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDy32/Vu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E03F1F000D9;
+	Thu, 24 Dec 2026 03:31:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798083097;
+	bh=bBfHI4a/mw0Wr3lWD5MBK+JUmbb70tmDpN6ng93u/2A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dDy32/VuYySJtGxOGZ/x2eaZvGcgKR98EIbkTOYtL01tLTonmpLJY7JL2D6PxuJbU
+	 0SEpgKcaq6MSsssvuLi32Y6b1DnyGB+/y+QvrQfldR9bVitSm2gJtNY3DqAWwjtRtY
+	 1zT2QcYYgPLDN6SUaW7OHe5OZIulG/D7Q5GuTuYb/FosScIzo4IIGCp4bNWTTuRz4K
+	 DDX42Ogwz9lOgVSichqWOj6rAyQ2c3OR0jJ0b45jota1/g2/KqtGuCfiYKzlCBBmiO
+	 99DWMDZNP/pDtAlSSKZUjd/hlLCplFaSpmnCxiOpGfG+x2qdiozdoDYT9VqLThNOMY
+	 sTNPfnFeJQ+sw==
+Message-ID: <sashiko-outbox-286807@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] power: supply: qcom_smbx: Make the float voltage
+ adjustable
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Erik Peterson" <emcp@enser.io>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261224-b4-smbx-ccv-v2-1-a0b0dff50bd2@enser.io>
+References: <20261224-b4-smbx-ccv-v2-1-a0b0dff50bd2@enser.io>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,107 +60,164 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: venus: Fix OPB buffer size update on resolution
- change
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab
- <mchehab@kernel.org>,
-        Stanimir Varbanov <stanimir.varbanov@linaro.org>,
-        Tomasz Figa <tfiga@chromium.org>, Hans Verkuil <hverkuil@kernel.org>,
-        Alexandre Courbot <acourbot@chromium.org>
-Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
-        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org
-References: <20261216-fix_drc_issue-v1-1-b71aec516a0e@oss.qualcomm.com>
-Content-Language: en-US
-From: Renjiang Han <renjiang.han@oss.qualcomm.com>
-In-Reply-To: <20261216-fix_drc_issue-v1-1-b71aec516a0e@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: _xyHS7s6MSznF7zwItmkPct_8qCy-f1U
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAxMyBTYWx0ZWRfX1/6Q/f/Q7lsG
- 5ZXq+at6w9rIEQVqtyVUIoinyE7Io1SYNYIQJ+KfuU1w7859gNIVGlGnTrjp47datQCQBPISjzS
- 1gRe5OJa3g9DhVoUtaTmvQ/8Wjc7ocfmIExPUp3MUlnSdbA3KoLAsUJ1GDds8zFxShGNoYVyzRN
- oxrrVxW6MPGFejn9ykgSVTHgt/hGm7r5ErCjFCCKsG9qYJCm4EKIA4sl2g8dLyY10uQKFY3mUKi
- 308y6MBhShjo9BMr8jn33P7lEb5A2J6Arlw4wYTXf3wX2bZz6RlQm2/SPRbOVf7mpEFPEGnedia
- JdEnMaTbZMd7cvaZ4e7/ZXYRjz8LczZzlv2FRQV/B1wvsL3PLA1A++DPjPRoEoNUVvbkmsMpKIp
- RV6NmIXRsb4oSS14hOI42csuPMimEN0OpHU1RhcSuWjMqxotN0jVkMs37wunVY9ubfWNG4uoXPI
- R8jUYd5NiEOHMI0Gbnw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAxMyBTYWx0ZWRfX3ruPMA9OE+fp
- YS7HMP6NlVVWWN6VJE7m5s0t943MIJEOR0VCFp6tG33/M+cMaZBT0oPyvwt34kOzrncQJiyDkqU
- woCnXe8Knqe9NKqfCvO/AdnpINVzt9s=
-X-Proofpoint-ORIG-GUID: _xyHS7s6MSznF7zwItmkPct_8qCy-f1U
-X-Authority-Analysis: v=2.4 cv=dNQzC+Zb c=1 sm=1 tr=0 ts=6b2c912c cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=yZoyXs4di9v815XzTpIA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-24_01,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240013
+Date: Thu, 24 Dec 2026 03:31:36 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [Medium] power: supply: qcom_smbx: lowering float voltage latches
+  BAT_OV until reboot
+- [Medium] power: supply: qcom_smbx: smb_probe() exposes psy before DT
+  float voltage init
+- [Medium] power: supply: qcom_smbx: missing float voltage restore
+  ratchets max down
+- [Low] power: supply: qcom_smbx: smb_get_float_voltage() lacks max
+  voltage clamp
+--
 
-Gentle ping on this patch. Since this is a bug fix, I would appreciate
-it if you could take a look when you have a chance. Thanks!
+commit 7d85c513ccfece110441b51f137dbd95cee76b86
+Author: Erik Peterson <emcp@enser.io>
 
-On 12/16/2026 3:14 PM, Renjiang Han wrote:
-> During decoder resolution changes, vdec_queue_setup() updates
-> output_buf_size regardless of which output buffer type is used
-> for the output picture buffer (OPB).
->
-> When the OPB uses HFI_BUFFER_OUTPUT2, the new buffer size is
-> stored in output_buf_size instead of output2_buf_size. As a
-> result, venus_helper_get_opb_size() continues to return the
-> buffer size from the previous resolution.
->
-> Fixes: 130c0117e853 ("media: venus: helpers: add a helper to return opb buffer sizes")
-> Signed-off-by: Renjiang Han <renjiang.han@oss.qualcomm.com>
-> ---
-> During capture queue reconfiguration, vdec_queue_setup()
-> unconditionally updates output_buf_size. However,
-> venus_helper_get_opb_size() uses output2_buf_size when the
-> selected OPB type is HFI_BUFFER_OUTPUT2.
->
-> Consequently, the buffer size from the previous resolution
-> is used during capture buffer validation, causing VIDIOC_QBUF
-> to fail with -EINVAL.
-> ---
->   drivers/media/platform/qcom/venus/vdec.c | 5 ++++-
->   1 file changed, 4 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
-> index 4b8bd5cda2dbac88aac3ef638243ba8be1b6b45c..3dd98eea8911537c92b8887f2b8ba3a024c9f9d7 100644
-> --- a/drivers/media/platform/qcom/venus/vdec.c
-> +++ b/drivers/media/platform/qcom/venus/vdec.c
-> @@ -1011,7 +1011,10 @@ static int vdec_queue_setup(struct vb2_queue *q,
->   		sizes[0] = venus_helper_get_framesz(inst->fmt_cap->pixfmt,
->   						    inst->width,
->   						    inst->height);
-> -		inst->output_buf_size = sizes[0];
-> +		if (inst->opb_buftype == HFI_BUFFER_OUTPUT2)
-> +			inst->output2_buf_size = sizes[0];
-> +		else
-> +			inst->output_buf_size = sizes[0];
->   		*num_buffers = max(*num_buffers, out_num);
->   		inst->num_output_bufs = *num_buffers;
->   
->
-> ---
-> base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-> change-id: 20261216-fix_drc_issue-4b9aef18b432
->
-> Best regards,
+power: supply: qcom_smbx: Make the float voltage adjustable
 
--- 
-Best regards,
-Renjiang Han
+This commit exposes CONSTANT_CHARGE_VOLTAGE as a writable power supply
+property and CONSTANT_CHARGE_VOLTAGE_MAX as a read-only property in the
+qcom_smbx charger driver, clamping userspace writes between the minimum
+hardware setting and the maximum voltage configured at probe.
 
+> diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom=
+_smbx.c
+> index a4f5ffd3cd6e5..cf661d3be9090 100644
+> --- a/drivers/power/supply/qcom_smbx.c
+> +++ b/drivers/power/supply/qcom_smbx.c
+
+[ ... ]
+
+> @@ -639,6 +643,32 @@ static int smb_get_prop_health(struct smb_chip *chip=
+, int *val)
+>  	return 0;
+>  }
+> =20
+> +static int smb_get_float_voltage(struct smb_chip *chip, int *val)
+> +{
+> +	unsigned int sel;
+> +	int rc;
+> +
+> +	rc =3D regmap_read(chip->regmap, chip->base + FLOAT_VOLTAGE_CFG, &sel);
+> +	if (rc < 0)
+> +		return rc;
+> +
+> +	*val =3D SMB2_FLOAT_VOLTAGE_MIN_UV +
+> +	       (sel & FLOAT_VOLTAGE_SETTING_MASK) * SMB2_FLOAT_VOLTAGE_STEP_UV;
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Should smb_get_float_voltage() cap the decoded voltage at
+SMB2_FLOAT_VOLTAGE_MAX_UV?
+
+FLOAT_VOLTAGE_SETTING_MASK is 8 bits (0x00..0xff), so selectors above 0xbf
+decode up to 5400000 uV, exceeding SMB2_FLOAT_VOLTAGE_MAX_UV (4920000 uV).
+If boot firmware leaves a selector above 0xbf and DT omits battery float
+voltage properties, smb_probe() stores that out-of-range value in
+chip->float_voltage_max_uv and smb_set_float_voltage() will allow writing
+reserved selectors back to FLOAT_VOLTAGE_CFG.
+
+> +
+> +static int smb_set_float_voltage(struct smb_chip *chip, int val)
+> +{
+> +	unsigned int sel;
+> +
+> +	val =3D clamp(val, SMB2_FLOAT_VOLTAGE_MIN_UV, chip->float_voltage_max_u=
+v);
+> +	sel =3D (val - SMB2_FLOAT_VOLTAGE_MIN_UV) / SMB2_FLOAT_VOLTAGE_STEP_UV;
+> +
+> +	return regmap_update_bits(chip->regmap, chip->base + FLOAT_VOLTAGE_CFG,
+> +				  FLOAT_VOLTAGE_SETTING_MASK, sel);
+> +}
+
+[Severity: Medium]
+Can lowering the float voltage below the current battery voltage break
+charger reporting and overvoltage detection for the rest of the boot?
+
+Once CHARGER_ERROR_STATUS_BAT_OV_BIT latches and stays set after the float
+voltage is raised again, the impact goes beyond status and health as
+described in the commit message.  smb_get_iio_chan() returns 0 whenever
+smb_get_prop_status() is not POWER_SUPPLY_STATUS_CHARGING, so both
+CURRENT_NOW and VOLTAGE_NOW permanently report 0 while charging.
+
+In addition, smb_get_prop_health() checks CHARGER_ERROR_STATUS_BAT_OV_BIT
+ahead of the BAT_TEMP_STATUS_* bits, masking genuine battery overheat and
+cold faults.  Because the bat-ov IRQ is configured as IRQ_TYPE_EDGE_BOTH in
+pmi8998.dtsi and pm660.dtsi, a permanently latched bit also suppresses
+subsequent real overvoltage interrupts until reboot.
+
+[ ... ]
+
+> @@ -1011,6 +1049,10 @@ static int smb_probe(struct platform_device *pdev)
+>  	if (!desc->name)
+>  		return -ENOMEM;
+> =20
+> +	rc =3D smb_get_float_voltage(chip, &chip->float_voltage_max_uv);
+> +	if (rc < 0)
+> +		return dev_err_probe(chip->dev, rc, "Couldn't read vbat max\n");
+> +
+>  	chip->chg_psy =3D
+>  		devm_power_supply_register(chip->dev, desc, &supply_config);
+>  	if (IS_ERR(chip->chg_psy))
+
+[Severity: Medium]
+Can unbinding and rebinding the driver (or reloading the module) permanently
+lower chip->float_voltage_max_uv when DT does not specify a battery float
+voltage?
+
+If userspace lowers constant_charge_voltage and the driver is later rebound
+or reloaded, nothing restores FLOAT_VOLTAGE_CFG on removal.  On the next
+probe, smb_get_float_voltage() reads the lowered register value as the new
+chip->float_voltage_max_uv on the skip_float_voltage path, preventing
+userspace from raising the float voltage back until reboot.
+
+> @@ -1056,6 +1098,9 @@ static int smb_probe(struct platform_device *pdev)
+>  	if (rc < 0)
+>  		return dev_err_probe(chip->dev, rc, "Couldn't set vbat max\n");
+> =20
+> +	chip->float_voltage_max_uv =3D SMB2_FLOAT_VOLTAGE_MIN_UV +
+> +				     float_voltage_sel * SMB2_FLOAT_VOLTAGE_STEP_UV;
+> +
+>  skip_float_voltage:
+>  	rc =3D smb_init_irq(chip, &irq, "bat-ov", smb_handle_batt_overvoltage);
+>  	if (rc < 0)
+
+[Severity: Medium]
+Can a userspace write arriving right after devm_power_supply_register() race
+with smb_probe() and leave FLOAT_VOLTAGE_CFG programmed above the DT battery
+limit?
+
+__power_supply_register() runs device_add() and marks the supply initialized
+before returning, so smb_set_float_voltage() and smb_get_property() can run
+while smb_probe() is still parsing DT battery info and programming
+FLOAT_VOLTAGE_CFG.  If boot firmware left a higher voltage than DT allows:
+
+CPU0                                 CPU1
+smb_probe()
+  smb_get_float_voltage()
+    -> float_voltage_max_uv =3D fw_uv
+  devm_power_supply_register()
+  ...
+                                     smb_set_float_voltage(high_uv)
+                                       clamp(..., float_voltage_max_uv)
+  regmap_update_bits(..., dt_sel)
+                                       regmap_update_bits(..., fw_sel)
+                                         <-- exceeds DT battery limit
+  float_voltage_max_uv =3D dt_uv
+
+A valid lower userspace write arriving before smb_probe() writes
+FLOAT_VOLTAGE_CFG is also silently overwritten, and the unsynchronized store
+to chip->float_voltage_max_uv races with reads in smb_set_float_voltage()
+and smb_get_property().  Moving battery-info parsing and float-voltage setup
+into power_supply_desc.init would complete them before device_add() exposes
+the supply.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-b4-smbx-cc=
+v-v2-1-a0b0dff50bd2@enser.io?part=3D1
