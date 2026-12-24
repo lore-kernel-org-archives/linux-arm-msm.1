@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130772;
-	b=t3AnTFXn3+GzVURrrRue89O4isqWgJYBIKOAHleNJVcQbrHAdOVSQmksrfA2Ay17F96c
-	 DtZTsmjs/srjZwdffjzC30Hr797Ddn+w/sAaOTLHOjiXXplgvcBm3kOL5RkEtoAoEIr8a
-	 PjWOBJbA8zS4p3v2QwKRmoY5vvPmt4O/LfJ+JGlkCh7xG3yF1w002DhYuQFhE0mntoB3y
-	 38fWUpKdC2nzjRUWj07dWEhIicr8W0b8j/vGB+iAuCgiUa2PoUmorAPdpLFv3ReMDuAok
-	 4LhaEPqVUYswEo07zqDjT9UKZAXtneBYfr1qroqnfMwCU8mMEhGVZPvjN5C1c4hypwQ==
+	t=1798130773;
+	b=G8KX7obzeHPSJgLGVUEOpYTYtF22Gyfak6wIxTsJbfrorLRAz/978NjY1g2ITV2jlHxl
+	 Y9jfOk85HBDgk/bIh6EoJIzk8EqYiuyzpORC3xBraOhQ/Ia+ZfMoO3iuwz0vEOOQnV2Jw
+	 K7BUbzGqMq7p/fFyFVQ1SvbvEV/+PlKxN3hvnvxuoVvGAxu6A9Yv4nNnRTCYQKHklimTm
+	 m41PIV8xpGf+9bCI2i1sAg+aJ4BeU7Oflegjsx5hMqebkU4ZG0ki6uyVMApYgjpwifTv2
+	 LCyfJxrzwbpcGY4W1y/WXeBwCgg1hP3hCXlq20fu/PSsVRuWAGL5heojqAvN8yoCFyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798130773;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BXye0ovjLdNHiBoufHmzG2HntwddJ+uFGOMaTgMceBA=;
-	b=FtQdsbhUD5MDp2hh4hoHqNyZzaTms7fPNPSKWY+5HOhRa2H0BClA0kcMNXMvOqUQUkpt
-	 BBqP4VzWIHDQoSKv1zrmDIahzyKC0shzvSRrFctpi8iZLQ2xLO/QvZI7n+yq/fhUi5Dgy
-	 shvqBkgAiaFvmTDd3RDWHsOrBpzWps5vJhEBa44dnGaYHP4uhGV2uBT1lIGNb1fFwMCNR
-	 CkXv3PbiWmYzNGHG/QRD+ik7rXuEKLfnCvyHjVClLYs0Jekqaa7g0UOyzO6QyKNbVOvIl
-	 I1NifLcf+zojOOG32u4DXwoEB8J+avr/nEAlJTuz1rNdyU+9Bg2NT6g3eb/p6TU2GxQ==
+	bh=nvD6jHqWRuFhXWoMvDl2lB/nJ5Dh3lItSPomVjdQ8rk=;
+	b=xVc90/EUC7an5elshTeSXa2Ei8kLB9kBss774sJYHdgsdjTU4xNCfazxeVXcVFvDpQpy
+	 jhwPp0BGF+spRiYsyF/qvPuLJo/EmVEgB0+iwM6A/kR3r8nHao1rl9yEnyPielbVWoyaV
+	 ndNRkfFCHC4HHjiE56ER3n4+XPdCtqXTVH9gGYxfKfjWdrWGJW9qlcpRbjMDHy1WAGrrs
+	 myUnOTtHkkcHxqpXtJ/w/FuJYDxDdSgz0anLO7B+Fq/jL4tQY59eVa/cr8fofRf9mUCgD
+	 di7rp2tl0s1eGiISOVpYdFM6qXU8swNQMvsZfkjf/Y+iR2aPw3M6utoj3AyV06nvJeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jlptYsu0;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D601WN5/";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6FB606A691
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 16:46:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA6FB606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43529606A691
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 16:46:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43529606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jlptYsu0
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so19016065e9.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 08:46:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D601WN5/
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso28284455e9.3
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 08:46:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798130770; x=1798735570; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798130772; x=1798735572; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BXye0ovjLdNHiBoufHmzG2HntwddJ+uFGOMaTgMceBA=;
-        b=jlptYsu0ylNZfWPttSedLoYsOTzPR5W4EDLG0xQVzNNgfXlJ0VuPWgFrXkr6cT349a
-         89QOMmA+1mSasTd5hcK948aQzwPJyqeQUbNpj8M4wqspUvWB+8QzhBO8aWqWyRsX32f1
-         Tt1bkQIkFbuZ7oQl+G6qMbjFyjrfd0FUxZW7QNAAvqtq4q2nFC+oYm6QEDtf+9r+bptd
-         h12pM2GUnNByaByDD+ZH27VU1vtToPKNrAQmbixenKj524+sOMUJoPlsNVtZmUWKRHVr
-         gkmQnZ5wqoGAMVkMlUZ+W19GcXN+aopfXAwz+Mg+xbSjBnfPR7j3LJVDdo1ATEd27v3P
-         fZBQ==
+        bh=nvD6jHqWRuFhXWoMvDl2lB/nJ5Dh3lItSPomVjdQ8rk=;
+        b=D601WN5/U6QKKFSDNc3a+qmESNUJ/ZPIECSvIEfNJ1tI5+NEIU9Qx80Dzxc3UypxIg
+         cNXJQNX83y00vRRvxlT6ujNZTMyHp8B6DEKZ09hMEr/bFCtOgGfB3r+GJE92Bz8Tu3Qn
+         3px5gHqnl78TkjA6HKO5c3V98HFj3KtXvkGAXakYKNV/3TRxOJ4PT9nBwk9iGzpNZdU5
+         KwaGa/QHyRzKxUy/falSLTiCql8npVDIM9YaiwkwLgJJcHJcMr7FGgdv5tFW1FgOt9Sa
+         EdjoZLa36UBgAinSUBBN96jUj018sVja/vq6s+wp8VeWBG0Fmym0bBdO3ksZZdVmc6rp
+         gIgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798130770; x=1798735570;
+        d=1e100.net; s=20260707; t=1798130772; x=1798735572;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BXye0ovjLdNHiBoufHmzG2HntwddJ+uFGOMaTgMceBA=;
-        b=qZU2/Tn3LcyWFteYNlQDoRrkvf9B1QRebBm0MujJzU2LqB5ZvRPTtkNNyQXPNkpj9D
-         msDzr84JfATEbm0YmykR+5vXiFwe7S8xhFOlaPEbmPQ2rq1Lh9VtWXT6WOiipHPfH2s+
-         tcC/8vPOV1sBiI3cwzBy5QUx8i3x0zIoDcM+LFbR18z/HEhE3Uu4x+rUkQCXtZSFiKDM
-         x1kuJ1OWRYSf1C1lNTshlT1l74L57zlX0ccu65gP5HOeZIFdfAcB68eu7zS6vbboYpXn
-         bEZQm3Z7I0otEhEpOp9LC1d5HDJ0oNJFqtF+bVOOj7hx+LU3QICBvMNjWcyGrbXPt1CE
-         y3pA==
-X-Forwarded-Encrypted: i=1; AL+hErGocNtGBDcu4iIC5GuOs3m3LD7y+yzb2o35GtxbPTPU7mDY90tR1YIYHHpqNeHxStVfS+Ux5xf5RAzcQ1Ua@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPwjAOAI0t7+RjpLU0R7GBCJ/mqti9EFgkupROdQnZ4cKz/5OW
-	/0e/QGrbdb1TwOEBxIeD7tiQIa7DcyA7o13HEGCFQaxgS1TUMiAdOemX
-X-Gm-Gg: AZFdTZdm71KHL4wbvyKXXKk7dmsd7Q43xuzD9713sqtlg9+GuvxtZnCIPBL7i+7APen
-	+HxmLK7FrV7T2kb/Xvk9vVAYwP+eIi4/kWHV4w/uKLyeFrRTO+atNWlgkjxGFfvR9mkBPmde/4i
-	t+SPHKlPfouwSaJYfg9yyLurB1Ix95JDD5IHr39RXCKoWw6NmjHJtWxI5ldc3/8WxVGxcnqBYtQ
-	631xUqCH8naQxDRuhFFrFess7MRJC2T9tCXd+1Hkgv175p0WC6EmocCbrYvn+2JOSHzVjm1QUx4
-	G2wvQ8mv+YT/aAkGyo+NJJ3G3lTh3Zw9JrJK/X4fgKYd/9N9kVLcmnNH0dtDDMS5M4SOwzgEXNc
-	XTkZOYfJqq1cDZVh0Z6QnbIR+JXfZLaBDK8H6ha6sB1LE5bEZxV9bVOK037U3LC+AjyZ8d5ZxJM
-	usEtz3JqMOGnkV7ejHyoh9+tkugnXZ6fMBBdze8xowHRgKO1CrvSAQz2gHWeCzW+Fk6pGk00jtO
-	Ru1l5wjGpCnSP2AqurB7u8ZN70/ddt7hZHjB1+Cw7vvnN2S1MXferDGFnYFVm94BeqOz3uhKGXs
-	pezzlHACDzVsQ7Wf9tszy/EwKWYYOfYlB7yrf5wndBPXEZ/CC69TW+9xm8MGpNw+hZPKJOm1H8p
-	tog6+i3/W3/4/ojY1OjaMY7+HH76Vi0FoXmvg/C9VP2t+gWVMhrL+wzuYP+LKrYnnN2RvpVOpRU
-	JJ7fSBiaItMETV/upHo2Oitv91Q2L0pHO7nH9gjHAUGj4x4tYO+JI0gwY=
-X-Received: by 2002:a05:600c:4f56:b0:4bc:309d:86a8 with SMTP id 5b1f17b1804b1-4bdcf8b762amr167338055e9.9.1798130770361;
-        Thu, 24 Dec 2026 08:46:10 -0800 (PST)
+        bh=nvD6jHqWRuFhXWoMvDl2lB/nJ5Dh3lItSPomVjdQ8rk=;
+        b=Og76YT9EzRVDCjhT5fuEC8BQfy3rZxXr/mBrDR1uYlsY2n7H0WXPJmsczQghPMmU32
+         TfG+4ExNrUNq6nDUpiUE0Fj/XljrX3VZ2Xbj73h3PIcwc3gorVh5x2OLLrbrOO5NealL
+         A7AvOR+6i0kZHXoua0jnOehnzVlJnPZnn6NGuVP5fYd3ogo6BLdf5s4c7hzMYQ0q8pC+
+         FAYIQW8//gUg0CeFrWiLUiNo3GLfWv9tvYQOiyxWUweNg+Z4i1ijhpLRV/+eLF7CuJF9
+         ITgh0hvSfpjrG0yQ20e2iacEMTSZUUxaisIQtqHchF80edvmK1ZG/wEY9vPWr7Bd0nd7
+         sOrA==
+X-Forwarded-Encrypted: i=1; AL+hErGtfqRQoyRm4RNRckYYm+qRkOPRSiNvwojvtVLrvC0dWPCJJkqumQGOhX3Q2CbtM0dgfbTt6XrgQOPCWF5t@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5T6D7QoqQtqH+tZPBwtvQBsvzzOZMamfPQkjBULROzD0mPhtE
+	Gr/m2dBPKF/sRRM1GHRZn+5KuOlEaFoVpigyRsQmO51RYbHbCpIUHTw0
+X-Gm-Gg: AZFdTZd9TiRO+iybPwigbtpzfOYsi5Yks01ffLcGX71D7fzeoAvt/WPPPXaInoRZroI
+	9K2LVzUIjTi8j4pZMQTQGJgK61vMP4q0kyvkE9GY7ySr0DwcLd/hEw5OhuM6WtXNWhPASaoat7Q
+	pL+Ea5KvfNNug0YwJ3uscXQum+HgpGohvoJ/cJydWTvHHnaeHD4FOVaFL1wNp7QWH0f4dzyxpKy
+	JoWj/iMTv1CdNuufjsqD2en0uH3nrwOw9uOAtKkeryDZHVaEHMACwNHhL03wrPhSnOUHkDQa5jB
+	XhHyyR82005z2H5Wq1KKJ6GtVL5XdoPytgIqAEu5BHDHX50H2pwYQzR3kord33mNoBHSbNt8c7s
+	x+TwxY+OWgIHrSePY/dkZ7eZyNDtFghhEWnywIXuWI7tJ/ZGyu7OLGDGOcuxjaEkfcVl80ZyxDR
+	U+uWN2mbIDx5bhv8tauHXjf36quAWDO9g12JnU/kY170k/w6dS1bmyWRF1k5X6xAT9wlOD9fgPC
+	WmRgUdL+UfYOptLi9eYctxxX2dLzuUS3z5NG6A29Jua7B29MquPJpYnAKU3SF1qbdyQyU5wCsJn
+	r+l+S0d2mhMuB9EcIPGrFtZ7wxsvd/nkRSZp3NFX0P0wUPVOGtm73av7zyLuZMRJV7A7gYC86xm
+	4KA5fy7I6/BwyCaueRO6NQVHJqACV6vhOUMPzXlRaHxdQIXCNF/jcf92Hf60cvmBqKnpWaeV8Jm
+	z+btextkoPg95BxiZvnRtuzaUGH1dGdwGGmtj+fdzQVUImRJu12PYwBJs=
+X-Received: by 2002:a05:600c:3110:b0:4bd:c0fe:61e4 with SMTP id 5b1f17b1804b1-4bdcf8c940cmr179088345e9.17.1798130771575;
+        Thu, 24 Dec 2026 08:46:11 -0800 (PST)
 Received: from threadripper-fedora-workstation (cpe-109-60-82-196.zg3.cable.xnet.hr. [109.60.82.196])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm268156125e9.1.2026.12.24.08.46.09
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm268156125e9.1.2026.12.24.08.46.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 08:46:10 -0800 (PST)
+        Thu, 24 Dec 2026 08:46:11 -0800 (PST)
 From: Robert Marko <robimarko@gmail.com>
 To: robh@kernel.org,
 	krzk+dt@kernel.org,
@@ -98,10 +98,11 @@ To: robh@kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Cc: Robert Marko <robimarko@gmail.com>
-Subject: [PATCH v4 4/7] cpufreq: qcom: detach IPQ CPUs before CPRv4 removal
-Date: Thu, 24 Dec 2026 17:44:35 +0100
-Message-ID: <20261224164554.970498-5-robimarko@gmail.com>
+Cc: Robert Marko <robimarko@gmail.com>,
+	Julius Bairaktaris <julius@bairaktaris.de>
+Subject: [PATCH v4 5/7] arm64: dts: qcom: ipq8074: describe APSS CPRv4 fuses
+Date: Thu, 24 Dec 2026 17:44:36 +0100
+Message-ID: <20261224164554.970498-6-robimarko@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224164554.970498-1-robimarko@gmail.com>
 References: <20261224164554.970498-1-robimarko@gmail.com>
@@ -116,125 +117,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The CPU devices own the CPR domain attachments, but the cpufreq
-platform device unregisters cpufreq-dt and detaches the CPUs. Without
-a dependency on CPR, removing its APCS supplier can leave cpufreq
-using domains whose backing storage has been freed.
+Add the QFPROM cells for the CPU speed bin and APSS CPRv4 calibration,
+including the ring oscillator selections, initial voltages, target
+quotients, quotient offsets and fusing revision.
 
-Link the cpufreq device to the shared CPR provider before attaching
-the first CPU. Check the supplier state under its device lock so a
-concurrent unbind cannot race link creation. Request a new probe when
-the provider returns.
-
-When PM is disabled, CPR cannot bind. Reject the configuration
-instead of deferring probe indefinitely or registering CPUFreq
-without the required voltage control.
-
+Co-developed-by: Julius Bairaktaris <julius@bairaktaris.de>
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 Signed-off-by: Robert Marko <robimarko@gmail.com>
 ---
 Changes in v4
-- Return -EOPNOTSUPP when CPR is required and CONFIG_PM is disabled.
-  The provider cannot bind in this configuration, so deferring probe
-  would leave CPUFreq waiting indefinitely.
+- No changes.
 
 Changes in v3
-- Introduce this patch to detach the CPUs before CPR removal and
-  reprobe CPUFreq when the provider returns.
+- Include bit offsets in the unit addresses of cells sharing a byte.
+- Reduce the size of the third ring oscillator selector to one byte.
 
-v3 https://lore.kernel.org/r/20261223203117.1652562-5-robimarko@gmail.com
+Changes in v2
+- Add the QFPROM cell for the CPR fusing revision.
 
- drivers/cpufreq/qcom-cpufreq-nvmem.c | 50 ++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
+v3 https://lore.kernel.org/r/20261223203117.1652562-6-robimarko@gmail.com
+v2 https://lore.kernel.org/r/20261222191825.1086039-5-robimarko@gmail.com
 
-diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-index 74abb3f47081..eaac7e206ac6 100644
---- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
-+++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
-@@ -22,6 +22,7 @@
- #include <linux/module.h>
- #include <linux/nvmem-consumer.h>
- #include <linux/of.h>
-+#include <linux/of_platform.h>
- #include <linux/platform_device.h>
- #include <linux/pm.h>
- #include <linux/pm_domain.h>
-@@ -55,6 +56,7 @@ struct qcom_cpufreq_match_data {
- 			   struct qcom_cpufreq_drv *drv);
- 	const char **pd_names;
- 	unsigned int num_pd_names;
-+	bool link_cpr;
- };
+ arch/arm64/boot/dts/qcom/ipq8074.dtsi | 86 +++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/ipq8074.dtsi b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+index b1093fbbc15a..1771130f9d5e 100644
+--- a/arch/arm64/boot/dts/qcom/ipq8074.dtsi
++++ b/arch/arm64/boot/dts/qcom/ipq8074.dtsi
+@@ -281,6 +281,92 @@ qfprom: efuse@a4000 {
+ 			reg = <0x000a4000 0x2000>;
+ 			#address-cells = <1>;
+ 			#size-cells = <1>;
++
++			cpr_efuse_speedbin: speedbin@125 {
++				reg = <0x125 0x1>;
++				bits = <0 3>;
++			};
++
++			cpr_efuse_ro_sel0: rosel0@249,0 {
++				reg = <0x249 0x1>;
++				bits = <0 4>;
++			};
++
++			cpr_efuse_ro_sel1: rosel1@248,4 {
++				reg = <0x248 0x1>;
++				bits = <4 4>;
++			};
++
++			cpr_efuse_ro_sel2: rosel2@248,0 {
++				reg = <0x248 0x1>;
++				bits = <0 4>;
++			};
++
++			cpr_efuse_ro_sel3: rosel3@249,4 {
++				reg = <0x249 0x1>;
++				bits = <4 4>;
++			};
++
++			cpr_efuse_init_voltage0: ivoltage0@23a {
++				reg = <0x23a 0x1>;
++				bits = <2 6>;
++			};
++
++			cpr_efuse_init_voltage1: ivoltage1@239 {
++				reg = <0x239 0x2>;
++				bits = <4 6>;
++			};
++
++			cpr_efuse_init_voltage2: ivoltage2@238,6 {
++				reg = <0x238 0x2>;
++				bits = <6 6>;
++			};
++
++			cpr_efuse_init_voltage3: ivoltage3@238,0 {
++				reg = <0x238 0x1>;
++				bits = <0 6>;
++			};
++
++			cpr_efuse_quot0: quot0@244 {
++				reg = <0x244 0x2>;
++				bits = <0 12>;
++			};
++
++			cpr_efuse_quot1: quot1@242 {
++				reg = <0x242 0x2>;
++				bits = <4 12>;
++			};
++
++			cpr_efuse_quot2: quot2@241 {
++				reg = <0x241 0x2>;
++				bits = <0 12>;
++			};
++
++			cpr_efuse_quot3: quot3@245 {
++				reg = <0x245 0x2>;
++				bits = <4 12>;
++			};
++
++			cpr_efuse_quot1_offset: quot1-offset@23d {
++				reg = <0x23d 0x2>;
++				bits = <6 7>;
++			};
++
++			cpr_efuse_quot2_offset: quot2-offset@23c,7 {
++				reg = <0x23c 0x2>;
++				bits = <7 7>;
++			};
++
++			cpr_efuse_quot3_offset: quot3-offset@23c,0 {
++				reg = <0x23c 0x1>;
++				bits = <0 7>;
++			};
++
++			cpr_efuse_revision: cpr-revision@23e {
++				reg = <0x23e 0x1>;
++				bits = <5 3>;
++			};
++
+ 		};
  
- struct qcom_cpufreq_drv_cpu {
-@@ -471,6 +473,7 @@ static const struct qcom_cpufreq_match_data match_data_ipq8064 = {
- 
- static const struct qcom_cpufreq_match_data match_data_ipq8074 = {
- 	.get_version = qcom_cpufreq_ipq8074_name_version,
-+	.link_cpr = true,
- 	.pd_names = (const char *[]) { "cpr" },
- 	.num_pd_names = 1,
- };
-@@ -487,6 +490,44 @@ static void qcom_cpufreq_suspend_pd_devs(struct qcom_cpufreq_drv *drv, unsigned
- 		device_set_awake_path(pd_list->pd_devs[i]);
- }
- 
-+/*
-+ * The domain attachments belong to the CPUs, but this driver tears them
-+ * down. Order its removal before the shared IPQ CPR provider disappears.
-+ */
-+static int qcom_cpufreq_link_cpr(struct device *dev, struct device_node *cpu)
-+{
-+	struct of_phandle_args args;
-+	int index, ret;
-+
-+	/* CPR cannot bind without PM and the CPU OPPs require its voltage votes. */
-+	if (!IS_ENABLED(CONFIG_PM))
-+		return -EOPNOTSUPP;
-+
-+	index = of_property_match_string(cpu, "power-domain-names", "cpr");
-+	if (index < 0)
-+		return index;
-+
-+	ret = of_parse_phandle_with_args(cpu, "power-domains", "#power-domain-cells",
-+					 index, &args);
-+	if (ret)
-+		return ret;
-+
-+	struct platform_device *cpr __free(platform_device_put) =
-+		of_find_device_by_node(args.np);
-+	of_node_put(args.np);
-+	if (!cpr)
-+		return -EPROBE_DEFER;
-+
-+	guard(device)(&cpr->dev);
-+	if (cpr->dev.links.status != DL_DEV_DRIVER_BOUND)
-+		return -EPROBE_DEFER;
-+
-+	if (!device_link_add(dev, &cpr->dev, DL_FLAG_AUTOPROBE_CONSUMER))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
- static int qcom_cpufreq_probe(struct platform_device *pdev)
- {
- 	struct qcom_cpufreq_drv *drv;
-@@ -572,6 +613,15 @@ static int qcom_cpufreq_probe(struct platform_device *pdev)
- 					    PD_FLAG_REQUIRED_OPP,
- 			};
- 
-+			if (drv->data->link_cpr && cpu == 0) {
-+				ret = qcom_cpufreq_link_cpr(&pdev->dev, cpu_dev->of_node);
-+				if (ret) {
-+					dev_err_probe(&pdev->dev, ret,
-+						      "failed to link CPR provider\n");
-+					goto free_opp;
-+				}
-+			}
-+
- 			ret = dev_pm_domain_attach_list(cpu_dev, &attach_data,
- 							&drv->cpus[cpu].pd_list);
- 			if (ret < 0)
+ 		prng: rng@e3000 {
 -- 
 2.56.1
 
