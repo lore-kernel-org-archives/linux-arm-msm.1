@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798322983;
-	b=zvyRZRs1inHaeci3bbfuzQKKLhoi9qrh3B8MLkFlEp5RYNXqMcL0h+BCVodgNKRPel5f
-	 X085VPDAJ0xWHhI5rm4d1I6u4Rx8MPsYUHpRIn3D39nFEigMilmVBbzqoZn3w8tLF449V
-	 xaYiKCctMmXifo3vDSxXBPBchEX1TJbbBXDo6pZZP7KRcR36hqHzB0yp/Hk2k76ubEkJo
-	 NMhNGOVNFD8QR+ki4yZirOk3NSbDadYrGks9FVvmrjO/sQ247YMjYgQ4sLz8c6o5oakOB
-	 IvMUJFWz1kV/wjl59IM0dP43BUds3uCTCe3NDCxB2JJwYwyGPp657W1HnZJRbkpHqSg==
+	t=1798322987;
+	b=HZQZEL/ZNZ0Xaz7WoSD4xMUvIQpvKwv4Yjxtf5Hw/Xg/PFdCctuA+Jssn3CGGPeeSQky
+	 n7h7S4d1VzdDrqwjrbTo1+N2+szemyTVRCzEEwKw3Z8tPUMuTnmWDuXQ3N6em1uZ1ZHyb
+	 6iNjRltR2XNFRnkuIfWBbV7xa/Sr222eo5jMTBGvl/tI/wFV2WI92tus0GydK8w02fqg5
+	 6wgndKY9bFFGBIyTJI8C0cXOYKMElQXdx48dffaIco7SbP59DiiHk1hmtvovWDyEse8Mp
+	 9uJFg3SUOJv9ay7cDz3LXZA+1JqmoU/NT+dFAog5TLNY4lih3X36gOVRuOu0eFqRt9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798322983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798322987;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=tzL2k1rxN5wrZEKnBqnSnqoagabGs2/Pjy1dSoPF7wk=;
-	b=tYaAG7dAKzsk/ZvPlxoo11fTFoRZIL1aAJJA47BRFA0TUY1IOJAJkzCGN+g3KOuTQU36
-	 IaV1oHx17+95fUS5DtBmWo6QxT8e0G6OUiw6Ejrn2BkUcIRi/Jsxlhk9Aspn2r9LqNpY/
-	 2LbKMVLZnOJAMqra6NQm7e4y42RU/nPTaBtOyNORwaUdVAZP5nUglw9v/SGuxFilbmiWB
-	 3IeNARr4dp3Rmf6YNiyiHynhMFbfybHxZPgk60ue1Dnhiz2hWVOusawe5fMgBCgYHBgn3
-	 oscyCPGURH3WlXc/MJ1iZ3oA98ns2xaDqgserxz5pOH2uK2hgimA4JJqYm+o2zS2QYg==
+	bh=u04QWwWHBTUNLYDWmX7eN9hxp8WKSYfEqCrseGvlzik=;
+	b=gfA4laUZI3d94JaV0pLtbyRUkX6idvRL7Wvzch9nQOHIsY6i/EpvslCoI7l+nt/tD+8t
+	 cXIAlkCWs7mGJkXD62KYsPwCT1Dzpd0fDy5xTHpg79CdUjPZCOof5DqL2Yx0CgE6s8CUm
+	 Davyzmh4/3c/IGqrDQ/5QVZdMQNBrVzMjtaNS1khyyxjrkiTrs5ptEg4YPH5mu6C+AcFx
+	 /Z4tkFTeGBgdJjLrgKHcUaG94fnYdmzPgjE/HCO0FaFVF54cU2cyO4/7gWX+PBgMKZBpp
+	 ac53XgzI3AM1pIiPjOaClJtPQWJ92KuQH7r/QycBmnEFbC3Y9a7maS9Jl2rWnz/gOFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kdnuIaq/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtGn58wd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7024606A334;
-	Sat, 26 Dec 2026 22:09:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD5E9606A331;
+	Sat, 26 Dec 2026 22:09:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdnuIaq/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92CD31F000DA;
-	Sat, 26 Dec 2026 22:09:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WtGn58wd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1E31F000E4;
+	Sat, 26 Dec 2026 22:09:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798322983;
-	bh=tzL2k1rxN5wrZEKnBqnSnqoagabGs2/Pjy1dSoPF7wk=;
+	s=k20260515; t=1798322987;
+	bh=u04QWwWHBTUNLYDWmX7eN9hxp8WKSYfEqCrseGvlzik=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=kdnuIaq/gpdUcPBTZSWNEnDjehS12Ss9EJAYn68N0l/8zNMCC0VSUS3ocUxVKvF8d
-	 o88gxyztrthYXvvA3qPyfJH7c5WAiYSOxRvPram3ZF+UC8sclkZ4o6tCOGaHnDx+P3
-	 ilmL9a9zu+Ltd/FzBESXldkzAPBnXIPcMEWenkTclVQhNcKv3SPc/H3bUPjwD0TRur
-	 9nzuuSetbSy9hkXD+KElrb+XWEdCxFRl/emOiWl0np91SzCCeR0yf1gbogWzWAw2NP
-	 ribkA9MpKmrxtfJ2F88TFpBu1Dt5wcCjt5yoXzQ2j7s6kiZbMN3gseXJLLB1TF47C2
-	 bMURPt4ZH3gFw==
+	b=WtGn58wdYtv+S526v/fNqsQHIRVmXLuimQNicte18B88jT9FQPQ9TRhd4GFuIOAk4
+	 NwEsrTnghtNLIt0fddaqACpYMQaf6z+ZJZvpb/1AqvbmJlq53lbofU13uHMKCzIFs8
+	 ZN/3A8MOoOluHPp9kZFnwi4yj4w/CuYoW9DblAn0s8BGzibwTj2iUgm6+t/+BjZvd+
+	 gFLsTAgGn+eS84773ZnOZUBU096Us3jQ/tKXatSUjhKJCphC+xieclqdU+lwickzOL
+	 NmLsIv+P3aKYp6YV+6T9136xg5RW1enysJoTegU4T/UM7A8LC8ow9hpNAZTlc16OB1
+	 lAULEtZkI5AEQ==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id DD7493EE080D;
-	Sat, 26 Dec 2026 22:09:41 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id E803A3EE0848;
+	Sat, 26 Dec 2026 22:09:45 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: srini@kernel.org, Yong Zhang <zy349931@163.com>
-Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261213140729.11981-1-zy349931@163.com>
-References: <20261213140729.11981-1-zy349931@163.com>
-Subject: Re: [PATCH] ASoC: codecs: wcd938x: quiet impedance ramp errors
-Message-Id: <179812847501.962067.11948638127197482929.b4-ty@b4>
-Date: Thu, 24 Dec 2026 16:07:55 +0000
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org, 
+ devicetree@vger.kernel.org
+In-Reply-To: <20261224-seca-sndcard-v1-0-5591d3c2f757@oss.qualcomm.com>
+References: <20261224-seca-sndcard-v1-0-5591d3c2f757@oss.qualcomm.com>
+Subject: Re: [PATCH 0/2] ASoC: qcom: Add Seca sound card support
+Message-Id: <179811715190.962067.7436944065280956998.b4-ty@b4>
+Date: Thu, 24 Dec 2026 12:59:11 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,17 +69,26 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1116; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Js9R0iX1T6HauBLQRz6UxyNeRmdPOyj32sK+BfMskiY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrFXnH2bVPfqJeWqJCLNlVfea6WKBsTnzpxSoFvd8v
- iekclOvo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABNZv4zhr+CGw5XlDtpPBTTt
- OvqzvFWd842bo67IGR8yaL9lOy9NjeF/5dr+dCfFdae43DuyTskUu05Pet81u5jJzV2O3dz51TN
- +AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1553; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=6Zm2CFAAA6XENC99JY9yQLNvkm7zHw0YwnG9ur8dlvU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrDVtNy7ldZk/d4+zzvJA3SNee9LzWhpntTx2dpGTd
+ /q8btOHjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExESpnhv2fEo3Bh0U08pte/
+ KneyvDRSiIg6L/K6dt1B3dnr/kxXYGFkaJcVWfdg666cWTt5ujgnP3y3SOzT39DLh6XWqqz6JPj
+ HlBMA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 13 Dec 2026 22:07:29 +0800, Yong Zhang wrote:
-> ASoC: codecs: wcd938x: quiet impedance ramp errors
+On Thu, 24 Dec 2026 12:32:04 +0530, Ravi Hothi wrote:
+> ASoC: qcom: Add Seca sound card support
+> 
+> Seca is a derivative of the Nord board and carries the same audio
+> configuration, so the sound card support closely follows Nord.
+> 
+> This series only adds the device tree binding and the machine driver
+> support. The device tree enablement will be sent separately, once the
+> binding has been reviewed.
+> 
+> [...]
 
 Applied to
 
@@ -84,8 +96,10 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: codecs: wcd938x: quiet impedance ramp errors
-      https://git.kernel.org/broonie/sound/c/f0c110f765ce
+[1/2] ASoC: dt-bindings: qcom,sm8250: Add Seca sound card
+      https://git.kernel.org/broonie/sound/c/26af74491dd0
+[2/2] ASoC: qcom: sc8280xp: Add Seca sound card support
+      https://git.kernel.org/broonie/sound/c/41c3f1ca951c
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
