@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082535;
-	b=1XMYA6E4Pj7FzHQbQAWeKQYD8aib5vQoMDz0HxyAttGE7cpWDQc4S6qjaLPkiSG13qKX
-	 1dE1ElBctHopUvIVe05f8KNj7Q55AV24pbF1D013M1gAu0vx+BAIvJf73a3/0I+mqOc68
-	 VZQHP1zeVqSJrdNO9yzujJqHTc8CKyels8iJWW9x83RIkMnn/iMoIkcf3TksqEAvHk9z1
-	 iXGzIm/TdVYGyWkXocGcVCz9gO0Hic5ERdbDephzeNKpxIj9Qgw6ZypjI2h6sjoZ6+LU1
-	 2PbZ6J1FB/mIO07Hxr2jGaexHqS148W5iJ5K2BJP5frbU10pBTbozYS08IvzRoTentQ==
+	t=1798082545;
+	b=LP7217JhNv6CrngrTv6LRutVCCfoOWffnaGVEvdjWy646oHIZekwD3IGQ4O96RPecOIA
+	 MsDk738nPEFpXlH4r9euVRFBLA0CTYaedRFqu/xXeOM6Mmoev1kuGpZyjlagbnvzWvuNH
+	 TNx6Hg3s/PWIBCkUsjf0Bn02eFJx5mmzFhdulPgrQeJfuCZRNG4Tx8KM8YliMn7zIH7bg
+	 /Sgfunphp87KNCWNtxPZz5xh0CnLCVImnVStDy624SbjuEuzur1P+zBIa8F+u9NLjDLcu
+	 9PoNfWW/JdKxePot8tsQ4RnUSiYSHVkhACgPgeImL2DLALspmI7wevWRAAmf3UAeFMw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798082545;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ME8drLkn5PbEPaO5eezI7X1jvD1cPgHy1h742Jh/0uA=;
-	b=VuWNYAImhR2tW4f8JUWb695j+xMk/en/bA52QgU7ol1cK7BBjjAs/pCx4zM8n7dXfc1O
-	 yyL4Es+Y+YyshynzONaKnHLuDtj82wHpka25jLpx2g1fbIx5X5nE1qldun0UICkwA/mzG
-	 beOKKO7VUHGClCmhGjVfo6OMi9jEp++pdSAP6gzggWYcXLft10NU+FomtNhLv5iIdgyQB
-	 UzGcbcO3grDDSYG9GVIjtDSj4p391ybTzzKjoLUns4CN8bQ6sX1aTF9wlLtK78qcSjYOd
-	 RAts10aDfU5PiM73nEO7kEEocaDE43fRLutGaay50pd/Te0n4yL8bdaZ45F5SOhPvhA==
+	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
+	b=QuNA5B044gmmcP+lP1xYCWvjpkkbDGj9eZH/1ejGk3p0SMgmj+x88VHrRshisIv1V9MG
+	 6XahfGEbf/BM2n/b9Uzsug2826mjPdT/vpAtNSH6H4FacIM9c+xiOb6C5h0u/GSliIJcn
+	 4UqFXTOwN5S0fo0M5bdgbVW/PPSlbK/0biG9tiRZSbMMoYkDdJBrkbtcifTb15TszJRWU
+	 pgx8tXG0IcCWYtD7biQxlsr+Mr2WEutFxIY8OeQ3qqTuddvzvHsJZ7IkplxuK9ptKkTJ+
+	 H8qA4TxbPZ4AWuqSANOydmjlm1Cx0tJkaZwUrLCnSlXaZRxoPMicAcfFMl4QTxAHKtg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnGSstNu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJVDYS6x;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A19DB606A31A;
-	Thu, 24 Dec 2026 03:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F76606A680;
+	Thu, 24 Dec 2026 03:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnGSstNu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJVDYS6x
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082535;
-	b=jYRl7AcNbvGsGQNWd5AuFCOFAxi4ZsemawtVFQjtRTLGjTdIbQHd2wmB69TKEiswv8qj
-	 mAa+eCFK5prr4QQ72zrxluVrqw/1OlSSufnt5Yb50FZ3UXJsrU+xGecTVhVaalJdbYrgp
-	 oksmNImj6joevh0p+pYqPeWLCbtFGB2KfTuDtLfJj7hzjxj4EdKC6xs/36aj2Wy+AGsdZ
-	 /nFgz8dCu1E+KCRQi3JsaZ1UDSsBGHoroRrCIn9Uk1jRwzyyJNR6cOJ03LGM/yd4XHq0y
-	 ZB5FqS2aZey3tNRHnYCAuMFHYQQyK051YVaMi5erTO5yBzPvMoq16/FmaoVbGeoB8qw==
+	t=1798082545;
+	b=KKD3pXwjq8YntiXyx5BYlyPdKCJdx3Kpq9+iKSSTOJAzY/Y6LnEcDiK2AjsS0TCfQSjb
+	 Xjzad+kJXQns4b0Fosnf2HFq045P+KEMr5DAQdn7gQ3fAbDKAPEtR3ScrP+GU5K2yag6/
+	 SG8umBdQ+DJNrc0Xevxc3HrIV215Ba5nd7fo0IE7pbBLWKcIOjILwEYfVi23EPAHL4YZS
+	 zk9ZU+SdAChppSUSL6W7WyqO1iSDM1EaIO9Nc46aa2KvWyySYlGGI/PAlZ1VESqddqmxi
+	 skPaWpJCb2At6s++feJko3sYKY547uz6O9IOHpCSOK+9SS70hgI+Qu7UVBwwWvVBRiQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082535;
+	c=relaxed/relaxed; t=1798082545;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ME8drLkn5PbEPaO5eezI7X1jvD1cPgHy1h742Jh/0uA=;
-	b=ERG/AyCJfLX44chR0S1Xz0LAjF2wEI3WsL4+JwqoKs4Zw6GrxnqiEJMRwVm6cfOgxs6v
-	 e3vXlNdnbdRUVA952Adc4Ajutc8utmbNn+wuzIusioDPwm/w2EhFoHouBTwFIkm721jes
-	 KGXbjE7eC5pGromYF5H7u8cOC2HsErkk0faH1bgqKaeaGFqlC8NB2a+XnPVyWAo6J2kch
-	 pjMEBI3LDeo+k8fG/F+IrauohBf1OE2b0ardGuipJ64T/UZMm9OGQnO/ofYssgms3KX6k
-	 sMuERWJSIa2wj5VxaIq5EoLV+z3LmvsGp19DpT/iAD+FdfS80fGT4+gtjgN6Pj26l2w==
+	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
+	b=DFVtBspYMciLeRJ+gcqbNalbZP/WS5tMyXJG2a38VCQB4DdyFGiSmR/VP5u/HkHht5wh
+	 mxJ7HKrDEyZt9tbVRqt2p+nXAptrJXgUjCVYJJjWLjCgHIYS1OIazswubACB1AI+46M5i
+	 7uXw/EwwyHp4rbk2BNzMJjm0bWzVGp7HHgg2KHYoql6vJDWqQLoQXuq81CwSFjpiwpMhe
+	 ES5Z0A6n/F6o286B+f60sST7nv4AJn1NQwIA/H5gFlKd1nLd2umEQKZvoKZ11py4cf1Bj
+	 FUVPFFYU5WaSjNwHY2k5G/QXWQmVmU1K9NcUcnBAcTjuAlNglqa2CAhTBcQCdSFkcHg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 877E61F000DB;
-	Thu, 24 Dec 2026 03:22:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B8B931F000DB;
+	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082535;
-	bh=ME8drLkn5PbEPaO5eezI7X1jvD1cPgHy1h742Jh/0uA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YnGSstNu1GNvnythnATqHDaZTOf1LssQZvxd/L3MteUsqMo4fSARoy4eNrgq6YLzT
-	 CXxyKyaVxMSu0kuPNTkJyiNhmaekzPbckNO4cwZHLwF7oalZgssTxJa7QLXWosqArK
-	 AQ/MfypFXm5vaxpE7SZ2nlcdgfCTMVlbT35J18RpSXZNjyZvg+PlF+QWK92W89EDuZ
-	 NY74cziCGE8NtU20fLV1GB62KvJ0x21+yzray2SWWeihZS0yu845BQ4bSvD67sov7i
-	 oIw/YwdFELpk5diNA25qT87RIJUyksVteODMW3DjR1t9MJFGlBXfD8Me3Xi5hPxW/W
-	 VSDKyJqlN427Q==
+	s=k20260515; t=1798082545;
+	bh=oX1J2dWpyFsX9rMFjNdLOei5ureRTigeaQI48qeW+kI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=KJVDYS6xXClkXBUcpDF1U4LZbmXWaFEWCwfKHWljAyUcbjsMBSFonyHYagvfHjbrX
+	 +2EFpVEzjKmfBhNQeZVjgv4jq4keP/jVRlIgwmocxH1wPb4MtEBazv5G9pZBBIUBVf
+	 mR5mXSIPZeRHV6LLOqk+jab/8guYPImyVHbXO13fLC//vpxWyFKCk3m+CETAsGTkBx
+	 2vW6cQr57bkvElDMrqKff21ZOZ9vgnMt9Kp5Iwz1luhvuW0R+PbYCvFHY5kFV7p/1O
+	 VcjICLRow573bdKksNn+9NRJq5kchyZfW+rzEBIeClIMvA1y7Nmc3rqhE6kPVKejon
+	 y/PY/6d/VfBig==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 18373572D8;
-	Thu, 24 Dec 2026 03:22:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4AA22572F4;
+	Thu, 24 Dec 2026 03:22:24 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:22:14 +0000
-Subject: [PATCH v2] power: supply: qcom_smbx: Make the float voltage
- adjustable
+Date: Thu, 24 Dec 2026 03:22:24 +0000
+Subject: [PATCH v2 2/3] Input: synaptics-rmi4 - keep supplies on in suspend
+ if wakeup is enabled
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,24 +84,27 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-smbx-ccv-v2-1-a0b0dff50bd2@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22PwQ6CMAyGX4XsbNU16MCT72E4sFKkJg6z4YIhv
- LsbXj1+zf9/bRcV2AsHdSkW5TlKkNElwF2haGjdnUG6xAqPeNYaEWwJ4WlnIIrQG2O6vqw6W9c
- qNV6ee5k32635cXjbB9OUFTlh28BgfetoyKOMB8fzBJsfUefQIGEa/We7Keos+78+atBwZKISt
- bGniq7s0jt7GVWzrusXwuY8XNwAAAA=
-X-Change-ID: 20261122-b4-smbx-ccv-f777df48db99
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Casey Connolly <casey.connolly@linaro.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Robin Snyders <robin@snyders.xyz>, Raj Aryan <raj.aryan@oss.qualcomm.com>, 
- linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+Message-Id: <20261224-b4-rmi4-wakeup-v2-2-a8e05f66d2ff@enser.io>
+References: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+In-Reply-To: <20261224-b4-rmi4-wakeup-v2-0-a8e05f66d2ff@enser.io>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Matthias Schiffer <matthias.schiffer@ew.tq-group.com>, 
+ Vincent Huang <vincent.huang@tw.synaptics.com>, 
+ Abel Vesa <abelvesa@kernel.org>, Casey Connolly <casey.connolly@linaro.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Roman Vivchar <rva333@protonmail.com>, linux-input@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082533; l=7347;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082543; l=2595;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=prk2CFYsF54sCdLHhwlhDZ+097oeSWv1lG8tbJJi0cU=;
- b=x6ogMPZpxkpvP/ba7f7HrgvR/cgqrDHRbFHkxIE7UDIQ2SoxH9o8GiO47T0xMzD/8mEww6ZLz
- 5Bml2hr3mV2BD15eHZIm+RnyYHTQW8cGvCIQlhzw2aLqS5suicdD1BX
+ bh=C91/m+vYOhdtXw6LqOAO2w5SGlQULfjQ00Gzo0vASnY=;
+ b=nJSkGGP7v86uXYwmo+Y3WqQ8uvYNbq1hUSpzSjY6xNPFi1QtynpH1C5Kg82sRsKoeWACDGPK5
+ xB1Nka79CRnBTzg3krOzKEiFKMYfIYmR01Md7lQO3PKLeO9Cr5kaMsN
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
@@ -111,184 +114,75 @@ Content-Transfer-Encoding: 7bit
 
 From: Erik Peterson <emcp@enser.io>
 
-The driver programs the float voltage once at probe, from the battery's
-constant-charge-voltage-max-microvolt or voltage-max-design-microvolt,
-and userspace cannot change it afterwards. Charging to a lower voltage
-is the usual way to slow the ageing of a battery that stays plugged in,
-and other chargers allow it through a writable constant_charge_voltage,
-for example bq25890 and bq256xx.
+rmi_i2c_suspend() arms the attention interrupt for wakeup through
+rmi_driver_suspend(..., true), and F01 selects its wakeup sleep mode,
+but the function then disables the vdd and vio supplies. An unpowered
+controller cannot report a touch, so the wakeup it has just armed can
+never come from the user.
 
-Expose the float voltage as a writable CONSTANT_CHARGE_VOLTAGE, and the
-value programmed at probe as CONSTANT_CHARGE_VOLTAGE_MAX. Writes are
-clamped between the lowest setting (3487500 uV) and that maximum and
-rounded down to a 7.5 mV step, so userspace can charge to less than the
-battery data allows but never to more, as bq25890 does. The encoding is
-the one commit 2a26d260e72a ("power: supply: qcom_smbx: fix float voltage
-selector") corrected. Without battery data the maximum is the setting
-the boot firmware left, which probe keeps since commit a2d7dc538da2
-("power: supply: qcom_smbx: validate battery float voltage"). It is read
-before the power supply is registered, so a write that arrives as soon
-as the supply appears is clamped too.
+On a OnePlus 6T (S3706B, falling-edge attention GPIO, vio from a
+GPIO-controlled fixed regulator) with the touchscreen marked as a
+wakeup source, cutting the supplies also raised one attention
+interrupt, and every s2idle ended after 3 to 4 seconds with nobody
+touching the phone.
 
-A float voltage below the battery's present voltage stops charging, as
-intended, but the charger also raises BAT_OV, and that bit can stay set
-after the float voltage is raised again. The driver derives status and
-health from it, so they keep reading "Not charging" and "Over voltage".
-This patch does not change that.
+Keep the supplies on in system suspend when the device may wake the
+system, as edt-ft5x06 does, and skip the matching re-enable and startup
+delay on resume. A device that may not wake is powered down as before.
+The cost is the controller's sleep current while suspended, which was
+not measured.
 
+Loic Poulain posted the same suspend and resume change in 2021 [1],
+together with an unconditional device_init_wakeup(); it was not
+applied. Here wakeup capability still comes from the "wakeup-source"
+property.
+
+[1] https://lore.kernel.org/all/1637085699-1914-1-git-send-email-loic.poulain@linaro.org/
+
+Fixes: 946c8432aab0 ("Input: synaptics-rmi4 - support regulator supplies")
 Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
-Tested on a OnePlus 6T (PMI8998) on v7.4-rc3. constant_charge_voltage_max
-reads 4395000, and writes read back as follows, with the register checked
-through regmap debugfs:
+ drivers/input/rmi4/rmi_i2c.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-  4100000 -> 4095000 (selector 0x51)
-  4500000 -> 4395000 (selector 0x79, the maximum)
-  3000000 -> 3487500 (selector 0x00, the lowest setting)
-
-After the float voltage was raised again the battery charged within
-seconds, but BAT_OV was still set ten minutes later and cleared at the
-next boot. Commit 2548e4fa576a ("power: supply: qcom_smbx: notify battery
-overvoltage recovery") reports the fall of that bit; here it did not fall.
-
-PM660 was not tested.
-
-Robin Snyders' SMB5 series and Raj Aryan's PM4125 series, both pending,
-touch the same driver. Neither makes the float voltage writable; whichever
-goes second needs a small rebase.
----
-Changes in v2:
-- Read the maximum before registering the power supply; a write that arrived in between
-  was clamped to 0 and programmed 3.84 V
-- Set the maximum from the programmed selector instead of reading it back
-- Test results below the --- line, not in the commit message
-- Changelog names the merged commits this builds on (Robin Snyders' selector fix,
-  float-voltage validation and BAT_OV recovery notify)
-- Sent under my real name; v1 went out as EMCP333
-- Link to v1: https://lore.kernel.org/r/20261122-b4-smbx-ccv-v1-1-0ecc4217b58c@enser.io
----
- drivers/power/supply/qcom_smbx.c | 45 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
-
-diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom_smbx.c
-index a4f5ffd3cd6e..cf661d3be909 100644
---- a/drivers/power/supply/qcom_smbx.c
-+++ b/drivers/power/supply/qcom_smbx.c
-@@ -369,6 +369,7 @@ struct smb_init_register {
-  * @base:		Base address for smb registers
-  * @regmap:		Register map
-  * @batt_info:		Battery data from DT
-+ * @float_voltage_max_uv: Highest float voltage userspace may set, in uV
-  * @initial_charge_enable: Charging enable state before hardware setup
-  * @status_change_work: Worker to handle plug/unplug events
-  * @cable_irq:		USB plugin IRQ
-@@ -383,6 +384,7 @@ struct smb_chip {
- 	unsigned int base;
- 	struct regmap *regmap;
- 	struct power_supply_battery_info *batt_info;
-+	int float_voltage_max_uv;
- 	u8 initial_charge_enable;
+diff --git a/drivers/input/rmi4/rmi_i2c.c b/drivers/input/rmi4/rmi_i2c.c
+index b0b36ddb2760..b522f2fd73d9 100644
+--- a/drivers/input/rmi4/rmi_i2c.c
++++ b/drivers/input/rmi4/rmi_i2c.c
+@@ -296,8 +296,9 @@ static int rmi_i2c_suspend(struct device *dev)
+ 	if (ret)
+ 		dev_warn(dev, "Failed to resume device: %d\n", ret);
  
- 	struct delayed_work status_change_work;
-@@ -405,6 +407,8 @@ static enum power_supply_property smb_properties[] = {
- 	POWER_SUPPLY_PROP_HEALTH,
- 	POWER_SUPPLY_PROP_ONLINE,
- 	POWER_SUPPLY_PROP_USB_TYPE,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE,
-+	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
- };
+-	regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
+-			       rmi_i2c->supplies);
++	if (!device_may_wakeup(dev))
++		regulator_bulk_disable(ARRAY_SIZE(rmi_i2c->supplies),
++				       rmi_i2c->supplies);
  
- static int smb_get_prop_usb_online(struct smb_chip *chip, int *val)
-@@ -639,6 +643,32 @@ static int smb_get_prop_health(struct smb_chip *chip, int *val)
- 	return 0;
+ 	return ret;
  }
+@@ -308,12 +309,14 @@ static int rmi_i2c_resume(struct device *dev)
+ 	struct rmi_i2c_xport *rmi_i2c = i2c_get_clientdata(client);
+ 	int ret;
  
-+static int smb_get_float_voltage(struct smb_chip *chip, int *val)
-+{
-+	unsigned int sel;
-+	int rc;
-+
-+	rc = regmap_read(chip->regmap, chip->base + FLOAT_VOLTAGE_CFG, &sel);
-+	if (rc < 0)
-+		return rc;
-+
-+	*val = SMB2_FLOAT_VOLTAGE_MIN_UV +
-+	       (sel & FLOAT_VOLTAGE_SETTING_MASK) * SMB2_FLOAT_VOLTAGE_STEP_UV;
-+
-+	return 0;
-+}
-+
-+static int smb_set_float_voltage(struct smb_chip *chip, int val)
-+{
-+	unsigned int sel;
-+
-+	val = clamp(val, SMB2_FLOAT_VOLTAGE_MIN_UV, chip->float_voltage_max_uv);
-+	sel = (val - SMB2_FLOAT_VOLTAGE_MIN_UV) / SMB2_FLOAT_VOLTAGE_STEP_UV;
-+
-+	return regmap_update_bits(chip->regmap, chip->base + FLOAT_VOLTAGE_CFG,
-+				  FLOAT_VOLTAGE_SETTING_MASK, sel);
-+}
-+
- static int smb_get_property(struct power_supply *psy,
- 			     enum power_supply_property psp,
- 			     union power_supply_propval *val)
-@@ -668,6 +698,11 @@ static int smb_get_property(struct power_supply *psy,
- 		return smb_get_prop_health(chip, &val->intval);
- 	case POWER_SUPPLY_PROP_USB_TYPE:
- 		return smb_apsd_get_charger_type(chip, &val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
-+		return smb_get_float_voltage(chip, &val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
-+		val->intval = chip->float_voltage_max_uv;
-+		return 0;
- 	default:
- 		dev_err(chip->dev, "invalid property: %d\n", psp);
- 		return -EINVAL;
-@@ -686,6 +721,8 @@ static int smb_set_property(struct power_supply *psy,
- 					  USBIN_SUSPEND_BIT, !val->intval);
- 	case POWER_SUPPLY_PROP_CURRENT_MAX:
- 		return smb_set_current_limit(chip, val->intval);
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
-+		return smb_set_float_voltage(chip, val->intval);
- 	default:
- 		dev_err(chip->dev, "No setter for property: %d\n", psp);
- 		return -EINVAL;
-@@ -698,6 +735,7 @@ static int smb_property_is_writable(struct power_supply *psy,
- 	switch (psp) {
- 	case POWER_SUPPLY_PROP_STATUS:
- 	case POWER_SUPPLY_PROP_CURRENT_MAX:
-+	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
- 		return 1;
- 	default:
- 		return 0;
-@@ -1011,6 +1049,10 @@ static int smb_probe(struct platform_device *pdev)
- 	if (!desc->name)
- 		return -ENOMEM;
+-	ret = regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
+-				    rmi_i2c->supplies);
+-	if (ret)
+-		return ret;
++	if (!device_may_wakeup(dev)) {
++		ret = regulator_bulk_enable(ARRAY_SIZE(rmi_i2c->supplies),
++					    rmi_i2c->supplies);
++		if (ret)
++			return ret;
  
-+	rc = smb_get_float_voltage(chip, &chip->float_voltage_max_uv);
-+	if (rc < 0)
-+		return dev_err_probe(chip->dev, rc, "Couldn't read vbat max\n");
-+
- 	chip->chg_psy =
- 		devm_power_supply_register(chip->dev, desc, &supply_config);
- 	if (IS_ERR(chip->chg_psy))
-@@ -1056,6 +1098,9 @@ static int smb_probe(struct platform_device *pdev)
- 	if (rc < 0)
- 		return dev_err_probe(chip->dev, rc, "Couldn't set vbat max\n");
+-	msleep(rmi_i2c->startup_delay);
++		msleep(rmi_i2c->startup_delay);
++	}
  
-+	chip->float_voltage_max_uv = SMB2_FLOAT_VOLTAGE_MIN_UV +
-+				     float_voltage_sel * SMB2_FLOAT_VOLTAGE_STEP_UV;
-+
- skip_float_voltage:
- 	rc = smb_init_irq(chip, &irq, "bat-ov", smb_handle_batt_overvoltage);
- 	if (rc < 0)
+ 	ret = rmi_driver_resume(rmi_i2c->xport.rmi_dev, true);
+ 	if (ret)
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261122-b4-smbx-ccv-f777df48db99
-
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
+-- 
+2.56.1
 
 
