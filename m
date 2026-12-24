@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798092189;
-	b=uqH54B2qy8S/VM0BSzkM445qEqV+7u26kApqT9y0IVbzjzd2K3HVMoOxP0VaAbF3uhZz
-	 NUZvGPxPz7Xth9U63OchPtvfmUDAoQYstar3qK9W/V7MfpF3DEX7WzRUY/0b6DTJDoTm0
-	 Yxw+WaLIjggz1r2kMtbey7Ot+RtbveAHoVqAO7vX+FO8jvp2DuTgf73865d8Tq7FzMld/
-	 FZGsIgOhZY2h7mqTEwRvIisxJQLi4J0Oc/qJYklJ+adKUIZuwLk8TLlt/WGgqp0TRvJgO
-	 kFlQlOPNTxG/s+lIM3e2SqkRqQYY0DmsnOuAfF5kQ0cGuAjJZ0z2exfwRMGUs66kegQ==
+	t=1798092379;
+	b=FEJyVvUysfuulPpJB73dVKoGmvfHJ2YYoWvIIu+f4GRogA1kxyBJOjZtP+t3CuAZZ+rD
+	 TP6jfTrhJX5860+W/3FkzBIztYX+F8cA0YN5jLr7AzZfLvVc7TMz2WkrEefWn1oA8KBcW
+	 JXC8U3y/QLHIw2frxiGgzbFl2Fyx7KYE3QWxbc/I4h4JXTyMzew2YmM2ArmIDOmK8zUa/
+	 iRsTebtKJKp2ru4Gr8eRb3/w8EX7Ooa8dJJbIA24TLpQGj+/tTsh9Ox9yc/9ox065jSot
+	 hQVEDbtFVO9Vp0PVR/osVQSYJhWM30VzmX1LXkxghDkvhoAz5pL9A0D7tvPUwGtbbrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092189;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Kw4FMjAwv+XfM/KJ7+s7sJzjTS4CL9UAdWjaIdX+Ih4=;
-	b=EfHk0H8yWXAneMCjczLkPybfKq8BCrVIydCNfMNBTrYK3ekw5boEy3sUlvHLi1uIP2og
-	 gc03DEQLzitNayk4bQ8tGpuU4NYQwvCVShrrYF6A0v6SpBRjEOvS/FMFMwRAjIkQJy4kD
-	 OKzlcI8CdGyK1axwMOcnhMSnV48cB0H+ZFE7+uZ0hf2Bd2jmc/0aD18I7huTY8LztOJMg
-	 iQmkTuETR69ydn7nnDVjyvRv9rd8dSB+i4+YsDcv5oDQp9lJPZWu0VIvaPp8MVHp4F00K
-	 m1Pis4SaFxZZg9EMbYrPgPJzUjNzMuLjGiagSuVibm1RVt7LD/qL6vy3zbZqk7evP1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092379;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3++D7V5UiyfsNLxYuA8l4HDB5MJJQMQKvMmQnItFyUo=;
+	b=dAgI97vaCp1Lb/Mia2I5yxdbXDk6zOVX/UonUbX6+gjqoR4rfvPywa3tHWksTUrrg0DG
+	 rdhWy8TpVScwRJT+QwVGX+6l8Q14IIiO23+HbiOUx4Oq740FD6z2MDEDyc5LPMJiIy7KU
+	 B20MmG1HODjccSVn+DalcL8DpDBo7QLzBAl+XynA0AKLIpK7Z94heD3ebWk090tG085hN
+	 NmevES1gtDTnq6E2HTD1Iz8Nsgqr4WOblSipQqPVXUIW1QkAQgbQrYuDH+kpn3cYUwlJZ
+	 KUi23uzArHE/1+ZsybMDkKmLBoByEeILhpBtAL7FT5fHe+xuTfadxdYoUlobDnI4c9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	arc=none smtp.remote-ip=109.224.244.22
-Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqamQOq+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBD1606A31F;
-	Thu, 24 Dec 2026 06:03:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DBD1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798092180; x=1798351380;
-	bh=Kw4FMjAwv+XfM/KJ7+s7sJzjTS4CL9UAdWjaIdX+Ih4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Y41VQkNK6uAM5I4vKrPq1m3CvsT899jXLYIiDjKGfNIU8Vmm9U0ugtdhvBedU4xo/
-	 sGNdfoFpwnhSsvtP0uD0jF+dHgin79/Zp87faOeloQ3TJKpc1qJwFwAysC5wdSPSec
-	 GVDc+EuHeJEmeYNnSY0FWsTBSktehwGPivFEGYb92zhtUkv64Np6KMWh9sbnyCpsN+
-	 aK8O5XE08LOrdkSyRLklS0tHj+UP8f1FDL1NkridoW2NpKtLAIkv8F9s4Zu1TCfd4r
-	 oGVuYmb7Ep+3xDjWhAZZZyPgGjiOiAaQPPCcgwOLVsC3APwbhDNSj/Z+Z7xLalZPGP
-	 iu/BtXUJoZk0Q==
-Date: Thu, 24 Dec 2026 06:02:56 +0000
-To: Sasha Levin <sashal@kernel.org>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
-Message-ID: <fUgtS-tcQoRrb5UvMYdP9ohb8Ff7Z9hEDrVubSBXu3eQPyaQrX6SCBsuw8I78f5ppXyBJ13XbjPBPtXk0Z0r8pT05hLBs_ihghpdAGqGNG8=@a7snv.com>
-In-Reply-To: <2026-12-23-1-daily-reply-0005@kernel.org>
-References: <20261215115054.4052254-1-arsenova@a7snv.com> <2026-12-23-1-daily-reply-0005@kernel.org>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 53dae9698662388e06e69ac83ab770dfe85dcf10
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5C0606A31A;
+	Thu, 24 Dec 2026 06:06:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OqamQOq+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE6211F000D9;
+	Thu, 24 Dec 2026 06:06:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798092379;
+	bh=3++D7V5UiyfsNLxYuA8l4HDB5MJJQMQKvMmQnItFyUo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OqamQOq+ZNIjH3YgvDOJ6xj8i8WxCPil6pP3VB60m97/D0Vubaj+rjj1i+Bx/p5h1
+	 bjwXTpx38ZIib5/B+qaORRFK5XeWcUByBdk+QoIfNVA0raU9KoYOmeFd/yQFZGrmtr
+	 qzGnIHRyxsmEtkRCpzw0gpkJZu7K5GaD9+MMvT4WDurxYpFGnKrLgbtRETa/oC9qq3
+	 5+f0CabFKisDuIscKsMxoQ4VHJHxcIUYRUargDaJFOm1Vt58t8YrE1lu1oykePT94S
+	 hyLh+KHv2e2EXsD02R8Qr24jiaOAI/TIXTSJlhDZbJ0B7ANSFvXMIiaN1ivhS4pc7Z
+	 QtUFZou+l+KDg==
+Message-ID: <sashiko-outbox-286910@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: bluetooth: add qcom,qca6595-bt
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Junlin Zhang" <junlin.zhang@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-qca6595-bt-support-v1-1-a03ed9e00cf6@oss.qualcomm.com>
+References: <20261224-qca6595-bt-support-v1-0-a03ed9e00cf6@oss.qualcomm.com>
+ <20261224-qca6595-bt-support-v1-1-a03ed9e00cf6@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,17 +60,77 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 24 Dec 2026 06:06:18 +0000
 
-On Thursday, 12/24/26 at 11:41 Sasha Levin <sashal@kernel.org> wrote:
-> On 6.12, 6.6 and 6.1 it still conflicts, since they lack those
-> prerequisites. Could you send the backports you tested for them: all four
-> for 6.12, and the adapted follow-up plus the hci_qca patch for 6.6 and
-> 6.1?
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: bluetooth: wrong firmware-name order and qca/
+  prefix in example
+- [Low] dt-bindings: bluetooth: qca6595 binding description references
+  Linux driver
+--
 
-Don't worry about it, I'll send the backports for those. Maybe tomorrow.
+commit 196cdea8ed4114d511c2265856b2042401380183
+Author: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
 
-Thanks,
-Yun
+dt-bindings: bluetooth: add qcom,qca6595-bt
 
+This commit adds a Device Tree binding schema for the Qualcomm QCA6595
+UART-based Bluetooth controller in M.2 Key-E form factor.
+
+> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595=
+-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.=
+yaml
+> new file mode 100644
+> index 0000000000000..a2db04ca91eaf
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
+> @@ -0,0 +1,44 @@
+
+[ ... ]
+
+> +description:
+> +  Qualcomm QCA6595 (Genoa) is a UART-based Bluetooth controller in M.2
+> +  Key-E form factor. When the PCIe device (0x17CB:0x1102) is enumerated,
+> +  the pwrseq-pcie-m2 driver automatically creates a serdev child node wi=
+th
+> +  compatible "qcom,qca6595-bt". Power sequencing is managed by the M.2
+> +  connector; no regulator supplies or enable GPIOs are needed in the
+> +  Device Tree.
+
+[Severity: Low]
+Should this description avoid referring to the Linux pwrseq-pcie-m2 driver
+and serdev subsystem?
+
+Documentation/devicetree/bindings/writing-bindings.rst states that bindings
+must describe the hardware rather than Linux or device driver behavior.
+Also, pwrseq_m2_pci_ids in drivers/power/sequencing/pwrseq-pcie-m2.c does
+not map 0x17CB:0x1102 to qcom,qca6595-bt, so this claim is inaccurate.
+
+[ ... ]
+
+> +examples:
+> +  - |
+> +    serial {
+> +        bluetooth {
+> +            compatible =3D "qcom,qca6595-bt";
+> +            max-speed =3D <3200000>;
+> +            firmware-name =3D "qca/gnbtfw20.tlv", "qca/gnnv20.bin";
+> +        };
+> +    };
+
+[Severity: Low]
+Are the firmware-name entries reversed and carrying a redundant qca/ prefix?
+
+The referenced qcom,bluetooth-common.yaml schema puts the NVM firmware first
+and the rampatch second, matching qca_get_firmware_name() and
+qca_get_rampatch_name() in hci_qca.c.  qca_uart_setup() in btqca.c also
+unconditionally prepends "qca/" to both names.
+
+A board DTS copying this example would request qca/qca/gnnv20.bin as the
+rampatch and qca/qca/gnbtfw20.tlv as the NVM, causing firmware loading to
+fail.  Should this be firmware-name =3D "gnnv20.bin", "gnbtfw20.tlv";?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-qca6595-bt=
+-support-v1-0-a03ed9e00cf6@oss.qualcomm.com?part=3D1
