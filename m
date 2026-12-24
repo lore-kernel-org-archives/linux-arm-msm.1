@@ -1,56 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798100037;
-	b=uVzYBEaLh7jfgPhX8P0KeFU1K6jHwyYbE9I6bRvAIwGKOICF8qdHW85PvNFg0UfUzBgF
-	 KNwdWrw1O6gQDFKmaafjjzDF5WMLd7yKzRu6cd0xMKIzqAwvj79cSgDZ1AqrNcA+kIDfx
-	 zgpdyFWifrolqXaee1Pzm/ZCEPm+1ZV6otcySTkJRMLsG7nMjiBxeJVzF9UJat2Q6e2JW
-	 68lutxYyJJ48UPRN2N7qpAX7s9tsHV8bIRAmj+UsIN3MTKsDQYWbjEOhF8x77XkTYg0jh
-	 1ZRkSBl/raqa/5HSkwzMxTsJsNS3nXF5Ag7ohvYMrAHHevd7ct5U6CvMt2DBZLTDgEA==
+	t=1798100194;
+	b=LnnAFsUG/JYCiRRfsTA0ix8mdF7jUnm34fAvg5klpEJ7d7yBrKl22dhnc5hyRYRotdrC
+	 AvKGCyI5RoW69jkmC6GLuM9Jk8PfwEdtr5ECNNmj7peFwFQRqePTukNCjjJoauXVLSxcq
+	 uoDmlHdyr6QOzLCJ+zZU3OyVGOuK75AGqJBuedH2Li4ygMJuOWWUrktQVutr4PagQLEB5
+	 BjOZ0vHDT39dt2WvCvySQOYDKyy6hIoUSv32Zp6E3AcNVt6OnSTNP6ke9L70jN9ZYTQUt
+	 8v7YZZLSF41q0PjzQYrb4JX3GXnMdR9c0USZhX9LS2JXOA0njJtMpI7BNQ9tgdNP9Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798100037;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tFJk4uBrsgK42VPoDmyCQ2soO4HKP60s0WcJisz+COQ=;
-	b=g/xtKs5OZAY97yQsoJwIxU42QHUhGqjfwZVkZT3ppzfff5kkwaP7/MZL5ZFPhTzFjJbh
-	 3FtYIMauohZ5wm1MJB1XsaXZP5WhLwBpJlwn9vxY+LYZ2mGsGpWf7LS/8YZ6je5dA4o0r
-	 1Ni8YRQAIrY7QmJ/X1KlTdcRBh9L+FajBJ+bJOvQaaldrdrtUuu9ZVbDUJMXDEHKmUFCI
-	 1TQhP35nw88jwbqEkXx65S6GrK/L8P/WJCU58wQMhNDaIHxbT6GZOP25VO5EfYaLlNLmC
-	 +DtSZEuqlRO0UH0gD7MZftPx3VeS/Bznp7Fl2m5y8pwJRZEbtwS2UN8SO5ljHM7vR0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798100194;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=yldGDzeuAvtbWeGFoHnw60NN3jT05tFNcWmDhAIHNDU=;
+	b=AWuRLVvbEU9/IntI5TWPySCY/2ZUsYXsdMLZx/IHKAwctMgDav8JktAfz70e2YHWHLLp
+	 Y8mqalK6YTRyWn+k8vAlcdKcYaFOWioYoqLyDxgjJz9Ga0qeskieTuqvkUbWDTN96ekfS
+	 9MspP0y0Nweof/we6mwFuVZHRUY6jwWvzpGZ28waRw/T8kiSfLj4/xqi2key0wjwYsmqb
+	 69xDuhpTtribp3kocGwbGJsDLaOO+9zUrrGwVxDoppa7g0gNNiwuNCwcZ+9pdl+by1Umh
+	 PMaonYZ1LMGKGR7byJgYh3+34UHImQbfY+VKLbGH9cX56LVajzQJJ+6lQEHOFRj/tMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNKeTSA5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N8yp0ldQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=COD7mUhP;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DC8606A31A;
-	Thu, 24 Dec 2026 08:13:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEF4606A327
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 08:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AEF4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNKeTSA5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95D8D1F000D9;
-	Thu, 24 Dec 2026 08:13:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798100036;
-	bh=tFJk4uBrsgK42VPoDmyCQ2soO4HKP60s0WcJisz+COQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KNKeTSA5iUVCfIbU8TPT69BJZ3FYS3z7cwJbzZotH5VtlCm1Gp3IqMH6sm39/YZ2Q
-	 aSKytwwQlDCIqBLgHPCvZiDl17aT3JBZVJArnsmQR1s4XZJbz33gNFdMqBw4jYm4uw
-	 i9di9PIfrnAdOl6IWzhvM8+9lfrSaNKn8jS2Iheq5gH6zmMqPzsEJT/pIdnwoTteMA
-	 BdRqu8qKpgnM4MJXHF5NeXaY9huVrv/Fnho+cpM4B+IgqLGgz5Qfy5Dfz0FZ/qgGah
-	 6jmJvClsEpndWctfSxFoc3uZ2TiMZHNU+5vzoCH1EXkYT/qR+iWO7fHm/8h1AKWGhY
-	 Ync11yX+3gUVA==
-Message-ID: <sashiko-outbox-287053@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: qcs8550-ayntec-common: Enable macro
- keys
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aaron Kling" <webgeek1234@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261224-qcs8550-ayn-macro-keys-v1-1-675775c75940@gmail.com>
-References: <20261224-qcs8550-ayn-macro-keys-v1-1-675775c75940@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=N8yp0ldQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=COD7mUhP
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO5SNiQ518966
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 08:16:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=yldGDzeuAvtbWeGFoHnw60
+	NN3jT05tFNcWmDhAIHNDU=; b=N8yp0ldQne8I6dc1swYM0x7Y1m+0S3A+eIKila
+	LCe9VD3RWq59cYUxCIiwuOqeUPBJzeXMMZouGHpcpNNlYuw1BCuxM/VTikjW+HAo
+	6Z2PZyP4wQBLsylY1oXGOfUZL/2iV/UEqLEViwyCZQ2CLPd/zIYWlpkhZp3QjpWD
+	y8FGFxuFuFTNuBCCAnJi995UrQmLS4YrB/mtMbtjyENVBiWikfAP6Mdl2hr0dmCT
+	ZJV96rpEWs/p83cFPjg38c6UdHj1eMt2I+tPh9jEykq2Du1xKZz8+rPAMLsLaKEV
+	d9IR9rCC6s1WIDfF0q886uslgfCcei7FwYMB8qEynHlCSTgw==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamsy0x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 08:16:32 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38d06971444so2088412eec.0
+        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 00:16:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798100190; x=1798704990; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yldGDzeuAvtbWeGFoHnw60NN3jT05tFNcWmDhAIHNDU=;
+        b=COD7mUhPloSKBQNc3srOo8gKjCyaee1Zfd2J1b4KjDXH26pQ+PKFD1Z11yjwwTiUc9
+         PKScKfyAQekTWDl7BTX4NemIgyICp9KjfvNiqZClIN0Z/l8yEAtNlhLmwB3EC0RWAmoL
+         an/co4mE9aQ1+VGdCGxv66G8SwggT5W752srC0O/RU5y9ZrL84eon2kTOO5GXXw0FEW5
+         mk/nyDd99eDsTE0jIBzrrtpDZTofd3PFY4LoSFuuyMgfIYUrI0bLPPX3LlKcMX45heWr
+         xqQA5u0jfBzUO34mX7Hgl4yudUSJuA/GRUQWSXR5N9FtBwiffu82Vs8PUeMKR648ns5D
+         OXAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798100190; x=1798704990;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yldGDzeuAvtbWeGFoHnw60NN3jT05tFNcWmDhAIHNDU=;
+        b=U2PwODUof2G8p9vx9NyrkUsI6xsE9bAjwEIgZjqeTLJd2OcPpBTEJA1gPh7MoON1Tw
+         Y8qP26AWG1/Zlea69YkDhugvTPt7tt6Wbj5V9U0ZS0cDJV1gqwafbiRB4JJZCxYj8400
+         4uZEC+03AHpt1wF/CdYX+pA8csf5GJBZr6FYHLOqwiXQwAyeuruAqESLq1TBHVknJkQZ
+         MOgYu4hIb5ISr8jsy2iKYlqIkot4gnEpdaQivBdBGv+bGg2w9axCq1t+BhJqjYzvUEhg
+         wA01tYdm+6kxHVye9WQKrlI3cZoI1BIKpYg1VF+m0t/uvYWIh9RhTX55rj3eSjIzaL8p
+         Inhg==
+X-Gm-Message-State: AB4q+uHaPXjm54ot0ssesAJUSF5qAfs/vlMAVhI/vjerJydrAz7INLns
+	FaAwAplb904kneW8QosLs0RPdd95pY4Jzcd0+cd9N4T2riEndz9ufVwKBCHKZ3lEe2QlXnfgBKI
+	3m1yTWkEIUjKibb182KRFhcf1PDxfe8FYTkzkcHa/F9l9qyAFfus5jzLVDcZzvXEMfK2U
+X-Gm-Gg: AZFdTZcWO8ZuforNUGCoiYCe6o+VH+GwSj+doJGGuQZ/Vh10Awe6VOewE54XUFWBGXE
+	srNsZvDqDRBh9XtEx04MvNseI1TC4uxay/TAn/AYlt1fslgTb/LpZnYUMQByOB2N5U+Ymy1NKnI
+	cSv3SVTj87BV7KRYJDHyI5z6UaZVGMhrYlyrIw2q+gfa1uFZHACaVqZQ2pN4/gaHVSnZXbC5Kh5
+	qq2L1B6YHfzH0RsiP5vtpvQLUpnwnJwABw6048FzZzlkaglJpoxdR4ZDMcbBu/1UJ0BdQ+2vros
+	JYaX6d7s/CkSpBDkFqHZplGSRGgZzCOQWY5lyDRNTkvy9of55bP4cGP+GjPbgAyLe5WHK25byf8
+	zq5vjq2/SRgTI1JPSH+9jhcTw0VlQa/llA5w+5UOMl2wCP5960Q/66+ZTH72Mno0VF+qZY44B+J
+	8YTVMmKzRha6qdFTE=
+X-Received: by 2002:a05:7301:9c87:b0:38a:c7c7:8f5b with SMTP id 5a478bee46e88-38b27880cfbmr10247633eec.12.1798100190299;
+        Thu, 24 Dec 2026 00:16:30 -0800 (PST)
+X-Received: by 2002:a05:7301:9c87:b0:38a:c7c7:8f5b with SMTP id 5a478bee46e88-38b27880cfbmr10247593eec.12.1798100189714;
+        Thu, 24 Dec 2026 00:16:29 -0800 (PST)
+Received: from hu-junlzhan-sha.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm60862913eec.24.2026.12.24.00.16.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 00:16:29 -0800 (PST)
+From: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+Subject: [PATCH v3 0/2] Add QCA6595 Bluetooth support
+Date: Thu, 24 Dec 2026 16:16:23 +0800
+Message-Id: <20261224-qca6595-bt-support-v3-0-49834b21deec@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,64 +113,105 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 08:13:56 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIANjULGsC/4WNQQ6CMBBFr0K6tqQtFIIr72FclDJIjVjolEZDu
+ Lstbo1uJnnJn/dWguAMIDlmK3EQDBr7iFAcMqIH9bgCNV1kIpiouBAlnbWqZCNp6yku02Sdp4L
+ 3SnNeyo4pEh8nB7157tLz5cO4tDfQPpnSYjDorXvt1cDT7mcgcMqoYgV0DTCm++pkEfN5UXdtx
+ zGPh6ROEP9NIppqLTivdauqWn4xbdv2BqZesWYXAQAA
+To: Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+X-Mailer: b4 0.13.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfX1vHK8h6PwjKp
+ 7cv4VivwUQvX7aziK5J4NoiSLICHKFMvp+rzJH4wbtN/ErIFNyUndQOVIxb1/w1Vrj5cMbArbeW
+ xdzXFlYp/PvmwOZJBe5j3Bb9mHZeDmU=
+X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2cd4e0 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=Dei6p5SHAAAA:8
+ a=pGLkceISAAAA:8 a=COk6AnOGAAAA:8 a=epbeU1afslMC50563UwA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22 a=FO4_E8m0qiDe52t0p3_H:22 a=M-Yerj1wOn-OpK7r_3ei:22
+ a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-GUID: G1pw22KmojDiG1niCRdUyKfjuFQjAYcx
+X-Proofpoint-ORIG-GUID: G1pw22KmojDiG1niCRdUyKfjuFQjAYcx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDAzMiBTYWx0ZWRfXyqhReBA94AsU
+ LliN4waYiMDtMJVkmr4rKw3+eXdHdgYSdFUcXXsGbsfXwEcZcsfKic1yMjcyAT1y0pbGTqnGDv+
+ KloZRC1wwyGBUdTrCU2HN2RjYp0uM3eROBV5afkF9alCLsBNS+8XLgH0lKVIGQxw/H8xfGgS+cr
+ 3TM5I/M68AyzmPrHPmOVwDl05gZPuQ7avCBJNUqxXWJVCV9VTt58MdG+Bh15BnGI+S5mhNw23BO
+ IAcnLRtITJHBjdgeM4DIM98pVoLxHa+dLWYYjmeAC3iiM7Vuzd1t72z3FXpqhKqCGwveI235VXy
+ lxWvDSDezTUQo+kIHEm0vxLmusrJbEdQGUGn7uaV/fn9AoSpW1VkhNi5F5jlT+o8Xb1PTEpoQkG
+ I+KwoCdrtqmmV3R2iZrnH+jN0dbrHAeSOIebdOs2/hJoXSGLxVYEn4tJSuzQr3068lziMqUgf1E
+ TL9Unx26nIxLLl1eqoQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-24_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0
+ bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240032
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: qcom: macro keys use KEY_F22/KEY_F23 instead of
-  KEY_MACRO1/2
---
+Add support for the Qualcomm QCA6595 (Genoa) Bluetooth controller,
+a UART-based Bluetooth controller in M.2 Key-E form factor. When
+the PCIe device (0x17CB:0x1102) is enumerated, the pwrseq-pcie-m2
+driver automatically creates a serdev child node; no manual Device
+Tree configuration is required.
 
-commit a9fcd9372c67780d4812a323a0ad7d1e214b813b
-Author: Aaron Kling <webgeek1234@gmail.com>
+Patch 1 adds the DT binding schema for the auto-generated serdev node.
+Patch 2 adds driver support in hci_qca and btqca, including firmware
+loading with the "gn" prefix and wideband speech / valid LE states
+capabilities.
 
-arm64: dts: qcom: qcs8550-ayntec-common: Enable macro keys
+Signed-off-by: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+---
+Changes in v3:
+- Fix hci_qca: add QCA_QCA6595 to baudrate change event drop/wait switches in qca_set_speed()
+- Link to v2: https://patch.msgid.link/20261224-qca6595-bt-support-v2-0-7c2117cba675@oss.qualcomm.com
 
-This commit adds M1 and M2 macro keys to the common AYN QCS8550
-devicetree and deletes them on the Odin 2 Mini and Thor variants.
+Changes in v2:
+- Fix dt-binding: remove Linux driver references from description
+- Fix dt-binding: correct firmware-name (NVM only, no qca/ prefix, max-speed 3000000)
 
-> diff --git a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi b/arch/a=
-rm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
-> index e84a7154c688c..b1978f84d9ead 100644
-> --- a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-common.dtsi
-> @@ -40,9 +40,25 @@ qcom_tzlog: chosen {
->  	gpio_keys: gpio-keys {
->  		compatible =3D "gpio-keys";
-> =20
-> -		pinctrl-0 =3D <&volume_up_n>;
-> +		pinctrl-0 =3D <&volume_up_n>, <&key_m1_n>, <&key_m2_n>;
->  		pinctrl-names =3D "default";
-> =20
-> +		key-m1 {
-> +			label =3D "M1 Key";
-> +			debounce-interval =3D <15>;
-> +			gpios =3D <&tlmm 57 GPIO_ACTIVE_LOW>;
-> +			linux,code =3D <KEY_F22>;
-> +			linux,can-disable;
-> +		};
-> +
-> +		key-m2 {
-> +			label =3D "M2 Key";
-> +			debounce-interval =3D <15>;
-> +			gpios =3D <&tlmm 58 GPIO_ACTIVE_LOW>;
-> +			linux,code =3D <KEY_F23>;
-> +			linux,can-disable;
-> +		};
-> +
+Link to v1: https://patch.msgid.link/20261224-qca6595-bt-support-v1-0-a03ed9e00cf6@oss.qualcomm.com
 
-[Severity: Medium]
-Should key-m1 and key-m2 use KEY_MACRO1 and KEY_MACRO2 instead of KEY_F22
-and KEY_F23?
+To: Bartosz Golaszewski <brgl@kernel.org>
+To: Marcel Holtmann <marcel@holtmann.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Balakrishna Godavarthi <quic_bgodavar@quicinc.com>
+To: Rocky Liao <quic_rjliao@quicinc.com>
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-bluetooth@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
 
-KEY_F22 and KEY_F23 have established Linux userspace meanings for Touchpad
-On and Touchpad Off (as in ite_input_mapping() in drivers/hid/hid-ite.c).
-include/uapi/linux/input-event-codes.h defines KEY_MACRO1 and KEY_MACRO2
-for user-programmable macro keys without a fixed hardware meaning.
+---
+Junlin Zhang (2):
+      dt-bindings: bluetooth: add qcom,qca6595-bt
+      Bluetooth: qca: add QCA6595 support
 
-Using KEY_MACRO1 and KEY_MACRO2 avoids colliding with userspace touchpad
-bindings and locking in a conflicting evdev ABI.
+ .../bindings/net/bluetooth/qcom,qca6595-bt.yaml    | 41 ++++++++++++++++++++++
+ drivers/bluetooth/btqca.c                          | 14 +++++++-
+ drivers/bluetooth/btqca.h                          |  1 +
+ drivers/bluetooth/hci_qca.c                        | 23 +++++++++++-
+ 4 files changed, 77 insertions(+), 2 deletions(-)
+---
+base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
+change-id: 20261224-qca6595-bt-support-21fac1145d0a
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-qcs8550-ay=
-n-macro-keys-v1-1-675775c75940@gmail.com?part=3D1
+Best regards,
+-- 
+Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+
