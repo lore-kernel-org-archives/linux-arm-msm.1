@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798128194;
-	b=npqqkYzvl/VkFvItqg2C1+wH/VD7FeknJav5MOEjnT2WTqlVtvtI7LVArqEP2SKx1fPR
-	 C4s0GEvN0ZaewWRy9xeJG9L5M4MyZujBQiycr2t8+VSQxRE0Edpmb93e795C/q12aGfqe
-	 Ug+yUiPtXu+D/1QCC/wuLflGEiDR7+UThFW5Z2hxHHCAf1/emST/MIfr8sxEXN9zTPZKX
-	 OuyxQIi0Bju6Hre0pdGw5P2mC2QWBfqEhvZ0BE/0Xt4OLa15TEVnQ8n+RhzRNIAfZEHRk
-	 JNHkJtTmho2HC1qa5eVdv+YG2AGzDU3K1qjfo6XAaZgFrXypKmey9SCCRRp/q4Xrfsg==
+	t=1798128756;
+	b=FhlyMOVPlgGx7gi+aeI4UOGx1Skzu3x7315bw43edEo5qU83iDv5j3Y3pfEPQUQX8JfV
+	 kCYIBreGynHqgS4h63klW1fDMChXJvZuxLMlqM9LySNCd6eNvfvMrUOzqe9yrIPJOqoxE
+	 evDK0/3IY/kb13E77SR21s11vPsIwtFFmbBZHHFnxaae+qaJfHHPG6T1hdgV9QGCs4KdS
+	 OegwlS+JKqseZJJ82NpOg45H+Qar/0NaOQg80N8qd9M2T01dmAm6W6B1o4b0X3wadMAt+
+	 wezkl+838nxmykNuN24gbJXjC8EZGoLrcyUp1/obek/WmM2uf4KnuqUqPD7Iw6Y1CCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798128194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128756;
 	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lZxHi/E29u45tHJJKl80MZbLbE7uTF7YglWM7oFw1BM=;
-	b=zV2UPAmY73n2Nbuolo+dBlzbaxkdd5mGJ/cWFWis++yGukcWb1Mam8TS3/1YHAIxmppT
-	 SDbvPJALpWODKxg1445CKodevIWhp9JutcUzKSdRKh0qxhL9VCXhTsjEqfnAqMjyGPbT/
-	 j2sZpQ0//uwoB0lrk3GPak/1Je/c5AkngWlrbwxaeYj+OPDxoZ6hw9sYMMBLpi0BU3Rut
-	 rWkmGER/fiLljdKfn7yhsJe5JDaKCs7XkCi8PdzBi/KlI4/gfRN7+v+79CYNP/wvCmVqh
-	 FWCM5sFkaFEV272XICQsKPm0GbHzANlhVee9RJ2HXp0DRyJnOwPu7xAKPJTzGiq24Ug==
+	bh=H+jJpEFkXdB9CkC9dnJit+hCQPEGoXQMWoPEJPwjS2M=;
+	b=hdy8TORmJQV5nxKOXvyDcMz0mEbsUkx+rbsGbmyY8GDLUNo87maroofn3iYwFhGSpH9e
+	 OAp/UF8EdHT8EdJinulS/vMghhyX1L7VEseSkqC5c7Q09bknyeu+mzb5B/WFY6D0XcTDd
+	 ClPq63CRixSjuksSv+R9TVlnL6HUm5sBmkF5LDZm6+VmiPCdbV34n5mIgU66xShQRUWYw
+	 iO5ZxvhtfjzWUc983O8E7pDoAy11+veW4nAX/vYKAKgIUbitQoWW2CAIrBy2lcP8Oj+Os
+	 gsWnN8UhUGFNDR7xSlhoySMOVoVnp0bNw6b79QkKATENghrGIm7ExRl1NcqyYWS1gXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DGR/DAXX";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XJnX05+J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BCB606A31A;
-	Thu, 24 Dec 2026 16:03:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3706606A31A;
+	Thu, 24 Dec 2026 16:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DGR/DAXX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E5D1F000DA;
-	Thu, 24 Dec 2026 16:03:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XJnX05+J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799DB1F000DA;
+	Thu, 24 Dec 2026 16:12:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798128193;
-	bh=lZxHi/E29u45tHJJKl80MZbLbE7uTF7YglWM7oFw1BM=;
+	s=k20260515; t=1798128755;
+	bh=H+jJpEFkXdB9CkC9dnJit+hCQPEGoXQMWoPEJPwjS2M=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=DGR/DAXXBHwIh8UFuilyZWpRrq8oP370VUSKuml0spcXIx6GdW5kb4RxlzKNqO3Mq
-	 6ltZX1xdxIlbLepIQiPGWjL2rC1E/QnMx6MYdIdVJixF16lb1vFMyudqhSXQIf6PmM
-	 zXM7VtMqPsj1G4/y4SqGHD8rbzAPuhogDB8DKUWXNPQpW/2cyfpPtr8qt7qF/G64zO
-	 pEJm3Bwn2V98qnbtEIamjuf5EjlDai/BAhS79XYxuklwGF/FbVbeXqj4Rmu0AWHrYk
-	 PaovLRvEJ8N6w+dpgLA9b5OhMpNl+mqdsNr5ABeGwjNp538O7dGDeXgZnsy2hdIL/D
-	 4qdoN0s4vY56Q==
+	b=XJnX05+JYCZKTTcMKDmP8h2micoe25RlAxACWMxJ+nFUScsyUAl1F8jt+eM86ksla
+	 vU0sIiTlt/14EvPG1cl1k1u9TmI93r8heBZ7dUAok+mhISHjxdc19xUzFiM+Fw8xTt
+	 nkH6FzwdzCDmN+LlFEKxGLAGA8U6Lx/S9lfPh+fCUD9tmKjTxm4gUVrwS5D4Kg+GkF
+	 XvUyPpa33l/6iIc8ZcBLsk21wdvFUuLT4Shq/AoTXOJQ5kandvsNBymOAR07T9Srqo
+	 A9IXpMYL0FUDc7FuyNjHZYXIWsYqZS+qfII9qENhzNHv9rG29Ijr8jonZ7y+SlkGcz
+	 Uw3/ga434G9wA==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 63EC53E34925;
-	Thu, 24 Dec 2026 16:03:10 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 385263E67871;
+	Thu, 24 Dec 2026 16:12:32 +0000 (GMT)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -54,61 +54,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] regulator: qcom-labibb: disable OCP IRQ while
- regulator is disabled
+Subject: Re: [PATCH v2] ASoC: codecs: wcd938x: handle impedance failures
 From: Mark Brown <broonie@kernel.org>
-To: Devon Openheim <devopenm@proton.me>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+To: Yong Zhang <zy349931@163.com>
+Cc: broonie@kernel.org, srini@kernel.org, lgirdwood@gmail.com, 
+ perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261215-b4-labibb-ocp-irq-v2-1-2cebe432aeb2@proton.me>
-References: <20261215-b4-labibb-ocp-irq-v2-1-2cebe432aeb2@proton.me>
-Date: Thu, 24 Dec 2026 16:03:09 +0000
-Message-Id: <179812818956.962067.1837538421615360033.b4-review@b4>
+In-Reply-To: <20261213171755.27030-1-zy349931@163.com>
+References: <20261213171755.27030-1-zy349931@163.com>
+Date: Thu, 24 Dec 2026 16:12:30 +0000
+Message-Id: <179812875071.962067.17897191410188131118.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1370; i=broonie@kernel.org;
- h=from:subject:message-id; bh=mCLzd0le5ZMfH8Uz1DjLlV03gC5mtZbpVHYibsTRwtQ=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1neyeXH7J0XstokPKy2jDlmldDCpqu22OckjOvGPAp
- jafV/NrRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACZi4c3IMPV8dcbLSxPvuWb9
- lZT4/X51Ufrk4I/2k653+iRvPeBXf5CRYUeLTdv6yw/b+Hdc+JVWX1R2QaTr6/KmFxckdGM/Fbd
- GMAMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1070; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=1N8J9bDuQ3zY/Z6+YswnFZd0n51GpyAkTS8I8/dyDf4=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1XfItZvz7e6j7glrm201BCZqfz54vOnLm96OAVPc3v
+ ivMIgLfdJSyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAi3RKMDNtTNdbbbz5gX7Zr
+ rkyDogTPZ21W10mCGf9nrziYznjpqhDD/zD93tpdEQzs1boG3jfmfk6aZRvtvEx+z7XFPGf3s+w
+ I5wYA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> On PMI8950/PMI8998, the LAB over-current protection (OCP) interrupt is
-> configured as a level-low interrupt on VREG_OK (REG_LABIBB_STATUS1 bit 7).
-> Because qcom_labibb_set_ocp() leaves the OCP IRQ enabled across regulator
-> disable/enable transitions, VREG_OK drops to 0 whenever LAB is disabled
-> (for example when the display blanks) and the PMIC continuously asserts
-> the level-low OCP interrupt.
+> When the impedance ramp does not complete, c1 or x1 is zero and the
+> measurement helper leaves zdet at 0.  calc_impedance() then treats that
+> as a valid, very low impedance and can report a mono headphone even
+> though nothing is plugged.
 
-> +static void qcom_labibb_ocp_irq_disable(struct labibb_regulator *vreg)
-> +{
-> +	mutex_lock(&vreg->ocp_lock);
-> +	if (vreg->ocp_irq_done && vreg->ocp_irq_enabled) {
-> +		vreg->ocp_irq_enabled = false;
-> +		disable_irq_nosync(vreg->ocp_irq);
+> @@ -2243,7 +2254,13 @@ static void wcd938x_wcd_mbhc_calc_impedance(struct snd_soc_component *component,
+>  	/* First get impedance on Left */
+>  	d1 = d1_a[1];
+>  	zdet_param_ptr = &zdet_param[1];
+> -	wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1);
+> +	if (!wcd938x_mbhc_zdet_ramp(component, zdet_param_ptr, &z1L, NULL, d1)) {
+> +		dev_warn(component->dev,
+> +			 "impedance measurement failed, leaving plug type unchanged\n");
+> +		*zl = WCD938X_ZDET_FLOATING_IMPEDANCE;
+> +		*zr = WCD938X_ZDET_FLOATING_IMPEDANCE;
+> +		goto zdet_complete;
 > +	}
-> +	mutex_unlock(&vreg->ocp_lock);
-> +}
 
-There's a sashiko report on this which seems worth looking at:
+There's a sashiko report here which looks plausible:
 
-  https://sashiko.dev/#/message/20261215-b4-labibb-ocp-irq-v2-1-2cebe432aeb2@proton.me
+   https://sashiko.dev/#/message/20261213171755.27030-1-zy349931@163.com
 
-(and some others)
-
-> @@ -192,6 +228,14 @@ static void qcom_labibb_ocp_recovery_worker(struct work_struct *work)
->  			    ocp_recovery_work.work);
->  	ops = vreg->rdev->desc->ops;
->  
-> +	if (!ops->is_enabled(vreg->rdev)) {
-> +		qcom_labibb_ocp_irq_disable(vreg);
-> +		qcom_labibb_ocp_hw_disable(vreg->rdev);
-> +		vreg->ocp_irq_count = 0;
-> +		vreg->fatal_count = 0;
-
-How do we ensure nothing else is running while the recovery worker is
-running?
+Some others as well, I didn't check everything thoroughly though.
 
 -- 
 Mark Brown <broonie@kernel.org>
