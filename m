@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798108852;
-	b=GrchqMnvbaSVKw246JFT86SwlFb7DM9vojO6O5sL3F6Pua7gLtSVsvEF7VeoWjlbu7mV
-	 Wfqk1IIvfYTqdnXM9TzSaFEoSW03yiVlxmwnIeTmygzsx3z0B2nN2jhhHL5Xdstn6k7la
-	 nz3Rp1h1eD1QCMi0M1OSr88tOlnxcOqqA/wgy/jRu0zodMHx3lrxwPp/cuwEOGL/iyDdD
-	 iWeew8J4+LZKX8qTXocX8LQPsgp1PY7NsVdEcNMjev6CW/hX/P5DysipAkr+vafh0We1p
-	 KlfUqyACeJAUAQQ962WS8Xgw6i5qPmGWiD6zRWZoguIgt5nNJLI9c323za3NzDfhrlg==
+	t=1798109040;
+	b=YY5pqUE5sxO+w4dOcuwT/Sdhdn/aZDmXj1K/zbtC1ZGHEGBsruT3KZfzg3SE8W+8njAB
+	 i0/5IWB4a0DF2+LggB6qnr/NR6RNi48mbPbc99WvaUrNFCmMo3bJf9rh3bvBs8H8zBize
+	 B97G5eLiWjJ2FuJVm0kBu3zSx/bWuU5Wr8vpsLVmdRDUzzazFZDifYxs9L+Ri6Xm3+hNd
+	 j42gnyIdXFm9w76IUp8Mbkb2SwuLe8n9swCiO1GaNaaZGdAuJt0uxuF4xri0AvetukFhV
+	 65jI80IIv0MjLHMUJo4oGuzxGz//xQNsiFuUjezIegE3Szs0amYD1n/e1vTW0QIukqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798108852;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=25FuZ1pPLcFy8ehTf5hoCPll/gFnb/fn9SiDjEW+qhA=;
-	b=QyqTDuPttUTdUqAP9uL5m6js8ZzNJTQHkImUb6iF6VnPpgM9rnmFJDnn0fhScxHIT9tA
-	 ANtsmwQ86KRgFyAgK1hT0Nm6BoPcNFD63WJVfa+NXp2SH5N3ACmW2DkYy0Vx7C09QbJ3T
-	 WmqlQTfS4Q6d03FmWhLFiPJEzDtKNf+Xsyw3T4flcIgo/ceci+OS0N33RufuSnMU/4LmW
-	 XPtcBvlBG6XzRrIGVTNBzt4El0x67k3Ab/1HXPeFZAiAB3IuvMpX0Pb3NH13cdiw/L7PO
-	 ep4XpVBj85YLyZkjYEycIfRI7CoUti7i2dgPbp55KRQVZFMYBRigioLUyLGlNJvyfqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109040;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=rGxSj4wqrDWA8c9NSjzHIUuF5mCNd2K9BziMYtyLC2A=;
+	b=oQL4ICsXcAqYeZos4FTBWA8ejpwvOw4PLTMPLztNBMxPDDQPdSPsbDLCwafTRQgDum3r
+	 cvU4wMU/tUVzLK1c2nOVVXcpjszHjSWrgQml4hpne1q+fg10p3GX6KXIEc45kZdKByShz
+	 vqck81UlRa4BeRjTc+WOOG4u8iWkSzU4GlfnYNReGX2YrML+qTQ5NXJC3MLihqk/V/eEK
+	 iPCVn8Q5CHR4o1mMi1WsqPozqtK53z9g2Qu+cFMf6SmL9Fsf2Rr5PQLSs657XkgA/C/0s
+	 eqgmhKncqk8UneZ8umOAqOv0CxapvBzjNg4Vu9yaEyuTF0OfbUMBagjX6p0uyKLDpzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Y6aUqfcM;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXV0Vo77;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A7D606A31A;
-	Thu, 24 Dec 2026 10:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A7D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F2D606A31A;
+	Thu, 24 Dec 2026 10:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Y6aUqfcM
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=25FuZ1pPLcFy8ehTf5hoCPll/gFnb/fn9SiDjEW+qhA=; b=Y6aUqfcMSC2XVD/5efkT9GAbSm
-	NJagYKPHiX7O1DRhDakr28NjyumlBBik+y213P9WOB6X3W1CTj2aRKmvj1+MyvIKdtpul60oUXoOQ
-	clCkfycYwccGH8KFE+TVw+qY1JFnKyEVAlzMQ820ke3sI/XXwuMzPBV+z5q8f5hgQQTo=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xggFX-006tWv-LN; Thu, 24 Dec 2026 11:40:43 +0100
-Date: Thu, 24 Dec 2026 11:40:43 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: aquantia: read AQR113C abilities from the
- PMA
-Message-ID: <666cacb2-f834-4ede-8063-51c895292bde@lunn.ch>
-References: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
- <CAPTcHHR0ui0sPZ36uiuCZSi4kGDPsP2tjM1kAqwMByMGLXO3hg@mail.gmail.com>
- <ayzdlbga0knRXqH-@QCOM-aGQu4IUr3Y>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VXV0Vo77
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D627A1F000D9;
+	Thu, 24 Dec 2026 10:43:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798109040;
+	bh=rGxSj4wqrDWA8c9NSjzHIUuF5mCNd2K9BziMYtyLC2A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VXV0Vo77fdHpOajZGQ6Z6AbBZ0KFjtGIvPZ2gkNLCL11wwI6vkHsechzCAYekM6n9
+	 aD3hUoqvRzc8HGNjTQDEdnQKARAE972V2f0Z9CGjqhiLcj2t2kdo1n3lynrAd7qw6d
+	 /4SL78O21frhQuOdqeVSW2vIcy+edfV3TldWrwOtPM/MULnw1Q0RYwl0QSZngb992q
+	 0RYIm7p7iGf9kzbf2XaMUZZK90EKgYJLBr7QLUpnZ0XlD10MjisQSTxBGevk+Dox/8
+	 eMdurb3tZxk+eLBL6E76HPWwiQB35gaytOu2jJZ3rmYVwaiqsVTf6C1LHMv6IPZIte
+	 wW+vlJjwyUU1Q==
+Message-ID: <sashiko-outbox-287205@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] arm64: dts: qcom: shikra: Raise CPU critical trips
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Gaurav Kohli" <gaurav.kohli@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261224-shikra_crit_trip-v3-1-6942a4ad5234@oss.qualcomm.com>
+References: <20261224-shikra_crit_trip-v3-1-6942a4ad5234@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,14 +59,42 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayzdlbga0knRXqH-@QCOM-aGQu4IUr3Y>
+Date: Thu, 24 Dec 2026 10:43:59 +0000
 
-> The benefit is that the link modes come from what the PHY reports,
-> rather than from a list in the driver. The fixed list advertises
-> 1000baseT_Half, which the PHY doesn't report.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: shikra: missing Fixes trailer for critical
+  trip fix
+--
 
-That is not good. It needs to be fixed one way or another.
+commit 7afef4c7b601f11cde94365a00fa7e1bb956280d
+Author: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
 
-	Andrew
+> arm64: dts: qcom: shikra: Raise CPU critical trips
+>
+> Shikra CPU thermal protection is split across firmware, Linux and
+> hardware. Firmware owns the CPU and CPUSS mitigation steps at 115 C and
+> 117 C, while hardware shutdown remains the last-resort cutoff at 120 C.
+>
+> The platform thermal design leaves Linux as the graceful software shutdown
+> path at 118 C. Keeping the CPU and CPUSS critical trips at 115 C makes
+> Linux treat the first firmware mitigation point as fatal and can shut the
+> system down before firmware completes its mitigation sequence.
+>
+> Move the CPU and CPUSS critical trips to the 118 C Linux shutdown
+> threshold so firmware mitigation can run first while Linux still shuts
+> down before the hardware cutoff.
+>
+> Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
+
+[Severity: Low]
+This looks like a bug fix for the CPU and CPUSS thermal trips introduced
+at 115 C, which can trigger a premature Linux shutdown before firmware
+mitigation completes.  Should this include:
+
+  Fixes: adf87a37cfc9 ("arm64: dts: qcom: shikra: Enable TSENS and thermal =
+zones")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-shikra_cri=
+t_trip-v3-1-6942a4ad5234@oss.qualcomm.com?part=3D1
