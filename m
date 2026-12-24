@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107171;
-	b=PXdNbHzLruk66a1KeV5oTfVk68r2AJUB9OiPlnWV5IEfkL4NB2y1qvA8dnfRbUc/hOzV
-	 qYbsI8z4eSf0nojskog4qO7jrzgwyApjEzM6/Jar7nTwu9lmsbkIT6qAjt+8KTrce+3Hy
-	 E4A/FU2OHMp1i9YhfdjEmku88jOCL7LyovJF1qgVx0UccqhrdMrTsHKzai/iy2mb8vozU
-	 WDwNN1Qm25e/AWCdQVNoJnKTrExIUXO7ftv+G4BnM8nE4ayty/xPxTwPnNso+/DuMmWkP
-	 04IZf2wfHYsD7nBmZslAbInescEm11CuAD/e5lUlj9WcV471oEtVlSibL5VPCgbVFTA==
+	t=1798107223;
+	b=IaWas7xGkUJSHZwecYmm5sYF2t3kbteg8ES567eZUxXffet7OG5QOXWgkQXR0xJIGTGj
+	 kizPHSA1vwWXCTOGEd8HFJQRGsOYTdCx5nyyqIOlQpgaz8JbclyncH6w7T2U9iEmdzDLQ
+	 8Ufk5JBPNEg9rR8uT2lpZ/AS+WYs803GHRs2igNQcfbLbQjqO6npefF9T4kTeV8FIcABT
+	 iw52X6oDSD2rNZtdIgG/9Jg8As1oQ8dS69p8p5d2MJD6BHTIyibARfYE3eEzKyh2vdBwZ
+	 zdDVwkkNtz7Rahflm1EX4y4rxdT11dyitpe6fdI3PK4fVN9S/iBLwJ+/p+KvcZGiGlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107171;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MsyKMlpjM8X6OugZ8kQ8gx8LgPcQWEn0q+adNMr9dhs=;
-	b=ibMelxrxeoEjJ1wV7vHbsS01b+9qiipra+KSl6jOYoDef/2eaFV5ddP9A14dDy/JA3al
-	 I9obk//yZG8amHkcmLn3KEQITLn2U37Be68xtCGs62C4I7crK0MdaaOArqLNvO3HIsxXS
-	 2OwIOiTm0t9TRX2tL/dmjDUpZNQTMs7o82JZgcItEvvQSSKZzuesdHikdoCTkKR/0bHaQ
-	 BqeyQO5cAc9QexMP04AMYWID9QyhOnD1KZjzDFYohmqKQoVhBBWMJpqz1hPPV7rzWS00r
-	 G4UdICL55y4eSAHPImrUVQZnp88gvxc6vsJk+7CnbVTjYvm8o09rS9KGxd4zUV1FSAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798107223;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=93Y2xG3w0xngzj5bPvOZAqvcrGveWKuW3ooNBaqduCM=;
+	b=OGfyTM9qORQYQl8W9wSwtbpcyyjtMqrcQ02i1aAEu59pPd6hwcQv5E9xpyHXT7Fxrgc4
+	 4ZQS1fVrTjEANDzCNV185t070C5pVzYCMycRCbUWkimVw+KxQ17rthpv7du9P2gAdIbFT
+	 e6Z+8bPgWwHfitdev/qsdTqdbbmcSxF6sm+0z8o5lpbI6GBJK9to9NLDrf8QMqh92myhe
+	 bfF2Y3i92zncvwmSpJsCXogl0f31mweZzuRq4U9S60K2OUP3C/HNOLzbjqm/CTSUqP+eO
+	 7pGixYSQ3KoqZDrMjkfmReqv+PYmzi342D1tCzY4W+GA9J6f++aQzysf83XQiUK2sGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvAO8pAI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKpyFhYZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32167606A31A;
-	Thu, 24 Dec 2026 10:12:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F32AA606A31A;
+	Thu, 24 Dec 2026 10:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RvAO8pAI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4C71F000D9;
-	Thu, 24 Dec 2026 10:12:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKpyFhYZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA48B1F000D9;
+	Thu, 24 Dec 2026 10:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798107170;
-	bh=MsyKMlpjM8X6OugZ8kQ8gx8LgPcQWEn0q+adNMr9dhs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RvAO8pAIWoXfW48o/Lq+ZeTIx+7x1AjKxEOJmswOgvcPqu4Ss/FZLgTQZd1BTvRp8
-	 PcQE4Xg1xhMT2oE7z7inGgvPP1GFm96QGwGkjA67c8urFtIju9bG2W30TAQXesfHvj
-	 Xz07EQUHNaaVgYfsluxkG+Nsv422wDUDkPnLwHbPDgGfIzh8s7fS1pXGpu3BTBytX4
-	 pc4dFeWYs1IZ/RUo3la08//I649qtjr8jXB3CfZvg4QYTIUkIruZdte2XnEdQNl8zD
-	 jvUB110NzrIlIgyVR11LFvZnPaiaVJue0D5nwlKEgYi5qSM55B2xOeWSkwD1bQO+uK
-	 fwq92k440RNug==
-Message-ID: <sashiko-outbox-287179@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] clk: qcom: dispcc-sdm845: do not park the MDP clock
- the bootloader left running
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Petr Hodina" <petr.hodina@protonmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261224-beryllium-dpu-v1-1-0b1ce731df8f@protonmail.com>
-References: <20261224-beryllium-dpu-v1-0-0b1ce731df8f@protonmail.com>
- <20261224-beryllium-dpu-v1-1-0b1ce731df8f@protonmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798107222;
+	bh=93Y2xG3w0xngzj5bPvOZAqvcrGveWKuW3ooNBaqduCM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CKpyFhYZ+1661lFYeEWYYAhsAuMqAmUjcWOJKeeFL5ID1lQU+oDUE3KsuC7sEWjr1
+	 xOXhahgYzDt1j7xg1xa2506g/ziB6+Oq/0gOCBzy64hBFVwMZ8EFb749muONEvuJ+F
+	 F4rm/IY6ixi3xu/OoylS/DNApGH8iTWSjCjnUufqxtGWcWQFWm8la0l1xcWKLrvUXR
+	 Q68Dtx/24HPh81TR1poPOgYBb6AK/pRmi3Baq/QO3l7kW32vzrT6rMxqjnzqb6YEdj
+	 mlBUW7NaQtiXJ6BjmmjNHULn1X0TMXoodgoRxehZlWAraBBaGXuDiRPx1tGdS5farn
+	 fhj9+P7awhauA==
+Date: Thu, 24 Dec 2026 11:13:39 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Devon Openheim <devopenm@proton.me>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Bryan O'Donoghue <bod@kernel.org>, 
+	=?utf-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	Vikash Garodia <vikash.garodia@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
+	Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH v3 1/6] dt-bindings: media: qcom: Document MSM8937 Venus
+Message-ID: <20261224-robust-audacious-baboon-1d48ad@quoll>
+References: <20261224-b4-msm8937-venus-v3-0-9e01cb0176b4@proton.me>
+ <20261224-b4-msm8937-venus-v3-1-9e01cb0176b4@proton.me>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,79 +63,29 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 10:12:50 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261224-b4-msm8937-venus-v3-1-9e01cb0176b4@proton.me>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] clk: qcom: dispcc-sdm845: unparked MDP RCG across
-  clk_disable_unused()
-- [Low] clk: qcom: dispcc-sdm845: missing Fixes trailer for init-parking
-  regression
---
 
-commit 48226ee47b99d896de83d9ff46b971394ea523de
-Author: Petr Hodina <petr.hodina@protonmail.com>
+On Thu, 24 Dec 2026 08:50:18 +0100, Devon Openheim wrote:
+> Add a device tree binding schema for the Venus video encode and decode
+> accelerator on Qualcomm MSM8937, modeled on qcom,qcm2290-venus.yaml with
+> 4 clocks (core, iface, bus, vcodec0_core), 3 power domains (venus,
+> vcodec0, cx), iommus, memory-region, operating-points-v2, and optional
+> interconnects.
+> 
+> Signed-off-by: Devon Openheim <devopenm@proton.me>
+> ---
+>  .../bindings/media/qcom,msm8937-venus.yaml         | 106 +++++++++++++++++++++
+>  1 file changed, 106 insertions(+)
+> 
 
-> clk: qcom: dispcc-sdm845: do not park the MDP clock the bootloader left r=
-unning
->
-> When the bootloader leaves the display running, the clock driver parks
-> the MDP root clock on the 19.2 MHz crystal clock at registration, which
-> slows down a pipeline that is still scanning out.
->
-> Switch that clock to clk_rcg2_shared_no_init_park_ops, which leaves the
-> frequency unchanged at registration.
->
-> Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-[Severity: Low]
-This fixes the init-parking regression introduced when shared RCGs began
-parking at registration.  Should this include:
+Best regards,
+Krzysztof
 
-  Fixes: 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration")
 
-> diff --git a/drivers/clk/qcom/dispcc-sdm845.c b/drivers/clk/qcom/dispcc-s=
-dm845.c
-> index 6ad6c4f5d3372..e060097be413f 100644
-> --- a/drivers/clk/qcom/dispcc-sdm845.c
-> +++ b/drivers/clk/qcom/dispcc-sdm845.c
-> @@ -265,7 +265,7 @@ static struct clk_rcg2 disp_cc_mdss_mdp_clk_src =3D {
->  		.name =3D "disp_cc_mdss_mdp_clk_src",
->  		.parent_data =3D disp_cc_parent_data_3,
->  		.num_parents =3D ARRAY_SIZE(disp_cc_parent_data_3),
-> -		.ops =3D &clk_rcg2_shared_ops,
-> +		.ops =3D &clk_rcg2_shared_no_init_park_ops,
->  	},
->  };
 
-[Severity: Medium]
-Can switching disp_cc_mdss_mdp_clk_src to clk_rcg2_shared_no_init_park_ops
-wedge mdss_gdsc when clk_disable_unused() runs before drm/msm probes?
 
-clk_rcg2_shared_no_init_park() only caches CFG_REG in parked_cfg without
-parking hardware CFG_REG on XO or clearing CMD_ROOT_EN, and
-clk_rcg2_shared_no_init_park_ops leaves .is_enabled and .disable_unused
-NULL.
-
-When clk_disable_unused() runs before drm/msm probes (such as with
-CONFIG_DRM_MSM=3Dm), clk_core_is_enabled() returns 0, so
-clk_disable_unused_subtree() skips disp_cc_mdss_mdp_clk_src and disables
-its parent disp_cc_pll0 while genpd_power_off_unused() collapses mdss_gdsc.
-
-When drm/msm later runtime-resumes, genpd_runtime_resume() powers on
-mdss_gdsc while disp_cc_mdss_mdp_clk_src is still unparked on the disabled
-disp_cc_pll0, reintroducing the GDSC wedge and black screen fixed by
-commit 01a0a6cc8cfd ("clk: qcom: Park shared RCGs upon registration").
-
-Also, if a consumer calls clk_set_rate() to switch parents before the
-first clk_prepare_enable() (such as dpu_kms_init() calling
-dev_pm_opp_set_rate()), __clk_rcg2_shared_set_rate() updates only
-parked_cfg.
-
-The next clk_rcg2_shared_enable() then calls clk_rcg2_set_force_enable()
-while hardware CFG_REG still selects the disabled bootloader parent,
-timing out with -ETIMEDOUT and leaving CMD_ROOT_EN set.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-beryllium-=
-dpu-v1-0-0b1ce731df8f@protonmail.com?part=3D1
