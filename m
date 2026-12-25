@@ -1,63 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798236429;
-	b=VEK+qevgbQCL2sZdrMbLTV/f0JuAPS3+2cILWPurnvkgj1/m3h4NRcGaJ6odcMZgBVMa
-	 EhGFl0+Y6trIStg7aVJn7Wb9HeNIqFJrgdNzsJUrfjTSsv1zCzt/8dKHYMs2ummugnSwG
-	 iJpyDS5wIql8ZXLzXqOIsnlJTHiTP92BpBdTD8bql0PKiaPGyBmM23shQ1tgZ77UfI1BY
-	 BXW+eW/Npz1xkjQsClL5sme2blVjTEgClhrHBXGKkU2xXwgA88gXKM1ZHX9SzglHTlK/6
-	 udGJ2n8xFhqVGvrafPW7eXMaYL1mnFzKbpxGy9leU7lRetnwIDN5ZvdSxMD6ejww3gQ==
+	t=1798237561;
+	b=5I6CpH3KsDE92LdE22R9xGkUtN0c/deZ+S1+ezE61BfstHe9vT/cjbOatJ9LtilBMjJr
+	 yteI+qSpEzvap27LJJTJVRBiNjbGLRHeC6urVkG57lWSV2W7Lbn6Jozm0s3qY9WO6wy9+
+	 cpHqnE2dA1kToZl/F+BPp2tLkam1zdS3CvnHozsALMcwZPZF0y/ptjF+YzDFak7l46KbX
+	 D3k4Ku4QOwvEhLaPNLOdw+lKhDzsK9DjzymufcCUbfI0FVEW63NFvoQPCtZNANBvLLpNQ
+	 YfYo8ulUSUw3QgH3FGgL2YIZd8n2TzVqurMFNxLk2ewfKLamvappiQkJNufp1yfOtpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798236429;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=POCypkGynRwRCkTs4VYpkXYqQfUb+YLdCokogMO6u74=;
-	b=KI6s/P9akhLJBBrAIkSL2j29OnUVTbjTzS6wY16Mw00Ij44QKpA6vCz0aSVcKB30FgON
-	 tpA6/JMzgLYqH3nrlgqnoFLrtmwwb9aSJLiknLoUjdjatffTv9UYn0YKSMJA/3Fkd07gN
-	 I/qbJ0NOBlxPgUvOFrQ93kSGucygyaRzutVtQ2GS1u17sWTYE0vjOgZiFKK5XbEfksGYx
-	 7EOqnkdFh7BJ38S8+pt3gWmV3F+oBi9j/bHR+kefac4AqW7NHWDaQ9m0sk9lUVXZLv017
-	 r+yu+rVvwsgeaTJo6Wrt5uV0rrpfVHjfnRwWud46+HPHAOw4IT03w1OnrM3uOIu2hJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798237561;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=mcilwIuX+zAXEJwq+urQOD65i0+cwzUiHlsA60dczrE=;
+	b=OzvP2pNaFgc9uCpKhUBKL/4zV4McvpLW4y3ge7pa/Cewm3O+dcl6gRzvBhxFcsgosrDM
+	 xMLpvfEhOEUI7FCp1uZpKln3Kh3n3WhrNulAiDH6hw9C7OBSfxwFL0bx5V8KeWw17XSkr
+	 FqQTUS0GRHbhu3GFHfzWsUMhhNOb8V9q3G/5otwfNfZSMpxL4wVB3uaGfqmGRPuMh/D6X
+	 MT+TtXTgIMwlYX7VsMCPyyQ05hhMRgiRVRvm/7UsLeFux44Yb2dATozav9U33hj+6894p
+	 lUb/Twda5XE3ExbwyrSJA04RMzRpSgSFkNBfL1A7PmDAQtepoVhf7zUhjpj1en3Zlcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9siYDAs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqEUV61D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFAF606A31A;
-	Fri, 25 Dec 2026 22:07:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87A4606A31A;
+	Fri, 25 Dec 2026 22:26:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9siYDAs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD76A1F000D9;
-	Fri, 25 Dec 2026 22:07:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqEUV61D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAAC11F000D9;
+	Fri, 25 Dec 2026 22:25:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798236429;
-	bh=POCypkGynRwRCkTs4VYpkXYqQfUb+YLdCokogMO6u74=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U9siYDAse476d2tDlxA3ivAdsb7+DAwc2pjirOQL8bjWtkmLfhTeN1yBD672L/qxs
-	 U9k3KvT44pdJRKKg3rdEXrSTiOjZ50ApVVJCOM49wua6sfIs4ySsV1pQXIp+jaL9QR
-	 4+3cVZvBUXU6/A4lnR3ZsviOAWZK2iy0/HDIebozjvvEpxTkrX5c9xWvYd9Nbip2Rh
-	 ueJh/L8LlfISfRvZJRV4UkPRM6jhg5eaU9zfeVsSv1Zmgq6O0dobnCuzGvmqOldwxl
-	 Psm16PrTe3i7p51lhcBsiRGcHlKH8feO9XCv/XJpybJZMyReMTA0UBjnApHSpGSqcm
-	 1CdGT3CBFfIqQ==
-Date: Fri, 25 Dec 2026 23:07:05 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>, 
-	Loic Poulain <loic.poulain@oss.qualcomm.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
-	Robert Foss <rfoss@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	linux-phy@lists.infradead.org, linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v8 05/23] dt-bindings: i2c: qcom-cci: Document Eliza
- compatible
-Message-ID: <ay7o8l5j6OMycqSV@zenone.zhora.eu>
-References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
- <20261202-add-support-for-camss-on-sm8750-v8-5-a07210023c55@oss.qualcomm.com>
+	s=k20260515; t=1798237560;
+	bh=mcilwIuX+zAXEJwq+urQOD65i0+cwzUiHlsA60dczrE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jqEUV61DkAJlCm4ttf6mBGObWyaviYlVJfhRAA82kz5pXqgOKlm6jq2dyXrwWhwZN
+	 bMT9UiGyE1wF+rRMMb3IvmwAY/PPrPcDq3rod6fagPSyKBrYBSLufITNZgj6Qk1RZi
+	 8H1ndVkfBGd9Sq2BZU6bivi6OxJHarlpDUEULq/tzAmVrgjH2uVrniXcQKdrVgpBFI
+	 TmfWvUtJbPMOgXjkahahUHlR587lA+HyoSN8PP3Tk6cz1HiT7caM6tBnMtlwwAYciE
+	 4Cnksb/875YvBzZ3g6nGqL1NNYdImyd5l0pea8UilCWY7tZ9R111WjTx/cXbWr9PWh
+	 mh5lK+088/gFA==
+From: Sasha Levin <sashal@kernel.org>
+To: Yun Wang <arsenova@a7snv.com>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	Michael McAllister <me@michaelmcallister.org>,
+	Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Zhao Li <enderaoelyther@gmail.com>
+Subject: Re: [PATCH 6.12.y 0/4] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Date: Fri, 25 Dec 2026 17:25:48 -0500
+Message-ID: <2026-12-25-1-daily-reply-r2-0001@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261224174346.3616894-1-arsenova@a7snv.com>
+References: <20261224174346.3616894-1-arsenova@a7snv.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -67,19 +70,36 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-5-a07210023c55@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Wenmeng,
+On Thu, Dec 24, 2026 at 05:43:58PM +0000, Yun Wang wrote:
+> 6.12.123 has 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in
+> hci_uart_unregister_device()"). It fixes the oops I reported, but now
+> unbinding hci_uart_qca while the controller setup is still running can
+> hang forever. Patch 4 fixes that and needs patches 2 and 3. Patch 1
+> keeps hci_qca from writing to the serial port after it is closed; 7.3
+> and 6.18 already have it.
 
-On Wed, Dec 02, 2026 at 05:59:37PM +0800, Wenmeng Liu wrote:
-> Add Eliza compatible consistent with CAMSS CCI interfaces, falling back
-> to "qcom,msm8996-cci".
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Thanks for the backports and the testing.
 
-Acked-by: Andi Shyti <andi.shyti@kernel.org>
+Patch 2 folds in the hci_serdev.c hunk of 45e28b01e4d0 ("Bluetooth:
+hci_qca: Don't use the serdev port after a failed reopen") and leaves
+out its hci_qca.c half, so a failed reopen on 6.12 still leaves
+HCI_UART_PROTO_READY set on a closed port. 6.18 and 7.3 took that commit
+whole, as a dependency of 62fd917f6d2d ("Bluetooth: hci_serdev: stop
+write_work before closing the port").
 
-Andi
+Could you send a v2 of the 6.12 series that takes the hci_qca commit
+whole first, instead of folding its hunk into patch 2?
+
+The 6.6 and 6.1 series wait for the 6.12 v2, since newer trees go first.
+No need to resend them unless you change them.
+
+I also queued 54334774f6fa ("Bluetooth: hci_serdev: serialize receive
+callbacks with protocol teardown") for 6.12, 6.6 and 6.1. It touches
+hci_uart_receive_buf() only, so your v2 can sit on top of it or beside
+it.
+
+-- 
+Thanks,
+Sasha
