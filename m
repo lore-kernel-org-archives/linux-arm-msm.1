@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798226940;
-	b=tALy455vgfppXENqU/v2ufQcTRiBnosvmJZV2lQcWJJyRWwP5+tYBq5TNcVuAiHWiufZ
-	 DuuKG38Eqp0hRBxUqasGN1fEwkd/5qRt3KgKl3Y/4DWGuv3JYonk0Rx39xWXfmjy+Rxcu
-	 p9S00GVgqfBO3Mlk7c6D2NEJsnt9eZhSn0PDBzZrcWZI4mn+PPRiTrtTdfk1i51gF9TFC
-	 6Ptw6Ffek5HPd0wNcDSiGVA8vrvkArYdDKuF4riFMSw+UaN+txAfFPqweqrcwvuFRJi3x
-	 +hHXUuM2lWNBD5jLzfoHd1R3O0sqMST2p3Vk+jvP1uhynEBLZlOLEQdFczpuSG0IsBQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798226940;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eGPGZ70dNzhTbxbs6t6YEE0xwRDpZFQXjq9y7YNdvKU=;
-	b=zDE2gikSKuq6+DyHhFy0fUG7PIy6A7k04a4WUqOc2cERwWc4ROkmOZ3JCcjIgbz3o2Tc
-	 s0/EeQSFs9VH7cXuQzA0WbkN6QKwNQqYcQcHuegamCoBu0MaJQFUgeDO51Bdmdxhb8O9L
-	 Cs+rafv8ZuinNBb/u6cDZ0+svHYHlq9OIB4c2RSg/YNM6x3uHHb8d2j9UerG0SYKBY4+7
-	 i1eJsLAuAfLAG8ICBflzGdY3A/5rUnMsjmZKB4/8kPLPutg9hL8+306vFLEdbZ23xlctx
-	 JGt+XGla2s1Av60ka76ey9CgJVzmKR0EBPXEQdrnZEPam59r3vJJ+tkMyxkr5URqEVg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ejRTt/wf";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798226964;
+	b=qDJV61jRW/XMOSbM1qVoVsUydfA0vPeYzwX56DMXUKgUm/8Kmzk4CEihQBXa1+jUCIVW
+	 ufnyzEeG9vhWAVTR+NocxaYT/iU8tB0OklrYrHd3SBL+lCBXvZUFWeK92sUVU7xYZf6ie
+	 7gGeqtbl+uT7E2mqNfgFQdPfRQiSGerq6qGGeuHddTsRaTpGuH1E8QlOBz715If9Tb1fU
+	 MRFgy7ot9SZ39fWKRnVnDDUQLwZSKK3ro+9JlLNqa5jX109YVOBDMCWV6w9M2IXESReMD
+	 fFIIE3xARSoaadnGe2Zgkn/iMufsFm0/niMmM2jsbnXNzL8jOjplVc43ARrzrskvCTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798226964;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=S9eDtQeiLq8ZQtdxwTZJrhvoOq+sU0OXA0Di/XPIem0=;
+	b=BITAImr5AdFHX/s/ObrIC/B5htXZD9JQ8HAAJQ4v6Xh0Mixh+5zBB82UtYRetWQ1xpoJ
+	 Z1jpcF007MJnSdfNxpUNwQZei3bSCaT28McyCsOW/Ec7xv3Q0BPTnHSjYb+w24PCuwGpa
+	 PTzDzEJGXZ5I7hUQKPFnTmtkylJTkfQpp/rvFC6fRMd9V6rdDmQP0qQrNOrcXWaHHSi1q
+	 wllHpZAweHgTcpSiHU6DYr3uBh1MYtZnpxh4b7uItX4w4ax5FnYVrxJ9iDlarfcD0RDQT
+	 SNUfMMyII1Lk+oRV9Eb3ANtcU6IWEa9A8nRfVthjKd28KAq3sPRGBTBpW58Z4P4OSMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=My9WLFiG;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67866606A681;
-	Fri, 25 Dec 2026 19:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D056606A31A;
+	Fri, 25 Dec 2026 19:29:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ejRTt/wf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798226940;
-	b=PowoxoBoQgp4IVo9/OlOzIuOPqTmftNl5lwUMlxZ5J59wZLPxZlYz1KCsg1e18317unf
-	 6owJ4oul4nj1UHkPwAdF+deFAz010lud3vQoRy23jfo6t0CO6DBziIPRAvu8eFAipInAC
-	 eScAVPFlOMMTPK0D4SPjiOI4C2oud9FBR+4KXyd40ZWNqOyJXgINRs10NLzUAW+LT/rGJ
-	 F0QRS6hcAVHts3jpcaGMVegzpNQaqnplOv1D5Whi3g/zFeRPgpRNPaDRg7c+k3yiLALPf
-	 p5R47QdC3W0LKiD7e5ASj9xnLTAzfaRmod3oTz5z3p29ZF7yzQ8GQdfZpynjO9ivaaw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798226940;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eGPGZ70dNzhTbxbs6t6YEE0xwRDpZFQXjq9y7YNdvKU=;
-	b=poPqEkV6+xVb+JmDBHOhygBb67V0salhPcES9S4/Hp7PA3ivYg28hoQOvvJp+gynUHo9
-	 OWlTZH4/LCRxkfaixBVOHKx5Uh0Pne4TkkkBYtyZpFgzUOX9O8+8jlw/XhsZ5NuAJU8Ay
-	 Hg0s2NLDyOk784u2pwq1yR7WMeHQ8UH9FEyEKw96xzjvSDoYY5qv+3KNviuaQmqCvgCJx
-	 FvIeCDIuv8wQbjfgklmFzJrmSwpdkHQvmn4SOoeVCka62h0IOzpoOINprjXJ39BdgFsKw
-	 HIjO1R7Q1IJ4abHp9QW8I4/yNqMWz2aPfpFINfhgrata5hHp08yGtC75OugW2EME/AQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 660201F000DD;
-	Fri, 25 Dec 2026 19:28:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=My9WLFiG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040F21F000D9;
+	Fri, 25 Dec 2026 19:29:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798226940;
-	bh=eGPGZ70dNzhTbxbs6t6YEE0xwRDpZFQXjq9y7YNdvKU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ejRTt/wfnEmzUE8tr8wTsKMzXlF/sRaltx8/lcRwbitLiOLPhuAB0WMfTqlpb9Yck
-	 bVI0JD9VhLVIZh8OFaQxY3Z/tiJNQfVaIdAKIPLlAVd7wmrKHCpmybTV97cLzIYlh/
-	 PKSyxSajVy4bMyrtv2T9R9O2rnaZuy+1CQWbVdqqN3ZSK8t0mjC2VExtGV4qTECSC6
-	 NkUhbIJRynKDdrhTaUbpc45EUYKkm9nu57/l4XoCzTJPaKZfv2xgsPubNi/IVXY/UJ
-	 PWselnl2PLLVCeHBOQ8L1PcSDk+sOxRI5IsLFq1uns108fMtorvXL69mIUP77+fgSP
-	 hxVrw3kq0+AAQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DE37B57A50;
-	Fri, 25 Dec 2026 19:28:58 +0000 (UTC)
-From: David Heidelberg via B4 Relay <devnull+david.ixit.cz@kernel.org>
-Date: Fri, 25 Dec 2026 20:28:56 +0100
-Subject: [PATCH v2 4/4] arm64: dts: qcom: pmi8998: Add DCIN plugin
- interrupt to the charger
+	s=k20260515; t=1798226964;
+	bh=S9eDtQeiLq8ZQtdxwTZJrhvoOq+sU0OXA0Di/XPIem0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=My9WLFiG6Styn8I4VrFKG9t7HgVro6EdVqLrmp7PGw8oNZ1Ux8EPSnmAM1B8rbbMo
+	 veKnJeM72JpqjGiSXxns4RuvIQBJ8WZSwVArwYgbqPL/vjTKL+eCAybVUKDvnYtcdY
+	 d+w6L3GBmGUVgn8kt3CMzbbDuess7hvGyZvkR+bHQ1SOe7yf/IVan/oPZamEex3Isx
+	 eZzVjrFsw4W0kaYxhhTglF7Wxn2IRJivcug6WCoB83XG3Nyffa4gs5vJHrCwHzZ/wL
+	 A0E9qGrH2HayZjfSpwqmlRAJGeIS+oRaic3xy4YUVIRI2wsdyNPiPy0PZDIQBhXlNG
+	 kDbgMqFtr8gaA==
+Message-ID: <sashiko-outbox-288398@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sdm450: Add initial support
+ for Samsung Galaxy A20s
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261225-a20s-v2-2-bb6af1d21315@mainlining.org>
+References: <20261225-a20s-v2-0-bb6af1d21315@mainlining.org>
+ <20261225-a20s-v2-2-bb6af1d21315@mainlining.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,84 +61,52 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-smbx-dcin-v2-4-fc07f2c9d1ab@ixit.cz>
-References: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
-In-Reply-To: <20261225-smbx-dcin-v2-0-fc07f2c9d1ab@ixit.cz>
-To: Casey Connolly <casey.connolly@linaro.org>, 
- Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, 
- devicetree@vger.kernel.org, phone-devel@vger.kernel.org, 
- David Heidelberg <david@ixit.cz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1367; i=david@ixit.cz;
- h=from:subject:message-id;
- bh=DYRzzNODB46rAK/Cw5BUHZnjMBd5GIhehrvvpEp7DT0=;
- b=owEBbQKS/ZANAwAIAWACP8TTSSByAcsmYgBrLsP43fcnouEhoj4M377VFtMjbdd6IeJpFQhHw
- j3h/ImTu4yJAjMEAAEIAB0WIQTXegnP7twrvVOnBHRgAj/E00kgcgUCay7D+AAKCRBgAj/E00kg
- cnhMEACVsz7yPO1+5i2Oh5JkkOYUmfgzSCmVpYo0WMM91jsEjfwDQXNzFAKH5Z20giEqVqZygYq
- 4hhn9UhgUisHflzCIQ6uV9NPW0XqiStqJxl6ZiOeRj47jqQex8dHojEpXPS2vdwePXhGmhWfs7H
- A9Sf1LFfa53TlXt00ySavrMSEI2wJj9ieltGNigZzubuUPr8h0n02Yz9RRsloXj3dEdp6eMlYgA
- 7BwWX2vZ4oGoADy5qxs/acK6nVZD3ecJ0zX8uLCJqitcg+MK7dzna2rlmUhQHpi1sPbOvDS6q0L
- NYCqAsOGol4COWu4uWqFOqIfy/9x/Ox1NeBEpdp9oHHBza63dj43xdtkd2U0mJ7wOknGH7v15ix
- RxgMcD3lu+pSzEq5lUbVDGR6942u5fbGrwDlKgkqvXLghq/rzUu6hISGW7HX7U3VBu2p7f6nusV
- AFHWRjgypSVqD4rpJ0xpjZU0YOpdXlix6nj8x6jDGu40hdlyyGVMbP+MFvR0a1uNwMGVziznqvK
- qEIXnBDJ/uNCEgmsdD3qoQsTgVitn4pxmsBkAKrJp5ntbH9IsN0drvK9TvR6zYA/k4lydX2W/h1
- 6fsDWF+4TXOv9GuVt0V/o6aF7qG7DA3wTcA4RTcA1a0B/zWzxYt3ygxm0wq8SgM7VDHCpQZD51b
- Ln7FiRZi8TQwq7g==
-X-Developer-Key: i=david@ixit.cz; a=openpgp;
- fpr=D77A09CFEEDC2BBD53A7047460023FC4D3492072
-X-Endpoint-Received: by B4 Relay for david@ixit.cz/default with auth_id=355
-X-Original-From: David Heidelberg <david@ixit.cz>
-Reply-To: david@ixit.cz
-Content-Transfer-Encoding: 7bit
+Date: Fri, 25 Dec 2026 19:29:23 +0000
 
-From: David Heidelberg <david@ixit.cz>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] arm64: dts: qcom: sdm450-samsung-a20s: spurious manual
+  __symbols__ node
+--
 
-Describe the DCIN plug-in interrupt so the charger driver can react to
-supplies on the DCIN input, such as a wireless power receiver.
+commit 95ac1eb289a14746c5a39ee14d6ee904ec52987a
+Author: Barnab=C3=A1s Cz=C3=A9m=C3=A1n <barnabas.czeman@mainlining.org>
 
-Signed-off-by: David Heidelberg <david@ixit.cz>
----
- arch/arm64/boot/dts/qcom/pmi8998.dtsi | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+arm64: dts: qcom: sdm450: Add initial support for Samsung Galaxy A20s
 
-diff --git a/arch/arm64/boot/dts/qcom/pmi8998.dtsi b/arch/arm64/boot/dts/qcom/pmi8998.dtsi
-index c2e09179b1770..c08568af0e30d 100644
---- a/arch/arm64/boot/dts/qcom/pmi8998.dtsi
-+++ b/arch/arm64/boot/dts/qcom/pmi8998.dtsi
-@@ -12,22 +12,24 @@ pmi8998_lsid0: pmic@2 {
- 		pmi8998_charger: charger@1000 {
- 			compatible = "qcom,pmi8998-charger";
- 			reg = <0x1000>;
- 
- 			interrupts = <0x2 0x13 0x4 IRQ_TYPE_EDGE_BOTH>,
- 				     <0x2 0x12 0x2 IRQ_TYPE_EDGE_BOTH>,
- 				     <0x2 0x16 0x1 IRQ_TYPE_EDGE_RISING>,
- 				     <0x2 0x13 0x6 IRQ_TYPE_EDGE_RISING>,
--				     <0x2 0x10 0x1 IRQ_TYPE_EDGE_RISING>;
-+				     <0x2 0x10 0x1 IRQ_TYPE_EDGE_RISING>,
-+				     <0x2 0x14 0x4 IRQ_TYPE_EDGE_BOTH>;
- 			interrupt-names = "usb-plugin",
- 					  "bat-ov",
- 					  "wdog-bark",
- 					  "usbin-icl-change",
--					  "chg-state-change";
-+					  "chg-state-change",
-+					  "dcin-plugin";
- 
- 			io-channels = <&pmi8998_rradc 3>,
- 				      <&pmi8998_rradc 4>;
- 			io-channel-names = "usbin_i", "usbin_v";
- 
- 			status = "disabled";
- 		};
- 
+This commit adds the initial devicetree for the SDM450-based Samsung Galaxy
+A20s and adds it to the Qualcomm arm64 dts Makefile.
 
--- 
-2.55.0
+> diff --git a/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts b/arch/arm6=
+4/boot/dts/qcom/sdm450-samsung-a20s.dts
+> new file mode 100644
+> index 0000000000000..98b1c15ddaedc
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/sdm450-samsung-a20s.dts
+> @@ -0,0 +1,292 @@
 
+[ ... ]
 
+> +	vph_pwr: regulator-vph-pwr {
+> +		compatible =3D "regulator-fixed";
+> +		regulator-name =3D "vph_pwr";
+> +		regulator-min-microvolt =3D <3700000>;
+> +		regulator-max-microvolt =3D <3700000>;
+> +		regulator-always-on;
+> +		regulator-boot-on;
+> +	};
+> +
+> +	__symbols__ {};
+> +};
+
+[Severity: Low]
+Should this empty __symbols__ node be dropped?
+
+dtc generates /__symbols__ automatically with -@ and runs its checks first,
+so a manual node triggers a W=3D2 node_name_chars_strict warning on the
+underscores.  It also leaves an empty /__symbols__ node in DTBs built
+without -@, causing fdtoverlay to suppress its missing-symbols diagnostic.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-a20s-v2-0-=
+bb6af1d21315@mainlining.org?part=3D2
