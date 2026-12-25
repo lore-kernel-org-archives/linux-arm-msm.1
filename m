@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798216094;
-	b=hCHRy7s8Toegx8m4HMfFN6Wg9V30AikVR/+FR8KtupFUvD6yNcz65A8hDZxNyXybZl02
-	 VRpFtmaJSgy0RISHsZnKFRc1gaQxgZTFecPA4g2hm09Q5ySYOhHJvh+nBla4Fb9xsTxk8
-	 oc4AqF38Kgc+CVWSdy3kCE7NPYRKg41JbmvZfHem6rrYRQgf2l8AWcS6sM6O/X2Qw9AoD
-	 OEsQSrvnvOajbnDzPzyCdWLw/jhnVyz4RfDggnq8ywkhos4DVxWlHPknd0puiokRmhhg1
-	 3KBH8c9rl8ysnnYgX0Nf3e9ZZf56svHBq5PW8owDjT+9hX/EcUgd8uDs1sjlRaRLDvw==
+	t=1798216105;
+	b=JuWHdo4CnPmgTXoyqeixBGSQamxgQKPA8+8va4dpH+wtztpo1A5Irp4Iaioy907RA8LF
+	 2alpku2M3C1ALTSk7OwtiXMN0epkNFnBQVhzMx1D9RWEB1ouC9Kv0Cv78xBymFvWVfNik
+	 109hM6Mx2XKWhzwthsDF0VxG1VtskwGdcwW7C2G7chj8ut3GFYRXOMFpTLo0aGLEGVuCm
+	 BOr0rxvobT33iOyif8U4AtgCHJbDTeP6KaPIiaMcOR1shHXzx0kZ3hRUxlYs05/Fw+hbK
+	 fprzhjHNPH0FN3NJtq5G3hWumT0/eCfBCrIVLFmZfWAPhn/DNl/3hrp6Zmt+zUDOQMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798216094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798216105;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=OE6EmT27nIz/q9jdcgcTQYS45fz1kAArst8/AozB+Fk=;
-	b=ODWRPZMYYxCiLXM71HthpgMfPHCaeb7i4jRsDmql7n4lAIzTMXY9od2kqIGIQyzDLR80
-	 SkS604elkA1lRZGkjTh2wq/uFIY6hodTlJnPBaNrLBwsdL0CONcJBY0vW+hNW60pwJVHQ
-	 sQ1Xt0p1GrDKjxPIQ70EriYrqqkiBw1rKTF0DPKpxfRkddzogMWh4wyisp1yABz7Rg82o
-	 raixlF5i91sQfx6JaUW/mBFasxkyr4Gn27PT4VC81+Cg2+zE3NEgsI96Uqv+VYd2akzQy
-	 uwite3OtCb3hurHqmqN/0U1AoBXwgTMWDPlfDt2ooJ7EQJvhGJ8Kea3u4sOdgouWwHQ==
+	bh=lP3i98LSLe4tRoLP+rhuqA/UcCslrfhKUlsakpSeWY0=;
+	b=mnnGrSDqJ3q2vQkdIFsazBZlCTCOTJdEI1PbENnwqx4QHOqW9KbjLdebBg4x3gOgRuNg
+	 NluaK2CBhh3KO62dy9gP++N8bIadinJ09i2q6sSvKd7ky05lKFPA+MawWZebh7cR0V4+E
+	 9MTdET41ITB7kNDycK15Dzp5OnDIhGcC34z80v6o/XzAy568AmCYSWXoQ/vwz2S9gakxQ
+	 sDbRMMob8u3pXYzD0bOyBaFwtinGd4QbxqPISVinaTo4EcsQpdrVJkH1YnWjuBf2MGRJn
+	 8/VolZCTna9N3tlY4R/CiTK2GLnLaVndSCkJeVsd/ACF2MeKklJZp0QC0Zig4uWlPUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TKSoBxEa;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QRaTfh5Q;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HugdVcFN;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="RqE7/RVD";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE5EA606A323
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 16:28:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE5EA606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3633A606A322
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 16:28:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3633A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TKSoBxEa;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QRaTfh5Q
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPG1LTk4118382
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 16:28:12 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HugdVcFN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RqE7/RVD
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPG1I4P2519258
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 16:28:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	OE6EmT27nIz/q9jdcgcTQYS45fz1kAArst8/AozB+Fk=; b=TKSoBxEaTczn5CdR
-	9SfkcgXfYQxnNuc4Qk5blW/dR7cAIH0Ul9fM5K7UUekzoIHgwRGC4JbC5XhcZlB+
-	V5bVb0MSoyRHQ4Vplq+nEpEjI7KQUXl+TJKg6JvuZXSvVYWEQOe8l4qb7IcqGsTB
-	q2AOfcNZnhBfDaklZtGSULE0zlJ0eQIUCm9rsIIJ6XkETQqI+/8AdOfCbagyGS8e
-	FaAV2VaM8XVWBylk3YA6K3qg/lKUO4Enh8jMAvu7ljDjcDxWhT89ThFpl178PMI6
-	nnxZ35ZRmrruHEaeOBZ7TKKgpXB6XQD+6SksjvKsHFHucfR7apB+qujOMYOpChJ7
-	2PNSdA==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jsbug9wc7-1
+	lP3i98LSLe4tRoLP+rhuqA/UcCslrfhKUlsakpSeWY0=; b=HugdVcFNnkuNUouz
+	fpmZ47g5vM/L9fSHCAs25WW5lEAYuFyRy889kSh2TBSuLJqCMHxr2YWPIxIbvhxV
+	PGCjDPyG/Kqod44mWUVKDShJpi2lJ50GREqI3ZEIAN4LliE/rsusO/S/JF+r0u7u
+	MQuYkV/xvit1BTYJr4DodhJubNI1iLOp+Dso0hQR8KCZyUW/mr7XcUklXyK/bNWm
+	/JMZWS7/Ujt/uqnhDJgNbozg7SCsoxfKotC4Ryh8WvBz7aYgyKsS/Me7r4gYiXLx
+	6zcMG9YtCBqCVCYaafBtNEc5sV55RMe3Xle+7TYMPbGXLQb5ymsmcoRbtBkiNJXQ
+	NlActw==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jsk3v14yy-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 16:28:12 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38aa8523538so4001501eec.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 08:28:12 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 16:28:22 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1d1abd4ed9aso1961093c88.0
+        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 08:28:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798216092; x=1798820892; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798216101; x=1798820901; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OE6EmT27nIz/q9jdcgcTQYS45fz1kAArst8/AozB+Fk=;
-        b=QRaTfh5Qtgorcxgm+jmSyPJ0JpDR7Gd+pMfkQDCOVUSGzvane6WJrmpaBopi45q31N
-         NC3I0XBOWOuA/0Nn6RMlWmrcr/+2Tj+iHnxDc1DOxgsKOTmVR9mSTZLRxBkdVk/w8ifQ
-         UTcVWQxqR9IhB+rfERdSBe0uzNKcmawZC1hRTNdY/zrgTAgrqC5JROFC6uuehYD5JrxM
-         r9ain5e/7t1F+uowU6uKIFnuqjhjSzFLDMb1Fqs4M6OMT08HxgxfnlPdvYU06A9koamy
-         qDKTr/poYX+h0eTBFdUTJe6yJLlqGnMy8VrHC/etqtWhUq+6Hu3Tg9pWTK48/g26/C9Z
-         6l9A==
+        bh=lP3i98LSLe4tRoLP+rhuqA/UcCslrfhKUlsakpSeWY0=;
+        b=RqE7/RVDFlCm8/bD+kxzigqz1t5vdBfMeDr0DlBICVZlaj0f7nopd3dc9G35Y10fwn
+         eDNv0ppcUZRWqshS96du+3Oh5n53dQNk1advDTPu4LdZoFJQ4d563ATPbnx3gGqQSDxl
+         VIaAATKIZffLDBPLowqTVJNbrTcDpUUElrIWxlBFy1zNxw4hqlQapDZXVl3nFIuCvwM2
+         k5sagxOjYOh/u/CFA5+ycs2aR881SftyS8f5DM+ldM6BuCW8uhF1lrPeENnHYjQ9/fq4
+         eu33V66M4ttCuZcMuL3iOJI68hHTSPNXoKiHWq17Q2ekLGUxxBBnObV9BFv5xrsqkNjD
+         FiZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798216092; x=1798820892;
+        d=1e100.net; s=20260707; t=1798216101; x=1798820901;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OE6EmT27nIz/q9jdcgcTQYS45fz1kAArst8/AozB+Fk=;
-        b=yjnf4bxPW78wGjR9nmj6s2U9TglQuPjxgrw+6kvpxxjpy0Pm4xT2GtznHq2eB86X/L
-         0cOqqFBBcknBX44AaIeB4vsdhyDmULcyenZ4kCVq+jayjuLdRZc9RjJ6QH5BgR/GUH2E
-         4lvCb/TVrPoDeA16zJZ7Ono2nZcZFUcHVVOFonUvDlOsyyrNXzRdqur1dGSf3bxqmm77
-         0af0kMFnJOETfDOXGzNdP5N/rbR4JVRwv24y0Z45297o1z9GeYV91kX7SUXmfFWcOW9W
-         rHRSgegdeAbGiv+fz0tJF67l3VO4VqAx2KXOLWwEP1f8O7zdRzM5YM00fWGMIy5nMdTw
-         Y5xw==
-X-Forwarded-Encrypted: i=1; AL+hErGLEh2JhjdAWjYNyTWSqkt2rRFrfeWYRC+pQz61WcRsGUMGel8sf/S58CxqlolUVupHuTHvJI51kMBX3+1j@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQGWZipMcuPleoDL24mSY5jb7L2xpo7tvF8e8pycy+LlLRiqVI
-	S6wJkcz4V7H9OVhjLkH5e0bD3ZlA+W59WPHwrlyJOvRLgmK9zVm4PUPMQYsDBpZzDr9sYnhoKvs
-	OfI4rcBNSXuQ5I5WmW+4XyGGROwsYxNzIVNTI8HTOnVPazXBH6OiseDdYNgVh9Y0cGvYk
-X-Gm-Gg: AZFdTZccZ5zJMsVO/+ujrlZHy21TuQUUvKv0bHJeH1+FWg/Kvr1yobT7O2NEWKSXE1/
-	cpHUvi3s4MngtR64ZDqDX1KbGJ51SvGhVRITKK2SroiUzC0pSPEwUKqJu5JfcHRpXd62cD/hnFP
-	XLfcuYSdFVUa+zlA0GRWzRzkg37kqw16kluquGdic2ByD63kb8mesYHQx/bFA0AR04zf2bYHRhi
-	4E1FXYVWixPtl2/zyScizBhCJM9xiS4SR02vhsxiFYZ7Aegxg74mjaWou5pGLqN+FOyZ2Hno9wZ
-	RDTUWkbZDIYWaby7i6l+bcH4DkfLkCD60Qn/QsBjDysDidm4IHFbO4sY2ezhavKWoDMN1c6Fz9z
-	QNq+C/3Z6GTNWJ8UgAopt5/vlg8YMKJFQWzqaoYQFm6fvBpSqv67bnImZkFvw3HnNF1R1tmBLZT
-	0TAvwQTzQ7yh6d9iI=
-X-Received: by 2002:a05:7300:7481:b0:361:167c:2364 with SMTP id 5a478bee46e88-38b2783baeamr21310553eec.8.1798216091618;
-        Fri, 25 Dec 2026 08:28:11 -0800 (PST)
-X-Received: by 2002:a05:7300:7481:b0:361:167c:2364 with SMTP id 5a478bee46e88-38b2783baeamr21310510eec.8.1798216091026;
-        Fri, 25 Dec 2026 08:28:11 -0800 (PST)
+        bh=lP3i98LSLe4tRoLP+rhuqA/UcCslrfhKUlsakpSeWY0=;
+        b=RNXWuCPnL5BFg0wH8DsARKA5d1e9jzyookD1AeFOH5rjk5cnX5a1mGHzoTQibCGtds
+         Yebk6RrztDS8Ov1UpXkPii6LoeBtIae1kx/7cJDnTd8sVfWjw2dX7xLsyt1pn8XiOiOw
+         poZFrRXQFtWAaKAl/cSsoPiJF/NnKoasGP+paFf2kyg2bsIkeSXGALvcFm3a9EYR1BYW
+         26LQ7cZFm45NSd6a4rQtOcoPpAUQQckSJYOJDe2mdtQrbMjJI82YkneH5wPxX9IHSjDG
+         7eu889tcj5/iFeHfVAF6NCqiwMJvwF3aG0obp73CDeYkbmp2WDwLhn70RBqfjpBu+ShB
+         zVqQ==
+X-Forwarded-Encrypted: i=1; AL+hErFebqxfX9sJ87uBD/AWHxClyMX4THsjjxTbPJrYHuwSguRi0O/JsoT+3UpMYriu2d44K3rkt9Qw0FwD/Fqi@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDOddRcqQtlk+4E074j9iDBijZfAzo6e7oocji3Zjb03GoZgpD
+	m/Cv5LIJyLfvG7kml+CB/ISUpE+R9yEgYmDle+AEsH8pcF38Uy4W2TLFcRJhPofw8lC4umM/hQX
+	lTpkmoKMRfMUZUrVum+J/QpHQKb8W2Z9SdRB7khYd6Zt5HylwuUg8E9/cTKQZz0gQu4Gh
+X-Gm-Gg: AZFdTZcOZQn1wTrovhZiwEVXmykEWEo0vsr/F7/sDYm8cx033wz9h2mSjzW5vU83sZo
+	zA202oTGkv4MmQfhmUEaZ4NRlyLqTRFXmIvZsAjhgXH+m+Ys4hH6bHMfyEh1dovQG41p9vQNkYZ
+	6gYe2E7Vjqta2SRo1y5Vw+DUFWs/OK74W2WjUxNvl9vQneAgqM6CTjSXGx1iVRwEUrlUeGpdWag
+	MNj68D9SqAtCuLYnF0mLQw730bS+/700Q/iTbyz9cEbW7cm6gHdCFW4gCVG83vTplVdD6DvZpSJ
+	pBcb7+tllhfS5l4Xv36ASl+Yr44dwRsnWa/XsOVXff7NFuxfMM1vCHMlL9dg6TnUWnwI16BA3Xn
+	eAVe2kc7noA62jc9GfbcQ8BcO5BKQZusj4bGKxsPfyIQ0lXazKRqEO3ULWN+J4mEV4ZaKgcmZpX
+	DjlOvvXxo5fEZRL2k=
+X-Received: by 2002:a05:701a:cc02:10b0:1c7:592a:50a7 with SMTP id a92af1059eb24-1c9b8c2a1c9mr12520003c88.23.1798216100205;
+        Fri, 25 Dec 2026 08:28:20 -0800 (PST)
+X-Received: by 2002:a05:701a:cc02:10b0:1c7:592a:50a7 with SMTP id a92af1059eb24-1c9b8c2a1c9mr12519970c88.23.1798216099398;
+        Fri, 25 Dec 2026 08:28:19 -0800 (PST)
 Received: from hu-jkona-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm59840220c88.1.2026.12.25.08.28.04
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm59840220c88.1.2026.12.25.08.28.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 08:28:10 -0800 (PST)
+        Fri, 25 Dec 2026 08:28:17 -0800 (PST)
 From: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Date: Fri, 25 Dec 2026 21:57:38 +0530
-Subject: [PATCH v2 02/11] dt-bindings: clock: qcom,sm8550-dispcc: Add
- display CESTA support on SM8750
+Date: Fri, 25 Dec 2026 21:57:39 +0530
+Subject: [PATCH v2 03/11] soc: qcom: Introduce CESTA resource manager
+ driver
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-cesta-sm870-dispcc-v2-2-236c24399aea@oss.qualcomm.com>
+Message-Id: <20261225-cesta-sm870-dispcc-v2-3-236c24399aea@oss.qualcomm.com>
 References: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
 In-Reply-To: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -138,103 +138,1452 @@ Cc: Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
         Taniya Das <taniya.das@oss.qualcomm.com>,
         Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Proofpoint-GUID: -_Ljz78PZnM1Ed-F94CWSTu23pvKhOE-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA2NSBTYWx0ZWRfX9J9aWQVGK7b1
- bOyjfm3H+Ie/S73AAexPx9HVrPHH51H0tUruZ0BJPwfTQzxYnl8kA7Qu13VbwNsMAxMGO74CQel
- iqT0eebB4hkAWbrwwP3Fs1DI5tlxpqHlV7SAXbmbAUBzjDCZ80vLuvXGPchGRmIK82mS2hCxkqJ
- OMlqEcN0J+US/rF2ZIMvyL3O9iL9m/ic6QAoxNF2V3lUeoQp+Jf1fL4bUK2eTyiik+DNvJINb7p
- kEqoBULzHeskUY0RSdK02gP+X82+Y9M8dJDpx7yoY7qlQPIQY+551ELRiWGgktJ36EpETbpckG+
- zrMIc4DdMsv5pMOPmT8IGKU+O6BSrScAMxSRw85XU8RdwgBvNIfbNE2GjKGrdwYfwlafe1/cDK+
- 9XKazRIyes6ZsianGB5eXmqTOpvUJMwNmD2f8Z8haBvty/CpPf2Py9hyG7xFCcKMxoc/uupVvjS
- YTVuBKYO4K2Q6ALvWCA==
-X-Authority-Analysis: v=2.4 cv=Yq+a1IYX c=1 sm=1 tr=0 ts=6b2e999c cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA2NSBTYWx0ZWRfX8nI17Rn2sUXK
+ 9e7VxVFbwvIJqgoyc0PyKWjh80x8ILiL4wwxP1tOWMWTneTJruTSXcvozs+noxjTKwBhvRAqO4V
+ WHIqpZJOkXh2OV2zWfOk0ptIjFn2dYo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA2NSBTYWx0ZWRfXwSU0zRPfDJ9C
+ rFvQBiGpyGvacNI/Inf5RWLTIB4KRMgOYkm6jEncWsMHr1vKxI74WQw7ZpXzhfHQCmDs+MDGedC
+ e4M2Mwonm+0fdBEOEAJQtXPOf7RigwgMCpOvlwJsmY259ZVQufNSJ25nVL24Iq2xhAMMr38ZzV2
+ IkGBtYwkzRmXs3GYYgaRmKPRfuOVKLAH39L6J2Jy7mGeM2j+95oKSvflfnVPdGYADuBm3b1KX9H
+ G/uwrcT7dDDP9MwfVXAmV0jI6hloKtdsDct/1VRxe1zQQQlIpybHZ3hZe1TlojXjdsPTatvpZCF
+ VjsfBTW3l4jVgA5XGrFaajsLacKqy8T1FLydSnfonQavGkoyekbyrnQHR4P4vrweiLj8ZB+UwxG
+ 6H08c6Qw5CosTU938l8nSuteWqvNYPwf3jFAwJaupksqelf+GdYowWqQpchzA0BBsEJiepiMWLL
+ nr5jc7YUmxyYOw7n78Q==
+X-Proofpoint-ORIG-GUID: uYl5d5MMxLBXRTCqNAxTz0oUMLBQ2g8H
+X-Authority-Analysis: v=2.4 cv=Ho3jiETS c=1 sm=1 tr=0 ts=6b2e99a6 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=Bd7kHppF4c2EC3bXB3MA:9 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA2NSBTYWx0ZWRfX1LvWTVA88RJI
- 1+fp7dyn/zIBXbeR0G2xIuZDJebbuwxY4XSib/O9J7xiyJlxlMahWIFwtcZh6GaWUDpqjxBtpOr
- jazYQcLFDpesr1f43KhyJaooumKCLX4=
-X-Proofpoint-ORIG-GUID: -_Ljz78PZnM1Ed-F94CWSTu23pvKhOE-
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=Gk1Trl29v8J5bwsCqZAA:9
+ a=rzSXFX2UizuoGCKU:21 a=QEXdDO2ut3YA:10 a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-GUID: uYl5d5MMxLBXRTCqNAxTz0oUMLBQ2g8H
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-25_05,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 clxscore=1015 priorityscore=1501 impostorscore=0
- malwarescore=0 lowpriorityscore=0 bulkscore=0 spamscore=0 adultscore=0
+ phishscore=0 priorityscore=1501 bulkscore=0 suspectscore=0 adultscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 spamscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250065
 
-On SM8750, a subset of DISPCC clocks is controlled by the display CESTA
-(Client State Aggregator) hardware. These clocks can be scaled to the
-desired frequency by sending votes to the display CRM(CESTA Resource
-manager) instead of programming DISPCC registers directly. Add bindings
-to allow the DISPCC node to reference the display CRM node for sending
-votes to CESTA hardware.
+From: Maulik Shah <maulik.shah@oss.qualcomm.com>
 
+Add a driver for the Qualcomm CESTA (Client State Aggregation) Resource
+Manager (CRM). Software Direct Resource Voters (DRVs) submit performance
+levels for local clocks, bandwidth votes for local interconnects and
+pass-through bandwidth votes for global interconnects. CESTA aggregates
+these requests and scales the resources and associated voltage rails.
+
+Support separate active, sleep and wake votes, with completion interrupts
+for active requests. Describe the register layout, capabilities and
+software voter IDs in match data. The SM8750 display CRM uses DRVs 0, 2
+and 3, whose completion interrupts are looked up by name.
+
+Map the CRMC register region and expose raw RCG configuration and PLL
+L/alpha lookup table values to clock consumers. Keep the LUT layout in
+target data and validate the VCD, performance level and register type
+before reading. The caller keeps the CRM device powered during access.
+
+Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
 Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
 ---
- .../bindings/clock/qcom,sm8550-dispcc.yaml         | 41 ++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ MAINTAINERS                  |    9 +
+ drivers/soc/qcom/Kconfig     |    9 +
+ drivers/soc/qcom/Makefile    |    2 +
+ drivers/soc/qcom/crm.c       | 1107 ++++++++++++++++++++++++++++++++++++++++++
+ drivers/soc/qcom/trace-crm.h |  115 +++++
+ include/soc/qcom/crm.h       |   93 ++++
+ 6 files changed, 1335 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
-index 61f58fbd5bd21c7f36081e7ae066176fd19a5811..ce77dc946cf37a14030c899aef66bf34f0384cc8 100644
---- a/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
-@@ -63,6 +63,12 @@ properties:
-       A phandle to an OPP node describing required MMCX performance point.
-     maxItems: 1
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 89e33ec33fda71f8ac6a3f9bddfc04a37df282bd..668d5203a382f0a1dedc9f1a66d89cb59a9fa23f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23448,6 +23448,15 @@ F:	Documentation/admin-guide/media/qcom_camss.rst
+ F:	Documentation/devicetree/bindings/media/qcom,*camss*
+ F:	drivers/media/platform/qcom/camss/
  
-+  qcom,crm:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Phandle to the display CRM (CESTA Resource Manager) node, used to communicate
-+      with the display CESTA (Client State Aggregator) hardware.
++QUALCOMM CESTA RESOURCE MANAGER
++M:	Maulik Shah <maulik.shah@oss.qualcomm.com>
++L:	linux-arm-msm@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/soc/qcom/qcom,crm.yaml
++F:	drivers/soc/qcom/crm.c
++F:	drivers/soc/qcom/trace-crm.h
++F:	include/soc/qcom/crm.h
 +
- required:
-   - compatible
-   - clocks
-@@ -103,4 +109,39 @@ examples:
-       power-domains = <&rpmhpd RPMHPD_MMCX>;
-       required-opps = <&rpmhpd_opp_low_svs>;
-     };
+ QUALCOMM CLOCK DRIVERS
+ M:	Bjorn Andersson <andersson@kernel.org>
+ R:	Abel Vesa <abelvesa@kernel.org>
+diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
+index b1979886584ff485bf6ec41149d16a6e16fbbe64..abb596446b4cf08c16867fdc4d43e154f2b02402 100644
+--- a/drivers/soc/qcom/Kconfig
++++ b/drivers/soc/qcom/Kconfig
+@@ -37,6 +37,15 @@ config QCOM_COMMAND_DB
+ 	  resource on a RPM-hardened platform must use this database to get
+ 	  SoC specific identifier and information for the shared resources.
+ 
++config QCOM_CRM
++	tristate "Qualcomm CESTA Resource Manager (CRM) driver"
++	default ARCH_QCOM
++	help
++	  Support for the CESTA Resource Manager on Qualcomm SoCs. Software
++	  voters submit clock performance-level and interconnect bandwidth
++	  requests for resources local or global to a subsystem. CESTA
++	  aggregates these requests and applies the resulting resource state.
 +
-+  - |
-+    // Display clock controller node that controls some clocks
-+    // using display CESTA(Client state Aggregator) hardware
-+    #include <dt-bindings/clock/qcom,rpmh.h>
-+    #include <dt-bindings/power/qcom,rpmhpd.h>
+ config QCOM_GENI_SE
+ 	tristate "Qualcomm GENI Serial Engine Driver"
+ 	default ARCH_QCOM
+diff --git a/drivers/soc/qcom/Makefile b/drivers/soc/qcom/Makefile
+index 9ef0f11d015852d1f599769074d761f1140c08e9..65614a5ac328cb1ab0f0ba800767603d4e4bfe1b 100644
+--- a/drivers/soc/qcom/Makefile
++++ b/drivers/soc/qcom/Makefile
+@@ -1,9 +1,11 @@
+ # SPDX-License-Identifier: GPL-2.0
++CFLAGS_crm.o := -I$(src)
+ CFLAGS_rpmh-rsc.o := -I$(src)
+ CFLAGS_qcom_aoss.o := -I$(src)
+ obj-$(CONFIG_QCOM_AOSS_QMP) +=	qcom_aoss.o
+ obj-$(CONFIG_QCOM_GENI_SE) +=	qcom-geni-se.o
+ obj-$(CONFIG_QCOM_COMMAND_DB) += cmd-db.o
++obj-$(CONFIG_QCOM_CRM)	+= crm.o
+ obj-$(CONFIG_QCOM_GSBI)	+=	qcom_gsbi.o
+ obj-$(CONFIG_QCOM_MDT_LOADER)	+= mdt_loader.o
+ obj-$(CONFIG_QCOM_OCMEM)	+= ocmem.o
+diff --git a/drivers/soc/qcom/crm.c b/drivers/soc/qcom/crm.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..9400fa455c6e61340c720a430c58cdba33452d92
+--- /dev/null
++++ b/drivers/soc/qcom/crm.c
+@@ -0,0 +1,1107 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+    clock-controller@af00000 {
-+      compatible = "qcom,sm8750-dispcc";
-+      reg = <0x0af00000 0x20000>;
-+      clocks = <&rpmhcc RPMH_CXO_CLK>,
-+               <&rpmhcc RPMH_CXO_CLK_A>,
-+               <&gcc GCC_DISP_AHB_CLK>,
-+               <&sleep_clk>,
-+               <&dsi0_phy 0>,
-+               <&dsi0_phy 1>,
-+               <&dsi1_phy 0>,
-+               <&dsi1_phy 1>,
-+               <&dp0_phy 0>,
-+               <&dp0_phy 1>,
-+               <&dp1_phy 0>,
-+               <&dp1_phy 1>,
-+               <&dp2_phy 0>,
-+               <&dp2_phy 1>,
-+               <&dp3_phy 0>,
-+               <&dp3_phy 1>;
-+      power-domains = <&rpmhpd RPMHPD_MMCX>;
-+      required-opps = <&rpmhpd_opp_low_svs>;
++#include <linux/bitfield.h>
++#include <linux/delay.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/of_device.h>
++#include <linux/of_platform.h>
++#include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++#include <linux/wait.h>
 +
-+      qcom,crm = <&disp_crm>;
++#include <soc/qcom/crm.h>
 +
-+      #clock-cells = <1>;
-+      #power-domain-cells = <1>;
-+      #reset-cells = <1>;
-+    };
- ...
++#define CREATE_TRACE_POINTS
++#include "trace-crm.h"
++
++#define MAX_NAME_LENGTH			20
++
++/* Applicable for SW DRVs BW Registers */
++#define PERF_OL_VALUE_BITS		0x7
++
++/* Applicable for SW DRVs BW Registers */
++#define BW_VOTE_VALID			BIT(29)
++/* Applicable only for SW DRVs BW PT Registers */
++#define BW_PT_VOTE_VALID		BIT(29)
++#define BW_PT_VOTE_TRIGGER		BIT(0)
++/* Applicable only for SW DRVs BW Registers */
++#define BW_VOTE_RESP_REQ		BIT(31)
++
++/* Set 1 to Enable IRQ for each VCD */
++#define IRQ_ENABLE_BIT			BIT(0)
++#define IRQ_CLEAR_BIT			BIT(0)
++
++/* SW DRV has ACTIVE, SLEEP and WAKE PWR STATES */
++
++#define MAX_SW_DRV_PWR_STATES		3
++/* Time out for ACTIVE Only PWR STATE completion IRQ */
++#define CRM_TIMEOUT_MS			msecs_to_jiffies(10000)
++
++/*
++ * Here's a high level overview of CESTA - Client State Aggregation
++ *
++ * - CESTA resource manager (CRM) is used for client side resource management.
++ *   These local resources can be clocks or NoCs. A vote can be placed by DRVs
++ *   (Direct Resource Voters) which can be either SW DRV or HW DRV.
++ *
++ * - Current driver supports placing votes via SW DRVs.
++ *
++ * - A resource vote can be placed by voting to VCD (Virtual Clock Domain) or
++ *   Node (ND).
++ *   Vote can be in the form of
++ *   (1) performance operating level votes - Local clocks scaling
++ *   (2) bandwidth votes - Local NoCs scaling (Camera / Display NoC)
++ *   (3) bandwidth pass through votes - Global resource scaling (DDR)
++ *   Not all CRM can vote via all three forms
++ *
++ * - The base crm address is the DRV register space used to place votes.
++ *   Each VCD/ND/PT_ND has IRQ Status/Clear/Enable registers.
++ *
++ * - The config crm address provides the hardware configuration, including
++ *   version, num_perf_ol_vcds, num_nds, num_nds_pt and the number of SW DRVs.
++ *
++ * Here's a picture:
++ *
++ *  +--------------------------------------------------------+
++ *  | CRM                                                    |
++ *  |                                                        |
++ *  | +----------------------------------------------------+ |
++ *  | | SW DRV0                                            | |
++ *  | |                                                    | |
++ *  | | +--------------------------------------------- --+ | |
++ *  | | | PERF OL VCDs                                   | | |
++ *  | | | +--------------------------------------------+ | | |
++ *  | | | |VCD 0      |VCD 1      |....num_perf_ol_vcds| | | |
++ *  | | | |-----------|--------------------------------| | | |
++ *  | | | |IRQ STATUS |IRQ STATUS |... IRQ_STATUS      | | | |
++ *  | | | |IRQ CLEAR  |IRQ CLEAR  |... IRQ CLEAR       | | | |
++ *  | | | |IRQ ENABLE |IRQ ENABLE |... IRQ ENABLE      | | | |
++ *  | | | +--------------------------------------------+ | | |
++ *  | | |                                                | | |
++ *  | | +------------------------------------------------+ | |
++ *  | | | BW VOTE Nodes                                  | | |
++ *  | | | +--------------------------------------------+ | | |
++ *  | | | |Node 0     |Node 1     |....num_nds         | | | |
++ *  | | | |-----------|--------------------------------| | | |
++ *  | | | |IRQ STATUS |IRQ STATUS |... IRQ_STATUS      | | | |
++ *  | | | |IRQ CLEAR  |IRQ CLEAR  |... IRQ CLEAR       | | | |
++ *  | | | |IRQ ENABLE |IRQ ENABLE |... IRQ ENABLE      | | | |
++ *  | | | +--------------------------------------------+ | | |
++ *  | | |                                                | | |
++ *  | | +------------------------------------------------+ | |
++ *  | | | BW PT VOTE Nodes                               | | |
++ *  | | | +--------------------------------------------+ | | |
++ *  | | | |PT Node 0  |PT Node 1  |....num_nds_pt      | | | |
++ *  | | | |-----------|--------------------------------| | | |
++ *  | | | |IRQ STATUS                                  | | | |
++ *  | | | |IRQ CLEAR                                   | | | |
++ *  | | | |IRQ ENABLE                                  | | | |
++ *  | | | +--------------------------------------------+ | | |
++ *  | | |                                              | | | |
++ *  | | +------------------------------------------------+ | |
++ *  | |                       ......                       | |
++ *  | +----------------------------------------------------+ |
++ *  | |                                                    | |
++ *  | +----------------------------------------------------+ |
++ *  | | SW DRV1                                            | |
++ *  | | (same as DRV0)                                     | |
++ *  | +----------------------------------------------------+ |
++ *  |                         ......                         |
++ *  | +----------------------------------------------------+ |
++ *  | |Configuration                                       | |
++ *  | | +------------------------------------------------+ | |
++ *  | | | |VERSION  | CFG 1            |CFG 2          | | | |
++ *  | | | |---------|------------------|---------------| | | |
++ *  | | | |Major    | num_perf_ol_vcds |num_nds        | | | |
++ *  | | | |Minor    | num_nds_pt       |               | | | |
++ *  | | | |         | num_sw_drvs      |               | | | |
++ *  | | | +--------------------------------------------+ | | |
++ *  | | +------------------------------------------------+ | |
++ *  | +----------------------------------------------------+ |
++ *  +--------------------------------------------------------+
++ *
++ */
++
++ /**
++  * enum crm_cfg - Configuration registers space description for CRM
++  *
++  * This enumeration is used for three registers (CRM_VERSION, CRM_CFG_PARAM_1
++  * and CRM_CFG_PARAM_2) which are read only along with their bit meanings.
++  * The CRM_ENABLE indicates if the CRM is setup and enabled by firmware to be
++  * used. These are used during probe to setup DRVs.
++  *
++  * @CRM_VERSION:               Overall CRM version identifier.
++  * @MAJOR_VERSION:             Major version number of the CRM module.
++  * @MINOR_VERSION:             Minor version number of the CRM module.
++  * @CRM_CFG_PARAM_1:           Configuration parameter 1.
++  * @NUM_OF_NODES_PT:           Number of pass-through nodes.
++  * @NUM_VCD_VOTED_BY_BW:       Number of VCDs voted by bandwidth.
++  * @NUM_SW_DRVS:               Number of software drivers interacting with CRM.
++  * @NUM_OF_RAILS:              Number of power rails managed by CRM.
++  * @NUM_VCD_VOTED_BY_PERF_OL:   Number of VCDs voted by performance level.
++  * @CRM_CFG_PARAM_2:           Configuration parameter 2.
++  * @NUM_OF_NODES:              Total number of nodes managed by CRM.
++  * @NUM_OF_PERF_LVL_PER_VCD:   Number of performance levels per VCD.
++  * @CRM_ENABLE:                Flag to enable or disable CRM functionality.
++  * @CFG_REG_MAX:               Maximum number of configuration registers.
++  *                             Used as a boundary marker for array sizing.
++  */
++enum crm_cfg {
++	CRM_VERSION,
++	MAJOR_VERSION,
++	MINOR_VERSION,
++	CRM_CFG_PARAM_1,
++	NUM_OF_NODES_PT,
++	NUM_VCD_VOTED_BY_BW,
++	NUM_SW_DRVS,
++	NUM_OF_RAILS,
++	NUM_VCD_VOTED_BY_PERF_OL,
++	CRM_CFG_PARAM_2,
++	NUM_OF_NODES,
++	NUM_OF_PERF_LVL_PER_VCD,
++	CRM_ENABLE,
++	CFG_REG_MAX,
++};
++
++/**
++ * enum crm_vcd_type - Types of VCD (Voltage/Clock Domain) requests
++ *
++ * This enumeration defines the various types of VCD (Voltage/Clock Domain)
++ * requests that can be made by the CRM (Clock and Resource Manager) DRVs.
++ * These types are used to categorize and handle different performance and
++ * bandwidth-related requests.
++ *
++ * @PERF_OL_VCD:       Votes are placed interms of Performance operating levels.
++ * @BW_VOTE_VCD:       Bandwidth votes for local resources.
++ * @BW_PT_VOTE_VCD:    Bandwidth votes for global resources.
++ * @MAX_VCD_TYPE:      Maximum number of VCD types. Not a valid type itself,
++ *                     but used for bounds checking and array sizing.
++ */
++enum crm_vcd_type {
++	PERF_OL_VCD,
++	BW_VOTE_VCD,
++	BW_PT_VOTE_VCD,
++	MAX_VCD_TYPE,
++};
++
++/**
++ * enum crm_client - CRM (Clock and Resource Manager) client register space
++ *
++ * This enumeration defines the various registers used by CRM clients.
++ * They are used for managing driver base addresses, updating power state,
++ * interrupt handling and other CRM-related operations.
++ *
++ * @DRV_BASE:              Base address register for the driver.
++ * @DRV_DISTANCE:          Offset from the base to DRV registers.
++ * @DRV_RESOURCE_DISTANCE: Distance between each VCD or ND resources.
++ *
++ * @PWR_ST0:               Power state register 0 for the driver.
++ * @PWR_ST1:               Power state register 1 for the driver.
++ * @PWR_ST2:               Power state register 2 for the driver.
++ * @PWR_ST3:               Power state register 3 for the driver.
++ * @PWR_ST4:               Power state register 4 for the driver.
++ *
++ * @IRQ_STATUS:            Interrupt status register for a VCD or ND.
++ * @IRQ_CLEAR:             Interrupt clear register for a VCD or ND.
++ * @IRQ_ENABLE:            Interrupt enable register for a VCD or ND.
++ *
++ * @CRMB_PT_TRIGGER:       Trigger register for CRM bandwidth/performance point.
++ *
++ * @CRM_CLIENT_REG_MAX:    Maximum number of CRM client register types. Used for
++ *                         bounds checking and array sizing.
++ */
++
++enum crm_client {
++	DRV_BASE,
++	DRV_DISTANCE,
++	DRV_RESOURCE_DISTANCE,
++	ACTIVE_VOTE,
++	SLEEP_VOTE,
++	WAKE_VOTE,
++	IRQ_STATUS,
++	IRQ_CLEAR,
++	IRQ_ENABLE,
++	CRMB_PT_TRIGGER,
++	CRM_CLIENT_REG_MAX,
++};
++
++/**
++ * enum crm_capability - CRM capability types
++ * @PERF_OL_VOTING_CAPABLE: Supports performance operating level (OL) voting
++ * @BW_VOTING_CAPABLE: Indicates support for bandwidth (BW) voting
++ * @BW_PT_VOTING_CAPABLE: Supports bandwidth pass-through (PT) voting
++ *
++ * These capabilities determine the types of resource management operations
++ * that a CESTA Resource Manager instance can perform.
++ */
++enum crm_capability {
++	PERF_OL_VOTING_CAPABLE,
++	BW_VOTING_CAPABLE,
++	BW_PT_VOTING_CAPABLE,
++};
++
++/**
++ * enum crm_crmc - CRMC lookup table register layout
++ * @CFG_RCGR_LUT: First CFG_RCGR entry, indexed by the public LUT selector
++ * @PLL_L_VAL_LUT: First PLL L entry, indexed by the public LUT selector
++ * @VCD_LUT_DISTANCE: Distance between VCD lookup tables
++ * @PERF_LEVEL_LUT_DISTANCE: Distance between performance-level entries
++ * @NUM_VCD_LUTS: Number of VCD lookup tables
++ * @CRMC_REG_MAX: Number of CRMC register layout entries
++ */
++enum crm_crmc {
++	CFG_RCGR_LUT = CRM_LUT_CFG_RCGR,
++	PLL_L_VAL_LUT = CRM_LUT_PLL_L_VAL,
++	VCD_LUT_DISTANCE = CRM_LUT_MAX_REGS,
++	PERF_LEVEL_LUT_DISTANCE,
++	NUM_VCD_LUTS,
++	CRMC_REG_MAX,
++};
++
++/**
++ * struct crm_desc: CRM register and capability description
++ *
++ * @crm_capability:		Supported performance-level and bandwidth votes
++ * @cfg_regs:			Configuration registers, memory mapped.
++ * @crmc_regs:			Clock lookup table register layout
++ * @sw_drv_perf_ol_vcd_regs:	PERF_OL voting registers
++ * @sw_drv_bw_vote_vcd_regs:	BW_VOTE voting registers
++ * @sw_drv_bw_pt_vote_vcd_regs: BW_PT_VOTE voting registers
++ */
++struct crm_desc {
++	u32 crm_capability;
++	const u32 *cfg_regs;
++	u32 crmc_regs[CRMC_REG_MAX];
++	u32 sw_drv_perf_ol_vcd_regs[CRM_CLIENT_REG_MAX];
++	u32 sw_drv_bw_vote_vcd_regs[CRM_CLIENT_REG_MAX];
++	u32 sw_drv_bw_pt_vote_vcd_regs[CRM_CLIENT_REG_MAX];
++};
++
++/**
++ * struct crm_soc_data - SoC-specific CRM configuration
++ * @desc: Shared register and capability description
++ * @sw_drv_ids: Software voter IDs managed by this driver
++ * @num_sw_drvs: Number of entries in sw_drv_ids
++ */
++struct crm_soc_data {
++	const struct crm_desc *desc;
++	const u32 *sw_drv_ids;
++	unsigned int num_sw_drvs;
++};
++
++/**
++ * struct crm_sw_votes: SW DRV's ACTIVE_VOTEs in progress.
++ * One per VCD.
++ *
++ * @cmd:                The ACTIVE_VOTE being sent to CRM.
++ * @compl:              Wait for completion if the cmd->wait is set.
++ *                      Applicable only for ACTIVE_VOTEs.
++ * @in_progress:        Indicates if the cmd is in flight.
++ * @wait:               Wait queue used to wait for @in_progress to be false.
++ *                      This is needed because HW do not keep a record of new
++ *                      requests issued until current one is completed.
++ */
++struct crm_sw_votes {
++	struct crm_cmd cmd;
++	struct completion compl;
++	bool in_progress;
++	wait_queue_head_t wait;
++};
++
++/**
++ * struct crm_vcd: The Virtual Clock Domain's (VCDs) of the CRM.
++ * One instance per VCD type (PERF_OL/ BW_VOTE/ BW_PT_VOTE).
++ *
++ * @num_pwr_states:     Number of pwr state that DRV VCD can vote for
++ * @num_resources:      Number of VCD resources (for PERF_OL votes) OR
++ *                      Number of Node resoureces (for BW votes)
++ * @offsets:            Register offsets for DRV controller
++ * @sw_votes:           Cache of SW DRV's ACTIVE_VOTEs
++ */
++struct crm_vcd {
++	u32 num_pwr_states;
++	u32 num_resources;
++	const u32 *offsets;
++	struct crm_sw_votes *sw_votes;
++};
++
++/**
++ * struct crm_drv: The Direct Resource Voter (DRV) of the
++ * CESTA Resource manager (CRM).
++ *
++ * @name:               Controller name
++ * @base:               Base address of the CRM device
++ * @drv_id:             DRV (Direct Resource Voter) number
++ * @vcd:                VCDs in this DRV.
++ * @lock:               Used to synchronize SW DRV's vote placement. Must
++ *                      be acquired before modifying ACTIVE/SLEEP/WAKE votes
++ * @irq:                Completion IRQ, Received for ACTIVE votes which gets
++ *                      instant applied.
++ * @initialized:        Whether DRV is initialized
++ */
++struct crm_drv {
++	char name[MAX_NAME_LENGTH];
++	void __iomem *base;
++	u32 drv_id;
++	struct crm_vcd vcd[MAX_VCD_TYPE];
++	spinlock_t lock;
++	int irq;
++	bool initialized;
++};
++
++/**
++ * struct crm_drv_top: Our representation of the top CRM device.
++ *
++ * @name:               CRM device name
++ * @crm_enabled:        Indicates if CRM is enabled
++ * @cfg:                Configuration address of the CRM device
++ *                      Includes version and VCDs information
++ * @base:               Base address of the CRM device
++ * @crmc:               Clock lookup table registers
++ * @crmc_size:          Size of the CRMC register region
++ * @num_perf_levels:    Number of performance levels per VCD, including level zero
++ * @sw_drvs:            Controller for each SW DRV
++ * @num_sw_drvs:        Number of SW DRV controllers managed by this driver
++ * @max_sw_drv:         Number of SW DRV controllers supported by hardware
++ * @list:               CRM device added in crm_dev_list.
++ * @desc:               CRM description
++ * @dev:                CRM dev
++ * @pdev:               CRM platform device
++ */
++struct crm_drv_top {
++	char name[MAX_NAME_LENGTH];
++	bool crm_enabled;
++	void __iomem *cfg;
++	void __iomem *base;
++	void __iomem *crmc;
++	resource_size_t crmc_size;
++	u32 num_perf_levels;
++	struct crm_drv *sw_drvs;
++	int num_sw_drvs;
++	int max_sw_drv;
++	struct list_head list;
++	const struct crm_desc *desc;
++	struct device *dev;
++	struct platform_device *pdev;
++};
++
++static inline void __iomem *crm_get_offset(const struct crm_drv *drv, u32 reg,
++					   u32 ch, u32 vcd_type,
++					   u32 resource_idx)
++{
++	const struct crm_vcd *vcd = &drv->vcd[vcd_type];
++	u32 offset;
++
++	offset = vcd->offsets[DRV_BASE] +
++		 drv->drv_id * vcd->offsets[DRV_DISTANCE];
++	offset += vcd->offsets[reg];
++	offset += resource_idx * vcd->offsets[DRV_RESOURCE_DISTANCE];
++
++	return drv->base + offset;
++}
++
++static struct crm_drv *get_crm_drv(const struct device *dev, u32 drv_id,
++				   u32 capability)
++{
++	struct crm_drv_top *crm = NULL;
++	int i;
++
++	if (!dev)
++		goto exit;
++
++	crm = dev_get_drvdata(dev);
++	if (IS_ERR_OR_NULL(crm) || !crm->crm_enabled)
++		goto exit;
++
++	if (!(crm->desc->crm_capability & BIT(capability)))
++		goto exit;
++
++	for (i = 0; i < crm->num_sw_drvs; i++) {
++		if (drv_id == crm->sw_drvs[i].drv_id)
++			return &crm->sw_drvs[i];
++	}
++
++exit:
++	return ERR_PTR(-ENODEV);
++}
++
++static void crm_vote_completion(struct crm_sw_votes *votes)
++{
++	struct completion *compl = &votes->compl;
++
++	votes->in_progress = false;
++	complete(compl);
++}
++
++/**
++ * crm_vote_complete_irq() - Vote completion interrupt handler for SW DRVs.
++ * @irq: The IRQ number.
++ * @p:   Pointer to "struct crm_drv".
++ *
++ * Called for ACTIVE_VOTE transfers (those are the only ones we enable the
++ * IRQ for) when a transfer is done.
++ *
++ * Return: IRQ_HANDLED
++ */
++static irqreturn_t crm_vote_complete_irq(int irq, void *p)
++{
++	struct crm_drv_top *crm = p;
++	struct crm_drv *drv;
++	struct crm_vcd *vcd;
++	struct crm_sw_votes *votes;
++	unsigned long irq_status;
++	int i, j, k, num_irq;
++	void __iomem *addr;
++
++	for (i = 0; i < crm->num_sw_drvs; i++) {
++		drv = &crm->sw_drvs[i];
++		if (!drv->initialized || drv->irq != irq)
++			continue;
++
++		spin_lock(&drv->lock);
++		for (j = 0; j < MAX_VCD_TYPE; j++) {
++			if (!(crm->desc->crm_capability & BIT(j)))
++				continue;
++			vcd = &drv->vcd[j];
++
++			num_irq = j == BW_PT_VOTE_VCD ? 1 : vcd->num_resources;
++
++			for (k = 0; k < num_irq; k++) {
++				addr = crm_get_offset(drv, IRQ_STATUS, 0, j, k);
++				irq_status = readl_relaxed(addr);
++				if (!irq_status)
++					continue;
++
++				addr = crm_get_offset(drv, IRQ_CLEAR, 0, j, k);
++				writel_relaxed(IRQ_CLEAR_BIT, addr);
++				trace_crm_irq(drv->name, j, k, irq_status);
++
++				votes = &vcd->sw_votes[k];
++				if (WARN_ON_ONCE(!votes->in_progress))
++					continue;
++
++				if (votes->cmd.wait)
++					crm_vote_completion(votes);
++			}
++		}
++		spin_unlock(&drv->lock);
++	}
++
++	return IRQ_HANDLED;
++}
++
++/**
++ * crm_send_cmd - Send a command to the CRM hardware
++ * @drv: Pointer to the CRM driver structure
++ * @vcd_type: Type of VCD (PERF_OL_VCD, BW_VOTE_VCD or BW_PT_VOTE_VCD)
++ * @cmd: Pointer to the CRM structure containing command parameters
++ * @pt_trigger: Boolean flag indicating whether this is a pass through command
++ *
++ * This function sends a command to the CRM hardware for the specified VCD type.
++ * It assumes that the command has already been validated
++ * (e.g., using crm_is_invalid_cmd()).
++ *
++ * May sleep.
++ *
++ * Return: 0 on success, negative error code on failure.
++ */
++static int crm_send_cmd(struct crm_drv *drv, u32 vcd_type,
++			const struct crm_cmd *cmd, bool pt_trigger)
++{
++	struct crm_vcd *vcd = &drv->vcd[vcd_type];
++	struct completion *compl = NULL;
++	u32 time_left = CRM_TIMEOUT_MS;
++	u32 data = cmd->data, irq_idx;
++	void __iomem *addr;
++
++	spin_lock_irq(&drv->lock);
++
++	/* Note: Set BIT(31) for RESP_REQ */
++	if (vcd_type == BW_VOTE_VCD && cmd->wait)
++		data |= BW_VOTE_RESP_REQ;
++
++	irq_idx = vcd_type == BW_PT_VOTE_VCD ? 0 : cmd->resource_idx;
++
++	switch (cmd->pwr_state) {
++	case CRM_ACTIVE_STATE:
++		/* Wait forever for a previous request to complete */
++		wait_event_lock_irq(vcd->sw_votes[irq_idx].wait,
++				    !vcd->sw_votes[irq_idx].in_progress,
++				    drv->lock);
++
++		compl = &vcd->sw_votes[irq_idx].compl;
++		init_completion(compl);
++		memcpy(&vcd->sw_votes[irq_idx], cmd, sizeof(struct crm_cmd));
++		vcd->sw_votes[irq_idx].in_progress = true;
++		addr = crm_get_offset(drv, ACTIVE_VOTE, 0, vcd_type,
++				      cmd->resource_idx);
++		writel_relaxed(data, addr);
++		break;
++	case CRM_SLEEP_STATE:
++		addr = crm_get_offset(drv, SLEEP_VOTE, 0, vcd_type,
++				      cmd->resource_idx);
++		writel_relaxed(data, addr);
++		break;
++	case CRM_WAKE_STATE:
++		addr = crm_get_offset(drv, WAKE_VOTE, 0, vcd_type,
++				      cmd->resource_idx);
++		writel_relaxed(data, addr);
++		break;
++	}
++
++	/* Set COMMIT to start aggregating votes */
++	if (pt_trigger) {
++		addr = crm_get_offset(drv, CRMB_PT_TRIGGER, 0, vcd_type, 0);
++		writel_relaxed(BW_PT_VOTE_TRIGGER, addr);
++
++		udelay(1);
++
++		addr = crm_get_offset(drv, CRMB_PT_TRIGGER, 0, vcd_type, 0);
++		writel_relaxed(0, addr);
++	}
++
++	spin_unlock_irq(&drv->lock);
++	trace_crm_write_vcd_votes(drv->name, vcd_type, cmd->resource_idx,
++				  cmd->pwr_state, data);
++
++	if (compl && cmd->wait) {
++		time_left = wait_for_completion_timeout(compl, CRM_TIMEOUT_MS);
++		WARN_ON(!time_left);
++		/* Unblock new requests for same VCD */
++		wake_up(&vcd->sw_votes[irq_idx].wait);
++	}
++
++	return (time_left > 0) ? 0 : -ETIMEDOUT;
++}
++
++/**
++ * crm_is_invalid_cmd - Validate a CRM command structure
++ * @drv: Pointer to the CRM driver structure
++ * @vcd_type: Type of VCD (Voltage/Clock Domain)
++ * @cmd: Pointer to the CRM command structure
++ *
++ * This function checks whether the given CRM command is valid for the
++ * specified VCD type. It performs the following validations:
++ * - Ensures that the driver and command pointers are not NULL or erroneous.
++ * - Checks that the power state index is within the valid range.
++ * - Checks that the resource index is within the valid range.
++ * - For BW_VOTE_VCD, ensures the BW_VOTE_VALID bit is set in the data field.
++ * - For BW_PT_VOTE_VCD, ensures the BW_PT_VOTE_VALID data bit is set.
++ * - For PERF_OL_VCD, ensures only valid bits are set in the data field.
++ *
++ * Return: true if the command is invalid, false otherwise.
++ */
++static bool crm_is_invalid_cmd(struct crm_drv *drv, u32 vcd_type,
++			       const struct crm_cmd *cmd)
++{
++	struct crm_vcd *vcd;
++
++	if (IS_ERR_OR_NULL(drv) || IS_ERR_OR_NULL(cmd))
++		return true;
++
++	vcd = &drv->vcd[vcd_type];
++
++	if (cmd->pwr_state >= vcd->num_pwr_states)
++		return true;
++	else if (cmd->resource_idx >= vcd->num_resources)
++		return true;
++	else if (vcd_type == BW_VOTE_VCD && !(cmd->data & BW_VOTE_VALID))
++		return true;
++	else if (vcd_type == BW_PT_VOTE_VCD && !(cmd->data & BW_PT_VOTE_VALID))
++		return true;
++	else if (vcd_type == PERF_OL_VCD && (cmd->data & ~PERF_OL_VALUE_BITS))
++		return true;
++
++	return false;
++}
++
++/**
++ * crm_write_perf_ol() - Write a perf ol vote for a resource
++ * @dev:       The device making the request, dev->parent must be CRM device
++ * @drv_id:    DRV ID for which the votes are sent
++ * @cmd:       The CRM CMD
++ *
++ * Caches the votes for logging and immediately sends the votes for SW DRVs
++ * if the @cmd have .wait set and is for ACTIVE_VOTE then waits for completion
++ * IRQ before return. for SLEEP_VOTE and WAKE_VOTE no completion IRQ is sent
++ * and they are triggered within HW during idle/awake scenarios.
++ *
++ * Return:
++ * * 0			- Success
++ * * -Error             - Error code
++ */
++int crm_write_perf_ol(const struct device *dev, u32 drv_id,
++		      const struct crm_cmd *cmd)
++{
++	struct crm_drv *drv = get_crm_drv(dev, drv_id, PERF_OL_VOTING_CAPABLE);
++	int ret;
++
++	ret = crm_is_invalid_cmd(drv, PERF_OL_VCD, cmd);
++	if (ret)
++		return -EINVAL;
++
++	return crm_send_cmd(drv, PERF_OL_VCD, cmd, false);
++}
++EXPORT_SYMBOL_GPL(crm_write_perf_ol);
++
++/**
++ * crm_write_bw_vote() - Write a bw vote for a resource
++ * @dev:       The device making the request, dev->parent must be CRM device
++ * @drv_id:    DRV ID for which the votes are sent
++ * @cmd:       The CRM CMD
++ *
++ * Caches the votes for logging and immediately sends the votes for SW DRVs
++ * if the @cmd have .wait set and is for ACTIVE_VOTE then waits for completion
++ * IRQ before return. for SLEEP_VOTE and WAKE_VOTE no completion IRQ is sent
++ * and they are triggered within HW during idle/awake scenarios.
++ *
++ * Return:
++ * * 0			- Success
++ * * -Error             - Error code
++ */
++int crm_write_bw_vote(const struct device *dev, u32 drv_id,
++		      const struct crm_cmd *cmd)
++{
++	struct crm_drv *drv = get_crm_drv(dev, drv_id, BW_VOTING_CAPABLE);
++	int ret;
++
++	ret = crm_is_invalid_cmd(drv, BW_VOTE_VCD, cmd);
++	if (ret)
++		return -EINVAL;
++
++	return crm_send_cmd(drv, BW_VOTE_VCD, cmd, false);
++}
++EXPORT_SYMBOL_GPL(crm_write_bw_vote);
++
++/**
++ * crm_write_bw_pt_vote() - Write a bw vote for a resource
++ * @dev:       The device making the request, dev->parent must be CRM device
++ * @drv_id:    DRV ID for which the votes are sent
++ * @cmd:       The CRM CMD
++ *
++ * Caches the votes for logging and immediately sends the votes for SW DRVs
++ * if the @cmd have .wait set and is for ACTIVE_VOTE then waits for completion
++ * IRQ before return. For SLEEP_VOTE and WAKE_VOTE no completion IRQ is sent
++ * and they are triggered within HW during idle/awake scenarios.
++ *
++ * Return:
++ * * 0			- Success
++ * * -Error             - Error code
++ */
++int crm_write_bw_pt_vote(const struct device *dev, u32 drv_id,
++			 const struct crm_cmd *cmd)
++{
++	struct crm_drv *drv = get_crm_drv(dev, drv_id, BW_PT_VOTING_CAPABLE);
++	int ret;
++
++	ret = crm_is_invalid_cmd(drv, BW_PT_VOTE_VCD, cmd);
++	if (ret)
++		return -EINVAL;
++
++	return crm_send_cmd(drv, BW_PT_VOTE_VCD, cmd, true);
++}
++EXPORT_SYMBOL_GPL(crm_write_bw_pt_vote);
++
++/**
++ * crm_get() - Get a crm handle from a device
++ * @dev: Client device pointer
++ *
++ * Return: Handle to crm device on success, ERR_PTR() on failure
++ */
++struct device *crm_get(const struct device *dev)
++{
++	struct platform_device *pdev;
++	struct crm_drv_top *crm;
++	struct device_node *np;
++
++	if (!dev || !dev->of_node)
++		return ERR_PTR(-EINVAL);
++
++	np = of_parse_phandle(dev->of_node, "qcom,crm", 0);
++	if (!np)
++		return ERR_PTR(-ENODEV);
++
++	pdev = of_find_device_by_node(np);
++	of_node_put(np);
++	if (!pdev)
++		return ERR_PTR(-EINVAL);
++
++	crm = platform_get_drvdata(pdev);
++	put_device(&pdev->dev);
++	if (!crm)
++		return ERR_PTR(-ENODEV);
++
++	return crm->dev;
++}
++EXPORT_SYMBOL_GPL(crm_get);
++
++/**
++ * crm_read_lut() - Read a CRMC clock lookup table entry
++ * @dev: CRM device returned by crm_get()
++ * @vcd: Zero-based Virtual Clock Domain index
++ * @level: Zero-based performance-level index
++ * @reg: Register value to read from the entry
++ *
++ * The caller must keep the CRM device powered while reading the table.
++ * The PLL register contains both the integer L and fractional alpha values.
++ *
++ * Return: Raw register value, or zero if the CRM is unavailable or the
++ * arguments are invalid. Zero may also be a valid register value.
++ */
++u32 crm_read_lut(const struct device *dev, u32 vcd, u32 level,
++		 enum crm_lut_reg reg)
++{
++	const u32 *crmc_regs;
++	struct crm_drv_top *crm;
++	u64 offset;
++
++	if (IS_ERR_OR_NULL(dev))
++		return 0;
++
++	crm = dev_get_drvdata(dev);
++	if (!crm || !crm->crm_enabled)
++		return 0;
++
++	crmc_regs = crm->desc->crmc_regs;
++	if (vcd >= crmc_regs[NUM_VCD_LUTS] || level >= crm->num_perf_levels ||
++	    (unsigned int)reg >= CRM_LUT_MAX_REGS)
++		return 0;
++
++	offset = (u64)vcd * crmc_regs[VCD_LUT_DISTANCE] +
++		 (u64)level * crmc_regs[PERF_LEVEL_LUT_DISTANCE] + crmc_regs[reg];
++	if (offset + sizeof(u32) > crm->crmc_size)
++		return 0;
++
++	return readl_relaxed(crm->crmc + offset);
++}
++EXPORT_SYMBOL_GPL(crm_read_lut);
++
++static int crm_probe_get_irqs(struct crm_drv_top *crm)
++{
++	struct crm_drv *drvs = crm->sw_drvs;
++	struct crm_vcd *vcd;
++	int i, j, k, irq, ret;
++	void __iomem *addr;
++	char irq_name[MAX_NAME_LENGTH];
++
++	/* Only SW DRVs have associated vote completion IRQ */
++	for (i = 0; i < crm->num_sw_drvs; i++) {
++		if (!crm->sw_drvs[i].initialized)
++			continue;
++
++		snprintf(irq_name, sizeof(irq_name), "drv-%u", drvs[i].drv_id);
++		irq = platform_get_irq_byname(crm->pdev, irq_name);
++		if (irq < 0)
++			return irq;
++
++		ret = devm_request_irq(crm->dev, irq, crm_vote_complete_irq,
++				       IRQF_TRIGGER_RISING, drvs[i].name, crm);
++		if (ret)
++			return ret;
++
++		drvs[i].irq = irq;
++
++		/* Additionally allocate memory for sw_votes */
++		for (j = 0; j < MAX_VCD_TYPE; j++) {
++			if (!(crm->desc->crm_capability & BIT(j)))
++				continue;
++
++			vcd = &drvs[i].vcd[j];
++			vcd->sw_votes = devm_kcalloc(crm->dev,
++						     vcd->num_resources,
++						     sizeof(*vcd->sw_votes),
++						     GFP_KERNEL);
++			if (!vcd->sw_votes)
++				return -ENOMEM;
++
++			/* Enable IRQs for all VCDs */
++			for (k = 0; k < vcd->num_resources; k++) {
++				init_waitqueue_head(&vcd->sw_votes[k].wait);
++				addr = crm_get_offset(&drvs[i], IRQ_ENABLE,
++						      0, j, k);
++				writel_relaxed(IRQ_ENABLE_BIT, addr);
++			}
++		}
++	}
++
++	return 0;
++}
++
++static int crm_probe_set_vcd_caches(struct crm_drv_top *crm, u32 crm_cfg,
++				    u32 crm_cfg_2)
++{
++	const struct crm_desc *desc = crm->desc;
++	struct crm_vcd *vcd;
++	struct crm_drv *drv;
++	u32 num_perf_ol_vcds, num_nds, num_nds_pt;
++	int i, j;
++
++	num_perf_ol_vcds = field_get(desc->cfg_regs[NUM_VCD_VOTED_BY_PERF_OL],
++				     crm_cfg);
++	num_nds = field_get(desc->cfg_regs[NUM_OF_NODES], crm_cfg_2);
++	num_nds_pt = field_get(desc->cfg_regs[NUM_OF_NODES_PT], crm_cfg);
++
++	for (i = 0; i < crm->num_sw_drvs; i++) {
++		drv = &crm->sw_drvs[i];
++
++		if (!drv->initialized)
++			continue;
++
++		for (j = 0; j < MAX_VCD_TYPE; j++) {
++			if (!(crm->desc->crm_capability & BIT(j)))
++				continue;
++			vcd = &drv->vcd[j];
++
++			if (j == PERF_OL_VCD) {
++				vcd->offsets = desc->sw_drv_perf_ol_vcd_regs;
++				vcd->num_resources = num_perf_ol_vcds;
++			} else if (j == BW_VOTE_VCD) {
++				vcd->offsets = desc->sw_drv_bw_vote_vcd_regs;
++				/* Each BW_VOTE_VCD can contain multiple NDs. */
++				vcd->num_resources = num_nds;
++			} else {
++				vcd->offsets = desc->sw_drv_bw_pt_vote_vcd_regs;
++				vcd->num_resources = num_nds_pt;
++			}
++			vcd->num_pwr_states = MAX_SW_DRV_PWR_STATES;
++		}
++	}
++
++	return 0;
++}
++
++static struct crm_drv *crm_probe_get_drvs(struct crm_drv_top *crm,
++					const u32 *sw_drv_ids)
++{
++	struct crm_drv *drvs;
++	u32 id;
++	int i;
++
++	drvs = devm_kcalloc(crm->dev, crm->num_sw_drvs, sizeof(*drvs),
++			    GFP_KERNEL);
++	if (!drvs)
++		return ERR_PTR(-ENOMEM);
++
++	for (i = 0; i < crm->num_sw_drvs; i++) {
++		id = sw_drv_ids[i];
++		if (id >= crm->max_sw_drv) {
++			dev_err(crm->dev, "Invalid software voter ID %u\n", id);
++			return ERR_PTR(-EINVAL);
++		}
++
++		scnprintf(drvs[i].name, sizeof(drvs[i].name), "%s_sw_drv_%u",
++			  crm->name, id);
++		spin_lock_init(&drvs[i].lock);
++		drvs[i].drv_id = id;
++		drvs[i].base = crm->base;
++		drvs[i].initialized = true;
++	}
++
++	return drvs;
++}
++
++static int crm_probe_drvs(struct crm_drv_top *crm,
++			  const struct crm_soc_data *data)
++{
++	const u32 *cfg_regs = crm->desc->cfg_regs;
++	u32 crm_ver, major_ver, minor_ver;
++	u32 crm_cfg, crm_cfg_2;
++
++	crm_ver = readl_relaxed(crm->cfg + cfg_regs[CRM_VERSION]);
++	major_ver = field_get(cfg_regs[MAJOR_VERSION], crm_ver);
++	minor_ver = field_get(cfg_regs[MINOR_VERSION], crm_ver);
++	dev_info(crm->dev, "CRM %s version major=%u minor=%u\n", crm->name,
++		 major_ver, minor_ver);
++
++	crm_cfg = readl_relaxed(crm->cfg + cfg_regs[CRM_CFG_PARAM_1]);
++	crm->max_sw_drv = field_get(cfg_regs[NUM_SW_DRVS], crm_cfg);
++
++	crm->num_sw_drvs = data->num_sw_drvs;
++	if (!crm->num_sw_drvs || crm->num_sw_drvs > crm->max_sw_drv)
++		return -EINVAL;
++
++	crm->sw_drvs = crm_probe_get_drvs(crm, data->sw_drv_ids);
++	if (IS_ERR(crm->sw_drvs))
++		return PTR_ERR(crm->sw_drvs);
++
++	crm_cfg_2 = readl_relaxed(crm->cfg + cfg_regs[CRM_CFG_PARAM_2]);
++	crm->num_perf_levels = field_get(cfg_regs[NUM_OF_PERF_LVL_PER_VCD],
++					crm_cfg_2);
++
++	return crm_probe_set_vcd_caches(crm, crm_cfg, crm_cfg_2);
++}
++
++static const u32 crm_v2_cfg[] = {
++	[CRM_VERSION]			= 0x0,
++	[MAJOR_VERSION]			= GENMASK(23, 16),
++	[MINOR_VERSION]			= GENMASK(15, 8),
++	[CRM_CFG_PARAM_1]		= 0x4,
++	[NUM_OF_NODES_PT]		= GENMASK(31, 27),
++	[NUM_VCD_VOTED_BY_BW]		= GENMASK(26, 24),
++	[NUM_SW_DRVS]			= GENMASK(23, 20),
++	[NUM_OF_RAILS]			= GENMASK(15, 12),
++	[NUM_VCD_VOTED_BY_PERF_OL]	= GENMASK(11, 8),
++	[CRM_CFG_PARAM_2]		= 0x8,
++	[NUM_OF_NODES]			= GENMASK(30, 26),
++	[NUM_OF_PERF_LVL_PER_VCD]	= GENMASK(3, 0),
++	[CRM_ENABLE]			= 0xc,
++};
++
++static const struct crm_desc disp_crm_desc_v2 = {
++	.crm_capability = BIT(PERF_OL_VOTING_CAPABLE) | BIT(BW_VOTING_CAPABLE) |
++			  BIT(BW_PT_VOTING_CAPABLE),
++	.cfg_regs = crm_v2_cfg,
++	.crmc_regs = {
++		[CFG_RCGR_LUT]			 = 0xd8,
++		[PLL_L_VAL_LUT]			 = 0xdc,
++		[VCD_LUT_DISTANCE]		 = 0x268,
++		[PERF_LEVEL_LUT_DISTANCE]	 = 0x28,
++		[NUM_VCD_LUTS]			 = 2,
++	},
++	.sw_drv_perf_ol_vcd_regs = {
++		[DRV_BASE]			 = 0xe0,
++		[DRV_DISTANCE]			 = 0x1000,
++		[DRV_RESOURCE_DISTANCE]		 = 0x20,
++		[ACTIVE_VOTE]			 = 0x0,
++		[SLEEP_VOTE]			 = 0x4,
++		[WAKE_VOTE]			 = 0x8,
++		[IRQ_STATUS]			 = 0x10,
++		[IRQ_CLEAR]			 = 0x14,
++		[IRQ_ENABLE]			 = 0x18,
++	},
++	.sw_drv_bw_vote_vcd_regs = {
++		[DRV_BASE]			 = 0xe0,
++		[DRV_DISTANCE]			 = 0x1000,
++		[DRV_RESOURCE_DISTANCE]		 = 0x10,
++		[ACTIVE_VOTE]			 = 0x20,
++		[SLEEP_VOTE]			 = 0x24,
++		[WAKE_VOTE]			 = 0x28,
++		[IRQ_STATUS]			 = 0x90,
++		[IRQ_CLEAR]			 = 0x94,
++		[IRQ_ENABLE]			 = 0x98,
++	},
++	.sw_drv_bw_pt_vote_vcd_regs = {
++		[DRV_BASE]			 = 0xe0,
++		[DRV_DISTANCE]			 = 0x1000,
++		[DRV_RESOURCE_DISTANCE]		 = 0x10,
++		[ACTIVE_VOTE]			 = 0x30,
++		[SLEEP_VOTE]			 = 0x34,
++		[WAKE_VOTE]			 = 0x38,
++		[IRQ_STATUS]			 = 0xa0,
++		[IRQ_CLEAR]			 = 0xa4,
++		[IRQ_ENABLE]			 = 0xa8,
++		[CRMB_PT_TRIGGER]		 = 0x100,
++	},
++};
++
++static const u32 sm8750_disp_crm_sw_drv_ids[] = { 0, 2, 3 };
++
++static const struct crm_soc_data sm8750_disp_crm_data = {
++	.desc = &disp_crm_desc_v2,
++	.sw_drv_ids = sm8750_disp_crm_sw_drv_ids,
++	.num_sw_drvs = ARRAY_SIZE(sm8750_disp_crm_sw_drv_ids),
++};
++
++static const struct of_device_id crm_target_match[] = {
++	{ .compatible = "qcom,sm8750-disp-crm", .data = &sm8750_disp_crm_data },
++	{ }
++};
++
++static int crm_probe(struct platform_device *pdev)
++{
++	const struct of_device_id *match;
++	const struct crm_soc_data *data;
++	struct crm_drv_top *crm;
++	struct resource *res;
++	int ret;
++
++	match = of_match_device(crm_target_match, &pdev->dev);
++	if (!match)
++		return -ENODEV;
++	data = match->data;
++
++	crm = devm_kzalloc(&pdev->dev, sizeof(*crm), GFP_KERNEL);
++	if (!crm)
++		return -ENOMEM;
++
++	crm->desc = data->desc;
++
++	crm->pdev = pdev;
++	crm->dev = &pdev->dev;
++	scnprintf(crm->name, sizeof(crm->name), "%s", dev_name(&pdev->dev));
++
++	crm->base = devm_platform_get_and_ioremap_resource(pdev, 0, NULL);
++	if (IS_ERR(crm->base))
++		return PTR_ERR(crm->base);
++
++	crm->crmc = devm_platform_get_and_ioremap_resource(pdev, 1, &res);
++	if (IS_ERR(crm->crmc))
++		return PTR_ERR(crm->crmc);
++	crm->crmc_size = resource_size(res);
++
++	crm->cfg = devm_platform_get_and_ioremap_resource(pdev, 2, NULL);
++	if (IS_ERR(crm->cfg))
++		return PTR_ERR(crm->cfg);
++
++	if (pdev->dev.pm_domain) {
++		ret = devm_pm_runtime_enable(&pdev->dev);
++		if (ret)
++			return ret;
++
++		ret = pm_runtime_resume_and_get(&pdev->dev);
++		if (ret)
++			return ret;
++	}
++
++	crm->crm_enabled = readl_relaxed(crm->cfg +
++					crm->desc->cfg_regs[CRM_ENABLE]);
++	if (!crm->crm_enabled) {
++		dev_dbg(crm->dev, "CRM disabled by firmware\n");
++		ret = -ENODEV;
++		goto exit;
++	}
++
++	ret = crm_probe_drvs(crm, data);
++	if (ret)
++		goto exit;
++
++	ret = crm_probe_get_irqs(crm);
++	if (ret)
++		goto exit;
++
++	dev_set_drvdata(&pdev->dev, crm);
++exit:
++	if (pdev->dev.pm_domain)
++		pm_runtime_put(&pdev->dev);
++
++	return ret;
++}
++
++static const struct of_device_id crm_drv_match[] = {
++	{ .compatible = "qcom,crm" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, crm_drv_match);
++
++static struct platform_driver crm_driver = {
++	.probe = crm_probe,
++	.driver = {
++		  .name = "crm",
++		  .of_match_table = crm_drv_match,
++		  .suppress_bind_attrs = true,
++	},
++};
++module_platform_driver(crm_driver);
++
++MODULE_DESCRIPTION("QTI CRM driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/soc/qcom/trace-crm.h b/drivers/soc/qcom/trace-crm.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..121faf3f0976f4aa9eecf5e31909b8bb589cd8ea
+--- /dev/null
++++ b/drivers/soc/qcom/trace-crm.h
+@@ -0,0 +1,115 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#if !defined(_TRACE_CRM_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_CRM_H
++
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM crm
++
++#include <linux/tracepoint.h>
++#include <soc/qcom/crm.h>
++
++DECLARE_EVENT_CLASS(crm_vcd_votes,
++
++	TP_PROTO(const char *name, u32 vcd_type, u32 resource_idx,
++		 u32 pwr_state, u32 data),
++
++	TP_ARGS(name, vcd_type, resource_idx, pwr_state, data),
++
++	TP_STRUCT__entry(
++			 __string(name, name)
++			 __field(u32, vcd_type)
++			 __field(u32, resource_idx)
++			 __field(u32, pwr_state)
++			 __field(u32, data)
++	),
++
++	TP_fast_assign(
++		       __assign_str(name);
++		       __entry->vcd_type = vcd_type;
++		       __entry->resource_idx = resource_idx;
++		       __entry->pwr_state = pwr_state;
++		       __entry->data = data;
++	),
++
++	TP_printk("%s: vcd_type: %u resource_idx: %u pwr_state: %u data: %#x",
++		  __get_str(name), __entry->vcd_type, __entry->resource_idx,
++		   __entry->pwr_state, __entry->data)
++);
++
++DEFINE_EVENT(crm_vcd_votes, crm_cache_vcd_votes,
++
++	TP_PROTO(const char *name, u32 vcd_type, u32 resource_idx,
++		 u32 pwr_state, u32 data),
++
++	TP_ARGS(name, vcd_type, resource_idx, pwr_state, data)
++);
++
++DEFINE_EVENT(crm_vcd_votes, crm_write_vcd_votes,
++
++	TP_PROTO(const char *name, u32 vcd_type, u32 resource_idx,
++		 u32 pwr_state, u32 data),
++
++	TP_ARGS(name, vcd_type, resource_idx, pwr_state, data)
++);
++
++TRACE_EVENT(crm_irq,
++
++	TP_PROTO(const char *name, u32 vcd_type, u32 resource_idx,
++		 unsigned long irq_status),
++
++	TP_ARGS(name, vcd_type, resource_idx, irq_status),
++
++	TP_STRUCT__entry(
++			 __string(name, name)
++			 __field(u32, vcd_type)
++			 __field(u32, resource_idx)
++			 __field(unsigned long, irq_status)
++	),
++
++	TP_fast_assign(
++		       __assign_str(name);
++		       __entry->vcd_type = vcd_type;
++		       __entry->resource_idx = resource_idx;
++		       __entry->irq_status = irq_status;
++	),
++
++	TP_printk("%s: IRQ vcd_type: %u resource_idx: %u irq_status: %lu",
++		  __get_str(name), __entry->vcd_type, __entry->resource_idx,
++		  __entry->irq_status)
++);
++
++TRACE_EVENT(crm_switch_channel,
++
++	TP_PROTO(const char *name, int ch, int ret),
++
++	TP_ARGS(name, ch, ret),
++
++	TP_STRUCT__entry(
++			 __string(name, name)
++			 __field(int, ch)
++			 __field(int, ret)
++	),
++
++	TP_fast_assign(
++		       __assign_str(name);
++		       __entry->ch = ch;
++		       __entry->ret = ret;
++	),
++
++	TP_printk("%s: channel switched to: %d ret: %d",
++		  __get_str(name), __entry->ch, __entry->ret)
++);
++
++#endif /* _TRACE_CRM_H */
++
++#undef TRACE_INCLUDE_PATH
++#define TRACE_INCLUDE_PATH .
++
++#undef TRACE_INCLUDE_FILE
++#define TRACE_INCLUDE_FILE trace-crm
++
++#include <trace/define_trace.h>
+diff --git a/include/soc/qcom/crm.h b/include/soc/qcom/crm.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..f62d83ba068f9b299f1948a3d48fbe4132e402d5
+--- /dev/null
++++ b/include/soc/qcom/crm.h
+@@ -0,0 +1,93 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __SOC_QCOM_CRM_H__
++#define __SOC_QCOM_CRM_H__
++
++#include <linux/platform_device.h>
++
++/**
++ * enum crm_sw_drv_state:  Power states for the SW DRV request
++ *
++ * @CRM_ACTIVE_STATE:       Active or AMC mode requests. Resource state
++ *                          is aggregated immediately.
++ * @CRM_SLEEP_STATE:        State of the resource when the subsystem is
++ *                          powered down. There is no client using the
++ *                          resource actively.
++ * @CRM_WAKE_STATE:         Resume resource state to the value previously
++ *                          requested before the subsystem was powered down.
++ */
++enum crm_sw_drv_state {
++	CRM_ACTIVE_STATE,
++	CRM_SLEEP_STATE,
++	CRM_WAKE_STATE,
++};
++
++/**
++ * enum crm_lut_reg - Register values in a CRMC performance-level entry
++ * @CRM_LUT_CFG_RCGR: Root clock generator configuration
++ * @CRM_LUT_PLL_L_VAL: PLL L value and fractional alpha value
++ * @CRM_LUT_MAX_REGS: Number of supported register types
++ */
++enum crm_lut_reg {
++	CRM_LUT_CFG_RCGR,
++	CRM_LUT_PLL_L_VAL,
++	CRM_LUT_MAX_REGS,
++};
++
++/**
++ * struct crm_cmd: The message to be sent to CRM
++ *
++ * @pwr_state:     The pwr_state for HW/SW DRV
++ * @resource_idx:  The index of the VCD OR ND to apply data
++ * @data:          The Clock Plan index for the VCDs voted by PERF_OL.
++ *                 BW vote for the VCDs voted by BW.
++ * @wait:          Wait for the vote completion interrupt.
++ *                 Applicable for only SW DRV client.
++ *                 Don't care for HW DRV client.
++ */
++struct crm_cmd {
++	enum crm_sw_drv_state pwr_state;
++	u32 resource_idx;
++	u32 data;
++	bool wait;
++};
++
++#if IS_ENABLED(CONFIG_QCOM_CRM)
++int crm_write_perf_ol(const struct device *dev, u32 drv_id,
++		      const struct crm_cmd *cmd);
++int crm_write_bw_vote(const struct device *dev, u32 drv_id,
++		      const struct crm_cmd *cmd);
++int crm_write_bw_pt_vote(const struct device *dev, u32 drv_id,
++			 const struct crm_cmd *cmd);
++struct device *crm_get(const struct device *dev);
++u32 crm_read_lut(const struct device *dev, u32 vcd, u32 level,
++		 enum crm_lut_reg reg);
++#else
++
++static inline int crm_write_perf_ol(const struct device *dev,
++				    u32 drv_id,
++				    const struct crm_cmd *cmd)
++{ return -ENODEV; }
++
++static inline int crm_write_bw_vote(const struct device *dev,
++				    u32 drv_id,
++				    const struct crm_cmd *cmd)
++{ return -ENODEV; }
++
++static inline int crm_write_bw_pt_vote(const struct device *dev,
++				       u32 drv_id,
++				       const struct crm_cmd *cmd)
++{ return -ENODEV; }
++static inline struct device *crm_get(const struct device *dev)
++{ return NULL; }
++
++static inline u32 crm_read_lut(const struct device *dev, u32 vcd, u32 level,
++			      enum crm_lut_reg reg)
++{ return 0; }
++
++#endif /* CONFIG_QCOM_CRM */
++
++#endif /* __SOC_QCOM_CRM_H__ */
 
 -- 
 2.56.1
