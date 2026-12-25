@@ -1,97 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798156338;
-	b=ft9bUwp0tHE5dbDwS4ZCocnYXCB8o8IUklouhhqfU+JtpPJl1mQFjx90C7g3odLIvLNk
-	 G9Y2qlviyOSGupRe59Nrs1TO08EXSU9SpSlPDRnfzA6Nn2s+1u5icXRmgHk7jhq8+PuGd
-	 ANNgNmK6Zbcw87KiRVS2Mq3LXPBy0GsMghdyn8dc4jElWkFIElgBSj3maTzqdZJEogqiw
-	 O6mBKXiy1ibfcqQRYAgx/fJPaVYdx/wW+L5qHYdiVOjMmWIR4EWldYa6IMlxFxMoPPVaL
-	 YSnj0WGxubuVNR9xE32WqKwQ9ZSnxhR5L/0gTKOErR8tp4dQ4lmlxaLg36iSfBhxlJA==
+	t=1798157435;
+	b=VK79UEN00Ct060ZbibIHjpAZ1Fmr5tU8LZzto8+3wgGZl6r3uBA/goCqXVbqTANZyP0R
+	 drkB5cR5snRevKMK8lbb+EI+0ThfdtWP7+ZRDXQAqysQd3zIRLifVia84bAeArLxFJQfk
+	 yj57McZWJNsCwCE5KVP3wq3+zIpittjk/qJg95xGSRXOtyH3l2k4lVZMeeh/jAngOrwv7
+	 wvDqtcar0UVBNOSQnnPNn9Euztzr9cUUw4nbxDa7QABkx4aJRt2cr+e+7PaY4mlxP12Y1
+	 G9xMV7rGzHCNkX8+BvYP1zCdWXrqR8I3wYAXLRec1Baj6wIWauSj/D5AgrcFjX8QVXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798156338;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2FMRhbZcsTkEO5O5L+BzvYdQmdJ26BZ6MDsq4Jw5Kf0=;
-	b=O9pop13Q6lI6ilcFFvoInS4hgalMJvxvpQO/WU8Z+Lo0dSxIV7Ut8lcMKFG+VzuGvcHt
-	 ii+m3Wa8Rfi0aI+7tiMpKmReiZtPiGQU8Uygwo+v/dDwekM6c5nmwPjlqIDkr2ToxrMKe
-	 5SqSsMVlaGDSvslo12UKDJvEUyc7nTotMtk+J95CD/Z5Y5WZWgj+p5ogWzJlEv9RHwweG
-	 wAOawRNnD+ckfuSl+WJ3pQbxivMsZEZ++/WoIu2+7zkrHd7l98o4OIn2lCMTMhRQXIL92
-	 PmPic8c39/Z5mOCdR+W9GiZF0A2TyC+xst1Rug5YhtoP+xA3H4iWv5rJaDUFtoojLlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798157435;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=3x9MrVKXAXzUyG53IWPR3h7MmSxYBkCNXrr+aP5wefk=;
+	b=Zam/7mcnD4H6bMYn1KV04gaceS1bykqrKjbAFML+fysn6g7I0ur2DQcxr5GlxxS+tHdi
+	 9moJEEDk8vfUIfQdNOTj0g6UxNdGp9hzVCQSLfMGWIu7qyBQLFqNfn++/JnV9Ch26urJt
+	 o8eltTw/0IG8JUrJ6jTDhiZW+YRV+3okuIVoVJQgEioRrC1oasr8kderD1DKPBC3X4qtf
+	 NhLNcfLKMvozI7X7kRZYgjQaOlwMORSPGWWTD5+qcGFb06Y1dG1xHD3ArcsCqQ6r7G4/C
+	 tpfiQrG0Rbv9ydzApR5l4htpI4giHvJw+9t4txbXJ5AzXNmWZ1ilB+1ufQ/g1vW0/Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="ov/sSzDq";
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOAP2aaF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACCEE606A320
-	for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 23:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACCEE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F055A606A31A
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 00:10:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ov/sSzDq
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9248f394562so31602366d6.1
-        for <linux-arm-msm@vger.kernel.org>; Thu, 24 Dec 2026 15:52:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798156337; x=1798761137; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2FMRhbZcsTkEO5O5L+BzvYdQmdJ26BZ6MDsq4Jw5Kf0=;
-        b=ov/sSzDqJuXc2xGCs824/8g+RQWDQAYzmHYy8HWsRmkmJhrJkF/fcZj8+Azqemhfju
-         nSD/cKrjWznk4+RSsNrSU2IiNfDKoe2P5Plp8s+2/pPsnpSCct683hdX8FMHo5mm8gn7
-         zQcytvY+hwDN5ZnGAsm+aacDbMezX3aOVN0am6VIWNTPC0M/W9YUVO99BnlYPvTw12JV
-         LTAqDQWA8vlF8hYnWS+gFImapatyJSK76khHaxlzWj0UGcqVscPIexHHB5Q2AgCn7GmF
-         /4m6JIX0DGuMu9sryGK7s5kYehu9rF9vdq64AorAIFtJ08fHm1nYzBqk4uWNZSfswaxu
-         USEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798156337; x=1798761137;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2FMRhbZcsTkEO5O5L+BzvYdQmdJ26BZ6MDsq4Jw5Kf0=;
-        b=eXMoaNseOUT5XdUAoNizGJ47Zlg+gm2YJCWQTpII3jBqPQ3aFRgUOXBe0T+pPi+bAu
-         f9mS/76aafDBwUSPwVRLl3g0XeTSyNZ/KL9wuV23r+4v+AxRvuc2zCRvef73XkDskzew
-         bE6OwyT9kal+0FFUVKKrre4ixfIM+39XyAER5rVuvoeJpswn83DEc1RPlfRQ0HijJPcF
-         SIkUWY1Jfm4NwHRwYFVKW2vhC8ChP8ElLNKhZloOyacHhW7E9aOmFKF0ihkSq+2seQmq
-         6FH/nVUzVOp8e+BnMI27E1ffXG4nvEE0Jmup7gjtZNnDe/2IU91Fp1wgonTfld0iKy8L
-         tvmA==
-X-Forwarded-Encrypted: i=1; AL+hErGIujLJLmzOctQFEoeFCwvi563emrdmLreR19JvQjDmy1IbtF7TNud3d8Dj8VjNYmk0QYQV3kgIN7V4IiPk@vger.kernel.org
-X-Gm-Message-State: AB4q+uGh4JLbs4XDfNRpBVheEnrt0RF3U/FZP+h+7MaHTGGF8pNsvqnS
-	hiinreOrUsp2ncEmmR+EhqZ8vRQrqQfVZ1Hg8v+qb6hnTBel4ynntfTw7aJRXGcRsNk=
-X-Gm-Gg: AZFdTZcLuWSitBE3MQhh0d4cwPi8C6UdKIXml5AG7HOzf3IzzZTAcPYjX9kokIlPBER
-	xfNp7K29FgIDzxJJ/xu2jempuOHNdsDiHuxvBPDINhRqUx0rc0x4ZS5DlX5It/hMINQzoYQ2bQc
-	kLlH0TvYx2MVjzEhKwDKnH7/GfohsCeA/cQzCvKXToCuX08B+FiqxFh8LISkzPWQVtCv1G8J2q3
-	0a1f6t4zim8zZ1ZSNXe2SAwBYJ2hsEqgl0GlKmL2+CDJYAA5VyFnZUm1v1Q3YRwZ9npmluFgylC
-	k9IIVFe8X1yrJkX/kaaOylHpJz2Cw/eI8hMD6tIURpYfJIuXS1+qqxh0qAVRL/iLaxsvK5N03AO
-	D6b4/2m81C34ME2PiWsCGf6TsDFlhT36pnT/Rml0iEQYZtV774O60rbwdTjU7dWPQlduyjgi90O
-	MlqnQlN1IwXc/tWHHmrz5weLdJ1H4WYmNQLRk5PbldVl8KKV33yPQ13sGAB4VJRSrRsrjKMqbyZ
-	NTSzLjG23vSsIJmW1WF82ZtzFmEaDIxLehtCnB592F/nfJ5jCwH7RTUanBoploWBYUwRzJoyD/d
-	QkveDHGRBuAloN8/yGrXcKBcIEY=
-X-Received: by 2002:a05:6214:4b0c:b0:924:975d:52d0 with SMTP id 6a1803df08f44-9249fcca468mr196603066d6.11.1798156336707;
-        Thu, 24 Dec 2026 15:52:16 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247821802fsm139890546d6.9.2026.12.24.15.52.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 15:52:16 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Stephan Gerhold <stephan.gerhold@linaro.org>,
-	Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH] usb: typec: mux: ps883x: omit CONN_STATUS_1_DP_SINK_REQUESTED on DP Pin C/D/F
-Date: Thu, 24 Dec 2026 18:52:10 -0500
-Message-ID: <20261224235210.29073-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOAP2aaF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661881F000D9;
+	Fri, 25 Dec 2026 00:10:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798157434;
+	bh=3x9MrVKXAXzUyG53IWPR3h7MmSxYBkCNXrr+aP5wefk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WOAP2aaFR/ceBsApQjIa914rG+6Q94Skuq/a/BzESMmON05zToYPl7bsQYjZp4YWZ
+	 ilYf+z9EA4pqAroTCaxYardRLd2+z6HblxMhDnKfSHw0DzRL6PDemCXo1xhkJR0qkK
+	 XEAx8XooDg64ywg6eiWpp4zy85drwgOkOQlcLelai5x4HpDP91a5l8xKp+a7T0lzTn
+	 yiOWcC8qnolNzRfZca3P9biorIozcGv+t6jkGWDhwIWKGOJ1g0cPcgujj04ksyBWKo
+	 vkSFkNDgPORwRCf0/7tomn3mRfhg3AIP4IqLCdSUm+9/fEJWTproua35TF2JiX9Npo
+	 jA2L9RjMs+NxA==
+Message-ID: <sashiko-outbox-287765@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] soc: qcom: pmic_glink_altmode: synchronize port state
+ between notify and worker
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Liviu Nicoara" <lnicoara@thinkoid.org>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261224234720.26254-1-lnicoara@thinkoid.org>
+References: <20261224234720.26254-1-lnicoara@thinkoid.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -101,54 +60,70 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 25 Dec 2026 00:10:33 +0000
 
-ps883x_set() currently sets CONN_STATUS_1_DP_SINK_REQUESTED (BIT(1)) in
-REG_USB_PORT_CONN_STATUS_1 (writing 0x87 instead of 0x85) for DisplayPort
-Pin Assignments C, D, and F.
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] soc: qcom: missing mux_ctrl assignment in
+  pmic_glink_altmode_sc8180xp_notify() [1]
+--
 
-On a Dell XPS 13 9345 (Snapdragon X1E80100) connected over Type-C to a
-Dell U2720QM 4K60 monitor in 4-lane DisplayPort Alt Mode, live hot-replug
-consistently fails when 0x87 is written: DP AUX EDID reads fail, LTTPR
-link training fails (-6/-104), disp_cc_mdss_dptx1_link_clk gets stuck
-off (-16), and the monitor's internal USB hub disconnects in a loop
-until the monitor is power-cycled.
+commit 3333509628ca2550d07e92fba10d5faff96677c9
+Author: Liviu Nicoara <lnicoara@thinkoid.org>
 
-Omitting CONN_STATUS_1_DP_SINK_REQUESTED (writing 0x85) resolves the
-failure completely: cold boot and repeated live hot-replugs across both
-cable orientations attach cleanly at 3840x2160 with zero DP AUX, LTTPR,
-clock, or vblank errors.
+soc: qcom: pmic_glink_altmode: synchronize port state between notify and wo=
+rker
 
-Sending as an RFC because I do not have access to the Parade PS8830
-datasheet to verify whether BIT(1) is a UFP_D/sink-direction flag that
-should never be set for DFP_D hosts, or whether other PS8830 boards or
-docks depend on it.
+This commit adds a per-port spinlock to protect the notification fields
+shared between the GLink RX notify callbacks and pmic_glink_altmode_worker(=
+),
+snapshotting them into local variables at the start of the worker.
 
-Fixes: 257a087c8b52 ("usb: typec: Add support for Parade PS8830 Type-C Retimer")
-Assisted-by: LLM
-Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
----
+> diff --git a/drivers/soc/qcom/pmic_glink_altmode.c b/drivers/soc/qcom/pmi=
+c_glink_altmode.c
+> index 8f42e6a58677e..473e7826e197f 100644
+> --- a/drivers/soc/qcom/pmic_glink_altmode.c
+> +++ b/drivers/soc/qcom/pmic_glink_altmode.c
 
-Notes:
-    Tested on v7.4-rc5 on Dell XPS 13 9345 (X1E80100) with Dell U2720QM (4/4 clean 3840x2160 attaches across cold boot, same-orientation hot-replug, and 180-degree cable flips without monitor power-cycling; regmap 7-0008 verified at 0x03/0x85/0x00 and 0x01/0x85/0x00); build-tested on linux-next.
+[ ... ]
 
- drivers/usb/typec/mux/ps883x.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> @@ -452,11 +473,13 @@ static void pmic_glink_altmode_sc8180xp_notify(stru=
+ct pmic_glink_altmode *altmod
+>  	}
+> =20
+>  	alt_port =3D &altmode->ports[port];
+> -	alt_port->orientation =3D pmic_glink_altmode_orientation(orientation);
+> -	alt_port->svid =3D svid;
+> -	alt_port->mode =3D mode;
+> -	alt_port->hpd_state =3D hpd_state;
+> -	alt_port->hpd_irq =3D hpd_irq;
+> +	scoped_guard(spinlock_irqsave, &alt_port->lock) {
+> +		alt_port->orientation =3D pmic_glink_altmode_orientation(orientation);
+> +		alt_port->svid =3D svid;
+> +		alt_port->mode =3D mode;
+> +		alt_port->hpd_state =3D hpd_state;
+> +		alt_port->hpd_irq =3D hpd_irq;
+> +	}
+>  	queue_work(system_freezable_wq, &alt_port->work);
+>  }
 
-diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
-index 988c7a6b259e..e93be3ebd246 100644
---- a/drivers/usb/typec/mux/ps883x.c
-+++ b/drivers/usb/typec/mux/ps883x.c
-@@ -277,8 +277,7 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
- 				cfg0 |= CONN_STATUS_0_USB_3_1_CONNECTED;
- 				fallthrough;
- 			case TYPEC_DP_STATE_C:
--				cfg1 |= CONN_STATUS_1_DP_SINK_REQUESTED |
--					CONN_STATUS_1_DP_PIN_ASSIGNMENT_C_D;
-+				cfg1 |= CONN_STATUS_1_DP_PIN_ASSIGNMENT_C_D;
- 				break;
- 			default: /* MODE_E */
- 				break;
--- 
-2.56.1
+[Severity: High]
+This problem wasn't introduced by this patch, but shouldn't
+pmic_glink_altmode_sc8180xp_notify() also update alt_port->mux_ctrl
+[1]?
 
+It extracts the mux field into a local variable to derive svid, but never
+stores it in alt_port->mux_ctrl.  Because altmode is zero-allocated during
+probe, alt_port->mux_ctrl remains 0 (MUX_CTRL_STATE_NO_CONN).
+
+When pmic_glink_altmode_worker() runs, it always sees
+MUX_CTRL_STATE_NO_CONN and calls pmic_glink_altmode_safe() for both
+DisplayPort and non-DP notifications, breaking USB3 and DisplayPort mode
+switching on SC8180X platforms.
+
+[1] https://sashiko.dev/#/bug/linux-df3d6779-3488-437d-a09f-21ee88a444af
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224234720.2625=
+4-1-lnicoara@thinkoid.org?part=3D1
