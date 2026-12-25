@@ -1,78 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798201605;
-	b=3tgW/YMCCL73HwlGqVGRg+t94VDr9jYb3yuocZGYtyJ1xzxdg9tgxU6MZfbPy+ObTeIy
-	 d60dw/USJ80NhGkjzsyK3n+l8M+uE2IoovMnJ3VbnSqProkWGCRUqAbrpvXI55IHohkrj
-	 neth7QrRnK/+zW8CydTAdSd3kc7cuHI0t2hyi6Do/zka/LTa+vzTOMc8SYvrLY3rMzv8P
-	 yMZrD51FLMelxKfl+pvz1BB5e+zddnx5i9QQB5WLnhLY0Bfu4LdxBTA3Iii9zBZwgCSJi
-	 GwE34rvcLq8Q45vPPRnTA6Z7xrdLcdEYjmWSxmByCXP/DZMGm47DPY37+bpgr3yX3Mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798201605;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oz/SEZLYoA8NQ8j8mautymFSHiwHAvlQvvVLhkd2/pM=;
-	b=FsPH7PvsyNYOHX/0K+3VnhhdwKj4Ps+sK71OE7Sag6dA3cOlQcu6xCWxUXDOst7uPl8f
-	 2pxOxTq4K1o4ia0hX4XUEnrxuJvb9RbrcSZBJujyZy9hDj9Mx5mmZkC2iy1KimaJ9G6xC
-	 bm/G69qg+zSgekZb/rwBy0pQaUMKdQV1NeViPUBTYm+bcD9mSx8k5d0c3+gejmspMSjzg
-	 44jkRn70JdW6IL+RUdAFxjF7ss1Kr+RhTywFNaOTuAHbpxfXsVPSxnxFTAIaz5uPZVnsH
-	 +qaY+32DysNlq/SG8FHHbp4KFKUfjtwI8m7D0/oPXpLMRiriq9uthg5CqgdHNCTHG5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGxAgCZf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B36606A326;
-	Fri, 25 Dec 2026 12:26:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGxAgCZf
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798201605;
-	b=TqStMsE2SFNKe/BEEzgJcP3HfjqOjBGwzD7nbkGhUenJp4h8VcAXkUi/zr9DkeWyo1rO
-	 OtaAu+8T0sKHOOQmvsfwPKJ7NgQ9EMQfIMI5knK9kWyL9ybs/UmJPYAPv+AnQdGUFHUBC
-	 d2evDgYm1XMNGsd5ljEjRBMVFedbjlEuSSquSGavI6ukMIq7+u/udCqzNbst6PtIkE/ge
-	 UOMxzjJk9jTQF/89yod/VmYfwNf3FeRqMQmmdweauPFI/1Od/mZCrprqGYs+0gSbraV8i
-	 F2MgjSCDVK3/oKrC81NojCTFibhI87qeQ1rtWbpBR7uiYGkb8zOpW8a4yBp+LjjQ4XQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798201605;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oz/SEZLYoA8NQ8j8mautymFSHiwHAvlQvvVLhkd2/pM=;
-	b=VxSEEX+v9zFx2/SCQirKfNqXoiKokrv/VQLne2gOt7PNzhTm98t9yYt2io2rbiehqloo
-	 u9fKTOBPycXCjYWxPULc2PtqRjVtqkEgG7FvBFFlSjsWYBpd+aE9Y49q/Di7nvokSpvh/
-	 W/f+wNvF71ggWlUroWog/ogalUOQpDEJMRNc3jsiLFCTWtSPn2+puKvUMK7Kvq7HZ4bKb
-	 niHDfZoS43My39M+e3tcWv4Xrphbo+5RjFxD1ClgthYfcduwnJfPr58jOGwB0r/iI9KTV
-	 QjM6ip2vI6J6XjelT7DSsy6ZrqQLytdguDQ17rkyWJkhYAd1ZGnj0sm0XBV5AR37emQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798201653;
+	b=qMGguAAJ4E95phNQF+4KJ7Uaime4akIFlkkUt0tssjb6bZ6urn25/X6GUu5A2UfwVgi8
+	 Q3oR5jJmZt6uf8RDalEkGohwu+gglFn8QskgVLT9WGrel2+GdSXdYKYnJyZTUTHh7odRt
+	 pyUlKQzBUBaYH6z+yG9ZHEHeVeNBm+SmSCU33itF4StCUnFKwWLyezVrXiMUtrATUz8/i
+	 NNygtmEfNnGIeij8PdoD4L9gKbCBTy0bFDjK++H1znHa+TiP8vOybQ9TvxxMnESmK1ObN
+	 DJALT01hzciqTJ3Iq6PJB846C8DIkJyrtiG19My7ILBtOyCpBT2R6kuW/6UWakzzkQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201653;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yu3nJxn0WCd1ee25BdH8VDN6569X/UxUKMwFjxzvnWc=;
+	b=o8GcoL2fK5emJckZxV1dY8eanA5dOtpIi3dXfDQuZPEdK6N2riLLE7zw7lFIV4OKYXI3
+	 5W6rqhVQLeo+EjpfACo6F2rkMMR4+qLvacJEo9Qkr8WY/GuXSPy4JMRHX4QXsF8Q1IHA1
+	 /TRQw4B35wTvxhmZF9xck9oqvh90KxrULzpQW6RYTiqPVXrjSSduSYVoXstTK5CO9Nly8
+	 vmHywgE+FWsjcLZjPcubDnkwKVcmcHYKBV1I9xQspysHtL+0TXypKWqrxt3mPWxEwSTB+
+	 o+P/T3WxSULuNu0sIXqxUIEygvQr5zrp7+x/NdVooJAGqVjpfRQdxEp7bmMIuC/73yg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=thinkoid.org;
+	spf=none smtp.mailfrom=thinkoid.org;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="cb/XVQ2C";
+	arc=none smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E78B31F000DB;
-	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798201605;
-	bh=oz/SEZLYoA8NQ8j8mautymFSHiwHAvlQvvVLhkd2/pM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mGxAgCZfOabpdB/V/vHE3MqvWUEWUsSCJh8t/uJJFt1Sd2g2O8U3ijI8s52lZ5f5U
-	 TFduhr8u5ZkhP6letIpToX2Mjtm21IRDhgNZxY7XkWhSJlcvuCna1mAcv1u9I/ocN7
-	 tnZcMImC61Te4Pk7I1HHgdwypABTOZQUNl8HB6ZSVdNUawXiPpkgLfwnjDM+F/BWWG
-	 YRj7joko6LI6S8HnZZsKEpujJINRJDXaPxF1cPMuidANM+mHwBaRci0RLN4mqOTEMe
-	 WvYfTkG+nBKFJ4PWpeLwYd3MHJ9IkYyGGrNVzUmQ83ZypVvikKjEo+mnIpzXF0Z0I8
-	 jNleNC6KIeOtg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7888557972;
-	Fri, 25 Dec 2026 12:26:44 +0000 (UTC)
-From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Date: Fri, 25 Dec 2026 13:26:43 +0100
-Subject: [PATCH v2 2/4] drm/panel: anapass-ana38407: Drop vddio supply
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5F2606A320
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 12:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF5F2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=cb/XVQ2C
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55e717f7c9fso36873971cf.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 04:27:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798201652; x=1798806452; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yu3nJxn0WCd1ee25BdH8VDN6569X/UxUKMwFjxzvnWc=;
+        b=cb/XVQ2Cf0V35hL4pd/R9SBxfjF9CLm7XYz+/VFqjl0fVfhe21+M7fGmtAt+b2SmR4
+         V8ApkXWKqr+3Usqhbjbuudb8fbg7QF9gdI5gWT3e1Avha9bOG5Bg8G5Geo499eFXYLGu
+         mya6CRSIj6ZhPBY6GRYaWPQrXLLhTS/QoU9trDMHIzTwANBqQwyxXqXmoB2HeOY+Ac70
+         IymEifchTzq4UxePSOI1eQ8lZzlRUUtQFPwv6GvHG1JDdnmmnoKQZcVBePR3pvubD350
+         yv4Th8BVHr1HHSqDGlQ1d/kj+aZifFHTwMy5E6uhkzix/Y7/WfH8RyZk31ZXJejqodJ9
+         W5mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798201652; x=1798806452;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yu3nJxn0WCd1ee25BdH8VDN6569X/UxUKMwFjxzvnWc=;
+        b=PxBPhbwRktY4p/+2PKo+wd9FnJAiD5OWthn5nch5lklqdxJbyoJTxKCeAaBoHNfzT1
+         bkOb35p/ppYVCkC+eBRsHNUIpn8J/Q5tFTjkCNQJ22pBmF9Rbcwp+H4sTHfrdNDn3Ptz
+         nmnfnnoV4iSyOnPQmbIojd3DOUSgSVvJC24y53YZiqevakqsRqidfbfLlQkYw3iLT14g
+         VUkJ78aQDIQlFw1r16z+ZUeI3BiGqAiEHhAJ9xn/E0EYrrgKdeWwLgScCw670e54gu0K
+         4iW8m5PRmVs2ZnFexu8ZRg6aZ6D8MjX0DagA2jz6RQ7uDXfN3nbkmM8B5K7bJwO5QCf2
+         WCrw==
+X-Forwarded-Encrypted: i=1; AL+hErHuvK9oeYInil/69g1B2dyAxmigR6rGUMFWsrB1ecpL6jVkleDZ1wf79X2vQbz/e3r3AgY2pvAOcD2zOqcl@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOxRu5yKfPbRwZdtpMTa+oEo3lfGjr7Xzlg2atmrHSW//5dSLu
+	W+HSYnhdspAibKciK9ZfE9j3fm2Hd8O+8c1NUGdTlaBhae+KJfnTtleEtFh+I9RW1eg=
+X-Gm-Gg: AZFdTZcZkvj+uoN4Z62S5adU+JaDjFC5GtzwQrkLeu9lcnehpTHpalkT1LzXfp7MP3e
+	zIza3R66K36VmB+YJgPf0z/9mdS25hW1Io8ExHP9gnxXq82+mBBdTDFDxN5Lmg0geisxP0pmKXm
+	M0jzlrU32vZDz0OzptNCZg6TIYsXnunmQBWvdG6mgv4uGTZxdZoBtJm/fAA4x4rQOWvFV/Dhrz0
+	8bc1DvDtUGR6xSZx/nJaEtTdsHx5jZa//SBxxKLEFfDfZS7G7gtyPColJE/TY4uPQmX9ldGdu3t
+	TfkO66Rt7iz5/XXeKBbe4aQKSKgrQfL/e8AGZn/gDekzI9Wie1nBpxwnVAxvimmkk/dzAhJxmWm
+	SZvznSjU27JbxXz84h/hjt8aw4Bo2tdjWVGSr8GVVxCgh9xeu1gZkmIa2PBKQfNFKR+jp0glSDu
+	Ki55JV7ASqSL8QqgkETXktepKwu6Dy0SfiWonzN9DtnKJYEqk+QoqmyruxAEbZhDzPerbpwO7AY
+	mnu4gCkm+m/7A57v5zz9sHtz+3XTnHT3Cpr8QI4y8F2v5Bjdr407coPNbyXZ+A28mNrh+Fr6JbP
+	uYQoJBTQAoZvx8kOtnTh9CpXqb4=
+X-Received: by 2002:ac8:5a47:0:b0:560:45f5:ff39 with SMTP id d75a77b69052e-5608f0b2bd2mr187382681cf.0.1798201651786;
+        Fri, 25 Dec 2026 04:27:31 -0800 (PST)
+Received: from armok ([2605:a601:9b7d:cc00::9])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5bc8sm157588336d6.6.2026.12.25.04.27.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 04:27:31 -0800 (PST)
+From: Liviu Nicoara <lnicoara@thinkoid.org>
+To: Thorsten Leemhuis <regressions@leemhuis.info>,
+	Burke Cates <burke.cates@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	robin.clark@oss.qualcomm.com,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Xilin Wu <sophon@radxa.com>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Date: Fri, 25 Dec 2026 07:27:24 -0500
+Message-ID: <20261225122724.9187-1-lnicoara@thinkoid.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+References: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,120 +113,26 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-gts9wifi-enable-display-v2-2-9753842637b4@dxdmail.cc>
-References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
-In-Reply-To: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Nizat Mikayilli <nacht@dxdmail.cc>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798201602; l=2972;
- i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=r8Kpq0FyYjr4WPPibpoKhUuaFQ6FF3a4URdtu2Z1elw=;
- b=Z6Bj9NjfB01DGc1rbCvzqq5G0cx1D4xWvmb/PNbOKWqG2ga9etLGbYznbNeaCIod87PL0HZR7
- XM2GGF1X2NdCD6dx2gRgXc23pP8zn6yIadbYVk9yLKiNktYdh0g3kRg
-X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
- pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
-X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
- auth_id=1111
-X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
-Reply-To: nacht@dxdmail.cc
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Nizat Mikayilli <nacht@dxdmail.cc>
+On Fri, 25 Dec 2026, Thorsten Leemhuis wrote:
+> Sadly this missed 7.4 final. Wondering how many people will be affected
+> by this -- and if the answer is "likely quite a few or many" I wonder if
+> we should we ask the stable team to pick this up rather sooner that later.
+>
+> Burke, Liviu, what do you think?
 
-The panel node in the vendor device tree of the Galaxy Tab S9 Wi-Fi lists
-only one supply, which the binding describes as vci. The panel also works
-with L12B turned off. The binding example used it as vddio-supply.
+Yes, please -- it is well worth getting into 7.4.y stable sooner rather
+than later.
 
-vddio-supply is gone from the binding, so the driver would only get a
-dummy regulator and a warning. Request just vci, as a single regulator.
+Without it, an otherwise recoverable DisplayPort hotplug hiccup turns
+into an immediate EL1 synchronous external abort and often leads to an
+unlogged hard reset. That is supremely annoying when it happens in the
+middle of work, and on X1E laptops running stock 7.4 external monitor
+hotplug triggers it easily.
 
-Fixes: ca92eaa7e716 ("drm/panel: Add driver for Anapass ANA38407 DDIC")
-Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
----
- drivers/gpu/drm/panel/panel-anapass-ana38407.c | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+The fix is small, low-risk, and has been tested day in and day out on my
+daily driver across normal use and 12+ organic -16 hits.
 
-diff --git a/drivers/gpu/drm/panel/panel-anapass-ana38407.c b/drivers/gpu/drm/panel/panel-anapass-ana38407.c
-index dbacdc658495..859608650e42 100644
---- a/drivers/gpu/drm/panel/panel-anapass-ana38407.c
-+++ b/drivers/gpu/drm/panel/panel-anapass-ana38407.c
-@@ -23,15 +23,10 @@ struct ana38407 {
- 	struct drm_panel panel;
- 	struct mipi_dsi_device *dsi;
- 	struct drm_dsc_config dsc;
--	struct regulator_bulk_data *supplies;
-+	struct regulator *vci;
- 	struct gpio_desc *reset_gpio;
- };
- 
--static const struct regulator_bulk_data ana38407_supplies[] = {
--	{ .supply = "vddio" },
--	{ .supply = "vci" },
--};
--
- static inline struct ana38407 *to_ana38407(struct drm_panel *panel)
- {
- 	return container_of(panel, struct ana38407, panel);
-@@ -142,9 +137,11 @@ static int ana38407_prepare(struct drm_panel *panel)
- 	struct ana38407 *ctx = to_ana38407(panel);
- 	int ret;
- 
--	ret = regulator_bulk_enable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
--	if (ret < 0)
-+	ret = regulator_enable(ctx->vci);
-+	if (ret < 0) {
-+		dev_err(panel->dev, "Failed to enable vci: %d\n", ret);
- 		return ret;
-+	}
- 
- 	usleep_range(11000, 12000);
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-@@ -157,7 +154,7 @@ static int ana38407_prepare(struct drm_panel *panel)
- 	if (ret < 0) {
- 		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
- 		usleep_range(15000, 16000);
--		regulator_bulk_disable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
-+		regulator_disable(ctx->vci);
- 	}
- 
- 	return ret;
-@@ -186,7 +183,7 @@ static int ana38407_unprepare(struct drm_panel *panel)
- 
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
- 	usleep_range(15000, 16000);
--	regulator_bulk_disable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
-+	regulator_disable(ctx->vci);
- 
- 	return 0;
- }
-@@ -257,10 +254,10 @@ static int ana38407_probe(struct mipi_dsi_device *dsi)
- 	if (IS_ERR(ctx))
- 		return PTR_ERR(ctx);
- 
--	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(ana38407_supplies),
--					    ana38407_supplies, &ctx->supplies);
--	if (ret < 0)
--		return ret;
-+	ctx->vci = devm_regulator_get(dev, "vci");
-+	if (IS_ERR(ctx->vci))
-+		return dev_err_probe(dev, PTR_ERR(ctx->vci),
-+				     "Failed to get vci-supply\n");
- 
- 	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
- 	if (IS_ERR(ctx->reset_gpio))
-
--- 
-2.56.1
-
-
+Best,
+Liviu
