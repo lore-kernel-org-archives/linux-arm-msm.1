@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798175702;
-	b=kZeXfMeQemj6V80qpJQg44WvcFWJSWqfzM86/jGa4ONZixBdbC/wq3ZzHsGMOgzUNVhb
-	 REspgvp7RHOH8XhfnGhHVtjRtCi5B4r2Y3/300gpgmznpd4+xOgIQhlg/1YYcgLbZlo0v
-	 wcIIuaq+fI3ENL0s6NhanmZj+N+14QhFOyn2puwT9v77CMvUl0iyZ+5/GhYccBYEPvQ6b
-	 LC2DzM6dM/zTd+4UqEUR3jw0OYfDOcPiokC8Yc12ZesRBn0NatnnvSrCiPd0ur0jwyCWo
-	 FlbMmCIyy9i65d4O/C5YZGjhEVo8fhY1UE/DfVf6+PZ20rU4XYFOWrqaAPR1ijhVS9Q==
+	t=1798175868;
+	b=1icQgYG83pkdDHMaC18To3RqnjwQfAbHc//Z6y9EinmdfF/hADyr8KBO4UUaAKyfnJti
+	 U0WCCFYBJTQMu3W19GKL1aKRdhR+br8zjg4voV7zHWp8INA9daCJsNzbXqtD2jkZIH41a
+	 Rp+E/OLR+DKtMFQUMs1Q2+1ZLEdSQvncd9/W+kSWvzzboZJx/GuIiXPDJsR3CrL6xD5Pu
+	 7jWLfcHbqWxYDficARq+KP1S8t610FLtgzk9XbiPwuevQfPcJWUBrL73YlztYy/jrmgfR
+	 ES/SBd6bpvFdc17sriw1T3au+frfeCrVBN0gAsBKbMB097lktWAHQn7JfFQqkoeXhzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798175702;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bWDOn81t6WdP/HAqZHOq5eoxvAwZoGsdajd3kyLvt4o=;
-	b=wmeGyFms+rOFxsHBkN9Os1NBuz4jieYXAt1gSkhHpON23ef63/sdGfqpPcSXlt5hzxHI
-	 XnT2whysgU6+AwDEw2R44YQXeKbaAz+oj8ubGP5nkAeFbUMS0GSA1GZ5JLWQ9ZZa8w7Y2
-	 2ifGhcgbCxX0ILy8I4IUbXqRNzJhwLFdcGOrqXTr/cgu9fgEEu0tCc9+qH/ZSc5W0vHD9
-	 RSmxmbqvZez3gS7XBFzv3HcCgDz+OCKw8LEK04zoVcnqxiRLp60INR7UCKv6nX/65dCNi
-	 +oNkhkkuULHfP3N+1gLMLQix73DmjSDPj//ZcFvZ+EWOTwymvAHoKgxG0uIPOOQCkbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798175868;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=QS0tBVdZOoYuQWWV4AayunjXhiQZs5HUAkxYm9ZrVlc=;
+	b=F49JDXx3eB65wVd5Qes9X/VpnYDZ6Nhpdq4b/GIZj97lcoRUqeD+Hlh3TJ543hf1OJ/J
+	 Qtt4P4qbItW6prbRC95f9eNDRK4Q5P4eNYtUx9dHoLuBvi0vWllej4Lvq8Gsly39lO20L
+	 cFOYn85bSawz8yTePw0cxoLA7Vh6s2iZ6Sn3Ypt0tr5kcvJNYprKvZ3v9X7agIQwmjxHd
+	 WESYmOpENmC3lSHwHnS/yGiZnmj0fsbDzIJE74ExHgzwEIHCyUoE1qwDsADVcQduD96tp
+	 L1y1t0/piybr+Ba3H6v/Ks6tLOEgnibRur3pyTGajw+/LY6MaMmSxuppbZvJYqqO85g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Oe9RXyJJ;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 340B5606A31A;
-	Fri, 25 Dec 2026 05:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 340B5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0PqDZT9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD309606A31A
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 05:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Oe9RXyJJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=bWDOn81t6WdP/HAqZHOq5eoxvAwZoGsdajd3kyLvt4o=;
-	b=Oe9RXyJJPHcx8zcS4+sJwVsOEtx5hzsX0C3iLgFxfPQhcN3hYhX1hO/hHPaETp
-	lMn6BqPuS5GLQX4BGdEvVfg+FAXeOke7ewXjGb3WHm8jkgXXsKyz+PI4ZUykq2jU
-	fFaVDID37AKa3ZKqALw81n0JEAkXpXeSXnq2jOATRg2Ek=
-Received: from [127.0.1.1] (unknown [114.214.189.190])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDnaD3T+y1rZzOaAQ--.239S2;
-	Fri, 25 Dec 2026 13:14:59 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: linux-pm@vger.kernel.org
-Cc: Sebastian Reichel <sre@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>,
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Fenglin Wu <fenglin.wu@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v3] power: supply: qcom_battmgr: do not report power_now on SM8750
-Date: Fri, 25 Dec 2026 13:14:59 +0800
-Message-ID: <179817569943.2904152.7736250069150290642@mail.ustc.edu.cn>
-In-Reply-To: <20261129091917.1324744-1-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0PqDZT9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7718F1F000DA;
+	Fri, 25 Dec 2026 05:17:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798175868;
+	bh=QS0tBVdZOoYuQWWV4AayunjXhiQZs5HUAkxYm9ZrVlc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=O0PqDZT9cQNwgUIq5gQCRe4t4G0/qxzd/FUhcBywSvzjH2PzP6zaUWShKywqflzYR
+	 rGVWe4jJTykX5YiLeEqpE3wEO4rEwFOHXIiPfG16CGQTT50k/8x6VOPtWcA/qo2RDE
+	 rfTRwij6+kvgNs8cI8M6hgLuOhtA3uvQjULnb9uF+B0zS4a1NWOrkZP3SkjvXDGi5W
+	 S4X5X70HquVY4f3QEqjm5zhCYTOvtal9ptpVpKQkB/1i3Ze8eXgdmKH6+ev5rogHvK
+	 HL9nPlOtFr+Z1mIKYpOSJcMVLZg3m05aPWwinJSnaHYRrv+cJ167XO4mZg2lKlnDe5
+	 v2KQJtr0P9L4Q==
+Message-ID: <sashiko-outbox-287922@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net: phy: aquantia: read AQR113C abilities from the
+ PMA
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
+References: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,46 +60,68 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgDnaD3T+y1rZzOaAQ--.239S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrZw4xXFWfWFW3Ar17WryDKFg_yoWktrXEkr
-	Wqka97Gw4UJr9avr1fCFZruFZ7Gay0yr15JryUWr12yryUAan7WFZYyw1xXrWfGrWayr9F
-	k3WfXrWxuas7ZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbx8YjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z2
-	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
-	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Jr0_Gr1lOx
-	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r126r1DMxkIecxE
-	wVAFwVW8WwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F4
-	0E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1l
-	IxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxV
-	AFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j
-	6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jeeH
-	DUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARELB2ssWadj6QBIsn
+Date: Fri, 25 Dec 2026 05:17:48 +0000
 
-A second and last ping on this one before I drop it -- v3 was posted on
-29 November, and the last reply from anyone else was Konrad's on 23 October.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: phy: aquantia: aqr113c_get_features() exposes
+  unsupported backplane modes
+--
 
-Nothing functional has changed since v3.  I re-checked it against master
-(8e6c3adc) on 24 December: the patch still applies there, and qcom_battmgr
-still publishes POWER_SUPPLY_PROP_POWER_NOW unconditionally, so SM8750
-userspace still sees a power_now that the charger manager cannot interpret.
-Since v3, for-next and linux-next gained the taoyao variant in the same
-enum, so I refreshed v3 into a v4 rebased on for-next (context and line
-numbers only; the added and removed lines are identical, and the commit
-message is trimmed to three paragraphs with the same facts).
+commit ef454411666501b72c546fbb6e8d54d4121c8aab
+Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-Fenglin's reply on 19 October was that SM8750 supports the property by
-default and OEMs may customise it.  Whether gating the property on the
-platform is the accepted shape is still unanswered; my question about the
-conservative form on 23 and 28 October got no reply.  I am happy to rework
-it if that is the preferred direction -- even a one-line "not this way" is
-useful.
+net: phy: aquantia: read AQR113C abilities from the PMA
 
-(AI-assisted; I reviewed the patch, built it, and ran it on the hardware.)
+This commit replaces the hardcoded link modes in aqr113c_get_features()
+with genphy_c45_pma_read_abilities() while marking the PMA/PMD and AN
+MMDs as present and keeping ETHTOOL_LINK_MODE_TP_BIT set.
 
-Thanks,
-Qianhui
+> diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/a=
+quantia/aquantia_main.c
+> index 312bae4927a8f..a3c57350d0d7f 100644
+> --- a/drivers/net/phy/aquantia/aquantia_main.c
+> +++ b/drivers/net/phy/aquantia/aquantia_main.c
+> @@ -1136,20 +1136,14 @@ static int aqr111_get_features(struct phy_device =
+*phydev)
+> =20
+>  static int aqr113c_get_features(struct phy_device *phydev)
+>  {
+> -	/* AQR113C does not correctly report 10G in PMA extended abilities.
+> -	 * Build on aqr111_get_features() for 5G/2.5G and add 10G explicitly.
+> +	/* The PHY can be found via Clause 22, in which case MDIO_DEVS1/2
+> +	 * haven't been read. Set the MMDs needed to read the abilities.
+>  	 */
+> -	int ret;
+> -
+> -	ret =3D aqr111_get_features(phydev);
+> -	if (ret)
+> -		return ret;
+> +	phydev->c45_ids.mmds_present |=3D MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
+> =20
+> -	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
+> -			 phydev->supported);
+> +	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
+> =20
+> -	genphy_c45_read_eee_abilities(phydev);
+> -	return 0;
+> +	return genphy_c45_pma_read_abilities(phydev);
+>  }
 
+[Severity: Medium]
+Does calling genphy_c45_pma_read_abilities() unfiltered expose
+unsupported backplane modes on AQR113C?
+
+The register value 1.11 =3D 0x40fc reported in the commit message has
+MDIO_PMA_EXTABLE_10GBKX4, MDIO_PMA_EXTABLE_10GBKR, and
+MDIO_PMA_EXTABLE_1000BKX set.  genphy_c45_pma_read_ext_abilities()
+maps these to 10000baseKX4_Full, 10000baseKR_Full, and 1000baseKX_Full.
+
+phy_probe() then copies them into phydev->advertising and adds
+ETHTOOL_LINK_MEDIUM_BASEK to port->mediums on a twisted-pair copper PHY.
+Clearing those three backplane bits after
+genphy_c45_pma_read_abilities() would avoid exposing them.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224051715.1129=
+100-1-shengchao.guo@oss.qualcomm.com?part=3D1
