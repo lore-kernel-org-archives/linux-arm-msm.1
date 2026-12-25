@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798212439;
-	b=cBi1Uu5X33vLmtx1WuNXsN8FHTyl24GP63Py8hBP+PAwlfo5lZxvki0Oe5dWhUq00Lf3
-	 F940rO55NaX8WcmtJuXrHcAL6zpR0Veevp3MY+vwutmbiypvfdr/O7+BwuBf/R5uoLMw6
-	 RglnLqNAyzzqOxBJsHnsbFfLkxMY2gI93cfAGJn38AxmPS5crF184zCl13lx/mU8mgiGh
-	 mxwAkCqruRjXcDDxUk+OWmfGSGLClRpEWYoa5PvkBwiTU0YeacEaPcyU64gRH5we3YNNJ
-	 G4X97RkHYjqEVsztlH7n/MpjdbltH7Mb5AA/UxYsrB2mCy20NuOUTsU0nlpUteOEqRQ==
+	t=1798215914;
+	b=IzsQfXF1vZy8NBAXPJbrhUtCzRymVN6xoEMryNF5a/Rmuy/y4gwbX7pVsHBU6jRBpuDP
+	 UFJswfaK6+Utv6+eWpD2G+ESyZQ4bJGhRcs/acNQteCsQiQJ1/s1UfNj0PnqX6mUOnQPU
+	 V1F70qzapNls5r1CpFvU17+RZW2bYEri1gtsChpvOHx1eZEhc+YTROaN8QwyBf3lNVn6a
+	 x+725POYkVOn+kQGI/0PiJMScwO51NfuzrcsCWZfULdO9XjndjGfUQqrRqd0SDwBaX93v
+	 u1uNwBB3in4pYfvTHU2FXOm8AHnPLFDjw3AeG6EM42SA01ZVm20q3/J4JYzaR15iiDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798212439;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ook9v5m2DXTc7sU4MZT3o8j29Gh+1x5Ld6BzTVvA9a8=;
-	b=TeAJ1G8UcGEkI/QBow/+VYZgrmkjjDa0lWvGWrgaKRVdUtKXYdGyxIsnpSKaQlwRI2tO
-	 oOKbCgMFfXNjdqJAQS3W/9BX8KjgwyI+UAA2y/ixaO14O18o1AilmSvfvNdDhAZGqT3Kc
-	 0rSmdBrWjasH7Y61CwobzVv/ceQGIBRAILtjAqSchdmjcNZRiqVEX1CPb6p+ikOuJw/Sr
-	 FFhE7EA8bvWL4QM0HRXwC2pkuz8yuCLAI6dG3rEC4i80NIBYd2+d5HDw3AvHBboY6UmKg
-	 TC59CtCFHv71GB/86QGO2IjgeXHpyYWzBEPy9YlIZUgAwTkDWZpgMDhhnuhwv2oOcxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798215914;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=7wWYcs3YF+oehpz8PutP6VAGOujNQMxQJCZC4kmi6Xs=;
+	b=MXZLO2p6I0nSiT8k0cob9CXwnDV8Jvm13VPOqW0I+ocXdteKjjASrLN1XhssnQ3GTAPb
+	 TZ3Xn+JpTtfM+NJ8vogIpqsLb2TNgBr82DOCnXgB3LQRzeWiZ74f/8VVH7GRA8qGC/axu
+	 0EYTGHuIpsm/w5IJw7t3YFjAAGaw+JDYgdRs0pce+jyb55pyuZ6MC0IVSGihQGwOL1rZ8
+	 pKu3LgTt33Im1RW1YeW3DrKtdv25WB6xnvzncS7ss+b/J2tV3ZhIqsiXasEbZ9u9N/RzM
+	 fApu6VX0zm1l+7o/E7Wr4S52TaU5yGOrQHWXgFYXiwhaoVmYmbIZEeHfu3NNrBE8RtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cZv/MoZO";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=VqRUfwQs;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7251D606A31A;
-	Fri, 25 Dec 2026 15:27:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 707E2606A33C;
+	Fri, 25 Dec 2026 16:25:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 707E2606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZv/MoZO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4241F000D9;
-	Fri, 25 Dec 2026 15:27:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798212439;
-	bh=Ook9v5m2DXTc7sU4MZT3o8j29Gh+1x5Ld6BzTVvA9a8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cZv/MoZOapmNV04SVhhYKhgO4RzuHEpyb3inGIV8ZBuB8ZvV+BnQnMz0XpxrBETk1
-	 Ph7Bpo9bTGSBuwuc1eSRk7zDIbWstnmHKahmf+8eIbffBthRMgSR6dAhJRKIRV8wUe
-	 cAWs2jx1B7EgLCCkURRhEXe/yM1bgbc8m65lwl0tW5aUD6RI+esN5C7tPYo0ovkGqR
-	 h7dMjcsLW0Rcr4LhwoTM2zlcED2YYq71OQp/uNC4hvic2kf5iZegEKXk902VAnsTeH
-	 QJn7djlGJpmnYMU6xLHpoJiudtB56mRw/EsGXQYyB3raZZzO8Ic/Moy1iTzMmI64xt
-	 R1lFPs+MgrI5A==
-Message-ID: <sashiko-outbox-288327@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/2] Bluetooth: dt-bindings: add qcom,qca6595-bt
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junlin Zhang" <junlin.zhang@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-qca6595-bt-support-v6-1-873611105267@oss.qualcomm.com>
-References: <20261225-qca6595-bt-support-v6-0-873611105267@oss.qualcomm.com>
- <20261225-qca6595-bt-support-v6-1-873611105267@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=VqRUfwQs
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id F1CEB53401D9;
+	Fri, 25 Dec 2026 17:25:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798215903;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=7wWYcs3YF+oehpz8PutP6VAGOujNQMxQJCZC4kmi6Xs=;
+	b=VqRUfwQs8CN3sSrcE6ZGZv22aUHhem6oMZ3/UyNh2nf2hieYZLt6aIWLOmyXMPT4g8x3J/
+	fZBPjpX7Zoh3003Pre0e3OWdYmwNskbzIeLfnb6AXzrhZvlOxzI7f3kkdpYAdn3FRmvJbL
+	/z0bZxCT34tbHUeQYySMfORRRKK+Zuw=
+Message-ID: <988b87d5-cf0a-4d8a-a20c-fa83445443b1@ixit.cz>
+Date: Fri, 25 Dec 2026 17:25:02 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,88 +60,98 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 15:27:18 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ASoC: qcom: qdsp6: q6afe: Pass TDM data-out, invert-sync
+ and data-delay to DSP
+To: Stephan Gerhold <stephan.gerhold@linaro.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, Richard Acayan <mailingradian@gmail.com>
+References: <20261222-qdsp6-tdm-data-delay-v1-1-afa0e6c9617b@linaro.org>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261222-qdsp6-tdm-data-delay-v1-1-afa0e6c9617b@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dt-bindings: bluetooth: qcom,qca6595-bt omits chip power,
-  clocks, and GPIOs
---
+On 22/12/2026 11:55, Stephan Gerhold wrote:
+> The q6afe-dai driver parses the "qcom,tdm-data-out", "qcom,tdm-invert-sync"
+> and "qcom,tdm-data-delay" DT properties for TDM DAIs, but the values are
+> never passed to the DSP. The AFE struct (q6afe_tdm_cfg) has no fields for
+> them and q6afe_tdm_port_prepare() never sets the fields in the DSP struct
+> (afe_param_id_tdm_cfg). The port structure is zero-allocated, so the DSP
+> always gets 0 for all three.
+> 
+> For example, "qcom,tdm-data-delay = <1>" is needed for the DSP_A format.
+> The data starts one bit clock after the frame sync. Without this change,
+> the DSP starts the data together with the frame sync instead. On MDM9607
+> with a NAU8810 codec configured for DSP_A, playback is noticeably louder
+> and sounds like it is clipping, with crackling on louder passages. This
+> matches the codec reading every sample shifted left by one bit, which
+> doubles the sample value (+6 dB) and overflows into the sign bit on louder
+> samples.
+> 
+> Pass the parsed values through struct q6afe_tdm_cfg into the TDM port
+> configuration, so the DT properties take effect as documented. There are no
+> in-tree users of the q6afe TDM DAIs yet, so behavior for existing boards
+> supported upstream is unchanged.
+> 
+> Fixes: 0e66cf5c77e2 ("ASoC: qdsp6: q6afe-dai: add support to tdm dais")
+> Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+> ---
+> This was already noticed in a discussion about the DSP_A/DSP_B format used
+> for the CS35L36 amplifiers on the Pixel 3 ("qcom,tdm-data-delay" was
+> reported to have no effect [1]). The proposed Pixel 3 DT also sets
+> "qcom,tdm-data-delay = <1>", so with this change the DSP should send DSP_A
+> framing there as well. I only tested on MDM9607.
 
-commit dea1ea606e92f1f5a5917c64198c74eb3f4e274b
-Author: Junlin Zhang <junlin.zhang@oss.qualcomm.com>
+Nice, thanks!
 
-Bluetooth: dt-bindings: add qcom,qca6595-bt
+No regression spotted.
 
-This commit adds a Device Tree binding schema for the Qualcomm QCA6595
-Bluetooth controller, defining only the qcom,qca6595-bt compatible string
-with an example static serial child node.
-
-> diff --git a/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595=
--bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.=
-yaml
-> new file mode 100644
-> index 0000000000000..c301afa7f0d83
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/bluetooth/qcom,qca6595-bt.yaml
-> @@ -0,0 +1,41 @@
-
-[ ... ]
-
-> +description:
-> +  Qualcomm QCA6595 (Genoa) is a UART-based Bluetooth controller in M.2
-> +  Key-E form factor. The module draws power from the M.2 Key-E connector
-> +  and contains all necessary voltage regulators on-board, requiring no
-> +  regulator supplies or enable GPIOs in the Device Tree.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - qcom,qca6595-bt
-> +
-> +required:
-> +  - compatible
-> +
-> +allOf:
-> +  - $ref: bluetooth-controller.yaml#
-> +  - $ref: qcom,bluetooth-common.yaml
-> +  - $ref: /schemas/serial/serial-peripheral-props.yaml#
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    serial {
-> +        bluetooth {
-> +            compatible =3D "qcom,qca6595-bt";
-> +            max-speed =3D <3000000>;
-> +        };
-> +    };
-
-[Severity: Medium]
-As reported by Krzysztof Kozlowski on v5 [1], should this binding describe
-the QCA6595 chip's regulator supplies, clocks, and enable GPIOs instead of
-assuming an M.2 Key-E module?
-
-With only compatible in properties and required and unevaluatedProperties
-set to false, any board DTS wiring QCA6595 outside an M.2 slot cannot
-specify its regulators, clock, or enable-gpios without failing dtbs_check.
-Required properties also cannot be added later without breaking DT ABI.
-
-Sibling Qualcomm Bluetooth chips instantiated by pwrseq-pcie-m2
-(qcom,qca2066-bt, qcom,wcn6855-bt, and qcom,wcn7850-bt) all document their
-chip-level supplies, clocks, or enable GPIOs in their schemas.
-
-In addition, the static bluetooth child node under serial in examples
-conflicts with an M.2 Key-E setup, where an existing serdev child causes
-pwrseq_pcie_m2_create_serdev_one() to skip dynamic serdev creation.
-
-On a non-M.2 path, commit "Bluetooth: qca: add QCA6595 support" probes a
-static qcom,qca6595-bt node via the default branch of qca_serdev_probe()
-and looks up enable-gpios and clocks, both of which this schema rejects.
-
-[1] https://lore.kernel.org/r/20261225-sweet-therapeutic-dove-2edac7@quoll
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-qca6595-bt=
--support-v6-0-873611105267@oss.qualcomm.com?part=3D1
+Tested-by: David Heidelberg <david@ixit.cz>  # Pixel 3 (x2)
+Reviewed-by: David Heidelberg <david@ixit.cz>
