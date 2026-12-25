@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798177168;
-	b=RzbY67/x3pbDULlDJ/OBbQssYQe5hdc0shtNYe8cJcFJmSoIXr1dIG/uzNPY8MhmbZIv
-	 Kmeu9ynLWjaTiCZ2ij7ili3jDwdZBGod3T7V1nomdutxEGSm0Eqn7j3VwzJPRIpbxWGxt
-	 DKsgP7kuOzZDuSqmDtwNyMbuFbypqm+kQT5D3FcvWhMOeMOaTgSn1EKUh3NolywCAU3IQ
-	 hSuvGMkxqhY1Ybkl3yBQLK7s/g/cmCX40maK+pFwPjtOa3+mefRfF3TJQrs90OX+0zZ4Q
-	 CeT8Z0zxp/5OFBsAst6T2n4zd5RjjExRxYNh0mBmJPO5W2/+5zlaE3L+bo1Sgon0ghA==
+	t=1798177291;
+	b=m8gdr98bG1cITxwRPAfvXNp4qtyfyUHgwie2Yj1FbwXqmoHuQeMSeT4UhGkjGtUSYU3n
+	 GkbHBYqVjuCpvPMS1KoQpuUhjv6aT4IwPYlM6Kl2TWHrvmwr5NGm98xN75vPQASEuLJ4q
+	 j1LGpSHiJJ94FwRVC/74+Pq7Hh95WXxsGb/1bXGOEFNQE3mRvV6q71tzHVtbTUsytCPV0
+	 tsYVsgtvxriQilOyDZi701mQLZQtq7iQhVv6WN5UtIsPlmm2c/u+4zsGG20cMW+RuhTmt
+	 m9UsLR4mWZXX+ZL2iJ0wXQN25+Tf227w+kr+W/9Y6vwDCLXSkIA9mAdlLwqk9McT0Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798177168;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=mrX13pBYWDEV3TC76q9iRhzBxEL0JiDZBnC84XdLulA=;
-	b=abQVxSGxj7K+XFtzrvimzv0ZGLLJBhJZMQbKhuycDUe9WixkxWMOC7kc+Xc0esTJ/L9y
-	 UXoU7WWukg4JKcX3ZlWdW6WB3c2ERaBypPNy8Tm1l6oImdSFkrALYEp1zW0FE9d4vkii6
-	 rBMp0BmedrlI3M4nKvIo3OotNdlIe9Opa5YdGUF+X81fdOUkcqwITF23Hygo4GTQmGNra
-	 N1RASXS2iM4kGCr9E3ywvg8xtlykmvhPDxkbyjIW6LV/xxawexgnwwL44Wl7cIs13dpbO
-	 dErRpuojzkTk67ktVSMHFBLT4sEx9TXfLyAQkRgYQWx3vfrVx3WXXp/GOf7vlVG9KQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798177291;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Subject:X-Priority:X-Mailer:
+	 X-NTES-SC:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=vs8ZuqsZUy1uFLadi05Pe9zAlVZck7JsYycDlucrR2Q=;
+	b=16T3LZQuGRupUOwBdK0eGs8DAD7oYFqX2zRTBsnKsWttb6YVD1aVLg4FTZnKB33B2FEy
+	 Hy2orHU212AhRXvahtD3oyV0NlIMyTxq4+BMhjwgIFEfBlV6b79uIEqJzKjHopkVqWVWt
+	 ODesq+6M6cs1N7id2zZDnxhqYxauAvqXLNDqKZqQ8XwnCf4fPd17e8+vvJqpnLe5W7R+0
+	 epu7Mi8uiJVwNgQL2SfBAGT+eF057La/JT4nH6kQ8/+AXaV3nA8cRLtG+bhfhnmDkoafq
+	 DduXSpxnfhJzhvSLg9FIlJr50tFSbFTxYleieY1n6ETFXVKJvQ0GDgKv9/6kkf9yQUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6EYV69Y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z6vSWQIa;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC602606A31A;
-	Fri, 25 Dec 2026 05:39:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269A9606A31A;
+	Fri, 25 Dec 2026 05:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 269A9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6EYV69Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 545B71F000D9;
-	Fri, 25 Dec 2026 05:39:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798177168;
-	bh=mrX13pBYWDEV3TC76q9iRhzBxEL0JiDZBnC84XdLulA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O6EYV69YmP821+3/dvTiVN2VBVZAH0ihFi6jQ+lgMoD7koRrmAFewuXx8TdvYKXgr
-	 9N5ExuODS1vgnF3BZahICElGqLt5XIFGwfAzCs805eeSY9R1K0z/shkiyMCqNE8OLT
-	 /KJfOlX9K7/1i24xQp/tQznxDZAhJXQIX0+WVtwHyPSUeDY64EaxIdtZRL9oBYjehh
-	 ebNjUhl9LlF9C5Yv3lEc/sIovCGq4/1SIASxVm6ymSAg2hV4ZU0ILlsRFfcH+clE+D
-	 3TeE9UQn+PpW89CuuJZaYN5vFMQa3XZAohvheh76MVE+UXm4G/VGLkvvJQJuMLD09c
-	 bErSLsrwpLRnA==
-Message-ID: <sashiko-outbox-287933@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] power: supply: qcom_smbx: Configure the DCIN input
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "David Heidelberg" <david@ixit.cz>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-smbx-dcin-v1-2-c20bc0c253cd@ixit.cz>
-References: <20261225-smbx-dcin-v1-0-c20bc0c253cd@ixit.cz>
- <20261225-smbx-dcin-v1-2-c20bc0c253cd@ixit.cz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z6vSWQIa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=vs8ZuqsZUy1uFLadi05Pe9zAlVZck7JsYycDlucrR2Q=; b=Z
+	6vSWQIadohm2V1z0e2D+JFJjGnKs2gHBWNPN4aGrez4/T2QATE26oQ2XcTQw7XJl
+	FIvDCO10OWBBJMxbf73IX5fN38sVmR9O/nUXF9eNPa7+NDG4nnoTYCUQlIxNFOdi
+	vXjJxQ52mGOdIlAY/Oov0hY1evtlZWgiGBu1oQ90x0=
+Date: Fri, 25 Dec 2026 13:40:31 +0800 (CST)
+From: River <riverzhou2000@163.com>
+To: anandu.e@oss.qualcomm.com, srini@kernel.org, arnd@arndb.de,
+	gregkh@linuxfoundation.org, ekansh.gupta@oss.qualcomm.com,
+	jorge.ramirez@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: =?GBK?Q?Re:_[PATCH_v4_3/3]_misc:_fastrpc:?=
+ =?GBK?Q?_fix_context_leak_and_hang_on_sign?=
+ =?GBK?Q?al-interrupted_invoke_=A1=AA_tested_on?=
+ =?GBK?Q?_SM8250_s2idle_(plain_text_resend)?=
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+X-NTES-SC: AL_Qu2SCv2cuEoo5ymcZukdnEwag+82WMC0vP0i1YFWc8IFhyP89yMlUXJTMmTGzN60DCOOsCCeXyVF7strYbFdWC1rnWwCRp159Q4NUT02wQ==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,188 +66,45 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 05:39:27 +0000
+Message-ID: <2dc45838.4099.1a2abb71451.Coremail.riverzhou2000@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:hCgvCgD3n1DQAS5rhE6KAA--.15826W
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BDa3msuAdAlMwAA36
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] power: supply: qcom_smbx: ONLINE stays USBIN-only while STATUS
-  reports DCIN
-- [High] power: supply: qcom_smbx: smb_get_iio_chan() reads USBIN ADC
-  during DCIN
-- [Medium] power: supply: qcom_smbx: unused DCIN suspend/has_dcin and
-  USBIN-only setters
-- [Medium] power: supply: qcom_smbx: unconditional DCIN init writes and
-  unmasked 0x481
---
-
-commit eae337bc693c52a8ceb19968c73305137dd965c1
-Author: David Heidelberg <david@ixit.cz>
-
-power: supply: qcom_smbx: Configure the DCIN input
-
-This commit configures the PMI8998 DCIN input registers for a 700mA plain DC
-supply, adds optional dcin-plugin interrupt handling, and bases charging
-status on any valid input power source rather than USBIN alone.
-
-> diff --git a/drivers/power/supply/qcom_smbx.c b/drivers/power/supply/qcom=
-_smbx.c
-> index a4f5ffd3cd6e5..d43648209bc82 100644
-> --- a/drivers/power/supply/qcom_smbx.c
-> +++ b/drivers/power/supply/qcom_smbx.c
-
-[ ... ]
-
-> @@ -407,22 +421,45 @@ static enum power_supply_property smb_properties[] =
-=3D {
-
-[ ... ]
-
->  static int smb_get_prop_usb_online(struct smb_chip *chip, int *val)
->  {
->  	unsigned int stat;
->  	int rc;
-> =20
-> -	rc =3D regmap_read(chip->regmap, chip->base + POWER_PATH_STATUS, &stat);
-> -	if (rc < 0) {
-> -		dev_err(chip->dev, "Couldn't read power path status: %d\n", rc);
-> +	rc =3D smb_get_power_path_status(chip, &stat);
-> +	if (rc < 0)
->  		return rc;
-> -	}
-> =20
->  	*val =3D (stat & P_PATH_USE_USBIN_BIT) &&
->  	       (stat & P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT);
->  	return 0;
->  }
-> =20
-> +/* Any valid input, USBIN or DCIN */
-> +static int smb_get_prop_input_present(struct smb_chip *chip, int *val)
-> +{
-> +	unsigned int stat;
-> +	int rc;
-> +
-> +	rc =3D smb_get_power_path_status(chip, &stat);
-> +	if (rc < 0)
-> +		return rc;
-> +
-> +	*val =3D !!(stat & P_PATH_VALID_INPUT_POWER_SOURCE_STS_BIT);
-> +	return 0;
-> +}
-
-[Severity: High]
-Should POWER_SUPPLY_PROP_ONLINE also reflect DCIN when charging without USB?
-
-smb_get_property() still calls smb_get_prop_usb_online() for
-POWER_SUPPLY_PROP_ONLINE, which requires P_PATH_USE_USBIN_BIT, while
-smb_get_prop_status() now reports charging for any valid input.  During
-DCIN-only charging the supply reports status=3DCharging with online=3D0.
-
-Since __power_supply_am_i_supplied() and __power_supply_is_system_supplied()
-determine external power presence from POWER_SUPPLY_PROP_ONLINE, the system
-is treated as running on battery and the Pixel 3 max17201 fuel gauge
-(max17042_get_status()) continues to report POWER_SUPPLY_STATUS_DISCHARGING.
-Either base POWER_SUPPLY_PROP_ONLINE on any valid input (keeping
-smb_get_prop_usb_online() for USB-specific paths) or expose DCIN as its own
-power supply.
-
-[ ... ]
-
-> @@ -470,11 +507,11 @@ static int smb_apsd_get_charger_type(struct smb_chi=
-p *chip, int *val)
->  static int smb_get_prop_status(struct smb_chip *chip, int *val)
->  {
->  	unsigned char stat[2];
-> -	int usb_online =3D 0;
-> +	int input_present =3D 0;
->  	int rc;
-> =20
-> -	rc =3D smb_get_prop_usb_online(chip, &usb_online);
-> -	if (!usb_online) {
-> +	rc =3D smb_get_prop_input_present(chip, &input_present);
-> +	if (!input_present) {
->  		*val =3D POWER_SUPPLY_STATUS_DISCHARGING;
->  		return rc;
->  	}
-
-[Severity: High]
-Does changing smb_get_prop_status() cause smb_get_iio_chan() to read the
-disconnected USBIN ADC channels during DCIN-only charging?
-
-smb_get_iio_chan() only checks whether smb_get_prop_status() returns
-POWER_SUPPLY_STATUS_CHARGING before reading usb_in_i_chan and usb_in_v_chan.
-With no USB cable attached, reading RR_ADC_USBIN_V in
-rradc_read_status_in_cont_mode() stalls for ~250ms, logs errors, and returns
--ETIMEDOUT.
-
-add_prop_uevent() in power_supply_sysfs.c only ignores -ENODEV, -ENODATA,
-and -EINVAL, so -ETIMEDOUT from voltage_now aborts power_supply_uevent() and
-drops the notification triggered by smb_handle_dcin_plugin().  Gate
-usb_in_i_chan and usb_in_v_chan reads on smb_get_prop_usb_online(), or use
-DCIN IIO channels when charging from DCIN.
-
-[ ... ]
-
-> @@ -888,6 +943,17 @@ static const struct smb_init_register smb_init_seq[]=
- =3D {
->  	{ .addr =3D FAST_CHARGE_CURRENT_CFG,
->  	  .mask =3D FAST_CHARGE_CURRENT_SETTING_MASK,
->  	  .val =3D 1000000 / CURRENT_SCALE_FACTOR },
-> +	/*
-> +	 * DCIN is fed by a wireless power receiver on some boards. Don't use
-> +	 * the WiPower protocol and limit the input current to what a 5V
-> +	 * baseline power profile transmitter can deliver.
-> +	 */
-> +	{ .addr =3D WI_PWR_OPTIONS, .mask =3D 0xff, .val =3D 0 },
-> +	{ .addr =3D DCIN_AICL_REF_SEL_CFG, .mask =3D 0xff, .val =3D 0x02 },
-> +	{ .addr =3D DCIN_AICL_OPTIONS_CFG, .mask =3D DCIN_AICL_ADC_EN_BIT, .val=
- =3D 0 },
-> +	{ .addr =3D DCIN_CURRENT_LIMIT_CFG,
-> +	  .mask =3D DCIN_CURRENT_LIMIT_MASK,
-> +	  .val =3D 700000 / CURRENT_SCALE_FACTOR },
->  };
-
-[Severity: Medium]
-Is it safe to write these peripheral 0x14 DCIN registers unconditionally for
-all PMI8998 and PM660 boards?
-
-smb_init_hw() runs smb_init_seq[] before dcin-plugin is checked and fails
-smb_probe() on any regmap_update_bits() error.  If the SPMI PMIC Arbiter
-does not map peripheral 0x14 or grant APSS write ownership
-(pmic_arb_offset_v5() returning -ENODEV or -EPERM), probe aborts and breaks
-USB charging; on other boards it unconditionally applies the 700mA wireless
-receiver configuration.
-
-Also, DCIN_AICL_REF_SEL_CFG uses .mask =3D 0xff instead of the defined
-DCIN_CONT_AICL_THRESHOLD_CFG_MASK (GENMASK(5, 0)), clearing bits 7:6.
-
-[ ... ]
-
-> @@ -1011,6 +1077,12 @@ static int smb_probe(struct platform_device *pdev)
->  	if (!desc->name)
->  		return -ENOMEM;
-> =20
-> +	dcin_irq =3D platform_get_irq_byname_optional(pdev, "dcin-plugin");
-> +	if (dcin_irq < 0 && dcin_irq !=3D -ENXIO)
-> +		return dev_err_probe(chip->dev, dcin_irq,
-> +				     "Couldn't get irq dcin-plugin\n");
-> +	chip->has_dcin =3D dcin_irq > 0;
-> +
->  	chip->chg_psy =3D
->  		devm_power_supply_register(chip->dev, desc, &supply_config);
-
-[Severity: Medium]
-Should smb_set_property() also handle DCIN, or are chip->has_dcin and
-DCIN_CMD_IL/DCIN_SUSPEND_BIT unused leftovers?
-
-POWER_SUPPLY_PROP_STATUS and POWER_SUPPLY_PROP_CURRENT_MAX are writable,
-but smb_set_property() only writes USBIN_CMD_IL and USBIN_CURRENT_LIMIT_CFG,
-so writes via sysfs silently succeed without affecting active DCIN charging.
-
-DCIN_CMD_IL and DCIN_SUSPEND_BIT are never referenced, and chip->has_dcin is
-only read once later in smb_probe().  Either wire up DCIN suspend and
-current limit control in smb_set_property(), or remove the unused macros and
-struct field.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-smbx-dcin-=
-v1-0-c20bc0c253cd@ixit.cz?part=3D2
+SGkgQW5hbmR1LCBTcmluaXZhcywKCkkgdGVzdGVkIHRoaXMgb24gYSBMZW5vdm8gTGVnaW9uIFk3
+MDAgKFRCLTk3MDdGLCBTTTgyNTApIHJ1bm5pbmcgTGludXggNy4zLjEwIHdpdGggdGhlIGhleGFn
+b25ycGNkLXNkc3AgKyBsaWJzc2MgKyBpaW8tc2Vuc29yLXByb3h5IHN0YWNrLgoKV2l0aG91dCAz
+LzMsIGV2ZXJ5IHMyaWRsZSByZXN1bWUgd2hpbGUgdGhlIHNlbnNvciBkYWVtb25zIHdlcmUgcnVu
+bmluZyBwcm9kdWNlZDoKCiAgUERNOiBzZXJ2aWNlICdzZW5zb3JfcHJvY2VzcycgY3Jhc2g6ICdF
+WDpzZW5zb3JfcHJvY2VzczoweDE6ZnJwY19kc3A6MHg3MzpQQz0weGIyMDZkMTRjJwogIHFjb21f
+cTZ2NV9wYXMgNWMwMDAwMC5yZW1vdGVwcm9jOiBmYXRhbCBlcnJvciByZWNlaXZlZDogZXJyX3Fk
+aS5jOjEwMzg6RVg6c2Vuc29yX3Byb2Nlc3M6Li4uCiAgcmVtb3RlcHJvYyByZW1vdGVwcm9jMDog
+Y3Jhc2ggZGV0ZWN0ZWQgaW4gc2xwaTogdHlwZSBmYXRhbCBlcnJvcgoKZm9sbG93ZWQgYnkgU0xQ
+SSByZWNvdmVyeSBhbmQgYSBmYXN0cnBjIHJlLXByb2JlLiBBZnRlciByZXBlYXRlZCBjeWNsZXMg
+dGhlIElPVkEgYWxsb2NhdG9yIHdhcyBjb3JydXB0ZWQgKFdBUk5JTkc6IGRyaXZlcnMvaW9tbXUv
+aW92YS5jOjYzMiBhdCBpb3ZhX21hZ2F6aW5lX2ZyZWVfcGZucywgdGhlbiBfX2FybV9scGFlX21h
+cCBkdXBsaWNhdGUtbWFwcGluZyB3YXJuaW5ncyBhbmQgYXRoMTFrIERNQSBmYWlsdXJlcyksIGxl
+YXZpbmcgdGhlIGRpc3BsYXkgYmxhY2sgKE5WVC9URERJIHJlc2V0KSBvciBoYW5naW5nIHRoZSBk
+ZXZpY2UuIFN0b3BwaW5nIGhleGFnb25ycGNkLXNkc3AgYW5kIGlpby1zZW5zb3ItcHJveHkgYmVm
+b3JlIHN1c3BlbmQgYXZvaWRlZCBpdCBjb21wbGV0ZWx5ICg4MC84MCBzdXNwZW5kIGN5Y2xlcyBj
+bGVhbikuCgo3LjMuMTAgYWxyZWFkeSBjb250YWlucyAxLzMgYW5kIDIvMyBidXQgbm90IDMvMy4g
+V2l0aCAzLzMgYXBwbGllZCBvbiB0b3AgKG9uZSBtYW51YWwgY29udGV4dCBhZGp1c3RtZW50OiB0
+aGUgaW52b2tlX2ludGVycnVwdGVkX21tYXBzIGxpc3Qgd2FzIGFscmVhZHkgZ29uZSBmcm9tIG15
+IGJhc2UpOgoKLSBvbmUgczJpZGxlIHJlc3VtZTogMCBzZW5zb3JfcHJvY2VzcyBjcmFzaGVzIChw
+cmV2aW91c2x5IGV4YWN0bHkgb25lIHBlciByZXN1bWUpCi0gODAgZnVydGhlciBzdXNwZW5kIGN5
+Y2xlcyB3aXRoIGhleGFnb25ycGNkLXNkc3AgKyBpaW8tc2Vuc29yLXByb3h5IGFjdGl2ZSBhbmQg
+bm8gc2xlZXAgaG9vazogc3VjY2Vzcz04MSwgMCBzZW5zb3JfcHJvY2VzcyBjcmFzaGVzLCAwIGlv
+dmEgd2FybmluZ3MsIDAgTlZUL1REREkgcmVzZXRzLCAwIGF0aDExayByZXN1bWUgZmFpbHVyZXM7
+IGJvdGggc2VydmljZXMgYWN0aXZlIGFmdGVyd2FyZHMKLSAzMCBtb3JlIGN5Y2xlcyBpbiBhIGxv
+Z2dlZC1pbiBHTk9NRSBzZXNzaW9uOiBzdWNjZXNzPTMwLCBhbGwgemVyby4KClNvIHRoZSBzdXNw
+ZW5kIHRhc2sgZnJlZXplciBpbnRlcnJ1cHRpbmcgdGhlIGZhc3RycGMgd2FpdCAod2FpdF9mb3Jf
+Y29tcGxldGlvbl9pbnRlcnJ1cHRpYmxlKSBhbmQgdGhlIHJldHJpZWQgc3lzY2FsbCByZS1zZW5k
+aW5nIHRoZSBSUEMgdG8gdGhlIERTUCBpcyB0aGUgcm9vdCBjYXVzZSBvZiB0aGUgcGVyLXJlc3Vt
+ZSBzZW5zb3JfcHJvY2VzcyBjcmFzaCBoZXJlLiBUaGUgbmV3IGZsLT5pbnRlcnJ1cHRlZCBwYXJr
+aW5nIGFuZCBtYXRjaGluZy1oYW5kbGUvc2MgcmV0cnkgcGF0aCBmaXhlcyBpdC4KClBsZWFzZSBh
+ZGQ6CgpUZXN0ZWQtYnk6IFJpdmVyIFpob3UgPHJpdmVyemhvdTIwMDBAMTYzLmNvbT4KCkl0IHdv
+dWxkIGFsc28gYmUgdXNlZnVsIHRvIG1lbnRpb24gdGhlIHMyaWRsZS9mcmVlemVyIGNhc2UgaW4g
+dGhlIGNvbW1pdCBtZXNzYWdlOiBzYW1lIGludGVycnVwdGVkLXdhaXQgcGF0aCwganVzdCB0cmln
+Z2VyZWQgYnkgdGhlIHN1c3BlbmQgZnJlZXplciByYXRoZXIgdGhhbiBhIHVzZXIgc2lnbmFsLgoK
+VGhhbmtzLApSaXZlciBaaG91
