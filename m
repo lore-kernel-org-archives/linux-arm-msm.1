@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798208124;
-	b=VXcSLTdfy757uyXaTkSpub3Og4LDE92Jc1gi5nrGRT9DNhK8oKUozWBk8XjR+7WjQ2Qd
-	 E1BC10sahY7blXCdldzdz90rH8A5TfvFb72jBIJJ2kq8U4P8JocGktLyAOg91PM+YVCiw
-	 0VJrqaw2eDkzkeyyahApLn99p+r3DIBc2zbDbCEQLilpcO6tB7/njUMO+GYuauwnFjj8G
-	 gVaLI368Y955J1AxI8WcUABItnjQCnYqeQH/YCht3OlLBLzN5KA0A5o0DuL3JdGg+VGDQ
-	 0DV+LwLVJ7ARx08Y5u6JFScUvS1+wqLMEqfIReFVuByDsDjRKLPYdUtaP4hRvXBM/KQ==
+	t=1798208125;
+	b=attOwxjzkZtQU+b+qwnAuukHodiq9imFN48UZ9/aPcrv+oODpUy5vRI6g8weBdAMWjIU
+	 iHMsdLf/k1y5dAqFtE08irueJnXIs3T2O+K84UBml6deIoqRQ+GBxwy/SOuUvXNBrKB0M
+	 qH+Mo6keGGcnOSLPZS/Rkd1rL/S1V9QUnEoYHWUxmkdSM6/VdO1HHxDe7SyPT9fE736gt
+	 pOrnH71Uo+da1e68vL6IfwducSx8g9AunmTmaOj7fn2EZbnZMlIjy4VYzUQ94+bfvhlX1
+	 ha1VpCPdCfftGTPctXnrNeoy42wTiSNFlvDLkS5K13u+CWne1YeOOrX+ywq+lF+6Skw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798208124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798208125;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EbDRjqAdop+XgPVreWo69r8an6OuKfDP2YyFgJlHWNA=;
-	b=A4YSpb8DoMPBo573MBTQ1M5rKl3nH4K+8IvWb692GLqhZjWMqavkwjLydUMbdqqhitWt
-	 WeczE6YFvRmhaWjvtwbb82DOvOZ8D59fE7dBD/Y5dKH2mSSKTGUoqVdfLj0YQ6W58yOt6
-	 CQ7sx1c3T5iju4A2LhOLSHvFVHKYJ8CvF11mTgVWGIq3oXS9uc/yDoDq4xb6HRGnsE0WV
-	 MbH/y8KDSXj/LZn8zavpsm88tj9DUonZmN2HTkglLNkxgmF4SbJBXXAWpIH453/Yo2rSw
-	 xcgVyQHq8nopBPKsg/RPQWHAQPYyM+TzdSrBLoi4hLnUv59WgrT5lljaS8eQ0b+pTwA==
+	bh=9CAf0yTyCq7FTuGY4TPLMuB86QtDvUYM/M/VRNLQAoQ=;
+	b=IX0XuZMBxl3omjh4WiJAKeD1pTTtyKowOB/v9D7sI/gg3+Etn7YBHBnlDuHWPU1YYLMw
+	 Kr3lft4I8BN3RsDET02yXitabvsLwYTxG+a7J+61/+fBDIrnMsK70ieGTQtzuQi5fFtjt
+	 x05EKMnU87LrARpJ4NB2u9mjoNtZQV2uFJKPpTPFgOxn7P+unTHmavIqByp4+pH5orqIs
+	 xyT05B+JrYJj6rhLgA2LRlv0J+px18/53TouJBjukM58FyyYS65js7bV1tL/8bgAFjlt1
+	 y3p70cbTi1zTFEd6jyu/4ShQiNL+xXEMOqZBC+v2pc3nBYKz56Zxf2qB4LpbMfHJr0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=thinkoid.org;
 	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sx+RQkSa;
+	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XVWWOKRq;
 	arc=none smtp.remote-ip=209.85.219.54
 Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8C33606A33E
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 14:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8C33606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3441E606A329
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 14:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3441E606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=sx+RQkSa
-Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9264d6f5122so27352246d6.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 06:15:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XVWWOKRq
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-9266a65edb5so1693516d6.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 06:15:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798208123; x=1798812923; darn=vger.kernel.org;
+        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798208124; x=1798812924; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EbDRjqAdop+XgPVreWo69r8an6OuKfDP2YyFgJlHWNA=;
-        b=sx+RQkSaeVz3t1pXPfXxRqVqoxVXQIHxXmzo+GrY5Q7qJJ2soVnXTfwcpE3w5/R3KY
-         HnWypTm8sXq/DNramt2u6Mmq911p7svI1+szQ8ikEo7NOCqGOb4OGxfrJM0Pxo1OKqkR
-         fubKs4vLOwALomD/+iMub23wOl6iwnRpTFkpRvpXbmRvKnVKlusCqNUy+EFfi1gOi1Tw
-         afGWtPKC6D/f+viyER0Z+12fVxeNQPhFLF7QAJaQQba7uYVEDII1L3vDnyhHvxm+FJQt
-         JXgh0sYheyxTUTp3sBYdPzgeO5WLl6g50zCidfS+DohQmDWTv6ZYih1+PD5RIwZiGHgH
-         MS2A==
+        bh=9CAf0yTyCq7FTuGY4TPLMuB86QtDvUYM/M/VRNLQAoQ=;
+        b=XVWWOKRqF4wU26jEoXxGy9FcGEvreyxSWRAMkNU1NhwTH1R47lv9d/C+rY7qmsAPYE
+         VFIC8o/9ZBM3Ol6LQKY4qgOTv8oZx6s+Timpw2De364avWuxS7PSc+1YdAPb9tW4TM4T
+         JrJcBF293MUlEoaOW6PhwW/08ZSrGz8w+eJedkv+xtR8VxwUj1Nrlw6xHLxl8fennwb5
+         EmmoYeJxSe9hw/bjOJuWieYppQ8Cfdqgz9MyjvCl0Zk1SCQ/WptyE2S6ihfzXO9XSUMb
+         EUnDVXY3C4wfmQEqdsg0ceKRsGTy29b2FAgCVicKzkEp6P5DDuhnckztdYOQ5qWPK6yh
+         6meA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798208123; x=1798812923;
+        d=1e100.net; s=20260707; t=1798208124; x=1798812924;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EbDRjqAdop+XgPVreWo69r8an6OuKfDP2YyFgJlHWNA=;
-        b=nX+zSTqt4Qdh3RAdz0DBHj9BITIMX4fJKuEtf1NLrmB1sRWoX1h9/9TKU6hGCl7M8X
-         pevPTtUQz4jUe19eHr/PDjDvQwqr7UQd0OtgNpRcdvlsRE1KfIoqx3miM72/KRV2Mx0+
-         EaEmriB42DPRItDOAbhcR5Lrsv1NRjOpxnxREgYhdNrGrR/b/1rp30RWoC/spCVi79NX
-         UcvV88D1PaCtxC9qZQVCZfilggM6fkOPGkUEeB+JqXRBgztZTJKoQFNzcP6yusIphgZs
-         b+eSUL5gmEoULK918ppPb2KV48jd8HEspbhXfCOOR88Aruf8dqHgJfXyRu+vwa9hKROU
-         WvNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPxCo4U1xYbiPBnIO3ngzy44qUGgIcrjr4aTOtaESBp2feIwMZL7kaUbcbL0KKuOj+UauAeGlLmahW3SqN@vger.kernel.org
-X-Gm-Message-State: AB4q+uF6zL7Wc3c7cvM4VZ6eeidFV1fYzs/aYMcz5Fws2lQCeBiNAL4j
-	IRCGMzDe2hLfNu7F81tejQlOZqCNFrusufFWvLXLpBRiNflaladtZDalmeM4ksBzcG8=
-X-Gm-Gg: AZFdTZdnY4FXv4v5tTS8FljCNfYuB8+SHtBbSXZNd/Pa9ftp8qqPD/NtPcfPOhCVuh9
-	GhLG15dKznL4gzEpLf8C4X1DeDAV55EdbQlwvpM8hT/xLg7QKwzNnKg8j/EGnCphY1+5I7iDJSc
-	eBBCWsJyPbAJ5Sdp/gUm5Ks6ASktRZoIqpRyHyBm1cnx1oDXol0v5Makgo0o45NWJ/ESDPfcxxA
-	qc9y9nc02TNIuaOf9quy/a48if5i1gqvo2L5yVJvL4ZPzV0ocvhvOXjpYZYyIwNlvTbo89kEleR
-	fR9ObWquNvUZlmdKTj+pkf4m3GBG5On+CGmEq/yWeJNfFzuEy6Ygbja4D9U3mUYroV0oAJfPJGC
-	bGR+4YSTCnK8Nrflw/Fhka+kdT5CnK8BLWjMQ+yfAAt+BN5iYpda3PPNUPwg71RnfcIfNteE7nC
-	9FTi5aBcy9mgxrE6lrkh2677MookTYY+H880YcWnB/eaId5aVv/KgqNHh34yTAjStpsIPHif/hf
-	czd7ewGX1cxXDayEWBiS5iOyBcgYJH+/iegX+0fFnpHbqIvUzNO1isA1mcq8D5TCfMszs5IX2Hp
-	Pc8q0Wif9VSxAAPOPcEH2OuWeOtzog0f2EKcl2Hh3alaOMsM
-X-Received: by 2002:a05:6214:c88:b0:924:81f0:39c3 with SMTP id 6a1803df08f44-9249fe7b624mr234067026d6.47.1798208123045;
-        Fri, 25 Dec 2026 06:15:23 -0800 (PST)
+        bh=9CAf0yTyCq7FTuGY4TPLMuB86QtDvUYM/M/VRNLQAoQ=;
+        b=GX9UghaAwLQNxpjlLo8effbPT1Npkg19BvQhSBX++nk7yL1g/PMxkQ+z+R3Xe/vsXf
+         UG4bpmAEDDmYFDjMIAvic4ndHNQWDF5IfWLi+9jcKoQVTJ9N6gbp6DAG+9nsoQ75Br7U
+         ldhnT3iAKG1FSHAxuNld144e6YSq3Z6c16J60ID2gzDdVWlHbnkqGvC2auoImW4xvXHy
+         OgvdpJwcYwL2zUcIpidMgGJWJeIirLIyw6di2zg1OCnjs9XcCsNgkVFbQheP3dQMTit4
+         aJyFD81Qs4blOCEPwc7Y50UgaQKDQBSneMw6jChb6T9T2IsQmDGlrQPviaZ/tgr9SC90
+         UYOQ==
+X-Forwarded-Encrypted: i=1; AL+hErEG8IDVCLT5U1HJy6jx3/GIZgY1gC3CoMaY9rSg4BMGDIcygVmzmwyV++E8NRsMkZMflB4vPaaOlK/D2xkP@vger.kernel.org
+X-Gm-Message-State: AB4q+uGljXjOJlOo8aleiCBeOnhDJyboEjpN365RMeypzo+QdExZJnNF
+	88n27C0AW8yRGvzLQmJVi6ADBx4YiS5b0eI24q/GgZ/N+56vGuN94t1kOSmQs0YVAjM=
+X-Gm-Gg: AZFdTZcIy8I/LGzyXvbZciQ42+w4hu4CaeImRCl1beNtlHA6r2LxUbXWZcvNVZGP0Es
+	QxkgeW0eV0s3j7VV3K6ScmBxYSGNdJl03UiQPUkNnkrTbH+6w5lGwJ9WtB/hQ6Klv3R6Pel36NS
+	UA8lSlWNZiVVC6Sr+mVmx8WHSFJ51oPmvnUIZcoQks6W7qtZ9bOGorpoVHKz6XruuqEfBZP/Sv5
+	7XwfBYCZhnzeOZkmaIfkXjjSfM1Ge/6hVUINdxDMS6F4LcAtHQhmHWEWgGxSzCdldrC4dlBQlJc
+	NkDx0DNan47Zs1JGcs3wMgAOK/bfBpSeFMUPJ1C5/k/uhb8FN9ikkwpVnBh18i+BsvPogY5CjIo
+	uYjC/RJi/L96cB0JL9uD0Dux6USLnU44duAlisFkZ95UqYRZtRxnFSvgHmHCZwaPPeaSDmWVCSX
+	3CudcdEO362KIJNTsviwD/fyKvgAG4T1ZHYHIRdFb38zBv0KQGedYyJ5cEx0Kp1dRx/1xYJ3+Rx
+	F4miqcwdUjqhiCVXeCpeWLlJXX6p55f+yochw5Nu9WM1hYYf41bPQIM216fBUTjwYmrf70UkOm7
+	p1nvcv2SvmKlv3KbhfGs3meyhSA=
+X-Received: by 2002:a05:6214:5546:b0:921:dadc:90cf with SMTP id 6a1803df08f44-9249fcc1a0dmr204555876d6.13.1798208124179;
+        Fri, 25 Dec 2026 06:15:24 -0800 (PST)
 Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm27158566d6.11.2026.12.25.06.15.22
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm27158566d6.11.2026.12.25.06.15.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 06:15:22 -0800 (PST)
+        Fri, 25 Dec 2026 06:15:24 -0800 (PST)
 From: Liviu Nicoara <lnicoara@thinkoid.org>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>,
@@ -89,9 +89,9 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
 	linux-phy@lists.infradead.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] phy: qcom: qmp-combo: drop stale pipe_clk disable in qmp_combo_usb_power_on()
-Date: Fri, 25 Dec 2026 09:15:06 -0500
-Message-ID: <20261225141507.27527-2-lnicoara@thinkoid.org>
+Subject: [PATCH 2/2] phy: qcom: qmp-combo: reuse qmp_combo_reconfigure_phy() in typec_switch_set()
+Date: Fri, 25 Dec 2026 09:15:07 -0500
+Message-ID: <20261225141507.27527-3-lnicoara@thinkoid.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261225141507.27527-1-lnicoara@thinkoid.org>
 References: <20261225141507.27527-1-lnicoara@thinkoid.org>
@@ -106,48 +106,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit f546912bcac6 ("phy: qcom: qmp-combo: Move pipe_clk on/off to
-common") moved clk_prepare_enable(qmp->pipe_clk) out of
-qmp_combo_usb_power_on() into qmp_combo_com_init() and its matching
-clk_disable_unprepare() into qmp_combo_com_exit(), but left behind
-the err_disable_pipe_clk error path in qmp_combo_usb_power_on().
+qmp_combo_typec_switch_set() duplicates the teardown and re-init sequence
+of qmp_combo_reconfigure_phy(), but unconditionally calls
+qmp_combo_usb_power_on(qmp->usb_phy) whenever usb_init_count or
+usb4_init_count is non-zero, without checking qmp->qmpphy_mode !=
+QMPPHY_MODE_DP_ONLY.
 
-If qmp_combo_usb_power_on() times out waiting for PHYSTATUS, it
-disables and unprepares qmp->pipe_clk that belongs to
-qmp_combo_com_init(), causing the subsequent qmp_combo_com_exit() to
-trigger clk_core_disable() and clk_core_unprepare() warnings for
-gcc_usb3_*_phy_pipe_clk.
+When a Type-C cable is flipped 180 degrees after a 4-lane DisplayPort
+session, qmp_combo_typec_switch_set() runs before
+qmp_combo_typec_mux_set() while qmp->qmpphy_mode is still
+QMPPHY_MODE_DP_ONLY. Calling qmp_combo_usb_power_on() on a DP-only PHY
+always times out polling PHYSTATUS ("phy initialization timed-out").
 
-Remove the stale err_disable_pipe_clk label and return ret directly.
+Reuse qmp_combo_reconfigure_phy(qmp, qmp->qmpphy_mode) in
+qmp_combo_typec_switch_set() so orientation changes follow the same
+DP-only and DP power-down handling as mode switches.
 
-Fixes: f546912bcac6 ("phy: qcom: qmp-combo: Move pipe_clk on/off to common")
+Fixes: 896277138c13 ("phy: qcom: qmp-combo: register a typec mux to change the QMPPHY_MODE")
 Assisted-by: LLM
 Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
 ---
- drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ drivers/phy/qualcomm/phy-qcom-qmp-combo.c | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-index cd3b30b99335..d859557faca4 100644
+index d859557faca4..6f87f76e1a34 100644
 --- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
 +++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
-@@ -4410,15 +4410,10 @@ static int qmp_combo_usb_power_on(struct phy *phy)
- 			PHY_INIT_COMPLETE_TIMEOUT);
- 	if (ret) {
- 		dev_err(qmp->dev, "phy initialization timed-out\n");
--		goto err_disable_pipe_clk;
-+		return ret;
- 	}
+@@ -5075,7 +5075,6 @@ static int qmp_combo_typec_switch_set(struct typec_switch_dev *sw,
+ 				      enum typec_orientation orientation)
+ {
+ 	struct qmp_combo *qmp = typec_switch_get_drvdata(sw);
+-	const struct qmp_phy_cfg *cfg = qmp->cfg;
+ 
+ 	if (qmp->qmpphy_mode == QMPPHY_MODE_USB4) {
+ 		/* QMPPHY has no orientation handling in USB4 mode, don't cache the setting */
+@@ -5089,17 +5088,8 @@ static int qmp_combo_typec_switch_set(struct typec_switch_dev *sw,
+ 	guard(mutex)(&qmp->phy_mutex);
+ 	qmp->orientation = orientation;
+ 
+-	if (qmp->init_count) {
+-		if (qmp->usb_init_count || qmp->usb4_init_count)
+-			qmp_combo_usb_power_off(qmp->usb_phy);
+-		qmp_combo_com_exit(qmp, true);
+-
+-		qmp_combo_com_init(qmp, true);
+-		if (qmp->usb_init_count || qmp->usb4_init_count)
+-			qmp_combo_usb_power_on(qmp->usb_phy);
+-		if (qmp->dp_init_count)
+-			cfg->dp_aux_init(qmp);
+-	}
++	if (qmp->init_count)
++		return qmp_combo_reconfigure_phy(qmp, qmp->qmpphy_mode);
  
  	return 0;
--
--err_disable_pipe_clk:
--	clk_disable_unprepare(qmp->pipe_clk);
--
--	return ret;
  }
- 
- static int qmp_combo_usb_power_off(struct phy *phy)
 -- 
 2.56.1
 
