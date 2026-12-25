@@ -1,126 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798222749;
-	b=KST6MIBtDD9RmdDY57frHy1x1KNzL8M+0Z7K48d/tnfFIA5RvtHRSR4sZGN0QRCWl8dc
-	 cZeVgcQG89fA1v7ShwRK1LbUyZTbMzRqH9eDaSVlkbbPXJ6MU5/0PU+pA+CwtZWVFLamr
-	 DxaJFvGpkRnwLJuQoBEeC+Saq4atjAubmHjvM/rIOT2FqJGC2Pkr3h+wzYoQqzzHnHptg
-	 ODAHAV6SmxvrybeOkRggiONQBOoaLlCjUj3S7OQUG4E1yX4de0FzJCyhV4AFUIw1+Rzus
-	 VrtzTUGvFr6k7TKdWX/7VQ09nTAQozvl7Ak/IpL4N2e5eZcPvsIxmGDvUs97/uTnwJQ==
+	t=1798223527;
+	b=ENM/V5mjq6J3ZhV4rRW0aBSboUXlnSD22bWFczn4CkiQ8YiAI96N8cacxiZQJiwVwxZT
+	 AQiXqLB1gGc67oHNl0PtyvneXu4vbc5CvY//+9e+BG7g9Npnlmyu89N2Xt9ZrlhTE+Xaj
+	 W9i4l+jlJxjbxWWJOxFHXeB3JjAHESLq+QsvBM0lP0Hc93qkK2IyqgdeV6oVzoKWCle0y
+	 fUX8Ziw8PkTVIgnrj5eUe+f2c4EqCRvZRzSrENeosF/RVl4fdIWPhqumQM/7Qh8cItKdc
+	 7NTAPFl0ZB2ryUpmJfrqQMOPZr9HeQACYdM4AaP1K/PBRuWsS+aVPArhVdQINc3dSIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798222749;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KLqqJUoQioKM3Bx6kavIr6C49cNmDoae8Mec/7IEuJ8=;
-	b=EPvXI6WWbgtuCqzTOleoUi7jjHd82RzRp1oQybdnTDRSJZaYI4fZETlCTBKbQs6tMTRG
-	 AtMNtwmtXpaifbd/QQVwHZknkalbQkic4inSvyrc+E0D4Mxx+8tj/aY6nYTgMefReSfv1
-	 GowCCmcuGpjadzm3altwNl5S0WRVVtlIpXL4RBLZv0tP3VYpf/OaDalpipunm3CQw7JX1
-	 LUr0aaIwPThOgPEd9M1u+jFkRQsdsWVtzrN9eHwGINuW2OZuePVadOfUOrAog7a+KwTgQ
-	 kTR/o0mcJAeKnSo7UFktsWwYaTjUqbzMywNjhp0f3p4QKoQNynxOcRnOws+9kpc4cEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798223527;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Z8OEuPG3urqREqw3ky3LwZtopWDwQwZhY0VGjd3m1ho=;
+	b=47Qj7nJ/SCowT5XTf9x/qi/Cl381dhVVml+3k87XJRA/jxBgXHuJVB4+x2hj0ALfEUeH
+	 5eYBpeGPrb0zLytvwyl5/uKwSbbqUEtc1cZpck/y5dN5QykqZ3+X+bfOubO/7SJmq9MGm
+	 8KKRrL5zVaBoceIQKXUBqa6pwcAJ44JL8h29lU4GiHeT6WDy4jNeJLHwq13DxqSv5dHqR
+	 Rbm6Bqw+zKf36+B7oC3eNiiQ8YTe6cbq3JFvJPKByCNXKJ+iMeVwnj0GmMpRZxbOkTwu8
+	 EiIbIEID4ARoFS1/J/Y2qenO3ERFINktwouiRyJCuDXJrLSNgUJjNslgvMBSMM4Vz/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gTWSlBPH;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WJEnOsr9;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=FOupqFKV;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A529606A31A
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 18:19:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A529606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8A1606A31A;
+	Fri, 25 Dec 2026 18:32:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F8A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gTWSlBPH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WJEnOsr9
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BPG1DhW776679
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 18:19:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=KLqqJUoQioKM3Bx6kavIr6C4
-	9cNmDoae8Mec/7IEuJ8=; b=gTWSlBPHc6Rn7PgWTe/1sbIKEve0frEXfoe+zD7D
-	/GDWVKJVYCBtvLwKeiAfjTAaram5Ow7OiW+amIULrhTn60nPdPeL37bfrCqu+tUv
-	pBR4wJEMHI9psYRiOemhgDXsa1rUXn5Q8ADXoDuM25sLsySUJf8DbO3yYcvwzDDI
-	/DLl2PqRG8lW3F0g+kCnTNZY/Pe+ZYQNdqZg9TeDN7dFjDldmEuDFUS2Wj7mXZEC
-	UUXxm+1/XXzUWRtV2HS7TNFmc8JgnytTesg9uZRNl/LmULhk4Gn+psTeE6Ab9CzD
-	KB6k6xJvP8r+npRPO6187hFXWH3VSBo1XFPHw/7iKQz48Q==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jsk3v9a9s-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 18:19:08 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9524f0b3854so14460385a.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 10:19:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798222748; x=1798827548; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KLqqJUoQioKM3Bx6kavIr6C49cNmDoae8Mec/7IEuJ8=;
-        b=WJEnOsr9tm7yMVVo81gLjD0sAsEMYCAUT7T1WMprM5L8+xd+zoHH0Ob+u9FXJBKiV3
-         y/DOtA8/TwtCZimph4xBGXCuOcMl7nJ6RFwNN5BEPAEqFY1sE3Q6dF1ia6jPiMGXR6XR
-         Hp/gBao5AGJsnmu4DMMGwhB6G++y/ercfrEUFZX0u8tS+7qUyqOVqAXT4DIdUZl8/jBQ
-         AE41wnkEP+mnHEBcpTWsHwrf1sPHcVVDjxgu43qa6SSLibzyAgxX4zr4JHDY21vMoBD/
-         p28ClcO2VTylmPCGMLWe5unqhMdyLT+0S93gwhReHVvy4Avb3wG1m1Teyp9n6ACIC0H+
-         1y8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798222748; x=1798827548;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KLqqJUoQioKM3Bx6kavIr6C49cNmDoae8Mec/7IEuJ8=;
-        b=pfL5SfDDpjFQ/c9gSGHIDF5zw98ag7IlXXb1yl0Qrg3QjZSGrq/5DOAg9WMeeCpcGP
-         0r2g3JActuKniHex7c2RHRmDGc00qsufpHX1UMUWWd6JSajl4Qy3j+vb99AE7XffvFNY
-         NgtfJEkc3hkDmAfUyrEjirdQC/DokSVGXm8a+jGYqQhDEpha5p8b6oiIPTA8dUDwXrrG
-         NzrmWkOX3WRNMFO+IMuIsg33KlpGJHtTKc6iinXRJPIANcm6o2Ljq5Zi+GPBfSIYxMd8
-         p/i4n8Gckmt/L5hsYGr5AnVGsBpDSbFtnf7D3/rtZZb+G52ke4InEybbBEnhgqvTpiEg
-         pRug==
-X-Forwarded-Encrypted: i=1; AL+hErH2w/4RL5mCFy2lCmsBMN+Ycnukc/8VVGh7LvPLxSNY6IkJl7r/U/OWQJi02jgX5FTTcZJc22Vv1yEaUW/9@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgZP185jb4X7X80yUrCIlEg2RZdVQWdaoVicgYx16zGlVW4RSz
-	IgvzdGVOBJVsru/lzLi2Apd1nCtl9JjDDlJjDmb9U2KeXzxkqXu60NkajAQmeJZguQiVPPAmnbw
-	ZFB6d7kr0MBrADEcfW4aMpJocTq7GiV2WT+Qm8WX0WWC0ohpsb/bM4mxXwOiyCElg73du
-X-Gm-Gg: AZFdTZdkpH0JwVpKdqY3C5K2GyMH5DrfutdCnGXDuGawDEQQKhtmpFN9yw8KF72Mot2
-	jEbhsX1d94tJK42tQZcoo29Hz1y9voKYiEniA56r8PwGP5mXzHWhqp7q4dM3UuhduCGRLdCpe8u
-	iuKsSI0drimDbVCRJAVoTQzn8l38L6z7VRdNIEWgZLyMVLav3ayr3tPvNy1H3HisoedWVESgI7y
-	y0TAZfYwV2uj8ScTEpWuZv0Xv+AHBdve/MpF/uVNp55azKBRZ1apCQ37WcoEoOjiQ+mbk7x2z30
-	YQHki7Ro1T4jZgMxyTRWKG4bVsMMjSQjxWsxkzmWigDVWuDUHSMTsHUJ5HJ2ScwdIti64OSdZ1y
-	uaAgVa82BdZUa2pbTCg6FpV+mV7sJMVc4Yvf7Q2oT9Icmh69U1jRSakCNslWIezBkttPfOq8Myk
-	ALN/mNEkbNN63s4uChQ0Fdj5OPqk4aV98IWk0UqOBXSx5B4wA0e4/GweomijXN9WGq+jrvPHmq
-X-Received: by 2002:a05:620a:f03:b0:93e:c12c:f147 with SMTP id af79cd13be357-9562c0043f2mr2388961085a.81.1798222747589;
-        Fri, 25 Dec 2026 10:19:07 -0800 (PST)
-X-Received: by 2002:a05:620a:f03:b0:93e:c12c:f147 with SMTP id af79cd13be357-9562c0043f2mr2388955885a.81.1798222747143;
-        Fri, 25 Dec 2026 10:19:07 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c2557cf846sm25698761fa.23.2026.12.25.10.19.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 10:19:04 -0800 (PST)
-Date: Fri, 25 Dec 2026 20:19:03 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Liviu Nicoara <lnicoara@thinkoid.org>, Burke Cates <burke.cates@gmail.com>,
-        Simona Vetter <simona@ffwll.ch>, David Airlie <airlied@gmail.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>, robin.clark@oss.qualcomm.com,
-        Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
-        Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        regressions@lists.linux.dev
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-Message-ID: <3jhunpvvr44j5ubthy56j2yktvgbodhyibcrz65expluomeli4@sqlk65pwhkko>
-References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
- <20261224232857.5670-1-lnicoara@thinkoid.org>
- <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=FOupqFKV
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 9D41B534020E;
+	Fri, 25 Dec 2026 19:32:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798223521;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=Z8OEuPG3urqREqw3ky3LwZtopWDwQwZhY0VGjd3m1ho=;
+	b=FOupqFKVLUV0mF+vSQ3L5M1u+DpPNs0ZV7GeT9GtBx045zDFu/zZoE8lDe2qe4sBVHwIZi
+	oH6kmiez+St7RPkKqr5FlB75hLmwZGRfqdneoTsSOK9tf+WDfFpWHf0j+YCMUJoRrK6+Bf
+	ndAI5W/HV+KtbA55otkMu7DrkziWkqA=
+Message-ID: <8ce20327-7e9c-42e8-9dee-b0a8197b280d@ixit.cz>
+Date: Fri, 25 Dec 2026 19:32:01 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -130,56 +60,118 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDA3MiBTYWx0ZWRfX4bwFVTGB6H+E
- SbBtG5YgLscX3SFqn9iEQh+beHlwjbEpWBsS0UEbYMODARo49215grc2nMQ58c+ue0kw8i7/Lxr
- 8TUxVNi1lSHTcChwsTbPX0TpSabDs+I=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDA3MiBTYWx0ZWRfX+Mb0unWxLSHJ
- RtcGPVO1tNDhmSTRXAR2YqD9UcDS+MENeh4YmnYhgzo0K1ZcwWmTYWVvTHKTb7a36OlP92l9IXg
- HhuPG8WJjM8xz3lPeRZfJRukdp503mpiigrSgodmt0+daN1qN09PcQDBQFxfKBTx0gAQ5Uf5icY
- PDd1mirH7Un7sIYDzrsuZjde0dYcDGhH0LDemCzbyzkdgfcUzi0/zHicxzxeKCmN+NPvlngQKrk
- XLtQ1ZMLMbkp4sqKUL3H8s1no/nkF4rmCICJ6tlJf5zVIittCqParo+40064pWMBt6PdEiTso06
- lFF5HhcgQR+1aWkftDiiRhSAppcwvfwN4Zl9FK5rg9joU1CoBqggffhBOeg5WUoYSEkeeCkIcBf
- KxPz/yOYSChAg3VOGfITHvnRdLU4MusvIQx1NgeAB5I5AqvY+EUzhOalwN8NorzqOnJUS6uE/b/
- BaoqwmI359AY/3V8M1A==
-X-Proofpoint-GUID: Kjq04yMJhN6levw3xh2YatUJj2rTfewF
-X-Authority-Analysis: v=2.4 cv=AsV7T+9P c=1 sm=1 tr=0 ts=6b2eb39c cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=KOsBq0R2AAAA:8
- a=edmAom6DnboRwdwsD7UA:9 a=CjuIK1q_8ugA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
- a=p7IlednmDx7li90OXeev:22
-X-Proofpoint-ORIG-GUID: Kjq04yMJhN6levw3xh2YatUJj2rTfewF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-25_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 impostorscore=0 clxscore=1015 suspectscore=0 phishscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250072
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/5] Pixel 3 display fixes
+To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Casey Connolly <casey.connolly@linaro.org>,
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Vinod Koul <vkoul@kernel.org>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org
+References: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <20261125-fix-blueline-panel-v3-0-914b4a30b73e@ixit.cz>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 25, 2026 at 10:19:25AM +0100, Thorsten Leemhuis wrote:
-> On 25.12.26 00:28, Liviu Nicoara wrote:
-> > On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
-> >> A Tested-by would help if you find the time.
-> > 
-> > Following up on my earlier status note: the organic
-> > disp_cc_mdss_dptx1_link_clk -16 failure has now hit repeatedly on this
-> > patched v7.4-rc5 kernel on Dell XPS 13 9345 (X1E80100) during external
-> > [...]
-> > Tested-by: Liviu Nicoara <lnicoara@thinkoid.org>
+On 25/11/2026 14:08, David Heidelberg via B4 Relay wrote:
+> 1. Update backlight intensity up to what vendor use for production
+>     phones.
 > 
-> Sadly this missed 7.4 final. Wondering how many people will be affected
-> by this -- and if the answer is "likely quite a few or many" I wonder if
-> we should we ask the stable team to pick this up rather sooner that later.
+> 2. Keep panel power supplies in sync so panel can recover from blanking.
 > 
-> Burke, Liviu, what do you think?
+> Signed-off-by: David Heidelberg <david@ixit.cz>
 
-It should head to stable once it is merged to Linus's tree.
+Series long-term tested, just for me I can confirm it works very reliably on:
+Panel version:
+  - 45.90.11
+  - 45.91.11
 
--- 
-With best wishes
-Dmitry
+David
+
+
+> ---
+> Changes in v3:
+> - Properly fix the panel driver power-on/off cycle.
+> - Vendor in later downstream kernel commits increased BL limit to 900.
+> - Link to v2: https://patch.msgid.link/20260810-fix-blueline-panel-v2-0-9344dfdbc3f9@ixit.cz
+> 
+> Changes in v2:
+> - Unintended change 255 -> 256 for default brigtness. Drop it.
+> - Added R-bs.
+> - Link to v1: https://patch.msgid.link/20260809-fix-blueline-panel-v1-0-e7f3a6beb1fa@ixit.cz
+> 
+> ---
+> David Heidelberg (5):
+>        drm/panel: lg-sw43408: use the full DCS brightness range
+>        drm/panel: lg-sw43408: skip backlight updates when unprepared
+>        drm/panel: lg-sw43408: split enable/disable from prepare/unprepare
+>        drm/panel: lg-sw43408: keep VPNL paired with VDDI and reset deasserted
+>        arm64: dts: qcom: sdm845-google: drop panel regulator-always-on
+> 
+>   .../arm64/boot/dts/qcom/sdm845-google-blueline.dts |   2 +
+>   arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi |  10 --
+>   .../boot/dts/qcom/sdm845-google-crosshatch.dts     |   3 +
+>   drivers/gpu/drm/panel/panel-lg-sw43408.c           | 153 ++++++++++++++++++---
+>   4 files changed, 138 insertions(+), 30 deletions(-)
+> ---
+> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+> change-id: 20260809-fix-blueline-panel-af2b7c967f2d
+> 
+> Best regards,
+> --
+> David Heidelberg <david@ixit.cz>
+
