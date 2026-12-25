@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798241114;
-	b=5n2Scq3iCyND5Z1rBiDZlB0DYNXEOPYkMpiShWhdw9YVbSYt2tZnem9CRNheCXOFXVxt
-	 9GypPy4QAXus96uLpnm0BbZyk6fYgy980qIa0whYV6KI6bQjI8heELaUImiQa71Z39JzB
-	 uWLuhbuogSjmyMcoqfhgoN/z9sGMikui5Q45f1+tDLgPQlflQClRJtaLPNceLD8ZkXfou
-	 wG00v9gZkSfNrXDMkdKV/1QC2kRwca18JyGHV5Iu8x5q5FgGgPM4JguGGxxPiOZvlsWz1
-	 z0tdrqnHafjHgDBNCezDhREHmvcbewM99u/cG58Bs/1hYku6CT1YsDRssmwswHHcGgQ==
+	t=1798241116;
+	b=BjbFBDgfXoSWtj/Wmo60aYBxK4YeGDlCyCfRij0hYJ2+fFHzeODreQ+NH530/ocS7F7Y
+	 O5BRbAwZur4ww+w6yOV2qFb6u7JUV/w0fmYZYY2etunDQ9KBnYvo1xLC1eW4Ut4ij+5tZ
+	 VzQjFwDAj9D+j0sJ3gSvT8okNwRYbNN8aVqhMXfA39iEfMJbINvQdMPPFaU8qjg7ulQ2W
+	 CLYyT5IXsOHZSczzEXXD3QXihyzx2Hl9yWDiQbonR1dnQX2IaDS5W+OYWOxztOrXppvUw
+	 JLgO+FgIHxCfMxlC9/VhehbQUaErZq/8/mOADyLPOVw2efYaScoGUbMh1O2Z4nX3N1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798241114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241116;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dMlnILIHWfbOi93EwIwdYXe+YSZvMFgZF+citP2ubi8=;
-	b=1mzHooODI5bHYYB05IExWQt+hC4sgyfUE5EWHMMwwDWx+TcDtzYrKuxlP6UOK0iiDQS5
-	 26p5G/W3KgimWZh8ZQ+CEg6HZCOKOSDw76WfWH/g0oburPFptLKahnCvREHz5ki1be/+R
-	 EPBEqMNYmIrn46elCST6ICiBVMrI0QltjFB7QhftTfEzzGAavXNq55nZvjUJCSOnVRXoH
-	 HY7s4tpF3HAu+Yj0iChko0SMt5rarLt2fLSDozP0xY5OgKopg2clWZfyR5+jLRmsPpbkh
-	 y5vVAirUh+ydWKccgfoGQ2FVMVU+6X7xaTxuuOCMfRHtecXuTEMFd66xslfYaNkQLXQ==
+	bh=XqFivbN1jEJbw9mJINMWlncQAgLpb76sEcwT0PW3t3Y=;
+	b=xsiGPV/e8DtVbsuaorwmlb1bJFVmZe0y2QJqm8k36agDaLwk6ZG8FAnYjG7aLN5rNZIy
+	 Qo7bPPO6R6V7ZPFlDEzSCHUO8nKec304jy6TSq8JOg117EwQBNCwIn6j6pOiwWV8EjUlI
+	 3YXohKqM5Clv7fgjlrhbF2/0R3Wmzyaul9a27mlIOQu6V8aXJMu5F4OiEB8YLgwd6H3rw
+	 n6Any/TETGsLHqYKvohvqqCpaO8nCeZSGgihTtt4jtXrun9THBaygjuq3f7zPH2KLx0u+
+	 AZYe/5eaz5gBdduITica+fkdM8rJSI+0WO7aKnA1xUlRxzrGoRUDKCEa/wC9CR96XnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DF8V0u9c;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kaIqS4gH;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1460E606A31A
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 23:25:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1460E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D62D606A33B
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 23:25:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D62D606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DF8V0u9c
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f14dee8137so1072537f8f.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 15:25:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kaIqS4gH
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef23c94113so2550382f8f.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 15:25:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798241112; x=1798845912; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798241114; x=1798845914; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dMlnILIHWfbOi93EwIwdYXe+YSZvMFgZF+citP2ubi8=;
-        b=DF8V0u9cURnSTXWK1snHDihoKZhJZMhErKpab+pf+UXa9dFFA4SgBpds+K8R5mATOB
-         k732DZMAm3YGjnV9MltpMnu7+jJhxUnvBlbWaswdqZ2uGJ+Unb8PFyrooVqUoKrcHiXp
-         0Q4wpDZg9g9p8yeOYk8PZ+uEr/NCMY4lokIIQHF4Pohur9SptPBUIz2gyuiYd67FfUhJ
-         6kdMbBnxXY+Mg5nZYkigS17nzdnenPSNo5FZaaAvjMPbLcvHY5aclFRvgfNMNomKf5UA
-         /qntddi0BdP+kH3NSCp5GMuKXZ+VCh4abq7PaQI2scognSG+E7gsabOcsYBkY12nzYTj
-         j+rw==
+        bh=XqFivbN1jEJbw9mJINMWlncQAgLpb76sEcwT0PW3t3Y=;
+        b=kaIqS4gHq+Wiu2ET1wFRBTOuYLUbZxn2Bdq5s7tYjTrJ8JbtgKZiEa2gTF4ZeBLJRI
+         bTrRpNqaIDTwuvVEftJiKw2EYQpaZpKfue/ULlVoA/YBsNbwazSNqopdfIJCX/VXkDMm
+         fDkx4GeYt9f2PFmi2DuevZ6y1aPeMfTL6z7pWg4x4ow2t+ekKEzPjEGb0Q/T9oLLwkKC
+         0A4SGWQAcpujmwc3p2d996AqVGi2o1iFbwZZO1qcvD63e5/Hir8aj5oZWkp+YHfQVKIT
+         uAS5cziBjMdeB+W4pvDtpjxxwgu6XHdNk9sVB5Gkk8X8eEHgBC8RWEdR+3osvuh2i36S
+         7diA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798241112; x=1798845912;
+        d=1e100.net; s=20260707; t=1798241114; x=1798845914;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dMlnILIHWfbOi93EwIwdYXe+YSZvMFgZF+citP2ubi8=;
-        b=r4OolRRS5oeO/dnMDrSOS2n46qfP9YttL2sfyI6QAIlqqAYxi7HKkodd74BQqhgZ8O
-         wpYmjYoQTQsCWgC6jVHhipmYdGtbWkSEAyt2ErpLtIWvV7jGxqgEG+3dUsnuxTdm/kpm
-         rl4trMZD8IT5076W6MIaBKPW0G+6sV46Ntvaz40LSjt4yYO+F3cA5MHj6nulefu+tKOn
-         AZ9P312zHX2AUbaYaqZrJTamvWGDcMcu/NrmJv7vhAxZAczdnIFrdlmgUAMOXzQ/Jv+n
-         IAplV9+BstVFvB08ebYRRrdVJr1w/8Khq2NE8mP8l1j2NA7CAmm7owS+p88o7EcakGR9
-         p1Qg==
-X-Forwarded-Encrypted: i=1; AL+hErEsPDaopIfmha3GNxeJYvRXT9S0OhWvWWR+LoD3r6d6YpfHN9kGaHz64LZnf8RD0qJpvQCFEHSolC1OX7p5@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcz+9fWyhN3fhJgjIUqOBspdbUTRyNnUL5rSlZz/9quCSVliS3
-	9cw7YiINsWJK301XsDD+4UbMnk4lQCNVH5U1nsihTcelr8F/HEX3suU=
-X-Gm-Gg: AZFdTZcbgCkrTg8IWJQt+BSADqNAiVcJsz6oXA8/EKcm8afCCmT8I53scp9J2IRGH7c
-	7hr3SusRe3Sm10cq7kUZh33MEKl2QrLt2Cg922xW/Ah1GB5eQs3LqF/8rXMZZUxXIrDK8RqXns4
-	RYh6wLIN7OnZk9KnLjltH/0Ix52GKHP3VlacGG9xTB2lK6KduxKrCjZ4X84zM/neC2f8KbdXApR
-	v54pGK8fc9tSyaqe/HkrlD8g7co7WoUXxq9BfTbn3MoCHmff8jZ1W2SOVRkUa3FSxRtgNi0vGAt
-	+5fD+qS+Ui7wW3oi/FCfR2Y4wHfhjk0+5LX8foLMq16uVgmB+YjDuhEEa3yULW8TbtBf9Ov4Zqi
-	UfrkivylJvUEvyhRw5bxLQFMjqZoG+5UtOFc2DKPgOjUXC70/JSrzeMoJe7aBSoTadCSV16TuSf
-	f2N5t6Iks1Z6jGbDo6N72WVnjRKAcunVPQ7w7zS1goDIbChNCJryxaUXgZfWoI0s02YgJKs804H
-	Jc2BxUveualDAVOHKcn3zz5jw8SMv8+htgR3Ol2ibUOjvLV02Dz2DnkJDTQpKNdSkt1tHrrrQLv
-	xBk7xmCNOgZ89+Ei2zJnf/x17z7fyB4rNv9AqrAwZwpYVtmg5z55nUP/QZ8m5Xv/Dx+C6zDpqRe
-	kULmgGG+tO+3WKlZ44A==
-X-Received: by 2002:a05:6000:1849:b0:4f0:e68f:e2ce with SMTP id ffacd0b85a97d-4f0e68fe4c5mr21168507f8f.48.1798241112330;
-        Fri, 25 Dec 2026 15:25:12 -0800 (PST)
+        bh=XqFivbN1jEJbw9mJINMWlncQAgLpb76sEcwT0PW3t3Y=;
+        b=Rs34kFGVeOP5rNDtvVzYWn1ro3lfKh0tFmMYxa6VSPkmIOFuhBLWPLLhcCojMFD0Nf
+         eTZdPx4jnLn+T5gmeQO2C27sPVSeFs9svC1qi/+cgxvAvoFMVQemwfJ4omIFA6Z7w+7S
+         c39DgmddZPxx31g1xjt24TvTgEanEUoyYIbaO/vz4xmWw8kG2/XMxnf2b5YNZPUkaMsc
+         NV2rvHG5LXJE5Rl4wpNGqTQ8Fa7boQfWTfjUuIDS6pbsSkHjvNd/2VZC/yl5cbNA0wbW
+         rNLy9cL0RoiXilDCkBZMQ9vlJWRgdseiL9JRFp6a0opiSNl+aAunLLNtgU3aNn671yZV
+         Xvlw==
+X-Forwarded-Encrypted: i=1; AL+hErH/tL4w8TCQ57zCYiDpx5d4a1Sc7z9iueuU79HyU/q2KFVrDxgatK3Y8Hya6lQTvMhQZQKYmt22LfUzxrP4@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhg4Fe00QJLL4MfroyyYPikIjYeEjpH1+UbH/BEoAyoKeaseiz
+	F4eEn4BwYhTQJS6nvuD7SSSl9iiA57o0Xcpy3+eVJdD53sSuajOD50I=
+X-Gm-Gg: AZFdTZf3YI/fpEpDTNSX+4pX6gGHpHfIR3v6CylQ9iWL+VM+2kv7jt5b42k8+XxHNr+
+	ps8Krdd9ZAq2lVqm/NaID/YYeo4r+urMjBSbvUTFHDeK3lb+JtPUAbbJ8kt77m4P2DvRvU3feeW
+	O1izDLMBhVbRUibpwqNbWBJlsMa7872oLw2L/D/RtKB6kdDziGSPm/Yvtx8DDt9dBewW7MK9q0m
+	wZJ6zBaWpwiyDGk+CpCxHA5/nrIqJJdqOprXCAvY7bx0nwOIvV+1hr2F76BwnaY6icOKfubiq8R
+	dzDGWdbULuooH5r6IRPoXfAXwz/VkEDYgYx5bSqLl7eoK2fiJ6xsp9LQ4F4yugQuDtswSpUU1RI
+	0wgKEUa04rB5t9B+AWs+XmJafyMibq9yidZG3l7b9H3ePpg/RhaQi+ZAVrHZ2twhq8sHFE5OsN7
+	EFOFqHinAh3CYmWApGSXyFDk2TSmytZvsp+pnstvCqos5siU5a6uHIjSFq3zYEyf7cy2HLJOHpZ
+	QXnNe/N/h+1uW3M6QbVavt4hMzJ1ODt09eZsydOladvPoYoHPz/w6tuaDOqSrA78YdYjQCZSDGX
+	cHdf25MzR7D1GGd0gbbWsYdR6wtkvPH1Nr4kZ61lA2wvqFA7K6qZPpgYE6TQG10VaZtkj94APyQ
+	ujgBUNGpf4x6Zn3F93A==
+X-Received: by 2002:a05:6000:98b:b0:4f1:4496:b25d with SMTP id ffacd0b85a97d-4f14496b334mr15075242f8f.2.1798241114449;
+        Fri, 25 Dec 2026 15:25:14 -0800 (PST)
 Received: from gm-5411 ([193.207.99.255])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm19192816f8f.11.2026.12.25.15.25.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm19192816f8f.11.2026.12.25.15.25.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:25:11 -0800 (PST)
+        Fri, 25 Dec 2026 15:25:14 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -97,9 +97,9 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v4 1/5] drm/msm/dp: configure voltage swing and pre-emphasis for all active lanes
-Date: Sat, 26 Dec 2026 00:24:41 +0100
-Message-ID: <20261225232445.23102-2-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v4 2/5] drm/msm/dp: reset cached link_info before reading DPCD capabilities
+Date: Sat, 26 Dec 2026 00:24:42 +0100
+Message-ID: <20261225232445.23102-3-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
 References: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
@@ -114,51 +114,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-msm_dp_ctrl_set_vx_px() only populated voltage[0] and pre[0] in struct
-phy_configure_opts_dp and relied on phy_opts->dp.lanes and
-phy_opts->dp.link_rate remaining unchanged since
-msm_dp_ctrl_enable_mainlink_clocks(), which leaves them stale if link
-parameters change during link maintenance (e.g. DP_TEST_LINK_TRAINING).
+Commit ed100aa239be ("drm/msm/dp: Enable support for eDP v1.4+ link
+rates table") guarded the drm_dp_max_link_rate() fallback in
+msm_dp_panel_read_dpcd() behind if (!link_info->rate) so eDP v1.4+
+SUPPORTED_LINK_RATES entries take precedence when present.
 
-Populate phy_opts->dp.lanes and phy_opts->dp.link_rate from the active
-link parameters and program voltage swing and pre-emphasis across all
-active lanes to match the generic PHY DP configuration contract.
+However, link_info is not cleared across hotplug cycles. Once a monitor
+has been connected and link_info->rate is non-zero, unplugging it and
+connecting a different DisplayPort sink skips the fallback and reuses
+stale rate, use_rate_set, and capability flags from the previous sink.
 
-Fixes: 937f941ca06f ("drm/msm/dp: Use qmp phy for DP PLL and PHY")
-Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz> # x1p42100-lenovo-ideacentre-mini
+Zero out link_info before parsing DPCD capabilities.
+
+Fixes: ed100aa239be ("drm/msm/dp: Enable support for eDP v1.4+ link rates table")
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 ---
- drivers/gpu/drm/msm/dp/dp_ctrl.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_panel.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-index c10f77486c9c..c67c174e66a5 100644
---- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
-+++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-@@ -1528,13 +1528,18 @@ static int msm_dp_ctrl_wait4video_ready(struct msm_dp_ctrl_private *ctrl)
- }
+diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/dp_panel.c
+index bc7bad5ca3b1..fb494efa7c7f 100644
+--- a/drivers/gpu/drm/msm/dp/dp_panel.c
++++ b/drivers/gpu/drm/msm/dp/dp_panel.c
+@@ -195,6 +195,7 @@ static int msm_dp_panel_read_dpcd(struct msm_dp_panel *msm_dp_panel)
  
- static int msm_dp_ctrl_set_vx_px(struct msm_dp_ctrl_private *ctrl,
--			     u8 v_level, u8 p_level)
-+				 u8 v_level, u8 p_level)
- {
- 	union phy_configure_opts *phy_opts = &ctrl->phy_opts;
-+	int i;
-+
-+	phy_opts->dp.lanes = ctrl->link->link_params.num_lanes;
-+	phy_opts->dp.link_rate = ctrl->link->link_params.rate / 100;
- 
--	/* TODO: Update for all lanes instead of just first one */
--	phy_opts->dp.voltage[0] = v_level;
--	phy_opts->dp.pre[0] = p_level;
-+	for (i = 0; i < phy_opts->dp.lanes; i++) {
-+		phy_opts->dp.voltage[i] = v_level;
-+		phy_opts->dp.pre[i] = p_level;
-+	}
- 	phy_opts->dp.set_voltages = 1;
- 	phy_configure(ctrl->phy, phy_opts);
- 	phy_opts->dp.set_voltages = 0;
+ 	msm_dp_panel->vsc_sdp_supported = drm_dp_vsc_sdp_supported(panel->aux, dpcd);
+ 	link_info = &msm_dp_panel->link_info;
++	memset(link_info, 0, sizeof(*link_info));
+ 	link_info->revision = dpcd[DP_DPCD_REV];
+ 	major = (link_info->revision >> 4) & 0x0f;
+ 	minor = link_info->revision & 0x0f;
 -- 
 2.50.1
 
