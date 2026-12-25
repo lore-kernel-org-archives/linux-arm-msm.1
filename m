@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798158181;
-	b=aT5FyrJ/OinGBNh0SW5uu8z45wl51ukF4VCd+D+++OnApnLSwrz9M26UkLjeG7fssWSz
-	 TvFPOUcA81irBvtWcaiSwAKvvmc0fZotO+64QZpuyfzxilCenthS57R3U/n7mgdv+r+DM
-	 n2XKjaE6snz8nO56xf/8AduDoBSymAX8S8byhmV6MQzsTRxItAU8XIuhCoIm6ntgNZDMR
-	 EJ86g7rLAKv5e17bOVVNUMDluNMCbyjJH5GCSWMSjdH6IPIJYBiZwlq4EW6BO0Mpk2TPG
-	 7ZEGvJyJiwmcKGzjyKDKHFpu5Ew4VU1ovwHXtaJFeAKl5lYpfFfQPlLSTW+NM52i3iQ==
+	t=1798158193;
+	b=FkOpGQXsVQUlVJs+3GuHEXO4fuFvRaLlJr0EiNimxX3SCtxqAwL2flfLeX8hIumAi0C0
+	 fJe8e46QuvfP80eyTv5800oB+Vao+xG63Ovm5NcYQNPvwwW/dDrjjFptoZbSMp5+vIaF0
+	 jIUhv6r66tYXksxVRLq0yFwFAhfA1JFTIUf50dlvreJbFKJuOWAmi57j9ROYzHACj1E9Y
+	 R2Up7S9x4764f/j8yAolRW3utDEF6yMEUsfG1eegLVOugyZAbj+04US4Yy4TJwtSV4JPy
+	 Yxm7NB0c3KLq2tJc6FXnuvWw7omMwXM4HHf3Hu+tx8Zmo+o3l/nxDVHMOI+O9C3sFAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798158181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798158193;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=sLPadqGeKgMyE4TptCzaY0aBqIx3gJ6EcmD3HQ8LkzA=;
-	b=RHuVSISl1Je0fwyQaipLrmwGgavOuxj0rPVBWrqdbso6dysyMHvbU1Y9l/hfTPnyBSX2
-	 dDLgLHzlpeKjDzZFd34jMFrdFx8K0QuvSznPfSAAWVFG8yPijkn1IIlOJVTwpldB2/3en
-	 /obPfDQg36ElISatT06HoylO+uOf9aN09O62PQjaRKHrFUOB3qu08CHsdQFE/VITg+2QA
-	 iPqdn3sSvDXWnD6Qi3reRlxrgZBEtb005HAH+YU7yGkZY897SAAJoX+HAdKyhgrt10W/3
-	 1wZ8JdlV6ksUtj228lnkVJbFJdbbKLa28RKW0URjjn0wzs/PYsrzCgIXux/c93h6A/A==
+	bh=HMMlX9gwHBiwSAUrXZ3QKcq6IVBSCNxBYExX3K3qKfc=;
+	b=c1bLp0IpvpQ+u49ymNi2W7CgqAlEDjRpGILlrEm21HAKYwrwFr0bv7uNLETTMcA+g0hi
+	 KPQfLiFveMAZml4268bJyGT2vVbkMA2e4bwmj9+Cp+EptFf01Hzvit0zFVgIuSjmTgPA4
+	 czt8lNAaCwSS3fCPz3fFe0haGFqH6PxjbaCTKS1ZANgPjR9w5F49auCwFARScP4ObMA/q
+	 sDumg+0MBy/p6p1vwzkbhP7jDpuin9ndSsiF8WE00VeHDq9hiT1IV3hGuHFJTi6/zy82o
+	 auVRM3GJnQzyhgFixxQzVG5WT3Hnwj7kH9FbpLpZefTfnGNtNtMxmugrqHKPobktFrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEI8zYDw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWcl6tZV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFE1606A31A
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 00:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CA0C606A31A
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 00:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MEI8zYDw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C3E1F000D9;
-	Fri, 25 Dec 2026 00:23:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWcl6tZV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C954A1F000D9;
+	Fri, 25 Dec 2026 00:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798158181;
-	bh=sLPadqGeKgMyE4TptCzaY0aBqIx3gJ6EcmD3HQ8LkzA=;
+	s=k20260515; t=1798158192;
+	bh=HMMlX9gwHBiwSAUrXZ3QKcq6IVBSCNxBYExX3K3qKfc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MEI8zYDwQfTLW5YMKfOyD9iZdTJ/QqLmnkAZBBS78AOefuYWbKen8Umwnc6+0CZ0m
-	 YyijSwzWhDu0U1B15oyzO9PSyuLFuCaGow2PDmdWh8o6/Ij4VkXhKDMrkAHp41iGq5
-	 D5JvaPJ1DO3VyuRCxubNLDCFwi2qqCXLmrTU2pc0DHz3gGhXlkKQdJrg51YWWORqa9
-	 xbc3K/Kc1X/vaZwMm8AJiiTid8q+FzkATAtcPdOM4tEWJ7CH39IF2y5hSMVgQhyXn9
-	 A+JsjlYrJF9Yv5qW0u2nDpAlknGLipxeusyAbRWkEIM/2cjTu/4vVNPBzZQYVoVn7r
-	 a0zPAUDndShKw==
-Message-ID: <sashiko-outbox-287782@kernel.org>
+	b=mWcl6tZVSqEyFGk+wOn/hBpnD/KprGE6FBmWANW7k657K4NBOiZoM+XXk2nw5uR/3
+	 LmOJfB+TbOoAiTyu6M2N3M9V8BhJB9Ik0rRGtZlD7yumkIcER1gnksMIg1z2GPJbo6
+	 NQZiOeQQ27QzIi0eF9BE04Zqe1XD0GTsZ8Kg+9JYqSpzYqeHhVbm9eJIAY7fyfxoVI
+	 dwJn6RE5m7yIOeA8aaImn30CG3dGZGFvqVjbrgIc9p2cefDcULi6oV0qaJBdULVBS5
+	 IzfesoGw9OtGz7T3NlM3FqaDk4DNK9AdN3iov2eZWm4I/FzYtxJQIVQN69HjvYOza2
+	 iV+o02fy3ENGg==
+Message-ID: <sashiko-outbox-287783@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] regulator: qcom_spmi: remember the voltage of the
- SAW leader
+Subject: Re: [PATCH 1/2] regulator: qcom_spmi: program the SAW from the
+ calling CPU
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261225-spmi-saw-speedup-v1-2-8941a399a12c@oss.qualcomm.com>
+In-Reply-To: <20261225-spmi-saw-speedup-v1-1-8941a399a12c@oss.qualcomm.com>
 References: <20261225-spmi-saw-speedup-v1-0-8941a399a12c@oss.qualcomm.com>
- <20261225-spmi-saw-speedup-v1-2-8941a399a12c@oss.qualcomm.com>
+ <20261225-spmi-saw-speedup-v1-1-8941a399a12c@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,81 +61,92 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 00:23:01 +0000
+Date: Fri, 25 Dec 2026 00:23:12 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] regulator: stale cached saw_selector when SAW3 AVS adjusts
-  PMIC voltage
-- [Medium] regulator: missing suspend/resume invalidation of cached
-  saw_selector
+- [Medium] regulator: qcom_spmi: strict 100 us poll timeout in
+  spmi_saw_set_vdd()
+- [Medium] regulator: qcom_spmi: spmi_saw_set_vdd() clobbers AVS limits
+  on timeout
 --
 
-commit d17092e2288a1597228a05ea51d65df5bbccfc0f
+commit 10da83fb4f1def4ed8368ac89f640b1ab7e07f53
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-regulator: qcom_spmi: remember the voltage of the SAW leader
+regulator: qcom_spmi: program the SAW from the calling CPU
 
-This commit caches the last programmed selector for SAW leader regulators a=
-nd
-returns it from get_voltage_sel() instead of reading the PMIC over SPMI,
-falling back to the PMIC read until the first change or after a failed writ=
-e.
+This patch runs spmi_saw_set_vdd() directly on the calling CPU with
+interrupts disabled instead of via smp_call_function_single() on CPU0,
+and switches the SAW3_PMIC_STS poll to regmap_read_poll_timeout_atomic()
+with error propagation back to the regulator core.
 
 > diff --git a/drivers/regulator/qcom_spmi-regulator.c b/drivers/regulator/=
 qcom_spmi-regulator.c
-> index 7df44388750b2..ce0886890da08 100644
+> index 1bc40f3f24154..7df44388750b2 100644
 > --- a/drivers/regulator/qcom_spmi-regulator.c
 > +++ b/drivers/regulator/qcom_spmi-regulator.c
 
 [ ... ]
 
-> @@ -1416,9 +1417,21 @@ spmi_regulator_saw_set_voltage(struct regulator_de=
-v *rdev, unsigned selector)
->  	ret =3D spmi_saw_set_vdd(voltage_sel);
->  	local_irq_restore(flags);
+> @@ -1372,16 +1371,10 @@ static void spmi_saw_set_vdd(void *data)
+>  	regmap_write(saw_regmap, SAW3_VCTL, vctl);
+>  	regmap_write(saw_regmap, SAW3_SPM_PMIC_DATA_3, data3);
 > =20
-> +	vreg->saw_selector =3D ret ? -1 : selector;
+> -	timeout =3D jiffies + usecs_to_jiffies(100);
+> -	do {
+> -		regmap_read(saw_regmap, SAW3_PMIC_STS, &pmic_sts);
+> -		pmic_sts &=3D SAW3_VCTL_DATA_MASK;
+> -		if (pmic_sts =3D=3D (u32)voltage_sel)
+> -			break;
+> -
+> -		cpu_relax();
+> -
+> -	} while (time_before(jiffies, timeout));
+> +	ret =3D regmap_read_poll_timeout_atomic(saw_regmap, SAW3_PMIC_STS, pmic=
+_sts,
+> +					      (pmic_sts & SAW3_VCTL_DATA_MASK) =3D=3D
+> +					      voltage_sel, 0, 100);
+> +	pmic_sts &=3D SAW3_VCTL_DATA_MASK;
+
+[Severity: Medium]
+Is the 100 us timeout in regmap_read_poll_timeout_atomic() too tight?
+
+Previously usecs_to_jiffies(100) rounded up to at least one jiffy and
+timeouts were ignored, while the commit message reports the SAW path
+already takes about 105 us on db820c.
+
+Under SPMI bus contention, a strict 100 us deadline can spuriously return
+-ETIMEDOUT after SAW3_VCTL has already been written, causing the regulator
+core to abort the change and skip the settling delay (or immediately
+revert to old_sel when regulator-max-step-microvolt is set).
+
+Consider raising the timeout; smp_set_vdd_v1_1() in drivers/soc/qcom/spm.c
+uses 200 us.
+
+>  	/* After successful voltage change, switch the AVS back on */
+>  	if (avs_enabled) {
+> @@ -1392,12 +1385,15 @@ static void spmi_saw_set_vdd(void *data)
+>  		avs_ctl |=3D SAW3_AVS_CTL_TGGL_MASK;
+>  		regmap_write(saw_regmap, SAW3_AVS_CTL, avs_ctl);
+>  	}
 > +
->  	return ret;
+> +	return ret;
 >  }
 
 [Severity: Medium]
-Can vreg->saw_selector become stale when SAW3 AVS is enabled?
+Does the avs_enabled block overwrite the AVS voltage limits in SAW3_AVS_CTL
+when regmap_read_poll_timeout_atomic() fails with -ETIMEDOUT?
 
-spmi_saw_set_vdd() preserves AVS when SAW3_AVS_CTL_EN_MASK is set and
-re-enables it with a 4-step window below the programmed selector
-([pmic_sts - 4, pmic_sts]).  Once AVS lowers the PMIC voltage within that
-window, spmi_regulator_saw_get_voltage() still returns the cached ceiling.
+ret is not checked before clearing SAW3_AVS_CTL_CLEAR_MASK and programming
+the new min/max limits from pmic_sts, so a timeout clobbers the prior valid
+AVS window with an unconverged reading (and underflows pmic_sts - 4 if
+(pmic_sts & 0x3f) < 4).
 
-On the next upward transition, regulator_limit_voltage_step() can exceed
-regulator-max-step-microvolt by up to 4 steps (20 mV on PM8994 FTS2p5, where
-MSM8996 boards configure 150000 uV), and spmi_regulator_set_voltage_time_se=
-l()
-underestimates the settling delay.
-
-> +static int spmi_regulator_saw_get_voltage(struct regulator_dev *rdev)
-> +{
-> +	struct spmi_regulator *vreg =3D rdev_get_drvdata(rdev);
-> +
-> +	if (vreg->saw_selector < 0)
-> +		return spmi_regulator_common_get_voltage(rdev);
-> +
-> +	return vreg->saw_selector;
-> +}
-
-[Severity: Medium]
-Should vreg->saw_selector be invalidated on system resume?
-
-qcom_spmi_regulator_driver has no dev_pm_ops resume callback to reset
-vreg->saw_selector to -1.  If PSCI or SPM firmware changes VDD_APCC during
-suspend, spmi_regulator_saw_get_voltage() keeps returning the pre-suspend
-selector after resume.
-
-When the requested post-resume selector matches the stale cache,
-_regulator_do_set_voltage() skips ops->set_voltage_sel() and leaves the rail
-at the firmware-set voltage.
+When ret is non-zero, skipping the limit update and only setting
+SAW3_AVS_CTL_TGGL_MASK preserves the previous limits, as smp_set_vdd_v1_1()
+in drivers/soc/qcom/spm.c does.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-spmi-saw-s=
-peedup-v1-0-8941a399a12c@oss.qualcomm.com?part=3D2
+peedup-v1-0-8941a399a12c@oss.qualcomm.com?part=3D1
