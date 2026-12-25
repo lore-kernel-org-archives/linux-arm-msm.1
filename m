@@ -1,60 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798239049;
-	b=fOJ/mLpONmJxv1JOtU7UsSHp5DfALlm7vyHrSOo4EP8fX+N73r71Yy4OeiFP7EJmO2qz
-	 P+Y+lAJNuWetLuqh0nWKn6QqHK0TCdsjKE1QD8gw5DPj8amSSfqRZVy5pMpkVHa47lpPc
-	 hXim0q0IpNL6eJSanwkQyWx4tp6uNOH+5M/4PSB0F36xf8Wz3a4dn2XQirvXiLSKUcLW0
-	 5mHylD1WJehTcUn9QxtfjrxJZUc01M1+gS5gw04ariwHOZOROxdO1k4ZEYs73+2w/r2+3
-	 JV0XkOfEsAXOhL/szc5aU5ftQHio6h7uhX80ShgADW+jqFekcSKQG6L4eOH9ec6/R+A==
+	t=1798241111;
+	b=hkrRTb/kfpXuULhvFDHNgBWXjDNnGwGK3SIxelpKIrtFcJYB/XEEtlOoqfmtl702nBOa
+	 x9d7E2SoGQBXN7S/TifydCTumMstRAfkvNNLIv/Z9LzvgsQuew19YCiAlkyhNGsHh4EKB
+	 59RUwVYFCcQ9EKZUr17aIDNt99kAJjPuqdFVVqHgv6A6ur+AGmi4pI8dXSrUrTOwz1R6d
+	 qgtbjIzeynHVxv4sw3FN/T5Hr6MwIdCJE8fx+RZjv/IywPNMNvWffB1K0epOnBKAmuFUZ
+	 xg2Fqih1KrYzfu/PSF0BkQQvPH96eLCll8rjqfrA0LHJDYKhFcdZ1Kbi8QbxM9duV3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798239049;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pR6eEXrNAzU5yGgk7sHorpRxmpAs1o0vRUJDCujuAhc=;
-	b=PY6yVQnuAzEmtVP57VAX3/WjfH+n8me0LnneGbNpfCII6SRiXwLsBi0U1zHz8/YelyI5
-	 fjdNqNG8AAqHu5EqR7mGsaN/243Ff3JpQXZDpebOglG7+QlveRRcSQErCFLFOEQNWM12S
-	 T2DbyWF2p5dK6yj89KrXZy8e4P7nGathaFJpaFfh6bKKfJmB4TpM03j+iv2edZPgWLA29
-	 qNuaUnjH9NbGQvHgK2E5h/OeCQ/VcnXs6avsUZ2m9NjwQMtEHHFJ5tvG9r4xBxM7v5/SK
-	 FNNbELQG/54UKZnhMZq8RboCH2PjTSdt5G6r17BsIN3nG/fMbSRHuvKLmTGn8pBF2Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241111;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xfvNsIBAlAZ9AYmr9BR1A0RVLszgz1tpY1a6L0QlOX4=;
+	b=2ZjoXCzIkmfyOxrwJHyEymK8+7fHZlRSd3NHb0bmyUSNa10SIYdnOF2JCfkZHrsnpX7f
+	 /8nZFWNOPSS+5QM6KO/5y1PqYNnKwZZzOALBWQZWJGX0UJph2SdRUtHvA1C5TiwXWJyIg
+	 Sv56f8VwrF5QF8PBozhirjRGKqe1DYqODkxqyQ49zMyxZUCuraEmC0RhMVQUm4BO7Bgf/
+	 4RDZfyb/+S2EMbs2BZKs9V2jtp1VDQcjhgBBDA9fge5Bd6fKyE8dKZ/Iz6iaXDFHWq63e
+	 2guUUVsxmJu7DkSxAB0bB2Hs8nFl7wKoe53FSglFEAgrNVLxk0QhaFOtA7IO+fe4Y1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=iavXpNFY;
-	arc=none smtp.remote-ip=109.224.244.117
-Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LsDYqIxE;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAB2606A31F;
-	Fri, 25 Dec 2026 22:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAAB2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A9C606A31A
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 23:25:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A9C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=iavXpNFY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798239045; x=1798498245;
-	bh=pR6eEXrNAzU5yGgk7sHorpRxmpAs1o0vRUJDCujuAhc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=iavXpNFYDfypCQWYJt0vQX8loZpxL8xMpLk+pW03apE1xALinjgIAFqpCd9qe9uoi
-	 pForCR1CHfEq3Ht1dciA8r8xU89n2G/TFLCVn1kNIgzFPRfYSiJTjvHFyFLHVhuSFu
-	 XAaOfTKvtfCXDVJ/zf2qLO8ifJABn0nuRhcAxyOD4l3ihcXfVe3VLWM5IqR1Babiln
-	 jDy0HVxUauAkiibsxsmAhbOtu351NV5I9/exiup2izIQW8v0GaYengz2GOrlFkNdHu
-	 DhCO5YyBlhlUtwPE9opMTRfjH4vRUk/OH6WVMCbDwFEEc+c7hYiXsvk0XNSyFr56uQ
-	 TrwowYYgDdLyA==
-Date: Fri, 25 Dec 2026 22:50:40 +0000
-To: Sasha Levin <sashal@kernel.org>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>
-Subject: Re: [PATCH 6.12.y 0/4] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Message-ID: <qst0RJrX7ZD-hA5F1bujqsjE9qQh3U4HSHxJsMZBAPD0hBDd5YT1JyBDAVntrYXjD8pCNTGoFFPPKSKcz8UyVp9kw9kx6M9b0kHfWvHWIRY=@a7snv.com>
-In-Reply-To: <2026-12-25-1-daily-reply-r2-0001@kernel.org>
-References: <20261224174346.3616894-1-arsenova@a7snv.com> <2026-12-25-1-daily-reply-r2-0001@kernel.org>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 73bb8301372f902100b7a527edfb35a65ab716c7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LsDYqIxE
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so2105981f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 15:25:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798241109; x=1798845909; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xfvNsIBAlAZ9AYmr9BR1A0RVLszgz1tpY1a6L0QlOX4=;
+        b=LsDYqIxEvN0XnlKBcRdlcuZzpoLneQRgjN9rxngfR+nAGryHgHdcXf8q5zxOmBnFpX
+         D1TOTPJxIA404jdldhpyre5Zm/k/Xx46QM2bwGdyLA30n5lcKzVpHKwF425MvUpBe3HB
+         odaUsxTh/lRzlLq/3cdNd58OQ9IwhkM6I7hGl6heuOYuOuGWKkCfAj7tnxqrTgWJPkzH
+         YrvioQjZfMSAQNUY3smxsnauV45htBMACS/rFlp7veFHHN2HW5fwePEdVSFTFdFetVrU
+         1jxN4X3bsgsL+uMjbgiEX45zI/t7HLRvY41PM5Ig/Xho9OcueSf7Yzb9kd4lHIT04nuH
+         kzMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798241109; x=1798845909;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xfvNsIBAlAZ9AYmr9BR1A0RVLszgz1tpY1a6L0QlOX4=;
+        b=OEolwrGbGnz8BrGCuGTi5lZKt0GIOnUCacv5TgDIbWv3PvLDCNOMU4jlz2NQtjEzj3
+         38nAcV0/PjiPE/dX5r8WZSJDtIVvgmNUKMJHMBZNLcwoGMxgaGtTIgl2aprCSFdKoF71
+         TIV0tGIDrOL+R/t0P/6n79rr/LMTpfZh6uz+hRl0vq5UbONzmlgrvXoPhzN+9fJF/PoK
+         hTzChL2JFBxW+/rwzHIzoYx4g3EzWqUYF78ZMzHu+yMxm6nOQ9UCX+B0xocJz9GKIfl+
+         opUD45Rb0IVPNclVlZcaYijAu3NJZNeR+o93vUMu3HbJp482z5hIRGcOL3o5lxF9RSQ/
+         NBhQ==
+X-Forwarded-Encrypted: i=1; AL+hErGW0OnBs9vu+QrOA0zDnt1xmkCpLQHWVafG9pxbJI4CvhK1Pp+S9q3gVXLBDdSFK4NFiqNgl6Iwz9s49dgm@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWtGa7vu5hFZZSsNHP37AQzuzpZ7m/lhLCDzTsD8ZNlLpqXmCd
+	xisI4HB7enFMSeaGX2aqsMbz30a6PMEfOGNj07HRH3447bY+fGKlKqs=
+X-Gm-Gg: AZFdTZeAbtpSoSX2vjVGIc/sxJBuEMwgi8nSLPbeAdkyGPYDavWR2IZ3z4yUNQmsPw8
+	j8RoXbUPUfuJSqlSiIbc5xQmUhTK1reWyU8Gx7kdVyQJVTxYrZprAvwpbrI6DzKeGvZLlQsOJQz
+	DLRPL1vRYj2/nnXctZpesU4biTWVeqzGC1Rz2tB2//wV868aPWvce175i2Qjk03/n3NsMfS3/Ng
+	YtJzEJhEIhLTwVvt9R6/ZqHi393c6NmrO2CahSb+aftLumMSLt37Hibck5ZpH4kOxzMAWtWAgGM
+	ck5i9YWGZAxI4TnXQ51mBUKEEy/vZsfCbP6xZfF0+cJwS18CBBTrkWifFSMRbLZLpOeNQG0t8L5
+	hE86C2+Mi8GARhipVhTiDIkPV1V/JABVzMMAghnvBt/0qVAN2U13A126rxSa/x6W95A6eGLTxDU
+	Gn8Pf2Zr85yLErsvu/PYs+kvdBKD84p1xfyQxDThiicJfi3xzAeazGy17atdLHSg/XOw+RK91Nl
+	/k+VdiEAgEKn6VqOXI/vF+e9uDHNOVYeP2/q43qi+DfWIRR2uGuDGanspeSsijVnqirF0gkPNfS
+	I1j9QGSmAgM3CYO1p3iPGIq0jjuiJZqiXBILe4KwuxKudTsgEQMFyVbo1voE1RX4LzlyYCKxPfJ
+	VOCibB0tp0smexMPTGEc=
+X-Received: by 2002:a05:6000:2085:b0:4f1:5b83:6e34 with SMTP id ffacd0b85a97d-4f15b83710emr3540568f8f.4.1798241109014;
+        Fri, 25 Dec 2026 15:25:09 -0800 (PST)
+Received: from gm-5411 ([193.207.99.255])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm19192816f8f.11.2026.12.25.15.25.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 15:25:07 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jessica.zhang@oss.qualcomm.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	Stephen Boyd <swboyd@chromium.org>,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v4 0/5] drm/msm/dp: fix link training, stream state, and HPD IRQ deadlock
+Date: Sat, 26 Dec 2026 00:24:40 +0100
+Message-ID: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,21 +109,78 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 26, 2026 at 06:26 AM +0800, Sasha Levin wrote:
-> Could you send a v2 of the 6.12 series that takes the hci_qca commit
-> whole first, instead of folding its hunk into patch 2?
->
-> The 6.6 and 6.1 series wait for the 6.12 v2, since newer trees go first.
-> No need to resend them unless you change them.
+This series fixes five DisplayPort link-training, stream-state, and
+runtime-PM bugs hit during hotplug, monitor swap, and link maintenance
+testing.
 
-Sorry, my fault. I'll send v2 of the 6.12 series first.
+To make review easier, the 11-patch v3 series has been split in two as
+suggested by Jens Glathe: this first part covers the core link, stream,
+and HPD IRQ teardown fixes, while the remaining HPD state, PHY
+lifecycle, and external/IRQ HPD patches follow in a separate series.
 
-6.6 and 6.1 have the same problem: when reopening the port fails, KASAN
-reports a use-after-free there too. So please don't take those two series
-yet, I'll send a v2 of them after the 6.12 one.
+Changes in v4:
+- Rebase onto msm-next (b1aa8624ea18) as requested by Konrad Dybcio.
+- Collect Konrad's Reviewed-by on patches 1 and 2.
+- Split patches 6-11 into a companion series.
+- Patch 3: check drm_dp_dpcd_read_link_status() errors in
+  msm_dp_ctrl_channel_eq_ok(), drop the unused force_link_train
+  argument, unwind the link if msm_dp_ctrl_prepare_stream_on() fails,
+  and track active DPRX training-pattern state across MST streams and
+  early link teardown.
+- Patch 4: track SST stream state via ctrl->stream_state (OFF, IDLE, ON)
+  so link maintenance and test-training requests are ignored when MST is
+  active, the stream is off, or link_params are cleared on unplug, while
+  still allowing retry IRQ_HPD recovery from IDLE. Also reinit
+  video_comp on PSR exit and guard stream enable, post-enable, disable,
+  and PSR transitions under dp->plugged_lock.
+- Patch 5: replace the async pm_runtime_put() workaround with masking
+  HPD interrupts and calling synchronize_irq(dp->irq) in
+  msm_dp_bridge_hpd_disable() before pm_runtime_put_sync(), as
+  suggested by Konrad Dybcio.
+- Link to v3: https://lore.kernel.org/r/20261202234640.9379-1-gianfranco.mariotti94@gmail.com
 
-Thanks,
-Yun
+Changes in v3:
+- Patch 4: serialize stream enable/disable under dp->plugged_lock and
+  disable the stream pixel clock if wait4video_ready() fails.
+- Link to v2: https://lore.kernel.org/r/20261127101417.24303-1-gianfranco.mariotti94@gmail.com
+
+Changes in v2:
+- Add Jens Glathe's Tested-by on patches 1, 3, and 5 (kept on patch 1).
+- Patch 1: clarify commit message and update Fixes tag.
+- Patch 2: zero out the full link_info struct before parsing DPCD.
+- Patch 4: drop redundant source params configuration and guard idle /
+  training-pattern clear when stream clocks are off.
+- Link to v1: https://lore.kernel.org/r/20261121214105.32596-1-gianfranco.mariotti94@gmail.com
+
+Tested on:
+- QCS8275 (SECO F86 SMARC): 4-lane native DP with internal HPD.
+- QCS6490 (SECO E81 SMARC): 2-lane and 4-lane DP over QMP combo PHY
+  (internal HPD and GPIO HPD), and USB Type-C DP AltMode via
+  pmic_glink_altmode.
+
+Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+
+Gianfranco Mariotti (5):
+  drm/msm/dp: configure voltage swing and pre-emphasis for all active
+    lanes
+  drm/msm/dp: reset cached link_info before reading DPCD capabilities
+  drm/msm/dp: keep training pattern active until stream video is ready
+  drm/msm/dp: reinit video_comp and guard stream state on link
+    maintenance
+  drm/msm/dp: synchronize HPD IRQ before runtime PM put in hpd_disable
+
+ drivers/gpu/drm/msm/dp/dp_aux.c     |   2 +
+ drivers/gpu/drm/msm/dp/dp_ctrl.c    | 117 +++++++++++++++++++++++-----
+ drivers/gpu/drm/msm/dp/dp_ctrl.h    |   3 +-
+ drivers/gpu/drm/msm/dp/dp_display.c |  33 ++++++--
+ drivers/gpu/drm/msm/dp/dp_link.c    |  24 ++++--
+ drivers/gpu/drm/msm/dp/dp_link.h    |   1 +
+ drivers/gpu/drm/msm/dp/dp_panel.c   |   1 +
+ 7 files changed, 149 insertions(+), 32 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+-- 
+2.50.1
