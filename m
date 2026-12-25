@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798194506;
-	b=WuK2VRHJ2NWIM1hVip9StcnKudureMbpav+Mbk65591h8ijGxv7MY7Nht7VduWWIzq1U
-	 lGsYMpNxt/azMOG2QyuhjD7Meo+kXq6j0hVWGpfubN8tgmhNYaskIWs++zRCSVX2Vyy35
-	 qgsfX/xXfaC6huTedpjbJA3XY/dZz6lXWy7n5l1mvavkSrgOmPGHM3naACvtkK1hbQZNj
-	 DTHSKbRyIAfWnvD6+WrdpnSLuPdAP57z3ehkuCvX4CCZdVjFBaGZ5cjOTcBeR1y4KVN+Y
-	 yY0cqZlF2xbETJiCdFs4gbHBM7gDsQp0Nuhn6WrxN+giofLi/MYwdEIY/4qbCpoDsIA==
+	t=1798194507;
+	b=CZ60rZXyD7lrPBbEuPckAExAnlWXnn4Q429d3uoOBAi19Rzb65ajzJr65TVe4C8V/el9
+	 s19+RAs2/3bpzy2XkVyjbuc6x6iuTYb61z45p6honOMLfOP1kiMow8O9Bb11QlccYNTv1
+	 ErKj+RoMoB98z4YkogbUZcSJsPMyFArT42+k73NkRi9HQhKFDDCgxhy5Jtw13dJlZO/ji
+	 6y0e8kHta6G3cZ+Vqqy14kuLzGOz7+hI57yexOSbai8v01j7D1GZ4fMHywNR++l5mY+RE
+	 xVRgZSxUpHEHGc7eO6wLvIQvYWTjqTLWh+zEwAf4hGSvkjCqDyN8NhKQAL2uCtV0/Zw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798194506;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=vuqqxXQfp0Xk77GpgaWtzXdQY2dy+fNLJFZSrnLHrZA=;
-	b=A39Iw4sVeOknElzwEcB8Pp9Tp/N8nVxrETVaTUMdqVGlmGX92VGHybdi0lRGOzpIGeri
-	 xhNDci3sb4roVYgui1dSyLTSIIiPWnyW8jUQBCRcznwltyCkxl76LY6lKBbeMnjggwDrh
-	 CsnIRhyhmhzD12dE2usxgcno5r/UY6NtRAZ58bm5S7/T5UuVwAOWWOZ9SqezrMtFMJc3x
-	 lT8eJkJXm8OVCOvNP6swbRIuM37cBwrkoAQFQg3CtavwZ4uGbI8PI9xh+0Kx1ePP9heKA
-	 dGlZ4wO0sWDtrytxkN1Ny42xw4J7Q0TDydECgOlWfSzq1iqiWDUWR4SDADEVfxePv+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798194507;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vBWQsRPyI7pnw/7YSApwuiYNvKCPeSPw4so3RtVCZjo=;
+	b=es82oatO/GVLxyVC96IEF0iVqRLdkEtcaE2NFrPWaRZs+Jkhf2URAYyG9ON+/kxfgr5p
+	 bHPXwCOAw0Dbf9fCXvC0wSATWxadCxlbWwhNT1K4paK6NeN8/sFlqheUjXoGAeS/iXbUn
+	 3MmfyPhNwFbAt2q20QwlO2PHWTYgUNpEKf5nVbHDG4AeDMHwxf8lhRFeWlMpcqQj8WdVe
+	 VukiE+BtzbB0oVmdlsMLHKNA8DlT5ftQkOrwHpRHQiLzZQi31zZbb2SGe0QUtupGB7qlD
+	 kGdVvL6gZI9fFq3rTw3eJXcKtqfkqehhu3n2QKQCdnlhPlR2Vfd3krgLBInF9aKfc8w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InKo1NL7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nf/i61ye";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4F0A606A31F;
-	Fri, 25 Dec 2026 10:28:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B17606A336;
+	Fri, 25 Dec 2026 10:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InKo1NL7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nf/i61ye
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798194506;
-	b=hgts5ndD1y2Zsp4VGmgTZ9yt9KjE0xF4N6WEC+RLMP6l5LXUVkqwzJy/NOhJaH5i28Yw
-	 eXU59culGeuaDGmmpdj4btioxniybYG0wM9rSl7/1E6CpCjJHFfl8O+VCo8lHMALHvcIQ
-	 YiMiqWAfSUISCDEgHIEBojJbQRK5kkskYQxMvx1w1+YBY37OvsWcMnLDEg6vV7XVPEndx
-	 3NVLqh/UVXcW1tvFWl7qu1tvrMFvLWWWwMGrS6DwlBhGaDEaGBP5mDXZn6W9Ff3uQmflk
-	 rPQjJFQ/K/aGOTGJrTJHrU0hKtyiqDlFU6F0jSFfFe6UbVe//mWOmCKWSxUn7UnbuqQ==
+	t=1798194507;
+	b=2h0VCG4rnMeaMxDwy3Ip4C7hWQ9lc0FZlUoB1WHNIY+2jb25U0gcLDXu2y8UHWxYDCAB
+	 AXd2QhillK5UbJlG84tomqaH7ogmQ1okNxUTmnn1J3LOE2RSl4wWFxtCHkeMMxfYTYe1b
+	 QmFcP59IKM/iVdrK7L0UZyUEZlZFp5rGERbHUPZv1NLDKhHFuTsAmBrhB8YwTBlXYXyTW
+	 8dS+WGIaG2nsQXeBiGePQThes3LRPSK8rpeVdCX9AvWie8eO0Fs1ohcu5JTNvF1xBVX3q
+	 Cx/j5mkchxTfHgusC4HpA2UMERcLdAY/BnSukq5WuRpJ6Q6Dqri25TzQ6ltWwV+IURQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798194506;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=vuqqxXQfp0Xk77GpgaWtzXdQY2dy+fNLJFZSrnLHrZA=;
-	b=dG9yVh7r/kdUHegLaiCr6/liVF20KjMM/HQwAw6DeIsXbSeBC6/XnT3q66s/okwPkDOp
-	 vNAD0jLvxY45uSsZ8cumBw9tM6NjuFNQKmbXld2NZ8cdBZnFGo4Wj4ovMzyAMRBR2xpSk
-	 uWYPdRLUdpl5ruvRbVtd0s5Oi6aeBCxLth8Q2oAmwUq58396EdiS8FwHGjG6ZAaEvg6Zl
-	 0qRlqiKbXFP/pynABslh8lfFav53Bqble+dy52CFucLc+m++f8F56IigUv+GmQGZ/lSBL
-	 oK7qf/HQnZyDLHGXkoz8VEbpd9AQbwskRgEgFkOrgssHiSx0gSar2GeXBUfBFM1IdVw==
+	c=relaxed/relaxed; t=1798194507;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vBWQsRPyI7pnw/7YSApwuiYNvKCPeSPw4so3RtVCZjo=;
+	b=r4UZnC3Kn6ARGSXDZkdvIylq7defxJ56MczuA7w4IfCdvMXxTS14gZ3IjllEXhrcvcY1
+	 dqCj1aensg8JmDYxVTBzSqtXe2gVEKljGgKgjuvzZtxBo/KJ2mJqAo+cxxhb09zqhXptZ
+	 X7TEmKVr8+sTtfaGbtXkMpX7xNMI5WxXYdXZwgRQJnCjSCF/ZSpz/N2o+gWoI45yDqHan
+	 6NjowS2qP/tWS61RcdBf8O7VUh9DOAcoPLsJcAKP/5VD5ODHQXq8WP3tZ6o913Wlks/pD
+	 ETdRT8YUvQ0ATwHE41oFksQgfgWDFF7oUHvGi/2LxgrBlbhjpHPNLkcWEgEmhzuGytA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1138A1F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6AFA11F000E7;
 	Fri, 25 Dec 2026 10:28:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798194506;
-	bh=vuqqxXQfp0Xk77GpgaWtzXdQY2dy+fNLJFZSrnLHrZA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=InKo1NL7wSARgzar+VCRE0XhHGxtTUURBiYsDA1oZWAmqN2qCjn1MsaJRQNO186eK
-	 so12Wxed+1Xs7VmNeUcVJApH3eWuJE+VAKuEJlZpJJ+n2b6cMVBGbvcZNnjFAymIWp
-	 AqH2Zngo2nnng1OdjmS3zQmBmiyAxC/+5FNjVMWSejd2QCZaYDCApCZ1shq/Z7Yh1H
-	 Bf9Kx0gi3EHlNdwBNVcsEFH3KqGHdAagNI4OKbY1+aqokQXeUvHCr57B3FOmHbpAp7
-	 0tukJ+baZuPM1qQv22rG5xZ3PpASweBog2NSJAV0Nu8QvWn28ZQVRe2uGVV7LFxCF4
-	 jx6Xi0TcF8GlA==
+	s=k20260515; t=1798194507;
+	bh=vBWQsRPyI7pnw/7YSApwuiYNvKCPeSPw4so3RtVCZjo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nf/i61ye1nA6xQfCkJ5bsH0KbIh9OuJpq61wJ+ZlhNR3bqiLmSaec0prTjZNhk1+9
+	 rVMcE/Ep5UDJJQ2tb3fXWElTYXTKlar8jfEJ8KIA9tuxnJbbmr/Y8Qf55zdYnX0doC
+	 ePGIbspTOIrCitdIdkbkHmor3dvYvh5FMnF2CfiV68aKGwM7F1DuqxFETNl5QpY1G/
+	 ICcRVwskchBr2o4HUNid53UohBa8yrF5ZGQY3HofXeRU0DxoIqeyci042hhmRwciey
+	 YB172XlZIg0Au8sC9bdVonng3Jrm3OWre8sWH7nQjEy9+TjmmHCJJwRiJKB3OzcyhA
+	 /VCTlZz6pPh0g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 628A457912;
+	by lkml.kernel.org (Postfix) with ESMTP id E60C357916;
 	Fri, 25 Dec 2026 10:28:25 +0000 (UTC)
 From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Subject: [PATCH 0/3] arm64: dts: qcom: sm8550-samsung-gts9wifi: Fix
- microphones
-Date: Fri, 25 Dec 2026 11:28:15 +0100
-Message-Id: <20261225-gts9wifi-microphones-v1-0-eb9857ca21d5@dxdmail.cc>
+Date: Fri, 25 Dec 2026 11:28:17 +0100
+Subject: [PATCH 2/3] arm64: dts: qcom: sm8550-samsung-gts9wifi: Switch DMIC
+ supply on demand
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqAIBBA0avErBPSUqqrRIuw0WaRhhMVSHdPW
- r7F/xkYEyHDWGVIeBFTDAWyrsBuS/AoaC0G1SgjldLCnzzc5EjsZFM8thiQhbG6dX0nuxUNlPR
- I6Oj5t9P8vh9eNTPmZgAAAA==
-X-Change-ID: 20261225-gts9wifi-microphones-6c53f8414de6
+Message-Id: <20261225-gts9wifi-microphones-v1-2-eb9857ca21d5@dxdmail.cc>
+References: <20261225-gts9wifi-microphones-v1-0-eb9857ca21d5@dxdmail.cc>
+In-Reply-To: <20261225-gts9wifi-microphones-v1-0-eb9857ca21d5@dxdmail.cc>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -98,43 +95,61 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Nizat Mikayilli <nacht@dxdmail.cc>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798194504; l=1013;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798194504; l=1568;
  i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=cK5gxoKXFvgMps0RI/cTj8FV08zKEH1HMejEZuCsZnE=;
- b=UMBGVo82tHC2IRglG6nTsC/Ip7qZe4mJFt9Er0q4ApZX6Pssiacl4NgxP/5D6svvDyTH/83JN
- XJP2YjAdmklA8BYe7dc3IzM6zFcmpd4MuxzX68QNQwuMsKCvPkUTSuw
+ bh=HuzHu51/S5iKNgjBLk6VSU2YcnW8G6Rm69c1e5+b3po=;
+ b=UP6+iM7PBvv93nPQ1MfFs3encpTRrO/anVn7XW09yuGIEq6bSIv7TaHsDEgJFRJnQpJSN2tCu
+ vw181pgdK0rCTUZbq5EtlG4emqvr9PH0pkrnH83prEENa9SvkKMyXJQ
 X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
  pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
 X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
  auth_id=1111
 X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
 Reply-To: nacht@dxdmail.cc
+Content-Transfer-Encoding: 7bit
 
-Fix the microphone setup of the Samsung Galaxy Tab S9 Wi-Fi, and build
-the driver of its speaker amplifiers.
+From: Nizat Mikayilli <nacht@dxdmail.cc>
 
-Tested on the tablet, playback and recording work.
+L10B supplies only the microphones, but it is always on, because the
+audio routes to it are missing. Add them, so that it is only on while
+recording, and drop regulator-always-on.
 
-The display series changes the lines next to patch 1, so git am needs -3
-if that goes in first:
-https://lore.kernel.org/r/20261224-gts9wifi-enable-display-v1-0-59c9ce2acecd@dxdmail.cc
-
+Fixes: 095234e83745 ("arm64: dts: qcom: sm8550: Add support for Samsung Galaxy Tab S9 Wi-Fi")
 Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
 ---
-Nizat Mikayilli (3):
-      arm64: dts: qcom: sm8550-samsung-gts9wifi: Fix DMIC clock and pins
-      arm64: dts: qcom: sm8550-samsung-gts9wifi: Switch DMIC supply on demand
-      arm64: defconfig: Enable CS35L45 amplifier driver
+ arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
- .../boot/dts/qcom/sm8550-samsung-gts9wifi.dts      | 40 ++++++++++------------
- arch/arm64/configs/defconfig                       |  1 +
- 2 files changed, 19 insertions(+), 22 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261225-gts9wifi-microphones-6c53f8414de6
+diff --git a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
+index 81914e916080..d197f28d28b9 100644
+--- a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
++++ b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
+@@ -131,6 +131,9 @@ llcc_lpi_mem: llcc-lpi@ff800000 {
+ 	sound {
+ 		compatible = "qcom,sm8550-sndcard", "qcom,sm8450-sndcard";
+ 		model = "Samsung-Galaxy-Tab-S9";
++		audio-routing = "VA DMIC1", "vdd-micb",
++				"VA DMIC3", "vdd-micb",
++				"VA DMIC5", "vdd-micb";
+ 
+ 		pinctrl-0 = <&tdm0_clk_active>, <&tdm0_ws_active>,
+ 			    <&tdm0_din_active>, <&tdm0_dout_active>;
+@@ -336,13 +339,11 @@ vreg_l9b_2p9: ldo9 {
+ 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+ 		};
+ 
+-		/* DMIC bias, not switched by the VA macro driver. */
+ 		vreg_l10b_1p8: ldo10 {
+ 			regulator-name = "vreg_l10b_1p8";
+ 			regulator-min-microvolt = <1800000>;
+ 			regulator-max-microvolt = <1800000>;
+ 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+-			regulator-always-on;
+ 		};
+ 
+ 		vreg_l15b_1p8: ldo15 {
 
-Best regards,
 -- 
-Nizat Mikayilli <nacht@dxdmail.cc>
+2.56.1
 
 
