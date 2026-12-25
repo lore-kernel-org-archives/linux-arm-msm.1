@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798241126;
-	b=IvBhlwoTQV1fDni1o6Tj3RM4yRzTqjFgG6T849oRirctseeHFdcj8R4OJNm/s16zaFjs
-	 V576mpfBQtG5sgUgOOt/aS2GVlCrkukS3Mal8zqiuygl0WcIzXllAwkbwyUQJYI/5ueaZ
-	 l6Bey2Ptas5obAnwWe5xZUREAbW66YxdwbDWgBtvsBo5SuHAFVN+C+Hi1jF3utd2cVA+T
-	 JzCqwUub82YUD3j6qxe/gN1L1PXExrUnbJeShfxIbt0GHwbzLLBZLqF2RVQ9R5XZuKhWB
-	 Gi+LIfy8wYdUFWf2GwKmm1vf2LsRr1+iv0CxjWTgZjKSBkj/l9wQezSsexStLlwhuPA==
+	t=1798241385;
+	b=TKgHdXQxdvTIJ3zCZLlZ5GUGn4wcv5n3PHRd/2wDHfTWCft7RLeR5jleqaPVO3W0QUHF
+	 NBLdO505RQ/j5Egz/TezYcNtsQWT5Fu3JZXL8xDlNAeeCBZ1L9SO1bXIijNuIMrX6qMpy
+	 BOXWkh9T/eAe6Gd88hxn5mSY2fP57mDYLXN1EYAqws+R5f4nlwgDoR1SNLO++AqNPygsP
+	 8LZCb1s3592nle/QcefupIyncPbO+pVZR3SuNXhRAUglMQPF1j3Y/F6e4tbctUjgpifGJ
+	 ELHLYKh2sHTBe8DOISd05QrWIjcNIaX9Kz5Gn5d2GaCd/CKx739rLCqGIPkSX9Bs3NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798241126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798241385;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=b92KVHXVcNAHplMKAYBhZEeZ9XyaDiN0jqrwSlEeXr0=;
-	b=Sx6l6wb/LiqHpt8XgQ9BU78I3ypua71PNQExxY4+eC9bOO2PlgdrCh/Tyuqbm1hRVBxi
-	 nT4cRQ8h5CEXF9RR1Crjer5x7EPZtKAYcDlZbTD1zLJkoTgAH2Yng2eqq7VBEx0TCdr7T
-	 yiD7NErZnbPiGrPVIcCE19sGmtg/O+kPeJXfeAedSWqjMqgCHQEI0BtRTJddt29W4uGMU
-	 257+w6J0WjGrCZs0LMcHS0mcBm/A+U8hn6oBLaQqB4SFvMQrjX+v74FpHy0koKm2dPOHj
-	 7HyEGuXrmbkHwBW3g1oS+0fYkma/xfFYJuUnUeeCKU3xcFk5D7yhQYde738hS67khLg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AirZzyB4m7I7tkD3ShNDBHJhmMDWYQdKEaVN0Ww2KoQ=;
+	b=dBAc7ccrbp676AB4SDnl+TLfbZmSV2STB6aBkdEs6L7mMOAMbf+sRiwVx7L9pBX1QSab
+	 IH1uuKgP38QEeLZ7jslpwtrXoX6T3Musij8OXVLOY9cFnVEoM7uHOOI4wBvxTZlhWTqdP
+	 LQ2WD5fewRuFPw0Jnv2k6HWtinCLOVV6otor13VP3s5aPbyMjlNNRqMW64FlCgZ6wWZ3T
+	 gyhzhRKwYoHT77HNsPZ24m3kK0D7VGa0MraKKnxMquuyLPV/RhljtPFaU2imSLLaf87Kh
+	 M7fg1nQgWn/L/kfLEObkBSfWWNg2yeBTu6IvBcArmNXE+mBrXs0KsANkQq0KdV9X9Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nadDUDH9;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x89aDBo4;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A308B606A337
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 23:25:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A308B606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046B5606A31F
+	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 23:29:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 046B5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nadDUDH9
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso2029375f8f.3
-        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 15:25:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x89aDBo4
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so29674385e9.1
+        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 15:29:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798241124; x=1798845924; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b92KVHXVcNAHplMKAYBhZEeZ9XyaDiN0jqrwSlEeXr0=;
-        b=nadDUDH9WCKH4ZiyIJ3tn125VAEfqLPBnRig8Bz+RFS1j6RG8OwzyUxiQbsryoEvJ8
-         LnUElB4eZRikiTVoWz4o4XLG7Izvx7M5YSVIz67TPgc9zJ0bP9fbr7sXUh/ARSrEJP8n
-         xUj39Vk9XSQKUcdZCric0S/X482APmtSUn+9KdMyKym5+eJeCSXP3cdSCsyBvamR5mQB
-         Z5wnmYWW/CHLXdQk5jXyOA63chpzG/EBtpXmjZFL/mRkzlQBeI9bjbNCdkpgE8aUuniO
-         0MQx4MVULj0Vfrvkr06veguJcOqitBXJA1QKxaD/C/JLE0XQiA/7N/6v+kXc6pidY/zd
-         x3Gg==
+        d=gmail.com; s=20260707; t=1798241383; x=1798846183; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AirZzyB4m7I7tkD3ShNDBHJhmMDWYQdKEaVN0Ww2KoQ=;
+        b=x89aDBo4y8jotgwqC0e6jTEQW2XEZqnQjEupZebvqOeWv4iWhtLm/+5hc9a5J+Sf2O
+         BgDEm4kSBCZAOyWMSqXL36n3HRe8qhNdhNLhrafuMnVRhbkpnFKFdRu37bOIFFhVXdJ7
+         OoUrLs01uDtCIEdUElNxjgFK/GtI6LQ1x1S+PCmu5JRbkZ2+nVIvWpOT4D8dNDpkclvO
+         ZupH3hW4uUPGqFddBHrW8foB4a/sVFsrVXNiqzYaYmsS//Sr/jmmDSqz6QJ6crFUzTPO
+         04Ms3l/WcClWfsh/WzZNbI5Qt4Ag1KvvqCymSFylBMTIBYad7lqotLwO2dQppUusR04I
+         JOEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798241124; x=1798845924;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b92KVHXVcNAHplMKAYBhZEeZ9XyaDiN0jqrwSlEeXr0=;
-        b=lTTycw6JDuUL4WQn1PBiv5N+YPEMKk6AebAT3n5T+BU2S2Hj6tUZcIZklWE079CoMW
-         Ql5Xdt6JN+CMDXpRxrrS3iNvpUqPo7DQcnUkB46t+dfusSvLaiuXsKYwLbvZA3qpayr+
-         ict/SsFRNGHgCgyG1BGENfSnHqAaHM55yKz6MOvi8DU5zhFuJQlemF6q+dynB/7/0ESE
-         JnqSIxtciF41FbEiNXHX9BeKgLkZrNXuW5elE+4Ljo00c7wZFGbx2p7UrHnG+ImcWmfS
-         gsVtuQTB6F/kJMoILkUdz4UcWvh00N4n15j94kZNsKDZt6ZPoSxDeBakuRWFH8V0HhZB
-         h1Yw==
-X-Forwarded-Encrypted: i=1; AL+hErGDtxRqTrvBHiDq9VSd5IwN1SlJ+hf4rkjbs4mz3cB8JqeuplOcg+7rktdPzPhk24GcBmjPzpN97cS+XBFz@vger.kernel.org
-X-Gm-Message-State: AB4q+uF67EVgBNsPaz1aHSoVwCeMf8iWwl5Zd8ORJbS0XRC1KA42DYD5
-	bMdHR99LczjLTg6kkVBjvvYwhHXbJimAopms5l3FNtAIDKaLojgJrS0=
-X-Gm-Gg: AZFdTZcevGM370mVz4v76Z1pDLPGOM6YBJTOyz6+yrQTfPEGKXAR0wVVEI2EO3yeRi9
-	xzFpv+qa7rQaCjljPEf1+8cU+XE7bPjJEhwmX3/a64CAUP0PCImsC26Ks6SInXO4ux5do4Ur75j
-	FFUMYBwjGl/siviEHqN5u8ngby02LboBD+ogUj9vCm0IFwyhVINJFklBysPoFIQVEe/xCKmh3FP
-	8kmQqvpRn40chwtcva+U1D2tkSpPLgDEoEoObx/pvCNKFlnLRKJJoK2We1pl4VbpiDzvZnuY0Bl
-	6ZlH5bAyMApN6UrDwUG7CbcykpYi5vVf6GKvLY9HdaZww5oL0seXIl9hxAoRFnm0b1DtXMQGIJN
-	XaDNzJxofBJz4fwhoPmcwhdZWmDfG8rvn5y3vmUz3vjGk7X516SSZAf9IsFz7ainLzUfocrIkHq
-	uRR8uXRRwyBAc76up4nD8a02TcvB7r2ZsKOcujnjik7Po4dRZzjoQqrqb3umzcMRPE3ViN4ebKj
-	5lGoZ5X6YYmaPWhGoswO8/LcvGPs5VTWviAaBuET+JIJ/5u77smL6AnUVIfodUNbSa2JyxyHHeE
-	/GcCE5KUfLc2m/VjF1038nKb8AqEXW+kqxOuP9nenyUY++c0uCvgJnobg4H7DdwAlb70PH++MQR
-	LiCVtQmHAOu/XzRTiAQ==
-X-Received: by 2002:a5d:5f46:0:b0:4ef:9d48:116b with SMTP id ffacd0b85a97d-4f00dbfa426mr22209005f8f.51.1798241123946;
-        Fri, 25 Dec 2026 15:25:23 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798241383; x=1798846183;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AirZzyB4m7I7tkD3ShNDBHJhmMDWYQdKEaVN0Ww2KoQ=;
+        b=QrpaGAxD9JI7Ty6LB0r/ZYkDtjqGFQDiuKlptE9yI0TJzW+y9B73nsmknpzA0Y7zzJ
+         AaxHS/m1mNFyxOjVEJbihY27qAQ7e88mVIXPcUaUTgHLHBCn1taswOc2+mRKI5iUm7NA
+         Y2j/NlLyBbadInw4UeEDmh6nS1OfOUb4rzj4W8Q1TU0h/nH21R0XK3vVwu1MuL3bneMJ
+         6EYRoWlqEOGnnn5IedvObggzo5cFJOb6Dp4/VfXVQeAGTeMkhc+6Xx/C/8lmypTfnk6F
+         aPf2WCV1mVr2/3P7vf5MD3l98+iO4iWwKoiT0DdBYPMVSNH4UkQ+l0lmADQoFW8csmlM
+         LjZw==
+X-Forwarded-Encrypted: i=1; AL+hErEh9b+nOPQAEtU/n3QNh2eeg/84z0QT/n5AwB0CPJ2RNUV5Jt0K70D1Rq7bPlnBWdOk5gQSAosVZqjTwPsI@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAa1IlmPrHTxWrw9B3W4asKY0bLXXCXGt0J/D/JhcY5pnLE3Eq
+	t1EsVe/EgwhTuiBePr8jmZOpTHkhBd+DC8MtNXGf6e9TRYK33Ht9s4o=
+X-Gm-Gg: AZFdTZckp9nBHjmRN5fwBV3YmpnicX4ZB5gLwOZ5gZrU1IwsjvMilM+rsiMwMcMQ7ta
+	nNuQEKhIQA14efznPblgoglR0ZmQfPMjjbBlE/BwnVw4RcQwnNigU2afhSTz6nqxcF1/N8//aBI
+	wV3NO6IsotX1+MIutA64Ax65mPv/UUk4gropfdh59HIAt/d+qhVAE0Ohenir0CiLQBe5slGry2F
+	a7BK+B+NC4WagKZVLP5Saf6IF6hcx5G7cGg94yJUW4dsJcKf6hxZ835F9bjIXxmfIRUOEKboeXO
+	L7nxKN58fLhX2BFPdPSqdaRKCxmVj7tO3UTUpiwQF8BDAI9+AIl8RB7KmNUK4VcYr9TgyT0uM1l
+	Yy03JPNDpDNMVjzH2jLQImEbMYXPMeseF0pNoozfctMlR1l60lXyR1qynH+8bs8ijC1papoWY13
+	iHEE/SEz2yNLld3NjRvOJY8gh4FtKEoATSCdHuxMd+NtytISCvfjKtIexaO0kHdcvPV0xW7LEqi
+	4krP8TK1NpMicwFhP/DXtgM/C1/YfZOd/Ec8uhQydzZjiien2lblt30hLFyE1/Y01MSX1W5+oxn
+	SZqMjJEgkg4MpwNLKC6C6KZXwzJEmxmVfmLGxBX9g+Rye0B935TGvAxzE4WJty5VLRY4i1toK6U
+	On6MXI8CzPqdOlmUpwQ==
+X-Received: by 2002:a05:600c:4e0c:b0:4bd:d38b:41fb with SMTP id 5b1f17b1804b1-4bdd38b448cmr212117005e9.30.1798241383279;
+        Fri, 25 Dec 2026 15:29:43 -0800 (PST)
 Received: from gm-5411 ([193.207.99.255])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm19192816f8f.11.2026.12.25.15.25.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm517064325e9.14.2026.12.25.15.29.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:25:23 -0800 (PST)
+        Fri, 25 Dec 2026 15:29:42 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
 	Dmitry Baryshkov <lumag@kernel.org>,
@@ -92,17 +91,16 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
 	Stephen Boyd <swboyd@chromium.org>,
 	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v4 5/5] drm/msm/dp: synchronize HPD IRQ before runtime PM put in hpd_disable
-Date: Sat, 26 Dec 2026 00:24:45 +0100
-Message-ID: <20261225232445.23102-6-gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v4 0/6] drm/msm/dp: fix HPD state tracking, PHY lifecycle, and external/IRQ HPD
+Date: Sat, 26 Dec 2026 00:29:30 +0100
+Message-ID: <20261225232936.23323-1-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
-References: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,57 +112,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-msm_dp_bridge_hpd_disable() drops its runtime PM reference via
-pm_runtime_put_sync() while msm_dp_display_irq_thread() may still be
-running. This can deadlock in two ways:
+This is the second half of the DisplayPort hotplug and external-HPD fix
+series (split from the 11-patch v3 submission as suggested by Jens
+Glathe), based on "[PATCH v4 0/5] drm/msm/dp: fix link training, stream
+state, and HPD IRQ deadlock".
 
-1. If the IRQ thread is inside msm_dp_bridge_hpd_notify() when
-   msm_dp_bridge_hpd_disable() drops its reference, the IRQ thread's own
-   pm_runtime_put_sync() becomes the last reference and runs
-   msm_dp_pm_runtime_suspend() on the IRQ thread itself, hanging in
-   disable_irq(dp->irq).
-2. If msm_dp_bridge_hpd_disable() triggers msm_dp_pm_runtime_suspend()
-   first, disable_irq(dp->irq) waits for the IRQ thread while the IRQ
-   thread blocks in pm_runtime_resume_and_get().
+It covers DP_SINK_COUNT tracking on non-branch monitors, HPD / AUX /
+runtime-PM balance across plug/unplug/detect and branch dongles, keeping
+the DP PHY initialized across link unprepare while a sink stays plugged
+in, on-demand EDID re-reads after DRM_FORCE_OFF, guarding internal HPD
+register checks on external-HPD platforms, and dispatching native
+IRQ_HPD short pulses directly.
 
-Mask HPD interrupts (reading back REG_DP_DP_HPD_INT_MASK to flush the
-posted write) and call synchronize_irq(dp->irq) in
-msm_dp_bridge_hpd_disable() before disabling the HPD block and calling
-pm_runtime_put_sync().
+Changes in v4:
+- Split out from v3 patches 6-11 and rebase onto msm-next (b1aa8624ea18)
+  on top of part 1.
+- Drop hunks already addressed in msm-next by commits c354a5ff0cef,
+  316f1496d730, and 1356a1657bf6.
+- Patch 2 (was 7): clear trained link_params on downstream sink
+  teardown, re-check dp->plugged and sink_count before stream enable,
+  hold dp->plugged_lock across the branch dongle disconnect check in
+  msm_dp_bridge_hpd_notify(), and use async pm_runtime_put() on error
+  paths holding dp->plugged_lock.
+- Patch 3 (was 8): use upstream msm_dp_display->link_ready instead of
+  adding dp->prepared, keep the eDP PHY initialized across unprepare,
+  pulse phy_exit()/init() in msm_dp_ctrl_deinitialize_mainlink(), and
+  unwind phy_power_on() if enabling mainlink clocks fails.
+- Patch 5 (was 10): read internal HPD enablement and live status under
+  aux->mutex via msm_dp_aux_get_hpd_status(), and also gate the
+  internal-HPD fast path in msm_dp_display_is_dongle_plugged().
+- Patch 6 (was 11): remove the dead ISR_IRQ_HPD_PULSE_COUNT branch from
+  msm_dp_bridge_hpd_notify(), clean up downstream sink state on
+  process_hpd_high() errors, and update connector->status and
+  epoch_counter before sending hotplug events on DS_PORT_STATUS_CHANGED
+  and DP_TEST_LINK_VIDEO_PATTERN.
+- Link to v3: https://lore.kernel.org/r/20261202234640.9379-1-gianfranco.mariotti94@gmail.com
 
-Fixes: 5043357e75ba ("drm/msm/dp: rework HPD handling")
-Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Changes in v3:
+- Patch 1 (was 6): reset sink_count if process_hpd_high() fails.
+- Patch 2 (was 7): re-run process_hpd_high() when plugged with
+  sink_count == 0, check live sink_count on dongle unplug, and require
+  dp->plugged in msm_dp_display_enable().
+- Patch 3 (was 8): coordinate unprepare and unplug under
+  dp->plugged_lock so phy_exit() is not called while powered on.
+- Patch 5 (was 10): new patch guarding internal HPD status checks when
+  external HPD is used.
+- Link to v2: https://lore.kernel.org/r/20261127101417.24303-1-gianfranco.mariotti94@gmail.com
+
+Changes in v2:
+- Split v1 patch 7 into four focused patches (patches 1-4 here) and move
+  the native IRQ_HPD patch to the end of the series.
+- Link to v1: https://lore.kernel.org/r/20261121214105.32596-1-gianfranco.mariotti94@gmail.com
+
+Tested on:
+- QCS8275 (SECO F86 SMARC): 4-lane native DP with internal HPD.
+- QCS6490 (SECO E81 SMARC): 2-lane and 4-lane DP over QMP combo PHY
+  (internal HPD and GPIO HPD), and USB Type-C DP AltMode via
+  pmic_glink_altmode.
+
+Depends-on: <20261225232445.23102-1-gianfranco.mariotti94@gmail.com>
 Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
----
- drivers/gpu/drm/msm/dp/dp_aux.c     | 2 ++
- drivers/gpu/drm/msm/dp/dp_display.c | 1 +
- 2 files changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_aux.c b/drivers/gpu/drm/msm/dp/dp_aux.c
-index 2c0bc719a221..0fde8bbef381 100644
---- a/drivers/gpu/drm/msm/dp/dp_aux.c
-+++ b/drivers/gpu/drm/msm/dp/dp_aux.c
-@@ -650,6 +650,8 @@ void msm_dp_aux_hpd_intr_disable(struct drm_dp_aux *msm_dp_aux)
- 	reg &= ~DP_DP_HPD_INT_MASK;
- 	msm_dp_write_aux(aux, REG_DP_DP_HPD_INT_MASK,
- 		     reg & DP_DP_HPD_INT_MASK);
-+	/* Flush posted write before callers synchronize_irq() */
-+	msm_dp_read_aux(aux, REG_DP_DP_HPD_INT_MASK);
- }
- 
- u32 msm_dp_aux_get_hpd_intr_status(struct drm_dp_aux *msm_dp_aux)
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 84f65656adee..f0b8170bf17b 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -1751,6 +1751,7 @@ void msm_dp_bridge_hpd_disable(struct drm_bridge *bridge)
- 	struct msm_dp_display_private *dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
- 
- 	msm_dp_aux_hpd_intr_disable(dp->aux);
-+	synchronize_irq(dp->irq);
- 	msm_dp_aux_hpd_disable(dp->aux);
- 
- 	pm_runtime_put_sync(&msm_dp_display->pdev->dev);
+Gianfranco Mariotti (6):
+  drm/msm/dp: track DP_SINK_COUNT capability and sync prev_sink_count
+  drm/msm/dp: fix HPD plugged, AUX gate, and runtime PM tracking
+  drm/msm/dp: keep PHY initialized while plugged across link unprepare
+  drm/msm/dp: re-read EDID on demand in get_modes when blob is missing
+  drm/msm/dp: guard internal HPD state checks when external HPD is used
+  drm/msm/dp: dispatch native IRQ_HPD directly to
+    msm_dp_irq_hpd_handle()
+
+ drivers/gpu/drm/msm/dp/dp_aux.c     |  25 ++-
+ drivers/gpu/drm/msm/dp/dp_aux.h     |   1 +
+ drivers/gpu/drm/msm/dp/dp_ctrl.c    |  69 +++---
+ drivers/gpu/drm/msm/dp/dp_ctrl.h    |   1 -
+ drivers/gpu/drm/msm/dp/dp_display.c | 333 +++++++++++++++++++---------
+ drivers/gpu/drm/msm/dp/dp_link.c    |  26 ++-
+ drivers/gpu/drm/msm/dp/dp_link.h    |   2 +
+ drivers/gpu/drm/msm/dp/dp_panel.c   |  19 +-
+ 8 files changed, 329 insertions(+), 147 deletions(-)
+
+
+base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+prerequisite-patch-id: ff8f1facf50d942a4c877ea37f7eb3b3f42bb3ac
+prerequisite-patch-id: 963107f3af14be379c7b8f369a94162d3a6fb419
+prerequisite-patch-id: 3e763e31e8a6df9144c8833fa96b816f944ae49b
+prerequisite-patch-id: a851ce24ce32eb023556c6d4783e1e469c515952
+prerequisite-patch-id: b449a4d39b68aa5b75c2b711f843660155dc1824
 -- 
 2.50.1
-
