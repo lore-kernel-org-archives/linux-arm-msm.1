@@ -1,45 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798187958;
-	b=QZMMilOjcKak7KuG8m3vNHcqejyDR2tkA1Zo+O0IEOsCczr6HljbJxohDjQWYONlI4cw
-	 pPGarbfj0sbEbpsyloTDL7OTBsTELfxsffkLoYWb50+W7WNr1Q1o2X64LDa/+qC30s8fC
-	 qqfmIOND+5LDAoyShR0j24YHFdRN92RfSN/vPngHP9qtfciVe1uSuCwDZQZ+pxHY9AMCN
-	 vG2fX7DuKxA2W22qm1BA82VyzDJxmurMFfaKaWJJx/f7RSTcbcCA1e7REGJmU96GnpFEg
-	 dQk7l1yi234/OSAIL/QLGWv9lMIl20jgBDANxLNVFb/iBTLOnUeWxNm+ZENjTjKNsWw==
+	t=1798190378;
+	b=uS+XffWpF0eXI60jz8pjOukF9sFT1vTBXuUsBCBR/qjRnnqjxE0efUMah2rojyOp17cW
+	 sowaG0gk8DLFYDtQSATQ58uvLKyj921X4TOPyyr/O1zGU1Gey01bjdS2NwHTq34DQ4/4D
+	 Jwd43airP7QjwhC2J8XYp8g2odSU9dvqc5m7WjkBdgF3jsc6glbv/hN44QwWgoHgbcPuN
+	 QTtXS494ensA2enRjFSgWTFrvtAQeG+Ag8xY/NA3UI3mJ6r5hv1J9aW5RQmxRDozQYgt+
+	 guD0stp2QGoDs3SHsOn0i668iuxhzv96AQwizZQ8OtQKHDp4dTJmgH+fSW45eEFnGXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798187958;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=D+8fSS5Ux+lsu9qtfhvMJjbeukUOWjOrVdEOSdMM/Lw=;
-	b=PxE1epHP15p6VfZlLytMPwhe0Pj2xwNy7aOR+6wU8/H3LihTqoxqF1GgDj1In2dZFF3r
-	 EEZn77IkHg7zXvYVKdGqEoZ/9iRHqKfR67Ymu6As4BMwj52TptoNVVLz+nfpLpGRGz21z
-	 EfjK/fid8gD6NrcZa9a0rkEvtJ96Gq3FNUSQp8+UXG90caH0sVG+U9fb2CcG59knF0oLk
-	 ztpXIGhY716njQrYBIJujHCjlWdSRP7AFhB/VTPd1mAcanx59bojDAejydRy4+2pZKSw7
-	 pNxibC5yhpLc7Y/rDKpoTTrF5Vq2I294xGG27tYnkIjAYTCGy7m6d+zW9kbe/0tH3iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798190378;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
+	bh=3hnCgWl/gh2H0olQ9HNIwQt+F53MTjcmhKZ2EbeQcOM=;
+	b=pWGYoOhXZv+RvXgEIbUcteldU43IYaXndvg/CntTMwdIy8fLlatDLdiu6bZD/Qg9x0Jr
+	 F4KlWxW3bwKB94wz0136NGWsHlzMZl27lNKzRtSwCvaqcxWz2oXFGBmiQI+5GYwBIQj6Z
+	 uSuWJLxKH/8COBW4dpwfeZSrgoKxTU91hv+JPk+CBPY/jET5KcDz39BEIt6x00FRAb0TB
+	 Yl8EoR06jbSfn3DKAsUi6SZiUGyKAOpqlDrIGqvxabTbK1ywmbmbSz1LTs1kwMWUTjM8C
+	 mKS4W87ca3HRDtipchcZto4MYsoPAnx916+eQvBsQ5ggdGFsYEOpJVoEn8NA6XV7Frg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ienoy+jr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg;
+	arc=none smtp.remote-ip=46.38.247.119
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E67606A31A;
-	Fri, 25 Dec 2026 08:39:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B681606A68B;
+	Fri, 25 Dec 2026 09:19:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B681606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ienoy+jr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD5DB1F000D9;
-	Fri, 25 Dec 2026 08:39:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798187957;
-	bh=D+8fSS5Ux+lsu9qtfhvMJjbeukUOWjOrVdEOSdMM/Lw=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Ienoy+jrq5Vftq/EoFKio7mh85RSDAFflFyONV488uULDi+D+wDLj1vSpkzb50eaG
-	 u7H+Pzf5BEPwYbLLr5brbQAu92KFd94xwUDZk5NxDLmb9t5Hn5/O1ut4iu34tj4odU
-	 Xz4okUQHw3ukCEq7gVfD7jTX20nMDVdritevTxZGioeZq8/CMZ7rXZ8tMU1+iNfA82
-	 F5Cij4QVa+C1o2HkR6kZ/91x1wFr2tVBAycjQztlopTTUHToL7nTEnRCUyOWtD4x5S
-	 ws0dfyhz53atfNmJYMZZMo82u1/N2uWkaEh1bL7UhyrvyP3i5/NgjRPWhP8um1VFU+
-	 BCg0JyvDX9PkA==
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=D2loBCRg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1798190368;
+	bh=EI/7GMLnnrSnnAgvnmzKZBQG2JmQP6jOnLwDnyUXyno=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=D2loBCRgWSXb9ZSXC4bxKLNQ/XCvbiDxHsvTljVxEaRxhCbspyLTwkuMfZ5Ae0kdq
+	 W9Cn25iDlEMPqlVi8fJzPcssYmJ6bLoTFtKYx3LFCq2d41WIXMFsKrsJTNlsRxJjUU
+	 BeJ8m3xXs8cmWjJY6ATaQdZH/KvhUsiRcusljkia6BqUK0CW6OyC4/9kvG+CZovPoM
+	 UAsTqPcBCvLKRM579huKEOgBHPmmz9DS1AlTlp4ERs++n/xr2C7FGv2blObx66lXRt
+	 7kYeMicW/fi+E5NqWouGaVhDKFHnGhCxoDF87SFpN5NWYLCcAWUPlzJJ/8PVnqRnVL
+	 hGmQBO3NS/UPQ==
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD04VNcz8CHt;
+	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jwgD03jwtz50TW;
+	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
+X-Virus-Scanned: Debian amavis at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jwgD00hLlz8sh6;
+	Fri, 25 Dec 2026 10:19:28 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 974F25F762;
+	Fri, 25 Dec 2026 10:19:26 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+Date: Fri, 25 Dec 2026 10:19:25 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -49,51 +79,49 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+To: Liviu Nicoara <lnicoara@thinkoid.org>, Burke Cates
+ <burke.cates@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ David Airlie <airlied@gmail.com>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ robin.clark@oss.qualcomm.com, Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+ Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ regressions@lists.linux.dev
+References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com>
+ <20261224232857.5670-1-lnicoara@thinkoid.org>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261224232857.5670-1-lnicoara@thinkoid.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: Add OnePlus Nord CE 5G (ebba)
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bhushan B <sinofsovereignty@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261224190336.1439-3-sinofsovereignty@gmail.com>
-References: <20261224190336.1439-1-sinofsovereignty@gmail.com>
- <20261224190336.1439-3-sinofsovereignty@gmail.com>
-Date: Fri, 25 Dec 2026 09:39:14 +0100
-Message-Id: <179818795439.33409.9330891791561932839.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+X-PPP-Message-ID: <179819036756.1843958.130384844963561070@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Queue-Id: 974F25F762
+X-Rspamd-Action: no action
+X-NC-CID: WmpWQhPxURmwUFcKzuOb2IRYkn7D6MSmmGSZrAsJwufdlOE/qdg=
 
-On 2026-12-24 19:03 +0000, Bhushan B wrote:
-> Add minimal Device Tree support for the OnePlus Nord CE 5G (ebba),
-> based on the Qualcomm Snapdragon 750G (SM7225) SoC.
+On 25.12.26 00:28, Liviu Nicoara wrote:
+> On Fri, 4 Dec 2026 00:58:15 -0800, Burke Cates wrote:
+>> A Tested-by would help if you find the time.
 > 
-> Supported in this initial submission:
-> - RPMH regulators (PM6350 + PM6150L), verified against stock live DT
-> - UFS storage controller and PHY (GPIO 156 UFS_RESET pad)
-> - USB Type-C / DWC3 controller and PHYs (PM7250B)
-> - PMK8350 RTC and PM6350 volume-down key
-> - WCN3990 Wi-Fi (ath10k_snoc) and modem remoteproc (rmtfs 0x280000)
-> 
-> Note on gpio-reserved-ranges:
-> Removing &tlmm { gpio-reserved-ranges = <13 4>, <45 2>, <56 2>; };
-> caused the device to hang/blank during boot in two separate
-> single-variable bare-metal tests on OxygenOS 13 F.64 firmware.
-> 
-> Intentionally omitted for future patches:
-> - Display panel (s6e3fc3 AMOLED cmd-mode panel driver not yet upstream)
-> - Battery charger / fuel gauge nodes (not yet in torvalds/linux
->   pm7250b.dtsi)
-> 
-> Tool-assisted-content disclosure (per generated-content.rst):
+> Following up on my earlier status note: the organic
+> disp_cc_mdss_dptx1_link_clk -16 failure has now hit repeatedly on this
+> patched v7.4-rc5 kernel on Dell XPS 13 9345 (X1E80100) during external
+> [...]
+> Tested-by: Liviu Nicoara <lnicoara@thinkoid.org>
 
-You did not even read that document, right?
+Sadly this missed 7.4 final. Wondering how many people will be affected
+by this -- and if the answer is "likely quite a few or many" I wonder if
+we should we ask the stable team to pick this up rather sooner that later.
 
-Best regards,
-Krzysztof
+Burke, Liviu, what do you think?
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Ciao, Thorsten
+
