@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798293020;
-	b=j0i2HDAd1QI7jo0tt4Tm6/q3JHg7q9JksOyMcIaShm4cAR4+MmgwGa29PCRJRX4ZppbG
-	 EXBCTbVGvHPS+Lqag/81keK8MGcEjTLrXFcVlLrD/K+xoD0R6hdpr7lVtiKxXsnllQubK
-	 1tJuBx7C+N4JgqkuEQC4TM9dPkYuPQ85CvP5qRRcszGYCh7ydsu9AYs9L2K5DLmifngvp
-	 PMz05H7wXXLLLsepH/wsl5ixlfNWDTiD/iXfIaWHc1wdtdrkid2F8+9S4oPUQ/VDR1934
-	 hFVTkqhZoNcOtVFChsoqoOqVAMRyNZpt2h2GN+vPB3UR5Eexk+3bIq9iMp3ibRCgMpQ==
+	t=1798293301;
+	b=xG+A/4OW4S/1L9myRGDrigc8BbLJEdreIYXhbLIZP/LG9lzgj43SiWwNvJTsEPE8Y/7v
+	 n6eIwG8PLdgHpPCylPVuKESqrKFpQM8D9xxsS5QgWxCE0KlE/ixB7udo6Ec3a+WWs2ogo
+	 jqzjo51G6HbRGvt/bBnY/DBhhmzCS/0j1BvAvF1DMyepHvozc/IYZO7NVmv4NkgvB7dFD
+	 5TPMvsn07RIXrQAFNZEvKe9R7mSo6YlZMshgG4oClVCTBN1x9IOPZO2Xis2fs35voBhzQ
+	 eZxSjjqXm2hEFHdwxrlsFKnTUgeLUD3FdNTjTMMuSiGB+UY3ZBhMEtfEuF+UTk91Ifg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293020;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=U3XxiXMqqAB+vHRb/7BrgIY0KC9jTwA8roAH1qFTnIg=;
-	b=5nrxbTv2jLYQX4DeEWK9u81yd41IspPfe4rwdnUa/mcya5Loq3o6h7FWMV84ocCFG8dX
-	 aXNGByCpFg0a8Ly6LCl+2Qp34CkoKGGmXA7mhiyiuc1TTZ6cyIEmou/f1ygB5+fMX8GDb
-	 A31/YC2HhuwAFY08lNewxuXIScdo6UkkbExwzb/GIpMQVuQZP6qfls1LqtA+YCxOW/naU
-	 RUpIHAcdAQOoZ3ARtuT96kOZefxjGzUNsvMBGA0tFW+Y9z5J4fzpCA0dCOWUG/vqu1+F3
-	 bb5gRJmqYP+jGFtCD31IoeZES+W1kQT+Lo4d7eLdITeNkgpDRQ9rCMd2KchAXcdAm2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798293301;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZdJx/feo9ReKo1Jynj/Mk7ElRdLsHhXiX2LhZt5Gl98=;
+	b=vx9ufO0Z+uNmsVXMhXptd5b6ctyj6IW8aPYzi6+oCHVZpkBB5H+CisqXNfEc1l6T8xGr
+	 VgFnG5wwR78iYraSpcVfuqppV18YDmh/R+85wq1FezQXXVDadAtMaR4bb0GWtf2p0+kxA
+	 j+KDX6IJ8eJP4jOov2C7MU9G/R0CLDz/CxL6Ibo1yJKMUjlqulFwhM7MPx+2jeQSA0tYV
+	 6B985vwLQJ9F019Moj2JrILiO2lBko2eXbrYPzckZDhEWErKn5OQrOYwwxb69XcdhH6Ni
+	 XhJmGpntNBcDl82EnHhEfFpHysVOTfrjlWdqPNjFmF4rOwAwaHJh/tDPRAjSKVShjAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vinarskis.com;
-	spf=pass smtp.mailfrom=vinarskis.com;
-	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=JCNx0BOp;
-	arc=none smtp.remote-ip=109.224.244.117
-Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYmqPlVM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685C7606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 13:50:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685C7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1948606A31A;
+	Sat, 26 Dec 2026 13:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=JCNx0BOp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
-	s=protonmail3; t=1798293016; x=1798552216;
-	bh=U3XxiXMqqAB+vHRb/7BrgIY0KC9jTwA8roAH1qFTnIg=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=JCNx0BOpsXF9Rfd0glVi7EkBQY0YikfZkJuPIX8YvnazWTQHSwtiXOx4QGdQlTRmG
-	 FNKGWMmqKx7UWX6Z1IupvFjvRLNQkFcImzbCu4wUxTARsn6oOEhQMb8dMPSmdm+02i
-	 Vx26LYssSx1U0WkA37m75AS0O4sCI2pBLLAvFiPZTZgUArc5BZuNHC8vYOGfDYK4s/
-	 SxFIg23w+fJmNrbpqKaeYQGOoaG3VEtchJ3DuqDEk2eqNTWODjJcYoYJy+rzOfLQDV
-	 WWtw4Tua+9OtxFmFO6mGIkeqeh/m4YnnJUKUjBAiYGzMPgmG3yxvH2bPLiWnEAFVnE
-	 sVCm3SY7RR7jA==
-Date: Sat, 26 Dec 2026 13:50:10 +0000
-To: Liviu Nicoara <lnicoara@thinkoid.org>
-From: Aleksandrs Vinarskis <alex@vinarskis.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: x1e80100-dell-xps13-9345: wire touchscreen power enable GPIO
-Message-ID: <js9cgnIV77Amw1Mj9LiufOPQ19bKTj7P3x5uC6gaRpK84KnqEkIlMbhIUfXR32Ik7atr_rg9k-BnUVxuBKIJOxEjM93G1w7aiAYCmRU8bg8=@vinarskis.com>
-In-Reply-To: <20261226130851.25985-1-lnicoara@thinkoid.org>
-References: <20261226130851.25985-1-lnicoara@thinkoid.org>
-Feedback-ID: 158356072:user:proton
-X-Pm-Message-ID: 2a2b0d9e85f2eddb1094eb178495be757416724f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYmqPlVM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB771F000D9;
+	Sat, 26 Dec 2026 13:55:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798293301;
+	bh=ZdJx/feo9ReKo1Jynj/Mk7ElRdLsHhXiX2LhZt5Gl98=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PYmqPlVMaYpcCsjBlrB78xIPD6bjLxMyFTHJLvRDd0flxp3I6J+qui540Mq6JBreS
+	 WT2qoOyPVQ82lNKLS6sf2FTtVyvuAk/XnpJ8hje3832lwuhprP8PpfXVJhTAaj3P/C
+	 wD5RIKPaogywue39G1RI8Iv1ra5cJablt4gfhPkAEAL+i7DlifJfD5QG13phoDwN+d
+	 qZVN8CR1Vtps5kXSOZpaTbyTavuYAU04jnEoFY8YGhwoeT9mir55UGonbkN8Re2d7g
+	 s1Y/Jj0D+jKR9Xi7azIxeBqYzXxZsVTrk53iKLNB7dEIDOo7ovOyRjve9fwte6tBsL
+	 4Iy8Dl/Dqsa7A==
+Message-ID: <sashiko-outbox-288992@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 11/35] usb: typec: mux: ptn36502: handle the audio
+ and debug accessory modes
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261226-ucsi-glink-altmode-v2-11-1f61ceb72f8f@oss.qualcomm.com>
+References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
+ <20261226-ucsi-glink-altmode-v2-11-1f61ceb72f8f@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,117 +61,83 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 26 Dec 2026 13:55:00 +0000
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] usb: typec: ptn36502_set() misclassifies non-DP altmodes as
+  accessory modes
+- [Medium] usb: typec: ptn36502_retimer_set() ignores svid on aliased
+  mode transitions
+--
 
-On Saturday, December 26th, 2026 at 14:08, Liviu Nicoara <lnicoara@thinkoid=
-.org> wrote:
+commit 777a26d67a98954c8e70d45fea3b8723a7446cd4
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-> On the Dell XPS 13 9345, TLMM GPIO 75 controls the power rail for the
-> I2C-HID touchscreen on i2c8 (0x10). Currently ts0_default pins gpio75
-> output-high permanently, leaving the touchscreen controller powered
-> across system suspend.
->
-> Model gpio75 as a fixed regulator (vreg_ts_3p3) with startup-delay-us =3D
-> <5000>, off-on-delay-us =3D <100000>, and regulator-boot-on, and wire it
-> as vdd-supply on touchscreen@10 with post-power-on-delay-ms =3D <200> so
-> i2c-hid-of powers the touchscreen down on suspend and brings it back
-> cleanly on resume.
->
-> Signed-off-by: Liviu Nicoara <lnicoara@thinkoid.org>
-> ---
-> Tested on Dell XPS 13 9345 OLED (ELAN 04F3:4216 touchscreen on i2c8)
-> across short and 8-hour deep suspend/resume cycles: VREG_TS_3P3 binds
-> cleanly, disables in suspend, and touch input resumes with zero
-> i2c_hid_of errors. Combined with disabling five UEFI-enabled unconsumed
-> PMIC rails in qcom-rpmh-regulator, overnight lid-closed deep-suspend
-> drain dropped from 0.60 W (29-minute run) to 0.435 W gross / ~0.37 W
-> net (3,474 mWh over 7.99 h, 0.88%/h; per-patch share was not isolated
-> separately).
->
-> base-commit: fe13a9e3e62e (qcom/for-next)
->
-> diff --git a/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts b/arch=
-/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
-> --- a/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
-> +++ b/arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts
-> @@ -279,6 +279,24 @@
->  =09=09regulator-boot-on;
->  =09};
->
-> +=09vreg_ts_3p3: regulator-ts-3p3 {
-> +=09=09compatible =3D "regulator-fixed";
-> +
-> +=09=09regulator-name =3D "VREG_TS_3P3";
-> +=09=09regulator-min-microvolt =3D <3300000>;
-> +=09=09regulator-max-microvolt =3D <3300000>;
-> +
-> +=09=09gpio =3D <&tlmm 75 GPIO_ACTIVE_HIGH>;
-> +=09=09startup-delay-us =3D <5000>;
-> +=09=09off-on-delay-us =3D <100000>;
-> +=09=09enable-active-high;
-> +
-> +=09=09pinctrl-0 =3D <&ts0_reg_en>;
-> +=09=09pinctrl-names =3D "default";
-> +
-> +=09=09regulator-boot-on;
+usb: typec: mux: ptn36502: handle the audio and debug accessory modes
 
-Is regulator-boot-on required here? Confirmed working
-without it.
+This commit maps TYPEC_MODE_AUDIO and TYPEC_MODE_DEBUG to TYPEC_STATE_SAFE
+in ptn36502_set() so the retimer enters deep power saving instead of
+rejecting those modes with -EINVAL.
 
-Otherwise,
-Tested-by: Aleksandrs Vinarskis <alex@vinarskis.com>
-Reviewed-by: Aleksandrs Vinarskis <alex@vinarskis.com>
+> diff --git a/drivers/usb/typec/mux/ptn36502.c b/drivers/usb/typec/mux/ptn=
+36502.c
+> index 0c39bfb863fa2..7e83c098fec7d 100644
+> --- a/drivers/usb/typec/mux/ptn36502.c
+> +++ b/drivers/usb/typec/mux/ptn36502.c
+> @@ -82,8 +82,14 @@ static int ptn36502_set(struct ptn36502 *ptn)
+>  	unsigned int ctrl1_val =3D 0;
+>  	unsigned int lane_ctrl_val =3D 0;
+>  	unsigned int link_ctrl_val =3D 0;
+> +	unsigned long mode =3D ptn->mode;
+> =20
+> -	switch (ptn->mode) {
+> +	/* The accessory modes share their values with the DP states */
+> +	if (ptn->svid !=3D USB_TYPEC_DP_SID &&
+> +	    (mode =3D=3D TYPEC_MODE_AUDIO || mode =3D=3D TYPEC_MODE_DEBUG))
+> +		mode =3D TYPEC_STATE_SAFE;
 
-P.S. Just curious, was this tested with or without EC driver?
-I wonder if EC kills power to anything else besides touch row
-when entering suspend.
+[Severity: Medium]
+Should this check !ptn->svid rather than ptn->svid !=3D USB_TYPEC_DP_SID?
 
-Alex
+TYPEC_MODE_AUDIO (5) and TYPEC_MODE_DEBUG (6) are only valid when
+state->alt is NULL (ptn->svid =3D=3D 0).  Checking ptn->svid !=3D USB_TYPEC=
+_DP_SID
+also catches unsupported non-DP altmodes that emit modal states 5 or 6,
+such as USB_TYPEC_NVIDIA_VLINK_SID via dp_altmode_probe().
 
-> +=09};
-> +
->  =09vreg_vph_pwr: regulator-vph-pwr {
->  =09=09compatible =3D "regulator-fixed";
->
-> @@ -932,6 +950,9 @@
->  =09=09hid-descr-addr =3D <0x1>;
->  =09=09interrupts-extended =3D <&tlmm 51 IRQ_TYPE_LEVEL_LOW>;
->
-> +=09=09vdd-supply =3D <&vreg_ts_3p3>;
-> +=09=09post-power-on-delay-ms =3D <200>;
-> +
->  =09=09pinctrl-0 =3D <&ts0_default>;
->  =09=09pinctrl-names =3D "default";
->  =09};
-> @@ -1360,12 +1381,6 @@
->  =09};
->
->  =09ts0_default: ts0-default-state {
-> -=09=09disable-pins {
-> -=09=09=09pins =3D "gpio75";
-> -=09=09=09function =3D "gpio";
-> -=09=09=09output-high;
-> -=09=09};
-> -
->  =09=09int-n-pins {
->  =09=09=09pins =3D "gpio51";
->  =09=09=09function =3D "gpio";
-> @@ -1381,6 +1396,13 @@
->  =09=09};
->  =09};
->
-> +=09ts0_reg_en: ts0-reg-en-state {
-> +=09=09pins =3D "gpio75";
-> +=09=09function =3D "gpio";
-> +=09=09drive-strength =3D <2>;
-> +=09=09bias-disable;
-> +=09};
-> +
->  =09wcn_sw_en: wcn-sw-en-state {
->  =09=09pins =3D "gpio214";
->  =09=09function =3D "gpio";
-> --
-> 2.56.1
->
+Those states are then remapped to TYPEC_STATE_SAFE, powering down the
+retimer and returning 0 instead of falling through to return -EINVAL.
+
+[Severity: Medium]
+Can ptn36502_retimer_set() now miss transitions between accessory modes
+and DisplayPort states that share the same numeric mode value?
+
+drivers/usb/typec/mux/ptn36502.c:ptn36502_retimer_set() {
+    ...
+	if (ptn->mode !=3D state->mode) {
+		ptn->mode =3D state->mode;
+
+		if (state->alt)
+			ptn->svid =3D state->alt->svid;
+		else
+			ptn->svid =3D 0; // No SVID
+
+		ret =3D ptn36502_set(ptn);
+	}
+    ...
+}
+
+TYPEC_MODE_AUDIO and TYPEC_DP_STATE_D both have value 5, and
+TYPEC_MODE_DEBUG and TYPEC_DP_STATE_E both have value 6.  If a caller
+such as ucsi_partner_change() switches directly between a pair without
+an intermediate TYPEC_STATE_SAFE, ptn->mode equals state->mode.
+
+ptn36502_retimer_set() then skips updating ptn->svid and calling
+ptn36502_set(), leaving the retimer stuck in the wrong hardware mode
+while returning 0.  Computing svid first and also checking
+ptn->svid !=3D svid would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-ucsi-glink=
+-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D11
