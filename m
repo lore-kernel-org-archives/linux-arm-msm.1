@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798308795;
-	b=11hc9Hxh6CZGA7JNzPK2Hz0V4eeKXlpKXSvdLW19LUnvS3O0OD8yXoXoiHIMAqW50DFn
-	 CNUkWfv8Ii7HVSucQfPoTuyIqShDYQwaT31aW6efXDUUaX/znqxQ6ishBTV7zN3RA2f7Y
-	 B63YXL016TPUWVTXuRp7fTleQ5HLY2XjEd4dtumwN8MGhLYO1yj/lWPfRd2GPJUy5qSun
-	 Cx7dGOS3fNAaVfjSNCYka7OhKz1q+3hcTDF5qT38e6BvAr/cAnS4A656+XKjM450hsUB7
-	 tl+NuTDjldiZlPwhjX8hDmbmoBELy/s3JcJ/yvi0MEl1N2QZ3OOndiw512AJz94FvSQ==
+	t=1798308979;
+	b=2UcZ566suy3G2nYVA5pr+8NL8V1nXU0COpZbqOZmDKGYfHzuppKbz86J/AGdWhtO2kg5
+	 tltStTA9v7wMbiB6ew/KaHa/J88EE4KcfX2N46P7r7uYeO+uZXI6MlytwN30UrU0WkvIW
+	 SSlPFpzjy35OrTrn2bG8616fRGHgIYCVMdx9OuEozGUv5I5yNsHwb+lIcBP96VnhggLd1
+	 YD9JEVTXiqDBURkLTxKiT6HzkvUrhyTDAUfY7ZoS5CXEn67/9PnkxgRki8234FYNI5VIL
+	 2W0H8/tN1k9WI5VD1Hn3ei1VMm9kX0X3t/SMRMV0lKKMpk14vB7DRysg5jWCFQzU/Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308979;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=d+UzyDOuEVat3EX8Po+R38tVfnZ6Alpc49iwypXQ0t8=;
-	b=ZubSiJBjMGKCYhcm1E2Iq99mNqlojuaUuZLP2CyHa87XYjxjTYteOIYqxe8UUIqyZcuM
-	 b4h1CHDlnfF2ClR9sIRmBduD1lgQ+S8o6n7nMQuJYiuJTe4pOPUoJ3mr/RMiy1mPhVvG0
-	 XVWkzD1rfwDGRL8/loFUw4WQRvuzHahYvTBRB65gFfpJl58LPzonRbj2pk3mGgSE3BVGU
-	 6NEXQEXfaW0kXemowgKPC1PvF3w0ylfXETwY76sC9gBApuFp0Mf1yqLVfklZMp3XG+T0X
-	 RsQU6lSNGmKRnA9Ncf4BADBcWaJWinbNctPdWq1Cu4qx6ckUP0hcNAeuyn+hSwpUEww==
+	bh=+Z2eiY2fkTWz5226TIecbJPWJQLcuyuKvBMY7Y5dq/Y=;
+	b=HpP8+AOtNBAgvy7MEFDiR1w9PANZMS6B+KxjHjohywkAgnAtAoUJwxyWByePRMGbuSQP
+	 vhuPx03cv4LKOJXsMfw29e7fkuir+/if/a3qksCEzgMcd2yxWk9+/MG5qM3k22nTzwBIh
+	 SBGWsmCc7eHPWMotLhv21w01k1Snb3mSlVQDPXzeLrLrCekcgLvv8dhJGbP7M86uMzuEQ
+	 /7nlogX/rppmx5vS29ZCLqli0dh6XjJZkluWad4FXjR7xAGKb9hTHMewFSpgicVDtNa0L
+	 Gz49Q3aR1K1DdkvgyqqdUw5xRf2ZU0MjGlJDkan1BYCP9GpBv9QnW4lvZGRt1vLKvrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awgcRWcV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmRefPWH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16758606A31A;
-	Sat, 26 Dec 2026 18:13:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2370A606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 18:16:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awgcRWcV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DEFD1F000D9;
-	Sat, 26 Dec 2026 18:13:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmRefPWH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D57C91F000D9;
+	Sat, 26 Dec 2026 18:16:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798308794;
-	bh=d+UzyDOuEVat3EX8Po+R38tVfnZ6Alpc49iwypXQ0t8=;
+	s=k20260515; t=1798308979;
+	bh=+Z2eiY2fkTWz5226TIecbJPWJQLcuyuKvBMY7Y5dq/Y=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=awgcRWcV6zD+376dt300SvBjM3ZXwXkJqolTxMRa0PDd9uij3GPBfF3wIUhl2Ulpp
-	 E9KPLY4WydxxfupBWGkUcFhYGVoSdk5vkq8ED3eGOtmnWjiqtgosBaZkDQVi9tWz8u
-	 t3cEn/MWWbi+18YaLDLKKHjl/rFZ5eJa3KXnilhJn37iPOU36lHoatjq/ZwOfHcd9U
-	 nP8r3He8H26cpRoDW8sM4JRJlWFYXjWI2bjlfVWuM+nk9MyeIt+P2M8D7/QaAxUx42
-	 Gu9kLBQ/RXaKp+fQEyT3MaB1lFVR/ZDwFYQnAtP/bBIsGHJ7RlzjN2N8f5gjBnOO6F
-	 dRvfew86GlC8A==
-Message-ID: <sashiko-outbox-289146@kernel.org>
+	b=gmRefPWHg5i1yqomhVm93v0R80lTdL6/AYKA8KaQ541Ng5oAv2h0d9e07fPACdzan
+	 SBcUKi+K6eBFWwfy4EPVzzPDJfUiPhOlmYc6VuFZ0BhCDWDqUP6fugVruy3rf/qIR3
+	 ob+j3NaHBPZeCL3NuE1pMMBLvaKnMWgfSzU3Q/61ZzEdHjOUN1S1I9meTeSzuOadq+
+	 tJUTKCdjZ//f6U+DDGUnB7Zc8Ushu+EEaWxHUP94zxRQ+ZqXroKVaef1VRb3BA2FeB
+	 LwtOWHpIXZsVWUqx/gSCR0fards8zqdoIQBFR8dwuRct12mcHsjHDD+MMj8vO9daCV
+	 saLOYX8qQZMjQ==
+Message-ID: <sashiko-outbox-289151@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] clk: qcom: clk-rcg: Round up divider in clk_rcg_esc
- ops
+Subject: Re: [PATCH] drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bin Kong" <0x200kb@gmail.com>
-Cc: linux-clk@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261227-lumia-03-clk-rcg-dsi-v1-2-92ddf380ee8b@gmail.com>
-References: <20261227-lumia-03-clk-rcg-dsi-v1-0-92ddf380ee8b@gmail.com>
- <20261227-lumia-03-clk-rcg-dsi-v1-2-92ddf380ee8b@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com>
+References: <20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,88 +59,83 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 18:13:14 +0000
+Date: Sat, 26 Dec 2026 18:16:18 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] clk: qcom: clk_rcg_esc_set_rate() inflates div and silently
-  fails at max
-- [High] clk: qcom: clk_rcg_esc_determine_rate() rejects
-  dsi_calc_clk_rate_v2() rates
+- [Critical] drm/msm/a2xx: pm_runtime_get_if_in_use() skips TLB flush
+  during autosuspend
+- [Low] drm/msm/a2xx: redundant mark_last_busy and deprecated
+  put_autosuspend
 --
 
-commit 6c04ec01201c1fb64dd762eaa232ec998bd463e4
+commit 56d712b1348642db12b911d3c7fd8f31442faca2
 Author: Bin Kong <0x200kb@gmail.com>
 
-clk: qcom: clk-rcg: Round up divider in clk_rcg_esc ops
+drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
 
-This commit switches clk_rcg_esc_determine_rate() and
-clk_rcg_esc_set_rate() from truncating division to DIV_ROUND_UP() when
-computing the pre-divider.
+This commit wraps REG_A2XX_MH_MMU_INVALIDATE writes in a2xx_gpummu_map() and
+a2xx_gpummu_unmap() with a runtime PM check so the driver does not access
+unclocked GPU registers before hw_init or while runtime suspended.
 
-> diff --git a/drivers/clk/qcom/clk-rcg.c b/drivers/clk/qcom/clk-rcg.c
-> index 4c47e8b85dfd1..97d9c0077e684 100644
-> --- a/drivers/clk/qcom/clk-rcg.c
-> +++ b/drivers/clk/qcom/clk-rcg.c
-> @@ -691,7 +691,7 @@ static int clk_rcg_esc_determine_rate(struct clk_hw *=
-hw,
->
->  	src_rate =3D clk_hw_get_rate(req->best_parent_hw);
->
-> -	div =3D src_rate / req->rate;
-> +	div =3D DIV_ROUND_UP(src_rate, req->rate);
->
->  	if (div >=3D 1 && div <=3D pre_div_max) {
->  		req->best_parent_rate =3D src_rate;
+> diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c b/drivers/gpu/drm/m=
+sm/adreno/a2xx_gpummu.c
+> index e2225c5ba6478..185af74a76837 100644
+> --- a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
+> +++ b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
 
-[Severity: High]
-Can this break DSI link setup for dsi_calc_clk_rate_v2()?
+[ ... ]
 
-The only in-tree users of clk_rcg_esc_ops are dsi1_esc_src and dsi2_esc_src
-(pre_div_max =3D 16).  In drivers/gpu/drm/msm/dsi/dsi_host.c,
-dsi_calc_clk_rate_v2() computes esc_clk_rate =3D byte_clk_rate / esc_div wi=
-th
-truncating division and passes that rate to clk_set_rate().
+> @@ -28,6 +29,23 @@ static void a2xx_gpummu_detach(struct msm_mmu *mmu)
+>  {
+>  }
+> =20
+> +static void a2xx_gpummu_invalidate(struct a2xx_gpummu *gpummu)
+> +{
+> +	struct device *dev =3D &gpummu->gpu->pdev->dev;
+> +
+> +	/*
+> +	 * Avoid touching GPU AHB registers before hw_init or while runtime
+> +	 * suspended; a2xx_hw_init() invalidates the entire MMU on resume.
+> +	 */
+> +	if (pm_runtime_get_if_in_use(dev) > 0) {
+> +		gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
+> +			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
+> +			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
 
-When byte_clk_rate is not divisible by esc_div, DIV_ROUND_UP() rounds up to
-esc_div + 1.  At esc_div =3D=3D 16 this returns -EINVAL and regresses DSI l=
-ink
-bring-up; for smaller esc_div it programs a slower clock than the rate
-passed to msm_dsi_dphy_timing_calc().
+[Severity: Critical]
+Can pm_runtime_get_if_in_use() skip TLB invalidation while the GPU is still
+active in its autosuspend delay window?
 
-dsi_calc_clk_rate_v2() would also need to stop passing a floor-truncated
-rate (for example, using DIV_ROUND_UP(byte_clk_rate, esc_div)).
+After retire_submit() drops usage_count to 0 via pm_runtime_put_autosuspend=
+(),
+the GPU stays RPM_ACTIVE for the 66 ms autosuspend delay configured in
+adreno_gpu_init().  During that window, pm_runtime_get_if_in_use() returns 0
+because usage_count is 0.
 
-> @@ -728,7 +728,7 @@ static int clk_rcg_esc_set_rate(struct clk_hw *hw, un=
-signed long rate,
->  		}
->  	}
->
-> -	div =3D parent_rate / rate;
-> +	div =3D DIV_ROUND_UP(parent_rate, rate);
->
->  	if (div >=3D 1 && div <=3D pre_div_max) {
->  		f.pre_div =3D div;
+If a GEM buffer is freed during that window (msm_gem_free_object() ->
+put_iova_spaces() -> a2xx_gpummu_unmap(), then put_pages()), the flush is
+skipped.  If a new submit arrives before autosuspend fires, a2xx_hw_init()
+never runs, leaving stale TLB entries to freed pages (GPU DMA use-after-fre=
+e).
 
-[Severity: High]
-Will clk_rcg_esc_set_rate() inflate div and silently fail at pre_div_max?
+Should this use pm_runtime_get_if_active() instead, which still skips the
+write when not RPM_ACTIVE while flushing the TLB during the autosuspend
+window?
 
-clk_rcg_esc_determine_rate() still computes req->rate =3D src_rate / div wi=
-th
-truncating division.  When src_rate % div !=3D 0, DIV_ROUND_UP(parent_rate,
-rate) here computes at least div + 1 instead of recovering div.
+> +		pm_runtime_mark_last_busy(dev);
+> +		pm_runtime_put_autosuspend(dev);
+> +	}
+> +}
 
-When div =3D=3D pre_div_max (16 on MSM8960) with a remainder, this computes=
- 17
-and returns -EINVAL without updating ns_reg.  Because clk_change_rate()
-ignores the return value of ops->set_rate(), clk_set_rate() silently
-succeeds while leaving the hardware divider stale.
+[Severity: Low]
+Can both calls be replaced with pm_runtime_put(dev)?
 
-For smaller dividers, this programs a lower rate than determine_rate()
-reported, breaking PRE_RATE_CHANGE/POST_RATE_CHANGE notifier symmetry on
-repeated calls.  Rounding req->rate up with DIV_ROUND_UP_ULL() (as in
-divider_determine_rate()) would let set_rate() recover the same divider.
+pm_runtime_put_autosuspend() already calls pm_runtime_mark_last_busy(dev)
+internally and is marked deprecated for new code in include/linux/pm_runtim=
+e.h
+in favor of pm_runtime_put().
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-03-c=
-lk-rcg-dsi-v1-0-92ddf380ee8b@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-04-a=
+2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com?part=3D1
