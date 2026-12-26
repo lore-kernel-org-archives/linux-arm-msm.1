@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798292659;
-	b=scWnlOammFrXg1b2nx6rOwhgSd9zPyMVAtDT7u1x36MbDVbosZuSYDSN2PRnEfwnZ/UA
-	 URTs4ZvSnya3O9Na/oTFdo15Ejio9n8tOeI1FR+Izap0U/mMdSnipOj8D7H34Q9qlErA0
-	 /Fgs6KDLHWNPT+75OslcDjdIELdjFrnhRC0JvPGTR/zTKBWv/cCS3Mr6Q4oQeHDe9m9+V
-	 Aw2yhLLosxxno9kBPewxYUTC/FFMmqEnXO7tOCLoIHg1M5zGfGKJOPrtEmpAj2onvUZW0
-	 WBc8m9DCsMAYsj2mKEBOOm0cPdV2zF/5E8pnJQYvRUI1doXORaRIN9zGrtLqB9DYnJg==
+	t=1798292654;
+	b=aMtIuJno3dAoBTUPN39okPv7FKd43tqUA6M8aKDc0/ke6m/K+llddPam+r0S/0kxreAD
+	 CZUIZeWG40Nhu8/2tCJilNP/4wMtf8O+YLHiU8tzkBHYIoqy/hPyaON/mnTsunBhdft3X
+	 osp6wSq5znSElU/lmOQSBWahjaTHzMmmqKa+Lxl4qbRYJMR0zKK6vutiLz2Er0nOB/1D3
+	 NYUCX1Z2wvkGxA7NybSMKZYptDGuHzS1zLcf0yOD6MVKSUpUvqBXIdd+VAVxZ6fcYGVr3
+	 t5fwK+eax8Rxzo6lkGmDJf6GQ/yorLhVSwO9oWZNfr/shbWC/k+o8GUEGacDSHfuHeg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292654;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xR3IRZw3dJj+8UoYrUOyLWYr1dWLpL2QcLXe0wzu3ag=;
-	b=bTtJUUKnpsirmAHhgjCBupCuohXQkR8LEBTb64gby52TZIOi+jjC/kzKcX/Zfsg0JoyA
-	 FouMrPD9DhR0KkEqGRfF4EIsE6g4Ltl13A0jMIFMRxJFqIWdDzrMHerzl/Qra3f6qodkq
-	 onGZfmTfzq6h9mCdlUFabi8uhufRdvkLp2einplCtud+tV5J7NCz7TrO636oElVNU1H49
-	 OnnHDJwu/dx4FZqI8Yq+cEIVmY5cfkIygXzEBC3+1O/hu6g4lUxPKuzc7vSynearFzXvm
-	 WnK5H+qfahBfF9PFWPoAhsPAjgDeNq7lb6FIyMrioGpyOEu4ZC+kineDCD0jydRe+iQ==
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=EBETrP0LJH92FS3z9I7vfWk5KNVqxw23zpsrKdAzfYA=;
+	b=eh6Geo/EsljMZAAvaRL/6FCBy4rEf4BdKWXE0ZwPKQcdM1GBnhOaVcd3KXpybBCP0Car
+	 le+cYQ+ZTqRMNW9WzX5EuSV7+M7pQzv81inKzeb+cT8V/JKvI5aJwlTH29xTJs0xDeL2l
+	 EZ5uYz/eu4ZGWktb2wNW/LbqFYH1VyQUFFIsQdYQLNT8PALSvR3eV24rj/P1ioYQHYkar
+	 dgePYuiO+DJBm/WtzpCgrXNAkhOGBA19oiHKnD1Ay8oMnDgYGMV6A2tGy4VRSYERQy2Bn
+	 YjWMdFte/RuZijK5rvQdcBJNhuLgxmLsjx1odI66EnDgoocj7bbCQTGcd3fuQcaSi1g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyjH6s7B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gVYEXNJ/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C85606A320;
-	Sat, 26 Dec 2026 13:44:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CCD606A697;
+	Sat, 26 Dec 2026 13:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyjH6s7B
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVYEXNJ/
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798292658;
-	b=mg0s9aQU+WFGVt+7AiPpCjwGQ3EGp5XsHc0iSWDdhmZRPguF7eqd/GLF3WHHGTalbfmo
-	 LwzHR0EfOkh6aTVBKZ/GvacfVkSUCVPR6Rcn50KwbVp3hXHc+KZq227hlbAEM2O6pZhhw
-	 l79PXwACp9+Zcx8DVbYuA/4ZLfpRFLg5ahQigGc0CpW3DRCJl4gnrxoII1m5JnNEUheBW
-	 qL0dXCDl7lGmGMKOWuocsIcwMJWI/ql4yP+Nt15ZRBEcKZAcI8YOiLlPJCv3lzjtCt21/
-	 3WPmUIzAJ41Ezxs5A8GhkiaW8IvoeBVhri1dMAuOggh2rcSzAHnj7iwrcQc0YkiijXQ==
+	t=1798292654;
+	b=X11T/5zSu874lPUq00oBqZGHnmNLiNizqQ3eE8ttc8qE5VP6jm0aXSnT+PcW+ovH/2gW
+	 9pMEgszWeWdmp5qF85QGtFXh7ZhFl9Y7TyRvY/CWwy+JhbnWoowo25ijvopvzyby2DwgY
+	 M5/V+Ut+NFAN7w9Vdj2BGmXRYOeXHSmsVYA6qk0gY5zWTx1LslePg+W5ZG2a+Lt8krM9A
+	 Y0YgUEsRTNsgpbm7GnnxyT4OzAf9G5Dzu9t/k8N/dmMbqGT9UjtymhFMySQsOahdOvVnN
+	 CSX4x3D963a6C5NA9eDUbqwHbvWCItOLmBwHk4O1rLfFhDe6ABGv0Wt3wkIfPP4CyZQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798292658;
+	c=relaxed/relaxed; t=1798292654;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xR3IRZw3dJj+8UoYrUOyLWYr1dWLpL2QcLXe0wzu3ag=;
-	b=vHkUN8l/MZPU5xx780fzfMb/S0ZgRQadO/x1gtw7eyxja6LkY+z8A1pWAmxY34QqhD2P
-	 MNbEXeafKMBS0KBfDo3Y8sGDrE3Vr9mBRat1ZQZt3P9jxnO5OJaHFpyYc4NkGxucYW6Hq
-	 SYlQsOaB2ZBV/SmKfdEH74WOXYTIux81gz2OLithaYKoDw8KXdQAJAv8RWCxEz8gG5ZNf
-	 rlwDFwW6gM+sH15Dwryzs8aus9I50OyG0jGzwujIYqEl9QoOzS0xpqNADmP3UlVwxpaC0
-	 IDJBFA8jqp/mceSVwoFjOC5PbFvWVsmlTaW/ffZRNn9YSSc2FosdoxAxsiU8ISH54YA==
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=EBETrP0LJH92FS3z9I7vfWk5KNVqxw23zpsrKdAzfYA=;
+	b=cjxJgtBLGlD7N4sS4A/4sXAZQbXCxA8E9PHJ9Hd6+TTVLPPLJCCX9+MztHOZG0sb1Vp/
+	 fSrKiu8ToSq1g254/oWGj4ROXxTE2u3WmdYGZrXIZOxbifIDX1B6lDLwCgQqtHGAQKepC
+	 pkN5DGHaDlSRP47SFD5xmoCmYVDW0If/dsrlIO9zlsKQVEFlnSKnRvU5oNUKhgzM5DAcg
+	 JgFKtWoEsh7Ebf0Of6NWMZq/wtoSNaVy5VzcJwfKziDTl6QH8yzD8y9lEOmrYHbAwyT3I
+	 wfRClHZUVW4RPWoV++so2mzb9WmCroYqr3yqiYI/kseJCyXLXFEKsfoy6nJu1mcYBHg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 113EC1F000DD;
-	Sat, 26 Dec 2026 13:44:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 87D931F000E8;
+	Sat, 26 Dec 2026 13:44:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292658;
-	bh=xR3IRZw3dJj+8UoYrUOyLWYr1dWLpL2QcLXe0wzu3ag=;
+	s=k20260515; t=1798292654;
+	bh=EBETrP0LJH92FS3z9I7vfWk5KNVqxw23zpsrKdAzfYA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nyjH6s7BKeG6iFv4aJHgSeezkmcIb+KgCzT0L45S7PcMRlMjqHok4NXo2jpGG2DzL
-	 bKxxwinOHyFQwKnvJaUa/UP72xBpGu6fJ7Bw1Rg46zYoN5Wu3HhXtn3zqDxnh3Bhhh
-	 leooG+imgWq8yhe7cdxdWR+B12a8NnOjnQy3u9GVEjXzZlMTSsJAcIuIWBXT4p0cZK
-	 ArT0bEFXBaRcnGD/xxB6z3t3xi73uir20afMZ+kAqcGDvzPODOPRYnyzwLj9FG8nXO
-	 c3K/GgnoQkrs1Q3CChDrIperbZ6mf9w0OEogkBJIwgEr2/SItl+03j/L4eu9hll0Ay
-	 2spePHk418xaQ==
+	b=gVYEXNJ/dLs9y0QQGWslI4SJr7n/9c0vpOXAapuRgfPGRIztiGhJjww8b7LufCKr8
+	 ovO/mdGoHcW9yclx4ERShINEg6qAd07tiThiz1jOOcZj4rpBudiVVMJoxiiScnfK4u
+	 8paBvVCkB8SqKx31hSNnbsYWJa71GobMNN0AgGpM9Vdr/3WwOAtdbrGEgstVdqjcAS
+	 0I+LXuVS8OilST1+fd7Flj3msgTPmoEPj4dWEzAOAMkJo5DH7Fm5TPBjGGCcuJVEH3
+	 lccKq/kU1p7+8HUu4cRCVAUAZaq24qgqzc7Rg20G+iABjbD5Hl/qy8cH1k2CRvhAz2
+	 8iI21VyRdCZUA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 91DB857D28;
-	Sat, 26 Dec 2026 13:44:14 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 12B4157CF1;
+	Sat, 26 Dec 2026 13:44:10 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:43:56 +0200
-Subject: [PATCH v2 24/35] usb: typec: add typec_enter_usb()
+Date: Sat, 26 Dec 2026 15:43:39 +0200
+Subject: [PATCH v2 07/35] usb: typec: ucsi: glink: check message data sizes
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,7 +83,8 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-ucsi-glink-altmode-v2-24-1f61ceb72f8f@oss.qualcomm.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261226-ucsi-glink-altmode-v2-7-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -98,151 +99,87 @@ To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
  Guenter Roeck <groeck@chromium.org>, Konrad Dybcio <konradybcio@kernel.org>, 
  Abel Vesa <abelvesa@kernel.org>
 Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Dmitry Baryshkov <lumag@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4156;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2405;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=qVgqRByvv2vmxpag0+BGUazW8dAtw/MJT20W1D7ul+U=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SellnUaIEMF8lsRhc+fFMjJk5vjaicF6e4J
- KSODxyWpu+JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EngAKCRCLPIo+Aiko
- 1c5tB/wPuiXGNVsBMo8IZdYDgWcJSC1hxsEdSMmfKTFElL6PvGme4+AnWwePl/D1JG2bPj/GMOm
- XDy4PQ8B7RtlereLJH/IiH1qix687HMa61MqWoBu3/K7/k7oV9+stYohYbbAVm8pMxhiOtVCifx
- 0FsAjq9L3MPDZwMVjWhpTECBOFKm2qR6hEnnDxOvLd/F6tkG8omFfj30pu6MXxhhDJ6D4XjRdh+
- QqfJ4wrvIUxYP7yaChy5KjZfWbO00otHPPQVp/sdELF02/uwpwe2aM0Xhn0OeWKR57WAl1clAzw
- Rp5BNKAhLTl6W7fFUrTyVWpIhOA08R0KleQz3YZRVg5g5UNX
+ bh=Ye5RcRr3RkOvG/E259JTN1zuNkNflGcs1FEYgqhtXK8=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8ST19fDRMAJkuduzcctT+lRWCMeExh8+r5bd
+ DVfyif5xBuJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EkwAKCRCLPIo+Aiko
+ 1dwlCACBEfmUDWsFvoIZVuH6WQWH4WnF3a22OQlcBk3jtS6ArALhcb5kRsZHAk3SUx64wcoDvnw
+ SJByXRWNq2/6Ors97MgzyxlWo1s3ZYM3kNpqWRDBujmXeRSppMXD4s9mSI8CJyCLqnux3Xhx9Z9
+ p3W9nVdjM51R+0GtKYxEXICJMUoUkYS4DjzwHvLB3WF/pxT8LYDsWO3CCM8+seOSLgx5hAcLjuo
+ hTgJ5qAIFzUF/zp0IUQoZyLT/nnkTyiNxLLxUHcnDUtj8siVQmgDw2YpUY8Lu6JI/k13F+CPLDV
+ Ohvbz3Zfr7uWtUrQHiOK0MXS3YvIrRYx4mrngC+yb37cdtv3
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
  dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
 X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Reply-To: dmitry.baryshkov@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
 
-typec_set_mode() can configure the muxes and the retimers of a port only
-for the states without any data. After the Enter_USB Message the muxes
-and the retimers need the Enter_USB Data Object, so every port driver
-supporting USB4 looks up and drives its own mux and retimer handles.
+The driver gets data from the DSP firmware. Sanitize data size before
+reading corresponding message structures. With the exact size check
+the read buffer length no longer needs clamping, drop it.
 
-Add typec_enter_usb(), configuring the port for the USB Mode entered
-with the Enter_USB Message and passing the message details to the muxes
-and the retimers.
-
+Fixes: 62b5412b1f4a ("usb: typec: ucsi: add PMIC Glink UCSI driver")
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/usb/typec/class.c | 57 +++++++++++++++++++++++++++++++++++++++--------
- include/linux/usb/typec.h |  1 +
- 2 files changed, 49 insertions(+), 9 deletions(-)
+ drivers/usb/typec/ucsi/ucsi_glink.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/usb/typec/class.c b/drivers/usb/typec/class.c
-index ee7eca8a1a5a..4a4d6f6d019a 100644
---- a/drivers/usb/typec/class.c
-+++ b/drivers/usb/typec/class.c
-@@ -6,11 +6,13 @@
-  * Author: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-  */
+diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
+index 2696e0b978f6..a9afb0224d44 100644
+--- a/drivers/usb/typec/ucsi/ucsi_glink.c
++++ b/drivers/usb/typec/ucsi/ucsi_glink.c
+@@ -238,7 +238,7 @@ static const struct ucsi_operations pmic_glink_ucsi_ops = {
+ 	.connector_status = pmic_glink_ucsi_connector_status,
+ };
  
-+#include <linux/bitfield.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/property.h>
- #include <linux/slab.h>
- #include <linux/string_choices.h>
-+#include <linux/usb/pd.h>
- #include <linux/usb/pd_vdo.h>
- #include <linux/usb/typec_mux.h>
- #include <linux/usb/typec_retimer.h>
-@@ -2494,22 +2496,16 @@ enum typec_orientation typec_get_orientation(struct typec_port *port)
- }
- EXPORT_SYMBOL_GPL(typec_get_orientation);
- 
--/**
-- * typec_set_mode - Set mode of operation for USB Type-C connector
-- * @port: USB Type-C connector
-- * @mode: Accessory Mode, USB Operation or Safe State
-- *
-- * Configure @port for Accessory Mode @mode. This function will configure the
-- * muxes and retimers needed for @mode.
-- */
--int typec_set_mode(struct typec_port *port, int mode)
-+static int typec_set_mode_data(struct typec_port *port, int mode, void *data)
+-static void pmic_glink_ucsi_read_ack(struct pmic_glink_ucsi *ucsi, const void *data, int len)
++static void pmic_glink_ucsi_read_ack(struct pmic_glink_ucsi *ucsi, const void *data, size_t len)
  {
- 	struct typec_retimer_state retimer_state = { };
- 	struct typec_mux_state state = { };
- 	int ret;
+ 	u32 ret_code, resp_len, buf_len = 0;
+ 	u8 *buf;
+@@ -270,12 +270,10 @@ static void pmic_glink_ucsi_read_ack(struct pmic_glink_ucsi *ucsi, const void *d
  
- 	retimer_state.mode = mode;
-+	retimer_state.data = data;
- 	state.mode = mode;
-+	state.data = data;
+ 	resp_len = sizeof(struct pmic_glink_hdr) + buf_len + sizeof(u32);
  
- 	ret = typec_retimer_set(port->retimer, &retimer_state);
- 	if (ret)
-@@ -2517,8 +2513,51 @@ int typec_set_mode(struct typec_port *port, int mode)
+-	if (len > resp_len)
++	if (len != resp_len) {
++		dev_err_ratelimited(ucsi->dev, "Unexpected read ack struct size %zd\n", len);
+ 		return;
+-
+-	/* Ensure that buffer_len leaves space for ret_code to be read back from memory */
+-	if (buf_len > len - sizeof(struct pmic_glink_hdr) - sizeof(u32))
+-		buf_len = len - sizeof(struct pmic_glink_hdr) - sizeof(u32);
++	}
  
- 	return typec_mux_set(port->mux, &state);
+ 	memcpy(&ret_code, buf + buf_len, sizeof(u32));
+ 	if (ret_code)
+@@ -285,9 +283,16 @@ static void pmic_glink_ucsi_read_ack(struct pmic_glink_ucsi *ucsi, const void *d
+ 	complete(&ucsi->read_ack);
  }
-+
-+/**
-+ * typec_set_mode - Set mode of operation for USB Type-C connector
-+ * @port: USB Type-C connector
-+ * @mode: Accessory Mode, USB Operation or Safe State
-+ *
-+ * Configure @port for Accessory Mode @mode. This function will configure the
-+ * muxes and retimers needed for @mode.
-+ */
-+int typec_set_mode(struct typec_port *port, int mode)
-+{
-+	return typec_set_mode_data(port, mode, NULL);
-+}
- EXPORT_SYMBOL_GPL(typec_set_mode);
  
-+/**
-+ * typec_enter_usb - Configure USB Type-C connector for an entered USB Mode
-+ * @port: USB Type-C connector
-+ * @data: Enter_USB Message details
-+ *
-+ * Configure the muxes and retimers of @port for the USB Mode that was entered
-+ * with the Enter_USB Message described by @data.
-+ */
-+int typec_enter_usb(struct typec_port *port, const struct enter_usb_data *data)
-+{
-+	int mode;
+-static void pmic_glink_ucsi_write_ack(struct pmic_glink_ucsi *ucsi, const void *data, int len)
++static void pmic_glink_ucsi_write_ack(struct pmic_glink_ucsi *ucsi, const void *data, size_t len)
+ {
+-	const struct ucsi_write_buf_resp_msg *resp = data;
++	const struct ucsi_write_buf_resp_msg *resp;
 +
-+	switch (FIELD_GET(EUDO_USB_MODE_MASK, data->eudo)) {
-+	case EUDO_USB_MODE_USB2:
-+		mode = TYPEC_MODE_USB2;
-+		break;
-+	case EUDO_USB_MODE_USB3:
-+		mode = TYPEC_MODE_USB3;
-+		break;
-+	case EUDO_USB_MODE_USB4:
-+		mode = TYPEC_MODE_USB4;
-+		break;
-+	default:
-+		return -EINVAL;
++	if (len != sizeof(*resp)) {
++		dev_err_ratelimited(ucsi->dev, "Unexpected write ack struct size %zd\n", len);
++		return;
 +	}
 +
-+	return typec_set_mode_data(port, mode, (void *)data);
-+}
-+EXPORT_SYMBOL_GPL(typec_enter_usb);
-+
- /* --------------------------------------- */
++	resp = data;
  
- /**
-diff --git a/include/linux/usb/typec.h b/include/linux/usb/typec.h
-index 10a783b738ef..b1ada82b4380 100644
---- a/include/linux/usb/typec.h
-+++ b/include/linux/usb/typec.h
-@@ -353,6 +353,7 @@ int typec_set_orientation(struct typec_port *port,
- 			  enum typec_orientation orientation);
- enum typec_orientation typec_get_orientation(struct typec_port *port);
- int typec_set_mode(struct typec_port *port, int mode);
-+int typec_enter_usb(struct typec_port *port, const struct enter_usb_data *data);
- 
- void *typec_get_drvdata(struct typec_port *port);
- 
+ 	if (resp->ret_code)
+ 		return;
 
 -- 
 2.47.3
