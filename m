@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291716;
-	b=5dNJ+OkYbJAef4l0Ufrq6Qq3WkrftQ8sEzv7wCxJuFvAzxkP2/9gV3O8CbcHry20l+rL
-	 UZdtWp3Dx7YefLdrVEyCfnIUQJtAuV6AD6iXuwoxK8PmAjFoR5G3Y+clvHbl8GPDw2p+6
-	 OtS+sqLzHfEsFC6TdCcZ4ai1WNgk4OOSl8PUCGtwt2t7lGd4kCAiYRPUHk6CDfjYv0tFI
-	 bL2iSGMadunBl676AYzi+xB8szMsVXHGmvNk1JVSzin2aXGMet3GOLR10+JdV5Q/Dfo+X
-	 hvE9CJ8YszhpxM1gDkbRvYmDKxEDmurnmdQjs8m4Gbw+0y8R8J+FNyJ41acwUiAtuXQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291716;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bIVQOMz0IPQCl5X6O5DKw6VXVBGF85Un4rGZ14z2Yx0=;
-	b=VlBelKbXS2vqD/BRLRr2kQuReLFF9wv8iFzY7dEa1myArrLtXQxa0DrbU9TjKuPbuk/G
-	 orslTocQMRYWWoAyeS1YPx9NEWztmt9IRbtvkhAy3Kcl7U64QMF8pmz42ZVMt/AFRR5jg
-	 FVvrHlZem4v8HataV4ElMOwYtc8foPOpplvXGOTRoOG4ygj4MelITQP+cV0XDuTZCN6Th
-	 6LvbtLOYksNBy8MRujp8QubTlTN6UlZMx59/EdGwyKQbMNt6o/wRBT3wG/RkKjmcwlA8l
-	 MyKEpTCKLi0RPJFVolt6x3pTLRSN9knlW0peMfl4KzyduP+umME8MIkJsvdnmA/xBtg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrmj0gg+;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798292650;
+	b=e0rh7H4l/xpsfxA9Ys8ajL+PDaM/P2nc1GkjZqN6g6xx/Uh0ECDii2foBXsSxEDar+CS
+	 sK15GzSCHndSr1587qY0UjI737/LTJHCrI051jmfckCoTMtOrhG1LtRfz1fvV27FiOkMC
+	 9B8Kbq18vWBL9ugSExKUz8aEuSiHSXsw4f480Rz7aMw1lJIjcOOxcGvTCpN7Ztcjn52Da
+	 L7J0f+YiLj1/sGRYnH2JcOd/9AXHtZJdQtcoSnVtAK45qgY6K/2ROuHhzaw5PL9M6sxAg
+	 0sLNc99Uj9QHlPhEEAF/kWbZZGm4k4aINeQ3m7ivQcN9OFwbal2jFGQ2OP0xwPSHiIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292650;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bs00vPMxYs3wxxae1pJ00Gze1r5nz7oGIkF/9S//ZgY=;
+	b=xGbNdzvjNCV4pVMlhAVO7AzF6wD55PB0l1gZXbXtcBHy072vagjatPyJGgZ1uTVtXYvM
+	 zj/XOO6eRDaQJad4WtDdtLUXej7F0M7dtBKlRLTz5mrxJZj+vETbpWQaWjYN/lbFgXX+e
+	 bJZy5WTZy0jqcHBk6qJhSTVI4BlvRtKlQqMNWFKsS8tejLS7Pb4wYiqNRbws+J2hcGaKt
+	 Kjl36oL0kNts+igWaPiZdNg1vc/iKos/v617z3Ff2Qjzmcl3gufqWrw8CfMvKSECPMad5
+	 taOCVH9ba7dhxM2merarspL6CsEgv0X1SNz9cGXpIFWSRJcVkO2en7YJps15l1NMzYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIBmZ4ls;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E943606A31A;
-	Sat, 26 Dec 2026 13:28:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED463606A31A;
+	Sat, 26 Dec 2026 13:44:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrmj0gg+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2981F000D9;
-	Sat, 26 Dec 2026 13:28:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIBmZ4ls
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798292649;
+	b=rjcW9UEqUdo917kDsB7W3yjCL9EZ7SXpQTf2Z3Pv3/REChVLAAoLCnwzgWTY9xjqIYTF
+	 QlywzalSOJYPXvgXZ81g+BSp1QeA7SIfIYgYJ3VHnyBkm5NDJ5bSXeqEbWVxuIzf856TI
+	 waLC9JO6yYpMMcs/Hv7jWGNKfT4xwvSjezKP194MF0jGY6ePINWo5jy4pSaQnz3cwPgx0
+	 SkvRAFfEiRqDRSnyCs25AJCsU5nzqwJZUIpP/im4LXCEMIiQJg+bzZ9XRkOqnwO6nWKWx
+	 r3eOplHEt92Z5cIGf0OiuR7gub+2xtkQkmcYQx5DFTPSceQLtx5/DJ0zhbJlGkXuXVg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798292649;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bs00vPMxYs3wxxae1pJ00Gze1r5nz7oGIkF/9S//ZgY=;
+	b=ZKK6Ruro4WEukGeBHOxWXeCMOrlo8NT7Q2/T0gx/COfjPDq5zJEmxUYJ9m/cFRehg0FE
+	 ZjEPsbsQAvO7M5Ev+y3LSkkvDz8uzMAk3rC0y/bWjb4AMDwDb9XDQFYUrLZoveedYOb2M
+	 1tGfwmNBkNSGAC2Zl3D6GLudRdFTTUweXx4BBocbtOU9PoXKAg2As1tjWJ7N/uNvG09T8
+	 5IEASReOnQwvIlqyZErhSAHhrmTXOEkB5cFjKZc5MOfAJTsCfShPfyKxb5ubAxUfTkIcx
+	 iaQEGxMWDqzQLls+Wi6xJere+uhOZoGDg1K+u6RUVSLww4w98H7VeuY7J6ItufZO+cA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id F35A81F000DB;
+	Sat, 26 Dec 2026 13:44:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798291715;
-	bh=bIVQOMz0IPQCl5X6O5DKw6VXVBGF85Un4rGZ14z2Yx0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Hrmj0gg+jSiO/8a3GuluI/uTGjjHmfZtsOttCcP8skB2h/0fve8KycOVB7SSQOUvI
-	 ts+Jkig34vH6K7Dlj+pIQXiJGZOrubqtQNDxbkXCGWaoJnmHcQqZHLoE6xlAo6c0kJ
-	 D+YOs/tBAT6UQWkvmwK6hd5bp+9o0YhsGuo5feUM0v3ROag3iXpnz9CUAFFgQLcyX8
-	 deW3el0AHaC/RYvax6f7hHo9hNcazueu36vV2pLzinR6lNymTK4x6x0vwiWEI1t7Zh
-	 6a4DSLEIsViH826eZsOwfcFjHAXmadIW3NKYi+XRcZkokwxRJHTym04c6aS8Mkc2AN
-	 DtOedEvdqRJig==
-Message-ID: <sashiko-outbox-288968@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sm6150: Add Samsung Galaxy A70
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Giulio Barbagallo" <giulio.b@blu.it>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226131203.15121-3-giulio.b@blu.it>
-References: <20261226131203.15121-1-giulio.b@blu.it>
- <20261226131203.15121-3-giulio.b@blu.it>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798292649;
+	bh=bs00vPMxYs3wxxae1pJ00Gze1r5nz7oGIkF/9S//ZgY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nIBmZ4lsKpMxpSOgyx667xDnDlM+7WntQ/UqmqalYX/F58GPDo9Lb98+zRhMGrXiW
+	 yohrtPGgFtuVZ4huxjNwZu4j3m3NeNnJDtxKZXCJFZR574Jr8yzL6uia4DBXLVDQZ9
+	 0WLANOOKJO8GDThK1N9fwxhhR7Bv7rcuU2mvE1wZUnrQVnu08xKJBWaMPYEdbTbPdO
+	 4e+/u0SE7+aWysKejdmE5LDV1haWsKJ1ioKnJQ2VjAmFNwsr5P6aGbbYpzI7LzDj8Z
+	 eZxpqh+1lyhwSR0/4j3uSTWAqed3ewVQ8xdVrepxzcPV0HXijMZiFKJ5hUxTDOc2rX
+	 p12QP/77HJvNg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 793D057CD2;
+	Sat, 26 Dec 2026 13:44:08 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Date: Sat, 26 Dec 2026 15:43:33 +0200
+Subject: [PATCH v2 01/35] usb: typec: altmodes/displayport: set the mux
+ before signalling HPD
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,161 +83,87 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 13:28:35 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-ucsi-glink-altmode-v2-1-1f61ceb72f8f@oss.qualcomm.com>
+References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
+In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ RD Babiera <rdbabiera@google.com>, Benson Leung <bleung@chromium.org>, 
+ Abhishek Pandit-Subedi <abhishekpandit@chromium.org>, 
+ Pengyu Luo <mitltlatltl@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Bjorn Andersson <andersson@kernel.org>, Jameson Thies <jthies@google.com>, 
+ Andrei Kuchynski <akuchynski@chromium.org>, 
+ Tzung-Bi Shih <tzungbi@kernel.org>, Sven Peter <sven@kernel.org>, 
+ Guenter Roeck <groeck@chromium.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+ Abel Vesa <abelvesa@kernel.org>
+Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1624;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=OWOpRedAE+zZds7F05xLlHR7mJ59j3799HSJlzrbnfs=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SOGta+JneN8WeVSCJIfvHaAMvdgobpiqNOG
+ yirCswkPP2JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EjgAKCRCLPIo+Aiko
+ 1TBRB/4lHNnRBjAfV/7T08f0gS0Jlt4GI7BJX7yNKuUCRWE4tgNzOzc4Jy+t4VDMv6ccFQxCSgi
+ ytmk4g/Jj+E/eZl5xBktgpr4yHxUjqQQQ0S/3lvbQuRnAXb73HtcST5tsSoHPG8mm4UL15QTcAC
+ 7WtKaj+dDYGutNHvho8P57DznIVt1VvSDo7gxdYiQ8gPOJs3ePATOcxZMCnW/LI4lKCkNglNAXT
+ c4iT3nG4IdKjAgBHu1IMkhifshmqplRqOPKcuE0j/qUESC60cG8oi6kDdw0lp8QAZpA41d2D5DC
+ fRjUiQtrbAzlaN+DQOZtUCtO/qEgMtI+gLRKe8RUVrX6XpAE
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] arm64: dts: qcom: missing GCC display clocks on
-  simple-framebuffer
-- [Medium] arm64: dts: qcom: unconsumed boot-on vreg_l18a_3p0 disabled
-  after boot
-- [Medium] arm64: dts: qcom: missing PM6150/PM6150L LDO parent supply
-  bindings
-- [Low] arm64: dts: qcom: missing DRMS properties on UFS supply
-  regulators
-- [Low] arm64: dts: qcom: deleting aggre1_noc clocks skips QoS setup
---
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-commit 1e45d50c4de11b71a46b77addfd6a5c3082939c2
-Author: Giulio Barbagallo <giulio.b@blu.it>
+If the HPD is already high in the status that leads to the first
+configuration, the HPD event is sent once the configuration is
+acknowledged, but before the mux is switched to the new pin assignment.
+The DisplayPort controller starts the AUX transactions right away and
+they fail until the mux catches up, so the sink is not detected.
 
-arm64: dts: qcom: sm6150: Add Samsung Galaxy A70
+Notify the mux first and signal HPD afterwards.
 
-This patch adds an initial device tree for the SM6150-based Samsung Galaxy
-A70 (SM-A705FN) smartphone, enabling regulators, UFS, USB, SD card,
-simple-framebuffer display, pstore/ramoops, buttons, flash LED, haptics,
-Hall effect sensor, RTC, and thermal zones.
+Fixes: 5a5ccd61cfd7 ("usb: typec: altmodes/displayport: Signal hpd when configuring pin assignment")
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ drivers/usb/typec/altmodes/displayport.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-> diff --git a/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts b/arch/arm6=
-4/boot/dts/qcom/sm6150-samsung-a70q.dts
-> new file mode 100644
-> index 0000000000000..3254bfd4d600f
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
-> @@ -0,0 +1,645 @@
+diff --git a/drivers/usb/typec/altmodes/displayport.c b/drivers/usb/typec/altmodes/displayport.c
+index 0b4ed1d41f2b..7708a3dddd28 100644
+--- a/drivers/usb/typec/altmodes/displayport.c
++++ b/drivers/usb/typec/altmodes/displayport.c
+@@ -203,8 +203,13 @@ static int dp_altmode_status_update(struct dp_altmode *dp)
+ 
+ static int dp_altmode_configured(struct dp_altmode *dp)
+ {
++	int ret;
++
+ 	sysfs_notify(&dp->alt->dev.kobj, "displayport", "configuration");
+ 	sysfs_notify(&dp->alt->dev.kobj, "displayport", "pin_assignment");
++
++	ret = dp_altmode_notify(dp);
++
+ 	/*
+ 	 * If the DFP_D/UFP_D sends a change in HPD when first notifying the
+ 	 * DisplayPort driver that it is connected, then we wait until
+@@ -222,7 +227,7 @@ static int dp_altmode_configured(struct dp_altmode *dp)
+ 		}
+ 	}
+ 
+-	return dp_altmode_notify(dp);
++	return ret;
+ }
+ 
+ static int dp_altmode_configure_vdm(struct dp_altmode *dp, u32 conf)
 
-[ ... ]
+-- 
+2.47.3
 
-> +		framebuffer {
-> +			compatible =3D "simple-framebuffer";
-> +			memory-region =3D <&cont_splash_mem>;
-> +			width =3D <1080>;
-> +			height =3D <2400>;
-> +			stride =3D <(1080 * 4)>;
-> +			format =3D "a8r8g8b8";
-> +		};
 
-[Severity: High]
-Does simple-framebuffer need a clocks property here to keep the display
-alive past late_initcall_sync?
-
-With dispcc disabled later in this file and mdss disabled in talos.dtsi,
-GCC_DISP_HF_AXI_CLK and GCC_DISP_GPLL0_DIV_CLK_SRC have no Linux consumers.
-In drivers/clk/qcom/gcc-qcs615.c, neither clock sets CLK_IS_CRITICAL or
-CLK_IGNORE_UNUSED and neither is listed in gcc_qcs615_critical_cbcrs[].
-
-Without a clocks reference on framebuffer, clk_disable_unused() will gate
-those bootloader-enabled clocks during late_initcall_sync and blank or
-freeze simplefb scanout on every boot.  Adding clocks =3D <&gcc
-GCC_DISP_HF_AXI_CLK> (and GCC_DISP_GPLL0_DIV_CLK_SRC if active in the
-bootloader display RCGs) would keep them enabled.
-
-[ ... ]
-
-> +&aggre1_noc {
-> +	/*
-> +	 * FIXME: Disable clocks since the probe triggers a
-> +	 * stall when configuring QoS.
-> +	 */
-> +	/delete-property/ clocks;
-> +};
-
-[Severity: Low]
-Deleting clocks on aggre1_noc causes qcom_icc_rpmh_probe() to take the
-skip_qos_config path (since qcs615_aggre1_noc sets qos_requires_clocks),
-bypassing static QoS setup for all aggre1_noc masters including UFS, SDHC2,
-and USB.
-
-Should the underlying SM6150 QoS or clock incompatibility be handled in the
-SoC dtsi or interconnect driver instead of removing real SoC clock links in
-a board dts?
-
-> +
-> +&apps_rsc {
-> +	regulators-0 {
-> +		compatible =3D "qcom,pm6150-rpmh-regulators";
-> +		qcom,pmic-id =3D "a";
-> +
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +		vdd-s2-supply =3D <&vph_pwr>;
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +		vdd-s4-supply =3D <&vph_pwr>;
-> +		vdd-s5-supply =3D <&vph_pwr>;
-
-[Severity: Medium]
-Can omitting the vdd-l*-supply parent bindings here allow vreg_bob to be
-disabled while active PM6150 LDOs still depend on it?
-
-regulators-0 lists vdd-s1-supply through vdd-s5-supply (despite defining no
-SMPS child nodes) while omitting all vdd-l*-supply properties for its 16
-LDOs, and regulators-1 omits vdd-l1-l8-supply for ldo1 and ldo8.  Under DT
-full constraints, regulator_resolve_supply() binds each unlinked LDO to
-dummy_regulator_rdev, so PM6150 LDOs such as vreg_l17a_3p1 (used by
-usb_1_hsphy) hold no parent reference on vreg_bob.
-
-Because regulators-1 wires vreg_bob (without regulator-always-on) to the
-PM6150L LDOs used by sdhc_2 and ufs_mem_hc, suspending those consumers can
-drop vreg_bob's use_count to zero and send an RPMh disable vote while
-unlinked PM6150 PLDOs remain active.
-
-[ ... ]
-
-> +		vreg_l18a_3p0: ldo18 {
-> +			regulator-name =3D "vreg_l18a_3p0";
-> +			regulator-min-microvolt =3D <3000000>;
-> +			regulator-max-microvolt =3D <3008000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +			regulator-boot-on;
-> +		};
-
-[Severity: Medium]
-Will regulator_late_cleanup() turn off vreg_l18a_3p0 30 seconds after boot?
-
-vreg_l18a_3p0 sets regulator-boot-on without regulator-always-on and has no
-DT consumer.  In set_machine_constraints(), boot-on calls
-rpmh_regulator_enable(), changing vreg->enabled from -EINVAL to 1 while
-leaving rdev->use_count at 0.
-
-When regulator_late_cleanup() runs 30 seconds after late_initcall_sync, it
-sees use_count =3D=3D 0 and _regulator_is_enabled() > 0 and sends an RPMh
-disable vote, powering off whatever boot-initialized hardware vreg_l18a_3p0
-feeds (or causing an unintended enable/disable cycle if unused).  If it
-must stay on, it should be referenced by its consumer or use
-regulator-always-on; otherwise regulator-boot-on can be dropped.
-
-[ ... ]
-
-> +&ufs_mem_hc {
-> +	reset-gpios =3D <&tlmm 123 GPIO_ACTIVE_LOW>;
-> +
-> +	vcc-supply =3D <&vreg_l11c_3p0>;
-> +	vcc-max-microamp =3D <600000>;
-> +	vccq2-supply =3D <&vreg_l12a_1p8>;
-> +	vccq2-max-microamp =3D <600000>;
-> +
-> +	status =3D "okay";
-> +};
-
-[Severity: Low]
-Should vreg_l11c_3p0 and vreg_l12a_1p8 also set regulator-allow-set-load
-and regulator-allowed-modes?
-
-Setting vcc-max-microamp and vccq2-max-microamp causes
-ufshcd_config_vreg_load() to call regulator_set_load() when UFS transitions
-between active and low-power states.  Without those DRMS properties (as set
-on vreg_l4a_0p9), drms_uA_update() silently ignores the load requests and
-leaves both rails in HPM during UFS idle and suspend.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226131203.1512=
-1-1-giulio.b@blu.it?part=3D2
