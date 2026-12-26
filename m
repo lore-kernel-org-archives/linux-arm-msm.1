@@ -1,109 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798243200;
-	b=BB0lL+xDXLxlzaMsPOPcPXwvrr6FJDOXt3iAXEx/Rj6OP3K90UiO0QLWG1Zl8W0duOWW
-	 hN1xoMFARg4vmjiNXAkfzF5JjqKZHdCV2VhNCvD2t74tVKPFWWMSMTuIEMchw0LyUj/58
-	 G23AJ8PyKACQspt/cjC0y1r3EenVBjgSimLpikcMBtBJey5Gzd2j2sC6l9cqefa5uPE7R
-	 DP3ShFUeD6HZOA5ONPKkHlGB4oqvtX4SFnOCvKLjPywysSvFFswMceNDl4PvN+A0M2Gxl
-	 1msloFGoyBg9mNjRqijYar+1ypNgPPUyGA4+VOTloinaX+CG5dq1VWT3y2yBVlKpTkA==
+	t=1798243237;
+	b=y+pWQR8CYSGt6Q5mwBqN2DmuqiJPzLfOSBigYM3+mLJ8bLmEVaO+ZZ1LUMKZSh6TbTj/
+	 But5DKvvqbCnez028HWclrQVF62ZUXA4DoVShRjj8xVx7obW/TK4nJSUKMH9GRCJq0iMj
+	 ZggmFrQgZ2OqUk4VnCsxBMIdjsD6gxSMmXifWdZa1j0VZSgfimdfbCCB3yQuldZ39ONBc
+	 xWdjxJSx+DsZIsUNbJh9kabHhF/AVragRX0HYM4htN0MDOKGrGZIsh/Z+HPCMpluYgQ+i
+	 +BelpambStFRKbIzoGFDsr1q5F18yZfepG710eGoX1ZVPOpwJRy3lSqw9JGzSnObL5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798243200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798243237;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1NWkBswwtCcpJvX1De3++xnr/a7RGlxVwKNFiocCTSI=;
-	b=REmu8rRVtINHBh2Fp0xYqkSKJHdY1JCiAOYy5uUu7ceuQ5hCVHvHCCaeV+UuvIJ6xA87
-	 eT81u+u3W3zdwvgfbxkzEG/tzgkUIOXPduuy5lbs2+x6tvJ2ejRWybr4U/WO3nmXRZOGr
-	 06yDPL4y9XdSPk2EyiATt/fbqFtzMoSxLRc5RZXs/FNzFn8Awz97mVzoQxkCEkHZPEfor
-	 ZrjLzmAwX5Gg2qWIz+O7tnKxai3Qv0A7Isvn8ugfH5+sRQxXwyCfTlYbibWhbH6pqcciQ
-	 5zj41AyMOxLybypUpRx2Q8jtTh8GnOBC/L4qoe3DbBD8CJauadXlkBLkUzpGENcLfsw==
+	bh=OXvo3osOZ/jkwY9GniOuUrcLCHFkh6GYOODlNWctXGk=;
+	b=EfinX/7u26MHpSBhi7koqxTc3oNSJTZy9b82gcgcTI5WaukkxnAiZ3/FZbs/GIzEWV8m
+	 Z1iaMwmrWOJgaoplnn64RScxBFzF6pvDHTB+7O1aQzUA8+3nEaR6FcVuoQdQk9kFg3w6t
+	 TRBQimfX+x6v2v/MPmIs8xfVLQoV/93rYq8NALU3K8WKYiSMM9NmEQMHgJXHF7sGT2BIl
+	 C/78zsa/heZsj18+VrWeP/haPZSpx7NfJoHEK8RSTQH0sMX4jFhSFni6fi/KSuAzptDFs
+	 3bQmmfYBmc/RzEl+MlT/OHApAh9GDv14x/VRNlbgsnyGGJUw+ONKEZrOPaMuVMzwoUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OjpVZWei;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKA6Gko+;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBC3606A31A
-	for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 23:59:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CBC3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FAE606A31F
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 00:00:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1FAE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OjpVZWei
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so20258985e9.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 15:59:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BKA6Gko+
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdb38d83adso27169525e9.3
+        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 16:00:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798243198; x=1798847998; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798243235; x=1798848035; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1NWkBswwtCcpJvX1De3++xnr/a7RGlxVwKNFiocCTSI=;
-        b=OjpVZWeiCm4guMaWprd1SkfPdtIcu6aoEk+JI9ZCTq+GFSPK27N3ZTS5cBJVtDo9+V
-         csdxfG6aoiae1EFogjc+jvvvB2MX4ZRTRSAgQr0BXOvun6nEXtrfNf0OSYa2Xb/TCfg+
-         rORyWhnOdrA9muPIohCkU0nAvj00FX0HI1ybkIxTFmYhAexEG05xsnS0oQb8zYWwyuJj
-         chu0jAhmpbGBy3KnzIgKRTMs59nf60FtOzDUrerd9lM0Et9blLGi4nKqA2NUfAeSI1Xi
-         YggFkxZDIodGI3tqJp0ZTqQUI0q1rAK6U656XGd9Wu4eokWlqKie/TTdsDhRMXj2K1t5
-         WySA==
+        bh=OXvo3osOZ/jkwY9GniOuUrcLCHFkh6GYOODlNWctXGk=;
+        b=BKA6Gko+vacQcrp2DySuwNf/p2ZAbhQWvD0yYS+gZIs956pSJhsbO5StZk+BMDApyi
+         mFz9XI9g1uycu+wZhzb9WyxJ4x/h28aWvWNa2IWJK0OsaHc4yNlGmBpdkiSpXMvkFTG3
+         avZkaVbg6wLi0iokcCJuJFx98HD+G4oxHZOtXTPCurruc95Md7tqtR58HJMwDpRlO7aX
+         +89E3yfZKAUMg/7crmehZlKB1Imvtqs1qNG0N44vt8rcxbZsXDrM2MCnEZoTyDXIYvHg
+         VbHhPOgTld6BTmtJKWdLySucZ2E/5bHJU0FbV/6rzT/+hAI9kAmWKKHcbsxgoP/ts8ND
+         bi2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798243198; x=1798847998;
+        d=1e100.net; s=20260707; t=1798243235; x=1798848035;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1NWkBswwtCcpJvX1De3++xnr/a7RGlxVwKNFiocCTSI=;
-        b=ylXvKj2mqhBsdYpqHUK7435EVDYWiiwHN3g4enD51n2ZLGSq8TVFWsa9cxuC4U812k
-         SbN2PW9hDQpi7c3KgryARORQYMxT1YL/wb9872hz+w6apbw7L/oh1A3BBBRrC5FZrlTl
-         /8dIIrMhUHxD3+XG/+WDdXXxtPcM2yYxPIWAy87ByaDWgZsSh22fSFctUtnibMMLF/9X
-         Rt34oVjgjhwpV7lQWhQrF85pfz00wOffzEambrV8SH6z9CqV+uakeX8fNY2P7zVhRzO6
-         TbaUp2Q+uNcPpXS7lQCsgbWmwUAwXtrR7MNGVCcNgYSP2S5tLlksHm5Bhh4fT3Q5FanX
-         1vFw==
-X-Forwarded-Encrypted: i=1; AL+hErEzpVm2ZXNVSFwHnOuz4lAtli8neSUlvhjmJ+uvyeneSKjS0/mDExd/QmA4Mk4aJO96VEHlCdMPXkGTRRKf@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdLcEh3d1VkFwVR0Z0tjPBU5YCrGHxprTLg8ESEdLTfqQNTKib
-	07PHAw0ERdp/BdphpdjcPXB8Jtdq1jK5u75jGm/UQy0MAWQgJo2G1bE=
-X-Gm-Gg: AZFdTZdi6fEnBtBUZI7ehrd16ZLcGNE3WFLxh/lVP16XVVSWWG9mxv2xGzrYr3Dcri2
-	uUVZEGisNRnScxzs1NKTZ+Kf/6hrhoNvssGl9xQViPbNgcmdS9QUNRO/7dNEK6wBvjgpQxBM2rp
-	vDCOWD6wnEhqjUiapF3oHyMMTkeuWvy/dS3tao0IBV2iGXP1dRP52BzqB5xpjvpls1RZWr86Isi
-	HBobxUYoWcHpaa7FrFpQmvwtPGdE73l+y59k9KOkvb75nzeow7Wsap+WNFLyUTyWe9D6OUE9/ui
-	zA2/plm1xyC9rWRO5fFIf3ZvtaDkF/biCss1GHSQWz9RL4Fx5M3MiRlWmQ+maeXTUfsZXWfS2KO
-	GjlNHBSuryd+M2SSNpQcyndzWYyOyTkcXKCrxK0QOYAxWMQ+27iJLHg1kBmzow80Vv3LRR6wvT8
-	oNpgljKP6zubThkEIqb/ewZGZcxws7Xo/iyEB9KwRaZYZyMgR+w5l2/xmiensvYPSdIEFpCnmfE
-	H13UZR2mxGZf2p+7xAaJS68ZQvTWl6Rrp5zH9r7YyVdfZjECeiEhvPpsB21TtCRB4zO7RCsb2wF
-	OEkX1HYOb0NbznWjFJgeo2exG2vyjXbA89ZhtQsv+QK5CTbeRuXTThc5ira7Zo0g7Z0w72LB+RB
-	MFH13qIZJviqvUCZP6Q==
-X-Received: by 2002:a05:6000:200c:b0:4ef:ecf4:f6d4 with SMTP id ffacd0b85a97d-4effe8b98camr26267873f8f.7.1798243198478;
-        Fri, 25 Dec 2026 15:59:58 -0800 (PST)
+        bh=OXvo3osOZ/jkwY9GniOuUrcLCHFkh6GYOODlNWctXGk=;
+        b=MuQu6lPBJO20qTAlCDBg5+69P1R9uH5RbLYqmabsH2LBeTNCZr5t3n6WhS805zfPwA
+         qWvoTseDNvQ2akOd2npaj5HA9uBcSfKwfKOUI/3DKnvCV4URSMAXn5envLelxjLvxT1u
+         edppczddKbt8cg3MGeyYUWnCWE7qXVYnzSbKP3sAuBdzeZiG0oxjinuEOgDd7NIcWosC
+         za6yXzYSlbLy2ax2u54aLAHWqUdPBjYtAZXhrSEAVyfR6ZvNBOu0EQcJJd/9xTeLYoJG
+         VqGOKcVAyVs6xuKnnqhUEAf1wzCXVndaUk/D5rltMxzDF05Y5iySJpNh8qnJTzCkUoBB
+         G1dQ==
+X-Forwarded-Encrypted: i=1; AL+hErHft2Tl1zP2OJnV95dtZdFXvXZW4yIfR/YvI2EGbQguq439WMlmmW9fl6/6o7RUuOHxGJpzk/rzSQXr3kEj@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvB/ETeuF15hLtXJp6rUI1VY8p8cPFfkXQwt3R1y0nkfbgr4cH
+	CaN0G0v1nl50UsOJsEV3by8TXPPvyBB5rhZ86UyZdJbxx5QU4c6qF1M=
+X-Gm-Gg: AZFdTZeXPMWKtW/2w2APynk8OFP47jPT1VM+aNY8kEBhS+O8/Keyt5XEoepmGjCnqHk
+	m3wfbPkJu84LelYs12VubXg7PdlWA9HeR2Gb+JDt28FvL5fcmZes7ZFTn6Sv7I/EDSqXZG5z2Fm
+	b54TXkAkgkivs5mc51yhswBtJ8g7VrP5V2Zw2O6Loy1zGj6lAYk8KewGq15AoUYVZzhHHqFwgej
+	ZTmFH7Gm70oSLektIyP2KXOykaVHhuPIrRZ/8bB1bipkrdCnD4WMihJSJh7iQkbMVUNZthF0+ik
+	rn2fzOyowevw2hky4Vobo21AsvlUsokDN6rOIgmZUqjmsVcFSMksGXs+7VQt744mU9vurv6xJ0a
+	lVnVTohSLnT7N2VWQxw1Kj4RkuUGd2uE8epxpbkxWEu1wCpTRi3kYEbkR7XMb+Qr3R2lczIvIvw
+	9VDkLNjZPudoisVdUp1+CsGbmelikS46PGqJA+xeLQZp8TGgCDobU2j51Z+bALlf2qmJrsjEB/y
+	otCHgGC1k060DbvGr4ONe4XX3plBvA4cWJw5KaIQNDkWYaN8W9ttfaciX3Wr0Vf10S2hNwSL/o2
+	UtcdyAEOl8NRSFBgWFzaLlKxya5YhtKZX3oC2ISUUzu3tWi7Ew2Pe2eqBs934IHPFpAicoq1lGd
+	FAInxXWJQRh2S9uMvOA==
+X-Received: by 2002:a05:600c:e544:b0:4bd:993b:bc0d with SMTP id 5b1f17b1804b1-4bdcf8e87aamr163498725e9.35.1798243234985;
+        Fri, 25 Dec 2026 16:00:34 -0800 (PST)
 Received: from gm-5411 ([193.207.99.255])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm38203548f8f.25.2026.12.25.15.59.55
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm374652275e9.4.2026.12.25.16.00.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 15:59:57 -0800 (PST)
+        Fri, 25 Dec 2026 16:00:34 -0800 (PST)
 From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
 To: 26rote@gmail.com
-Cc: Laurent.pinchart@ideasonboard.com,
-	airlied@gmail.com,
-	andrzej.hajda@intel.com,
-	dri-devel@lists.freedesktop.org,
-	jernej.skrabec@gmail.com,
-	jonas@kwiboo.se,
+Cc: abelvesa@kernel.org,
+	andersson@kernel.org,
+	johan@kernel.org,
+	konradybcio@kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	luca.ceresoli@bootlin.com,
 	lumag@kernel.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	neil.armstrong@linaro.org,
-	rfoss@kernel.org,
-	simona@ffwll.ch,
-	tzimmermann@suse.de,
 	yongxing.mou@oss.qualcomm.com
-Subject: Re: [PATCH] drm/bridge: aux-hpd-bridge: replay last HPD status on hpd_enable
-Date: Sat, 26 Dec 2026 00:59:53 +0100
-Message-ID: <20261225235953.24982-1-gianfranco.mariotti94@gmail.com>
+Subject: Re: [PATCH] soc: qcom: pmic_glink_altmode: Report HPD low when leaving DP alt mode
+Date: Sat, 26 Dec 2026 01:00:31 +0100
+Message-ID: <20261226000031.25006-1-gianfranco.mariotti94@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261129232930.353-1-26rote@gmail.com>
-References: <20261129232930.353-1-26rote@gmail.com>
+In-Reply-To: <20261129232915.468-1-26rote@gmail.com>
+References: <20261129232915.468-1-26rote@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,26 +106,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Yongxing, Joonhoe,
+Hi Joonhoe,
 
-We ran into the same issue on a QCS6490 board when cold-booting with a
-USB-C DisplayPort monitor already plugged in.
-
-One thing we noticed while testing a fix locally is that caching
-last_status in struct drm_aux_hpd_bridge_data still leaves a window
-where the initial event can be lost. Because drm_aux_hpd_bridge_data is
-only allocated in drm_aux_hpd_bridge_probe(), if pmic_glink_altmode
-fires drm_aux_hpd_bridge_notify() before the aux_hpd_bridge driver
-probes, auxiliary_get_drvdata(adev) is still NULL and the notification
-is dropped on the early return.
-
-Putting the cached status and lock in a small wrapper around struct
-auxiliary_device (allocated in devm_drm_dp_hpd_bridge_alloc()) avoids
-that and also gives a single mutex to serialize notify against the
-replay work and hpd_disable.
-
-Yongxing, are you still planning to send a v2? If you don't have time at
-the moment, I'd be happy to send a v2 with your Co-developed-by.
+We hit the same issue on QCS6490 after 5090ac9191a1 -- unplugging a
+USB-C DP cable sends a notification with SVID 0x0000, so DRM never sees
+the disconnect and keeps the DP controller and QMP PHY on. Tracking the
+per-port DP HPD state and reporting disconnected on exit fixes it
+cleanly for us.
 
 Thanks,
 Gianfranco
