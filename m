@@ -1,79 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798292660;
-	b=DB5xgPKR+8GXP7Kmr8d88RGmfnlw56Bwk5b5ABilf2vYDGUm+ni1nZu8GKhFfv+msR8i
-	 slLUShLDVNegd3ydci3ptinYUuQLvi9BH0gzjATPcvdyi90HeW58nYuscOABZMOMPKlEl
-	 AEI+u6738gl86Ny6z9TUmNfbTdnPTfAUl0FuAYRQjbC+5jkBkSvBmHqs4QqBqzB+Av9D9
-	 DwwwoY7oUtBsMFMCTP0S/zSdwShwLb5GItfPpBKTNfSrNS2mo2fXjXWZs/DFN81//cDpm
-	 KBkuzSyUfcD/f3V5nD/1X1IWi3b4duUJpNMqbteYEL3BY6OUyjfvb30OWCXtD2HoHzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292660;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZboZOJOMoXLkmP70QCrIXAaoaAU/85Zq3UcHUdVuUDw=;
-	b=oHP01Z7Jz59/D5vC8I31tefL+ql3NOv5Tk4KrQF2LxTlqfXNGTgbLSkO5SaqaH4pKODW
-	 4BwokRDE4pgRXxXP3TBmmojfpUvAp5N+NVcdgS+9d8Lo7U4o5JtYX+wml5xocLK7K6kz/
-	 08AMF1UC9F8gXVETn9O8IUBA+sILlg1l/2ceITdL1CQBBM1CnVkPLfUWubOV9vqa9ndI8
-	 DJkCoL6Jrrp8BdrgZokaN3NB5R0+eJe7V9bvzpiJz674NbBbPV8W3VEUGI82TMZ8G21+w
-	 NIHxrFyqvRt/d8zsTRl+XMbMPP3ympEd/mOy+bHf526/L8CqzZCWUVPVTCbsAh7jt5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xo3qtr5A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34C3260A6F55;
-	Sat, 26 Dec 2026 13:44:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xo3qtr5A
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798292660;
-	b=jrOdxLzqyt+nOt6nafu0DTmHrGZLpuLXEI58lLC+4Pa8OSL5XFyRtN/DPkLFs9jkpMZR
-	 7zua5tpn0/StPycC2HqeabgG9XujJuDFFOBpmPehAw0KcVsOu6ljomYr5XnUU6IH24pIZ
-	 V8bE3/xdXv6jKJDv0isxwh+yMN/nOWI7RvtTsrXuFejqOIIu9oJTsqOXAefXnib5KCRJ4
-	 eDnjeAWUGsGvhdTtGy1gRo4qCzO3tlbtDTyWL3/4sYPcuTi1Rx2RyN3qSpxLz9LqXpTkf
-	 Y/BA/K2NbEScllEgjVraa1rViWssEafsDKZUQF8y0bEdOu7KaCf7c/zomlwHSCCms5A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798292660;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZboZOJOMoXLkmP70QCrIXAaoaAU/85Zq3UcHUdVuUDw=;
-	b=qJH0vhCVwAxxC2eoNkFS4QxHXtOWjAjGK9LJUmEFw4C7wzBnbjNR88lQt99tmEB+elMT
-	 pHKeHItYcC/olB0pv9AACoDKdO7cj5X5MFYK+V5F+MzsPfoM/xaFMf7iyB6Wt18d0JEmW
-	 3cLoXaxx+IabEnjAFtY4dtqwQNXgV5/AdpIkfTsH+c9qsRhP5AyTKMXoe30UDB+5vNUfW
-	 Djgu8D4ywBTeWOz0jOFuy/Ztpdl2+dG6ep8pXnCfYvv9DL0Ko7wfh4IyoVi9ryKAbOrkE
-	 At956iuXtEL6TT+dfHmKZZONr7jws/Fd7IwQYpIxtRzNmUdOhd3BVEJ5FJTohnMTzYQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798292968;
+	b=k9IcuhZ9ttL/epFPGcwBibKGGBsv3AYi4wC8SwjKN4U2SFQg6zEM2zEhVfKCbb76xwtN
+	 aXd+BrcqJO2QnUwnq41EU2Ysc2ZK4g9Tl9WBrJvjfhat2YzUqxGEPm7dYP0Nq9yMaY4Ph
+	 G1CsLLJmQqw40qgOi26EXiGoudvTh8EVSMoPiR+3RpKbUJT9SBXIMy7VDLvBi3Q1Ei0K6
+	 EXaTvYQuwMFGLU+OYhpyM4kffC2ioIK4EP28CRPbt8USNxnxVv+D568GH/hkaNr6pPRjW
+	 prj6h3tEzdrsi4/xDTYJrfL4gsP4824t82LeFzjOqngi8IoCPuVFoOI/vgZYBs66dHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292968;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=YXup39edkCZI4ymHuNMvC/6B8KSf3caiaOiEpXWV6T4=;
+	b=oaej8eTpnmb/imewq27TfTyfkTj11Ro46Zi4kpYlZsEJENR089G+fPzi+IACABZytfMK
+	 IvBkI3DmY37UxPetRu3RWPh1YxVFGLmWRP+8L6JJOP4pSAcpQ8MVonTtcLl1GPXLSsRKS
+	 FA7cpX1VgZN5PAe9NwemlCWhhXutBAn37IW6YN5sSvuaox76hk84hmV0PyGytzbf6K/Rp
+	 3MLkS4F8CXsmcjaLDNEhoBABgXkNO3vI81p3QM8PdjUCC8FuJ/H71+25nHDD7n7lDt6Qn
+	 t9ahD6oDm+KstF9nNXvQ9zADTHlV09JrORt/pz8vDVnEHpjTsjCw6c/iJW3IzoALDUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Cr/xo/UT";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bz6mKhLr;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9DE31F000DE;
-	Sat, 26 Dec 2026 13:44:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292659;
-	bh=ZboZOJOMoXLkmP70QCrIXAaoaAU/85Zq3UcHUdVuUDw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Xo3qtr5AWx6/4ukm8L6f39G+2tj0cGzR1w7K0fo9jrBqwiXGZ8f1SJgdv6JBdgrOE
-	 zfP6WZgguNy2P5Xseul2kVH/BUZJQqZWwk0F5Ao8nBOFpssB8Y7oOO21ZSrN9lu765
-	 8xNGuNH6yUv+hr4wSubgJTLbG5QGD2JdHbn1bhD4kyM+1XDE8bR7QNtRsQzEosRKGH
-	 ahCui/LC0dPthA7mTzp6z/ihS8FFuOPHSqtU7CxWz5g3SXjrAH8dlgfd8hAsG5VUcS
-	 OLVscOEaa2V+hd3jIgEuqlsrv4Qn8igu6cYtM4Jroi1W3O80Ljm+MOXNtol728JBLj
-	 3mwri2L2wGPNQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2C5E557D3B;
-	Sat, 26 Dec 2026 13:44:16 +0000 (UTC)
-From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:44:02 +0200
-Subject: [PATCH v2 30/35] usb: typec: ucsi: read the cable again on a
- Supported CAM change
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE39B606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 13:49:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE39B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Cr/xo/UT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bz6mKhLr
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQD730x2331868
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 13:49:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=YXup39edkCZI4ymHuNMvC/6B
+	8KSf3caiaOiEpXWV6T4=; b=Cr/xo/UTL+kXvvFldscwWPcYv4Co4rdBmHBcm5Ui
+	zDuNWqkl2LUnh58yiKF1CO02uU4KDR8sPSBn2mfXHIRLib4t0Y83RfzNgXF5IhqW
+	Kj7xJf4uI3gb1gNlife63O30JOhtkfh6McxAnE0s+NJnSLEKE/UHhajQvXmo9AZi
+	z3NW2dQwA3MPdP5q17/TElsaXQ/RoIRHPc6LkxwW9R3yjYH0vuzPBcgw9f+Ti/qX
+	wzFYpPCHY2njfI2NZgd/8p17+8P4sJjJ9b2E56QPiZ1hSaCjTukfMJXiD0pUeswJ
+	rSNuRnUHi7zgbBFA86wMCs63agWinYvUPfCM8oo17JDPNg==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt39f8wvw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 13:49:26 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9538d0fc59aso850149185a.1
+        for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 05:49:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798292966; x=1798897766; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YXup39edkCZI4ymHuNMvC/6B8KSf3caiaOiEpXWV6T4=;
+        b=bz6mKhLrBrieIRrw3gdGejALBgAswrrs7Hx0lqVSNud5glxzSFG5yxlzCLeqmOWatk
+         mFDNn9WuFCFWiD7br5NG602UMHlhcG+PQUy0R+OatsBdlyyGQpL77+UGv57PJXG/d6j1
+         8v9k5QvaLLzL3GKWKnb+wgvh+5hUJBH1l17JhRvdH7upG2zboeYk+cbMY9MYrzb+PdPQ
+         h1DPa5VRyF2j02gOxgNM+kqyQ/1AEozpRaVp7ePatTWgfNwJMekEm1RK0eTj64qNbMx7
+         h30c6tVnBRUHcl0mYdMwD9LtZKW4A51r6r1xq5O7tE1OIIvohcXTL8UHk4hjOeqXkX3u
+         rPiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798292966; x=1798897766;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YXup39edkCZI4ymHuNMvC/6B8KSf3caiaOiEpXWV6T4=;
+        b=vD6xNesAbF6j4oQDzRQLurGg8cL5kWZWAe4a6JxGdYqZMH3pCenWuf2GoiytBYio4z
+         Hdt2K0+N/hdZfXAcZ5Yh+6Wnl0BCJo32BonWwwdJdljnxsonST5w7xHH3pRaAWZj3H1S
+         KhEOZodHQunMGmf+go4HtH3fPS4eVL06dbu3csglLsywsIx1LIBHnsemOyzZgyoqElfY
+         MyhJXbuR6QUJ4dyyX20gPz6J3wANZs1kpdh+thvbQL2nZJig64WsA+rzpNhs7bAvVdUW
+         tw0quYEMZtn2d5FV3nHEdzq0FHDvSAuXSuNo+MXkPnN15N0isxGrTC0Wm7se+p2tyXjj
+         DX4Q==
+X-Forwarded-Encrypted: i=1; AL+hErGap4+r6UlBFNLDPOUqgStcExnt5qWBSBCLEwM3xxN8nZDXsFpT7kijlCfyQ72+RqKKO0F5eJefj7Bz18vg@vger.kernel.org
+X-Gm-Message-State: AB4q+uHju1t8zi1vLkBraDKbYGmbRJT62e/PRGDXquc3useh1qQnXqhC
+	ablik1HAQ24TWd+1TUp1AB9WXSLSfsPPFEMTxmqW/3UNvI1Mzk1J4MUAU+BwEJ8D+Uu7r9gfyKk
+	O89oWH/cBEgkicrqeCfufIknbzcG7q5B/Kxvbijror8ZezrjqQkQYLjjOFJgT4WUYe6Rs
+X-Gm-Gg: AZFdTZfDA9wH4sxkwyul1HkD18pcFo6rspRvz8rq14NQKdZThDSBCJ0szeA9Mx6GNMa
+	zy4k+26QvS7f3m8lV/uC7yUhugjWHTG0knPNDTlE6RlrQd7QImND+wmLcXcTBncKRos7oJrFQK/
+	U2jGANy+U7GZA0YTMgHUOfLJ9tOqJGVoKBW5O+HypM7rET1kPaigEoVAwLRH8/znDQ1pVHhlyym
+	cXZSW/l/R9NqOkKih3m/VFMuW1Sma/OQFyOWIUdLqCTwf7r6kmhLI3m+Uh+X6lCGp0pj6C6KRW4
+	/2DecOzlO8ru4+311fyi+OcsJ185Qu1UFZlTm/81Qqg95VPIk7uEIcx3buFXwCNBl34d2yD3Hl6
+	7ovuK/NOHLiRWO7YczmVxUNKClTtX3el7M2kMxU/ddn+4szEaElPSct3wXkLVoYZVHtPMkrlWiU
+	Lkm+otrhrTLBLZ1znr4k97Ks7CGYx1P3s5nrRscjqFg+BaxWhxvdtQhHCZQrl23ujGmVhHHwLI
+X-Received: by 2002:a05:620a:3183:b0:94b:880:1cb3 with SMTP id af79cd13be357-9562bd1d74dmr2641396485a.46.1798292965877;
+        Sat, 26 Dec 2026 05:49:25 -0800 (PST)
+X-Received: by 2002:a05:620a:3183:b0:94b:880:1cb3 with SMTP id af79cd13be357-9562bd1d74dmr2641393285a.46.1798292965382;
+        Sat, 26 Dec 2026 05:49:25 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5dd1325e0sm899120e87.53.2026.12.26.05.49.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 05:49:24 -0800 (PST)
+Date: Sat, 26 Dec 2026 15:49:20 +0200
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: 26rote@gmail.com, Laurent.pinchart@ideasonboard.com, airlied@gmail.com,
+        andrzej.hajda@intel.com, dri-devel@lists.freedesktop.org,
+        jernej.skrabec@gmail.com, jonas@kwiboo.se,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        luca.ceresoli@bootlin.com, lumag@kernel.org,
+        maarten.lankhorst@linux.intel.com, mripard@kernel.org,
+        neil.armstrong@linaro.org, rfoss@kernel.org, simona@ffwll.ch,
+        tzimmermann@suse.de, yongxing.mou@oss.qualcomm.com
+Subject: Re: [PATCH] drm/bridge: aux-hpd-bridge: replay last HPD status on
+ hpd_enable
+Message-ID: <q6bmhl3hk6ipvshtwpahu26v3x6elpetcmxim3h47w5ruxzmcl@j7yrorftwwq6>
+References: <20261129232930.353-1-26rote@gmail.com>
+ <20261225235953.24982-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,182 +127,67 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-ucsi-glink-altmode-v2-30-1f61ceb72f8f@oss.qualcomm.com>
-References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
-In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- RD Babiera <rdbabiera@google.com>, Benson Leung <bleung@chromium.org>, 
- Abhishek Pandit-Subedi <abhishekpandit@chromium.org>, 
- Pengyu Luo <mitltlatltl@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Bjorn Andersson <andersson@kernel.org>, Jameson Thies <jthies@google.com>, 
- Andrei Kuchynski <akuchynski@chromium.org>, 
- Tzung-Bi Shih <tzungbi@kernel.org>, Sven Peter <sven@kernel.org>, 
- Guenter Roeck <groeck@chromium.org>, Konrad Dybcio <konradybcio@kernel.org>, 
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4619;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=WuuYTeyJFng/VCGpC/3GyGKGdHNEV1tamF/II6OZYgM=;
- b=owGbwMvMwMXYbdNlx6SpcZXxtFoSQ7b+kUVt/qdKuHKs3WzjimOM16lF3jJrvO4mmnDWUr3uy
- Xzz1RadjMYsDIxcDLJiiiw+BS1TYzYlh33YMbUeZhArE8gUBi5OAZiIJiP7/yJxB5cLHutem6pP
- FfaJSWiSrj/duvzp+zdt/4JUrznY7kzUS/z8MVGe/aDQo0cFrxRVd4XXs+5tO/BQpl9/zvoplu+
- PLpLQfbOcV9FlwvdoZT2vaJ5v0uuyZ/msZqtY8dHRav22dkW/CKbZDIGyzWKsNye2hJhFJLM+n5
- 7Lf/z5mqL13wt03GbLrSzuz3/JxPmquin2n2H2uy3nguef5453jNP0k1qU27HsSIK7ZV/OMdeNd
- ytuFhXcP6bAmCTi+kzeJqR2t/W9xyeOCVl9kuj9c0ozqGD1lkvbPSrKj99Vrrlww2L/8bC9TKyc
- 17mnVggbKgYyXdmecr5B3+ke/8FYtXlnnkeICLi5SW0HAA==
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Endpoint-Received: by B4 Relay for
- dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
-X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reply-To: dmitry.baryshkov@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261225235953.24982-1-gianfranco.mariotti94@gmail.com>
+X-Proofpoint-GUID: DFt-v-KcAU2NUP_e3mL4uJxRGQF3gMw2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1NCBTYWx0ZWRfX29tOJo6Gc0Ve
+ 2rLlNe4MpWtfk9s6LDLyS+mkGN33l/SuOLEh1VpSdJKf7+oW3pLZcFyjEuut2NJdF4IA4mGSR0u
+ XGcSdotX80ioyDpGNdqWXrtoPH0qkm2MPHoqinpOpXwa80NCuywfJQog8/Kaf60MsjMfsLs+/rR
+ tWCP2V6jRP/c4sy75v7Ya7OI4rCOCmMaLxhmBiKjTJ/kf97BMfAOyyAHrO3qVacttzN1c9q5xLN
+ ySxjPTIXm25zgID4ehw86FhQ9zR9TDoOBvi5k6+DsJfJ9R2HDzYxQeMQPamykQpzjzO9sBR8t8k
+ CYjzGX0bzFMF+OR7yR8qGUJnlQerjXzWdEQqD0bWjTC3wfHCueTt7cnCFUrfy2XXWEaGiWlh6YX
+ 0TVI3ONtqojqg4e85otPCOMFlEgrYryh2jrov49zTHjN3sM7hBiNYjb4vHnTZTwEgQoDKV+OmUP
+ 0EwjxOBP8KCO9fM5IZQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1NCBTYWx0ZWRfX+UljN0AP1iAf
+ RKvPCBf8X3Dp3lWlm2KQ1O0FDTJB071S6hon+iX+zUqWU4Ik6g6nT5TIdr9II6TgYPx+ukIViR3
+ G369g2M4xCEUA7Bv45S5wef9gmvWmTc=
+X-Proofpoint-ORIG-GUID: DFt-v-KcAU2NUP_e3mL4uJxRGQF3gMw2
+X-Authority-Analysis: v=2.4 cv=G/OJgNk5 c=1 sm=1 tr=0 ts=6b2fc5e6 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=fYkAxYkqnh1IWBWJHFkA:9 a=CjuIK1q_8ugA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-26_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 impostorscore=0 spamscore=0 adultscore=0 clxscore=1015
+ lowpriorityscore=0 suspectscore=0 phishscore=0 bulkscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612260054
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+On Sat, Dec 26, 2026 at 12:59:53AM +0100, Gianfranco Mariotti wrote:
+> Hi Yongxing, Joonhoe,
+> 
+> We ran into the same issue on a QCS6490 board when cold-booting with a
+> USB-C DisplayPort monitor already plugged in.
+> 
+> One thing we noticed while testing a fix locally is that caching
+> last_status in struct drm_aux_hpd_bridge_data still leaves a window
+> where the initial event can be lost. Because drm_aux_hpd_bridge_data is
+> only allocated in drm_aux_hpd_bridge_probe(), if pmic_glink_altmode
+> fires drm_aux_hpd_bridge_notify() before the aux_hpd_bridge driver
+> probes, auxiliary_get_drvdata(adev) is still NULL and the notification
+> is dropped on the early return.
 
-The cable is read once, a second after the connection. A glue driver
-emulating the cable details may only learn them later: the PMIC GLINK
-firmware reports the cable speed and type only when it enters the
-Thunderbolt mode or USB4. By then the cable has been registered without
-them, and the Thunderbolt mode and USB4 get configured for a passive cable
-at the lowest speed.
+This is a better solution and it might work, however I suppose that [1]
+should be a long-term better solution. With it in place the HPD is
+signalled when all the subsystems agree upon the USB-C link state and
+the negotiated AltMode. Would you be able to check if that series fixes
+the issue or if this patch is still necessary?
 
-The cable plug modes are among the supported alternate modes. Read the
-cable properties again on a Supported CAM change and register the cable
-again if they have changed, before the partner modes that may depend on
-it. Check the cable right away when the partner turns out to be a USB4
-one as well, so the port is configured for USB4 without waiting for the
-delayed cable check.
+[1] https://lore.kernel.org/all/20261215-sc8180-pmic-glink-v1-0-09b35217f99d@oss.qualcomm.com/
 
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/usb/typec/ucsi/ucsi.c | 42 +++++++++++++++++++++++++++++++++++-------
- drivers/usb/typec/ucsi/ucsi.h |  2 ++
- 2 files changed, 37 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 1351d5a1874f..3a1d646df891 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -1086,10 +1086,15 @@ static int ucsi_get_cable_identity(struct ucsi_connector *con)
- 	return ret;
- }
- 
-+static int ucsi_check_cable(struct ucsi_connector *con);
-+
- static int ucsi_check_altmodes(struct ucsi_connector *con)
- {
- 	int ret, num_partner_am;
- 
-+	if (con->ucsi->cap.features & UCSI_CAP_CABLE_DETAILS)
-+		ucsi_check_cable(con);
-+
- 	ret = ucsi_register_altmodes(con, UCSI_RECIPIENT_SOP);
- 	if (ret && ret != -ETIMEDOUT)
- 		dev_err(con->ucsi->dev,
-@@ -1199,7 +1204,7 @@ static void ucsi_unregister_plug(struct ucsi_connector *con)
- 
- static int ucsi_register_cable(struct ucsi_connector *con)
- {
--	struct ucsi_cable_property cable_prop;
-+	struct ucsi_cable_property cable_prop = {};
- 	struct typec_cable *cable;
- 	struct typec_cable_desc desc = {};
- 	u64 command;
-@@ -1243,9 +1248,24 @@ static int ucsi_register_cable(struct ucsi_connector *con)
- 	}
- 
- 	con->cable = cable;
-+	con->cable_prop = cable_prop;
- 	return 0;
- }
- 
-+static bool ucsi_cable_changed(struct ucsi_connector *con)
-+{
-+	struct ucsi_cable_property cable_prop = {};
-+	u64 command;
-+	int ret;
-+
-+	command = UCSI_GET_CABLE_PROPERTY | UCSI_CONNECTOR_NUMBER(con->num);
-+	ret = ucsi_send_command(con->ucsi, command, &cable_prop, sizeof(cable_prop));
-+	if (ret < 0)
-+		return false;
-+
-+	return memcmp(&cable_prop, &con->cable_prop, sizeof(cable_prop));
-+}
-+
- static void ucsi_unregister_cable(struct ucsi_connector *con)
- {
- 	if (!con->cable)
-@@ -1254,6 +1274,7 @@ static void ucsi_unregister_cable(struct ucsi_connector *con)
- 	ucsi_unregister_plug(con);
- 	typec_unregister_cable(con->cable);
- 	memset(&con->cable_identity, 0, sizeof(con->cable_identity));
-+	memset(&con->cable_prop, 0, sizeof(con->cable_prop));
- 	con->cable = NULL;
- }
- 
-@@ -1510,11 +1531,13 @@ static void ucsi_partner_change(struct ucsi_connector *con)
- 			typec_set_mode(con->port, TYPEC_MODE_AUDIO);
- 			break;
- 		default:
--			if (ucsi_partner_usb4(con))
--				ucsi_enter_usb4(con);
--			else if (UCSI_CONSTAT(con, PARTNER_FLAG_USB) &&
--				 !UCSI_CONSTAT(con, PARTNER_FLAG_ALT_MODE))
-+			if (ucsi_partner_usb4(con)) {
-+				if (con->ucsi->cap.features & UCSI_CAP_CABLE_DETAILS)
-+					ucsi_check_cable(con);
-+			} else if (UCSI_CONSTAT(con, PARTNER_FLAG_USB) &&
-+				   !UCSI_CONSTAT(con, PARTNER_FLAG_ALT_MODE)) {
- 				typec_set_mode(con->port, TYPEC_STATE_USB);
-+			}
- 		}
- 
- 		if (ucsi_partner_usb4(con) && con->partner)
-@@ -1563,8 +1586,12 @@ static int ucsi_check_cable(struct ucsi_connector *con)
- {
- 	int ret, num_plug_am;
- 
--	if (con->cable)
--		return 0;
-+	if (con->cable) {
-+		if (!ucsi_cable_changed(con))
-+			goto out;
-+
-+		ucsi_unregister_cable(con);
-+	}
- 
- 	ret = ucsi_register_cable(con);
- 	if (ret < 0)
-@@ -1593,6 +1620,7 @@ static int ucsi_check_cable(struct ucsi_connector *con)
- 		}
- 	}
- 
-+out:
- 	if (UCSI_CONSTAT(con, CONNECTED) && ucsi_partner_usb4(con))
- 		ucsi_enter_usb4(con);
- 
-diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
-index 0236819e85b1..46a38ebd0c3e 100644
---- a/drivers/usb/typec/ucsi/ucsi.h
-+++ b/drivers/usb/typec/ucsi/ucsi.h
-@@ -598,6 +598,8 @@ struct ucsi_connector {
- 	/* USB PD identity */
- 	struct usb_pd_identity partner_identity;
- 	struct usb_pd_identity cable_identity;
-+
-+	struct ucsi_cable_property cable_prop;
- };
- 
- int ucsi_send_command(struct ucsi *ucsi, u64 command,
+> Putting the cached status and lock in a small wrapper around struct
+> auxiliary_device (allocated in devm_drm_dp_hpd_bridge_alloc()) avoids
+> that and also gives a single mutex to serialize notify against the
+> replay work and hpd_disable.
+> 
+> Yongxing, are you still planning to send a v2? If you don't have time at
+> the moment, I'd be happy to send a v2 with your Co-developed-by.
 
 -- 
-2.47.3
-
-
+With best wishes
+Dmitry
