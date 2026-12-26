@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317507;
-	b=JRAKWDl8wsrTnvhp9FFGcacX1YOp5nyTRr32VwJfgzcBBGBldLmYswcbxSbwywtDm7Zy
-	 dXt4a7tuJF2W/OmbAkhMYu/x/gmRmVuGLJfOuy3mofsOIZ0TJ31irQlsIl5D0COHIsFQW
-	 Bzb5+LJi0smpce8Wp9RJRBNsJ7HmNIRBj+jFQat99tScKjeDxLi6RFEak9yCekrMRA7uu
-	 OymNG446Bnyy6vMPQ5OXnha+pDzge7Pc2QxCJiflUSZdlgE5o5166YgFGa4Y6nucOjISY
-	 vF+EfwdQgo9Hu8Jv/RtYwaQYwDN36XlgS+BI+9b17adP0qqVhC+ZsnemiQSBaT2Yz6A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317507;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/3WaKynM8uiDweoMsBmYDglJ078D4TolzmOL1v1rgl4=;
-	b=rIrjTPROuyTnRjiSFpYSdlfQP1fh+q0wvxzyXWvyI6Wciz+zIMi2m4+aL5vUPsmkBW+o
-	 AbUIvASFMEx6eJae2LpKDLQAzlVBViPZAKASYjxfiKtWg0BoazOrFd2NHybJAbAdPoRtH
-	 eTrfkvPQvmVptwgFL38VmbvIEPrReryeDrau8fER2x91af/ha6O9LVLZ1R+Cq3GYFXYL3
-	 DzuLwSlOJDstEAg5srnvwC55R7r9srqKQ86kOis+qTDVDvtfV0a0Y8iHWweCJCaP7bVNT
-	 aXVzv0pKrvDmhw8oLamZ8CmyR37lIQY5Z9eMS9psC0UTeDNToD2KVCAWj0+AJzeu0Rw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcJ7DplB;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798318387;
+	b=VNHkncI7w9OKCE6+HfasFO8zeSSYt9Rbs4TnBE3rePvwqYfvnnZNYjZloukQi89XOktG
+	 DFEQBMl5CSF3lO3DkhMgUjGJknn2SY1464uAmn61asO0rAY1uTlS3kYL23qg7YpnJa+zM
+	 sw+7d/aBTNk9/l50xmkWnMyzAxA3JInkbo3BlKwrhK2ebxcqZg48+ytKr+Ewv9dt/95gy
+	 lYZAKBN884519w1Oxox3TUSEjmYKcSLJzK0/9C7zXfjZbQ+ImknEJRJgAwTWU+jwhSwRE
+	 gQVfzsQIa8/KCpUUzXCIkyoFsRNX4JRoYDolq+7boi0SFoRO32vEKMY6fiJtMh5nxpg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798318387;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WNpnXFX7gKF1H8KI7e/yn8tehlumijgA4V1Np2HLhzA=;
+	b=lUZfxTratRllthAFKFvbc63+qUEvBbNHczyuMJek9fkA6dNn46/I/g5FcFkmXatJhRiN
+	 7Q5AaSY60JmDMVsxWBc4lt5t0gyCNiHlQHZlZJyZEmy0JBPJjfaq5fJ74YuBeQeq2s7+j
+	 eYfvNa+bB7cAAnaxT/Bw0IisRGamUjul6alEXO/lGIZoRlwPr3/qAuYJGWFlRdhQj3Nu1
+	 uEDn2dNOE/uL1GkBstCYNn95fhgaGl0CXilYUXrjrmYnCgCb4VnklpBsM4AKC7Msc5xpe
+	 4b+K7bJrVfZZXrVUSzEHaFVXw1qxyzP6hsxSYH1Is/7I8d0ELUi5S9ez7X1OYkRjObg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJhfD7GE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C76606A323;
-	Sat, 26 Dec 2026 20:38:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4719A606A31A;
+	Sat, 26 Dec 2026 20:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcJ7DplB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2921F000D9;
-	Sat, 26 Dec 2026 20:38:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MJhfD7GE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798318386;
+	b=D7UdAel5kIZFw8hNq4FfzbqI9r+w/s2t1NLRMO15g57aw8YJedfNkHKbEdPTq14AmDC+
+	 BbsVcwErotvJPk0H7D4VHNkEjQfkApCQR8jrW/dmdocDo9eBGkkTQe0EX85RLpIJIJP/r
+	 Lk8I/feuuirYBPLmluGRI3JkRb//hD4LL2CKI/LC3WnkVcYI1rEGD4JzclyJwYeJuWywe
+	 JfxATby0IjPcE5TRbw+UkDPwZCgBgQp/5TSEMk29bRPthfQjQ0rHEKtZl75DmGoamr63I
+	 VuZ8R9L8WKr3IdH61W/ExCZzAAw4ph2F64wIzzOYH4oH1bZROVr2SUIOBdQELUe7mFA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798318386;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=WNpnXFX7gKF1H8KI7e/yn8tehlumijgA4V1Np2HLhzA=;
+	b=VNB8B+x+Mr54I9cl/rwboHCB3BO5g1WT8+lcNcksm15DVTl0OAXWLuzikaJs2TW6lZxA
+	 /utDwUPiPn2+b2J6c2cQcwS4SO+JObCRSAa4fOw6N4fnha895CcwWBtpHttr+Q7iFkyBZ
+	 xhziRmL29txHOd3NkKPZxAo1kXRK2Fan2Ru0wzMya30n54nEnvvlAUITPVHPG76/jqF4o
+	 DpS3SobLQk5oiKu7GvT1EFnxDlM6y3nD0d2Zbd4/+D7Zl908NPu2TKR08h9eYxGV32/df
+	 wB2AG7/3L+buw0AAopYVaUru8vOoCzS9iG8895/ktc2/rlJHYFwcypjXvlS3gPf3iUg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4F8571F000D9;
+	Sat, 26 Dec 2026 20:53:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798317507;
-	bh=/3WaKynM8uiDweoMsBmYDglJ078D4TolzmOL1v1rgl4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VcJ7DplBxBoDK38SErsqbZfvhRezoOs+xLaaO6byVB82weckH9iv+4uqkHFbZQPxQ
-	 UUUbnbpk41hhBIePTYqKTZE/9Jx7pSQ6dad5+cMmlnnjcZ8qKOnlKwf36SAltT5FHV
-	 h3s7HYd2Zq0/1MFIwegE4EDn39Z0xxWJsU3SF++/Y50iL8JKzc3BgOEbqYUiswGyxW
-	 8E06NUIw535PqVnHxrxSH1/7UvFrgiXQ5CqscaYYLh3yKG77zjK025KrphoahCZmUH
-	 bYEMWddUNf1Uw9j92/OJ3d+Yl0I1F9uan+2VCZibQ4VJv6pI38y5UaBkaX33XN5RRk
-	 CSDuIOFyFpilw==
-Message-ID: <sashiko-outbox-289236@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: msm8996-oneplus-common: Disable
- USB2 LPM in gadget mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vladlen Grachev" <webholt@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226-op3t-boot-usb-v1-3-e1592444dcf2@gmail.com>
-References: <20261226-op3t-boot-usb-v1-0-e1592444dcf2@gmail.com>
- <20261226-op3t-boot-usb-v1-3-e1592444dcf2@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798318386;
+	bh=WNpnXFX7gKF1H8KI7e/yn8tehlumijgA4V1Np2HLhzA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=MJhfD7GEBX2eywEkr9EbXKseXcwpYpqj2bnXFp8idGbjIkK7hZhuAb8TToo8lCnsC
+	 n8Bb1tyrBVUhiBSvuqvh60wS7hUU2xm39dnzK26jdeakjwA2tw7Xoi2wMrRwMJqCho
+	 LyQk+P/rI9gWfif6ugLnI/iafIjIeYvTCPLs7iRdaWSw5CCXYmqprdo6ylrXzUlvoe
+	 SIa2dHssiWax4QQIOg3EUY37Sf7CkgYGieMl3bGxL8GFC/k2PnnnLk7WSEMsDSpJq7
+	 HiJZM0dVvksORXWHdkFtEamIjQ//JZkrJHzpVfNaydqvjgcMjv6NRDJkX8fujiHvc3
+	 +Cj2Q1PzFmlkQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C885457E66;
+	Sat, 26 Dec 2026 20:53:05 +0000 (UTC)
+From: Vladlen Grachev via B4 Relay <devnull+webholt.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 20:53:01 +0000
+Subject: [PATCH] remoteproc: qcom: Report a running remoteproc to new SSR
+ notifiers
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,48 +83,140 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 20:38:26 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-op3t-ssr-replay-v1-1-7e0496107225@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgO1RQevIg7FphqQWhIRRXp3i
+ +Mb/n9BSZgUxuYFoYuVj1TRtQ0sm08rIYdqsMYOnbUDHtmdqCoolHf/oFkc9dE4H6KBWmWhyPd
+ /nOZSPr5bCjBhAAAA
+X-Change-ID: 20261226-op3t-ssr-replay-0c3e5f03adf0
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Srinivas Kandagatla <srini@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Yassine Oudjana <y.oudjana@protonmail.com>, 
+ Vladlen Grachev <webholt@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798318385; l=3927;
+ i=webholt@gmail.com; s=20261029; h=from:subject:message-id;
+ bh=42kTrrm/79ayy/QYKgzyew/kbILFn5mux6XU0ZR9Bl0=;
+ b=GG/GZA8L4HFrmuNeQwwK1QD+xnfXG1RWc5B/r8MpAsM5P4YH5BQG/M17svqWxEU6pgL73IVOX
+ 2/sLwfVpgABAGVly81nPRp9q3sd6zYmmCiYMLeJpXXKbo6BMFk0ExoW
+X-Developer-Key: i=webholt@gmail.com; a=ed25519;
+ pk=8kq937AiLEx3pRQ9J+BUXm28cQqT4RyMTPY5dyb04kc=
+X-Endpoint-Received: by B4 Relay for webholt@gmail.com/20261029 with
+ auth_id=1356
+X-Original-From: Vladlen Grachev <webholt@gmail.com>
+Reply-To: webholt@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] arm64: dts: qcom: SoC DWC3 LPM quirk placed in OnePlus board
-  dtsi
---
+From: Vladlen Grachev <webholt@gmail.com>
 
-commit 045ab4a52cef88ca3356f9db8e592de60af25109
-Author: Vladlen Grachev <webholt@gmail.com>
+qcom-ngd-ctrl registers an SSR notifier for the ADSP and brings up the
+SLIMbus controller only on QCOM_SSR_AFTER_POWERUP. If the ADSP was
+already running when the driver probed, for instance because the driver
+is a module loaded later, the event has already been sent and SLIMbus
+never comes up. On the OnePlus 3T this leaves the sound card waiting for
+the WCD9335 codec forever.
 
-arm64: dts: qcom: msm8996-oneplus-common: Disable USB2 LPM in gadget mode
+Keep track of whether the remoteproc is running and, if it is, send
+QCOM_SSR_AFTER_POWERUP to a notifier when it is registered. A lock keeps
+the state and the registration in order with the events. Other events
+are not replayed: the other users handle QCOM_SSR_AFTER_POWERUP only by
+logging it or by waiting for it, as qcom-ngd-ctrl does.
 
-This commit adds snps,usb2-gadget-lpm-disable to the usb3_dwc3 node in
-msm8996-oneplus-common.dtsi to avoid high latency when using USB
-networking in peripheral mode.
+Link: https://lore.kernel.org/all/20220510144219.806391-2-y.oudjana@protonmail.com/
+Fixes: a899d324863a3 ("slimbus: qcom-ngd-ctrl: add Sub System Restart support")
+Suggested-by: Yassine Oudjana <y.oudjana@protonmail.com>
+Signed-off-by: Vladlen Grachev <webholt@gmail.com>
+---
+This is a rework of Yassine's patch from 2022 (Link above), which got no
+replies. It replayed the last event of any kind, with NULL data and
+without locking, so a new notifier could get QCOM_SSR_BEFORE_POWERUP for
+a remoteproc that was never started, and drivers that read the data on
+QCOM_SSR_BEFORE_SHUTDOWN would dereference NULL. This version replays
+only QCOM_SSR_AFTER_POWERUP, with the real data, under a lock.
+---
+ drivers/remoteproc/qcom_common.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-> diff --git a/arch/arm64/boot/dts/qcom/msm8996-oneplus-common.dtsi b/arch/=
-arm64/boot/dts/qcom/msm8996-oneplus-common.dtsi
-> index d6613cce5a502..81da8c0de1627 100644
-> --- a/arch/arm64/boot/dts/qcom/msm8996-oneplus-common.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/msm8996-oneplus-common.dtsi
-> @@ -796,4 +796,5 @@ &usb3_dwc3 {
->  	phy-names =3D "usb2-phy";
-> =20
->  	maximum-speed =3D "high-speed";
-> +	snps,usb2-gadget-lpm-disable;
->  };
+diff --git a/drivers/remoteproc/qcom_common.c b/drivers/remoteproc/qcom_common.c
+index 5294e327f158..552df1d458de 100644
+--- a/drivers/remoteproc/qcom_common.c
++++ b/drivers/remoteproc/qcom_common.c
+@@ -86,6 +86,9 @@ struct qcom_ssr_subsystem {
+ 	const char *name;
+ 	struct srcu_notifier_head notifier_list;
+ 	struct list_head list;
++	/* serializes the running state with notifier registration */
++	struct mutex lock;
++	bool running;
+ };
+ 
+ static LIST_HEAD(qcom_ssr_subsystem_list);
+@@ -396,6 +399,7 @@ static struct qcom_ssr_subsystem *qcom_ssr_get_subsys(const char *name)
+ 	}
+ 	info->name = kstrdup_const(name, GFP_KERNEL);
+ 	srcu_init_notifier_head(&info->notifier_list);
++	mutex_init(&info->lock);
+ 
+ 	/* Add to global notification list */
+ 	list_add_tail(&info->list, &qcom_ssr_subsystem_list);
+@@ -425,8 +429,23 @@ void *qcom_register_ssr_notifier(const char *name, struct notifier_block *nb)
+ 	if (IS_ERR(info))
+ 		return info;
+ 
++	mutex_lock(&info->lock);
+ 	srcu_notifier_chain_register(&info->notifier_list, nb);
+ 
++	/*
++	 * If the remoteproc is already running, the notifier has missed the
++	 * QCOM_SSR_AFTER_POWERUP event: report it now.
++	 */
++	if (info->running) {
++		struct qcom_ssr_notify_data data = {
++			.name = info->name,
++			.crashed = false,
++		};
++
++		nb->notifier_call(nb, QCOM_SSR_AFTER_POWERUP, &data);
++	}
++	mutex_unlock(&info->lock);
++
+ 	return &info->notifier_list;
+ }
+ EXPORT_SYMBOL_GPL(qcom_register_ssr_notifier);
+@@ -468,8 +487,11 @@ static int ssr_notify_start(struct rproc_subdev *subdev)
+ 		.crashed = false,
+ 	};
+ 
++	mutex_lock(&ssr->info->lock);
++	ssr->info->running = true;
+ 	srcu_notifier_call_chain(&ssr->info->notifier_list,
+ 				 QCOM_SSR_AFTER_POWERUP, &data);
++	mutex_unlock(&ssr->info->lock);
+ 	return 0;
+ }
+ 
+@@ -481,8 +503,11 @@ static void ssr_notify_stop(struct rproc_subdev *subdev, bool crashed)
+ 		.crashed = crashed,
+ 	};
+ 
++	mutex_lock(&ssr->info->lock);
++	ssr->info->running = false;
+ 	srcu_notifier_call_chain(&ssr->info->notifier_list,
+ 				 QCOM_SSR_BEFORE_SHUTDOWN, &data);
++	mutex_unlock(&ssr->info->lock);
+ }
+ 
+ static void ssr_notify_unprepare(struct rproc_subdev *subdev)
 
-[Severity: Low]
-Should snps,usb2-gadget-lpm-disable live in the base usb3_dwc3 node in
-arch/arm64/boot/dts/qcom/msm8996.dtsi instead of in board dtsi files?
+---
+base-commit: 3badde97ca403d15d9289d15fd3b731a954417a5
+change-id: 20261226-op3t-ssr-replay-0c3e5f03adf0
 
-The other MSM8996 DWC3 controller quirks already live in msm8996.dtsi,
-and other Qualcomm SoCs set this property in their SoC dtsi.  Duplicating
-it per board leaves sibling MSM8996 boards such as
-msm8996-sony-xperia-tone.dtsi and apq8096-db820c.dtsi without the fix.
+Best regards,
+-- 
+Vladlen Grachev <webholt@gmail.com>
 
-Moving snps,usb2-gadget-lpm-disable to usb3_dwc3 in msm8996.dtsi and
-dropping the duplicate from msm8996-xiaomi-common.dtsi would cover all
-MSM8996 boards in one place.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-op3t-boot-=
-usb-v1-0-e1592444dcf2@gmail.com?part=3D3
