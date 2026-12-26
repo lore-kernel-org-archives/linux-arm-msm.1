@@ -1,115 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798248427;
-	b=M8tCIaJwH3zdGCUDSqg0HH2GvhUp4BLUe9KWoKHeKGX97mhlkC0RT5+HIUFi6BokkRc0
-	 fyswbOOQzLeTpi/qSdNzFJGiBi5zIb0O65UkT9dVaHyXpiX4a/xUmx2gTe3vjpMBz32Of
-	 9cjC7l24YBwct48GPE7FoU5BS/0CoikCN0D8hOmIbWK8fSGBKqbW9yDP0TpwjberbOpbR
-	 Xvibgd5Z63+OFIW2OqZpuz8vJSBSvH28lwxwb9kX9GfYGApbRtzW4o3sCqIfteyA7rzyF
-	 06nD5HeqwkzXHD1NPrUDxEBuYssqoKaVU9XvodbcAv0ejXHm2WfFEQF5Cev8jLrxeEQ==
+	t=1798252378;
+	b=34nLt3At3vgchSzbaMduNWYZ2jfpwaQf6/+TuSlXZGQdrlf6R8Ikl6f7G3fsFfsO28jL
+	 9yMk8eEdmwbJAGg8LUwXTwqVdKz0Te4mUgN05+YW4FVr7yFtdEf2rgpF0c2oLm7dptzjV
+	 kKU4tv42Pd4KVGuX+HJ6kxNM+FccG8AfnO3ePIWVAcI445uzNvvY0Gwjtp7TFjvhxHFHW
+	 nipLaYIqQx68QkzImYgY2r/l2aNbs27FZ4IN9GTQWEQ09IVBcJAERakH/2AkEmhr/NaWx
+	 M1W8kjrQ6utUOukX0TQknyatyu//0BVZ5dd1IDrmbyTM8mpa97tY4yFSL9NYKmyWPpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798248427;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c24ouE+M4pJ96XvH92gm4ur6WHRLeG5ExowyMqLAatQ=;
-	b=uEsKqlBPOG1iXPJZ3GZ1k7YyrPuzVarFCkInZMfQHeBJ6YBt/qQ7DmYVu+Cigverb6O1
-	 fUndMpqrIW2AvQQ7903MbOrzH2MZ5XUj2Z9w7QJIbS4W3IlPshT6jJfsEuqDNE4wDzwvk
-	 GVpyya/C3j8BeyotbwXiLQtee9RwWZNNYvCgFsqVobKSHxIhJ1qYM7DPd8NuHPOERrgjF
-	 N81vG2GAVTdsiq1aUz6bvs1m7dGqWzzZcYeuxeE+lXBLsmyW6CritsnWAbejCOxMfK8Gz
-	 1DxRh+YJAsKOmapwkZmkIX7oMnatn+WhzaRh0Me9phP+8WCx972kcFLQboFL8GykPYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798252378;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JGy7sxALpro/GaF60tgVPhvVp+R9Db8pmI2Aoe0lFAo=;
+	b=sDZt3gW6ulf6xt/SMajQZg+M3pj1Pd4iS9eW1K0TA9DKBU+wzwvOMPaqFlYfr9ZhCubE
+	 AbPAyG9abZ33NwHTSzWuyGMMSKe3WEWbtjpj/QyQUxqdupl4e30+v2KjpimYKYug6GCgT
+	 WVx6KZKOrv4cah5sCnoJ6Imuri4w3/8WdLIM+MqSnhc3r2JW2wm+vuFRYkH1//xWhwXmd
+	 vlVQhvCg7toUyjOkxz5xY0r/OGOtXA6VRko3u1I2rpLGTZyg0LXNE4pSZgjyzymEFD9ts
+	 sry64R6WEGp9m76XFht+ob69I60x+NFGNXPTYr1TGUp2H1pzPxdTDk0f82BzeFzJhrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=thinkoid.org;
-	spf=none smtp.mailfrom=thinkoid.org;
-	dkim=pass header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ILsbzXtj;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHHg0yxj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ABF6606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 01:27:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ABF6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thinkoid.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=thinkoid.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9119B606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 02:32:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=thinkoid-org.20260707.gappssmtp.com header.i=@thinkoid-org.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ILsbzXtj
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-92661384fa1so14030326d6.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 17:27:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thinkoid-org.20260707.gappssmtp.com; s=20260707; t=1798248426; x=1798853226; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c24ouE+M4pJ96XvH92gm4ur6WHRLeG5ExowyMqLAatQ=;
-        b=ILsbzXtjasNOZ2SIO1irWUvNGjhisA81jgISjXuCMm87T/eHk85gx25M2gOTNQ/9r0
-         OoxS4h0khIDgCT9Bt8JOjpb9rQmrwj/cocuBBRz0ou5155mebXgBMOx7hPqbaJn0fzcT
-         joXqRpgM8fPbD8NRsZmXcJ80JQM8DLih8EEGkpFKrHOTrMwX40hVKC726WOGVA5NPPkS
-         voeS6hjwBgZ3LVRbSUR38LEmNwaslVDlnZqknl/0iBG5lAJWi0RNmBBuA+vAbtclgI7d
-         zE40VfcNqiv61Znv7yseFGrldosN8U69bG9/fsvfEqxk3I85f1lK5o7u/tTbaQH8mLmY
-         fN9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798248426; x=1798853226;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c24ouE+M4pJ96XvH92gm4ur6WHRLeG5ExowyMqLAatQ=;
-        b=tWcwxDau+mP7wt/WBmBB8pML2EAUX3Y7Vr5u7OuDzECd/2ujBL7i3qOgsAwb2520fG
-         9BLDQ5IuAwkytYhxS8oAuyh3tyh/w1V5N86IUHmUpxqR/7QLRCeinj7G6l2hNwTDNtOZ
-         FSRBM5fj+CGBBvt6wJHYERAIhkUK1AeWEoEy2uIGvoRnP9KqDcau9QeDcMSzzrCbarLT
-         bKjF9zero5aGkUDNCzoEBN2ygWa3bca1uqFkXrlMx1OM7ZrTDiR2EN9ypxI897UAnghN
-         Zkfh7T7IHtQRUYKM7bwwEMeGnZ2FlVpBcoAXSCkQmxiDar55uxoFx5EokkOHeSbBYgfc
-         rn9g==
-X-Forwarded-Encrypted: i=1; AL+hErES43hfGbjXLVUsmxlYY+EyqE2bj8/faKMFqdtMY24R65ubwmJ7hKUExf19Gmq8uwBr4KmwhTm+TNjpFVeI@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwlQL9cHVcKY+dMr88IzYzaSO3/wnyfGWOgqzcMaWimAa3/6RA
-	GwK356fI46VJ1MNBVCnkfEVJmExYhZYsBxoPJ3wO524X1EA3loGuPpT+6LEMijtMLSc=
-X-Gm-Gg: AZFdTZdbJ1SznLe9Ed/0qgWoVe6fImmHUG9rJv8XqX3Zfuj2QoyW3UI+YXC0+U8Xkkp
-	35tHeQVfxdtHmBJV4vjCSjfC5VH++sOxrydgBn/RFyKHYcr3W9JX9Laa2fOB6+3BROvfLDosvs5
-	AIBvhTl4JmPCU2qG7tyai3gz7NYjlOfWQkHOZYdd0oU6EuVz6Ytb71AlT+rik33PoLKYDOp7n21
-	ZZmF2b5bpJS8ella7YnZRQ4/sWxU9HHEnKiD1etExz0MXp/9UP30kRV6HtFqhsZcDrOJAD73wQO
-	GFEAZ0tTTVK7WIi/tsQgt1HMUkdQo4yk4lqA25BB6Vdbf1N6hUO0Xzha90DA6FpXQ+TCxS+wfYN
-	NbGy2s/dph+Lt9Tx91up9IQthn9vHp+Yek3Ls8/q0NMN4THPEMXrD9D5+id2m4Eep0vUesaDAAy
-	GcCERCqGT9VMLj8FicwJcqPslFx3XpPP2gxXncGzlAYFqTpeuvoxnYltvvrn6cysqODpKUlsO/8
-	PU/ZqFmRWsYFE+i+1n+HmHXSnwapJw7nrXC1JTx8x4Ycs0XO9K7q5HkDfa0KQsOnRlm3pYDWRYL
-	UyWlLe773wGzGEpCKZYJjVFHdT0=
-X-Received: by 2002:ad4:5de1:0:b0:924:729e:afba with SMTP id 6a1803df08f44-9249fdc7b36mr221170586d6.10.1798248426152;
-        Fri, 25 Dec 2026 17:27:06 -0800 (PST)
-Received: from armok ([2605:a601:9b7d:cc00::9])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92490207a86sm139087596d6.37.2026.12.25.17.27.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 17:27:05 -0800 (PST)
-From: Liviu Nicoara <lnicoara@thinkoid.org>
-To: Aleksandrs Vinarskis <alex@vinarskis.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Tobias Heider <tobias.heider@canonical.com>,
-	Val Packett <val@packett.cool>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Stephan Gerhold <stephan.gerhold@linaro.org>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v9 0/3] Introduce EC driver for Snapdragon X1E based Dell XPS 13 9345
-Date: Fri, 25 Dec 2026 20:27:02 -0500
-Message-ID: <20261226012702.13779-1-lnicoara@thinkoid.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
-References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHHg0yxj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 571DE1F000D9;
+	Sat, 26 Dec 2026 02:32:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798252378;
+	bh=JGy7sxALpro/GaF60tgVPhvVp+R9Db8pmI2Aoe0lFAo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hHHg0yxjkGrdrr4PB5vtIvBOG0wSdJvXKqJRoDBOhMBRU3KFGv1G6omwrxjQxZA4d
+	 WmdoA47X2KjSoBGrwokvOE8C6u0nxkGpHWax52Ll2Ly5wrLductcKYv4KoiiEbBGqw
+	 NED7SbhMnwZ3+ob1yprW329CvlAEmi9BSQfyRXUlDSYglfyNm5dV5mJZT2mR4i3+5I
+	 Kl3em5Tmrbty8OW1yExgS3EDRqfponx7KeI2icpZSMNYLW8vTEocPb8MNjsQJHcAAq
+	 TLN8VVUsGULf/C/RfGVaquFp9b44r1yfPI4Onpgns9TwbhUNRWu3xzC3WDYdVBCXC8
+	 /ZSqNQw86Oviw==
+Message-ID: <sashiko-outbox-288602@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2] net: phy: aquantia: read AQR113C abilities from
+ the PMA
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shawn Guo" <shengchao.guo@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com>
+References: <20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,71 +60,76 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 02:32:57 +0000
 
-On Mon, 07 Dec 2026 12:07:09 +0900, Aleksandrs Vinarskis wrote:
-> This series adds Embedded Controller (EC) driver for Dell XPS 13 9345.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: phy: aquantia: aqr113c_get_features() exposes
+  unsupported backplane modes
+--
 
-Thanks for doing the teardown and settling the thermistor map.
+commit c443b69005d60792966edcd6537c7730b36079d5
+Author: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-I tested v9 on my XPS 13 9345 (BIOS 2.15.0) on v7.4-rc5 with the merged
-board thermal zones (1738fe52e5fd) carried alongside; 1/3 and 2/3
-applied verbatim and 3/3 applied after re-contexting the pinctrl hunk
-against a local camera carry.
+net: phy: aquantia: read AQR113C abilities from the PMA
 
-1. Probe, IIO labels, and thermal zones: clean.
+This patch replaces the fixed link mode list in aqr113c_get_features()
+with genphy_c45_pma_read_abilities(), setting MDIO_DEVS_PMAPMD and
+MDIO_DEVS_AN in mmds_present so it works when the PHY is probed via
+Clause 22.
 
-   dell_xps_ec probes and binds to i2c5 (0x3b) with no dmesg warnings
-   or missing-thermistor messages, and b94000.i2c polls steadily
-   (~90-100 IRQ/s). All seven in_temp*_label entries match your
-   teardown table and read within 0.025 C of sys-therm1..7:
+> diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/a=
+quantia/aquantia_main.c
+> index 312bae4927a8f..a3c57350d0d7f 100644
+> --- a/drivers/net/phy/aquantia/aquantia_main.c
+> +++ b/drivers/net/phy/aquantia/aquantia_main.c
+> @@ -1136,20 +1136,14 @@ static int aqr111_get_features(struct phy_device =
+*phydev)
+> =20
+>  static int aqr113c_get_features(struct phy_device *phydev)
+>  {
+> -	/* AQR113C does not correctly report 10G in PMA extended abilities.
+> -	 * Build on aqr111_get_features() for 5G/2.5G and add 10G explicitly.
+> +	/* The PHY can be found via Clause 22, in which case MDIO_DEVS1/2
+> +	 * haven't been read. Set the MMDs needed to read the abilities.
+>  	 */
+> -	int ret;
+> -
+> -	ret =3D aqr111_get_features(phydev);
+> -	if (ret)
+> -		return ret;
+> +	phydev->c45_ids.mmds_present |=3D MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
+> =20
+> -	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
+> -			 phydev->supported);
+> +	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
+> =20
+> -	genphy_c45_read_eee_abilities(phydev);
+> -	return 0;
+> +	return genphy_c45_pma_read_abilities(phydev);
 
-     in_temp330  lpddr5_therm             40.241 C  (sys-therm1: 40.266)
-     in_temp331  sys_therm2               35.114 C  (sys-therm2: 35.108)
-     in_temp324  vph_pwr_therm            41.534 C  (sys-therm3: 41.541)
-     in_temp325  usb_charger_right_therm  35.084 C  (sys-therm4: 35.090)
-     in_temp326  ssd_conn_therm           36.309 C  (sys-therm5: 36.303)
-     in_temp327  vreg_rtmr0_1p8_therm     32.295 C  (sys-therm6: 32.283)
-     in_temp328  keyboard_therm           40.228 C  (sys-therm7: 40.228)
+[Severity: Medium]
+Does returning genphy_c45_pma_read_abilities() unfiltered expose
+unsupported backplane modes on AQR113C?
 
-2. Lid-close interrupt on TLMM 66 (IRQ_TYPE_LEVEL_LOW + IRQF_ONESHOT):
-   not an infinite storm, but a tight burst on every lid transition.
+With 1.11 =3D 0x41fc from the commit message, bits 0x0008, 0x0010, and
+0x0040 are set, so genphy_c45_pma_read_ext_abilities() adds
+10000baseKX4_Full, 10000baseKR_Full, and 1000baseKX_Full to
+phydev->supported (and ETHTOOL_LINK_MEDIUM_BASEK to port->mediums).
 
-   With handle-lid-switch inhibited and /proc/interrupts sampled every
-   second across a 14 s lid-closed hold:
+Neither aqr_config_aneg() nor genphy_c45_an_config_aneg() programs
+Clause 73 backplane advertisement.  If userspace asks ethtool to
+advertise only one of those modes, phy_ethtool_ksettings_set() accepts
+it and aqr_config_aneg() clears all BASE-T advertisements instead.
 
-   - lid closed:  0 -> 856 in < 1 s, then flat at 856 while closed;
-   - lid opened:  856 -> 1330 (+474) in < 1 s, then flat.
+Clearing ETHTOOL_LINK_MODE_1000baseKX_Full_BIT,
+ETHTOOL_LINK_MODE_10000baseKX4_Full_BIT, and
+ETHTOOL_LINK_MODE_10000baseKR_Full_BIT after
+genphy_c45_pma_read_abilities() would avoid this.
 
-   By comparison, gpio-keys on TLMM 92 counted 2 interrupts total (one
-   close, one open). A later lid-closed suspend/resume cycle counted
-   1,169 on the EC line. So the EC deasserts EC_INT_N on its own after
-   a short active-low pulse, which keeps it from locking up the system,
-   but returning IRQ_HANDLED from the stub handler without clearing the
-   EC event causes Linux to re-enter the threaded handler several
-   hundred times per transition. Either acknowledging the event in the
-   handler, switching the trigger type, or deferring the IRQ request
-   until event handling is implemented would avoid that.
+The commit message's description of 1.11 =3D 0x41fc also omits those
+backplane bits.
 
-3. Suspend/resume and key-wake behavior:
-
-   The 0xb9 suspend/resume command works well: the capacitive touch row
-   goes dark in deep suspend and comes back cleanly on resume (0.31 s
-   suspend, 0.71 s resume). Over a 29-minute lid-closed deep-sleep run
-   on battery (with USB host wakeups disabled and local RPMh clock
-   fixes), adding dell-xps-ec cut total drain by ~0.18 W (0.78 W down
-   to 0.60 W, 290 mWh over 1747 s asleep).
-
-   The key-wake shutdown from v6 is unchanged on v9: waking from
-   lid-open deep suspend with spacebar delivers no event on the i2c-hid
-   keyboard, while pm8941-pwrkey emits a short KEY_POWER press/release
-   that triggers logind's default HandlePowerKey=poweroff when no
-   desktop holds the power-key inhibitor. Holding
-   "elogind-inhibit --what=handle-power-key" blocks the shutdown and
-   resumes cleanly; lid-open wake via SW_LID is unaffected.
-
-Holding off on Tested-by for now because of (2) and (3), but happy to
-retest v10 once those are settled.
-
-Best,
-Liviu
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225023230.1236=
+116-1-shengchao.guo@oss.qualcomm.com?part=3D1
