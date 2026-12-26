@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798309313;
-	b=oLQJA52NY0NsZsszwsYPlr5CxlyHPutqhkqoQW+572Z2W3ElNFft3Zvzu0bVIYb1M9hh
-	 dBDIEyySnWEiCOWVS0xK2f+TDdbDu1vUllHyoJkfNLez0s14J/rdbGS1XBwpO9jrnXUm9
-	 aGHJKd+RaDv8qYv/KDclKgi5OqNQqSDriJ9u9f7qONTE1OtH/4YnTCHObgDHYhmF4KNMH
-	 1fuTwFkGUaEHz3ZRvcLq57gOontXmtkzCPMPMA+/4KtOftKZrdtVixU886T6HY2HMbfLT
-	 OOVqIdQvMoq/l6luNkUE+iHLfXFph1J07iMsxWlk9tuyIAeIlb7N8LQPCpjSB48B8NQ==
+	t=1798309497;
+	b=sLskZM/aCc/zAD6fpNNNvthItQDCzLZaiL8triDNZEwFhEp9LiHxvXpCVvG0tI+XDLKO
+	 cH2uh1pVkPBs3piR6JsyIcDqacCq9UEnUwHnh4f8MVNciljfFzagj0GWXTZ4fRXQjDDWV
+	 bbiCzls4+3xPAtxyn2uBqtOFG3+om7xm3qIayPcOOEPipTQ/XbYooM5ONDJvCl1USsZOH
+	 dOqpakslztmPiXFTNaTSCZKzzSbhyKoslRpkNp4Wyy9LX/yozKsYC1SQQaXpA0VEHU9sy
+	 EdmXSxJSxGbRwyfu72I1F5rKHNwIo/v5D92i3IQp2H0p+7uvpgjHbKNwPKJjm63sMhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798309497;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=oE5l5LGtYOEc2XxsLwWXH4+3Idb0MfiIH+1Nw9Vc490=;
-	b=0SA27Ox9tdip/02LBf3KqK3ioJRpiK7rSNksZ1juIpDwIpMngRMFdUsOoIyZ8PiUdtWy
-	 OuvOXL9LVMjUgL00/wfDNQYehyw87/DoyFzKouGo6YCd7QceNPhOoBGVvUI3wj4+sJ92U
-	 I+pytnlEvb4tuEx1OgeurrhjltSFEKovVPakwuNlJohO3iznhj64bvLYjQzmWZzpyy8Bd
-	 Vn8t0Ou/EhWmiiXhdcQS3JxMLqqa0U4CZDmCTDkkI57fw7y4xbiWhocVqZLulYV2aoA9C
-	 4nFZp8As6YZSqG2nWsbH0M7z0vhlf2MIq4cbIV9FRJrDb7a8191a1uju6yzX9JAURPg==
+	bh=jUXl8SOxjp3d6v8Mnjm2tBKod3ApEVeLUpCbPWmt8XU=;
+	b=0dd4tRFYZ6AKJkdTjVVb/v1jeGcj38R2Fz0wd/Xphm6ffwv57RUHlDTvjHiKGnCY/1C9
+	 p65tktMSt7lb21BwyOFZvs5x1hs3jo5AggDMa5QGaty7y5B0T7F/dgvabp1eX48tZCIpB
+	 HvKuR+btp4k0olim9bP+x6F2JoSfFniLjV1KZ6XH7xFeawWfLbF2Jyy1Bvz+nvqaLIpna
+	 pKHcaY0B4ydGqXBKe3sbTcB0ciJAApHpLUimm/DsX6lhOssi0gBqEvQYfm5i9+opOiOY5
+	 63UyZDB6mTQM9Z57dtvfftpDySPhvmwKVpSSFe4TMG0wY2V3RAsISghpQVGomhFJRTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMKWH6IX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzX10hwf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FFB606A31A;
-	Sat, 26 Dec 2026 18:21:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B247F606A324;
+	Sat, 26 Dec 2026 18:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMKWH6IX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279A01F000D9;
-	Sat, 26 Dec 2026 18:21:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzX10hwf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279E51F000D9;
+	Sat, 26 Dec 2026 18:24:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309313;
-	bh=oE5l5LGtYOEc2XxsLwWXH4+3Idb0MfiIH+1Nw9Vc490=;
+	s=k20260515; t=1798309497;
+	bh=jUXl8SOxjp3d6v8Mnjm2tBKod3ApEVeLUpCbPWmt8XU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EMKWH6IXxHttBBZmWYpZIvBLI9iywTQ/AnCKx5sZLKwWDC787BUOZmlImxxciZr/E
-	 IRzGdd/A9nfiXQwMuiF6tV3f57zr7jRrwiwG4dE42Uk3yuQ2euAor2l8gHrqquMFmx
-	 jCDnfYAw4iSB9O+M+ArAYQuWX5FUJIs6kW11ESvc2twt6qxw2ewQTUwP6ZKFxRbafR
-	 +vWrTvGf6VN5AYZd0pe6FlSjkaIRdj9mS2+z5R06DflEytog7iOxFJIsM8fzywz/Mc
-	 3VIgmpnWkLhBv9vwlw2mVJoEsk1XY6DNxQG8feUemV+EyNjO1uF6F0FMBFcDhMp4AL
-	 ZNgKAu7KEu61g==
-Message-ID: <sashiko-outbox-289159@kernel.org>
+	b=hzX10hwfEIHAXunChLqcfidI2DyvcHBY0GyI/+xpRy5W71+Hd9OmH+4X7PEorcxAV
+	 QhkVORc+ZyVwIHQZh1jR01aUv3RhJdVX0Zpc92Ylcux2xut4hfog/UtTwcSyGhc93g
+	 sPTAJzNSRWuRcgtYQuiJpUPjepRsXhFQVQmB5SfM3VgxjKmgxKhAGInewqSlfng+Z9
+	 DpVSY7a3yTUYF4HMRL3zvrPrbfSpdjOlA7NBuayAqdvL5FLOj6JKXdv5203f8HjfUS
+	 5ahp0wZpw5lGPZxSnlw0fqsqp5xtMkOSbof1rolK1BsPfGvHS23+EhGD3C8hDjnosC
+	 CAmfP8Y4QwuuQ==
+Message-ID: <sashiko-outbox-289164@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] ASoC: qdsp6: q6routing: Serialize
- q6routing_stream_close() with routing lock
+Subject: Re: [PATCH] mfd: qcom-pm8xxx: Mask stale bootloader and unmapped
+ sub-IRQs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bin Kong" <0x200kb@gmail.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261227-lumia-11-q6routing-close-lock-v1-1-7f025e6dd1b6@gmail.com>
-References: <20261227-lumia-11-q6routing-close-lock-v1-1-7f025e6dd1b6@gmail.com>
+Cc: mfd@lists.linux.dev, linux-arm-msm@vger.kernel.org, lee@kernel.org
+In-Reply-To: <20261227-lumia-13-pm8xxx-unmapped-irq-v1-1-eb05c64f3d73@gmail.com>
+References: <20261227-lumia-13-pm8xxx-unmapped-irq-v1-1-eb05c64f3d73@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -60,89 +60,185 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 18:21:52 +0000
+Date: Sat, 26 Dec 2026 18:24:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] ASoC: qdsp6: routing_data UAF and NULL deref in
-  q6routing_stream_close()
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] mfd: qcom-pm8xxx: ignored pm8xxx_config_irq() error in
+  pm8xxx_probe()
+- [Medium] mfd: qcom-pm8xxx: ignored mask error in
+  pm8xxx_irq_block_handler()
+- [Medium] mfd: qcom-pm8xxx: TOCTOU race masking unmapped IRQ in block
+  handler
+- [Low] mfd: qcom-pm8xxx: unmasked upper root bits bypass IRQ_NONE check
+- [Low] mfd: qcom-pm8xxx: irqdomain published before masking IRQs in
+  pm8xxx_probe()
+It also noticed 1 related pre-existing issue this patch does not
+introduce:
+- [High] mfd: qcom-pm8xxx: wrong IRQ_NONE return for master 0 in
+  pm8821_irq_handler() [1]
 --
 
-commit 948d3a8c0f5a7ca2dc0c5cf715705d8a8267e6ed
+commit bd3e87a6f6bbfccccc96ed34f631e04559257341
 Author: Bin Kong <0x200kb@gmail.com>
 
-ASoC: qdsp6: q6routing: Serialize q6routing_stream_close() with routing lock
+mfd: qcom-pm8xxx: Mask stale bootloader and unmapped sub-IRQs
 
-This commit checks that routing_data is non-NULL and holds
-routing_data->lock across q6routing_stream_close() to serialize session
-teardown with q6routing_stream_open().
+This commit masks and clears all PM8xxx hardware IRQ lines during
+pm8xxx_probe() before requesting the parent IRQ, masks and clears unmapped
+sub-IRQs in pm8xxx_irq_block_handler(), and returns IRQ_NONE from
+pm8xxx_irq_handler() when no master bits are asserted.
 
-> diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6ro=
-uting.c
-> index 5e532b8336dfe..a0632ef91a46b 100644
-> --- a/sound/soc/qcom/qdsp6/q6routing.c
-> +++ b/sound/soc/qcom/qdsp6/q6routing.c
-> @@ -481,9 +481,15 @@ void q6routing_stream_close(int fedai_id, int stream=
-_type)
->  	struct session_data *session;
->  	int idx;
+> diff --git a/drivers/mfd/qcom-pm8xxx.c b/drivers/mfd/qcom-pm8xxx.c
+> index f2c931339206f..0ce7cae138eeb 100644
+> --- a/drivers/mfd/qcom-pm8xxx.c
+> +++ b/drivers/mfd/qcom-pm8xxx.c
+> @@ -141,7 +141,13 @@ static int pm8xxx_irq_block_handler(struct pm_irq_ch=
+ip *chip, int block)
+>  	for (i =3D 0; i < 8; i++) {
+>  		if (bits & (1 << i)) {
+>  			pmirq =3D block * 8 + i;
+> -			generic_handle_domain_irq(chip->irqdomain, pmirq);
+> +			if (generic_handle_domain_irq(chip->irqdomain, pmirq) < 0) {
+> +				u8 cfg =3D (i << PM_IRQF_BITS_SHIFT) |
+> +					 PM_IRQF_MASK_ALL | PM_IRQF_CLR;
+> +				pr_warn_ratelimited("masking unmapped pmirq %d (block %d bit %d)\n",
+> +						    pmirq, block, i);
+> +				pm8xxx_config_irq(chip, block, cfg);
+> +			}
+>  		}
+>  	}
+>  	return 0;
+
+[Severity: Medium]
+Can this race with a concurrent child driver mapping and enabling pmirq,
+leaving the sub-IRQ permanently masked in hardware?
+
+CPU0 (hardirq)                    CPU1
+pm8xxx_irq_block_handler()
+  generic_handle_domain_irq()
+    -> -EINVAL (unmapped)
+  pr_warn_ratelimited(...)
+                                  irq_create_mapping()
+                                  request_irq()
+                                    pm8xxx_irq_set_type()
+                                    pm8xxx_irq_unmask()
+  pm8xxx_config_irq(...)          <-- overwrites trigger/mask
+
+pr_warn_ratelimited() widens the window before pm8xxx_config_irq() acquires
+chip->pm_irq_lock, so the delayed write with PM_IRQF_MASK_ALL | PM_IRQF_CLR
+clobbers CPU1's hardware configuration while genirq believes the interrupt
+is active.
+
+Re-checking irq_resolve_mapping(chip->irqdomain, pmirq) under
+chip->pm_irq_lock before writing the mask registers (and moving
+pr_warn_ratelimited() after unlocking) would close the race.
+
+[Severity: Medium]
+What happens if pm8xxx_config_irq() fails to mask the unmapped sub-IRQ?
+
+The error return is discarded and pm8xxx_irq_block_handler() still returns
+0, while pm8xxx_irq_handler() ignores errors from
+pm8xxx_irq_master_handler() and unconditionally returns IRQ_HANDLED.  If the
+SSBI write fails with -EPERM or -ETIMEDOUT, the level-triggered sub-IRQ
+stays active in hardware while returning IRQ_HANDLED prevents genirq's
+spurious-interrupt detector from shutting down the storm.
+
+> @@ -185,6 +191,8 @@ static irqreturn_t pm8xxx_irq_handler(int irq, void *=
+data)
 > =20
-> +	if (!routing_data)
-> +		return;
-> +
-> +	mutex_lock(&routing_data->lock);
->  	session =3D get_session_from_id(routing_data, fedai_id);
-> -	if (!session)
-> +	if (!session) {
-> +		mutex_unlock(&routing_data->lock);
->  		return;
-> +	}
+>  	/* on pm8xxx series masters start from bit 1 of the root */
+>  	masters =3D root >> 1;
+> +	if (!masters)
+> +		return IRQ_NONE;
 > =20
->  	for_each_set_bit(idx, &session->copp_map, MAX_COPPS_PER_PORT) {
->  		if (session->copps[idx]) {
-> @@ -494,6 +500,7 @@ void q6routing_stream_close(int fedai_id, int stream_=
-type)
-> =20
->  	session->fedai_id =3D -1;
->  	session->copp_map =3D 0;
-> +	mutex_unlock(&routing_data->lock);
->  }
+>  	/* Read allowed masters for blocks. */
+>  	for (i =3D 0; i < chip->num_masters; i++)
+
+[Severity: Low]
+Should masters be masked to chip->num_masters bits before checking
+if (!masters)?
+
+On PM8xxx devices chip->num_masters is 4, so the dispatch loop only inspects
+bits 0..3 of masters.  If any upper bit of SSBI_REG_ADDR_IRQ_ROOT is set
+while bits 0..3 of masters are clear, pm8xxx_irq_handler() invokes no master
+handlers yet still returns IRQ_HANDLED instead of IRQ_NONE.
 
 [Severity: High]
-Can routing_data be cleared and freed concurrently while
-q6routing_stream_close() holds routing_data->lock?
+This problem wasn't introduced by this patch, but the sibling
+pm8821_irq_handler() has a related IRQ_NONE bug [1] when only
+master 0 has pending interrupts:
 
-During ADSP subsystem restart or driver unbind, q6pcm_routing_remove()
-clears routing_data without waiting for active callers, and devres then
-frees the allocation.
+drivers/mfd/qcom-pm8xxx.c:pm8821_irq_handler() {
+    ...
+	/* bits 1 through 7 marks the first 7 blocks in master 0 */
+	if (master & GENMASK(7, 1))
+		pm8821_irq_master_handler(chip, 0, master);
 
-While holding routing_data->lock, q6adm_close() can drop the last copp
-reference and sleep in q6adm_free_copp() -> q6adm_device_close() ->
-wait_event_timeout() for up to 1000 ms, opening a wide race window:
+	/* bit 0 marks if master 1 contains any bits */
+	if (!(master & BIT(0)))
+		return IRQ_NONE;
+    ...
+}
 
-CPU0                                CPU1
-q6routing_stream_close()
-  if (!routing_data)
-  mutex_lock(&routing_data->lock)
-  q6adm_close(...)
-    ... wait_event_timeout()
-                                    __device_release_driver()
-                                      q6pcm_routing_remove()
-                                        routing_data =3D NULL
-                                      device_unbind_cleanup()
-                                        devres_release_all()
-  session->fedai_id =3D -1            <-- use-after-free
-  mutex_unlock(&routing_data->lock) <-- NULL pointer dereference
+Every master-0-only interrupt is dispatched, yet reported to genirq as
+unhandled.  Once note_interrupt() reaches the spurious interrupt threshold,
+genirq disables the PM8821 parent IRQ line and permanently stops interrupt
+delivery for the PMIC and its child devices.
 
-Re-reading global routing_data at mutex_unlock(&routing_data->lock) (or
-between the NULL check and mutex_lock()) causes a NULL pointer
-dereference.  Even if the pointer were cached locally, the session writes
-and mutex_unlock() would access freed memory.
+> @@ -564,6 +572,23 @@ static int pm8xxx_probe(struct platform_device *pdev)
+>  	if (!chip->irqdomain)
+>  		return -ENODEV;
+> =20
+> +	/*
+> +	 * Boot firmware may leave PM8xxx hardware IRQs unmasked. Mask and
+> +	 * clear all lines before registering the level-triggered parent IRQ
+> +	 * so an unmapped sub-IRQ cannot trigger an interrupt storm.
+> +	 */
+> +	if (data->irq_handler =3D=3D pm8xxx_irq_handler) {
+> +		unsigned int block, bit;
+> +
+> +		for (block =3D 0; block < chip->num_blocks; block++) {
+> +			for (bit =3D 0; bit < 8; bit++) {
+> +				u8 cfg =3D (bit << PM_IRQF_BITS_SHIFT) |
+> +					 PM_IRQF_MASK_ALL | PM_IRQF_CLR;
+> +				pm8xxx_config_irq(chip, block, cfg);
+> +			}
+> +		}
+> +	}
+> +
+>  	rc =3D devm_request_irq(&pdev->dev, irq, data->irq_handler, IRQF_NO_THR=
+EAD,
+>  			      dev_name(&pdev->dev), chip);
+>  	if (rc)
 
-A static lock or reference count synchronizing routing_data against
-q6pcm_routing_remove() would prevent teardown while stream close is in
-flight.
+[Severity: Low]
+Should the hardware IRQ masking loop run before irq_domain_create_linear()?
+
+irq_domain_create_linear() publishes chip->irqdomain to the global
+irq_domain_list before this 256-iteration loop runs.  If an external
+consumer maps and unmasks a sub-IRQ before the loop finishes, the loop
+overwrites that line with PM_IRQF_MASK_ALL | PM_IRQF_CLR and leaves it
+disabled in hardware.
+
+The loop only uses chip->num_blocks, chip->regmap, and chip->pm_irq_lock, so
+moving it ahead of irq_domain_create_linear() avoids publishing the domain
+prematurely.
+
+[Severity: Medium]
+Should pm8xxx_probe() check the return value of pm8xxx_config_irq() and
+abort on failure?
+
+Earlier SSBI reads of REG_HWREV abort probe on error, whereas ignoring
+errors here lets all 256 iterations run under
+raw_spin_lock_irqsave(&chip->pm_irq_lock), where each failed SSBI write can
+busy-wait up to 100 us in ssbi_pa_transfer() and print an un-ratelimited
+pr_err().  Probe then still calls devm_request_irq() with stale bootloader
+IRQs potentially left unmasked, risking the interrupt storm this patch is
+meant to prevent.
+
+[1] https://sashiko.dev/#/bug/linux-79b59b7a-85ac-4879-8655-3f86cf67043f
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-11-q=
-6routing-close-lock-v1-1-7f025e6dd1b6@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-13-p=
+m8xxx-unmapped-irq-v1-1-eb05c64f3d73@gmail.com?part=3D1
