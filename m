@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798309161;
-	b=BnsmwFVW40SEm9GxDNH3DwcmCrX2C+cpg8QFdaUKqJfAt8L4G/F7a9WX7ZGfy3ooZN82
-	 QfsKDKcDobDkkg4eXUiYgBSPV74nA0vWrQajFBeM04qVX4ccgQdGcJGnNIBbdG/ciWVrH
-	 avolUZrJt3vREs4bNI4+8yu6UvbxEr+VX0fStw2BpwmScFEnlS29GOZtJna+b9OGRZuWB
-	 F4iWY0gaRhPANGNvUK+b5mHJTsRSbR503Nmtz04YDmaAgPgH23WfyfV6dvJvSXVArmGRR
-	 Rz3GmNz3orMxBbzQ3jtjbnlmlvq5Uoe4xKTYuJ5W3XW9M9LRMy8uBhA1689L/PLxUkw==
+	t=1798309192;
+	b=kdugZ1GSCHd3ItsyHdlG31GzgNhJbjFXVYT6Xj2WnWr1NRiCXXTjnuP1rtHx7dtfwxm/
+	 9sWz7jhQjtOqyXJi/476oECKKLpVZ74Ym2x/eqTAM6vYk4vOSzHS2FUf2JxZ7QosvyXxM
+	 mWusKVVh5iSh1sp0JL8vZyh/ASkSziAWnlMrFdLPn0CtGZY97AV9p1wM7iZO1Bw+eWbPt
+	 PIrXxDsc18olg71KH3Y/YPlT22TmIIcT7+ic7X2NZbWX3932gsblfhhXlWr8jnD0kQAPb
+	 44TkZuj/RUiUKrntTuzhfwumew0jFoSgfW4bBdtGklkhoM8h4mNTef+UqKllNmepmDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798309192;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=X9rhNc6oCgOUJdOdGWxAny/ZdO1fi6JgQ/bII43L5fw=;
-	b=R38eettw3K5458IkP+JUKCaJlMtduMBsheiqczcTvQOIK97RC9u2diYWwy8Bq6+bUaYK
-	 TDGwSpPWuMHKKt6e9a6xLlUnWReVVhe/Sc4IKGsQBpT6tcRoVh67kkQI0icRT2IugT9ZD
-	 xPWui2oBcswYvLxCz+0PuhqSWghrFES11UafQNoxrRhJaCaLIwD7LC3/0eM/3UD6UJpBP
-	 sH58x3bA5agPuiaTmoAnPG2vu+4cHIC6zYrgqedNePkwPW5/0L3bC1yqn2emkF89fATYC
-	 WrHayCThrP7N2UirAtjF9Z0t3kgfROEnfqCSPp4ER15uquWSdUs0XRV5a3z1s7M0mrQ==
+	bh=9+3gC/s1+tZiRko8aaKnDm9dusI478WCkLVo+xRTSbM=;
+	b=0mFxJ7nWIHKODOB1o4jiTCXe9TbldECRIk8acg4Z9Pl+jhqtsY42ZcX4NnwVIRJUUyes
+	 IO8iEFEc4inX9TRxUCnom8R0dh5uhnCmVndQ/ZWrCrXm9wKks55b68yvtb5EXZNx83tfP
+	 K6qM6qeKaZq0osqvnv4vta5dK7xb3oyLZV8ZeC1pASj++/GvwWWSjkFseLYZYOHL/6JuA
+	 HU9qezOTqZMuamhlCozUEbAibKcO+v/z5YEhHSQOjBZVnkPjRSXrEZP72JjrlfcNgVluC
+	 CHn92/mW+jK0dIzRrFggTNkX3xaezQPDvxAtnimfwJ2p5lnBp+KB9TN0P6+yF151bcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJRu21mG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beGCSa1S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69EEB606A31A
-	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 18:19:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558DD606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 18:19:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJRu21mG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EBA1F000D9;
-	Sat, 26 Dec 2026 18:19:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beGCSa1S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C97301F000D9;
+	Sat, 26 Dec 2026 18:19:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309161;
-	bh=X9rhNc6oCgOUJdOdGWxAny/ZdO1fi6JgQ/bII43L5fw=;
+	s=k20260515; t=1798309191;
+	bh=9+3gC/s1+tZiRko8aaKnDm9dusI478WCkLVo+xRTSbM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FJRu21mGe9B0e0JRkDixoUz17Jd8vbEabuF3mk8wTYe45dz4quGxK0jgX91sLtNMQ
-	 pliNrqxMFg/UQUku7eyOQGrRDE6ZPWD3/UXr7ZzOTdZ7ofhDYhktl72pFJnDfouBcb
-	 y2Q1hWhp2lvSWuH9aI6K17L4ZAtM9vhk/htwvo7M7vlRNFfJoooKG+J6rYP15iw0f/
-	 3O6meyjWXEF2JlRTjN96bkbT8cgZNb8feZboV96MW3S7DpZCwafjgxddkORxioLvG1
-	 cc+0GMgeBNAF7YQMYOIVgPuKuDeNbGg1nWwTyEDSSeVPHxUnJJrJxhOktMueyURGxl
-	 f/voy2XgAdzMw==
-Message-ID: <sashiko-outbox-289153@kernel.org>
+	b=beGCSa1SzVTtJO9RarCiI9uPB8tDwXQMpIs9wpydPg6RCr+uO9RgBBdvohABTz00V
+	 6uitMJLoQPCXApc8thX82w0/UPxYuEkv5ZjYjuHEsILAusyjpzInvp3xXRA32yp37H
+	 GDdLO/LXtDHhtabBuvF1pPn7jv75XYlzz1zsqlSyjLMZkvS70NNa453l7czLNe6Oew
+	 m4VlnfjZG53hz+qKsZ2qBaZn4s64pGqXjGKKgU38KCD1rCbbmqpID+di30DxMTy9wH
+	 qvzrSG0+zkqk48IQ8mPqC9ffr3uRkZ6anUuZw7AkPn6LXeUlK9dP4hS9nkIMAno0QV
+	 +eJZubFQCGdjQ==
+Message-ID: <sashiko-outbox-289155@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/msm: Reset per-ring cur_ctx_seqno on
- msm_gpu_hw_init()
+Subject: Re: [PATCH] drm/msm/mdp4: Enable MDP4 clocks in
+ mdp4_irq_postinstall()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bin Kong" <0x200kb@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261227-lumia-10-msm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com>
-References: <20261227-lumia-10-msm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com>
+In-Reply-To: <20261227-lumia-12-mdp4-irq-postinstall-v1-1-934daf634b34@gmail.com>
+References: <20261227-lumia-12-mdp4-irq-postinstall-v1-1-934daf634b34@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -60,53 +60,49 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 18:19:20 +0000
+Date: Sat, 26 Dec 2026 18:19:51 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] drm/msm: Fixes trailers cite refactorings instead of introducing
-  commits
+- [Low] drm/msm/mdp4: Fixes trailer cites wrong commit aa80a4a5190e
 --
 
-commit 195e7063d7ece60b728ab2f758494fab1e1dafea
+commit a3dff8193a504d5b2b8a5f2243b3f8aae7023819
 Author: Bin Kong <0x200kb@gmail.com>
 
-> drm/msm: Reset per-ring cur_ctx_seqno on msm_gpu_hw_init()
+> drm/msm/mdp4: Enable MDP4 clocks in mdp4_irq_postinstall()
 >
-> a2xx, a3xx, a4xx, and a5xx submit paths skip
-> MSM_SUBMIT_CMD_CTX_RESTORE_BUF when ring->cur_ctx_seqno matches
-> submit->queue->ctx->seqno. While a6xx_gpu resets
-> gpu->rb[i]->cur_ctx_seqno =3D 0 inside its hw_init(), a2xx through a5xx
-> do not. After runtime suspend/resume or GPU recovery triggers
-> msm_gpu_hw_init(), hardware state is reset, yet the first submit from
-> the previously active context skips its context restore buffer.
+> mdp4_irq_preinstall() and mdp4_irq_uninstall() bracket their MDP4
+> interrupt register writes with mdp4_enable() and mdp4_disable(), and
+> mdp5_irq_postinstall() similarly wraps mdp_irq_register() with runtime
+> PM. However, mdp4_irq_postinstall() calls mdp_irq_register() without
+> enabling MDP4 clocks, causing mdp4_set_irqmask() to write
+> REG_MDP4_INTR_CLEAR and REG_MDP4_INTR_ENABLE while MDP4 clocks are off
+> during msm_irq_install().
 >
-> Reset cur_ctx_seqno to 0 for all rings in msm_gpu_hw_init() once
-> gpu->funcs->hw_init() succeeds so every Adreno generation restores
-> context state on the next submit.
+> Bracket mdp_irq_register() with mdp4_enable() and mdp4_disable() in
+> mdp4_irq_postinstall().
 >
-> Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225) with runtime
-> autosuspend enabled.
+> Tested on Nokia Lumia 1020 (MSM8960 MDP4).
 >
-> Fixes: 1d054c9b8457 ("drm/msm: Drop priv->lastctx")
-> Fixes: 3241504ea261 ("drm/msm/a6xx: Track current_ctx_seqno per ring")
+> Fixes: aa80a4a5190e ("drm/msm: kexec fixes")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Bin Kong <0x200kb@gmail.com>
 
 [Severity: Low]
-Are these the right Fixes tags?  1d054c9b8457 ("drm/msm: Drop priv->lastctx=
-")
-and 3241504ea261 ("drm/msm/a6xx: Track current_ctx_seqno per ring") only
-refactored context tracking; priv->lastctx was already not cleared on GPU
-re-initialization or recovery before them.
+Should the Fixes tag point to c8afe684c95c ("drm/msm: basic KMS driver for
+snapdragon") instead of aa80a4a5190e ("drm/msm: kexec fixes")?
 
-Citing the October 2024 commit can also prevent automated stable backporting
-to older LTS kernels.  Should these be replaced with the commits that added
-runtime PM re-initialization and GPU recovery:
+Commit aa80a4a5190e ("drm/msm: kexec fixes") only added mdp4_enable() and
+mdp4_disable() around mdp4_irq_preinstall() and mdp4_irq_uninstall(), leavi=
+ng
+mdp4_irq_postinstall() untouched.  The unclocked register write in
+mdp4_irq_postinstall() has been there since the driver was introduced, so t=
+he
+trailer should be:
 
-  Fixes: eeb754746b14 ("drm/msm/gpu: use pm-runtime")
-  Fixes: bd6f82d82894 ("drm/msm: add basic hangcheck/recovery mechanism")
+  Fixes: c8afe684c95c ("drm/msm: basic KMS driver for snapdragon")
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-10-m=
-sm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-12-m=
+dp4-irq-postinstall-v1-1-934daf634b34@gmail.com?part=3D1
