@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798309497;
-	b=sLskZM/aCc/zAD6fpNNNvthItQDCzLZaiL8triDNZEwFhEp9LiHxvXpCVvG0tI+XDLKO
-	 cH2uh1pVkPBs3piR6JsyIcDqacCq9UEnUwHnh4f8MVNciljfFzagj0GWXTZ4fRXQjDDWV
-	 bbiCzls4+3xPAtxyn2uBqtOFG3+om7xm3qIayPcOOEPipTQ/XbYooM5ONDJvCl1USsZOH
-	 dOqpakslztmPiXFTNaTSCZKzzSbhyKoslRpkNp4Wyy9LX/yozKsYC1SQQaXpA0VEHU9sy
-	 EdmXSxJSxGbRwyfu72I1F5rKHNwIo/v5D92i3IQp2H0p+7uvpgjHbKNwPKJjm63sMhg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309497;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jUXl8SOxjp3d6v8Mnjm2tBKod3ApEVeLUpCbPWmt8XU=;
-	b=0dd4tRFYZ6AKJkdTjVVb/v1jeGcj38R2Fz0wd/Xphm6ffwv57RUHlDTvjHiKGnCY/1C9
-	 p65tktMSt7lb21BwyOFZvs5x1hs3jo5AggDMa5QGaty7y5B0T7F/dgvabp1eX48tZCIpB
-	 HvKuR+btp4k0olim9bP+x6F2JoSfFniLjV1KZ6XH7xFeawWfLbF2Jyy1Bvz+nvqaLIpna
-	 pKHcaY0B4ydGqXBKe3sbTcB0ciJAApHpLUimm/DsX6lhOssi0gBqEvQYfm5i9+opOiOY5
-	 63UyZDB6mTQM9Z57dtvfftpDySPhvmwKVpSSFe4TMG0wY2V3RAsISghpQVGomhFJRTA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzX10hwf;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798309804;
+	b=A+hQwikiFkmVwQJFQKaD2fRNyIQukqL7gVQgY9D7axXvq8RfThItKizEwtcLG3TF91Rx
+	 KPRQw2aqIm9ZMtBDYWeRaYW9aBAJmFwbKhU366tfv8dLPPPlnwZVGeHGa26FKQaFIXj7J
+	 41YhFZtqXVoyHP2RUUNkKSpOIyzogH06UK+d43QoJGrePgyVgiziWKvulE2tngGf53pjG
+	 t7OJOv64NHxME03E44ytC8Ri4yO97DfDANQJUudnjuX6XAN4HJUZDN+ep9k1ONPnEccnA
+	 29kgECHUfOyrDNjvDh/Z10O5C6GWGusDkkvEI0SRVbgwLgy67KOjNweU+mFtx9fnUdg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798309804;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DN4MetjqjhLS8KyQ32V30b7pdfokgYC9vrKki4rJ64g=;
+	b=uvz0pcQTTvrwOcpCa46wjS1qJCYKdrQff4BCEFHt3YF8/vXweqsrf0EbfSCTa3ABLGv7
+	 AckFJRqiwOpsad3UwlCH/7HkDdriDyxWyPeeQfD/pPQRzGJ8ggsMk3F3lxnfg55VmC5bV
+	 SVjdl7WvEvJ6fozNRlZLIzfihc5kIxHB/FlibFE+SGEOI47AfijJjbP4Z6EeD+fEUWeFg
+	 xW7c1Tjknhgvqz7I3g5xsSrTMxtK82PnjNGoaFvzyZl37YCMTXYper4mcIq1l2ko8n7Tf
+	 s9d6OcU2fDZJisJ9B8Cc8MmQBFXWULpEa/W4Mqg1xEXCZQxsUbXecYHkOmWpLMqTonw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncpO+cOw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B247F606A324;
-	Sat, 26 Dec 2026 18:24:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E54606A31F;
+	Sat, 26 Dec 2026 18:30:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzX10hwf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279E51F000D9;
-	Sat, 26 Dec 2026 18:24:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ncpO+cOw
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798309804;
+	b=YxXHed3irXqqm/l8s7JWuTHI0ebd0HZFKCDEOkxTnRl8N6GPRBwnCns+i1lEV/Kt+xd2
+	 becHSwn0h7xXhi77tmiZyQjXNzmum3VjRhnKbTDu3iWuLxnjO7UWke+VGy7bCH+1/VXex
+	 z7akcEUpaMGVfOK/72fgctM1kkzfrrj9SNXyYmgC2MaEkJTbzuw3TbrG2NMwcnnJqMiCO
+	 cO+IjrPyy73SoTsyYLNE/B1jAcvx+IX1J66iTEs4m1CeLP+A2vAF5jmu9QtF44iydoDNf
+	 OhRm0YozOenKIK+4wQx4NyTnRqTTXB4zh8KlzGNqPYxiEr0Cm0JhextNedVtU91FMNQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798309804;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DN4MetjqjhLS8KyQ32V30b7pdfokgYC9vrKki4rJ64g=;
+	b=BbwuzeHSh7cbviB3KXVm2+54CUH2EhRyPjJEBIPlevRD+xUzhQf4D7MLrVthvimoatKI
+	 MyLA+OhcUjRaY8VT9GCu/YbOSq10zvt2mYRCbxriyiQ7yIcSdPzOc8uThtc4r9YyzTfSJ
+	 Ef2FdlW8LRRSxNL11acv43Wq/xB62wISfscE77mbcK4DjtivQ366xdq8aNUgbjLUxrWNd
+	 /F4eDV3rLVcCrteIX0Cr2Wc4WkcMDFlb1juWOH5R8evB3U6TC4bjyglm07Heude29sfCM
+	 EMZaIQHUe/g0cmDPx5E72jDiE9fRnqgNVgSj2WX859ScdHHNfv/JQx/eYKNSM7aCw+w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8BB3D1F000DA;
+	Sat, 26 Dec 2026 18:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309497;
-	bh=jUXl8SOxjp3d6v8Mnjm2tBKod3ApEVeLUpCbPWmt8XU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hzX10hwfEIHAXunChLqcfidI2DyvcHBY0GyI/+xpRy5W71+Hd9OmH+4X7PEorcxAV
-	 QhkVORc+ZyVwIHQZh1jR01aUv3RhJdVX0Zpc92Ylcux2xut4hfog/UtTwcSyGhc93g
-	 sPTAJzNSRWuRcgtYQuiJpUPjepRsXhFQVQmB5SfM3VgxjKmgxKhAGInewqSlfng+Z9
-	 DpVSY7a3yTUYF4HMRL3zvrPrbfSpdjOlA7NBuayAqdvL5FLOj6JKXdv5203f8HjfUS
-	 5ahp0wZpw5lGPZxSnlw0fqsqp5xtMkOSbof1rolK1BsPfGvHS23+EhGD3C8hDjnosC
-	 CAmfP8Y4QwuuQ==
-Message-ID: <sashiko-outbox-289164@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mfd: qcom-pm8xxx: Mask stale bootloader and unmapped
- sub-IRQs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bin Kong" <0x200kb@gmail.com>
-Cc: mfd@lists.linux.dev, linux-arm-msm@vger.kernel.org, lee@kernel.org
-In-Reply-To: <20261227-lumia-13-pm8xxx-unmapped-irq-v1-1-eb05c64f3d73@gmail.com>
-References: <20261227-lumia-13-pm8xxx-unmapped-irq-v1-1-eb05c64f3d73@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798309804;
+	bh=DN4MetjqjhLS8KyQ32V30b7pdfokgYC9vrKki4rJ64g=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ncpO+cOw5vh8eCtkAcYZICjNDTPB8bsYNBwxd8UvU4BQlIBkj1She0X78hCJ7JtdF
+	 jYLwhBIrQTJxgAcANUtLEH2d4f2ESd/U+a5gA9z8xrlt1oNGTI8f0txiGdXIfBlOUX
+	 kWfERYx4BTa7gths3Tea/5GdzoL+fMk9O06pcOVfM53JYraanfRuGv+aT7g7a2/E+w
+	 UkDnOL1jU6pShCL6EnTNd0zN0/AwKJlbbdnKrX3kElViN3lYhGJFgjbMQfpupxUDp0
+	 6YaUGwyI+FCI5A9vc/41/dd1+Q4QMH0U+UiLpL7MV1yseJKLFXKU5j4XDg+v+NYugf
+	 mzXMDBGaKxpGw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1B04057DF1;
+	Sat, 26 Dec 2026 18:30:03 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 02:30:00 +0800
+Subject: [PATCH v2 1/2] soc: qcom: spm: Remove bogus DIV_ROUND_UP() with
+ zero uV_step
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,185 +83,64 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 18:24:56 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lumia-07-qcom-spm-fixes-v2-1-777c60a4705f@gmail.com>
+References: <20261227-lumia-07-qcom-spm-fixes-v2-0-777c60a4705f@gmail.com>
+In-Reply-To: <20261227-lumia-07-qcom-spm-fixes-v2-0-777c60a4705f@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798309801; l=1332;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=21jm3NZAno1rTUZtA1kSj8tT6uLYCAuh6yMnog9YqOc=;
+ b=FO4R30QgQzrDECXLPyYFlF4Af46Uf873AG10JnNb/QYRQo4pNFopDVmcQeJAypGrScXSSIwQ/
+ KOCon9ykyfdCLSPbfp69FJOUGAjcj+FQRwtwADxaOzuOC8qbBYxGZA9
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] mfd: qcom-pm8xxx: ignored pm8xxx_config_irq() error in
-  pm8xxx_probe()
-- [Medium] mfd: qcom-pm8xxx: ignored mask error in
-  pm8xxx_irq_block_handler()
-- [Medium] mfd: qcom-pm8xxx: TOCTOU race masking unmapped IRQ in block
-  handler
-- [Low] mfd: qcom-pm8xxx: unmasked upper root bits bypass IRQ_NONE check
-- [Low] mfd: qcom-pm8xxx: irqdomain published before masking IRQs in
-  pm8xxx_probe()
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] mfd: qcom-pm8xxx: wrong IRQ_NONE return for master 0 in
-  pm8821_irq_handler() [1]
---
+From: Bin Kong <0x200kb@gmail.com>
 
-commit bd3e87a6f6bbfccccc96ed34f631e04559257341
-Author: Bin Kong <0x200kb@gmail.com>
+spm_register_regulator() describes its voltage table via
+rdesc->linear_ranges and leaves rdesc->min_uV and rdesc->uV_step at 0.
+Executing DIV_ROUND_UP(drv->reg_data->init_uV - rdesc->min_uV,
+rdesc->uV_step) immediately triggers a division-by-zero before the next
+statement overwrites drv->volt_sel using
+linear_range_get_selector_high().
 
-mfd: qcom-pm8xxx: Mask stale bootloader and unmapped sub-IRQs
+Drop the stale DIV_ROUND_UP() calculation.
 
-This commit masks and clears all PM8xxx hardware IRQ lines during
-pm8xxx_probe() before requesting the parent IRQ, masks and clears unmapped
-sub-IRQs in pm8xxx_irq_block_handler(), and returns IRQ_NONE from
-pm8xxx_irq_handler() when no master bits are asserted.
+Tested on Nokia Lumia 1020 (MSM8960 SAW2 v1.1 CPU regulator bring-up).
 
-> diff --git a/drivers/mfd/qcom-pm8xxx.c b/drivers/mfd/qcom-pm8xxx.c
-> index f2c931339206f..0ce7cae138eeb 100644
-> --- a/drivers/mfd/qcom-pm8xxx.c
-> +++ b/drivers/mfd/qcom-pm8xxx.c
-> @@ -141,7 +141,13 @@ static int pm8xxx_irq_block_handler(struct pm_irq_ch=
-ip *chip, int block)
->  	for (i =3D 0; i < 8; i++) {
->  		if (bits & (1 << i)) {
->  			pmirq =3D block * 8 + i;
-> -			generic_handle_domain_irq(chip->irqdomain, pmirq);
-> +			if (generic_handle_domain_irq(chip->irqdomain, pmirq) < 0) {
-> +				u8 cfg =3D (i << PM_IRQF_BITS_SHIFT) |
-> +					 PM_IRQF_MASK_ALL | PM_IRQF_CLR;
-> +				pr_warn_ratelimited("masking unmapped pmirq %d (block %d bit %d)\n",
-> +						    pmirq, block, i);
-> +				pm8xxx_config_irq(chip, block, cfg);
-> +			}
->  		}
->  	}
->  	return 0;
+Fixes: 6496dba142f4 ("soc: qcom: spm: add support for voltage regulator")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
+---
+ drivers/soc/qcom/spm.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-[Severity: Medium]
-Can this race with a concurrent child driver mapping and enabling pmirq,
-leaving the sub-IRQ permanently masked in hardware?
+diff --git a/drivers/soc/qcom/spm.c b/drivers/soc/qcom/spm.c
+index 9da52c255..8247ccc33 100644
+--- a/drivers/soc/qcom/spm.c
++++ b/drivers/soc/qcom/spm.c
+@@ -451,8 +451,6 @@ static int spm_register_regulator(struct device *dev, struct spm_driver_data *dr
+ 	 * Program initial voltage, otherwise registration will also try
+ 	 * setting the voltage, which might result in undervolting the CPU.
+ 	 */
+-	drv->volt_sel = DIV_ROUND_UP(drv->reg_data->init_uV - rdesc->min_uV,
+-				     rdesc->uV_step);
+ 	ret = linear_range_get_selector_high(drv->reg_data->range,
+ 					     drv->reg_data->init_uV,
+ 					     &drv->volt_sel,
 
-CPU0 (hardirq)                    CPU1
-pm8xxx_irq_block_handler()
-  generic_handle_domain_irq()
-    -> -EINVAL (unmapped)
-  pr_warn_ratelimited(...)
-                                  irq_create_mapping()
-                                  request_irq()
-                                    pm8xxx_irq_set_type()
-                                    pm8xxx_irq_unmask()
-  pm8xxx_config_irq(...)          <-- overwrites trigger/mask
+-- 
+2.52.1
 
-pr_warn_ratelimited() widens the window before pm8xxx_config_irq() acquires
-chip->pm_irq_lock, so the delayed write with PM_IRQF_MASK_ALL | PM_IRQF_CLR
-clobbers CPU1's hardware configuration while genirq believes the interrupt
-is active.
 
-Re-checking irq_resolve_mapping(chip->irqdomain, pmirq) under
-chip->pm_irq_lock before writing the mask registers (and moving
-pr_warn_ratelimited() after unlocking) would close the race.
-
-[Severity: Medium]
-What happens if pm8xxx_config_irq() fails to mask the unmapped sub-IRQ?
-
-The error return is discarded and pm8xxx_irq_block_handler() still returns
-0, while pm8xxx_irq_handler() ignores errors from
-pm8xxx_irq_master_handler() and unconditionally returns IRQ_HANDLED.  If the
-SSBI write fails with -EPERM or -ETIMEDOUT, the level-triggered sub-IRQ
-stays active in hardware while returning IRQ_HANDLED prevents genirq's
-spurious-interrupt detector from shutting down the storm.
-
-> @@ -185,6 +191,8 @@ static irqreturn_t pm8xxx_irq_handler(int irq, void *=
-data)
-> =20
->  	/* on pm8xxx series masters start from bit 1 of the root */
->  	masters =3D root >> 1;
-> +	if (!masters)
-> +		return IRQ_NONE;
-> =20
->  	/* Read allowed masters for blocks. */
->  	for (i =3D 0; i < chip->num_masters; i++)
-
-[Severity: Low]
-Should masters be masked to chip->num_masters bits before checking
-if (!masters)?
-
-On PM8xxx devices chip->num_masters is 4, so the dispatch loop only inspects
-bits 0..3 of masters.  If any upper bit of SSBI_REG_ADDR_IRQ_ROOT is set
-while bits 0..3 of masters are clear, pm8xxx_irq_handler() invokes no master
-handlers yet still returns IRQ_HANDLED instead of IRQ_NONE.
-
-[Severity: High]
-This problem wasn't introduced by this patch, but the sibling
-pm8821_irq_handler() has a related IRQ_NONE bug [1] when only
-master 0 has pending interrupts:
-
-drivers/mfd/qcom-pm8xxx.c:pm8821_irq_handler() {
-    ...
-	/* bits 1 through 7 marks the first 7 blocks in master 0 */
-	if (master & GENMASK(7, 1))
-		pm8821_irq_master_handler(chip, 0, master);
-
-	/* bit 0 marks if master 1 contains any bits */
-	if (!(master & BIT(0)))
-		return IRQ_NONE;
-    ...
-}
-
-Every master-0-only interrupt is dispatched, yet reported to genirq as
-unhandled.  Once note_interrupt() reaches the spurious interrupt threshold,
-genirq disables the PM8821 parent IRQ line and permanently stops interrupt
-delivery for the PMIC and its child devices.
-
-> @@ -564,6 +572,23 @@ static int pm8xxx_probe(struct platform_device *pdev)
->  	if (!chip->irqdomain)
->  		return -ENODEV;
-> =20
-> +	/*
-> +	 * Boot firmware may leave PM8xxx hardware IRQs unmasked. Mask and
-> +	 * clear all lines before registering the level-triggered parent IRQ
-> +	 * so an unmapped sub-IRQ cannot trigger an interrupt storm.
-> +	 */
-> +	if (data->irq_handler =3D=3D pm8xxx_irq_handler) {
-> +		unsigned int block, bit;
-> +
-> +		for (block =3D 0; block < chip->num_blocks; block++) {
-> +			for (bit =3D 0; bit < 8; bit++) {
-> +				u8 cfg =3D (bit << PM_IRQF_BITS_SHIFT) |
-> +					 PM_IRQF_MASK_ALL | PM_IRQF_CLR;
-> +				pm8xxx_config_irq(chip, block, cfg);
-> +			}
-> +		}
-> +	}
-> +
->  	rc =3D devm_request_irq(&pdev->dev, irq, data->irq_handler, IRQF_NO_THR=
-EAD,
->  			      dev_name(&pdev->dev), chip);
->  	if (rc)
-
-[Severity: Low]
-Should the hardware IRQ masking loop run before irq_domain_create_linear()?
-
-irq_domain_create_linear() publishes chip->irqdomain to the global
-irq_domain_list before this 256-iteration loop runs.  If an external
-consumer maps and unmasks a sub-IRQ before the loop finishes, the loop
-overwrites that line with PM_IRQF_MASK_ALL | PM_IRQF_CLR and leaves it
-disabled in hardware.
-
-The loop only uses chip->num_blocks, chip->regmap, and chip->pm_irq_lock, so
-moving it ahead of irq_domain_create_linear() avoids publishing the domain
-prematurely.
-
-[Severity: Medium]
-Should pm8xxx_probe() check the return value of pm8xxx_config_irq() and
-abort on failure?
-
-Earlier SSBI reads of REG_HWREV abort probe on error, whereas ignoring
-errors here lets all 256 iterations run under
-raw_spin_lock_irqsave(&chip->pm_irq_lock), where each failed SSBI write can
-busy-wait up to 100 us in ssbi_pa_transfer() and print an un-ratelimited
-pr_err().  Probe then still calls devm_request_irq() with stale bootloader
-IRQs potentially left unmasked, risking the interrupt storm this patch is
-meant to prevent.
-
-[1] https://sashiko.dev/#/bug/linux-79b59b7a-85ac-4879-8655-3f86cf67043f
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-13-p=
-m8xxx-unmapped-irq-v1-1-eb05c64f3d73@gmail.com?part=3D1
