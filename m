@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291369;
-	b=3DCm+wgnp0l77v9E7zFadQiE96nFskwBtr2E2hKcLZK1kGbvis+xLA+R5MahUkl7A7qW
-	 /dVrk1IEnTVWyWGAy7F1ylArTNb8E8XE4nTNjlA1TOxJ0otbsL4VqknVTenFqF0MlyVp1
-	 v1Conb1Zg4PGP5C9tOzeFrjO/RnFyQ4guqiHxSMAKq/QlORcS0tP7N25rr17t9X1qGcIG
-	 K2D0/EW1S4KrZcXLmkViiOgGLbetG1d6bRDS7QvGjH/cyWEugRFUO5qVv1OeMOqvV9kaJ
-	 FZmaiXeOAOiyLmz/WVuoxqWIV2NP7rWrarL4wF/A9AvxJDFEKsfY63O33VVNk8IWd0w==
+	t=1798291621;
+	b=JieHTmcItIzw1qh/Ys17YiQ3jypbhuz8nOqFmDTGLfF4WvdsJ8yY0FQTDRSUb5USJf3d
+	 wXhYc95wL0AtjCsJU5zHwGYcse+J9w2HyeNY0RtY/00jioRK8Cca2ud/EpJjwSQi3vAeX
+	 ykzIGCDWDIBSeIkFPHH8vuXlVUEVasjvYCES6UWuZcZbAH7Igdt3q+6KitA3fVvSqv5JF
+	 P9F1bpk/AuCbWAvJAJFYjNxxTn2Ter60LwmCWJwIg7fXANFJsaF3PkJ1h9wZ+Wn4LygcA
+	 0BxZngyiAtyZmOZ4MptghQ3eBMh4pnX+bUh4GVgFSmXBjMcnYoGvRQYDEkqRc8WQ74A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291369;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Yz4vFqZlE363uIQpeUCYOU7ULY8u8vuK7MnRV9Vdd8s=;
-	b=LvUzM19x1MtTLMGTPxf+EoPKgUxNVvEg2IAQ/TtdjSfBi80gbkTexPvEy2XzjBtCEogf
-	 cjlN/9jyequzQlxye7Tv52Q+XHtizOt/LTahiTrwFaCYYrPyUpq1l9kjOhi2ELeF3aQCT
-	 Q7rknZUtNjlBBEU1Y4PXxm5ZhnrzwJwuaAmeGSJStTROfqYlxTMfAsixXNGxQm13ry7mI
-	 0pvcVUXHStrBu+mwdF0bU2gd2ULLhyhOmEeU8lb3PjenKIAAuTJpj9j/7ckUP9aB3d7kF
-	 YyEz1/6IZMxo+LQcRENNS3Ps9mNv/7Fw4zwGSQZBtIs7RSJWS5AfLgikV+W4oM+k6Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291621;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jQJ1ov5M7q3JhkAeUMeBhcwIUf5879j7JCnrKiJUCqE=;
+	b=0+8O2LZbOAlP1SvgI9tiWNOy6hQUZEkN2kdMTVqBnUq63SVPvqXOqC1rFlS9UTmNBENJ
+	 PUxVMkfbVW5X8bVsUIXnDM+8VHke5HzEbhrq+u8T9j6JYGUvgzhegtW7HikcsJ7d0Vl2M
+	 QB/eX6ENE0Sy+zv0oyg+3zFPZziSm8oLmP7IYxQYAmFCZCsOWTqCrjWupAJGTj8BW7euP
+	 EUzCm9vV6V+jwmUGbwn4iINN+z4/SyCU/0x31wR9POyPyOph3pexQdazm+JluG8/clZdz
+	 5xlWLSTtWbb/aH5mD/BiNVUts4bWDYBQK3pASvM6ANRc/wqpnxRd8ixzMxWe3dflUBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9SD9npU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=vinarskis.com;
+	spf=pass smtp.mailfrom=vinarskis.com;
+	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=rYQyhTe3;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12023606A326
-	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 13:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 789A2606A321;
+	Sat, 26 Dec 2026 13:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 789A2606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y9SD9npU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9470C1F000DB;
-	Sat, 26 Dec 2026 13:22:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798291368;
-	bh=Yz4vFqZlE363uIQpeUCYOU7ULY8u8vuK7MnRV9Vdd8s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y9SD9npUfiGeZFaRKfAdBnztRKPCInUHhKOPB89XAKk95F5zAV8wNYho2XXifzazQ
-	 X5p+QbI2VoKgWwC2edcoAfWPoekB3p2D4+Gjr7DXYsh2HdJViAEkA2PPSMxyQPzrf1
-	 y0AJOdOcVqMJnHO+9PYCoEPsgHK2JgJ8TZE4uL5SMtcTpq8F7xNbp8xfsVUSUaNqzI
-	 KjvWVxH4kN1fATHTsdnpVYf6TnXfgobYcRtLmAMWimYz0ZEUcJCHBmK5gvDcmREd54
-	 c4lkpME4Xfrcy+MMTjmPqIrZb0WGM5x0ywnbXmjVvkCkxggcrmn9QJAc2QUrRTn9A1
-	 Xi6xhCfAo7A2A==
-Message-ID: <sashiko-outbox-288964@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH] regulator: qcom-rpmh: read initial enable state
- during probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Liviu Nicoara" <lnicoara@thinkoid.org>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261226130901.26104-1-lnicoara@thinkoid.org>
-References: <20261226130901.26104-1-lnicoara@thinkoid.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=rYQyhTe3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
+	s=protonmail3; t=1798291616; x=1798550816;
+	bh=jQJ1ov5M7q3JhkAeUMeBhcwIUf5879j7JCnrKiJUCqE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=rYQyhTe3KxJsXit+1WFiSepIdIWVAGnDB/YwLetkUqMBePCb40QKwtyxiNvIJsArQ
+	 1WYI1NDpj1ryCSQyNYvSyq+VGfgrgXaYTUJC5PPQBJrlwHhazb6tHwZ4JFx5/ElsiX
+	 UlNHPa3nSa44ja7gbLJxYXoeqHI1DvpQ7WuIXfgdN38G2/XYIsrqw6hklD8Nz19TZh
+	 hRWE1wfsK5lJwfds2mDa9FkIm+xULcHVtIu4h35J3TbyC8j5e4ReCcSVQdR80GXciV
+	 +jAdH4DMsXwbjyLSCArxAMmfg5my+CzSgnmGqfxubGdbabM/JaFdzOtZA2khsGDq30
+	 N8kzIEuaxl2pw==
+Date: Sat, 26 Dec 2026 13:26:48 +0000
+To: Liviu Nicoara <lnicoara@thinkoid.org>
+From: Aleksandrs Vinarskis <alex@vinarskis.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Kees Cook <kees@kernel.org>, "Gustavo A . R . Silva" <gustavoars@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Abel Vesa <abel.vesa@oss.qualcomm.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Tobias Heider <tobias.heider@canonical.com>, Val Packett <val@packett.cool>, Neil Armstrong <neil.armstrong@linaro.org>, Stephan Gerhold <stephan.gerhold@linaro.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v9 0/3] Introduce EC driver for Snapdragon X1E based Dell XPS 13 9345
+Message-ID: <WNpYZMFw3WRGYisArRMKhtU1casAToXY4mj_J0dQ2VOJu9J6Bjh83YKUhUEVkOEpBLED9duvtugqe4edj_Yl_Lg0VEr5-4D5vnOdyRlW8AI=@vinarskis.com>
+In-Reply-To: <20261226012702.13779-1-lnicoara@thinkoid.org>
+References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com> <20261226012702.13779-1-lnicoara@thinkoid.org>
+Feedback-ID: 158356072:user:proton
+X-Pm-Message-ID: a44b7ff33f1ec5c707ebfbdce94c0ec477b7de47
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,207 +64,125 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 13:22:48 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] regulator: qcom-rpmh: global late-cleanup breaks unconsumed
-  bootloader rails
-- [High] regulator: qcom-rpmh: voltage_pending never flushed on
-  bootloader-enabled rails
-- [Medium] regulator: qcom-rpmh: rpmh_regulator_vrm_set_voltage_sel()
-  omits wait_for_ack
-- [Medium] regulator: qcom-rpmh: unlocked race on vreg->enabled after
-  registration
-- [Low] regulator: qcom-rpmh: wasted rpmh_read() when state and mode are
-  known
---
 
-commit ccfd9190552abf7b5b333da064aec85390c1cd08
-Author: Liviu Nicoara <lnicoara@thinkoid.org>
 
-regulator: qcom-rpmh: read initial enable state during probe
 
-This commit records the hardware enable state read during probe into
-vreg->enabled, runs rpmh_regulator_determine_initial_mode() even when a
-mode was already configured, and tracks deferred probe-time voltage votes
-in vreg->voltage_pending.
 
-> diff --git a/drivers/regulator/qcom-rpmh-regulator.c b/drivers/regulator/=
-qcom-rpmh-regulator.c
-> index 77a46fc707870..50dd73a9fb6a2 100644
-> --- a/drivers/regulator/qcom-rpmh-regulator.c
-> +++ b/drivers/regulator/qcom-rpmh-regulator.c
+On Saturday, December 26th, 2026 at 02:27, Liviu Nicoara <lnicoara@thinkoid=
+.org> wrote:
 
-[ ... ]
+> On Mon, 07 Dec 2026 12:07:09 +0900, Aleksandrs Vinarskis wrote:
+> > This series adds Embedded Controller (EC) driver for Dell XPS 13 9345.
+>=20
+> Thanks for doing the teardown and settling the thermistor map.
+>=20
+> I tested v9 on my XPS 13 9345 (BIOS 2.15.0) on v7.4-rc5 with the merged
+> board thermal zones (1738fe52e5fd) carried alongside; 1/3 and 2/3
+> applied verbatim and 3/3 applied after re-contexting the pinctrl hunk
+> against a local camera carry.
+>=20
+> 1. Probe, IIO labels, and thermal zones: clean.
+>=20
+>    dell_xps_ec probes and binds to i2c5 (0x3b) with no dmesg warnings
+>    or missing-thermistor messages, and b94000.i2c polls steadily
+>    (~90-100 IRQ/s). All seven in_temp*_label entries match your
+>    teardown table and read within 0.025 C of sys-therm1..7:
+>=20
+>      in_temp330  lpddr5_therm             40.241 C  (sys-therm1: 40.266)
+>      in_temp331  sys_therm2               35.114 C  (sys-therm2: 35.108)
+>      in_temp324  vph_pwr_therm            41.534 C  (sys-therm3: 41.541)
+>      in_temp325  usb_charger_right_therm  35.084 C  (sys-therm4: 35.090)
+>      in_temp326  ssd_conn_therm           36.309 C  (sys-therm5: 36.303)
+>      in_temp327  vreg_rtmr0_1p8_therm     32.295 C  (sys-therm6: 32.283)
+>      in_temp328  keyboard_therm           40.228 C  (sys-therm7: 40.228)
+>=20
+> 2. Lid-close interrupt on TLMM 66 (IRQ_TYPE_LEVEL_LOW + IRQF_ONESHOT):
+>    not an infinite storm, but a tight burst on every lid transition.
 
-> @@ -235,8 +238,10 @@ static int _rpmh_regulator_vrm_set_voltage_sel(struc=
-t regulator_dev *rdev,
->  							selector), 1000);
-> =20
->  	ret =3D rpmh_regulator_send_request(vreg, &cmd, wait_for_ack);
-> -	if (!ret)
-> +	if (!ret) {
->  		vreg->voltage_selector =3D selector;
-> +		vreg->voltage_pending =3D false;
-> +	}
-> =20
->  	return ret;
->  }
-> @@ -252,6 +257,7 @@ static int rpmh_regulator_vrm_set_voltage_sel(struct =
-regulator_dev *rdev,
->  		 * enabled or disabled.
->  		 */
->  		vreg->voltage_selector =3D selector;
-> +		vreg->voltage_pending =3D true;
->  		return 0;
->  	}
+Hey,
 
-[Severity: Medium]
-Can rpmh_regulator_vrm_set_voltage_sel() omit wait_for_ack on an actual
-hardware voltage increase now that vreg->enabled is no longer -EINVAL
-after probe?
+>=20
+>    With handle-lid-switch inhibited and /proc/interrupts sampled every
+>    second across a 14 s lid-closed hold:
+>=20
+>    - lid closed:  0 -> 856 in < 1 s, then flat at 856 while closed;
+>    - lid opened:  856 -> 1330 (+474) in < 1 s, then flat.
+>=20
+>    By comparison, gpio-keys on TLMM 92 counted 2 interrupts total (one
+>    close, one open). A later lid-closed suspend/resume cycle counted
+>    1,169 on the EC line. So the EC deasserts EC_INT_N on its own after
+>    a short active-low pulse, which keeps it from locking up the system,
+>    but returning IRQ_HANDLED from the stub handler without clearing the
+>    EC event causes Linux to re-enter the threaded handler several
+>    hundred times per transition. Either acknowledging the event in the
+>    handler, switching the trigger type, or deferring the IRQ request
+>    until event handling is implemented would avoid that.
 
-After the cached path, rpmh_regulator_vrm_set_voltage_sel() calls
-_rpmh_regulator_vrm_set_voltage_sel(rdev, selector,
-selector > vreg->voltage_selector).  When vreg->voltage_pending is true,
-vreg->voltage_selector holds an unwritten cached value rather than the
-hardware state, so any selector <=3D vreg->voltage_selector that is still
-higher than hardware sends rpmh_write_async() and clears
-vreg->voltage_pending.  On an enabled rail regulator_set_voltage() then
-returns before the PMIC finishes ramping, and on a disabled rail the next
-enable skips the synchronous flush.
+Will check. I am not aware of the way to clear interrupt, as Windows
+does not appear to do that. Fwiw may as well just not register
+interrupt handler, but I need to validate it.
 
-Separately, selector is unsigned int while vreg->voltage_selector is int
-initialized to -ENOTRECOVERABLE, so selector > vreg->voltage_selector
-promotes -ENOTRECOVERABLE to unsigned and evaluates to false on the first
-set_voltage_sel() of a rail whose hardware voltage read 0 during probe.
+>=20
+> 3. Suspend/resume and key-wake behavior:
+>=20
+>    The 0xb9 suspend/resume command works well: the capacitive touch row
+>    goes dark in deep suspend and comes back cleanly on resume (0.31 s
+>    suspend, 0.71 s resume). Over a 29-minute lid-closed deep-sleep run
+>    on battery (with USB host wakeups disabled and local RPMh clock
+>    fixes), adding dell-xps-ec cut total drain by ~0.18 W (0.78 W down
+>    to 0.60 W, 290 mWh over 1747 s asleep).
+>=20
+>    The key-wake shutdown from v6 is unchanged on v9: waking from
+>    lid-open deep suspend with spacebar delivers no event on the i2c-hid
+>    keyboard, while pm8941-pwrkey emits a short KEY_POWER press/release
+>    that triggers logind's default HandlePowerKey=3Dpoweroff when no
+>    desktop holds the power-key inhibitor. Holding
+>    "elogind-inhibit --what=3Dhandle-power-key" blocks the shutdown and
+>    resumes cleanly; lid-open wake via SW_LID is unaffected.
 
-Passing vreg->voltage_pending || vreg->voltage_selector < 0 ||
-selector > vreg->voltage_selector for wait_for_ack would cover both cases.
 
-> @@ -308,7 +314,8 @@ static int rpmh_regulator_set_enable_state(struct reg=
-ulator_dev *rdev,
->  	};
->  	int ret;
-> =20
-> -	if (vreg->enabled =3D=3D -EINVAL &&
-> +	if ((vreg->enabled =3D=3D -EINVAL ||
-> +	     (enable && vreg->voltage_pending)) &&
->  	    vreg->voltage_selector !=3D -ENOTRECOVERABLE) {
->  		ret =3D _rpmh_regulator_vrm_set_voltage_sel(rdev,
->  						vreg->voltage_selector, true);
+It was unchanged because on my setup (GNOME) waking with spacebar
+works fine, and the earlier reports did not make it clear what the
+actual problem was. It was also tested on Thena platform by multiple
+community members without such issue.
 
-[Severity: High]
-Will vreg->voltage_pending stay unflushed indefinitely on a
-bootloader-enabled rail?
+I looked into how `pm8941_pwrkey` events behave, and seems you are
+right - after notifying EC of suspend, it appears to cause a
+'power button' press on resume, which was not there previously.
+I _assume_ difference in behavior is because GNOME handles
+power button event differently and emitted key event on resume
+does not actually have effect of power button press.
 
-During devm_regulator_register() -> set_machine_constraints(), if DT
-voltage constraints trigger rpmh_regulator_vrm_set_voltage_sel(),
-vreg->enabled is still -EINVAL, so the voltage is cached with
-vreg->voltage_pending =3D true.  For a rail without regulator-boot-on or
-regulator-always-on that the bootloader left enabled,
-rpmh_regulator_determine_initial_mode() then sets vreg->enabled =3D 1
-without flushing the cached voltage.
+When sending wakeup sequence to EC, it attempts to wake up
+the system (by sending "KPDPWR"? just a guess). The actual
+power press even is definitely simulated, as it happens too fast:
 
-When a consumer later calls regulator_enable(), _regulator_enable() sees
-_regulator_is_enabled(rdev) =3D=3D 1 and skips _regulator_do_enable(), so t=
-his
-flush in rpmh_regulator_set_enable_state() never runs.  Subsequent
-regulator_set_voltage() calls on fixed-voltage or coupled rails also skip
-set_voltage_sel() because get_voltage_sel() already reports the cached
-selector, leaving the live rail at the stale bootloader voltage.
+```
+Event: time 1798280557.276880, type 1 (EV_KEY), code 116 (KEY_POWER), value=
+ 1
+Event: time 1798280557.276880, -------------- SYN_REPORT ------------
+Event: time 1798280557.276886, type 1 (EV_KEY), code 116 (KEY_POWER), value=
+ 0
+Event: time 1798280557.276886, -------------- SYN_REPORT ------------
+```
 
-> @@ -634,9 +641,16 @@ static int rpmh_regulator_determine_initial_mode(str=
-uct rpmh_vreg *vreg)
->  	}
-> =20
->  	sts =3D cmd.data & RPMH_REGULATOR_ENABLE_MASK;
-> +	if (vreg->enabled =3D=3D -EINVAL)
-> +		vreg->enabled =3D sts;
+Its a bit tricky; Cannot stop EC from attempting to wake the
+system, nor can change anything in EC driver to ignore it. I
+will look into pm8941-pwrkey driver (commit be8fc023ef64 looks
+like it may have something to do with it) and will append the
+series with patch there if applicable. If not, IMO it's not a
+bug in the EC driver, but rather how the EC is designed to work,
+now need to find a way around it.
 
-[Severity: High]
-Does unconditionally recording the hardware enable state break existing
-Qualcomm RPMh Device Trees and deployed DTBs?
+Alex
 
-Since 46fc033eba42 ("regulator: add QCOM RPMh regulator driver"),
-rpmh_regulator_is_enabled() returned -EINVAL for unconsumed rails, so
-regulator_late_cleanup() left bootloader-enabled rails untouched.
-Returning 1 activates _regulator_do_disable() at t=3D30s globally.
-
-Existing in-tree boards such as
-arch/arm64/boot/dts/qcom/sm8550-samsung-q5q.dts and
-arch/arm64/boot/dts/qcom/sm8650-valve-deckard.dts rely on
-bootloader-enabled simple-framebuffer displays without Linux display
-consumers or regulator-always-on on their display rails, so late cleanup
-will shut down active displays on those boards unless required rails are
-annotated first or gated behind an opt-in path.
-
-[Severity: Medium]
-Is there a data race on vreg->enabled between
-rpmh_regulator_determine_initial_mode() and concurrent regulator
-consumers?
-
-rpmh_regulator_driver uses PROBE_PREFER_ASYNCHRONOUS, and
-rpmh_regulator_probe() calls rpmh_regulator_determine_initial_mode() after
-devm_regulator_register() has already published rdev via device_add().
-The check-and-write of vreg->enabled runs without regulator_lock(rdev) or
-any driver lock after sleeping in rpmh_read():
-
-CPU0                                CPU1
-rpmh_regulator_probe()
-  devm_regulator_register()
-    device_add()
-  rpmh_regulator_determine_initial_mode()
-    rpmh_read()  /* sts =3D 1 */
-    if (vreg->enabled =3D=3D -EINVAL)
-                                    rpmh_regulator_set_enable_state(..., 0)
-                                      rpmh_regulator_send_request()
-                                      vreg->enabled =3D 0
-    vreg->enabled =3D 1  <-- stale overwrite
-
-The next regulator_enable() then sees _regulator_is_enabled(rdev) =3D=3D 1 =
-and
-skips _regulator_do_enable(), leaving hardware off while the consumer
-believes it is on.  A concurrent rpmh_regulator_vrm_set_voltage_sel()
-during rpmh_read() can similarly cache voltage_pending =3D true right before
-vreg->enabled =3D 1 strands it.
-
-Reading the initial hardware state before devm_regulator_register()
-publishes rdev, or synchronizing with a driver-internal lock, would avoid
-the race.
-
-[ ... ]
-
-> @@ -2033,10 +2047,6 @@ static int rpmh_regulator_probe(struct platform_de=
-vice *pdev)
->  		if (ret < 0)
->  			return ret;
-> =20
-> -		/* Keep a mode already applied by set_machine_constraints() */
-> -		if (vreg->mode !=3D REGULATOR_MODE_INVALID)
-> -			continue;
-> -
->  		ret =3D rpmh_regulator_determine_initial_mode(vreg);
->  		if (ret < 0)
->  			dev_err(dev, "failed to read initial mode for %s\n",
-
-[Severity: Low]
-Could moving the REGULATOR_MODE_INVALID check after rpmh_read() trigger
-unnecessary blocking TCS reads during probe?
-
-For rails with both regulator-initial-mode and regulator-always-on (or
-regulator-boot-on), such as vreg_l12b_1p2 in
-arch/arm64/boot/dts/qcom/x1e80100-dell-xps13-9345.dts,
-set_machine_constraints() already populates both vreg->enabled and
-vreg->mode.  rpmh_regulator_determine_initial_mode() now still issues a
-synchronous rpmh_read() and discards the result, stalling probe up to
-RPMH_TIMEOUT_MS if a transaction times out.
-
-Skipping rpmh_read() when vreg->enabled !=3D -EINVAL and returning early
-when vreg->mode !=3D REGULATOR_MODE_INVALID (or for XOB rails) would avoid
-the extra TCS transaction.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226130901.2610=
-4-1-lnicoara@thinkoid.org?part=3D1
+>=20
+> Holding off on Tested-by for now because of (2) and (3), but happy to
+> retest v10 once those are settled.
+>=20
+> Best,
+> Liviu
+> 
