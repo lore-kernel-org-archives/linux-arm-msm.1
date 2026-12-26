@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798292653;
-	b=lQbhnCxJTsVUMk7C3nC9Y4vltplkS9RbB97ZHLcDiyzUrnLaKPyg7Uj/9dJQbDRA0oU3
-	 kV1nP2Jj/j3o3UN3SiMJN3TKq0g3FK2riWqiGGjc44HYDgzD70emSGqvaOL8lxtOaaRt/
-	 sSh+MUb56ZqHsNAg6IpnPiSeuuzTXbavJy27TCn2abBMi+y9sXzLrlBQJWunTfr1yXz88
-	 +5GuotqJVKEYcPVHaJ6F98pSqFipPOwLkcn9lLX5PyTCiUw7qi6uuSVPstzwe2kCbZf5P
-	 e8Rms7YWARBmaIZh9AgqcLHLkYuQqsZpbjF9BVkGBMgcgoj19cB0AnvJhQyWnxEE5iw==
+	t=1798292658;
+	b=FC5sYCxjjA9mKrIMjCQ1KkzNp2H5Ni+RkDxbPl0YPuta3i3GYqVA9ZyTfW2iciad2JUn
+	 nYxsQOtaHuhaphy/Dl7pUBvMZMLCdMWHXR5dlBZX8cnV6boY2PwDkg2N9wWys/572DEiT
+	 gPvnzkMJezjluNfW4Qj4SGyVfoBVME6KCQJ+duUX1cKBj37TxtvdznE0rRIKowBzsD2nu
+	 jbnm6YTWVxKgi7tYl7QRv/Hop6lrdnhFmyRN7rOTDDWTR2eJqi1SDJ12Rc0suHPRte0Bj
+	 RzUwnp+mjxEl1vy+sTFurUUYi/guHQE4/02rGRr30iSU9etqVeET0HSBjdDZ6X2s+dQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292658;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FJcgxTUCnNwiXAa+7SGwb78s8hxahtW8bZPm3Fvy7eM=;
-	b=lO8Yh5AMA4q3PrbD0tR3qNUuCzJj5dzgyJQyVIIdDDMCJnmgaJT6K+5b6qYqjWFr9i5j
-	 13DY3VGavv8JyFfVqPOllNBp9OvQd7qj713lG9hYJ8e5WrSwi5hjDdML6OpPNDaEgXPjH
-	 BhNgMsVZo/ivd8O2nHxr1yp+bJdJInn12P0LySsBsS/+uDqnd0PQShX7LWb2uS4U5kDW3
-	 2MMJHql/c+WNNoikJR18XZseXfvVhKc5h10ZHERi1s47D/88vkJ3QRCuQt2gpCvgpqZs+
-	 57myY+lk3keYOPFwoutZ07zomLbabdKBWH86Z0HUjRQoN9FbKApZKSBRqcYCGr80NPw==
+	bh=UzNiw30+N0sji8AmUAe3bS9eOyUlNDzg6rDvLDZCSkQ=;
+	b=2jY1U/DqWizvWRxZQVr+aGfkpE96Jn382cG70+3QaOJD9/cBQzUCOjBTEO0ovRxOZuVS
+	 s322CphbStj9YvBZDUd/Ypk/YuvkG74AOgGNScdgVD9moOGPLVgpyaufbcXoh/AESkVZS
+	 NKVk57IKuumpGSypcbs1AT5yj4uZ0vPvbjziRvPr3oFM51dW7upS2H1XdcAWw8Hiu2ly9
+	 lgqkK+U3xoiDQXqhP3cLZPXhP8z3WTsKa1zalycy7o+3uXIX6Sv6EtfdlI9YnPLlRBf/A
+	 Elahne3cSrzzhR9dl3YDGwHFfOLLiRTF5ErYCXyTLwYO64B/aFCQoJgbvyGTZ67L+NQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8uqvpe4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbhMzjXw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD0C606A31F;
-	Sat, 26 Dec 2026 13:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5068360A3801;
+	Sat, 26 Dec 2026 13:44:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8uqvpe4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbhMzjXw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798292652;
-	b=yQUuQITuWH2uaE5ri4VoQbhDgBAVljenjEBOz299brxjEilpg3zR9z4BbgFGnpxhFGvu
-	 3TzobeSrNb48njTAfoeGHyd79vNZ12H4sJOCWPDIEPYqAhFZSyJ7NbbKh+4KuUnzj2ODi
-	 X8v151GHSNFA3C4ATGT88MjyZ3ZMAK3GDkv+Hzt+bT3nBXprUt6n7EidUgESst3dQmugy
-	 CpgDbNQruktN+JHYVE3/Zn7CP4+V5VUBRYfZ+jrTq/aloO/KE8E9eyZKqVb8MCO0Fq5vK
-	 OmnYyWaRCszfT+2T2VOjvL8I0Bgoupe2wcSExiD4iGiwdtCKOMWy8JjMgWLBPnJdZ9Q==
+	t=1798292657;
+	b=Kmr0IvhuQbXVwWM7JUH37pqSjlAOrP2cy73IkGWYttJHL0kq6oZPPP2z5Ror5aQWy5V2
+	 kJvRgbKZIVAgZsLJHK90Mx7Rwgd5+XCUCGxuNvgUz2uPDKeKwANoDqsi+56QO0nYeAiwx
+	 vkfhPxbM7SfrtRNLcYWbBwR3zddee6CJZoh5v+eXRykGF3aN3gq/QDvBvp9QhffPEpd72
+	 0oKCLPNxTPq2Etx9nDsKXMvJsqGXrQSiBsQxeu96OWPOwBX2Ils+rnfdpjYj3BvPiSY4n
+	 tEkiAsf1bc89ltNhpPCTRpYozp6w+GkAv3vag18GJ43i0lPEOQ8tHp36yl3KM/sKHPA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798292652;
+	c=relaxed/relaxed; t=1798292657;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FJcgxTUCnNwiXAa+7SGwb78s8hxahtW8bZPm3Fvy7eM=;
-	b=PrQFVCMNqfnKfvW3c8KH/AE0t6ekj8uzSrvXXgwquc/YBKCLy/VyvgG9oKNNBworpijK
-	 dCAURknNBy47zUy5jCqAbkh3ZmjoYfSxhv7T67K5PLPySP4ULl3khEJgIJNuB+5Gh278p
-	 Z4ZmvUziiy23XUQQhczomZW92zOVkL6U7gjUqlWyJCFgyLSOShB6jR0Sjor9Br2J/+Gob
-	 udGPF7idrVl8RhYb8y6/PkgwHLkCTr372MTlD1KuudHiF2tW0UX2FS+pNfWvNcY8oFePY
-	 OM+J+uqJ/bFCudPGomx8lmW2vcvcaSTO615wf8g2qGJhFwLScTiVuxbx9nNFjeQPREQ==
+	bh=UzNiw30+N0sji8AmUAe3bS9eOyUlNDzg6rDvLDZCSkQ=;
+	b=g5SRR/y1NN+rHsV1kg5KmXDddSBx21DWpqONkqdopRUlA+rsXXnc5epBA0DvDi6/FEDV
+	 lqmq9Z9aliKwdIofeVvUS+wCf9v5u8fDkYfcaWeVfW5dt0m2XJgN4qKd5Svf4BANChOzG
+	 dS1SzLaRlucSKDj8dakch6b39qg8H6jQw+q8krVS4UySazJ/DhE7VcoFCgK+tYglw0+5C
+	 bGT9uECmwJYUW4UHdTXVlwmFFOWyarnZU9rlLeJyw3FDFAIRU5lA0owC14h+rw0eLjwDa
+	 6boeY54wPTNuFMNbLGc0SJMAEv5jeTn+foimyayCEqlSLl+2bGehtGX75yG+OrfVJGw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F3221F000E4;
-	Sat, 26 Dec 2026 13:44:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CA5341F000DC;
+	Sat, 26 Dec 2026 13:44:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292652;
-	bh=FJcgxTUCnNwiXAa+7SGwb78s8hxahtW8bZPm3Fvy7eM=;
+	s=k20260515; t=1798292657;
+	bh=UzNiw30+N0sji8AmUAe3bS9eOyUlNDzg6rDvLDZCSkQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Z8uqvpe48jTaMz9rBb5+sfHo5HPoUNFKuSCbqBX4/ktIcpYgzIS9i1E1jJDO1hHNc
-	 RMqFFg3HHG5OvhZpcRKEyjuCCMQwDHa6ADhDZA7RBxjQmcfEnOsH9DhPqClf/ixOkw
-	 9MLVhJqDWzT6cuAtfaiYBIUePdkMReT/KFoTgGVlQsoqY3zLQoCq2bKXR8oLFNyvI3
-	 VxuUdOg1FYF4SW6nR8pgCCbofDqOtw3YkiZAz7Hz9v7J2bVdIffXU/SuCbPPj3V754
-	 4Gal/zj7+Hm/OJttyY/MRzKFuto8EdG34Pr7r7zT6e7N/hFcFg7/oRCuWkktBc/XWl
-	 Ho2uDrOi+GmMw==
+	b=jbhMzjXwhlRsRx0+NJXj1711KOBSly8DwLMRDP+tw+bEYXYC7UWeD4jT/3MOdrp5o
+	 xYjDbx4YV68fYzajiMAO8B1qcQLecsJI/E/laN0qswKXCfrPSpgZSOUuE/GrQ7D8ZW
+	 KJrKm+UNaKybwNuTLPstPa8fAprmczxo/L98J8SWoL5C1EVsnN2krgXvuiTJ3MSy/R
+	 FHtb+g/wpxgGHodQcdCf4LoJqk9lDOAnrHPLOfGRO6MYlxNsvHkDX27vN3RfMa9oXo
+	 PYg9tPGMgAqiBmfPl8wuBPMsgYGd7K2XeZR0HBwQshEDDlMUwnIm8rfR6LZu3KvUIG
+	 nntPF47raSKHQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2BA2C57CFE;
-	Sat, 26 Dec 2026 13:44:11 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 511E257D24;
+	Sat, 26 Dec 2026 13:44:14 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:43:43 +0200
-Subject: [PATCH v2 11/35] usb: typec: mux: ptn36502: handle the audio and
- debug accessory modes
+Date: Sat, 26 Dec 2026 15:43:55 +0200
+Subject: [PATCH v2 23/35] usb: typec: ucsi: thunderbolt: follow the PPM
+ entering and exiting the mode
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-ucsi-glink-altmode-v2-11-1f61ceb72f8f@oss.qualcomm.com>
+Message-Id: <20261226-ucsi-glink-altmode-v2-23-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -101,16 +101,16 @@ To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1363;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6160;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=2tiMmyOpQoTC6LoSTEnLK7WWqnkD4n+U+ww3VkuJTrY=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SV+wS2H+4FZZMO22iDVYguSJnXTADq7ltUQ
- BL3cjbE5CGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/ElQAKCRCLPIo+Aiko
- 1RrVB/47bbFdh6NR+QErMw5GW4VJaIOALwhFrylrFo5oILs2GPqyXTM3wrefrHTa5QMHvyTdtM0
- tWOKhVrNLFX/OmDKqj3omdtm3La1Y54YM19RFc7fEjHqcxNjo0hYUS/n8hn9Pa06BeEEZZoXS75
- PwilxZVW0j5PvaFHyeH7hu2Q5lerGF8BxDNyUnAFQcDX8nCZH4CIF9YdmquLqT6qV98EfbUBvt8
- i63fpkg/WGfdPsW0ROgJ9Gq0p7ELqMHAjEVp0BGIjb2ebsGAZ4TaUJ9vKayDPxO96SnPulCAyHj
- UYVEhzrvD5m31UM4rQF5B7TCf34rpaUjZZm5sbxROL892mKh
+ bh=Odf2pakX+NVEpiUMG8qY8Fz3ESPZlvOzcNRogwiO0dk=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SdTbJq6R7u8UBmb2ETJSOD+p15dYBlGs3Sa
+ I6mQOxSt1qJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EnQAKCRCLPIo+Aiko
+ 1TSJB/4zN7WOstMlWczkM7PES2TflR5cjLFfoXVO8PmZ3i9MN1GE4eYxl7AEesrJOYTpzyJWpbo
+ X6eTCu5eR2m3PrcaklUU4tupkx4afH8iPD1s6BZnDhpOS25PQWSXIE76kT8QIYh1UiSreMe0w95
+ kI2hd+Oj57HfTzk7tk2D0s/n4ySDTeM8Nmj5OQprkxARJfHbxiZneN7vhEMIwKDcUN4PAxyzAjf
+ bHD+MVdm9DPVPk4y+LYq7a0R+9TrBqiV6XxkWFCxVTe7pxtnKjwa6q3Ke219V9/CLbcV5yhDBPS
+ Nt+r5/atTjDVnMbhzq2a3HUyPulRsRHH9vW6yHu59qkXqQwQ
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -121,39 +121,173 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The retimer rejects the audio and debug accessory modes with -EINVAL,
-without passing them on to the next mux. The port drivers set them with
-typec_set_mode(), so once it configures the retimers as well, setting them
-fails before the port mux, such as an audio switch, gets configured.
+A PPM without alternate mode override enters the Thunderbolt mode on its
+own, and the partner mode is usually active by the time the Thunderbolt
+alternate mode driver tries to enter it. typec_altmode_enter() then
+returns early, the Enter Mode ACK never arrives, and the driver doesn't
+configure the mux and the retimer. When the PPM exits the mode and
+enters it again while the partner stays connected, the driver isn't
+told either.
 
-Neither mode uses the SuperSpeed lanes. Put the retimer in the deep power
-saving state, as for the safe state.
+Acknowledge the entry and the exit to the driver when the PPM enters or
+exits the mode. The driver refuses an ACK while it is busy with its own
+transition, retry until it takes it.
+
+If the driver isn't bound yet there is nobody to acknowledge to. It checks
+whether the mode is active when it gets bound.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/usb/typec/mux/ptn36502.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/usb/typec/ucsi/thunderbolt.c | 58 +++++++++++++++++++++++++++++++++++-
+ drivers/usb/typec/ucsi/ucsi.c        |  7 ++++-
+ drivers/usb/typec/ucsi/ucsi.h        |  4 +++
+ 3 files changed, 67 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/typec/mux/ptn36502.c b/drivers/usb/typec/mux/ptn36502.c
-index 0c39bfb863fa..7e83c098fec7 100644
---- a/drivers/usb/typec/mux/ptn36502.c
-+++ b/drivers/usb/typec/mux/ptn36502.c
-@@ -82,8 +82,14 @@ static int ptn36502_set(struct ptn36502 *ptn)
- 	unsigned int ctrl1_val = 0;
- 	unsigned int lane_ctrl_val = 0;
- 	unsigned int link_ctrl_val = 0;
-+	unsigned long mode = ptn->mode;
+diff --git a/drivers/usb/typec/ucsi/thunderbolt.c b/drivers/usb/typec/ucsi/thunderbolt.c
+index 470e210c86b2..3976f651929f 100644
+--- a/drivers/usb/typec/ucsi/thunderbolt.c
++++ b/drivers/usb/typec/ucsi/thunderbolt.c
+@@ -26,6 +26,9 @@
+  * @cam: An offset into the list of alternate modes supported by the PPM
+  * @header: VDO header
+  * @sop: Cable plug the VDO is for, negative for the partner
++ * @ppm_work: Work acknowledging the PPM entering or exiting the mode
++ * @ppm_cmd: The command @ppm_work acknowledges
++ * @entered: The mode entry has been acknowledged to the alternate mode driver
+  */
+ struct ucsi_tbt {
+ 	struct ucsi_connector *con;
+@@ -35,6 +38,9 @@ struct ucsi_tbt {
+ 	int cam;
+ 	u32 header;
+ 	int sop;
++	struct delayed_work ppm_work;
++	int ppm_cmd;
++	bool entered;
+ };
  
--	switch (ptn->mode) {
-+	/* The accessory modes share their values with the DP states */
-+	if (ptn->svid != USB_TYPEC_DP_SID &&
-+	    (mode == TYPEC_MODE_AUDIO || mode == TYPEC_MODE_DEBUG))
-+		mode = TYPEC_STATE_SAFE;
+ static void ucsi_thunderbolt_work(struct work_struct *work)
+@@ -120,6 +126,7 @@ static int ucsi_thunderbolt_enter(struct typec_altmode *alt, u32 *vdo)
+ 		}
+ 
+ 		ret = ucsi_thunderbolt_ack(tbt, CMD_ENTER_MODE);
++		tbt->entered = !ret;
+ 		ucsi_altmode_update_active(con);
+ 		goto err_unlock;
+ 	}
+@@ -195,6 +202,51 @@ static int ucsi_thunderbolt_vdm(struct typec_altmode *alt,
+ 	return 0;
+ }
+ 
++static void ucsi_thunderbolt_ppm_work(struct work_struct *work)
++{
++	struct ucsi_tbt *tbt = container_of(work, struct ucsi_tbt, ppm_work.work);
++	int svdm_version;
++	u32 header;
++	int ret;
 +
-+	switch (mode) {
- 	case TYPEC_STATE_SAFE:
- 		/* Deep power saving state */
- 		regmap_write(ptn->regmap, PTN36502_MODE_CTRL1_REG,
++	svdm_version = typec_altmode_get_svdm_version(tbt->alt);
++	if (svdm_version < 0)
++		return;
++
++	header = VDO(USB_TYPEC_TBT_SID, 1, svdm_version, tbt->ppm_cmd);
++	header |= VDO_OPOS(TYPEC_TBT_MODE);
++	header |= VDO_CMDT(CMDT_RSP_ACK);
++
++	ret = typec_altmode_vdm(tbt->alt, header, NULL, 0);
++	/* The driver is in the middle of its own mode transition */
++	if (ret == -EBUSY)
++		schedule_delayed_work(&tbt->ppm_work, msecs_to_jiffies(10));
++	/* Without a driver there is nobody to tell, it checks the mode once bound */
++	else if (ret && ret != -EOPNOTSUPP)
++		dev_err(&tbt->alt->dev, "VDM 0x%x failed\n", header);
++}
++
++/*
++ * The driver never enters a mode entered by the PPM, acknowledge the entry and
++ * the exit to it instead. Called with the connector lock held.
++ */
++void ucsi_thunderbolt_ppm_update(struct typec_altmode *alt, bool active)
++{
++	struct ucsi_tbt *tbt = typec_altmode_get_drvdata(alt);
++
++	if (!tbt || tbt->override || tbt->entered == active)
++		return;
++
++	tbt->entered = active;
++
++	/* The driver hasn't seen the opposite transition yet */
++	if (cancel_delayed_work(&tbt->ppm_work))
++		return;
++
++	tbt->ppm_cmd = active ? CMD_ENTER_MODE : CMD_EXIT_MODE;
++	schedule_delayed_work(&tbt->ppm_work, 0);
++}
++
+ static const struct typec_altmode_ops ucsi_thunderbolt_ops = {
+ 	.enter = ucsi_thunderbolt_enter,
+ 	.exit = ucsi_thunderbolt_exit,
+@@ -260,6 +312,7 @@ struct typec_altmode *ucsi_register_thunderbolt(struct ucsi_connector *con,
+ 	tbt->con = con;
+ 	tbt->alt = alt;
+ 	INIT_WORK(&tbt->work, ucsi_thunderbolt_work);
++	INIT_DELAYED_WORK(&tbt->ppm_work, ucsi_thunderbolt_ppm_work);
+ 	typec_altmode_set_drvdata(alt, tbt);
+ 	typec_altmode_set_ops(alt, &ucsi_thunderbolt_ops);
+ 	alt->cable_ops = &ucsi_thunderbolt_cable_ops;
+@@ -273,7 +326,10 @@ void ucsi_thunderbolt_remove_partner(struct typec_altmode *alt)
+ 
+ 	if (alt) {
+ 		tbt = typec_altmode_get_drvdata(alt);
+-		if (tbt)
++		if (tbt) {
+ 			cancel_work_sync(&tbt->work);
++			cancel_delayed_work_sync(&tbt->ppm_work);
++			tbt->entered = false;
++		}
+ 	}
+ }
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 801611296a65..a2e13d7a375b 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -364,8 +364,13 @@ static void ucsi_altmode_ppm_update(struct typec_altmode *alt)
+ {
+ 	struct typec_altmode *port = (void *)typec_altmode_get_partner(alt);
+ 
+-	if (port && ucsi_altmode_is_displayport(alt))
++	if (!port)
++		return;
++
++	if (ucsi_altmode_is_displayport(alt))
+ 		ucsi_displayport_ppm_update(port, alt->active);
++	else if (alt->svid == USB_TYPEC_TBT_SID)
++		ucsi_thunderbolt_ppm_update(port, alt->active);
+ }
+ 
+ void ucsi_altmode_update_active(struct ucsi_connector *con)
+diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
+index cceb7397ad14..ca89d67d26b1 100644
+--- a/drivers/usb/typec/ucsi/ucsi.h
++++ b/drivers/usb/typec/ucsi/ucsi.h
+@@ -660,6 +660,7 @@ ucsi_register_thunderbolt(struct ucsi_connector *con,
+ 			  struct typec_altmode_desc *desc);
+ 
+ void ucsi_thunderbolt_remove_partner(struct typec_altmode *adev);
++void ucsi_thunderbolt_ppm_update(struct typec_altmode *alt, bool active);
+ #else
+ static inline struct typec_altmode *
+ ucsi_register_thunderbolt(struct ucsi_connector *con,
+@@ -671,6 +672,9 @@ ucsi_register_thunderbolt(struct ucsi_connector *con,
+ 
+ static inline void
+ ucsi_thunderbolt_remove_partner(struct typec_altmode *adev) { }
++
++static inline void
++ucsi_thunderbolt_ppm_update(struct typec_altmode *alt, bool active) { }
+ #endif /* CONFIG_TYPEC_TBT_ALTMODE */
+ 
+ #ifdef CONFIG_DEBUG_FS
 
 -- 
 2.47.3
