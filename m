@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798253071;
-	b=IXT5AdY6Oqc8adbw4F0xYvH5DcKeP6P/G7tb0YE8VibadNOiWINZ1wc+GkGj6yV/qotG
-	 yO33Jnk55aOSL1v2SRvYrBKS/ix/PkaooRcMhh/vlaeEz1TBRp03OOJR1YI7BI5116jfq
-	 J+ZOzj7DgCGi8qgJuHSFMWwJWuySMsxnHwiSKF+poy97o7awyy9/MydmJlVQwFNAjRJ2i
-	 cYaN/ljx0VYEL7KnTVyNoPvPXJUDTU+Z/v167x1K7b/uIyRb06Pi7xsRjUHoeUou48A86
-	 cTG2YWYZG7J7/luHi9/l7M/EOe2IspveOuVWVr6+42mGMYmHNRvg7Tap39L2G4+ge1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798253071;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=W/1L3fBymcwMM5JuQPZ9uC7Wpw+YuizqY8zMw+8ZWGo=;
-	b=0A8M5hczdGaEtM/X035EWuOWJy60DV6AN3N+Bz9l+rzFm7hWT5ecSnEIDpiiWD8PfX8Q
-	 +JTmumQKPijbonm5+dVCMlL3NjOyuYopiW7kDiprx3XkqfKnn79BEa5w99sDcLCuq3Gu7
-	 gt5HN50t+CwhJR+xsZ81O3Ln9AjfbeEgVeQZj6chiHUzjS/F0eDaF6WdnYOzEegr3MG63
-	 F3Qf7zfnoRcNIgYmhP/47EO1BB8P0Dk/wlYw5++HLhYSXREdNwu2zT03ue0mUlx+444lz
-	 lEbkSj1BGP6QWgFdXJWWdhtzYGo151cSxr1oMUK9cPzs5kO8NPGzumZAT8jhbUjYDiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5rgnBul;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E7DE606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 02:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E7DE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798255235;
+	b=yB9ktxSAY4djxDs9nUKKwpYSbrXalC9wWRZktVnFW11X6s4XFyOUTLgqJnBY5JUqWQU1
+	 hn0xHHTPRFdlUDCQEqyiAMwmC0jSCPwG09RYBfWroUKLEeHycw+urC+2bIVFUiI9mf/rg
+	 hg21LAkx+Svq98u5Ak5vyy3IBE8ZjoxpOba6C0jOReOGrviqSPlsn0Obb/vxP7A8J/XCg
+	 EYkQ2nTM4QtH6RF9JaDDiASXFz3HYtDI24whDLVSXkk90lJpvrAQtJXRX5zWNVOprZ5MJ
+	 xUs+mjmsXt1CKB8SXT5lLbdIVtLcF7YIKOeDO5Q8hrVykD9K9uBE2NOf9N7p+nm75Ow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798255235;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=4AuQDB6LtBt6J5gyohGPLRskeElGbWSHTjJJl++CbxQ=;
+	b=lM/vgSuQWCAL252yFqH1r/RGAqBDX4fZkY7peOolckauOxUs4JpHUeOdjCChCjIYXInM
+	 3TbVsgwSGOY5Ie/4yEJl7u3Q6y1u0GPtHamrFXWQuP6WR8bAs0Ex76VN4S9sTpMN0tylR
+	 zP6DoN5CwW9rw5v/EIIcwhD5Poxh1ANLeITY89T9wy24XOh0kdCQ0KswPXmW1UEGuf3ak
+	 N0W6LTT5R5HTg6qMLaszGsgL4qjaQvL1YTW9KZTtVyDAVVAGzOHHsxTyJtm45g0UNuR8b
+	 zYjCHLatUmcN2ISK3TRMxk0ShRuqMRw0afb6vUOjIyT7zFzsuJgw+lEVcwa/CUghl4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="K5w/R0jj";
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 19CDD606A320;
+	Sat, 26 Dec 2026 03:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19CDD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5rgnBul
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3c334d36a4bso27523261fa.1
-        for <linux-arm-msm@vger.kernel.org>; Fri, 25 Dec 2026 18:44:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798253069; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KxpIb5ueiIxyfCqnhqmqZinoGmW/nR8Qjq7y4W5LpOxCGDLwz+CcESe21I5WbleRx5
-         UEMVn2jobKnm/6kuU7Lhn4ISx4qGOVaJ1Gjj3Gy4KRXJ3Bcv8B5/DtoDDRx1MUt2S58J
-         RPTZU/kOnkZZu25mX6kTezMHblvRdgr4EnmOe1fbs59TcInA8d2eo6SgVSa8RBbnKgKO
-         +ol2xvr7uHJqnigEFz5/H8gjofMlETgds1eKZKfHMZXFvWYqki31Ri1TcByqn1tnty+l
-         bSVWOk8vC3RFMreucCLQpFp3FHIu3zRupEdA0FCkD3qIFtXrzB7pAIpS2PwSUF3siuEd
-         Oq3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=W/1L3fBymcwMM5JuQPZ9uC7Wpw+YuizqY8zMw+8ZWGo=;
-        fh=IOpbhgH51LKG7ZPHVBrVW/kdeAeSEvsd0zbCOcqtzqw=;
-        b=DdVQXBaU+vOO8Zx8EGSCHjzu0z2eou+5cAmBvm9ZcKbPagiFrf37SEXKjwksV60LBR
-         lU8lafBZIbiaeCYH5iL90M8CZn9o5Be9TDCCdIm7+Ha7r7f3kPZJmoNIa6B56oYGRG6k
-         q5jftMPq58A4p/rz4snwbpBJ8Xjw9emdTjYZq+RYnhYmuPAkPu5uZrw4KTDOYEghu1Dj
-         VqGUmYewtqPcxdYPMF8AO9Aq/XaQj2pivjARAPTwJ5kEUpcaLYTmo65R/mcX4q9vmew2
-         oKGLgnwiD7a2sZagzezJIzuitdUrj60rEsraQN8cG7d6esk8RQ0kh0qjb2gqo2OXinJB
-         LrFw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=K5w/R0jj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798253069; x=1798857869; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=W/1L3fBymcwMM5JuQPZ9uC7Wpw+YuizqY8zMw+8ZWGo=;
-        b=i5rgnBul13X4gJnNMyhVZJtJhG5eG2Ne74KqrvNCk7tmQ1rKo/kPPuBMeshz3+OD8Z
-         ZGueORuZywmDTC8sMP8BOTeOLYlTg3f/AbyZ/yKF+ASl0QT63k2cn1o71NqrcGuE2AHN
-         9UVtFnBXKtJE6Pd72REmOO6sCH9meND2Y/z+q9tSZYQ4hokfARhyCLI7v9qYc4eb3OnN
-         HwfQQAgBpwXl3UtysMqZKORSO1j+kJJZT7uNWiSRXMJcdLUjVq4AwY1/jGPKmo4pSNP8
-         fMa6/4Zo9rMvCB8T2Toew6zl+9oktYDwUhoYYs1TQjDf3EzvPc5m+9XEoqvFmIHakMrF
-         1lVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798253069; x=1798857869;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W/1L3fBymcwMM5JuQPZ9uC7Wpw+YuizqY8zMw+8ZWGo=;
-        b=rQ/fFw63yO2G/WopQB5gO0hAZpVm8LK8p9mJe4cNGNtVwneHQTkQWnQsbUKPSFdYDE
-         mFb98aochCZwG2Po7pU59h17Xbdqtu6v0CizE7WYNglmzGVx9quYm2AC4O8yGbc8KzLf
-         tncB08FOjgUJslP/F/kkNAe4uFhnZVWMbLvTzqXpU8TCPCBRU2DgKWB68luX7TFXu4u5
-         lLqYPGqKTIF4OD0n7JNIVTOqWki7uukcvjpEzljwK5sZ6DvL4GJ0hYKuPRvIY/d9P3tR
-         e7woPWNl3YIIUB+ka7LP5HLjEf0bkXMIBC6B+xkrxs2NctAaWAglYukrQz+p2TqyE3gm
-         THdw==
-X-Forwarded-Encrypted: i=1; AL+hErHkxlf7EPGGN3RnT9ahbUdAJDj24sXZuqw9FiKV9kngmxFxNY+zbO6y+XrmsWBNs8yZlrQEYlrtepJwXle5@vger.kernel.org
-X-Gm-Message-State: AB4q+uF70b7W3VauA4sem1ux5I94kdR+YV3Qotqdj/VlVd0FYbOfXrGJ
-	6Gadx2w22rqptKC1H+phW++ZhARaCQe3mhfgyYVZG9O9FrzdHZNEenpZzyplDKKdu7DVundFz6j
-	u43VEmL03Kr4OarsQpOVyYB4fWtbkBQc=
-X-Gm-Gg: AZFdTZfr4WVOqQIGk10GvYfn/J9884OPtNpP4H8iGwrTLLn3CR53c7rZY3Darwtn0CB
-	1Jelpeev8AiqgEsJYtko7578zKuh9tKU3xIU9J3qywF7uXg8nFaIimTAb8qAx++L6d7uO65tdOB
-	eGEA9Hjhd/8d7vuVPS/mziWu+wLMn1vNtucr7OmXJKdvs97nXH2Ncp7MlhdvVFSsnhIm90Fy2/R
-	/WUaWvZXYzTNs67xqWTaoRBBVHh81sSUGw8RFvFXj8eLr6ioml4Lb9gDjvq9pzO+wM8brVCIr6Y
-	1lPMaR/2G4wa6jHQ2rwoJfO4Mfis6Wg0ForRYq+hyPmt0WOXhq+KRQU+p7VsmPkgewIIbLd41r0
-	tVM5PLAUWfy1RI5vD0PgK6u1Jg1vG5r3eKm2OftnDEMCbI5dHcFv3bV5opJXGxALDJArmEwJzRI
-	xIzyFrLbupKvm3KBiwvwhbFzwU5XKwVjT0acAQHM/zPBem
-X-Received: by 2002:ac2:5687:0:b0:5c3:9af1:3558 with SMTP id
- 2adb3069b0e04-5c5a3cf87c6mr2646449e87.22.1798253068828; Fri, 25 Dec 2026
- 18:44:28 -0800 (PST)
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=4AuQDB6LtBt6J5gyohGPLRskeElGbWSHTj
+	JJl++CbxQ=; b=K5w/R0jjhcUpGEcratgNmUYJg41gHmyQ1BvT0QmUXWKazslCVq
+	RU7kNjECViAlR9KbauZNGDXoj7bVyWlxrCCtZX0dr1wyS8yCVp7pU0FUHpdrYIxo
+	kB8tTwSTwzD2JQyYfDn7RfFRX8ueqdVedu46B81QS6I1v16YYLECeSMzA=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.186.175])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBXyy92Mi9r32ydAQ--.63S3;
+	Sat, 26 Dec 2026 11:20:23 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	konradybcio@kernel.org,
+	lumag@kernel.org,
+	abelvesa@kernel.org,
+	Bjorn Andersson <andersson@kernel.org>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Subject: [PATCH v9 1/3] dt-bindings: display: msm: mdss-common: describe additional block resets
+Date: Sat, 26 Dec 2026 11:20:20 +0800
+Message-ID: <20261226032022.2058653-2-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261226032022.2058653-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261226032022.2058653-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -105,89 +72,523 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM>
-In-Reply-To: <LV5PR84MB4026E59F60C5868BF643E485A724A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM>
-From: Aaron Kling <webgeek1234@gmail.com>
-Date: Fri, 25 Dec 2026 20:44:17 -0600
-X-Gm-Features: Aa3M54q3TadCa5BrAmYaUx7XNcEY1S5vDKTXZm0ugh7cKCh4A59h1vyeOO_FJO0
-Message-ID: <CALHNRZ_hCwY8NghvQPmmfau+jHMVbL82Hqu5Gej9jdT+qcNOXw@mail.gmail.com>
-Subject: Re: [PATCH] arm64: dts: qcom: qcs8550-ayntec-odin2portal: Drop
- touchscreen pre-rotation
-To: Perry Dale <techluddite@outlook.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Teguh Sobirin <teguh@sobir.in>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgBXyy92Mi9r32ydAQ--.63S3
+X-Coremail-Antispam: 1UD129KBjvAXoWfWr4xCFW7Ww4kZr1UKFyUJrb_yoW8ur1DXo
+	ZakF12yr9xA343ZrZ5t343GFZ5Jry5KFnrAw4Iqas8Zws7tF4kuwn8Zw4UtryIqF1fCFn3
+	GryxCrWrZ3s0k3W8n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUOw7k0a2IF6w4kM7kC6x804xWl14x267AKxVWrJVCq3wAFc2x0
+	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87
+	I2jVAFwI0_Jr4l82xGYIkIc2x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY
+	1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20x
+	vEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2
+	jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
+	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI
+	1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_
+	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
+	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
+	I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
+	8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73
+	UjIFyTuYvjxUyyrWDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREMB2stqydX8ABUsi
 
-On Fri, Dec 25, 2026 at 7:07=E2=80=AFPM Perry Dale <techluddite@outlook.com=
-> wrote:
->
-> The panel node describes the display in its native 1080x1920 portrait
-> mode with rotation =3D <270>, so userspace rotates the output. The
-> touchscreen node also sets touchscreen-swapped-x-y and
-> touchscreen-inverted-y, so touch coordinates arrive already rotated
-> while the display does not. A compositor that applies the output
-> transform to the touch device, the usual configuration, then rotates
-> touch a second time and places touches wrongly.
+Some SoCs provide more than one reset for the MDSS hardware block.  On
+SM8750 the display clock controller exposes a second one,
+DISP_CC_MDSS_CORE_INT2_BCR, for a second MDSS core domain that dispcc
+models with its own GDSC (mdss_int2_gdsc) and its own clock family
+(disp_cc_mdss_mdp1_clk, disp_cc_mdss_ahb1_clk, ...).  Other dispcc
+drivers also define a second MDSS core reset, but their device trees do
+not describe it yet and converting them is out of scope for this
+series; only SM8750 needs it here.
 
-This device tree was developed against aosp. The rotations were set up
-to align with natural without extra configuration in the aosp
-userspace, and this works as expected. drm_hwcomposer reads the panel
-rotation property and rotates the panel, while inputflinger has no
-interface with the panel configuration and only uses what the input
-uapi reports. I guess I don't know what the expected kernel standard
-is. Should the kernel expect userspace touch handling to read panel
-config or should it expect touch to be fully standalone?
+Describe the property as one or two resets in the shared mdss-common
+schema, then state the count in each platform schema: the other 29
+consumers set maxItems: 1 and SM8750 sets minItems: 2.  The shared
+two-entry items list is also the upper bound, so a node listing three
+resets is rejected while each single-reset platform is limited to one.
 
-> Other Qualcomm boards with a rotated panel report touch in panel-native
-> coordinates. Drop the two properties so the Portal does the same.
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ .../devicetree/bindings/display/msm/mdss-common.yaml        | 4 +++-
+ .../devicetree/bindings/display/msm/qcom,eliza-mdss.yaml    | 3 +++
+ .../devicetree/bindings/display/msm/qcom,glymur-mdss.yaml   | 3 +++
+ .../bindings/display/msm/qcom,kaanapali-mdss.yaml           | 3 +++
+ .../devicetree/bindings/display/msm/qcom,milos-mdss.yaml    | 3 +++
+ .../devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml  | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml   | 3 +++
+ .../devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml   | 6 +++++-
+ .../devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml | 3 +++
+ 31 files changed, 95 insertions(+), 2 deletions(-)
 
-If the maintainers determine a change like this needs to happen, it
-needs to be consistent across all of the QCS8550 AYN and Retroid
-Pocket devices I've submitted. Desyncing only this one would be
-confusing.
+diff --git a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+index c6305a6..9ec6927 100644
+--- a/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
++++ b/Documentation/devicetree/bindings/display/msm/mdss-common.yaml
+@@ -84,8 +84,10 @@ properties:
+           - const: cpu-cfg
+ 
+   resets:
++    minItems: 1
+     items:
+-      - description: MDSS_CORE reset
++      - description: MDSS core reset
++      - description: second MDSS core reset, if the SoC has a second MDSS core domain
+ 
+   memory-region:
+     maxItems: 1
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
+index bd4ba91..76f1ab4 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,eliza-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml
+index 64dde43..30addda 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,glymur-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml
+index 6d63919..68d455b 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,kaanapali-mdss.yaml
+@@ -40,6 +40,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,milos-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,milos-mdss.yaml
+index 7010ffa..33d1610 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,milos-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,milos-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml
+index 2d9edab..82d5f0a 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,msm8998-mdss.yaml
+@@ -35,6 +35,9 @@ properties:
+   iommus:
+     maxItems: 1
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml
+index 49a7b5c..212821d 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,qcm2290-mdss.yaml
+@@ -50,6 +50,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml
+index 287cce4..b859f1a 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,qcs8300-mdss.yaml
+@@ -34,6 +34,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml
+index b68e7ef..3090eb7 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sa8775p-mdss.yaml
+@@ -35,6 +35,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml
+index fb3d24b..c7f7a31 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sar2130p-mdss.yaml
+@@ -39,6 +39,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml
+index 7a0555b..3867974 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sc7180-mdss.yaml
+@@ -45,6 +45,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml
+index b643d3a..08389b4 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sc7280-mdss.yaml
+@@ -45,6 +45,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml
+index 00e82bd..d40eaa4 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sc8180x-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml
+index a710cc8..88c48c0 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sc8280xp-mdss.yaml
+@@ -31,6 +31,9 @@ properties:
+       - const: ahb
+       - const: core
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml
+index 7dc2693..ffbc8e4 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sdm670-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml
+index 6e8b69e..4d06398 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sdm845-mdss.yaml
+@@ -39,6 +39,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml
+index d4fac93..f629992 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6115-mdss.yaml
+@@ -41,6 +41,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml
+index 3deb9dc..d5b9892 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6125-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml
+index 46e9335..c661401 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6150-mdss.yaml
+@@ -43,6 +43,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml
+index bba666b..1c9f778 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6350-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml
+index e22b4c4..7429c88 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm6375-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml
+index 9b0621d..864832a 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm7150-mdss.yaml
+@@ -48,6 +48,9 @@ properties:
+       - const: mdp1-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml
+index b2d0833..3c23d3e 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm7250-mdss.yaml
+@@ -49,6 +49,9 @@ properties:
+       - const: mdp1-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml
+index e6dc549..2ce81d7 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8150-mdss.yaml
+@@ -44,6 +44,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml
+index 51368cd..5200b9b 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8250-mdss.yaml
+@@ -43,6 +43,9 @@ properties:
+   interconnect-names:
+     maxItems: 2
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml
+index f5acf52..a71f52b 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8350-mdss.yaml
+@@ -49,6 +49,9 @@ properties:
+       - const: mdp1-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml
+index 747a2e9..c87a9f8 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8450-mdss.yaml
+@@ -35,6 +35,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml
+index 59192c5..5d160e9 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8550-mdss.yaml
+@@ -39,6 +39,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml
+index 0f7f795..b08e73b 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8650-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
+index 46dc0d2..52401bf 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,sm8750-mdss.yaml
+@@ -38,6 +38,9 @@ properties:
+       - const: mdp0-mem
+       - const: cpu-cfg
+ 
++  resets:
++    minItems: 2
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+@@ -101,7 +104,8 @@ examples:
+             interconnect-names = "mdp0-mem",
+                                  "cpu-cfg";
+ 
+-            resets = <&disp_cc_mdss_core_bcr>;
++            resets = <&disp_cc_mdss_core_bcr>,
++                     <&disp_cc_mdss_core_int2_bcr>;
+ 
+             power-domains = <&mdss_gdsc>;
+ 
+diff --git a/Documentation/devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml b/Documentation/devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml
+index 8c65a80..7361db9 100644
+--- a/Documentation/devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml
++++ b/Documentation/devicetree/bindings/display/msm/qcom,x1e80100-mdss.yaml
+@@ -34,6 +34,9 @@ properties:
+   interconnect-names:
+     maxItems: 3
+ 
++  resets:
++    maxItems: 1
++
+ patternProperties:
+   "^display-controller@[0-9a-f]+$":
+     type: object
+-- 
+2.53.0
 
-Aaron
-
-> Tested on an AYN Odin 2 Portal with Hyprland. Before the change, touches
-> landed rotated against the display with the touch device set to the
-> output's transform. After it, they land correctly with the same
-> configuration.
->
-> Tool use: originally drafted with Claude Opus 5.5 and revised with Claude
-> Fable 5.2 (Anthropic), run in Claude Code, from a prompt asking why touch
-> was misplaced on the first mainline boot of the Portal, and rebased onto
-> v7.4 with DTB compilation checks using Gemini 4 Neon (Antigravity CLI).
-> The tools compared the device tree with the touchscreen helper and the
-> compositor transform, wrote the change and this changelog, and ran the
-> DTB build and checkpatch checks.
->
-> Fixes: 0398b1a6d1fa ("arm64: dts: qcom: Add AYN Odin 2 Portal")
-> Cc: stable@vger.kernel.org
-> Cc: Teguh Sobirin <teguh@sobir.in>
-> Cc: Aaron Kling <webgeek1234@gmail.com>
-> Signed-off-by: Perry Dale <techluddite@outlook.com>
-> ---
->  arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts | 2 --
->  1 file changed, 2 deletions(-)
->
-> diff --git a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts b/ar=
-ch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts
-> index 2c6e63f47cce..e628043f4e43 100644
-> --- a/arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts
-> +++ b/arch/arm64/boot/dts/qcom/qcs8550-ayntec-odin2portal.dts
-> @@ -77,8 +77,6 @@ touchscreen@38 {
->
->                 touchscreen-size-x =3D <1080>;
->                 touchscreen-size-y =3D <1920>;
-> -               touchscreen-swapped-x-y;
-> -               touchscreen-inverted-y;
->         };
->  };
->
-> --
-> 2.56.1
->
