@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.209.10.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290768;
-	b=fERACZKDZMRGrgIUPklarK0toCAMOzH1vWVUC0tslX2UnVPN8QPTV+y6QxGSjiGta0/A
-	 hSBsryibSyD0r83rGvrXVX5PQB/IXuZ+q3FlKEGt5AaX4sWt83ZzLVlLUmYGIlThcVUSt
-	 eqc/cpbrCn/kxrBy21VtommSHduBF4qZLikSm0Hu9zZHj2jE7WzPIquLYXh/VTgbk+q8V
-	 yXxr447+/Lm2L0lUPebeMXGhyHgtgeC6f+ULXhmtAud5KwfslgeVjr7W8onMUeSbLXqMn
-	 /6Qq+IN183LyqdYf3za8djmknWARt7sbSSc0DKTC3wLYxUpPljGm9kpMgymr1rZfM9g==
+	t=1798290772;
+	b=NyIp57xBEr8XLr91XlkwsTNrDMrgwGCmxlep4Z1fRvyRYRqNFMVc7SZVb22CNt0HsirC
+	 x3SWXAvot1KQFotgb+XLp3KpqSFPLlIFbruSYGWPH4U3TVgkXwgmzT4VPVfFupV2eJp92
+	 WYq5SPfLMHXgiH9YdvNJsyhBhQ6vxpCHVkHbe/fINIR8Pz2SnMZhEdXKO7jYKN3+tBeD4
+	 uPdsFkzhFpOAwE8HOei/FxWnxL8opjSQjDaE4uVSKdRp/El+f1BiSk29V+9yw1EsUSCk9
+	 G7wSUm6WfuYJ6tbxgileZT97SwXazMGUXegRxxoxOZptMQStN+/5/Hhzfj3+j/CT6wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290768;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290772;
 	h=DMARC-Filter:Received:x-libjamoibt:DKIM-Signature:X-Hornet-Cause:
 	 X-Hornet-Score:X-Hornet-Verdict:X-CNFS-Analysis:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=yQG/QKLmxRRhzMioTBV7dlMQ9AzomAd1BpgimF5cgyA=;
-	b=rH+tNasjlDyoeED8g/VrWRNSTvY+6qEFa8gwtIgsyMT1ZCRz2BvNb/97Wt4W8Du71kPM
-	 kKXCskg0RasqXZnRieeXOYr/KlyJrhQuel517f+YjT5mRVkJkGtNCQ+Bhw1hPOpGmxb6z
-	 /70b5nnkhsKzGljPoxtgXi0nJAqUXelpjAJbsRos6CNiZFbpbOe/KJrUBa09rIO1T8Wm/
-	 fTAUkUGcdHHDtJYQXR0tZQr0ZOUpojlGiQeih8YhwH0HuzfYeJ0FzweBZFe2PoISKIxmi
-	 O2KQTB7UZ1vPErF4JJur50k+aRWYDWI3T/432fa7UqdRt8Ipkr2Ei6ft4v53hVQmAUA==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=UoQ4OVEmN2/olm8dAWDepJnT4fB2F6NeLMW+TN9lfaw=;
+	b=E9hnmAFr65JjWLmDNJNWwq7aj9NJIdqv20OccdR2y27S76w5OREW8FmFtLFrnyIh1r/+
+	 q5x8qOfHHPc2HKEFCXSlJl1qaNAHMEAYGDSQvkcRPDe1RncRIiDz4vcJDTx4MxQdR4AIa
+	 HzQxvEzFZubrv2kCgV8HFsIRN6P5rV8QzGfCFyrml00QCxFIFtHkPoqkov3paVlGckeLt
+	 koi+tC+hjUbtJfqOiqcyr+uslBeqIjhLH3PdQTGwlpdlUtKijBIjfqNb8Nv6ObDGi0C98
+	 anWKOKMeFtVxSruKQR2OmhvTYBPW0vlRHZdxC0KAvkckTYaU4lsyeeypRb3XnzDjaVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blu.it;
 	spf=pass smtp.mailfrom=blu.it;
-	dkim=pass header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=F276m7Dm;
+	dkim=pass header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=9MbqjBSN;
 	arc=none smtp.remote-ip=213.209.10.17
 Received: from libero.it (smtp-17.italiaonline.it [213.209.10.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A593B606A320
-	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 13:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A593B606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8A1606A32C
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 13:12:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F8A1606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=blu.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blu.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=F276m7Dm
+	dkim=pass (2048-bit key) header.d=blu.it header.i=@blu.it header.a=rsa-sha256 header.s=s2014 header.b=9MbqjBSN
 Received: from localhost ([79.33.110.223])
 	by smtp-17.iol.local with ESMTPA
-	id hRZYxMyZhmTA1hRZcxWcJy; Sat, 26 Dec 2026 14:12:38 +0100
+	id hRZYxMyZhmTA1hRZixWcL1; Sat, 26 Dec 2026 14:12:43 +0100
 x-libjamoibt: 1601
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=blu.it; s=s2014;
-	t=1798290758; bh=yQG/QKLmxRRhzMioTBV7dlMQ9AzomAd1BpgimF5cgyA=;
+	t=1798290763; bh=UoQ4OVEmN2/olm8dAWDepJnT4fB2F6NeLMW+TN9lfaw=;
 	h=From;
-	b=F276m7DmqP6LujXwOJ8gJB+++FdOPkUZ5oWOkoPaGcV4yZEuKviwP+KfjgoiREYzd
-	 Jbk6dRbLtlO+4GOJ3SxQ82nTdy1RkQFBpsedza2kev/NagmLxcIOy6zC23WMnF0g3i
-	 ZUwkJDBS+kVO68MN+a7OM1wwD5dnSVOijJouWejpznbsKIvBhBpPmnXkoDy3UcHL8o
-	 thGHsIBMMO/++Qtu477ZnxLKue+Z8rmWwKsQlgwjRo13/Nn1/m3bu7W/frXa/ZV8Yb
-	 Y8lJupxXftGeKJuWt3O6ys5ju4cHT+0YIeDUKksyOcflxxlYX9J9Qx5Yv8/f/+u8gP
-	 FYIIlJ/pE2UHw==
-X-Hornet-Cause: gggruggvucftvghtrhhoucdtuddrgeefjedrtddugdduheefgeegucdltddurdegfeeirddtvddmucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecukffvtefnkfetqffpnffkpffgpdfqfgfvnecuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenucfjughrpefhvfevufffkffoggfgsedtkeertdertddtnecuhfhrohhmpefiihhulhhiohcuuegrrhgsrghgrghllhhouceoghhiuhhlihhordgssegslhhurdhitheqnecuggftrfgrthhtvghrnhepkeeuvefhgeeuueelgeffgfefvddtheeihfeiveelheeikeejgfdvudeiudehkedunecukfhppeejledrfeefrdduuddtrddvvdefnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehinhgvthepjeelrdeffedruddutddrvddvfedphhgvlhhopehlohgtrghlhhhoshhtpdhmrghilhhfrhhomhepghhiuhhlihhordgssegslhhurdhithdpoffvtefjohhsthepshhmthhpqddujedrihholhdrlhhotggrlhdpmhhouggvpehsmhhtphhouhhtpdhnsggprhgtphhtthhopeduhedpghgvohfkrfepkffvpdhrtghpthhtoheprghnuggvrhhsshhonheskhgvrhhnvghlrdhorhhgpdhrtghpthhtohepkhhonhhrrgguhigstghioheskhgvrhhnvghlrdhorhhgpdhrtghpthhtoheprggsvghlvhgvshgrsehkvghrnhgvlhdrohhrghdprhgtphhtthhopehrohgshheskhgvrhhnvghlrdhorhhgpdhrtg
+	b=9MbqjBSNp9LJZWmp0zRnhMPsS3AWzqRpzI9STUwMlsCmPAZVw3D4GRvy/EByCtj9c
+	 kBqzT2TAy7+XcTbUJSSIu/reS15Mwi8c/+/dhpfXNLNrkFIVW5IggodFm1+CvNEo8q
+	 4i31Pm1NKuaU8ONyuq2EjvCMETyesE6fTA8ER4pocbTFiwg1Qt5cQvFaqVFGB3AsPF
+	 5rMvSya9Ds+2cjSRZbU8kAH31BtNwOjBeEdrFuGsRYBzswNXgltuz31huFFzQGS4Ub
+	 xQq+AyTD2VOi5ynU3b9Okgh9XlTSu6hO+VNy2EAO/SwE0gsabW1mMC8sGbxlEJBUSH
+	 Tg44bT6bqWoqg==
+X-Hornet-Cause: gggruggvucftvghtrhhoucdtuddrgeefjedrtddugdduheefgeegucdltddurdegfeeirddtvddmucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecukffvtefnkfetqffpnffkpffgpdfqfgfvnecuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenucfjughrpefhvfevufffkffojghfggfgsedtkeertdertddtnecuhfhrohhmpefiihhulhhiohcuuegrrhgsrghgrghllhhouceoghhiuhhlihhordgssegslhhurdhitheqnecuggftrfgrthhtvghrnhepueduiefgvdelveetheekgffhjeejleeiteejjeeuhfffhfduveehudevvedttdetnecukfhppeejledrfeefrdduuddtrddvvdefnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehinhgvthepjeelrdeffedruddutddrvddvfedphhgvlhhopehlohgtrghlhhhoshhtpdhmrghilhhfrhhomhepghhiuhhlihhordgssegslhhurdhithdpoffvtefjohhsthepshhmthhpqddujedrihholhdrlhhotggrlhdpmhhouggvpehsmhhtphhouhhtpdhnsggprhgtphhtthhopeduhedpghgvohfkrfepkffvpdhrtghpthhtoheprghnuggvrhhsshhonheskhgvrhhnvghlrdhorhhgpdhrtghpthhtohepkhhonhhrrgguhigstghioheskhgvrhhnvghlrdhorhhgpdhrtghpthhtoheprggsvghlvhgvshgrsehkvghrnhgvlhdrohhrghdprhgtphhtthhopehrohgshheskhgvrhhnvghlrdhorhhgpd
 X-Hornet-Score: -100
 X-Hornet-Verdict: clean
-X-CNFS-Analysis: v=2.4 cv=YeCNIQRf c=1 sm=1 tr=0 ts=6b2fbd46 cx=a_exe
+X-CNFS-Analysis: v=2.4 cv=YeCNIQRf c=1 sm=1 tr=0 ts=6b2fbd4b cx=a_exe
  a=lhwtEWkAuZ+IgPvQ8WOroA==:117 a=lhwtEWkAuZ+IgPvQ8WOroA==:17
- a=mhE9KjFnOXVHNOiq:21 a=qtFQUxJgNwX68FJ0KjMA:9
+ a=eXeYIlqptlPwRABy7y0A:9
 From: Giulio Barbagallo <giulio.b@blu.it>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
@@ -68,10 +68,12 @@ Cc: ~postmarketos/upstreaming@lists.sr.ht,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Giulio Barbagallo <giulio.b@blu.it>
-Subject: [PATCH 0/2] Support for the Samsung Galaxy A70 (SM6150)
-Date: Sat, 26 Dec 2026 14:12:01 +0100
-Message-Id: <20261226131203.15121-1-giulio.b@blu.it>
+Subject: [PATCH 1/2] dt-bindings: arm: qcom: Add Samsung Galaxy A70
+Date: Sat, 26 Dec 2026 14:12:02 +0100
+Message-Id: <20261226131203.15121-2-giulio.b@blu.it>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261226131203.15121-1-giulio.b@blu.it>
+References: <20261226131203.15121-1-giulio.b@blu.it>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,44 +84,37 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfBrfn8FrHkH4eDRmx/S8FbCrPMwCQLJ1bth9e9/zJ/pVWdRNxhw+Q+/VmZYlcQMmowya0zvU80XmB1/HzBA/DNGGv5YVLOG5abp/tEWgDDi+2UgsMZYV
- cy6RioDcV271Uzqr67qt9U/4UP4wHr1mXodUYIhcO1Ny71WT0Q7qvIXoEwP3NsKyv3Ri2iqUuu1s8/kBxqUg1UCiIX7tF5Wpc9emKbw+brPm7MLfh1Gc0owI
- FNGdR4b1F4VYAEtKrCFIGGsRiGaXKZdVX0V/L+UOs+oIn9NKVocveReR/Ffva0yOL9u4jiTVZrsXaRHrljw9KsTTNeCqg/ObsTfE+3qRXpZTDLee47BpVNPc
- 6e6HrK7VDevgXTo3d0htqezfgrhqKIXcEDNj/Zi4HeBaGaERws6f5hfUPIyDFwVVOO3HqUS6fV30TV+95/eHp0JoOmszP4vOKrfAP78m//1QKNqSiW9xRswj
- jyagCB83uegKbwJgci7imcSRvABbXAGxTOpUC3J0Zf82W5Ytfa4BUKUdLqK8glQ1L9aG0cr+0sNdJRWS6PjDwP9lA658zIds2ENUWNHqxoTATC3m37yYfG7S
- rz5U5asQPvdGLCiLbYtpDla+VhJABnBG0Ij0Z4CiUk7SpFyUw07QJferYjBN9b5EQHA=
+X-CMAE-Envelope: MS4xfNspkFnFSyddjsqT1Z3huR4C7VmQj1/EIHKctQOHASNCsrdIlZWPJK6m6tqInDDd6sHS1ofUBypDbEbh5hthEwZeA8KTRrXZx9F3cNhTV6V0MsNlv5Kt
+ UidLrzNwQWW3fUCoM4Nm9f/ze/xlhDIdik4pqT+ipA07Y4jgl25Q79Sfw4J4qAmbe0dW+V+ay6QD9pYWg7Ugl4pcWCKle4KSQoBxxXV8rOfAdJB3uwKpPNUn
+ WEKLlwgNQSn2ITTg+SBaT0uLgbaYILhGsqwMBQnDmhY1SF0/xb/dOy9wjTOuAekTMY4PE1UP9zHsq6eQoil8XlNMduXzpO+y/j8puX6/GgUl2Js3DqFrP5IM
+ JFP8+wDKwZP45i6SwCRbUa4PuU4DDk0QgZA4VpT3ZuTm+YxlltZ4MQS6RSvpWVIEQ3tx84K4JadubXOLpf2YNYdy9HD83pGfzZtJ0/cUgwxk82vgcYSdSFTL
+ a9T5Qt6AHyyXQ6Fjrr7RrQH2C0gf0Ud+wg5rz4xIoYbgShb3Qb1I+5BQvhDlvyl3HzCdHXdxnXezPl9VwPI8J1od0PKhgpSBqgSCvSa6wiDoOOaUtYJD2/pF
+ lSlGAqOF43FuV5fOAdf+cwm3jVnvohy/VrZjPmDQYXvyhjaSP+hSFK1F4ENvZPuAeSM=
 
-This series adds initial device tree support for the Samsung Galaxy
-A70 (SM-A705FN), codenamed a70q. The device is powered by the
-Qualcomm Snapdragon 675 (SM6150, also known as talos).
+Document the Samsung Galaxy A70 (samsung,a70q) smartphone, which is
+based on the Qualcomm SM6150 SoC.
 
-Based on next-20261211.
+Signed-off-by: Giulio Barbagallo <giulio.b@blu.it>
+---
+ Documentation/devicetree/bindings/arm/qcom.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-It is worth noting that the device tree drops the clocks from the
-aggre1-noc interconnect node due to an issue stemming from commit
-9b7d6b6c5cef ("arm64: dts: qcom: talos: Add clocks for QoS
-configuration"): when the icc-rpmh driver probe reaches this node,
-qcom_icc_rpmh_configure_qos() hangs the system.
-
-Removing the clocks is only a temporary solution as I don't fully
-understand how the driver works. I'd greatly appreciate if someone
-more knowledgeable in those areas could help.
-
-Kind regards,
-Giulio
-
-Giulio Barbagallo (2):
-  dt-bindings: arm: qcom: Add Samsung Galaxy A70
-  arm64: dts: qcom: sm6150: Add Samsung Galaxy A70
-
- .../devicetree/bindings/arm/qcom.yaml         |   5 +
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- .../boot/dts/qcom/sm6150-samsung-a70q.dts     | 645 ++++++++++++++++++
- 3 files changed, 651 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/sm6150-samsung-a70q.dts
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index d659fb000036..a7e4ad16a436 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -1127,6 +1127,11 @@ properties:
+               - xiaomi,willow
+           - const: qcom,sm6125
+ 
++      - items:
++          - enum:
++              - samsung,a70q
++          - const: qcom,sm6150
++
+       - items:
+           - enum:
+               - qcom,qcs615-ride
 -- 
 2.34.1
 
