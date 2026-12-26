@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798293905;
-	b=L778FmesbYorGJvR91CpYiQFaxMDcZsJtk5uJTMo5CzAAX5y/laq+cn8IpZDnecbGil2
-	 4RhxMBjdT1JPM5oxY/5SA7N+HwM7XUJJIfCBHWmxrsdx+8Avb1/SxFLbnFg6gVRvZkXoZ
-	 BkxRENhPM/a5u6UjExG41veU3sgoitsdpG6yryxraBt7SuuJR+v3wQAEkGCpigwafXuUw
-	 bydvSm6oDvVR+yNHasESAKI21blINRkyed/Fyi+lDLIOrTOWG1OfUc+rDt/44d+/mviiw
-	 YmA7TS9qMubQSLBSpsh919Ye9j/Huo3k/iNezJojXTkT4ryEzXXbnX0OJCMI8dwAbPg==
+	t=1798293928;
+	b=yhlIzXdeNtei7Jd2NW9AGKJuVtbOjwCJlqUCNIqDNH03PGYYRkk8+BewOCPEQZbZYDph
+	 ZEFyqN+FbQ5Ok7Uo9sZ1SM0QVnB2klTQ36XmpX0Ql4zyQONKtWKxrt6iBODYAmxAe+jJW
+	 72vnGRRb7QpT9fhMQ66inS/KFsN4CCkDIDQq/mypjO7sHtiYkLajl/tl4WW8kslQ5jJW2
+	 Jrp/Yj8pFC7NGTqihlxD1DR8KgrkMYHwYYpYCDm7tvGamXTijc0yQnhC/KYRGpybD37RC
+	 kYoXd5d5lHD4z/XCRvmFpZKe8zMY9hnbxAX6O9XertPst1mDTV+t5B8Qe1Otaaisdjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798293905;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-JNJ;
-	bh=44UseZuDF1jbEZxdoUONsSf5CjDSjdIrZpqwjGjR0EE=;
-	b=Y8Zs+ps153u6gQRl4aLdm/gUvtIfPuz+dbQZUv4O+DywsEZRIKxr4h6g86YU552QYqIf
-	 th1ruyt3DPjpgfWqAMd+ZA3eXIgb1xv8QJa53GhDvsuXaSVFDNKwlW/Fij4ihYqKTYKEg
-	 niKU/P4odlnq2kdNu2fFQW9k74zg+CVNQ+G6v5jYSWekGoEJDg1Nk5xrT9ZipS5GnHQFe
-	 EWPWS7Hksgp2aXsUCyVZBBPJOR1jNpybFBxvhdaAX5q9Asm+84ICrK3ZJwKMwKya4U4tH
-	 svHowZtHcqm/vSuF/z61CmjO3SDPrjY1vVwq/lmCrXvKiyfNMsOb+XGjurg6Njd89GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798293928;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kmGNHH5zu9mcY/XF1rgtcbmLGL3ixpvR2q/pIs+cGmU=;
+	b=yedjeu9+UKORyfuIGiH/eeNGin1PbGu0XcBvAYxSxUmcB/RL5VKlCFyq0lDHM5bnAMMv
+	 qcXmJ3CWOyEaVT8WnrTijj7aHf84EyHzhi4cdi8SSrZzy0vqCa15h1V6HomtDPKHzjs9O
+	 06IE3pMJmYQ0r0Hbas9PiZOlST/u6WYLncrE7El6s072INlgjNwuXQAZfS0twwfx7s3n1
+	 6rE0kmibPzp7trYGBZS9dDhTKJ1QDtPd8JIXolAEKDRgaSC8dGeCZBixr2x9CwaGB2vOw
+	 fcYhrFG3CYwbsPkGrfgWD8IWiKE4VCfc4h5HtdDnL9ycLY2k258YurTAh6/xBYzYAiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dxdmail.cc;
-	spf=pass smtp.mailfrom=dxdmail.cc;
-	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=fWm04G1M;
-	arc=none smtp.remote-ip=57.103.78.34
-Received: from outbound.st.icloud.com (st-2002f-snip4-1.eps.apple.com [57.103.78.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMc6EGJd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6DD606A324
-	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 14:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E6DD606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AD0606A31F;
+	Sat, 26 Dec 2026 14:05:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=fWm04G1M
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-8 (Postfix) with ESMTPS id 786161801498;
-	Sat, 26 Dec 2026 14:04:59 +0000 (UTC)
-X-ICL-RepId: 01a2b2ab-485e-7853-8f91-cea7b16fc3c1
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798293903; x=1829829903; bh=44UseZuDF1jbEZxdoUONsSf5CjDSjdIrZpqwjGjR0EE=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=fWm04G1MFBtpRsO2X8ggeCv5gZ/0fe2bJC6/H+K7kzOLwashYZ2QafFe3BZN5yV9JrOmejwDnosr34TnaSihI5IPcuFLdduGEbAMTiLkecip99mDRBLrYLaZaWgMC9gD6O/HS/HK12YVYymeoGtClY7mkiC7EunP8f38FTcJwlRhFlywUiyPJga2cSpLOYUFzd/3UTX1a6nnA/oIVCYcPBHlpenmQTpXcg24H39ODjFZhvW6mdw04B/GxrtvUYso5kSaRGKdbUcvMEI2mozsRVtx/I2Yxv2mxxBGqiOmkJaMXSYRT6YupATZBSf1JZBXURpzdCHBGImwP20Dae78Ag==
-mail-alias-created-date: 1790174225171
-Received: from [192.168.178.181] (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-8 (Postfix) with ESMTPSA id E45F518000AC;
-	Sat, 26 Dec 2026 14:04:56 +0000 (UTC)
-Message-ID: <20e29fd3-63fd-4b52-85a8-b0832713c868@dxdmail.cc>
-Date: Sat, 26 Dec 2026 15:04:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KMc6EGJd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90BA1F000D9;
+	Sat, 26 Dec 2026 14:05:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798293927;
+	bh=kmGNHH5zu9mcY/XF1rgtcbmLGL3ixpvR2q/pIs+cGmU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KMc6EGJdADNJbKbGQE/yNglvEhflxSd0kTwKVtgjf4yRJsueywrgpjfTJTfdUW/6Y
+	 loPSxsligBGoa7lByl7q929fqVEC+UKUH3vaPc374DZ4TtOkdoT17r/HmXbKnCPq/z
+	 aze+ZGqFT8+j8xeSgV9Lv01XBdoAvLTZGfidF6wKwyO+sdU58rGbDRH5eNH9BK4KG2
+	 NCuIky+nD3vFLeauKYdnkr/QixZ9doAFs37BPRmXmlb5bFYZ168FUF/R/8oVG0oXUP
+	 95jrbG0XIxelHEo07MS5xewgwRcZ0IzP0W1w3y5v9anWrGZJstFyVTQHcthpMheGeM
+	 4MmWTJ3zpURJQ==
+Message-ID: <sashiko-outbox-289014@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 23/35] usb: typec: ucsi: thunderbolt: follow the PPM
+ entering and exiting the mode
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261226-ucsi-glink-altmode-v2-23-1f61ceb72f8f@oss.qualcomm.com>
+References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
+ <20261226-ucsi-glink-altmode-v2-23-1f61ceb72f8f@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -56,70 +61,207 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] i2c: qcom-cci: Retry a timed-out first message
- after resetting
-To: Birk Skyum <birk.skyum@pm.me>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>, Robert Foss
- <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
- Saikiran <bjsaikiran@gmail.com>, linux-i2c@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201-i2c-qcom-cci-recovery-v2-0-48042f71b624@pm.me>
- <20261201-i2c-qcom-cci-recovery-v2-2-48042f71b624@pm.me>
-Content-Language: en-US
-From: Nizat Mikayilli <nacht@dxdmail.cc>
-In-Reply-To: <20261201-i2c-qcom-cci-recovery-v2-2-48042f71b624@pm.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1NiBTYWx0ZWRfX+pwLLPReI+oP
- fBQg9od6AdpJcGGejR6v1daKQTBs6NWdwgOXfpHEVUbZXfGLfcUz1q792RAW9bbDuV0qQTaX3QF
- o26ac/A9oD9ZuQX73cv5qohGpoBop1Q=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1NiBTYWx0ZWRfXxol+eNVGEhqO
- dF2/6I1EazXO40QZI9ZsmH+fUYN6l+JhIN0clhJJOTr/S4bthy6T6M9s6tIpz3v6cisGHrf1n4B
- GBdhNzZgTJeXVzOnZx358wHxCJhICdKvcCD7CYKm6uZscGC5isNOntUEXoip/Tg+VqHrLSuEjxg
- Zcm1p2X1Uhar6j0JegNvIE5JkOw40owRDhb+o2OFi+wrsctTv+mH2mlXosUWjAtsU7bsrA+M0Qw
- nh2yHLKDTxEgdOuzgL0D9Naekux+yGyezq/+A17MPm9ViB2LgVVYkg5AJg2uqKsfYbckXkS/CWh
- d4TJ1yZkMGfsl4NCIWjvia89W2l60C1jqvwFTqO0nZbI50o2/Rx51ZgSwf6Gt4=
-X-Authority-Info-Out: v=2.4 cv=T6MZ3PKQ c=1 sm=1 tr=0 ts=6b2fc98d
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=fajnDIswKVxD1YtQT70F:22 a=yaxh6YJ_awPas7vOTcGR:22 a=aVVlu-H7oAIrN5CSBaAA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: j_AGupjGHrOIvhaYjU4M_IMlW6Izk_PF
-X-Proofpoint-ORIG-GUID: j_AGupjGHrOIvhaYjU4M_IMlW6Izk_PF
-X-JNJ: AAAAAAABa1oQlOMnSvi/xu0AIi6/MzHq6M40FhMVlOdPkHywcQakA2TJkNmjORwzsdqQDg
- 5dwCGVWMh65ue/eyqW5xaUI0DaXH0H6a7PAboUcCSGZN3flQIUHDF85lfZ301tZMFo2qs6
- Ctkt64sEUx2pdmHL4Yqoo12zrkv+6hWSEdPvrQw95W2j8djhLHQM9qEB2Y2vcm/HeGl2Y+
- /NIn/eA1Y+keL0NWW541qICzJgbt+Shim+QXtbJmbUtVC8Rz8wv3HLUeUC4pT4QAHRGRgm
- OguIFpiHnMf0Id09KYEdTKmzR7IEgyzzOMAibqGvdqwaRhWzAPECIRIF2F//Z9mRUZVf6u
- s8pCIKLuUx2lhfnPZEbaLnvQIvHQA2k1YESkkvPgkEePlz4CH+szUVcZuT3Ku1S2AjSkUl
- 6YHrhX1EPTqWXOWPTQnopsxD1r/ozVBbiwVZ9jTnvup/VMEdwB17SKXXp/h/pvysdCARF5
- kZNuR3G779ki+08T6Es2TFkKpnmXueV9eNyX4a56USdQg43zGQq/t3UsE3/SlWq/l5fQNa
- k2/JJ+45DStYKk4om2eZtuPv0+kAEkgN2uiKJmVQgxMxJfF8hn6PMxv6o9gDyUKL3/U4yD
- LktTmZnIi5hKMWuva/46poYLdMETzvYzI7DoPPK9gMBEdyY2khkdNujxV67h1/CZIL3YJG
- MPg/Jmz+L5cG+G66sBNcI+O6p5s3n+A+58R6vsg2DZKDZOfZ0Ymr1c6SwyW90e4TB4L4Rn
- 1P4ZloZc3QZXL5x7bQkCaNcTvepT9dN++wOvaeSo6xQv5WV3CV/fz5Q+STQhOJKSXf44Sk
- wyFQ5nqMeIprPaQ25ExiYpna5DrgF+DzO2pOky0wq8Fp3YWko6YEtmAtLO5CGRgaKhy9+t
- aRPzrxnry2EdSwH5fdXqxESOC69iu5aNDfpohMgovJjhWsw9dSQQlngViDjFp2zG1M471T
- tKIGOVfXKW0ufig3yGgyWnfbOhdTsVCgRPeFK2J11YaTmsSizXOmrvxIBjtxNrY8H/r0ZC
- olFQHUfh9i1dc09pYDv9b7SPrP/fqfsJpP5Uu3hB/64oKZqQyXfOC6KyJA1PqpwlEYBvvS
- CeCR0vUCm1MozaQFMm5kAAZvqOOsZtsNtqS44sRnwZOgS54r36AvS1Wew113By3vhaQZNX
- IkVgDaym0oKfqgO8X9nFvDPzr9COjnGRXECooa2xnKKCTckqwaz8UNntZzjHrMVa0RJKVg
- zEtekj2uupXGdBHWwHVPk6SP75+1bG1Q+Z4Q1LQWpOrJoRF1Kf+vvmz+zGiNmoH9Nohgyf
- c7MlaskbxDcOQ4FAy9IltUjX58Q/uA7w/YqTyhIB9X80Uw0gWurG74TfYmqg13f29bwEHF
- KnoUM1SXfQxipeWpg1OU36QC4ncPJjuiEVEO
+Date: Sat, 26 Dec 2026 14:05:27 +0000
 
-Tested with both patches on a Samsung Galaxy Tab S9 (SM8550). Its two
-cameras are on CCI0 and CCI1 and share their I/O supply. When both sensor
-drivers were loaded together, the first message to the front camera timed
-out. The retry went through and both cameras worked.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] usb: typec: ucsi: thunderbolt: rapid exit-reenter skips
+  CMD_ENTER_MODE ACK
+- [Medium] usb: typec: ucsi: thunderbolt: unsolicited enter ACK uses
+  zeroed cable VDOs
+- [Medium] usb: typec: ucsi: stale ppm_work and tbt->entered desync in
+  thunderbolt enter
+- [Medium] usb: typec: ucsi: unsynchronized tbt->ppm_cmd and
+  cancel_delayed_work() race
+- [Low] usb: typec: ucsi: thunderbolt: CMD_EXIT_MODE ACK from PPM update
+  is a no-op
+--
 
-The message was the register address of the chip ID read, so sending it
-twice did no harm here.
+commit a955e1446fdbbd305ed47cc49a0cd7af2739998a
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Tested-by: Nizat Mikayilli <nacht@dxdmail.cc>
+usb: typec: ucsi: thunderbolt: follow the PPM entering and exiting the mode
+
+This commit tracks whether Thunderbolt alternate mode entry has been
+acknowledged to the alternate mode driver and schedules delayed work to
+send Enter Mode or Exit Mode ACKs when the PPM enters or exits the mode
+on its own.
+
+> diff --git a/drivers/usb/typec/ucsi/thunderbolt.c b/drivers/usb/typec/ucs=
+i/thunderbolt.c
+> index 470e210c86b21..3976f651929f6 100644
+> --- a/drivers/usb/typec/ucsi/thunderbolt.c
+> +++ b/drivers/usb/typec/ucsi/thunderbolt.c
+
+[ ... ]
+
+> @@ -120,6 +126,7 @@ static int ucsi_thunderbolt_enter(struct typec_altmod=
+e *alt, u32 *vdo)
+>  		}
+> =20
+>  		ret =3D ucsi_thunderbolt_ack(tbt, CMD_ENTER_MODE);
+> +		tbt->entered =3D !ret;
+>  		ucsi_altmode_update_active(con);
+>  		goto err_unlock;
+>  	}
+
+[Severity: Medium]
+Can setting tbt->entered before ucsi_altmode_update_active() leave a stale
+tbt->ppm_work pending?
+
+Because tbt->entered is already true when ucsi_altmode_update_active() calls
+ucsi_thunderbolt_ppm_update(), the early tbt->entered =3D=3D active check s=
+kips
+cancel_delayed_work(&tbt->ppm_work).  If a prior CMD_EXIT_MODE work item is
+still queued or retrying on -EBUSY, it later runs while alt->active is true
+and causes tbt_altmode_vdm() to trigger spurious cable plug exits.
+
+Similarly, if tbt_altmode_work() races into ucsi_thunderbolt_enter() right
+after ucsi_check_altmodes() queues CMD_ENTER_MODE in tbt->ppm_work, both
+tbt->work and tbt->ppm_work deliver CMD_ENTER_MODE ACKs.  Also, if
+ucsi_altmode_update_active() fails UCSI_GET_CURRENT_CAM or sees the mode
+exited, alt->active stays false while tbt->entered stays true, permanently
+suppressing future PPM entry notifications.
+
+[ ... ]
+
+> @@ -195,6 +202,51 @@ static int ucsi_thunderbolt_vdm(struct typec_altmode=
+ *alt,
+>  	return 0;
+>  }
+> =20
+> +static void ucsi_thunderbolt_ppm_work(struct work_struct *work)
+> +{
+> +	struct ucsi_tbt *tbt =3D container_of(work, struct ucsi_tbt, ppm_work.w=
+ork);
+> +	int svdm_version;
+> +	u32 header;
+> +	int ret;
+> +
+> +	svdm_version =3D typec_altmode_get_svdm_version(tbt->alt);
+> +	if (svdm_version < 0)
+> +		return;
+> +
+> +	header =3D VDO(USB_TYPEC_TBT_SID, 1, svdm_version, tbt->ppm_cmd);
+> +	header |=3D VDO_OPOS(TYPEC_TBT_MODE);
+> +	header |=3D VDO_CMDT(CMDT_RSP_ACK);
+> +
+> +	ret =3D typec_altmode_vdm(tbt->alt, header, NULL, 0);
+
+[Severity: Medium]
+Can delivering an unsolicited CMD_ENTER_MODE ACK here leave the Thunderbolt
+driver with zeroed enter_vdo and cable_mode?
+
+In ucsi_check_altmodes(), ucsi_register_altmodes() probes tbt_altmode_probe=
+()
+while alt->active is still false.  If con->cable has not been registered yet
+(for example, ucsi_check_cable() failed transiently or cable details are
+unsupported), tbt_ready() returns false and leaves tbt->enter_vdo and
+tbt->plug[] unset.
+
+When ucsi_thunderbolt_ppm_work() later injects CMD_ENTER_MODE,
+tbt_altmode_vdm() calls tbt_altmode_entered() directly without calling
+tbt_ready(), so mux and retimer drivers such as ps883x_set() and
+pmc_usb_mux_tbt() receive zeroed enter_vdo and cable_mode and misconfigure
+active cable and link-training settings.  The later commit "usb: typec: ucs=
+i:
+read the cable again on a Supported CAM change" calls ucsi_check_cable()
+before ucsi_register_altmodes(), but ignores its return value and does not
+make tbt_altmode_vdm() call tbt_ready(), so this remains reachable.
+
+> +	/* The driver is in the middle of its own mode transition */
+> +	if (ret =3D=3D -EBUSY)
+> +		schedule_delayed_work(&tbt->ppm_work, msecs_to_jiffies(10));
+> +	/* Without a driver there is nobody to tell, it checks the mode once bo=
+und */
+> +	else if (ret && ret !=3D -EOPNOTSUPP)
+> +		dev_err(&tbt->alt->dev, "VDM 0x%x failed\n", header);
+> +}
+
+[Severity: Medium]
+Do tbt->ppm_cmd and this -EBUSY retry race with
+ucsi_thunderbolt_ppm_update()?
+
+ucsi_thunderbolt_ppm_update() writes tbt->ppm_cmd under con->lock, while
+ucsi_thunderbolt_ppm_work() reads it without any lock.  Because
+cancel_delayed_work() does not wait for a running worker, an in-flight
+CMD_ENTER_MODE retry can re-arm itself after an exit and re-entry and
+deliver an inverted CMD_EXIT_MODE ACK:
+
+CPU0                                CPU1
+                                    ucsi_thunderbolt_ppm_work()
+                                      typec_altmode_vdm(..., ENTER) -> -EBU=
+SY
+ucsi_thunderbolt_ppm_update(false)
+  cancel_delayed_work() -> false
+  tbt->ppm_cmd =3D CMD_EXIT_MODE
+  schedule_delayed_work(..., 0)
+ucsi_thunderbolt_ppm_update(true)
+  tbt->entered =3D true
+  cancel_delayed_work() -> true
+  return
+                                      schedule_delayed_work(..., 10ms)
+                                    ...
+                                    ucsi_thunderbolt_ppm_work()
+                                      reads CMD_EXIT_MODE  <-- wrong ACK
+
+The driver then receives a CMD_EXIT_MODE ACK while tbt->entered is true and
+the PPM is in Thunderbolt mode.  A concurrent write to tbt->ppm_cmd before
+typec_altmode_vdm() is also a data race and can deliver duplicate exit ACKs
+while dropping the enter ACK.
+
+> +
+> +/*
+> + * The driver never enters a mode entered by the PPM, acknowledge the en=
+try and
+> + * the exit to it instead. Called with the connector lock held.
+> + */
+> +void ucsi_thunderbolt_ppm_update(struct typec_altmode *alt, bool active)
+> +{
+> +	struct ucsi_tbt *tbt =3D typec_altmode_get_drvdata(alt);
+> +
+> +	if (!tbt || tbt->override || tbt->entered =3D=3D active)
+> +		return;
+> +
+> +	tbt->entered =3D active;
+> +
+> +	/* The driver hasn't seen the opposite transition yet */
+> +	if (cancel_delayed_work(&tbt->ppm_work))
+> +		return;
+
+[Severity: Medium]
+Can returning early here drop CMD_ENTER_MODE after the port mux was already
+reset to USB mode?
+
+When the PPM exits Thunderbolt mode, ucsi_altmode_update_active() calls
+ucsi_thunderbolt_ppm_update(port, false) to queue CMD_EXIT_MODE and then
+immediately switches the port back to TYPEC_STATE_USB via typec_set_mode().
+
+If the PPM re-enters Thunderbolt mode before tbt->ppm_work runs,
+cancel_delayed_work(&tbt->ppm_work) returns true and suppresses
+CMD_ENTER_MODE.  Because tbt_altmode_vdm() only calls tbt_altmode_entered()
+on a CMD_ENTER_MODE ACK, the mux and retimer stay stuck in USB mode while
+the PPM is in Thunderbolt mode.
+
+> +
+> +	tbt->ppm_cmd =3D active ? CMD_ENTER_MODE : CMD_EXIT_MODE;
+> +	schedule_delayed_work(&tbt->ppm_work, 0);
+> +}
+
+[Severity: Low]
+Does queueing a CMD_EXIT_MODE ACK have any effect in the Thunderbolt
+alternate mode driver?
+
+ucsi_altmode_update_active() calls typec_altmode_update_active(alt, false)
+before ucsi_altmode_ppm_update(), so alt->active is already false when
+tbt->ppm_work runs.  In drivers/usb/typec/altmodes/thunderbolt.c,
+tbt_altmode_vdm() handles CMD_EXIT_MODE only by scheduling
+typec_cable_altmode_exit(), which returns early when !adev->active.
+
+Dropping the CMD_EXIT_MODE path and simply clearing tbt->entered and
+cancelling pending enter work on exit would avoid the no-op work and remove
+tbt->ppm_cmd.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-ucsi-glink=
+-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com?part=3D23
