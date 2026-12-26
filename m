@@ -1,88 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798273161;
-	b=kGyeea6Pw0iD1rvxn19h4vEhkJfKkviT4fZoN86UssyKMlANmc3s7ZLquc6QL10Jj8aQ
-	 0yRhU0GXVqg/765pW8Bexe5PrZrQCLNbNHLyhFHPAZm3K8fCTzK1xo+wHtixL+JvBFS+e
-	 4KDGvLp6N9+ZBR0b1Fnt0N6QTl3EerXmn5bfmyZXgv6+KH/fpWUho8Z6qWBeiXtcf+Ouq
-	 0nDzm5bWqxYImLSaKZ8FMD5ZrexfikC+hw3kKWyhYUqsTBfDjOqK9a9aziQLBQDk+K8xR
-	 f26t6JOu2aqulBKBizs3n77htWhOfErUEDQxh6MaWY0vlEiYI/nQJmfmdKcda+nz0Pw==
+	t=1798277705;
+	b=l77X4erF7N4T1CwiRsfV2xFiimKBO6LGPefpAv2b2gdiw/091CIPSwTJTDdmLmEAsLAP
+	 c2uqg/5J1+5xS3dvstLyFrP2Ph7r07hdUHm9PZbkP4ufaV1lKfRunKUhwM0YNtYq6EI6c
+	 4OpsxxkNqWEL0Bd9VFTfvhsxqirVY2czqtwTCzVttBWAP9Q9HzPcSx4oMY4c6Zio4DndM
+	 yGpDD7RjRS80FUShMvW8bwsLThaH2RjeHbAxUu4C/6glLx1yXWnBd7wnJEr17ESL5I8HY
+	 ZMZNp+LbgGZw9odNsTvkO80XBFyHCK2tRC3sed8/EFQctWXecdtSziVLhKFbzZcFieg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798273161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798277705;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=chpAaw6n1nusJ3MaLSMGg2HZpKJkbExqdnHT9INaq4Q=;
-	b=NnNuD+Uum7Bces9hHBdhnJl4/VXYL7vcbVyTR70ru4bSAln90cxBQdes9XFeHP1t2msc
-	 NdfGlpQJXzsZ88i6hCiKbQgV8LJ7X+typ6gtlWM2pG2r4aqH6squ7pVQKh+/DM8HUq2VY
-	 jSIWGkFDBTckDovGgyQ6JUWCx3/shhsbNS/Ww0G+E9B2JuAz3KHkqubUSFLs8w8D3/MJm
-	 6GB0BF5Ts8IrvtQvgAJjmF1ghW3uIdINd24yVYXCFefHG7Z+W29FEEBa/+6b1YzgHhPNs
-	 gtzIl3GMvfc46N1l72vIqilSjLIKoObkf//nBgSvDjykEM4tpaNkyxHUqeortooUlHg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QEUIo9BRqNZvDr+BjapGYTOQ593EFgMxfanuhJq69rQ=;
+	b=2P4doZXEvjuivSzWknYqoFPNHe++NsWP0+nYLtw1DLml47XsdY1iX+CbIFbNCTL8UQBO
+	 Ghy588kiaITYGKWyMNBoCrYMc37YCcsan9ZZaA3qkLi3P3ue9vKI0louqH4QB/9U/HMup
+	 MeVk8dWl5dUHFqPjgOwq3dD1qYN0/mZNSsgxG/CFuEzqf3gZU1QBn/EolJKCjfX+NLg69
+	 374vaxL8sujZLyRKuNuiyiUDvp1URix6WNpaQS51/JhcijLDIGgr2QFAQMXgVwCNmIWq9
+	 Ssci5oGQk488VbVWFaDFvct4CxUr+cTuC8ytx92MUoNZYVORnefOc6yEkT4bUs0u2ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SorurNRK;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dmarc=fail header.from=mswin.me;
+	spf=none smtp.mailfrom=mswin.me;
+	dkim=pass header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ExfDW5yc;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5E6606A333
-	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 08:19:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E5E6606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13946606A31F
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 09:35:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13946606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=mswin.me
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mswin.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=SorurNRK
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6cf7fdc7806so4161199a12.1
-        for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 00:19:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=mswin-me.20260707.gappssmtp.com header.i=@mswin-me.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ExfDW5yc
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5588e01920so636355566b.0
+        for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 01:35:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273158; x=1798877958; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=chpAaw6n1nusJ3MaLSMGg2HZpKJkbExqdnHT9INaq4Q=;
-        b=SorurNRKVx7KgbNnVhB/ERbzY4u+s3QcCrryTXEx2+kStZgFk+qxG2StP8RyyhcPbB
-         slxYD9i2Vs+Bf//yZhj14SbRgOdW0n8Sk5sqsM02oNuFDaKSjkWTXXzQPbw7WSYrlxRH
-         1NV0p2fmY8wIIAsEwrFBQI8a4pu9JaJMFJQRk/o/Wzbwm6UDRAhjSkzjxfezafxtRLWb
-         97ZfsnWQMJObBojc0Uwrg7uGU6f7irqK8pOhA+YcaUjeoZrJpnoXIf5Uh8QGrcXXmYpH
-         rYfNT0uBFA0aQ8YxVmx+6MlvHWuZ22UCpQRnlSnWgoYuy/1Xan3oTKO79yecG1Ma+hHP
-         YowQ==
+        d=mswin-me.20260707.gappssmtp.com; s=20260707; t=1798277703; x=1798882503; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QEUIo9BRqNZvDr+BjapGYTOQ593EFgMxfanuhJq69rQ=;
+        b=ExfDW5ycSCkpnRikmFE4AU/1uw2XrRotcrQKhSkcQhFVAUcPNDVGD4OT2SuKF7+OSK
+         VSZAIy2+37UKsICl9lXQmEtGJf+eQ5jEGjLke6IfJ8kTlqzqtMLAZG7wxm7bTo8vDjvz
+         sJajJmGzLDttlOLFwPKH/w1yTpcZdNtkIT+Rze71wxV0jw/cGyWk9VrnNiFZB0orckvx
+         jL1b8wzZ5p6Tno0owGjuOIom22nGPzc42iml/0DzENkyKbb3s1pIR8jQkoWKoLTIAYO/
+         oK/ksKwYP38gFqkIxzk60p3K+wDCD6Gh8RbELAYDfpHIftqU9s3Bf2G1OeaskVgIUjLX
+         fPqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273158; x=1798877958;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=chpAaw6n1nusJ3MaLSMGg2HZpKJkbExqdnHT9INaq4Q=;
-        b=Q1zusTvG8pMX2Upa1nPcGgwud4FIDZAUqDR5WDV2PX2Ji5owUu4sQu/erLbGxIuEF2
-         OkuT9Uoz/Qyt8YQO+dUjpNjjYu0Suqpem2XUd797G/YJcgA4mM9bisQe7w9TkbmYOgWC
-         312i7CCzx4SqSQg1dtMLanBwDNuPdbsRKsg/E+Uld6WPaM9BbQsjFMbjjWtT6VyGnp7M
-         PmpuvlUYkXZw4yuidKz4H1sQolcy3CDAX3sqBoDeCFmZjFR7zYfby1mlHBtxpfu/K0cL
-         N2jy13VOk66cIbaBo2iSTJgqsBmQjOcZnfGOyN1CzCHaIM+mwH4xpElSK0HBb1xoxIwG
-         9oDQ==
-X-Forwarded-Encrypted: i=1; AL+hErFABYq5XER30iiyl8hoVhhiI1Gb3AitcZe1Y0RtiDLo9UWA0DSUrHeiLuBIBx4OgX0bBoI46UObtj/uaA6c@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXwxQXkpXkpheMbB0F0U0OXFmD3yrMnzKjD1unMCkunBDd8IdW
-	0nxTFRLOwDsfgL4xXxttuMcGcSHZsEQNlCfbjD+ebDcIJMeQTuZrk/0oUlZadD1jdpQ=
-X-Gm-Gg: AZFdTZcCeIibtR9sAQGeOYgQ1ahCV/PlZVVoJYXeXhPVN2MPLRoveSfB5Kb+qMEOcgp
-	q/bUinckAOHzjR5YH4t9tU9yS3wKsZ+M4yd+bjyg8nvq/H01CoDBzmCHQBRbrnz03zYDqrTkG3e
-	zf6MFCPC228hRsUEHVCz3HzFgZmMqc9y3wLZ4UMVn3m7y+y6rtC6uMteBNdvB7+gWQbdTugDewf
-	hDl+D00ufrL0iIdzc+FJD9TeOqo9iJVA5+3doPx4nZBpFfytFstLHBxir/PhPlXc6sYOvUkaYI8
-	cNsJP09aX+XY0t3QbCm2B6/fkcXDWHGeyj0w5zYWubMw7FpSiNKHaOU5pg+8bw85njjF/IZaoLn
-	jHSiUuamTZru7LBBEUZ/0opwuZ8vMU+4F+1ZUCphyr1NHB0vqMh77zSkotapn4toCjmVQBb3FIN
-	BXRcguPr31S9dyS7E1N4d8KocL7wLTbk1iq73PZNxgBGoPC8k8Gp2Ljs43nqayJgXBZLuljts+e
-	mym3cPqdSnQhSPv1wXypv/QJJOnS9emWVFlmsomhpde5jiKsNm7fT1/RjXqRMa0B8q4fy69EyWo
-	E6T2ywF9GWsEVDNY+wCh0Oe5crH3EIyCgwFlVrIRggl8jrvtSFS2oWaQF50lL0cHpkLRUqzcS98
-	869D+kyQjtDpN+fS7SOTRL6sK2mpLK55LUAFEhpk=
-X-Received: by 2002:a05:6402:c4c5:20b0:6c3:5e28:16c0 with SMTP id 4fb4d7f45d1cf-6d2fcc6199cmr4814659a12.1.1798273158566;
-        Sat, 26 Dec 2026 00:19:18 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.16
+        d=1e100.net; s=20260707; t=1798277703; x=1798882503;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QEUIo9BRqNZvDr+BjapGYTOQ593EFgMxfanuhJq69rQ=;
+        b=xwc9Fvb0neSAISkDumTzwa5gWOK+pUMOwWLmC+rXNsqpRW3Tsml5D1OQ8najUf6ZCR
+         FWI7IGDDirzoERyIVrh7qQ3qJ4Fri4Z7EPOVbRrF0ZG+5DsOWeqBiKyMXVgthWjuuI32
+         h17yuLjhAwQprVi6zJbzlCed9NikTOOSBngBlRCEpcfRhKu3rxsVqtR+PUoVwobOWhXQ
+         iIC+fgC1F1445IeN54m9VSASo1SZzm4umHvxE1Ffogw7BPo3j8iAxrlI51aevNeaEeKA
+         9IfeH1uVw1qgDHiP2iRqawhneJLXNNHyRkB2RIGVcBemGF76IyN0Gca1K0V8fD6yvgKZ
+         kKVQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCnrhiP3ddM3lu5UOvfPCR5qTB+x7iy+G+bHo/R2ovaSRDXBTZyuAHU84V9khmfRcOq9XUVKeyMbcLrJs4@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbEV3x4kmOftPI8dD8nAeHGqlH6rx47z/LcH82ivTRSP2m6A/f
+	tqdHWm1f5nmVeVeqrTc8aLawu4rKnY3KaThhChxd5hr5EG4mPxNjVmoktBbWg7Vnmh0=
+X-Gm-Gg: AZFdTZfyJ9Gs7cBvUownXs46zWXGbpE27kfl5lboA/wi3hybwVgWXw24eOoZrbzmZjm
+	FT8/FPDgUgikWDlTI7D24vlkefOzUqQDqpjhLqzcisNk9KQeNhYNuU9M34mmbvBfS95RCVaqIbo
+	mTAGKRtc7dw3KBFkGE7IO6Gz+v9lXnEhQVquaMlWn2A+BssQwemWkh4rO/6Te4DowpbajUp6G+q
+	GJQ2pNBqYWlyYEAksJyy3CzLNAhSCR0muCMIfvXYMx5X3smAs43ACxj4281Z9c3dvc9hojHy1RW
+	B4+x+Qv34KIMk/y4zatVGgN+MS/kuaulYi8fZ7f6mf6EGKBY5AFoTgX136GYMU2DzFCOvMhFb2R
+	KfZLywmHOxEWfQAM6PCflBheQCV5AJQrk9BpIEMv0v4fdC2EQc1LT494l+HnJSr+w2McUdbU0AP
+	TXLvz0DkpzK5xh+i7YtDzRl6HYtffhq3XpR5vP8T7+9RpWXFWIvVTIsPplvt9rZr9w/RxKTurvc
+	SO9pqiO/eESz0wZOlVZaTpFeVT94gHggkAGD3OALI/rPEZc5pZOk120rTE63ZYpEq4iShZlwj3c
+	XTEI0F+jbY4CxsK6UZMdRMhyufuiCXFV44reyAoj3NtGfg==
+X-Received: by 2002:a17:907:d0b:b0:c56:387:ad01 with SMTP id a640c23a62f3a-c59e12bf5e1mr888886666b.12.1798277703262;
+        Sat, 26 Dec 2026 01:35:03 -0800 (PST)
+Received: from zephyr.int.serkovo.ru ([169.40.129.30])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d0b9893065sm5050568a12.34.2026.12.26.01.35.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:17 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:19:03 +0000
-Subject: [PATCH 05/15] scsi: ufs: core: allow more host quirks
+        Sat, 26 Dec 2026 01:35:02 -0800 (PST)
+From: Roman Linev <admin@mswin.me>
+To: amitk@kernel.org,
+	thara.gopinath@gmail.com,
+	andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: rafael@kernel.org,
+	daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	abelvesa@kernel.org,
+	majidhhdri@gmail.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] arm64: dts: qcom: sm6125: Add TSENS die temperature sensing
+Date: Sat, 26 Dec 2026 12:34:57 +0300
+Message-ID: <20261226093459.3957913-1-admin@mswin.me>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -92,321 +108,59 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-blazer-ufs-v1-5-b40144510d55@linaro.org>
-References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
-In-Reply-To: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
- Stanley Jhu <stanleyjhu@google.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, 
- Pedro Sousa <pedrom.sousa@synopsys.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org
-X-Mailer: b4 0.15.2
 
-enum ufshcd_quirks currently uses 27 of the 32 bits in
-struct ufs_hba::quirks (reaching bit 28, with only bits 14, 17, and
-29-31 free), so adding three more host quirks reaches bit 31 and leaves
-only two unused bits.
+SM6125 has a TSENS v2 controller, but its device tree describes no
+on-die temperature sensors. Add the SoC compatible and expose 15
+thermal zones using the existing qcom,tsens-v2 driver support.
 
-Convert enum ufshcd_quirks entries from 1 << N to BIT_ULL(N), widen
-struct ufs_hba::quirks along with the quirk masks in ufs-exynos and
-ufs-qcom to u64, and update the dev_err() format string in
-ufshcd_print_host_state() to match.
+This is a standalone series. I previously sent both v2 patches inline
+in a reply to the v1 cover letter. Please use this series instead.
 
-Making this core change now avoids having to widen the bitmask once the
-remaining two bits are used as well.
+The CPU4-CPU7 cooling maps need a registered CPU cooling device to
+throttle the CPUs. Temperature reporting does not depend on Majid
+Hajiheidari's separate cpufreq-hw and idle series [1].
 
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-samsung-soc@vger.kernel.org
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
- drivers/ufs/core/ufshcd.c     |  2 +-
- drivers/ufs/host/ufs-exynos.h |  2 +-
- drivers/ufs/host/ufs-qcom.h   |  2 +-
- include/ufs/ufshcd.h          | 57 ++++++++++++++++++++++---------------------
- 4 files changed, 32 insertions(+), 31 deletions(-)
+Earlier tests on a Xiaomi Mi A3 added 15 die temperature readings.
+At idle they ranged from 37.7 to 39.6 degrees C. The highest reading
+during a 660-second GPU workload was 52.2 degrees C. These tests did
+not exercise throttling or critical trips.
 
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 76bfd0e8f3a0..81bdc7f66f57 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -694,7 +694,7 @@ static void ufshcd_print_host_state(struct ufs_hba *hba)
- 		hba->eh_flags, hba->req_abort_count);
- 	dev_err(hba->dev, "hba->ufs_version=0x%x, Host capabilities=0x%x, caps=0x%x\n",
- 		hba->ufs_version, hba->capabilities, hba->caps);
--	dev_err(hba->dev, "quirks=0x%x, dev. quirks=0x%x\n", hba->quirks,
-+	dev_err(hba->dev, "quirks=0x%llx, dev. quirks=0x%x\n", hba->quirks,
- 		hba->dev_quirks);
- 	if (sdev_ufs)
- 		dev_err(hba->dev, "UFS dev info: %.8s %.16s rev %.4s\n",
-diff --git a/drivers/ufs/host/ufs-exynos.h b/drivers/ufs/host/ufs-exynos.h
-index abe7e472759e..2e2c2b435c52 100644
---- a/drivers/ufs/host/ufs-exynos.h
-+++ b/drivers/ufs/host/ufs-exynos.h
-@@ -179,7 +179,7 @@ struct exynos_ufs_uic_attr {
- struct exynos_ufs_drv_data {
- 	const struct ufs_hba_variant_ops *vops;
- 	struct exynos_ufs_uic_attr *uic_attr;
--	unsigned int quirks;
-+	u64 quirks;
- 	unsigned int opts;
- 	u32 iocc_mask;
- 	/* SoC's specific operations */
-diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
-index d2647695abe3..b8e663c2a4cd 100644
---- a/drivers/ufs/host/ufs-qcom.h
-+++ b/drivers/ufs/host/ufs-qcom.h
-@@ -368,7 +368,7 @@ struct ufs_qcom_host {
- };
- 
- struct ufs_qcom_drvdata {
--	enum ufshcd_quirks quirks;
-+	u64 quirks;
- 	bool no_phy_retention;
- 	const struct ufs_hba_variant_ops *vops;
- };
-diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
-index 41431b4c690e..b5327dc1d021 100644
---- a/include/ufs/ufshcd.h
-+++ b/include/ufs/ufshcd.h
-@@ -13,6 +13,7 @@
- #define _UFSHCD_H
- 
- #include <linux/bitfield.h>
-+#include <linux/bits.h>
- #include <linux/blk-crypto-profile.h>
- #include <linux/blk-mq.h>
- #include <linux/devfreq.h>
-@@ -653,13 +654,13 @@ enum ufshcd_pmc_policy {
- 
- enum ufshcd_quirks {
- 	/* Interrupt aggregation support is broken */
--	UFSHCD_QUIRK_BROKEN_INTR_AGGR			= 1 << 0,
-+	UFSHCD_QUIRK_BROKEN_INTR_AGGR			= BIT_ULL(0),
- 
- 	/*
- 	 * delay before each dme command is required as the unipro
- 	 * layer has shown instabilities
- 	 */
--	UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS		= 1 << 1,
-+	UFSHCD_QUIRK_DELAY_BEFORE_DME_CMDS		= BIT_ULL(1),
- 
- 	/*
- 	 * If UFS host controller is having issue in processing LCC (Line
-@@ -668,21 +669,21 @@ enum ufshcd_quirks {
- 	 * the LCC transmission on UFS device (by clearing TX_LCC_ENABLE
- 	 * attribute of device to 0).
- 	 */
--	UFSHCD_QUIRK_BROKEN_LCC				= 1 << 2,
-+	UFSHCD_QUIRK_BROKEN_LCC				= BIT_ULL(2),
- 
- 	/*
- 	 * The attribute PA_RXHSUNTERMCAP specifies whether or not the
- 	 * inbound Link supports unterminated line in HS mode. Setting this
- 	 * attribute to 1 fixes moving to HS gear.
- 	 */
--	UFSHCD_QUIRK_BROKEN_PA_RXHSUNTERMCAP		= 1 << 3,
-+	UFSHCD_QUIRK_BROKEN_PA_RXHSUNTERMCAP		= BIT_ULL(3),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller only allows
- 	 * accessing the peer dme attributes in AUTO mode (FAST AUTO or
- 	 * SLOW AUTO).
- 	 */
--	UFSHCD_QUIRK_DME_PEER_ACCESS_AUTO_MODE		= 1 << 4,
-+	UFSHCD_QUIRK_DME_PEER_ACCESS_AUTO_MODE		= BIT_ULL(4),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller doesn't
-@@ -690,77 +691,77 @@ enum ufshcd_quirks {
- 	 * is enabled, standard UFS host driver will call the vendor specific
- 	 * ops (get_ufs_hci_version) to get the correct version.
- 	 */
--	UFSHCD_QUIRK_BROKEN_UFS_HCI_VERSION		= 1 << 5,
-+	UFSHCD_QUIRK_BROKEN_UFS_HCI_VERSION		= BIT_ULL(5),
- 
- 	/*
- 	 * Clear handling for transfer/task request list is just opposite.
- 	 */
--	UFSHCI_QUIRK_BROKEN_REQ_LIST_CLR		= 1 << 6,
-+	UFSHCI_QUIRK_BROKEN_REQ_LIST_CLR		= BIT_ULL(6),
- 
- 	/*
- 	 * This quirk needs to be enabled if host controller doesn't allow
- 	 * that the interrupt aggregation timer and counter are reset by s/w.
- 	 */
--	UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR		= 1 << 7,
-+	UFSHCI_QUIRK_SKIP_RESET_INTR_AGGR		= BIT_ULL(7),
- 
- 	/*
- 	 * This quirks needs to be enabled if host controller cannot be
- 	 * enabled via HCE register.
- 	 */
--	UFSHCI_QUIRK_BROKEN_HCE				= 1 << 8,
-+	UFSHCI_QUIRK_BROKEN_HCE				= BIT_ULL(8),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller regards
- 	 * resolution of the values of PRDTO and PRDTL in UTRD as byte.
- 	 */
--	UFSHCD_QUIRK_PRDT_BYTE_GRAN			= 1 << 9,
-+	UFSHCD_QUIRK_PRDT_BYTE_GRAN			= BIT_ULL(9),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller reports
- 	 * OCS FATAL ERROR with device error through sense data
- 	 */
--	UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR		= 1 << 10,
-+	UFSHCD_QUIRK_BROKEN_OCS_FATAL_ERROR		= BIT_ULL(10),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller has
- 	 * auto-hibernate capability but it doesn't work.
- 	 */
--	UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8		= 1 << 11,
-+	UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8		= BIT_ULL(11),
- 
- 	/*
- 	 * This quirk needs to disable manual flush for write booster
- 	 */
--	UFSHCI_QUIRK_SKIP_MANUAL_WB_FLUSH_CTRL		= 1 << 12,
-+	UFSHCI_QUIRK_SKIP_MANUAL_WB_FLUSH_CTRL		= BIT_ULL(12),
- 
- 	/*
- 	 * This quirk needs to disable unipro timeout values
- 	 * before power mode change
- 	 */
--	UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING = 1 << 13,
-+	UFSHCD_QUIRK_SKIP_DEF_UNIPRO_TIMEOUT_SETTING	= BIT_ULL(13),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller does not
- 	 * support UIC command
- 	 */
--	UFSHCD_QUIRK_BROKEN_UIC_CMD			= 1 << 15,
-+	UFSHCD_QUIRK_BROKEN_UIC_CMD			= BIT_ULL(15),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller cannot
- 	 * support physical host configuration.
- 	 */
--	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= 1 << 16,
-+	UFSHCD_QUIRK_SKIP_PH_CONFIGURATION		= BIT_ULL(16),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller has
- 	 * auto-hibernate capability but it's FASTAUTO only.
- 	 */
--	UFSHCD_QUIRK_HIBERN_FASTAUTO			= 1 << 18,
-+	UFSHCD_QUIRK_HIBERN_FASTAUTO			= BIT_ULL(18),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller needs
- 	 * to reinit the device after switching to maximum gear.
- 	 */
--	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH       = 1 << 19,
-+	UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH	= BIT_ULL(19),
- 
- 	/*
- 	 * Some host raises interrupt (per queue) in addition to
-@@ -768,13 +769,13 @@ enum ufshcd_quirks {
- 	 * Enabling this quirk disables CQES and IAGES and uses per-queue
- 	 * interrupts.
- 	 */
--	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= 1 << 20,
-+	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= BIT_ULL(20),
- 
- 	/*
- 	 * Some host does not implement SQ Run Time Command (SQRTC) register
- 	 * thus need this quirk to skip related flow.
- 	 */
--	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= 1 << 21,
-+	UFSHCD_QUIRK_MCQ_BROKEN_RTC			= BIT_ULL(21),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller supports inline
-@@ -783,14 +784,14 @@ enum ufshcd_quirks {
- 	 * enabled, the standard code won't initialize the blk_crypto_profile;
- 	 * ufs_hba_variant_ops::init() must do it instead.
- 	 */
--	UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE		= 1 << 22,
-+	UFSHCD_QUIRK_CUSTOM_CRYPTO_PROFILE		= BIT_ULL(22),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller supports inline
- 	 * encryption but does not support the CRYPTO_GENERAL_ENABLE bit, i.e.
- 	 * host controller initialization fails if that bit is set.
- 	 */
--	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= 1 << 23,
-+	UFSHCD_QUIRK_BROKEN_CRYPTO_ENABLE		= BIT_ULL(23),
- 
- 	/*
- 	 * This quirk needs to be enabled if the host controller driver copies
-@@ -798,7 +799,7 @@ enum ufshcd_quirks {
- 	 * and therefore the PRDT should be zeroized after each request (as per
- 	 * the standard best practice for managing keys).
- 	 */
--	UFSHCD_QUIRK_KEYS_IN_PRDT			= 1 << 24,
-+	UFSHCD_QUIRK_KEYS_IN_PRDT			= BIT_ULL(24),
- 
- 	/*
- 	 * This quirk indicates that the controller reports the value 1 (not
-@@ -806,27 +807,27 @@ enum ufshcd_quirks {
- 	 * Controller Capabilities register although it supports the legacy
- 	 * single doorbell mode.
- 	 */
--	UFSHCD_QUIRK_BROKEN_LSDBS_CAP			= 1 << 25,
-+	UFSHCD_QUIRK_BROKEN_LSDBS_CAP			= BIT_ULL(25),
- 
- 	/*
- 	 * This quirk indicates that DME_LINKSTARTUP should not be issued a 2nd
- 	 * time (refer link_startup_again) after the 1st time was successful,
- 	 * because it causes link startup to become unreliable.
- 	 */
--	UFSHCD_QUIRK_PERFORM_LINK_STARTUP_ONCE		= 1 << 26,
-+	UFSHCD_QUIRK_PERFORM_LINK_STARTUP_ONCE		= BIT_ULL(26),
- 
- 	/*
- 	 * On some platforms, the VCC regulator has a slow ramp-up time. Add a
- 	 * delay after enabling VCC to ensure it's stable.
- 	 */
--	UFSHCD_QUIRK_VCC_ON_DELAY			= 1 << 27,
-+	UFSHCD_QUIRK_VCC_ON_DELAY			= BIT_ULL(27),
- 
- 	/*
- 	 * This quirk indicates that Host supports TX Equalization Training
- 	 * (EQTR) using Adapt L0L1L2L3 length which is larger than what is
- 	 * allowed by M-PHY spec ver 6.0.
- 	 */
--	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= 1 << 28,
-+	UFSHCD_QUIRK_EXTENDED_TX_EQTR_ADAPT_LENGTH_L0L1L2L3	= BIT_ULL(28),
- };
- 
- enum ufshcd_caps {
-@@ -1171,7 +1172,7 @@ struct ufs_hba {
- 	bool is_irq_enabled;
- 	enum ufs_ref_clk_freq dev_ref_clk_freq;
- 
--	unsigned int quirks;	/* Deviations from standard UFSHCI spec. */
-+	u64 quirks;	/* Deviations from standard UFSHCI spec. */
- 
- 	/* Device deviations from standard UFS device spec. */
- 	unsigned int dev_quirks;
+For v3, dt_binding_check passed for qcom-tsens.yaml. All four SM6125
+DTBs (laurel-sprout, ginkgo, willow and Sony pdx201) built with W=1
+and CHECK_DTBS=y with no new diagnostics. I also checked the sensor
+IDs and cooling maps in all four DTBs both with this series alone
+and with [1] applied first using a three-way merge. I have not booted
+this revision.
 
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+An OpenAI coding assistant recovered the posted v2, compared the
+sensor map with the downstream tree, prepared the standalone series
+and messages from the review discussion, and ran the host checks.
 
+Changes in v3:
+- Rebase on mainline and send each patch as a separate mail.
+- Sort the zones by name, move the vendor property after the common
+  properties and separate the L2 cache nodes from the CPU properties.
+  No changes to sensor IDs, trips or cooling maps.
+- Cite the downstream sensor map and clarify the test coverage.
+
+Changes in v2:
+- Use 4 KiB register ranges and move the mapping explanation to the
+  commit message, as requested by Konrad Dybcio.
+- Add cooling cells to all CPUs and passive maps for CPUs 4-7.
+- Keep Krzysztof Kozlowski's Acked-by for the unchanged binding.
+  Drop Abel Vesa's Reviewed-by for the reworked DTS patch.
+
+v2: https://lore.kernel.org/r/a3f071d3-6082-47a1-bb00-9d8e72fa3cdd@mswin.me/
+v1: https://lore.kernel.org/r/20260821030325.1823829-1-admin@mswin.me/
+[1] https://lore.kernel.org/r/20261125215550.1834075-1-majidhhdri@gmail.com/
+
+Roman Linev (2):
+  dt-bindings: thermal: qcom-tsens: add qcom,sm6125-tsens
+  arm64: dts: qcom: sm6125: Add TSENS and thermal zones
+
+ .../bindings/thermal/qcom-tsens.yaml          |   1 +
+ arch/arm64/boot/dts/qcom/sm6125.dtsi         | 338 ++++++++++++++++++
+ 2 files changed, 339 insertions(+)
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
