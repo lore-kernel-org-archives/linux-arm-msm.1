@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798309284;
-	b=24uJ4XEtUPDNmWi7CYDrD+XoAFI0vB1Xl0Edc+PQxXEb9MgGka5kuEW2jLCCEezjJncO
-	 7AhJuM7HJhiZa/qK9f/vMdOl1R1zaH1iRmb7GtYfcVSf7sitXH3DNdnOINk4i6BlmY05U
-	 4/4EozL3OfifjZkU0zfkJNLQOqmoDIMMalDt/etQjK2tsu49dqzF0or5cg2QmweukJ7fc
-	 XCcIP7eRKGRfgtHK34lhh2lXo+4bobeP8HZCE2lTLYtilgqnNZSHos2zLLMEtRf06PLV1
-	 lRTyKwaRqj2BKF1CPi7ysuuABd9gfl6P57cAiSninxPY1DbFhBB2uMPfd04T65Hh7dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798309284;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c1/vlSolCql5ck3JDDADsVyc7swdbQQ6bd0ajvDrf3w=;
-	b=k4L4DpwSTaHFMjVDA+Opa7mB4Ti/7agZdj7fk3qT8vSC3RIsOqERgk6+Qy7msCo2yyNg
-	 2l+9hGNM84FEcLQMd4wgcdL41PN/Ly772uaDmiKmDAfvUxQnQlSWSEQjXJBf/KRNiAc9Z
-	 l9Ur61mEFFcN+S+h68ToPoues0z3qh/IzfX66j0XgW/502gkFqJFxsF99LcCqi8JDtLKo
-	 iIRfAQK7hjXKvQcVNpxty89EQZGpemBfXf7I9keCQpYjaRr1SgrxscOKLMjz4R/PmY5Xq
-	 7ccHV4YwsBCYGnmHJYBxkDfnfOU67nkQCkztBvKUpusmh7n2jc0PM7UCWWhE15iHehg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKN02WIR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798309313;
+	b=oLQJA52NY0NsZsszwsYPlr5CxlyHPutqhkqoQW+572Z2W3ElNFft3Zvzu0bVIYb1M9hh
+	 dBDIEyySnWEiCOWVS0xK2f+TDdbDu1vUllHyoJkfNLez0s14J/rdbGS1XBwpO9jrnXUm9
+	 aGHJKd+RaDv8qYv/KDclKgi5OqNQqSDriJ9u9f7qONTE1OtH/4YnTCHObgDHYhmF4KNMH
+	 1fuTwFkGUaEHz3ZRvcLq57gOontXmtkzCPMPMA+/4KtOftKZrdtVixU886T6HY2HMbfLT
+	 OOVqIdQvMoq/l6luNkUE+iHLfXFph1J07iMsxWlk9tuyIAeIlb7N8LQPCpjSB48B8NQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798309313;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oE5l5LGtYOEc2XxsLwWXH4+3Idb0MfiIH+1Nw9Vc490=;
+	b=0SA27Ox9tdip/02LBf3KqK3ioJRpiK7rSNksZ1juIpDwIpMngRMFdUsOoIyZ8PiUdtWy
+	 OuvOXL9LVMjUgL00/wfDNQYehyw87/DoyFzKouGo6YCd7QceNPhOoBGVvUI3wj4+sJ92U
+	 I+pytnlEvb4tuEx1OgeurrhjltSFEKovVPakwuNlJohO3iznhj64bvLYjQzmWZzpyy8Bd
+	 Vn8t0Ou/EhWmiiXhdcQS3JxMLqqa0U4CZDmCTDkkI57fw7y4xbiWhocVqZLulYV2aoA9C
+	 4nFZp8As6YZSqG2nWsbH0M7z0vhlf2MIq4cbIV9FRJrDb7a8191a1uju6yzX9JAURPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMKWH6IX;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE2E606A31A;
-	Sat, 26 Dec 2026 18:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FFB606A31A;
+	Sat, 26 Dec 2026 18:21:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKN02WIR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798309284;
-	b=RjrfpOUzt1tJZp8V27EfelPWByweIlmG9vImp1Vk6Ci/jni1huU1dUanf1p//RVYjDjh
-	 VaRs9oQjmJV9IluVISuv3eM2QgiJ0m3huBOIvx8lT6S/o6QH/41Njg87KanRCcXE3wuT8
-	 tQEgZlb2DamNuCY7uGOGkf1kk2PJ+A4nBxaHaumPTzFYSli9fFqGqVFPiT1rfwvCcZnyT
-	 P0xdiwN2wu5uSMb7AFIsae55aftbSgYNtNDOwZ2VFNkVOcJ3tzZxX6ltokRg1sbyIyC72
-	 A+7WA9DVperS8vPJ7s4bfY8W6RcTU0KvebrkVz96mP3amkSBL6OgFLH7OE0GEWSGWbw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798309284;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c1/vlSolCql5ck3JDDADsVyc7swdbQQ6bd0ajvDrf3w=;
-	b=NuxdMVsU24MiRHJgiBS++sANyvTWm6BQnnGWdHevWCpmlI/MkgOqjLX69UYH2EIHpPrt
-	 hMrqxaCbmajNYvVlk8g1PsaaMroXj4YVp14wFvJj36Z6Na1caeWIbJxgsXdIaZgSeBwa1
-	 LlR0NCIrYwnGDZiM//RzeelB6xruJc4Y65wl/c670PR9Ftvkdwi0q1e/SYcCahlqr9JlC
-	 Lgmkse56cyasceuKhiKODlD/SYBqmTnebokthSKM1Ka12NxSQ0bEAAUadxIDzTvqqSEN/
-	 C5fPkmcvevc24bUy3/gUm4Knz8xRYQn5VO2+sB/XmdOBuq+Swnb09Oe6tOWFC8v4x5A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A672B1F000D9;
-	Sat, 26 Dec 2026 18:21:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EMKWH6IX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279A01F000D9;
+	Sat, 26 Dec 2026 18:21:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798309284;
-	bh=c1/vlSolCql5ck3JDDADsVyc7swdbQQ6bd0ajvDrf3w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RKN02WIRbKuUeKB4/ErKk/WyYfi/4choVigCzmg5uiGVFtozmwKOjpDmNcbUnaOQP
-	 05lPvbnkjwjudruRBM6VgKG6a32z0wPLf676//bQj6AbpB1LtQjKU0UgFT/tuWqliZ
-	 HsHcoSGwtSHgnqwddWzBv1SQPPMmRiHF57OrdeQxaMYJGJLOrQlKVGAiqc2jTSJEnE
-	 JWEZVBXS8uPDBb1sUoSOQ3PoMFanNKwAqj9/NtNtWE8/VZhF+8XDYk5/5aS6h0CbTR
-	 qSEf8U1UrGGLaUKOo/jRQIu6YAJFXfqczko/o/nKDaXSjeBJRSXZ2kmGC05ADqaJYp
-	 lBfymNICy2enw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 33B5257DE7;
-	Sat, 26 Dec 2026 18:21:23 +0000 (UTC)
-From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:21:21 +0800
-Subject: [PATCH v2] drm/msm/a2xx: Guard GPUMMU invalidation with runtime PM
+	s=k20260515; t=1798309313;
+	bh=oE5l5LGtYOEc2XxsLwWXH4+3Idb0MfiIH+1Nw9Vc490=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EMKWH6IXxHttBBZmWYpZIvBLI9iywTQ/AnCKx5sZLKwWDC787BUOZmlImxxciZr/E
+	 IRzGdd/A9nfiXQwMuiF6tV3f57zr7jRrwiwG4dE42Uk3yuQ2euAor2l8gHrqquMFmx
+	 jCDnfYAw4iSB9O+M+ArAYQuWX5FUJIs6kW11ESvc2twt6qxw2ewQTUwP6ZKFxRbafR
+	 +vWrTvGf6VN5AYZd0pe6FlSjkaIRdj9mS2+z5R06DflEytog7iOxFJIsM8fzywz/Mc
+	 3VIgmpnWkLhBv9vwlw2mVJoEsk1XY6DNxQG8feUemV+EyNjO1uF6F0FMBFcDhMp4AL
+	 ZNgKAu7KEu61g==
+Message-ID: <sashiko-outbox-289159@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ASoC: qdsp6: q6routing: Serialize
+ q6routing_stream_close() with routing lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bin Kong" <0x200kb@gmail.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261227-lumia-11-q6routing-close-lock-v1-1-7f025e6dd1b6@gmail.com>
+References: <20261227-lumia-11-q6routing-close-lock-v1-1-7f025e6dd1b6@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -82,141 +60,89 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-04-a2xx-gpummu-pm-v2-1-5f4bacd19114@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKAFMGsC/3WNQQ6CMBBFr0K6dgwzgBBX3sOwKKXAGApNSwmGc
- HcB3bp8yf/vrcJrx9qLe7QKp2f2PA470CUSqpNDq4HrnQXFdEOKc+iDYQlxCpKWBVobjAlgDaB
- EJJXUMpGV2N/W6YaX0/wsv+xD9dJqOnTHomM/je59pmc8dr8K/a/MCAiFpqZOM8yLJnu0RnJ/V
- aMR5bZtH/fuLMTQAAAA
-X-Change-ID: 20261207-lumia-04-a2xx-gpummu-pm-1a112c3da3ab
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Sean Paul <sean@poorly.run>, linux-kernel@vger.kernel.org, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- freedreno@lists.freedesktop.org, Jessica Zhang <jesszhan0024@gmail.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, stable@vger.kernel.org, 
- Bin Kong <0x200kb@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798309282; l=3878;
- i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=RmDnyBgKJoVswq4omV6dfgD7oId6f7FQidoWcXrVwno=;
- b=NjCGsewR27TI4wkmQwEvIFymYHYl7ys3spJjq8EhHhoVPnKo4PAgCG97EOagLwfd14GhIAd90
- KnYthxXnFTRDdR95qBCCeLn0iAp4CCoaW8EL2TZFj1TjFA9PQGqjFYR
-X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
- pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
-X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
- auth_id=1779
-X-Original-From: Bin Kong <0x200kb@gmail.com>
-Reply-To: 0x200kb@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Sat, 26 Dec 2026 18:21:52 +0000
 
-From: Bin Kong <0x200kb@gmail.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] ASoC: qdsp6: routing_data UAF and NULL deref in
+  q6routing_stream_close()
+--
 
-a2xx_gpummu_map() and a2xx_gpummu_unmap() write REG_A2XX_MH_MMU_INVALIDATE
-unconditionally. When GEM buffers are mapped or unmapped before
-a2xx_hw_init() runs or while the GPU is runtime suspended, the GPU clocks
-are off and the unclocked AHB register write triggers a bus abort.
+commit 948d3a8c0f5a7ca2dc0c5cf715705d8a8267e6ed
+Author: Bin Kong <0x200kb@gmail.com>
 
-Guard the TLB invalidation with pm_runtime_get_if_active() and
-pm_runtime_put(). Using pm_runtime_get_if_active() ensures TLB flushes
-still execute while the GPU remains RPM_ACTIVE during its autosuspend
-delay window, while safely skipping the register write when runtime
-suspended (since a2xx_hw_init() unconditionally invalidates the entire
-MMU on resume).
+ASoC: qdsp6: q6routing: Serialize q6routing_stream_close() with routing lock
 
-Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225, chip_id 0x02020506)
-running Sway (WLR_RENDERER=gles2), es2gears_wayland, and mpv --vo=gpu.
+This commit checks that routing_data is non-NULL and holds
+routing_data->lock across q6routing_stream_close() to serialize session
+teardown with q6routing_stream_open().
 
-Fixes: c2052a4e5c99 ("drm/msm: implement a2xx mmu")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
----
-Base: linux-next (next-20261221)
+> diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6ro=
+uting.c
+> index 5e532b8336dfe..a0632ef91a46b 100644
+> --- a/sound/soc/qcom/qdsp6/q6routing.c
+> +++ b/sound/soc/qcom/qdsp6/q6routing.c
+> @@ -481,9 +481,15 @@ void q6routing_stream_close(int fedai_id, int stream=
+_type)
+>  	struct session_data *session;
+>  	int idx;
+> =20
+> +	if (!routing_data)
+> +		return;
+> +
+> +	mutex_lock(&routing_data->lock);
+>  	session =3D get_session_from_id(routing_data, fedai_id);
+> -	if (!session)
+> +	if (!session) {
+> +		mutex_unlock(&routing_data->lock);
+>  		return;
+> +	}
+> =20
+>  	for_each_set_bit(idx, &session->copp_map, MAX_COPPS_PER_PORT) {
+>  		if (session->copps[idx]) {
+> @@ -494,6 +500,7 @@ void q6routing_stream_close(int fedai_id, int stream_=
+type)
+> =20
+>  	session->fedai_id =3D -1;
+>  	session->copp_map =3D 0;
+> +	mutex_unlock(&routing_data->lock);
+>  }
 
-Tool disclosure: an AI coding assistant assisted with investigating the
-Adreno 225 bring-up and drafting this patch; the fix was verified on real
-MSM8960v3 / Adreno 225 hardware (Nokia Lumia 1020 RM-875) running Linux
-6.12 and rebased onto linux-next (next-20261221).
----
-Changes in v2:
-- Use pm_runtime_get_if_active() instead of pm_runtime_get_if_in_use() so
-  TLB invalidations are not skipped during the autosuspend delay window
-  while the GPU is still RPM_ACTIVE with usage_count == 0.
-- Replace pm_runtime_mark_last_busy() + deprecated
-  pm_runtime_put_autosuspend() with pm_runtime_put().
-- Link to v1: https://patch.msgid.link/20261227-lumia-04-a2xx-gpummu-pm-v1-1-8e2fd45178f5@gmail.com
----
- drivers/gpu/drm/msm/adreno/a2xx_gpummu.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+[Severity: High]
+Can routing_data be cleared and freed concurrently while
+q6routing_stream_close() holds routing_data->lock?
 
-diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
-index e2225c5ba..508adea89 100644
---- a/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
-+++ b/drivers/gpu/drm/msm/adreno/a2xx_gpummu.c
-@@ -2,6 +2,7 @@
- /* Copyright (c) 2018 The Linux Foundation. All rights reserved. */
- 
- #include <linux/dma-mapping.h>
-+#include <linux/pm_runtime.h>
- 
- #include "msm_drv.h"
- #include "msm_mmu.h"
-@@ -28,6 +29,22 @@ static void a2xx_gpummu_detach(struct msm_mmu *mmu)
- {
- }
- 
-+static void a2xx_gpummu_invalidate(struct a2xx_gpummu *gpummu)
-+{
-+	struct device *dev = &gpummu->gpu->pdev->dev;
-+
-+	/*
-+	 * Avoid touching GPU AHB registers before hw_init or while runtime
-+	 * suspended; a2xx_hw_init() invalidates the entire MMU on resume.
-+	 */
-+	if (pm_runtime_get_if_active(dev) > 0) {
-+		gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
-+			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
-+			  A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
-+		pm_runtime_put(dev);
-+	}
-+}
-+
- static int a2xx_gpummu_map(struct msm_mmu *mmu, uint64_t iova,
- 			   struct sg_table *sgt, size_t off, size_t len,
- 			   int prot)
-@@ -53,9 +70,7 @@ static int a2xx_gpummu_map(struct msm_mmu *mmu, uint64_t iova,
- 	}
- 
- 	/* we can improve by deferring flush for multiple map() */
--	gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
--		A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
--		A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
-+	a2xx_gpummu_invalidate(gpummu);
- 	return 0;
- }
- 
-@@ -68,9 +83,7 @@ static int a2xx_gpummu_unmap(struct msm_mmu *mmu, uint64_t iova, size_t len)
- 	for (i = 0; i < len / GPUMMU_PAGE_SIZE; i++, idx++)
-                 gpummu->table[idx] = 0;
- 
--	gpu_write(gpummu->gpu, REG_A2XX_MH_MMU_INVALIDATE,
--		A2XX_MH_MMU_INVALIDATE_INVALIDATE_ALL |
--		A2XX_MH_MMU_INVALIDATE_INVALIDATE_TC);
-+	a2xx_gpummu_invalidate(gpummu);
- 	return 0;
- }
- 
+During ADSP subsystem restart or driver unbind, q6pcm_routing_remove()
+clears routing_data without waiting for active callers, and devres then
+frees the allocation.
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261207-lumia-04-a2xx-gpummu-pm-1a112c3da3ab
+While holding routing_data->lock, q6adm_close() can drop the last copp
+reference and sleep in q6adm_free_copp() -> q6adm_device_close() ->
+wait_event_timeout() for up to 1000 ms, opening a wide race window:
 
-Best regards,
---  
-Bin Kong <0x200kb@gmail.com>
+CPU0                                CPU1
+q6routing_stream_close()
+  if (!routing_data)
+  mutex_lock(&routing_data->lock)
+  q6adm_close(...)
+    ... wait_event_timeout()
+                                    __device_release_driver()
+                                      q6pcm_routing_remove()
+                                        routing_data =3D NULL
+                                      device_unbind_cleanup()
+                                        devres_release_all()
+  session->fedai_id =3D -1            <-- use-after-free
+  mutex_unlock(&routing_data->lock) <-- NULL pointer dereference
 
+Re-reading global routing_data at mutex_unlock(&routing_data->lock) (or
+between the NULL check and mutex_lock()) causes a NULL pointer
+dereference.  Even if the pointer were cached locally, the session writes
+and mutex_unlock() would access freed memory.
 
+A static lock or reference count synchronizing routing_data against
+q6pcm_routing_remove() would prevent teardown while stream close is in
+flight.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-11-q=
+6routing-close-lock-v1-1-7f025e6dd1b6@gmail.com?part=3D1
