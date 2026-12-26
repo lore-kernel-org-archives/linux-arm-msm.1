@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317491;
-	b=kgJp41A5F1DYeuSi2IjxvNN30VtNnG/5APjFnPAiENfks29GZzMLj5GGf8Dc94KtsrHU
-	 PsmN6guZIhg3kQQ5RlZuJUz1gAtRcL0VXmvneJZHn4y4uVvO5+/XHvDmGNAq91SFisIGU
-	 ziVTEJlvDjQE++F9rHDwRrP8MkaAYk7CfjT/QEfCJ85lGTuEV13HJbnnSLAsaNzTytnbO
-	 myFZ5U8zZzmBF5tHnDSHdi1t/Ax3j9cPEBmiCFjNcwfrNYznnOL+f5/xntTEMCpARctAt
-	 Q/gbDmsi5/4T2c+8K3QQh/WbvPT7KWtcmWl90jpeRQ8SI0D23dVhS2EyU46Ub4+dh0w==
+	t=1798317506;
+	b=qR43SMzJwsaObmSPG5yzNolOkHzowsOntC/TrJgCSCGhASwDyccfE1QC8VqDvHfxGkGl
+	 U1Q0Sj9LL6CesKMkuFeGZHv3EMUwWsBK7YnbjJ4cHtqUWdnF++cAe0PpxydD7hp3/KmUz
+	 MjgDtaxkef5C0fv1fa1ZPvMpLqKOdSbSFpsS5Pa3/HoNjvlhB7+f9Xrrxs64w0cP6CV7o
+	 xBXk+FACapXYtfnb9gZ5EZSwKuVbqUgr5mI38eCS9kgPf8KfLrSJ6T+k9sXb5axWSbcf/
+	 QbxFnbdPKZaHjWV34O3/lUEk3nAiBx5tnmd7yEvX1st32LFTwbYdynuRBQ9/4gYPHXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798317506;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BRq/KkIROzj5CAl9e/5CPSBglqYy2sw3vuP4Dea7Vic=;
-	b=4x6XuX1wJI3j8tloc5i5cMZuYbe0M8VP1U8I+UeC3ZwUh1hiPirSF8bH/DzhI4oLzpRY
-	 nKYQLii5WW8Tip0Sr3CfkY4xpPZNWyJCCqrC/SrvYTWPfPdarYzZgLCif7/AP7qk1dB5P
-	 xOGXWQkKOkRgnqagoNqwGdi20dqwtmZ282+/uPjeT9v03ah6AryKUJC1FKL4JplIDVwVV
-	 O1RooHnfF9mrN0tL0Am9QCYqoafout/W1DbgXq+RFABTaduH96jf+CO2+0j+1o0wwTOp4
-	 G5OmhqPOU1V69vhxUJFzAEP/9UAQ5iCPJj7o4znqb44P6izCE9y92f+8wUwodxSB5bA==
+	bh=ysNkPjnPZ+0rgRGek19w3YFPEAZpcTGrWIPMCZvXsIQ=;
+	b=mUg26F6sXQLHPhsG9WC7rm9MbGxH81cRAk1ThvcqqYNE1P1zkYVC0OYMraTde7F/biP3
+	 iKikeh7I4WkbZVaLRtO0x/FtiTJdHaLAx/5eMAaMfL+v+LmZi6MFHu9KeE2FSLodWvp5a
+	 kPcL10LtJmBrJd78KXqbGHpDWcKpcMzaDgOvJtKSH9uZ1xeFvxGuW+jumjflbIG3VRE2H
+	 MlDrqmclW8kuTQvKdX7jAyAMPa+CW/twl1cgALfqYcofFTpxXcN/T2aPOEW0PprWNzeEI
+	 I/bEK41zfuaWzPV86Zz+JQeDwCNlLJH6gQ0FYRYYyDhUvYvFtz00zY3CVNcUa+a3Xpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VQnVa0W/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRbQ4h4T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C02606A31A;
-	Sat, 26 Dec 2026 20:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8C8606A31A;
+	Sat, 26 Dec 2026 20:38:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQnVa0W/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AB761F000D9;
-	Sat, 26 Dec 2026 20:38:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NRbQ4h4T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566891F000D9;
+	Sat, 26 Dec 2026 20:38:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798317490;
-	bh=BRq/KkIROzj5CAl9e/5CPSBglqYy2sw3vuP4Dea7Vic=;
+	s=k20260515; t=1798317506;
+	bh=ysNkPjnPZ+0rgRGek19w3YFPEAZpcTGrWIPMCZvXsIQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VQnVa0W/zQYDdfnPnETu+A9IvuH2ur1+L0dNX52CXOnsProISwBPa+pqej//Re3W/
-	 BkudNj6RdIsE+0eVLKXGOHiR1/DfCuJ/kpuzhq9VywNsG8QCFstjw9KmedFZXd73Wi
-	 +fJw7skbw2Zr6/LP0NNGNh0TBYq17CoPwJTFRZdEe+Vh1uANrdFfTmtXD0IdC6sFto
-	 fs6ProKvBtN38541L8KxNE8CGif+3x2RsSsbLvGxHa33HXLBmXVWUMs5bRg551bGVo
-	 kRFRbCFfBwS3RRGmz6HziBKUVagKlp9CqErTkq1WvbAtBM70U4WD99Hbx56PrXHBR1
-	 lvZ7vmzQ3aI+Q==
-Message-ID: <sashiko-outbox-289234@kernel.org>
+	b=NRbQ4h4TVzn59ysWC7NJajRB1f85JV54EZxFYxJr/PHFNmd6l2Dk+xfDGJcnu+SxA
+	 uBr5caIU4Dr3TlpVF+VOOMwzcQN6kFvubqaLphrJuk3GiQdogZkv2YJVAtkTh/0Qi/
+	 +dbjE5jFluUd9KVaLvbQ8oExukHggcPHxpOsuJfiDokauwAzCYhIm5RNlxKs7NKXg0
+	 2+G1PBs6Ls02lS8diQqaakEhTPKzBJ7kMyX/WJaOnCazv8tZZx5MxUqwZdcFwV98px
+	 3NiMnHq7mkcuBXbq6UFpG7TDhRT/jLFbYcdDxaoS8VY8oO+x3iiHRfWW8PNY1mU2xV
+	 bJae8dCeP29vQ==
+Message-ID: <sashiko-outbox-289235@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] arm64: dts: qcom: msm8996-oneplus3t: Add
- qcom,msm-id
+Subject: Re: [PATCH 2/3] arm64: dts: qcom: msm8996-oneplus-common: Set USB
+ to peripheral mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vladlen Grachev" <webholt@gmail.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261226-op3t-boot-usb-v1-1-e1592444dcf2@gmail.com>
+In-Reply-To: <20261226-op3t-boot-usb-v1-2-e1592444dcf2@gmail.com>
 References: <20261226-op3t-boot-usb-v1-0-e1592444dcf2@gmail.com>
- <20261226-op3t-boot-usb-v1-1-e1592444dcf2@gmail.com>
+ <20261226-op3t-boot-usb-v1-2-e1592444dcf2@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,34 +61,33 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 20:38:10 +0000
+Date: Sat, 26 Dec 2026 20:38:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] arm64: dts: qcom: missing Fixes trailer for commit 5a134c940cd3
+- [Low] arm64: dts: qcom: missing Fixes trailer for usb3_dwc3 dr_mode
+  fix
 --
 
-commit 396452f24f9afe8f39042738275c322e96292ebf
+commit 0798a4dae2672dc3f094796cc7a62d89cc206253
 Author: Vladlen Grachev <webholt@gmail.com>
 
-> arm64: dts: qcom: msm8996-oneplus3t: Add qcom,msm-id
+> arm64: dts: qcom: msm8996-oneplus-common: Set USB to peripheral mode
 >
-> The stock bootloader (LK) of the OnePlus 3T picks the appended device tree
-> by qcom,msm-id and qcom,board-id. Without qcom,msm-id it refuses to boot
-> with "dtb not found".
->
-> The 3T has the MSM8996 Pro (MSM8996SG, id 305) v1.0; the vendor device
-> tree uses the same value.
+> There is no upstream driver for the FUSB301 Type-C controller, so nothing
+> reports the USB role to the DWC3. Left in OTG mode it comes up as a host
+> and the phone never shows up as a USB device. Set it to peripheral mode,
+> as other Qualcomm phones without a role switch do.
 >
 > Signed-off-by: Vladlen Grachev <webholt@gmail.com>
 
 [Severity: Low]
-This fixes a boot failure from when msm8996-oneplus3t.dts was added without
-qcom,msm-id.  Should this include:
+This fixes USB peripheral mode on OnePlus 3/3T, where &usb3_dwc3 was
+originally added without dr_mode.  Should this include:
 
-Fixes: 5a134c940cd3 ("arm64: dts: qcom: msm8996: add support for oneplus3(t=
-)")
+  Fixes: 5a134c940cd3 ("arm64: dts: qcom: msm8996: add support for oneplus3=
+(t)")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-op3t-boot-=
-usb-v1-0-e1592444dcf2@gmail.com?part=3D1
+usb-v1-0-e1592444dcf2@gmail.com?part=3D2
