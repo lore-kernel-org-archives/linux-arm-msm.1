@@ -1,96 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798269919;
-	b=GkbPAO6GyaNo/w4FPnYzK8SBnSprz0phsIdBt6+mXT1eQdpPX2N/dF7wFdbS/5veFSmR
-	 2wap6M5ptd1T2xqfwnr5MN4toulxujat01bDCzAN0CN75630xMwa8181lF2bvfl/ptFix
-	 u1dEf3w+wrYmE6vZ1no4S3LAEGCMrlF/Ayn0IKNrWzkxameKTPY7rzkGsIvvAMrnJJ6Tn
-	 x9JNUftmKnTxpFS3yKrrtFFCDq9N9KbzAmNVsBsqq2D1r3kzEG3lVDwhu40dk3M7PHgdN
-	 YVBJ/tilZx+03p6/PfoVPqqNsnXJEyV7174ol4bwHkkJc1OzuoO2LQXmcSApO9EEAAA==
+	t=1798273151;
+	b=Y+nuS/eJo1VayzpTSm2ZQqf+VwMVXyek/sOj0qZm/Zi959EKeYlTyE5BDAA1x7JlCQaj
+	 lKH9FPoD9XGSXP7Fs2XT3gkKK6s5ep5YJOEdF12HWWCVa3Df28SZlRapy9il2TfhfHQOX
+	 m3ioEXS79ce8V9ShzdqrA7JIsFbn0lQqQKKvxS1LQ2ekd+RD8uckTqY9P87sBRUKbr8pm
+	 YNNXMn9hZgPvk3yhOJadYcV+Q85q/KoMKlZhoOZlALwTs5Og58MskZ01InqDqHnbGx1O7
+	 bxj5H92yvCePAHQyJ8nZLSnJ1+XjPog4JWJ3tAfvEUY7TRY7vhIDnjOoxtW/3pn3aEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798269919;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=m+vhhZQYXxAbMe/dH44nX9LOCVgi4EIkHRSQh0utDFM=;
-	b=z1Ky15+I/sZEBMKkDSXBehTIYLd1ycIbopxzcUxf0SzDHotY8z7CkowPoGKErlQmWYu+
-	 G90S2jVGHk+/aMiWSrY5kAVD16ot2oTJlZMdVj49SPVZGIiwu60+gws6a2cqruDzekgAN
-	 9KFnAL0p90I1ji5rD8L8eDLE/7ls9+P5pdm2QINWya+idNJKd2gjhwV9jfbZ5+HChzmil
-	 KYGBtOSoyl0FaQvxLJRaCVGO5EvOkVs4WjZUT46sDyoMLb/+DXDWuFZyPQ6kOo2EoYtgV
-	 1HvLsnpOfn/uFWMxzERx7UNZ1Yf4EWorhzMTgGWtrlVCrQN+ZLI5tygDZLDf/suiDRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798273151;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=l8Zs3tCtFwE3nJhiQhELXzc83EPx8Y7HjMQCv7eQBvE=;
+	b=GMulrvGlwczi+RyFMIh1ls1gSeEObwWxfKzNOh/orlMCrvNnsaXZ3XNjvDkchtdR/zwb
+	 yniGndc0FlZczkSk5szoUMufgihGA5PvXwnyxrF9Zm2xUmwJVsYuazmSicIgrkpotLjZ3
+	 j+wdKPOVKE4s286466/NOKh6ot+0x7xFFLpHtK5DB1oDaJOxgRz0tKNCDqBdITllKGZqm
+	 W1965XZa+fO1ug+Z6nYYUrYS9FzpezqWxcwM/WQch0YX18+ktc9Rhs7BnqP2aZD64HxLn
+	 +Wbxc3PKAxyzre5Y1jqMrTcWQeoC7Gd7tjrGaOMZYegl4TvCs9iASaW9mlb35ie65Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CBVqYpdH;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NIu1qnPA;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20707606A31A;
-	Sat, 26 Dec 2026 07:25:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20707606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B41606A326
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 08:19:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B41606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CBVqYpdH
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NIu1qnPA
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so4972656a12.2
+        for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 00:19:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798269918; x=1829805918;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=m+vhhZQYXxAbMe/dH44nX9LOCVgi4EIkHRSQh0utDFM=;
-  b=CBVqYpdHs1o60RbYwrMwzxdWqJtUtcTP1rPyIH4R63eFZZKQioSKMJE0
-   Q9YjsK23KZP4iAn4oKzYoEpcbClc+JTYcITquWl8UaEQ/ZJucsHVqlcw0
-   wbPVKEdn8soqTFm9MkiVQDaNMjTqFhV/zDGkuOiRNBE9ypETA/+lHg1Kn
-   SdwAql20O4ivenQG/+nrbU7yPeCYwOAnBmmZ88EnAUGwA8AsaRzkDs01e
-   WCQb3ZGpUtv8Z6dPB+LezLRIO9uTLc0unquaJQq6rxDyvpRezYc2eblkx
-   GkUEyMx07e678y1uZGhurEOiUm3pe0QoGxfKDP84VFgebOBtCDehKWUxn
-   A==;
-X-CSE-ConnectionGUID: 1bXrTNBKQFiHePRfQxpOBw==
-X-CSE-MsgGUID: 8nuop8EUSvK7CyE+Qp1qdA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7307130"
-X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
-   d="scan'208";a="7307130"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 23:25:17 -0800
-X-CSE-ConnectionGUID: JZ9I2x1PSJaNl0wmOANfyg==
-X-CSE-MsgGUID: KWZXxLPJT8mVPntlowd/NA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
-   d="scan'208";a="21576268"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 25 Dec 2026 23:25:14 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhM9P-000000002rP-1MCV;
-	Sat, 26 Dec 2026 07:25:11 +0000
-Date: Sat, 26 Dec 2026 08:24:27 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Michael Turquette <mturquette@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-	Imran Shaik <imran.shaik@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-	Maulik Shah <maulik.shah@oss.qualcomm.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Subject: Re: [PATCH v2 03/11] soc: qcom: Introduce CESTA resource manager
- driver
-Message-ID: <20261226081534.RtsURcdS-lkp@intel.com>
-References: <20261225-cesta-sm870-dispcc-v2-3-236c24399aea@oss.qualcomm.com>
+        d=linaro.org; s=google; t=1798273150; x=1798877950; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=l8Zs3tCtFwE3nJhiQhELXzc83EPx8Y7HjMQCv7eQBvE=;
+        b=NIu1qnPA357Bnwm8NOTkHWa67mrzetJmlhZKxIvNzb0VKZjFlRNyp9hhhaOPLbWFc0
+         Ok3NTricZHOspNxDAzyz97dy2jMi9uMAVdXLf1rXsSe3LE3nqtxTVjxaevfBdH3Hn25e
+         wLE+qHIJGj+TKpPIX/oXlE0ZgpaJOIbUdxSz4cgM/U2YWvRXTpF+B9bfFJS6Zl1vMeOo
+         zpMGrvMafDI7CK1Yh6jqFDyqhcvOnfaiLzDte+yxwGsUC1XjG6+oUCiJsn0XLJulHFx8
+         lOPuTNm5SN4A0FS1ZH/Hgx75vplxHDSUozTgd6VGkXTH8skOTSNl/g85Dj4Z7UUvIK8x
+         tYKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798273150; x=1798877950;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=l8Zs3tCtFwE3nJhiQhELXzc83EPx8Y7HjMQCv7eQBvE=;
+        b=XB197U8N27DpL2pJH0u05v/py+ADxwHwb/vOsGpNWrrumORH4MqCXRbPBCVQ4YNyP2
+         SozHQdRonocha72jHAt0I8/IjeSwt/gKf7P6mlxQJNbXumkzq2EXaCKm/DEXCuEfu1nO
+         tCFUNMuYz/z7WKLy4mhWlOwI9wwzS7GVhbhxb+n8cJmp6w2LhR8guSrRaFAGSX/v9Rp3
+         SHZVnKVTRrHEGqFMiTYcg9nJORTzstkrbs0ZWAExuWWbpIBhhuhAA/gGskEO71JgMQ9K
+         agB2a8u52rsdu86xctXkqMrtFrdZeGbWUmkWaYlZpspDxjxtaxup4/mAh2EouffuDmLF
+         /h8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHdKhwEWpsy41r3Ijwo42bCpaHU9GsQG+4cbrn7UfQpORo0vCNLTx+DZ/uFx9vdsKhvxYeNAmRqprb0zdQ8@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbyGprON/c3CA/ffPcEQCGq1sAd/4Ii/XFk0DhlCtHQxNvIEfN
+	RpHKAiaYkxuJGtu6mdRmQsdcllqVmX244TFxGVTXqo5SUi6YfySjam/bWKu25/oQ8lQ=
+X-Gm-Gg: AZFdTZdUmem5Ui/FNCZkbmwvGgrKg7spuRj0xhdJPkSsILtjx9Tp1zBEnrEwsxfQOM4
+	nil17D6elRDJojJhKVT8t3/QZpaYjiCyeW+b5HEmXDlGk811XSE/CEb4PIDSbeq69aNDbx8e7we
+	J3q3KIDPEc0LEzxLPFlSI12X+qHyLMlKtzf2v84+Lcr7NYnuHxJqogUABHus+zMLiweagkrMwDT
+	nAPvksJ5ghC3Q7eeTua3sGDX91LZPeAAO/CqdX8YcIiqf1eql0QQJxtN3mlvtoJywLsombfOlyk
+	eE44O7rMqfi/hp7GLDwwgjvRHxxSaCvIfW/f2X2CFW6Bva6fshvzgYZVnh0b2hh/jAEyZFjukm3
+	H3nQcij6GvY4fK5GkpshzEHkKGtVCI8wBR9zLREe/Q7UWbPE7xT6zXFt57vpmocFZ2ZyvxUWFFz
+	ipMRKYB8j8iSFK/u2Ul7F2ozLtYni+8FeJXmk+MynAHBYOyYpcLbnQd/V20drV3adphiCE2bm5d
+	FLzyZtCaPAQPLnMrA4SJsc+BVfEk1cKX4/TlAX8q1iyJZTzX2RxOzFxhV2JooLI0rdNHkxwcmkO
+	9hFjCkg0KAbE0Cj2VaJgvBzaCe3tX0dseFfjAfLol49+Bt5qQSC23AjnhzT96ltcp3HlAFpbPZA
+	QRwqvY9LHAqbAxKLqNApL90CNPdm6eCrADGO62Ckt
+X-Received: by 2002:a05:6402:1d49:b0:6d2:5ae6:fad2 with SMTP id 4fb4d7f45d1cf-6d300745bd1mr6848786a12.35.1798273149240;
+        Sat, 26 Dec 2026 00:19:09 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 00:19:08 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: [PATCH 00/15] scsi: ufs: add Tensor G5 (Laguna) UFS support
+Date: Sat, 26 Dec 2026 08:18:58 +0000
+Message-Id: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -100,40 +92,136 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225-cesta-sm870-dispcc-v2-3-236c24399aea@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAHN4L2sC/02OSwqDMBBArxJm3UB+GutViot8Jm2gapuolIp3b
+ zCbbgbewLx5O2RMETP0ZIeEW8xxngrwCwH3MNMdafSFQTDR8jKofZovJrqGTJ0I0knJuJcCysE
+ rYYifU3YbKid8r8W51CVYk5G6eRzj0hOthHWNDdxx4ZUzXetRetWE4lRad1xK4X2j4L+lJ7VES
+ GpVrZgT0vMvvaqgGGrPWdD9xmE4jh/uU54s4QAAAA==
+X-Change-ID: 20261202-blazer-ufs-c2f3c3301d32
+To: Alim Akhtar <alim.akhtar@samsung.com>, 
+ Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+ Stanley Jhu <stanleyjhu@google.com>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Pedro Sousa <pedrom.sousa@synopsys.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
+ Ajay Neeli <ajay.neeli@amd.com>, Heiko Stuebner <heiko@sntech.de>, 
+ Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Chunyan Zhang <zhang.lyra@gmail.com>, Jan Kotas <jank@cadence.com>, 
+ Li Wei <liwei213@huawei.com>, Peter Wang <peter.wang@mediatek.com>, 
+ Chaotian Jing <chaotian.jing@mediatek.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+ Shawn Lin <shawn.lin@rock-chips.com>, Zhe Wang <zhe.wang1@unisoc.com>, 
+ Avri Altman <avri.altman@sandisk.com>, linux-rockchip@lists.infradead.org, 
+ Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-Hi Jagadeesh,
+Add DT bindings, UFS core quirks and MCQ helpers, and a DesignWare UFS
+glue driver for the UFS 4.0 host controller on Google Tensor G5 (Laguna
+/ Pixel 10 family).
 
-kernel test robot noticed the following build warnings:
+Overview:
+- Patches 1-2: extend ufs-common.yaml for per-queue interrupts and add
+  the google,lga-ufs binding.
+- Patch 3: fix UFSHCD_QUIRK_MCQ_BROKEN_INTR to also mask IAGES on the
+  main interrupt line.
+- Patches 4-9: export MCQ IAG helpers, widen hba->quirks to 64 bits, add
+  quirks for IID=1, AH8/DME serialization, and AH8/SQ-abort, and add an
+  mcq_set_irq_state() variant op for host-managed MCQ IRQ teardown.
+- Patch 10: export and parameterize ufshcd_dwc_connection_setup().
+- Patches 11-15: add the ufs-dwc-google glue driver, Auto-Hibern8,
+  runtime PM, 16 per-queue wired MCQ IAG interrupts, and AH8 controller
+  power gating (with M-PHY power gating left disabled).
 
-[auto build test WARNING on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
+The companion arm64 DTS patches (lga.dtsi and lga-pixel-common.dtsi) are
+split into a separate series because they depend on unsubmitted Tensor
+G5 platform patches (power domains, clocks, interrupt aggregators,
+pinctrl, and PMIC).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Jagadeesh-Kona/dt-bindings-soc-qcom-Add-CESTA-Resource-Manager/20261225-215737
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261225-cesta-sm870-dispcc-v2-3-236c24399aea%40oss.qualcomm.com
-patch subject: [PATCH v2 03/11] soc: qcom: Introduce CESTA resource manager driver
-config: arm64-randconfig-2005-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226081534.RtsURcdS-lkp@intel.com/config)
-compiler: aarch64-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226081534.RtsURcdS-lkp@intel.com/reproduce)
+Prerequisites:
+- "scsi: ufs: core: fix four concurrency, clock, and MCQ abort bugs"
+  https://patch.msgid.link/20261226-b4-ufs-core-fixes-v1-0-489c59519a1e@linaro.org
+  (change-id: 20261223-b4-ufs-core-fixes-94f40e7d10f7:v1). This series
+  is stacked on it to avoid merge conflicts in
+  ufshcd_dispatch_uic_cmd() and ufshcd_mcq_sqe_search() and because
+  Patch 6 (UFSHCD_QUIRK_SET_IID_TO_ONE) builds on and functionally
+  needs Patch 4 (lrbp->iid in REG_SQCTI) on the abort path.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261226081534.RtsURcdS-lkp@intel.com/
+Testing:
+- Boot-tested on Pixel 10 (Frankel) and Pixel 10 Pro (Blazer) with the
+  companion DTS patches.
+- Verified with checkpatch.pl --strict, W=1 builds, C=2 sparse, and
+  dt_binding_check.
 
-All warnings (new ones prefixed by >>):
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+André Draszik (15):
+      scsi: ufs: dt-bindings: allow multiple interrupts
+      scsi: ufs: dt-bindings: add google,lga-ufs
+      scsi: ufs: core: mask MCQ IAG interrupt with quirk
+      scsi: ufs: core: export MCQ IAG register helpers
+      scsi: ufs: core: allow more host quirks
+      scsi: ufs: core: add UFSHCD_QUIRK_SET_IID_TO_ONE
+      scsi: ufs: core: add UFSHCD_QUIRK_AH8_BREAKS_DME
+      scsi: ufs: core: add UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT
+      scsi: ufs: core: add mcq_set_irq_state variant op
+      scsi: ufs: dwc: export CPort connection setup
+      scsi: ufs: dwc-google: add Tensor G5 glue driver
+      scsi: ufs: dwc-google: enable Auto-Hibern8
+      scsi: ufs: dwc-google: enable runtime PM
+      scsi: ufs: dwc-google: enable per-queue MCQ IRQs
+      scsi: ufs: dwc-google: enable AH8 controller power gating
 
->> Warning: drivers/soc/qcom/crm.c:235 Enum value 'ACTIVE_VOTE' not described in enum 'crm_client'
->> Warning: drivers/soc/qcom/crm.c:235 Enum value 'SLEEP_VOTE' not described in enum 'crm_client'
->> Warning: drivers/soc/qcom/crm.c:235 Enum value 'WAKE_VOTE' not described in enum 'crm_client'
->> Warning: drivers/soc/qcom/crm.c:235 Excess enum value '@PWR_ST0' description in 'crm_client'
->> Warning: drivers/soc/qcom/crm.c:235 Excess enum value '@PWR_ST1' description in 'crm_client'
->> Warning: drivers/soc/qcom/crm.c:235 Excess enum value '@PWR_ST2' description in 'crm_client'
->> Warning: drivers/soc/qcom/crm.c:235 Excess enum value '@PWR_ST3' description in 'crm_client'
->> Warning: drivers/soc/qcom/crm.c:235 Excess enum value '@PWR_ST4' description in 'crm_client'
+ .../devicetree/bindings/ufs/amd,versal2-ufs.yaml   |   3 +
+ .../devicetree/bindings/ufs/cdns,ufshc.yaml        |   3 +
+ .../devicetree/bindings/ufs/google,lga-ufs.yaml    | 181 ++++
+ .../devicetree/bindings/ufs/hisilicon,ufs.yaml     |   3 +
+ .../devicetree/bindings/ufs/mediatek,ufs.yaml      |   3 +
+ .../devicetree/bindings/ufs/qcom,ufs-common.yaml   |   3 +
+ .../devicetree/bindings/ufs/renesas,ufs.yaml       |   3 +
+ .../bindings/ufs/rockchip,rk3576-ufshc.yaml        |   3 +
+ .../bindings/ufs/samsung,exynos-ufs.yaml           |   3 +
+ .../devicetree/bindings/ufs/snps,tc-dwc-g210.yaml  |   3 +
+ .../devicetree/bindings/ufs/sprd,ums9620-ufs.yaml  |   3 +
+ .../devicetree/bindings/ufs/ufs-common.yaml        |   6 +-
+ MAINTAINERS                                        |   2 +
+ drivers/ufs/core/ufs-mcq.c                         |  83 +-
+ drivers/ufs/core/ufshcd-priv.h                     |  14 +-
+ drivers/ufs/core/ufshcd.c                          |  94 ++-
+ drivers/ufs/host/Kconfig                           |  12 +
+ drivers/ufs/host/Makefile                          |   1 +
+ drivers/ufs/host/ufs-dwc-google.c                  | 916 +++++++++++++++++++++
+ drivers/ufs/host/ufs-exynos.h                      |   2 +-
+ drivers/ufs/host/ufs-qcom.h                        |   2 +-
+ drivers/ufs/host/ufshcd-dwc.c                      |  54 +-
+ drivers/ufs/host/ufshcd-dwc.h                      |   1 +
+ drivers/ufs/host/ufshci-dwc.h                      |   5 +
+ include/ufs/ufshcd.h                               | 112 ++-
+ include/ufs/ufshci.h                               |   6 +
+ 26 files changed, 1434 insertions(+), 87 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261202-blazer-ufs-c2f3c3301d32
+prerequisite-change-id: 20261223-b4-ufs-core-fixes-94f40e7d10f7:v1
+prerequisite-patch-id: ef6fe4753d1b2fa3504d1ff5e25497b131c89987
+prerequisite-patch-id: cad50be1b524e5b6f5c3c198529da03e76d0522d
+prerequisite-patch-id: 40da0557ad83802621a48b9ecf683f6129df452a
+prerequisite-patch-id: 4e0db8b7d6acbc9c9d50cb3682d2b226f3c23657
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Best regards,
+--  
+André Draszik <andre.draszik@linaro.org>
+
