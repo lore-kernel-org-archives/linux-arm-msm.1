@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286260;
-	b=vPsTXeex/EK1y/3YX+KQqyHwDGDtzzGL7dthJ9r+RkTNIqFBJGgfWsPLKD4YLeYbHkE2
-	 /4qYfkdO9Fe2DJ3p5za/V2lHV0XakSjYNP82w1XRdkha4jdBKOr3ThF5zEA2/XchHL5ss
-	 /o0FDuqJKWO0uPxLmr9MnYOT5vptyEGCm3mEe4FJ/wsJuxbjid8/xWbkEbDwxn2gnfAf0
-	 zfB7CNyuII5uRp9kxAhdw0kF01B5hEOmQWv6L7xSa+il2vUlbZLXGS5VNMBtUju7L/qcn
-	 xWaX9uGZUK2DEf3ZtbyfjnJNWi9RP3clQci1vr+EPIKv9h+5AKPZ8vd9Ls6mZe3uosg==
+	t=1798286287;
+	b=zf3a4bjpW5VrG6z0uXakGBLnTr6bge+n0mgsiQAsJbxhPU/6YLf2VLedDOCPvmL+06X0
+	 fsyFg/LVOILTSX3GUu7nDhNWa0h5dIEZWVo1iKy4SdN17GQTbtpTXWZ2BpGOwAQ9XhtF1
+	 RDQO+cHR2goiHvTc53wPYi/XUy5NZ55ieTuwM4p1jY6arZPbbsMZ+zZeJptsggNL/b9Sh
+	 2Enmg+bGlhlbx7SZVH4Pw1X3+8AY994WHsxsBxTWxgKFPkPhvURQ7CmxYvApYu+7yhTuq
+	 snee5EPDk5SZb6tld/gD2pb502925OvJihqlo5tIJuTEiqY0+bR7lTdOEI/7iyuUzSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798286287;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=lV8uzOFCPZveIl/Ive9POEhofi6e/ZWXjkKV0JJdHeU=;
-	b=cbEPjdrCTujxYF5tk1tk2R0PvCRRMy26h1vT/hR9sXD7GbjfmVEZi9BlOnsg9WpZNXs7
-	 i3AFThrp4suOdD4OCqa3JlYmB9naHllMTQ6vSFJut3wyDHtge8naX3P/03r31T/bIoVH+
-	 1SeYujRYNlfIJ1DV2HnEP4VJux6YUAcPSD5DcW0ZDVR2sRtLXETNe7WDZ5HXIk1BfLNfs
-	 aS8iZYSMH11kWbJXuHIDbahFk7mh9/kZqDa4vvX/coafGd3YseprxRdBE1jFdB2ABJFjI
-	 GkOMljl393znDdrKtiP3Asp0gej6exFMwGMkPHPJp4h6J5yLyMVXbmo3Ca04sAXfofw==
+	bh=nNcJfTOWx4OrFHETGxBiNgv3+tZuG2x8wkXcKQZVY+o=;
+	b=bFAKNud3cl9kEGDDtlZjoU05L5wJbbOWVDC9A8Mb29ELwdBURa6gkVnaL6bN/qgxCnDa
+	 q2NdPWGfoBYcoL4oMbN1I6OnpHUyygvno8Em28i8zo/jQ9Z/+hlo1TF3pjdk9cWJm6r/I
+	 /dAKtVuq3QILOIckIO3lfX+oTfKpL4bJ3L+Ja3i4lHOWbxxQmWVQbIc7CdFW2VmYZSKq6
+	 Eiy5VdDO+v9LRnMmzlWx3VJDVUGov1BQSlCjhZQ3b1LGARpbIbtQ8ZnCAh5Qmbfwkv3fn
+	 a2ezAtbz/YP/JYb40oWQJm1FrOKHWSSbBtG55M9RbtXdZgWhl3QMiWVAceF5CD3+GLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QwK3d2zc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4pk7bkU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45023606A31A
-	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 11:57:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6953A606A322
+	for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 11:58:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QwK3d2zc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C78B11F000D9;
-	Sat, 26 Dec 2026 11:57:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4pk7bkU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D0AD1F000DD;
+	Sat, 26 Dec 2026 11:58:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798286259;
-	bh=lV8uzOFCPZveIl/Ive9POEhofi6e/ZWXjkKV0JJdHeU=;
+	s=k20260515; t=1798286287;
+	bh=nNcJfTOWx4OrFHETGxBiNgv3+tZuG2x8wkXcKQZVY+o=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QwK3d2zco46eM6ov97P11dSJLOAv5d5ZlhhM2hvTz9T1zAIm82lp2AV8KqB95z6NR
-	 WiGFIq29/P+H9U9wxaccEb5+G4rx+Rj8TB3qqtXg20yNK0M1C5soS2M50J+R546aDU
-	 GmHMNJwwiLQbf4u3PXkya9aqnl8xv3nUBqNMvivhwpBb2WOTB2+F1G0EUNFz0rYZvH
-	 BMd/oPBMf97CeIbyzX2FSX85569yTLFvD14Dvkgm7s1sRWdjZnMdjqXIuBR2xCDBZV
-	 V6JiuPV7vWT4te+ciwU1UEcl0vXwHGW5ySu2XtSSUv/TnKCnYNhIb8w1Ab+hMjKuB0
-	 hLrtpItWYPWtg==
-Message-ID: <sashiko-outbox-288878@kernel.org>
+	b=S4pk7bkU/+xdrOK3v0ypC/fKNVPyi4vXhqQeVFKljDZyexcpDgiELb8mghZvcJJMK
+	 c2MFgo6gcdszK4+jKs/yMVeqn/M8l88LqKxdyTBuxoKQTYEYRG0f0isMaqQZM5ZDND
+	 ic7rNjqZFTgem5r7T44TuOmcpQ+g3eoFneOhTXb6YCRg2L9Xx5IKQkbNTndfRJ9D2f
+	 WNV5Jsnffqudqibn8oqmlwsapflUF/g3voykwOfhZx1mhGYErNrNWGqcVcvTRmUF7/
+	 WC2iuVRQ2izOu1OPURDT//xg/hdioJL2FLWGPiUdwbGnA5f1yoDv/Tp4WPcH7lBv/+
+	 mhTqd69iftjrA==
+Message-ID: <sashiko-outbox-288881@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] bus: mhi: host: Fix doorbell offset bounds checks
- in mhi_init_mmio()
+Subject: Re: [PATCH 3/3] bus: mhi: pci_generic: Validate CHDBOFF before
+ writing EDL doorbell
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jiang Tianyou" <jiangtianyou189@gmail.com>
 Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261226-bus-mhi-host-bounds-v1-2-d08d61eb9237@gmail.com>
+In-Reply-To: <20261226-bus-mhi-host-bounds-v1-3-d08d61eb9237@gmail.com>
 References: <20261226-bus-mhi-host-bounds-v1-0-d08d61eb9237@gmail.com>
- <20261226-bus-mhi-host-bounds-v1-2-d08d61eb9237@gmail.com>
+ <20261226-bus-mhi-host-bounds-v1-3-d08d61eb9237@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,61 +61,43 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 11:57:39 +0000
+Date: Sat, 26 Dec 2026 11:58:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] bus: mhi: missing Fixes trailers for mhi_init_mmio()
-  bounds-check fixes
+- [Low] bus: mhi: pci_generic: missing Fixes trailer for commit
+  48f98496b1de
 --
 
-commit b8f236641033622472681c66e4b954394676ccf9
+commit 8350f69dbaf67896bd0eddcbcf9acb74c1d131e5
 Author: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-> bus: mhi: host: Fix doorbell offset bounds checks in mhi_init_mmio()
+> bus: mhi: pci_generic: Validate CHDBOFF before writing EDL doorbell
 >
-> The CHDBOFF and ERDBOFF range checks in mhi_init_mmio() have several
-> issues:
+> mhi_pci_generic_edl_trigger() is reachable from userspace via the
+> trigger_edl sysfs attribute on devices setting .edl_trigger =3D true. It
+> reads CHDBOFF via mhi_get_channel_doorbell_offset() (which performs no
+> bounds checking; mhi_pci_read_reg() unconditionally returns 0) and then
+> writes two 32-bit values at base + val + (8 * MHI_EDL_DB) (+4 and +0).
 >
-> 1. Both subtract the required table size from mhi_cntrl->reg_len without
->    checking that reg_len is large enough, causing unsigned underflow
->    (and bogus limit values in dev_err()) when reg_len is smaller than
->    the doorbell region.
-> 2. CHDBOFF reserves only 8 * MHI_DEV_WAKE_DB bytes, missing the 8 bytes
->    written to mhi_cntrl->wake_db itself (at index MHI_DEV_WAKE_DB =3D 127)
->    by mhi_write_db(), which accesses offsets +0 and +4. A value such as
->    reg_len - 8 * 127 - 4 passes the check and writes past reg_len. It
->    also does not cover channel doorbells beyond index 127 if max_chan
->    exceeds MHI_DEV_WAKE_DB + 1.
-> 3. Both checks use >=3D instead of >, rejecting a valid exact-fit offset
->    where val =3D=3D reg_len - db_size.
-> 4. 8 * mhi_cntrl->total_ev_rings performs 32-bit unsigned multiplication
->    before widening to size_t.
-> 5. Both doorbell setup loops increment the 32-bit u32 val directly by 8.
->    When reg_len exceeds 4 GiB and val is close to U32_MAX, val +=3D 8 wra=
-ps
->    around instead of advancing past base + val.
+> If the device is inaccessible (e.g. link-down, D3cold, Unsupported
+> Request returning 0xffffffff) or reports a bogus CHDBOFF, edl_db points
+> outside the mapped MMIO region and the writes fault or corrupt adjacent
+> mappings.
 >
-> Compute db_size in u64 using 8ULL, cover max(max_chan,
-> MHI_DEV_WAKE_DB + 1) slots for CHDBOFF, verify db_size <=3D reg_len
-> before subtracting, allow the exact-fit boundary with >, and walk the
-> channel and event ring doorbell registers with a void __iomem *db_addr
-> cursor instead of mutating u32 val.
->
-> All four in-tree MHI host drivers (pci_generic, ath11k, ath12k/wifi7,
-> and qaic) use max_channels <=3D 128, so the stricter CHDBOFF size does
-> not affect existing hardware configurations.
+> Validate that 8 * (MHI_EDL_DB + 1) bytes starting at val fit within
+> mhi_cntrl->reg_len using an overflow/underflow-safe check, returning
+> -ERANGE via the existing err_get_chdb cleanup path otherwise.
 >
 > Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 
 [Severity: Low]
-This fixes the CHDBOFF/ERDBOFF range checks and the u32 val +=3D 8 doorbell
-loop wraparound in mhi_init_mmio().  Should this include:
+This fixes an unvalidated CHDBOFF doorbell write in
+mhi_pci_generic_edl_trigger().  Should this include:
 
-  Fixes: 6a0c637bfee6 ("bus: mhi: host: Range check CHDBOFF and ERDBOFF")
-  Fixes: 6cd330ae76ff ("bus: mhi: core: Add support for ringing channel/eve=
-nt ring doorbells")
+  Fixes: 48f98496b1de ("bus: mhi: host: pci_generic: Add generic edl_trigge=
+r to allow devices to enter EDL mode")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226-bus-mhi-ho=
-st-bounds-v1-0-d08d61eb9237@gmail.com?part=3D2
+st-bounds-v1-0-d08d61eb9237@gmail.com?part=3D3
