@@ -1,148 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798351219;
-	b=edza+w6jnHzjjWZiqypXp5fivnrlEeoOhDqAv2ejMYQyg22PzL9c/Y0781b6KtVw80TV
-	 QYiWsulBtB2YE9rVX/p1ErWzGVmesMtCQZsu91aj0Cg0uc6QNLgoWYKstBnrIokFD+5X6
-	 QcgZGYEgWaqrBU9njBnVG2PseljxhB2D1YC6WvTRiJvnxtuaGXtuZFbZYXemDSFLFPF/X
-	 Lz96Hm7mNMqAA2R6jjn1dsOxVEkr49aej0CEZCInKv+OS40RHi+bFzabEum3deF3nz8KC
-	 hr6Zoi713crUR2PyqsMlZM9OrP8B+611dKN4ecEGwenJgzMQAv/JCv0nGa6OHc9XmAw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351219;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
-	b=5XIeW0uGsIYxFLmKeZfZHNx/pV2z4SqB8WBiDM/ovWd/9E4SmWQN2OcR/EbS5Xc3tudN
-	 LT7flpqHEl+bu6rGhkekhpsQyi1roQEwm4TUsA+4uc8rH+cZDjS7B9fjNHgooMMcRdryh
-	 3ZXfknQDxENblRWwvlqDBljpMxp61SQONfuwLWcHYmU36C9Mn+WxGGWI6Tronu3r+dh+0
-	 3x1O3ovUFMjL9WBQXgxYZeiSgazpl14q4hZHhHu+12LdRhkP8r4YzMNIqfV1oYJk8EM8U
-	 7niZOOu33RArXO6OxOTKsTn+TF53RGnE+BdqON0OROp027RaJI0gg2F1bUmF+2Qeohw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798351329;
+	b=QJTSPHYa0/ubGeByiHpWXOXKmaTuJVQWFP/M9XrzfkTJKMkjzxkffSioCKCY5zVXPi+i
+	 9xNek/pJLSwXv0/Wz6Bpmt3dJ0hOVjIaD7HZJ8R1d7pe4K0eDToapbmYSRla2Z/Kloxeg
+	 TuO3XQVFfLJd2e4dEehP49UYyBP34GiKI8rr5uu2DcIvn98qVcLWJb8evPnMerkXWLt8h
+	 Pai+zIrhmVjWgRFAoKPA/mxMskLXxX0gNbbty+BBA3eCEr4C4etxuT/LAZmYS9TEi515B
+	 wmGFgKsO8Ae5kd6f7In1iEXPDjdcLjAnngnu9ukDwvYSuDZ2UdL5dVMIzC4fioTNTKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798351329;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RMwZZldCViuQJ51XjZXV+yo2wFG4mdGJgxwxIh0pVgo=;
+	b=2d6nOrXCwzPvA4Sr7Gf6S3yrbbP76yiKlhf4RocidrraIr3y8erZrMHVMBEZ5sbVLHOa
+	 vYUTwiVl9XbG28kBogAyhve0SEcvddl4B2abuSrMCj3+qFa1eP5P1q50fck7u9vWRsqHt
+	 p7gX+xEcSTa3EpLGZwm40OwXD/TCP4paSRE+OxXoAvXu+DqDgVREHbmVhHD0PMW83bQvp
+	 KsvINrCw5PfiQe0JQCi4LUVfT/RLLuaiKfeNJaLRp8p3Aj+P2reP9bCUvY4/+HAUqYIIE
+	 tKlpk6k7+F6VXaccfUMlWf080JgmCoGs0AlSmNO27E7eM2qJkpOctFe1oPxnWSD3L1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpSsHt3C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EB6606A31A;
+	Sun, 27 Dec 2026 06:02:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpSsHt3C
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798351328;
+	b=emHjB7zhUcfvYoXKD6VeqFaFy1VgXxNo1zwLZvenS00JIilCgiiXxe4MN0gJUlOOI5Wi
+	 pp6SUt8FN2i6IhJNVSkECSURUYKWCmuSVRZjT6quuJYS7S7GiuoWIE8WHVDFflPw0ykBD
+	 jSXkCx3jACjIXWQP4kXXOv4MLHBrT8EDL76NHtHW+ht/7sud5K+h2xVssKFMbmK0gPKsu
+	 pPOiRjBDAizbPwp+JZfioSWMFgzGvjQho5TJuSwyllABpWMDqAOfHdYWU4AoNxMkDKu8b
+	 l8jK+ZUxfwuXH8BY7MZvhcXRVY0uHgK4eyUj4+erO0zY2JMCFBWJzs2Q13/M0wkURkw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798351328;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RMwZZldCViuQJ51XjZXV+yo2wFG4mdGJgxwxIh0pVgo=;
+	b=bv4lh7DozSSZvHXl10B+7w7Y0+e61dJxebwY80pfMxooss+HHc+2Ie/0guWGcTqbpCaZ
+	 pGLj76iQfb7hmXSkMA7mza/juJxHO1UP9nb85lyQ0pxhcLR6SDTWV+KpV6bc5LIlEPvP1
+	 DIGc4QjIT/Xzu1rLU6QqPuP9GxZ6fwFT94xgaxu+mVhAeTigUtAZn2FSyM/Z4rePJ6rZc
+	 vkGH7mNm9/LYAihvrOx7G40ydBHabhJf8uYNIv5Y/YowKJBcxR5HR4XGkfz1xy4v2Lhrl
+	 bZCLEWGRCkukDW2rh9GKG0HD+lY5v7rvVO4/EEidWX3FoOOItwNPRg/qVNjtfKA+WVg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F0BC6606A324
-	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 06:00:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0BC6606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b546061d58so4455192c88.1
-        for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 22:00:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798351218; x=1798956018; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
-        b=HqsSRINXxXc/iRPCA+mvZK49nTuStnaF4vD0Jeh51ApP9D6rbyDO7HdVNNIFhjL4wj
-         RW4ijztTIHt1Izu+kQNu9+D1DH4ljkKPR14OzuPwZBKYgQcgir4oGBwQAfyVs5k6bPkf
-         4PPg9MqAomNT5ZQufQomtoN9AIvd9+FBLKMSfEOOe+Tyu8xqqi35ZcmcsfSpD29/16Zi
-         vAT0Y2n+JB/INzCET0GrIksbm+KSuzcL1+/y7qm3cn9+1SMYGAFlLpKNw1H14easenEO
-         AYMpiC2kzGASBL1mS6/57vf6T9M7dCk98kquudRcbwP0L35klRb7s+KCio0TYEMemDM/
-         aeAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798351218; x=1798956018;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
-        b=UaB22DsbVF9E30pK0e7cDTaIFr9vL96M6qfwBCzR7qnjC56JZDp9y39oxUqgpck4oa
-         kCixvnmsVSnFV0TtBtRzZhp2Y2Uxi8dVUu2dstQrfnnuYNV1dfa0FqnhV5bUmZjabeOW
-         fPVQ8d4t0tYOuOFPFBRQNBMPcGXsT8qWuJNurR+zKeJ78BWqQsW8AiumHBYgGeER56+R
-         PUFj54NdcYZxD/81nLylIjTDE7rOX9WG0Vx22PYOp0/1LHNRkw9NBrR2+/rL/0AzDVBa
-         282Vw3Wcu6CrOs6j9GiCyLPQnpec4qAjklOT5e7g037zQHNeQap7DixNm88hGauAbDiV
-         EJjQ==
-X-Forwarded-Encrypted: i=1; AL+hErF818nIiRwy7zNNncVoPssGG9C18g0lA1XouQh/0KQf3eEhUSzaBS2mQIPbAlwxxA+3FkL0K1ERE9ssAYgB@vger.kernel.org
-X-Gm-Message-State: AB4q+uGzLE04+gYQeqBBNhoHW+RHk1LL8q16gpaejMjRi3opiJ2o8l4i
-	1I5Gz70gJpvXY2udTzBn3MHjahBNoAW1bgq8kBPSyXEkDXdwysORq5Tz
-X-Gm-Gg: AZFdTZdqvBLo4vEIqwTsjZ5Jtdb8ON528LErYO6cA+NXww/eiheeBMLhna6HalX4fEU
-	LNzYn1Unqq61ouDgoijuNfO0w9dE7aIxlx4whUk1DSgyMLWnZaL0KGGenMA7Y88hj3L4w5bt+QT
-	1BPaOuwzEdMm0fMd45Jxy0uZLHANLECK8hPgdwSCVLE6ki/sX4KeBx3I4vh/F6H65z3CLNveZu0
-	tv9HHyBvX4koJPLrVsv/9h3sq3b26cZmpgcP9MMOXOJw1S8G+xEui24h+T8obRLzh6F6fgqoG4Q
-	WnYSSZ/XZGwD9nvYocl4Vugm6g+yYhpLhufn9aPts6KM3AaUmVngle9IvZXvDxgr0FXOYY1idgL
-	/o1umWgWGnj4HuC4Y7aiDYys2pr+g9PeNwhrDmGazd4WOT7mhm2J1O1EpEF6Ig2v7XnDn9S6M0K
-	/0BKPcY2L/zK7YJI52xT8p2UD6sCrufNGTm5cvPa43WYGC5BYASKS7bN5sTCkHPQiKWQnoV5/qp
-	ofo+NI8qe1rt5lJa9SGHDefe0sto9IBp+TDquqB09Apk8fQVTkn8csGoQMZhTQFMt0+Vaf5UyTo
-	8Dp7GQ5xYoT3cYdMlD/fq9tUvmLBjTp9gPH/DBz/T0HleQ4eL+VZum52tZDQU6IuzjkK4Ht5JcW
-	hsFrSHXID042nPuc=
-X-Received: by 2002:a05:701a:cb86:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1c9b893e7demr15812470c88.19.1798351217908;
-        Sat, 26 Dec 2026 22:00:17 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:761a:7f50:ebf3:f0fd])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm74160311c88.5.2026.12.26.22.00.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:00:16 -0800 (PST)
-Date: Sat, 26 Dec 2026 22:00:16 -0800
-Message-ID: <f8c0b248c4b5740043911e91e8430d64@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: dmitry.baryshkov@oss.qualcomm.com
-Cc: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno Sá <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Nam Tran <trannamatk@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	mfd@lists.linux.dev,
-	driver-core@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 22/48] Input: pm8941-pwrkey - support devices created by the PMIC driver
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com> <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 38FA21F000D9;
+	Sun, 27 Dec 2026 06:02:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798351328;
+	bh=RMwZZldCViuQJ51XjZXV+yo2wFG4mdGJgxwxIh0pVgo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dpSsHt3ClD9RxVL5HjJ5zwX8bunik0MdQaBGc/F0SgoMIF+hrGNOa2G+NrxCMfOEU
+	 V3+5MmQlPzoyQuYTLHhxbJW3IcH3dES2sP+hUMWt0RM1IF5aikn73Sd/VcIhG4KjmL
+	 a8T6jor3YPikz3DVGDagofKtlQzfAJogCnm3KSvfxffLOTZ7aZyIjmOaL4eXbUbrBS
+	 nrELoGAMAsM+Ej3UvL+FikdrWTQuXZEusRWup1FeJusK8cYRzweOkxyPUevWRyGqNS
+	 Xuohz7GjeCT13eoVcHHYtxT2w+qtEugmuhcmN9zEW8b+3J85cHO+/g5JQhPUKHlvyZ
+	 AD2XBoC+LQBpg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AB1C257FAF;
+	Sun, 27 Dec 2026 06:02:07 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 14:01:59 +0800
+Subject: [PATCH v3] drm/msm: Reset per-ring cur_ctx_seqno on
+ msm_gpu_hw_init()
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -152,85 +83,102 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lumia-10-msm-gpu-ctx-seqno-v3-1-7a41e9d4ad6e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIANapMGsC/43NQQ6CMBCF4auQrh3TlgjiynsYF6WdwhhKkQLBE
+ O5uwY1Lln/y8r2FBewJA7slC+txokC+jZGeEqZr1VYIZGIzyWUmpMyhGR0pEBxccFB1I+hhhoD
+ v1kOaW65FKpVRyCLQ9Whp3vHH89dhLF+oh03cFjWFwfef/X0S2+7Q0SRAQJZxnRl+NUWJ98opa
+ s7aO7YdTfI4JSNV2PzCTWmk1fqfWtf1C5sdQAghAQAA
+X-Change-ID: 20261227-lumia-10-msm-gpu-ctx-seqno-37f0c132adae
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, freedreno@lists.freedesktop.org, 
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>, dri-devel@lists.freedesktop.org, 
+ stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798351320; l=2575;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=jyhoC5/SYW00zlvpUXRIBoeDu5cVo5EUNOdA1w0vDp8=;
+ b=Ff0zTY4Dn0KFbAVnoWy6YswjOD9SSwK4hL2vtDLKlXZJC4rw6EAOBEIA8n+BrLzDoRL/5Lwfb
+ R2yltkMR9paCLIYgvRuqSj48Gtj/seVbRqjuDUhuCi7ksV3vdoJ5bNL
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-Hi Dmitry,
+From: Bin Kong <0x200kb@gmail.com>
 
-On Sun, Dec 27, 2026 at 05:55:26AM +0200, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
->
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
->
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
->
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-...
-> @@ -290,18 +292,28 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
->  		}
->  	}
->  
-> -	addr = of_get_address(regmap_node, 0, NULL, NULL);
-> -	if (!addr) {
-> -		dev_err(&pdev->dev, "reg property missing\n");
-> -		return -EINVAL;
-> -	}
-> -	pwrkey->baseaddr = be32_to_cpup(addr);
-> +	if (platform_get_resource(pdev, IORESOURCE_REG, 0)) {
-> +		error = qcom_pmic_get_base(pdev, 0, &pwrkey->baseaddr);
-> +		if (error)
-> +			return error;
->  
-> -	if (pwrkey->data->has_pon_pbs) {
->  		/* PON_PBS base address is optional */
-> -		addr = of_get_address(regmap_node, 1, NULL, NULL);
-> -		if (addr)
-> -			pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
-> +		if (pwrkey->data->has_pon_pbs)
-> +			qcom_pmic_get_base(pdev, 1, &pwrkey->pon_pbs_baseaddr);
-> +	} else {
-> +		addr = of_get_address(regmap_node, 0, NULL, NULL);
-> +		if (!addr) {
-> +			dev_err(&pdev->dev, "reg property missing\n");
-> +			return -EINVAL;
-> +		}
-> +		pwrkey->baseaddr = be32_to_cpup(addr);
-> +
-> +		if (pwrkey->data->has_pon_pbs) {
-> +			/* PON_PBS base address is optional */
-> +			addr = of_get_address(regmap_node, 1, NULL, NULL);
-> +			if (addr)
-> +				pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
-> +		}
->  	}
+a2xx, a3xx, a4xx, and a5xx submit paths skip
+MSM_SUBMIT_CMD_CTX_RESTORE_BUF when ring->cur_ctx_seqno matches
+submit->queue->ctx->seqno. While a6xx_gpu resets
+gpu->rb[i]->cur_ctx_seqno = 0 inside its hw_init(), a2xx through a5xx
+do not. After runtime suspend/resume or GPU recovery triggers
+msm_gpu_hw_init(), hardware state is reset, yet the first submit from
+the previously active context skips its context restore buffer.
 
-Why go through qcom_pmic_get_base() if you are already calling
-platform_get_resource() here? Saving the resource pointer and using
-res->start directly avoids the duplicate lookup and lets us drop the
-dependency on soc/qcom/qcom-spmi-pmic.h. Something like this:
+Reset cur_ctx_seqno to 0 for all rings in msm_gpu_hw_init() once
+gpu->funcs->hw_init() succeeds so every Adreno generation restores
+context state on the next submit.
 
-	res = platform_get_resource(pdev, IORESOURCE_REG, 0);
-	if (res) {
-		pwrkey->baseaddr = res->start;
+Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225) with runtime
+autosuspend enabled.
 
-		if (pwrkey->data->has_pon_pbs) {
-			/* PON_PBS base address is optional */
-			res = platform_get_resource(pdev, IORESOURCE_REG, 1);
-			if (res)
-				pwrkey->pon_pbs_baseaddr = res->start;
-		}
-	} else {
-		...
-	}
+Fixes: eeb754746b14 ("drm/msm/gpu: use pm-runtime")
+Fixes: bd6f82d82894 ("drm/msm: add basic hangcheck/recovery mechanism")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
+---
+Base: linux-next (next-20261221)
 
-Otherwise this looks good to me.
+Tool disclosure: an AI coding assistant assisted with auditing
+MSM_SUBMIT_CMD_CTX_RESTORE_BUF skipping across runtime suspend/resume
+on Adreno 225 and drafting this patch; verified on real MSM8960 /
+Adreno 225 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
+rebased onto linux-next (next-20261221).
+---
+Changes in v3:
+- Declare the loop counter inside the for statement (Rob Clark).
+- Resend with full dri-devel, freedreno, and linux-arm-msm CC list
+  (accidentally dropped due to terminal line wrap in v2).
+- Link to v2: https://patch.msgid.link/20261227-lumia-10-msm-gpu-ctx-seqno-v2-1-9f750dbd2fcc@gmail.com
 
-Thanks.
+Changes in v2:
+- Update Fixes tags to point to the commits that introduced runtime PM
+  re-initialization and GPU recovery instead of later context-tracking
+  refactorings.
+- Link to v1: https://patch.msgid.link/20261227-lumia-10-msm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com
+---
+ drivers/gpu/drm/msm/msm_gpu.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
--- 
-Dmitry
+diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
+index 1fa22d3d1..e5e01e016 100644
+--- a/drivers/gpu/drm/msm/msm_gpu.c
++++ b/drivers/gpu/drm/msm/msm_gpu.c
+@@ -169,6 +169,8 @@ int msm_gpu_hw_init(struct msm_gpu *gpu)
+ 	disable_irq(gpu->irq);
+ 	ret = gpu->funcs->hw_init(gpu);
+ 	if (!ret) {
++		for (int i = 0; i < gpu->nr_rings; i++)
++			gpu->rb[i]->cur_ctx_seqno = 0;
+ 		msm_perfcntr_resume(gpu);
+ 		gpu->needs_hw_init = false;
+ 	}
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261227-lumia-10-msm-gpu-ctx-seqno-37f0c132adae
+
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
+
+
