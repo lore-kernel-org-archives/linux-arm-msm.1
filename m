@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383350;
-	b=F21e6uPHw+G298w+EoaMmxQVTDWe2Jv/Y73r3GaVJy98YaNwYAf6Ll6wAJcpejzz96Aw
-	 0ZGkN4UAtHqqn1B6q3wF0fHV62R0RtpRq9ExchPUStaXeaVTClYtrIYo77Kks9VIKYz5i
-	 fhgoyeO9ettItQN6aV3tbp18L5pe46JV6+TWxewmt86uUMPy+OQcNJ3u2VQ74qGiQbOPe
-	 31l9GFdZU/ZJm2gv/kO8RMUDMmVZvaVKxDA7V6iwAAJjjNlIF0PV5UpXSTp4M8nBPqszA
-	 yuRpJS601aGv+nY55lT/u4lOQ+qPTNODbDZb2DZuvTLjG1Wx+P+oeIhqf+4wJdAaRkQ==
+	t=1798384255;
+	b=yTjW/w4j1KeXP2waU/sA9QQYt1XdhpW9uL3PmsIPThm4EnCyboGWE/DUQVaqO54yCYAf
+	 44K/pYSWhDKAcXhv0U44FHIXT1ebyO2OzsDxou70S6cwcKjyCE+1LeU5wld2NEK/eNIy7
+	 b4g5HAkCrF3Hg14sme24VRiS8RBOH6lAqQjguqP2suDUl7cY3ujucSvEjb5+K/h3lqZVm
+	 sk6H1TRAIA8VEKS3iXlSvLjPuZCVtpvylDvKVheEDd7JQKDf48d86iTeEFfDRkmwgiVes
+	 Cg6xug1nDYLtq+fpX8A2URKQT3Ythh5b2nb0TsZwTEOju6TUWrpznf+x2Je+rrlEMPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383350;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MMVIe6ucUdZoPUkeFwiqXfo+FzXsvj4S2TPx9xIXVMI=;
-	b=2wfro5JfnVAGVfuHztK3XzV0g4E0BuLKM0sDrDJPT8HqPm5sHST5ZxN8h0HcNHAPTHqJ
-	 0lX4ZG64Jn7fohCBWn8j/yuBKE8Wfa8d4Kgsprf6/QBAFBvhM4g48cJYqBAOYTPXqGSaM
-	 /NPpbTye57GJiBRggkI0Wmliot9fW5tl+fho6xCE6tUtbgMVLpCyqeUCusfbW4yInhSf+
-	 bSRSDHHMg3LMiJNG9CrDolp/G8ABnutoYHqjmElWbbEMP1SR8hta2gqEVT1jrSq/QdF7w
-	 GeOhBtp4UdP1IJ2JaM9B5snWg/EQgcei0QVsRJuQOzK4XEsrIJYhDzL0VNMFZUF3WKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384255;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=RPu/a0rsjG0bQ6IO6XYewmQUP8BlHusrdZXhCHgfAdk=;
+	b=rDQTn4kDdLca/q3J374s5gN1qTt8+D/7ENod0PX3D9JJcWZ3x+gAtmck3KMKkkP1Gpqq
+	 TTIX1TbjpUAuRwEFz8hUMjr+UIj8qWufo/Rm6Nju5PPTXj0LmtetX8SfPh3umz7MCNC3l
+	 FCnBVMYRUzIRH5Sj/4pkwURk+xknh2lF4l5c142d9Bl/BmXEg9JdhZ+g8MbM2RWU22tJ9
+	 qlNimUcqMHVSnFNAjHqWDnCirYoXJRVOELRpiSwDWVx9Bg5HCUlSClOrE1KKGyIA0v33X
+	 6F3LWOZYhKliPtCeNRkjjoNcWMmpFRRqboKS5gYgh04ZYzEfEj/3eGJMXZHoBKm+/GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4iZcGnF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RWDwi2nA;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81308606A31A
-	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 14:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3539606A322;
+	Sun, 27 Dec 2026 15:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3539606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4iZcGnF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7DC1F000D9;
-	Sun, 27 Dec 2026 14:55:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798383350;
-	bh=MMVIe6ucUdZoPUkeFwiqXfo+FzXsvj4S2TPx9xIXVMI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L4iZcGnFCGLa8MKwSYVVATpJOhEmHDAshHWB36Csm5XDhjgiL7L3j2mEd6ixaGs39
-	 2jyhgkpkR80sG/euh6IMheXx+mOiKr+dAptHjgs+94HtAfyg0uKPZLuxzvoSpVlIuZ
-	 /LOheeO6knHr1oHZTb9tJSZg8Qmel/5ae3roBQjP3Kh91BU4VtkzuKLMFMrfwwM0cT
-	 2M+HrA9U1NSAZfKJRUpWP6jQwNseptyfCNqTq5wNwB/YKxddCYT6IUGTsWFSSoLhLw
-	 SKL0vH61J8HqvN/I4qegAjWBy8i0B80JUgpvt2uR/1a0AJx6QEYIjlq0zYAwmCUK7j
-	 3jQvGQkyLkhog==
-Message-ID: <sashiko-outbox-289610@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] iommu/arm-smmu: do not clobber group with ungrouped
- SID
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nickolay Goppen" <setotau@mainlining.org>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261227-qcom-iommu-dma-for-ipa2-v1-2-43b3a124f7bd@mainlining.org>
-References: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
- <20261227-qcom-iommu-dma-for-ipa2-v1-2-43b3a124f7bd@mainlining.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RWDwi2nA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=RPu/a0rsjG0bQ6IO6XYewmQUP8BlHusrdZXhCHgfAdk=;
+	b=RWDwi2nAwV6v7ahLzQn1G1KG5PTqd06ajbJuCckyAEjx9ks13QmyIeTDnUaGWk
+	KGmyn53FFqABuStMMhnH1jY5sL6SGMsHawMvlCzraU230cvftvDCbS39yo+VnzdX
+	VOSD4rwaS0ItngmQHYGbpdoQ10tRZbU93sNZCdprCsxNE=
+Received: from 163.com (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgDnMKBkKjFr0EHoOA--.31701S2;
+	Sun, 27 Dec 2026 23:10:29 +0800 (CST)
+From: Zeknes <zeknes@163.com>
+To: Wangao Wang <wangao.wang@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Stanimir Varbanov <stanimir.k.varbanov@gmail.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/8] media: iris: add AV1 decode buffer size support for vpu4x
+Date: Sun, 27 Dec 2026 23:10:28 +0800
+Message-ID: <20261227151028.1259928-1-zeknes@163.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261118-add_iris_for_hawi-v3-1-51786f6d4057@oss.qualcomm.com>
+References: <20261118-add_iris_for_hawi-v3-0-51786f6d4057@oss.qualcomm.com> <20261118-add_iris_for_hawi-v3-1-51786f6d4057@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,70 +71,49 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 14:55:49 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgDnMKBkKjFr0EHoOA--.31701S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uryDZr13tr1xXr13Kr18uFg_yoW8AF1kpr
+	s2kFyUArykAFyIkrZ8C3yfZa9Yg3yDWr1UGFWFkry5Aw15Zr1Ygayvkw47KrW8AF9F9asI
+	qFnFv348Gr15CFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UI2NNUUUUU=
+X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7QXKRmsxKmUragAA3w
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] iommu/arm-smmu: early return in arm_smmu_device_group() leaves
-  SIDs ungrouped
---
+Hi Wangao,
 
-commit 29cbc0759b62ef5788bab6070965b36893fe99f4
-Author: Nickolay Goppen <setotau@mainlining.org>
+On Wed, 18 Nov 2026, Wangao Wang wrote:
+> Add necessary buffer size calculation to support AV1 decode for vpu4x
+>
+> - wire AV1 into iris_vpu4x_dec_line_size() via hfi_buffer_line_av1d()
 
-iommu/arm-smmu: do not clobber group with ungrouped SID
+Small commit-message nit: v3 switched iris_vpu4x_dec_line_size() from
+hfi_buffer_line_av1d() to the new hfi_vpu4x_buffer_line_av1() LUT helper,
+so this bullet is now stale.
 
-This commit updates arm_smmu_device_group() to only assign group when
-smmu->s2crs[idx].group is non-NULL, preventing an ungrouped stream ID
-from overwriting a previously found group.
+On the technical side, switching away from the legacy VPU3x
+hfi_buffer_line_av1d() formula is essential on Kaanapali (Iris4 / VPU4x):
+with v2's hfi_buffer_line_av1d() fallback, 10-bit AV1 bitstreams using
+128x128 superblocks under-allocated HFI_BUFFER_LINE and failed firmware
+START/decode on Lenovo Legion Tab Y700 5th Gen (TB323FU). Switching
+iris_vpu4x_dec_line_size() to the Iris4 resolution-bucket LUT (same
+lut_left values; v3's lut_top entries add small Iris4/5 headroom over the
+Iris4-only table) fixed all failures — 34/34 bit-exact decode runs across
+720p/1080p/1440p/4K, portrait, P010 and QC10C (UBWC), and Film Grain +
+Loop Restoration + 2x2 tiles with 0 Iris errors in dmesg.
 
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/ar=
-m-smmu/arm-smmu.c
-> index d233781dfa227..f96a6d12d58a3 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> @@ -1544,7 +1544,14 @@ static struct iommu_group *arm_smmu_device_group(s=
-truct device *dev)
->  			return ERR_PTR(-EINVAL);
->  		}
-> =20
-> -		group =3D smmu->s2crs[idx].group;
-> +		/* Do not clobber a found group with NULL from an
-> +		 * ungrouped stream ID: a device with one grouped and
-> +		 * one ungrouped SID would otherwise lose its group
-> +		 * and get a second one, reprogamming the shared
-> +		 * context bank.
-> +		 */
-> +		if (smmu->s2crs[idx].group)
-> +			group =3D smmu->s2crs[idx].group;
->  	}
-> =20
->  	if (group) {
+> - add BUF_PARTIAL to the vpu4x decoder dispatch table, which AV1D
+>   requires
 
-[Severity: High]
-Does the early return in the if (group) block still leave ungrouped
-stream IDs with smmu->s2crs[idx].group set to NULL?
+Related note: because sm8550_dec_ip_int_buf_tbl includes BUF_PARTIAL for
+all codecs and iris_vpu_dec_partial_size() currently calls
+hfi_buffer_ibc_av1d() unconditionally, adding BUF_PARTIAL to
+iris_vpu4x_buf_size() also allocates the AV1 IBC surface for H.264, HEVC,
+and VP9 sessions (up to 66,670,592 bytes per set at 7680x4320). I am
+sending a separate fix against media-committers/next ("media: iris: only
+allocate the IBC buffer for AV1 decode") to return 0 from
+iris_vpu_dec_partial_size() for non-AV1 codecs.
 
-When a device has a grouped stream ID (SID1 in G1) followed by an
-ungrouped one (SID2), preserving group sends it into the early return
-after the loop.  That skips the loop at the end of
-arm_smmu_device_group() that records smmu->s2crs[idx].group =3D group.
+Best regards,
+Zeknes
 
-A subsequent device probing with SID2 then sees NULL and allocates a
-second group G2.  Attaching G2's domain via arm_smmu_master_install_s2crs()
-overwrites the shared S2CR out from under G1 without any common lock
-between G1 and G2, breaking DMA isolation and introducing a data race.
-
-If that second device is later removed, arm_smmu_free_sme() leaves
-smmu->s2crs[idx].group pointing to G2 because the first device still
-holds a reference count on the S2CR, while __iommu_group_remove_device()
-frees G2, causing a use-after-free on the next probe of SID2.
-
-Taking the reference in the if (group) branch with iommu_group_ref_get()
-and moving the new-group allocation into an else branch lets both paths
-fall through to populate smmu->s2crs[idx].group for all of the device's
-stream IDs before unlocking.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-qcom-iommu=
--dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org?part=3D2
