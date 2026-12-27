@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383161;
-	b=RoTasQGzzJ/51IiievymZTxDe89o6n1PgbSCYtFTsCXwVvlM9q1IGXwEIWeKYi3QiHBa
-	 uvPU7n5XszgjsAB+w8susLGwbXmKd4uIq2bSM6sVCkn9WTEYPVh6iFeV/8XG6yXbCXtBE
-	 donF52xj40z66x61YUMRj9nndpyQ2iLlkIBdOCLUV9T5hud4i1Oq4WmrB1VmqQahTDXYt
-	 L5G1QvLmPK9Th6WL+ebi9AHcXTL3BNiWDan0ONeyGSoyoX4opvPOlRJ1cR3DPeiYZQPJR
-	 NN1GRrJyS/9GgyaG51TVgONZrRpFsyccUZyaNs09OmPfwI3SbxUoSHkf4FxSxQ7Jo9Q==
+	t=1798383304;
+	b=akhRgdjauv45DcYOLpEYNlYZuAyvXFcd0Jn+7omvu2z/PTTzO9g/kiYr/L1/zBAE61s3
+	 dNXBQN+xrDdxKAl+Q7k+JOsLaGrFgQ/qmF7Ont8Qv8cAlJFNmOXisoSVAQhf6lZZRFzqg
+	 rtRc6yoO6lBWUY153ishal/Cw4KvSaa5uxn31/gpO8Z9YGnircT6NMT84E/ukAZaTDhyI
+	 UskbagUDSgABbf01tuzXhBu/oAWdlGVx+OvLnBlHEVFLqAarFmGy7wbI6s1+gnzS4Br/5
+	 3qEj1xGW4FVAgtyJHBFquZOPAM/Tyni03T+BmSZCd3wMvqWlpfaaFT/HE/0Gjxk1HRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383304;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kkvUGk0X6MsULZXMkbmASamE6yggwdfordHueTTTupM=;
-	b=WZyOFCmaXubkY2TVBAj5jHI9T0l6TUnk4q+LRZoCKEkbDH3qpq2w0z2hc8GLEt7ZlT7V
-	 j0NIkhHbfNsPXwgVc4iGx2QUUm084M0DRKxdcKkQOcXbRQC33HsHBgB0EvW4Qwu4un2sy
-	 +bd8tnRAdTwh2fyqxQ94hm4rjJnEwoXnJCdkql9vQaxP3EEUYKvmldMdLAv6Qpz4MnyA+
-	 rk3eOApBvtd3vk2b7XTp5JmvLhJhByjqDHb64YxQP/LxTv0xTUcCBLwsPTv1nt2y7fynF
-	 YFaRd76RekOyX4gSxibUWff+9iw55ZQEYCd6llyMe1eLtgl1QIOffeYMzjKIjPb4txQ==
+	bh=2+bGStztY/YtesgXSdKjWS7KsOCxNmpv3+6bR97sA40=;
+	b=kiA8RgiDo6q5ROfUlpgSI4xJjB0cnymYnCSJrcwe7c8X7M5N+z/QPHzVsuN0oLZffGxZ
+	 CJTtoM+FhdIEAap7fjlx9aXQ3O0X0VubtQRM3n7/UlkB+8k7cAeM5V4/fzBnF734ZBHg6
+	 19HOp0XK6JQxOcU89TZdhF/iQrHhLZdwECHB/RoZipI3qU7jQbgkhqx070ga6huJS2EBq
+	 LJziQb65/FqCRUVotiY0TjrClk+JFk+6e8/gq1Uamm9VJ/rEpAA4fMioe9BujAX6zay44
+	 0OhMTi4Dn1UyszqOVP6IlxeqJ/O2iS/BKi8VIeyHSkKP2ZtVH1xxv7fH1WSfudGd8cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H5XWCV/s";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtNig3yp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE50606A31A
-	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 14:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2843F606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 14:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5XWCV/s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A5AD1F000D9;
-	Sun, 27 Dec 2026 14:52:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtNig3yp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4ED01F000D9;
+	Sun, 27 Dec 2026 14:55:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798383161;
-	bh=kkvUGk0X6MsULZXMkbmASamE6yggwdfordHueTTTupM=;
+	s=k20260515; t=1798383303;
+	bh=2+bGStztY/YtesgXSdKjWS7KsOCxNmpv3+6bR97sA40=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H5XWCV/s24l8qg/gk40HWdmdiYmc/n6u2duj/z3uXJvlvFv2fPJbRahENr/Z5Ea+x
-	 isOWxaE8aqY3QuMz9s9/X99YJYe/u7fzHi6xxQ1f5FnKaoGUIn/+wJZ7NyGfVX+7ax
-	 zcLIQZBExWS7IiHHg2GSRvjKwqEekuaZU8Cs2bXxWHMlts+/uhwUvEWCs/4H0dYJzN
-	 WeTAWrQhC90ZVKmFSM6gb0JK3ZVWRDhQSJFfGx4atpQUDusRiYQxExHGc782Tr0thB
-	 SsKUou7OR1dUW2beH6Btrg70OH/Ks/6tuChQBYm6iaf2Mn3athCwzn5o83xEz8ViiW
-	 uZdfOcEf9HetQ==
-Message-ID: <sashiko-outbox-289607@kernel.org>
+	b=JtNig3ypnAF9yZPmG/A0CNzOwPr3UpWaWTE25VxDiK5FPWSYmfwRxaKAz7BOu/tku
+	 61Oxonup1rLwJ28erzvTsqImYTVGxIHSJBLBrmBfzwMMKzrthCybLrKhZUk3Iubz/z
+	 NTzAhKRm9vC248mKgJBONuw4aMvzW0km1hFb2H+Alv5ZDYKsJztJtQuQEASdTkslif
+	 wTIdn+TAqsOjLp+P1tL+RB4GoUlvCfoNdj7vTXiPoSuf+mSdNZrIZN4su9Rx4Wn9GS
+	 K3pH+hx+88SYQIE+SaJTJPaT/YwbQYKtLlR3eLEC6C17BlWM9nY/YCuueorXwr+JOq
+	 jLIvmNgFgXpSw==
+Message-ID: <sashiko-outbox-289609@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/3] arch: export arch_dma_prep_coherent
+Subject: Re: [PATCH 3/3] iommu/qcom: Group devices that share context banks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261227-qcom-iommu-dma-for-ipa2-v1-1-43b3a124f7bd@mainlining.org>
+In-Reply-To: <20261227-qcom-iommu-dma-for-ipa2-v1-3-43b3a124f7bd@mainlining.org>
 References: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
- <20261227-qcom-iommu-dma-for-ipa2-v1-1-43b3a124f7bd@mainlining.org>
+ <20261227-qcom-iommu-dma-for-ipa2-v1-3-43b3a124f7bd@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -60,96 +60,192 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 14:52:40 +0000
+Date: Sun, 27 Dec 2026 14:55:03 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [Medium] dma-mapping: exporting internal arch_dma_prep_coherent()
-  violates DMA API
-- [Medium] arch: missing EXPORT_SYMBOL_GPL(arch_dma_prep_coherent) on
-  m68k, sh, xtensa
-- [Low] arch: missing linux/export.h include in files exporting
-  arch_dma_prep_coherent
+- [High] iommu/qcom: dangling ctx->group pointer in
+  qcom_iommu_device_group()
+- [High] iommu/qcom: unconditional group overwrite in
+  qcom_iommu_device_group()
+- [High] iommu/qcom: UAF on qcom_domain->fwspec in shared IOMMU groups
+- [Medium] iommu/qcom: unlocked iommu_group_ref_get() in
+  qcom_iommu_device_group()
+- [Medium] iommu/qcom: early return skips ctx->group update in
+  qcom_iommu_device_group()
+- [Medium] iommu/qcom: skipped context bank setup for peer ASIDs in
+  shared groups
+- [Medium] iommu/qcom: unchecked ctx dereference and ctx_remove race in
+  device_group
 --
 
-commit edacc766ca3cb27a277cfcf6f39822a1a92dcb7f
+commit 33594596c1fa4d51bf9f6118ec753cab0b4b74d6
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-arch: export arch_dma_prep_coherent
+iommu/qcom: Group devices that share context banks
 
-This commit adds EXPORT_SYMBOL_GPL(arch_dma_prep_coherent) to eight
-architecture DMA implementations under arch/*/mm/.
+This commit adds qcom_iommu_device_group() and wires it up as
+qcom_iommu_ops.device_group so that devices sharing a context bank are
+placed in the same IOMMU group instead of getting separate groups from
+generic_device_group().
 
-> ipa.ko calls arch_dma_prep_coherent() for non-coherent DMA pages,
-> but the symbol was not exported, so modpost fails for modular
-> drivers, so add an export for this symbol.
-
-[Severity: Medium]
-Should arch_dma_prep_coherent() be exported to loadable modules at all?
-
-Neither drivers/net/ipa/ nor any other in-tree module calls
-arch_dma_prep_coherent(); all current callers are built-in DMA core or
-architecture code.  The function is declared in include/linux/dma-map-ops.h,
-which is internal to DMA mapping implementations and not meant for drivers
-that should use the public DMA API instead.
-
-Exposing it to drivers is also unsafe across architectures: it compiles to a
-silent no-op on non-coherent architectures that do not select
-CONFIG_ARCH_HAS_DMA_PREP_COHERENT (such as 32-bit ARM), zeroes the buffer
-with memset() on C-SKY, and only cleans without invalidating on arm64.
-
-> diff --git a/arch/arc/mm/dma.c b/arch/arc/mm/dma.c
-> index 9b9adb02b4c5a..c728b5b886439 100644
-> --- a/arch/arc/mm/dma.c
-> +++ b/arch/arc/mm/dma.c
-> @@ -29,6 +29,7 @@ void arch_dma_prep_coherent(struct page *page, size_t s=
-ize)
->  	 */
->  	dma_cache_wback_inv(page_to_phys(page), size);
->  }
-> +EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
-> =20
->  /*
->   * Cache operations depending on function and direction argument, inspir=
-ed by
-
-[Severity: Low]
-None of the eight modified files directly include linux/export.h, relying on
-transitive headers and triggering W=3D2 scripts/misc-check warnings across =
-all
-of them (seven newly introduced, plus an existing one in
-arch/riscv/mm/dma-noncoherent.c).
+> diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/=
+arm-smmu/qcom_iommu.c
+> index 7ecbf659c6260..ed4bdcb65c016 100644
+> --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+> +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 
 [ ... ]
 
-> diff --git a/arch/riscv/mm/dma-noncoherent.c b/arch/riscv/mm/dma-noncoher=
-ent.c
-> index a1ec2d71d1c92..d5d658e51611b 100644
-> --- a/arch/riscv/mm/dma-noncoherent.c
-> +++ b/arch/riscv/mm/dma-noncoherent.c
-> @@ -127,6 +127,7 @@ void arch_dma_prep_coherent(struct page *page, size_t=
- size)
-> =20
->  	ALT_CMO_OP(FLUSH, flush_addr, size, riscv_cbom_block_size);
->  }
-> +EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
-> =20
->  void arch_setup_dma_ops(struct device *dev, bool coherent)
->  {
+> @@ -613,13 +620,61 @@ static int qcom_iommu_of_xlate(struct device *dev,
+
+[ ... ]
+
+> +	mutex_lock(&qcom_iommu->group_mutex);
+> +
+> +	for (i =3D 0; i < fwspec->num_ids; i++) {
+> +		ctx =3D qcom_iommu->ctxs[fwspec->ids[i]];
+> +
+> +		if (group && ctx->group && group !=3D ctx->group) {
 
 [Severity: Medium]
-If arch_dma_prep_coherent() is exported, won't modular builds still fail
-modpost on m68k, sh, and xtensa?
+Can ctx be NULL or freed concurrently here?
 
-Those three architectures also select CONFIG_ARCH_HAS_DMA_PREP_COHERENT and
-define arch_dma_prep_coherent() under arch/*/kernel/
-(arch/m68k/kernel/dma.c, arch/sh/kernel/dma-coherent.c, and
-arch/xtensa/kernel/pci-dma.c).
+qcom_iommu_ctx_driver does not set suppress_bind_attrs, so a child context
+bank device can be unbound via sysfs while the parent IOMMU remains
+registered.  qcom_iommu_ctx_remove() clears qcom_iommu->ctxs[ctx->asid]
+without taking qcom_iommu->group_mutex, right before devres frees ctx:
 
-Because those files are omitted, a modular caller such as ipa.ko built under
-COMPILE_TEST on any of those architectures will fail with an undefined
-symbol error.
+CPU0                              CPU1
+qcom_iommu_device_group()
+  mutex_lock(&group_mutex)
+  ctx =3D ctxs[id]
+                                  qcom_iommu_ctx_remove()
+                                    ctxs[asid] =3D NULL
+                                    devres_release_all() -> kfree(ctx)
+  if (group && ctx->group ...)    <-- use-after-free
+
+If qcom_iommu_ctx_remove() finishes before qcom_iommu_device_group() runs,
+the same dereference (and the later ctxs[fwspec->ids[i]]->group write)
+hits a NULL pointer dereference.  Taking group_mutex in
+qcom_iommu_ctx_remove() and checking for a NULL ctx would close this.
+
+> +			/* The device spans multiple existing groups */
+> +			mutex_unlock(&qcom_iommu->group_mutex);
+> +			return ERR_PTR(-EINVAL);
+> +		}
+> +
+> +		group =3D ctx->group;
+> +	}
+
+[Severity: High]
+Should this assignment be guarded with "if (ctx->group)"?
+
+For a device claiming multiple ASIDs where an ungrouped context bank
+follows a grouped one, unconditionally assigning group =3D ctx->group resets
+group to NULL.  qcom_iommu_device_group() then allocates a new group and
+overwrites the earlier context bank's ctx->group, splitting devices that
+share a context bank into separate groups.
+
+It also defeats the multi-group check above if an ungrouped ASID sits
+between two ASIDs belonging to different existing groups.
+
+> +
+> +	if (group) {
+> +		mutex_unlock(&qcom_iommu->group_mutex);
+> +		return iommu_group_ref_get(group);
+> +	}
+
+[Severity: Medium]
+Should iommu_group_ref_get(group) be called before releasing group_mutex?
+
+iommu_bus_notifier() calls iommu_release_device() on
+BUS_NOTIFY_REMOVED_DEVICE without holding iommu_probe_device_lock.  Even
+once a release_device callback clears ctx->group under group_mutex,
+dropping group_mutex first leaves group unpinned:
+
+CPU0                              CPU1
+qcom_iommu_device_group()
+  group =3D ctx->group
+  mutex_unlock(&group_mutex)
+                                  iommu_release_device(dev1)
+                                    __iommu_group_remove_device()
+                                      release_device()
+                                      iommu_group_put(group) -> kfree()
+  iommu_group_ref_get(group)      <-- use-after-free
+
+[Severity: Medium]
+Does returning early here leave ctx->group unset for the joining device's
+other context banks?
+
+If device 1 claims ASID A (creating group G1) and device 2 later claims
+ASIDs B and A, this early return skips the loop below that populates
+ctx->group for all of fwspec->ids[].  ctxs[B]->group stays NULL, so a
+third device claiming ASID B will get a separate group instead of G1.
+
+> +
+> +	group =3D generic_device_group(dev);
+> +
+> +	/* Remember the group for devices claiming these context banks */
+> +	if (!IS_ERR(group)) {
+> +		for (i =3D 0; i < fwspec->num_ids; i++)
+> +			qcom_iommu->ctxs[fwspec->ids[i]]->group =3D group;
+> +	}
+
+[Severity: High]
+What clears ctx->group when the iommu_group is freed?
+
+ctx->group holds an uncounted pointer, and qcom_iommu_ops defines no
+release_device callback or per-context user count to clear it.  If
+__iommu_probe_device() fails after ops->device_group() succeeds, or when
+the last device in the group is removed via __iommu_group_remove_device(),
+iommu_group_put() frees the struct iommu_group while ctx->group remains
+set.
+
+The next device probe claiming that ASID then reads the dangling pointer
+and hits a use-after-free in iommu_group_ref_get().
+
+[ ... ]
+
+>  static const struct iommu_ops qcom_iommu_ops =3D {
+>  	.identity_domain =3D &qcom_iommu_identity_domain,
+>  	.capable	=3D qcom_iommu_capable,
+>  	.domain_alloc_paging =3D qcom_iommu_domain_alloc_paging,
+>  	.probe_device	=3D qcom_iommu_probe_device,
+>  	.def_domain_type =3D qcom_iommu_def_domain_type,
+> -	.device_group	=3D generic_device_group,
+> +	.device_group	=3D qcom_iommu_device_group,
+>  	.of_xlate	=3D qcom_iommu_of_xlate,
+
+[Severity: High]
+With multiple devices now sharing one default domain, can
+qcom_domain->fwspec become a dangling pointer?
+
+qcom_iommu_init_domain() saves a raw pointer to the first attached
+device's fwspec in qcom_domain->fwspec.  Previously each device had its
+own group and default domain, so iommu_deinit_device() always freed the
+domain before freeing fwspec.
+
+Now, if the first device in a shared group is released while a peer device
+remains, iommu_deinit_device() keeps group->default_domain alive but frees
+the departing device's fwspec via dev_iommu_free().  Later TLB maintenance
+(such as qcom_iommu_tlb_sync()) or domain teardown then dereferences the
+freed fwspec and indexes qcom_iommu->ctxs[] with freed data.
+
+[Severity: Medium]
+What configures context banks that belong only to a second device in a
+shared group?
+
+When device 1 (ASID A) attaches first, qcom_iommu_init_domain() sets
+qcom_domain->iommu and records only device 1's fwspec.  When device 2
+(ASIDs B and A) attaches to the same shared domain,
+qcom_iommu_init_domain() returns early because qcom_domain->iommu is
+already non-NULL.
+
+As a result, context bank B is never programmed, its ctx->domain remains
+NULL, and TLB invalidations only iterate device 1's fwspec and skip
+context bank B.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-qcom-iommu=
--dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org?part=3D1
+-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org?part=3D3
