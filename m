@@ -1,91 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798345669;
-	b=OgSt6g/vB6EZgD2EbMdJlaLIBnAJGzBijZJIWi2GY2/GDO+4RFOC9mMLTKPB3VyXJWIk
-	 oRRFYR+Ldz1uMpuI7Vx5pPU0Ys3tqvvTVRUjj0PB9vOnFvy7tuQspCBwGTdQOjsZ1rkO1
-	 ln/ARpwAFnC97jElAa51hPm5sqaf8NXf/L8TuR6t0j03JghAov1bOa7moeNgzPEG0sy82
-	 IGLcDe4p4BgAh42qrwxPYc3ywsDxbSQoOfTTkt8LwwkKtSNQl/CW/tJf/+Vw5mmUIWjGG
-	 CgJU4kzPzSPHSVRX7aIEShzd9cdfwdQwCzzZA0MMzuzbTafkIg1ZQIUvGgWz/v9a5Yg==
+	t=1798346237;
+	b=qU4UW5f5Z7D2EkL57JhGIRmUOdtvQwVaeEB0TNi1/AOLtkqTXswTNRgHkLVDV0Zl4YgQ
+	 qRM1jHyLWMF4FXXNfnrXeKGmIIF5K7gPTrwlKZMi5V6hqalq5sq3w8mb0/4egbzbdqeSa
+	 4txXkxCNSDQ4tVXLcwW19c9da3M8URsU/LHSUV8YdlWLh/z9IcO+Tsck8gf+/zVZkyVYM
+	 L5GjqaJUaf2zcjRDbKWB7rix5/y7tRwObBQ/qvDH376aHQLv/U5QDvW4nHWr0toDm+J0F
+	 qW8ShdLRPScFMvSteiJ97oNu5k5aCeWkvBM/v4yB7n7q+MU9JsuXTCgg/FSmzIffeiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798345669;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iszdOrAPNKFEAnHiXOteoJby6xuBqoYLzoc0VxvT0Fk=;
-	b=Ct7TpoAUEG2cMWDMjPqXBPzYeeRud0FWML1O2iwl49Qm2KtrfN6ikdhKTN5/zvxBvgJ3
-	 7Mz5+SGkc6VXo37i7jW4JsScX+IiVPJ0eXXQKrDmxns5oA+dRmWGH4ABU0Y995zsc1PRf
-	 14jjwGMymyHvdgq2zvJLJBGlCWEtfRwnWUAnA6G5c3IWj/3mEm5WDSTUXNedLLNfKgN3k
-	 bKii47kvFcNhBb9Hdv6G6rAc+To7vAvRhBTnxFUWSh6U15GqL/Ms3kVlynSQW89ToN33T
-	 GKTtPhEAtN+KVihVQ+ZhrJNE7QiBI8ZsxxETY4dsbk3sRVYpxBcP+McZlU4/zdg4ukA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798346237;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=eEvE1KFtyuxrZnOrCqe6cMuxMy8f7ppIX3O3foxcXn0=;
+	b=UxsUVG630XWJBJOlZdDMtor6ZmY8lYIDkhr5isQ8Gfx+4XMQElNCV4PT9JabcdRETXpz
+	 OdRDypsGpXZJs+xkOpVva5f5bCHTfE8AqlO/zqOaMR3Kieie9Z0mpFvQ2lzEEb2zZQPw2
+	 D9RAiDvNAc8/3/ewYozQawSsWNqeVoZOleD5I5+vhUKEXkIeYL4s1w+sD21tVf34rFHcc
+	 dF54DqUTmGaN6kMuF0+rk82jq5xJvFctoE97YsJODxswDYI/J/VygLqFiGp/mfCH67NBd
+	 Sh7fz7DqdXOsPnpMBuX6w6l7osI0DZZwKvzJ93/daEnMUQDDuE+GhPb45G7omUYYuUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0j/Umrtt";
-	arc=none smtp.remote-ip=209.85.222.181
-Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AafeHFrw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DE8606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 04:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DE8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC24606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 04:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0j/Umrtt
-Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94c649bfeb0so478507385a.3
-        for <linux-arm-msm@vger.kernel.org>; Sat, 26 Dec 2026 20:27:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798345667; x=1798950467; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iszdOrAPNKFEAnHiXOteoJby6xuBqoYLzoc0VxvT0Fk=;
-        b=0j/Umrtt1BGLD9ZGaxeWQoqfSdSJgcQ4oHoFz28kJbE6oaGzY/H8WJdn1/8PniB+VF
-         MrFeXFsFot1B5XGud6z6aiqulkgP4H5jlOFU9hx+jL0+GIy+LloGKXMDyrwQWxEyKhKx
-         Tvaa7l7Aaa3r1Zc4YbLQJdnLpqANfnyjUEYbsfgd3w2G07jArgI8JLJ+BNTYPV+ecA9c
-         NGIIUKQ4nD/hDZNmWaF/UBs7+cZ6ieCk057zV2pwhlYg07GSwRUraZ349I983c1jWJe/
-         4Cs/Xo3JeQhT1MRn608HpOqGbU40t0ySEXu4ILG+Fflk822WtYv21z6iECwxF3XNCPGQ
-         Mqpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798345667; x=1798950467;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iszdOrAPNKFEAnHiXOteoJby6xuBqoYLzoc0VxvT0Fk=;
-        b=v5of3HYophDfTb72u02PoQLIUsto5o30mR7ZqH4eomlv9q+0O0a1ZlRSa1q8hhcIWP
-         RuoU7Qpj+tyI18++uI5L2b6UyfCP2SxK3y+U/N1DVae+RKBPN7wJMv5z2jdJLBK9YUu4
-         l29774uzF9E+1oiu79ANp4UrSG8O7NkKaYsJFYNGcLveccGX/MqUfzlYEXQ2Sx4O4BtM
-         MRR0Bn1TSTb6Ba/ZOPQcSZdoKAjEhTOJ1WwdAJamo5+lvpRR3B+rgTyz/KPa0bUhBNtv
-         v32Enx/Udbi6McRjtN6OAb11jeeErpo87dXLq7AaQ1I5rFApcqztB2Kq4KK5rYS4KbYr
-         ixYQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0pp9GTRyPgM7Rk+S7LC60BGjm+0Gm6pqvg19CqZ88PThpqOU2d07SnFvSQu95MjC8S2CQOu5dy4Ao/M0H@vger.kernel.org
-X-Gm-Message-State: AB4q+uHz+kkBKZxMHcVDiQMBGzT6/kGKo3kL7mLpg/uyJvhfO5YNr3Og
-	0j3x0XzwXRLFn2oddPtr3waOt9/7RXGFeaulLkiPV7+42llin/jevrnV
-X-Gm-Gg: AZFdTZcgtQKd9wAxjml+Ghp5N7TZiqy2u7jbHVkgWwP1iiTTm/HviFuykIBtrOAAMWu
-	NonqFNZe/+mX/6roRsl1ch6tEs5Z4TXMG/CSCwIWCcCm0Ovvg6GAHmOE58V5OIET7OgU33N+Y0X
-	L6kT998IJqLcA5hXAYabKbbNtd5xxuKutL1NsRJCHXKDcBFPRakNeB4yk46zsK+oYyRrcgnUP73
-	EmAUKOlUgRJyLRAMTolejP1BXXIvIm0ewbPqR+KYnJkdQiLdtX3tx0KfdpIflcqbT82oWFWQne+
-	XclWTqc08UtaTIRVadaQDYZY+EcFSMA1hQncBSzdHp3NCklcXsNz4St2IxcpesvxJh+5mQ38ozI
-	l6rPB2MvHXb0heopzOevdw3GQO/Xis9Km8wuKSdqEVKjTGcd4++TIwgW9OuUca4zf5uB8FH2bIS
-	jq8B73c+BPQ35kltpGdVKcxU9Kzy6p8g33VoVI0WrU+BhGF2mNeDvIZS9brb+vIwphUE7eNc3vq
-	vewZ9K11roPmmyoHx63OIBpx9plo8hvhOsZZoRSHPhNh7nG2AfSnxVeZfFVm1jvR4A33f/LPYJA
-	dzcMUy51NLsgJO2HkKZfisJ6RDwsND1fFBR36zKvqUYDDr5W7gNsR7Lh4/cejRkZB+39lwQMh1w
-	mj0Ff5kCnOLJxxZMKiDO7VEPJaQQvhjREpFNpkUkcP7ZIUD6Qmer5HbcJScKy6MlW9PWKA7zBK9
-	BmU5eQ7o8mu9xd1RE3tZD1fFid3SBv1zlW9MzIqxCZRVJfR84XJ4y0
-X-Received: by 2002:a05:620a:17ab:b0:954:16db:36e8 with SMTP id af79cd13be357-9562c9bdda9mr3206498685a.48.1798345667110;
-        Sat, 26 Dec 2026 20:27:47 -0800 (PST)
-Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9527177d31bsm1785937685a.9.2026.12.26.20.27.45
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 20:27:46 -0800 (PST)
-From: Olivier Pinard <olivierpinard92@gmail.com>
-X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
-Message-ID: <0e98b021-6b81-49bb-95ca-3a91547e4431@gmail.com>
-Date: Sat, 26 Dec 2026 23:27:14 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AafeHFrw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909FC1F000DA;
+	Sun, 27 Dec 2026 04:37:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798346236;
+	bh=eEvE1KFtyuxrZnOrCqe6cMuxMy8f7ppIX3O3foxcXn0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=AafeHFrwjZ27xOFT4gLodKhN2HTVFkEyX7gHhnBcLSuqiAMlKSSv5/jjSllSyZb/m
+	 RVawTMu2CF5roOZTtz9FJ3v23zUNGTNmdW5/QzDU6UgbauYHKsUy7SHm63L7kHkTQb
+	 btHEE298HLOExWYORQp2TOVhlqX4VJxNMl2+auyKZh5t0NPF6hVbHNscjQtWf5SHCw
+	 LtrOkIbbPDnEqaMF6xspj43wfuuJ5asUp5gu6PfEsVQOhD3ZFxU5cY+sOMMa3G+Ds7
+	 IzoN6ULT6ZHuYGSd1geXN5N/hgELnG3Q0loG/yC5/0pn2MILzrbYZ+G1gN0aoRiPto
+	 C6vHr3o1r0/Gg==
+Message-ID: <sashiko-outbox-289403@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] misc: fastrpc: Sync mapped buffers around
+ invocations
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261227-fix-fastrpc-v2-1-b30126789f57@oss.qualcomm.com>
+References: <20261227-fix-fastrpc-v2-1-b30126789f57@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -95,372 +60,220 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH v3] drm/msm/gem: Don't unmap shared buffers from a shared GPU
- VM on close
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <4b5c104d-0ed1-41cf-9915-63a80c2a2b0f@gmail.com>
-Content-Language: en-US
-In-Reply-To: <4b5c104d-0ed1-41cf-9915-63a80c2a2b0f@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Sun, 27 Dec 2026 04:37:16 +0000
 
-GPUs without per-process address spaces (a2xx to a5xx) use one VM,
-gpu->vm, for every context. msm_gem_close() tears down the buffer's VMA
-in ctx->vm, so when one process closes its handle, the mapping also
-disappears for every other process that still uses the buffer. Userspace
-caches the iova, so the other process keeps submitting jobs with an
-address that is no longer mapped.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issues to consider:
+- [High] misc: fastrpc: unpaired dma_buf_end_cpu_access() in
+  fastrpc_sync_maps()
+- [High] misc: fastrpc: ERESTARTSYS in fastrpc_put_args() hangs or
+  double-cleans ctx
+- [High] misc: fastrpc: ERESTARTSYS in fastrpc_get_args() causes
+  double-put UAF
+- [High] misc: fastrpc: UAF on sess->dev and ctx->retval race in
+  fastrpc_sync_maps()
+- [Medium] misc: fastrpc: whole-buffer invalidation discards shared
+  dma-buf cache lines
+- [Medium] misc: fastrpc: redundant O(K) full-buffer syncs in
+  fastrpc_sync_maps()
+- [Medium] misc: fastrpc: unnecessary dma-buf sync on coherent context
+  banks
+- [Medium] misc: fastrpc: double cache sync on transient dma-bufs around
+  invoke
+--
 
-With a Wayland compositor this happens whenever a client exits while its
-last buffer is still on screen. On a Samsung Galaxy S5 (Adreno 330),
-starting and closing glmark2 windows under Hyprland gives a burst of
+commit 8eb31fa02c72fcc22d14b0efaef54adee14ea152
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-  *** fault: iova=         6ed87c0, flags=0
+misc: fastrpc: Sync mapped buffers around invocations
 
-at addresses spread over the size of the closed window's buffer, then
-"hangcheck detected gpu lockup", from which the GPU does not recover.
+This commit adds fastrpc_sync_maps() to call dma_buf_end_cpu_access() on
+mapped argument buffers before sending a FastRPC invocation and
+dma_buf_begin_cpu_access() on mapped output buffers after the DSP replies.
 
-Newer GPUs are affected as well if creating the per-process VM fails,
-because the context then falls back to gpu->vm.
+> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+> index ea0adc8f8d750..42a3f731fa245 100644
+> --- a/drivers/misc/fastrpc.c
+> +++ b/drivers/misc/fastrpc.c
+> @@ -1157,6 +1157,32 @@ static struct fastrpc_phy_page *fastrpc_phy_page_s=
+tart(struct fastrpc_invoke_buf
+>  	return (struct fastrpc_phy_page *)(&buf[len]);
+>  }
+> =20
+> +static int fastrpc_sync_maps(struct fastrpc_invoke_ctx *ctx, bool for_de=
+vice)
+> +{
+> +	int inbufs =3D REMOTE_SCALARS_INBUFS(ctx->sc);
+> +	int i, err;
 
-Mark gpu->vm as shared, leave its VMAs alone in msm_gem_close(), and tear
-them down when the last handle or dma-buf is gone. This can't be left to
-msm_gem_free_object(), because the VMA holds a reference to the object.
+[Severity: Medium]
+Should fastrpc_sync_maps() skip syncing when the compute context bank is
+already cache-coherent?
 
-Count handles and dma-bufs separately from vma_ref, which framebuffers
-hold as well. They only need the VMA in kms->vm, and their cleanup should
-not have to wait for the GPU.
+On dma-coherent SoCs such as sm8550, dma_dev_need_sync(ctx->fl->sctx->dev)
+is false, yet this still acquires the exporter's buffer->lock on every
+invocation, flushes any unrelated non-coherent attachments or vmaps on
+shared buffers, and runs __dma_buf_begin_cpu_access() ->
+dma_resv_wait_timeout() on every output buffer.  Checking
+dma_dev_need_sync(ctx->fl->sctx->dev) first would avoid that overhead on
+coherent platforms.
 
-A submit or GET_IOVA that races with the last close could create the VMA
-again after it was torn down, so refuse that in the shared VM, as if the
-handle had been closed first.
+> +	for (i =3D 0; i < ctx->nbufs; i++) {
+> +		struct fastrpc_map *map =3D ctx->maps[i];
+> +
+> +		if (!map || (map->attr & FASTRPC_ATTR_SECUREMAP) ||
+> +		    !ctx->args[i].length)
+> +			continue;
 
-Also take the reference for a dma-buf only after the export succeeded, so
-that a failed one doesn't leave the VMA behind.
+[Severity: Medium]
+Can this loop sync the same dma-buf repeatedly when multiple arguments
+slice one shared buffer?
 
-Fixes: 111fdd2198e6 ("drm/msm: drm_gpuvm conversion")
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Olivier Pinard <OlivierPinard92@gmail.com>
----
-Please don't use v2, it can deadlock: it waited for the GPU with the
-object lock held, which gpu->worker needs to retire a submit. Thanks to
-the Sashiko review for finding it.
+When multiple arguments in one invocation reference the same fd,
+fastrpc_create_maps() places the same struct fastrpc_map in multiple
+ctx->maps[] slots (up to 510 per ioctl), so each slice repeats full-buffer
+cache maintenance, exporter mutex locking, and dma_resv waits.
+Deduplicating unique map->buf pointers across the loop, upgrading to
+DMA_BIDIRECTIONAL when an output argument also references the buffer,
+would avoid the redundant syncs.
 
-v2: https://lore.kernel.org/linux-arm-msm/4b5c104d-0ed1-41cf-9915-63a80c2a2b0f@gmail.com/
-v1: https://lore.kernel.org/linux-arm-msm/cf4cb481-f091-4696-b265-9fe3c63f799b@gmail.com/
+> +		if (for_device)
+> +			err =3D dma_buf_end_cpu_access(map->buf, i < inbufs ?
+> +						     DMA_TO_DEVICE : DMA_BIDIRECTIONAL);
+> +		else if (i >=3D inbufs)
+> +			err =3D dma_buf_begin_cpu_access(map->buf, DMA_FROM_DEVICE);
+> +		else
+> +			continue;
+> +		if (err)
+> +			return err;
+> +	}
 
-Changes in v3:
-- Only wait without locks held.
-- Refuse to create or use a VMA in the shared VM once the last handle is
-  closed. A submit or GET_IOVA racing with the close could create it again
-  after the teardown, and nothing would have freed it.
-- Drop the last reference under the object lock, and use share_gen to
-  notice that the object was opened and closed again during the wait.
-- Take the reference for a dma-buf only after the export has succeeded.
+[Severity: High]
+Is it safe to call dma_buf_end_cpu_access() here without a matching prior
+dma_buf_begin_cpu_access()?
 
-Not changed:
-- The release of the last dma-buf can still wait for the GPU, as
-  msm_gem_close() already does.
-- If the locks can't be taken (-ENOMEM), the VMA stays and warns.
-- The lock in the last put isn't new contention for per-process VMs,
-  msm_gem_close() takes it there as well.
+The dma-buf API requires dma_buf_end_cpu_access() to terminate CPU access
+started with dma_buf_begin_cpu_access(), but input buffers never call
+begin_cpu_access() at all and output buffers call end_cpu_access() first.
+On udmabuf, end_cpu_udmabuf() returns -EINVAL when ubuf->sg was never
+allocated by begin_cpu_udmabuf(), regressing udmabuf-backed invocations;
+on stateful exporters like omapdrm, omap_gem_dmabuf_end_cpu_access()
+unconditionally calls omap_gem_put_pages() and underflows the pin count.
 
-Tested on an Adreno 330 only (Samsung Galaxy S5, MSM8974 Pro), on 7.3.10
-with GPU runtime PM and an A330 power-up fix that isn't in mainline. A
-stress program races submits with the last close and with a reopen
-through a dma-buf. With v2 it deadlocked in the second run, in less than
-a minute, as the review predicted. With v3 it did about 7800 rounds
-without a deadlock, fault, lockup or leaked object, and in one of the runs
-36 submits were refused after the last close. 92 glmark2 windows under
-Hyprland were fine as well.
+Mid-loop errors in fastrpc_sync_maps(ctx, true) or later failures in
+fastrpc_invoke_send() also leave earlier end_cpu_access() calls
+unbalanced.  On the completion path (for_device =3D=3D false), returning on
+the first error skips syncing the remaining mapped output buffers.
 
-With PROVE_LOCKING, DEBUG_ATOMIC_SLEEP and DEBUG_LIST, v3 did about 1400
-more rounds and 8 windows without a report. The CPU clock driver was left
-out there, because it triggers an unrelated lockdep report at boot.
+[Severity: Medium]
+Can whole-buffer DMA_FROM_DEVICE invalidation here discard dirty CPU cache
+lines in other slices of a shared dma-buf?
 
-The fallback on a6xx and later is untested. This version, on msm-next, is
-build-tested only (arm and arm64, W=1).
+FastRPC allows arguments to address sub-ranges of a larger shared dma-buf,
+with fastrpc_get_args() computing the offset from vma->vm_start.  On
+non-coherent arm64, dma_buf_begin_cpu_access(map->buf, DMA_FROM_DEVICE)
+invalidates the entire scatterlist via dcache_inval_poc_nosync() without
+writeback, so if another thread is writing CPU data into a disjoint slice
+of the same cached dma-buf while an invocation completes, those dirty
+cache lines are silently lost.
 
- drivers/gpu/drm/msm/msm_gem.c       | 107 ++++++++++++++++++++++++++--
- drivers/gpu/drm/msm/msm_gem.h       |  27 +++++++
- drivers/gpu/drm/msm/msm_gem_prime.c |  11 +--
- drivers/gpu/drm/msm/msm_gpu.c       |   1 +
- 4 files changed, 137 insertions(+), 9 deletions(-)
+[ ... ]
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index 6ee0e7d146..c949dd2b3b 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -45,7 +45,7 @@ static void update_ctx_mem(struct drm_file *file, ssize_t size)
- 
- static int msm_gem_open(struct drm_gem_object *obj, struct drm_file *file)
- {
--	msm_gem_vma_get(obj);
-+	msm_gem_share_get(obj);
- 	update_ctx_mem(file, obj->size);
- 	return 0;
- }
-@@ -59,7 +59,7 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- 	struct drm_exec exec;
- 
- 	update_ctx_mem(file, -obj->size);
--	msm_gem_vma_put(obj);
-+	msm_gem_share_put(obj);
- 
- 	/*
- 	 * If VM isn't created yet, nothing to cleanup.  And in fact calling
-@@ -77,6 +77,10 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- 	if (msm_context_is_vmbind(ctx))
- 		return;
- 
-+	/* Other contexts may still use the VMA, see msm_gem_share_put() */
-+	if (to_msm_vm(ctx->vm)->shared)
-+		return;
-+
- 	/*
- 	 * TODO we might need to kick this to a queue to avoid blocking
- 	 * in CLOSE ioctl
-@@ -117,6 +121,82 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
- #endif
- }
- 
-+/* Returns a reference to the shared GPU VM if obj has a VMA in it */
-+static struct drm_gpuvm *get_shared_vm_locked(struct drm_gem_object *obj)
-+{
-+	struct drm_gpuvm_bo *vm_bo;
-+
-+	msm_gem_assert_locked(obj);
-+
-+	drm_gem_for_each_gpuvm_bo (vm_bo, obj) {
-+		if (to_msm_vm(vm_bo->vm)->shared)
-+			return drm_gpuvm_get(vm_bo->vm);
-+	}
-+
-+	return NULL;
-+}
-+
-+/*
-+ * Get/put for the VMA in the shared GPU VM
-+ *
-+ * Userspace of any context may have cached the iova, so the VMA has to stay
-+ * until the last handle and dma_buf are gone.
-+ */
-+
-+void msm_gem_share_get(struct drm_gem_object *obj)
-+{
-+	atomic_inc(&to_msm_bo(obj)->share_ref);
-+	msm_gem_vma_get(obj);
-+}
-+
-+void msm_gem_share_put(struct drm_gem_object *obj)
-+{
-+	struct msm_gem_object *msm_obj = to_msm_bo(obj);
-+	struct drm_gpuvm *vm;
-+	struct drm_exec exec;
-+	unsigned int gen;
-+
-+	msm_gem_vma_put(obj);
-+
-+	/* Fast path, this isn't the last one: */
-+	if (atomic_add_unless(&msm_obj->share_ref, -1, 1))
-+		return;
-+
-+	/*
-+	 * A submit that had the obj lock before us has added its fence by now,
-+	 * and later ones fail in get_user_vma_locked().
-+	 */
-+	msm_gem_lock(obj);
-+	if (!atomic_dec_and_test(&msm_obj->share_ref)) {
-+		msm_gem_unlock(obj);
-+		return;
-+	}
-+	gen = ++msm_obj->share_gen;
-+	vm = get_shared_vm_locked(obj);
-+	msm_gem_unlock(obj);
-+
-+	if (!vm)
-+		return;
-+
-+	/*
-+	 * Don't wait with the obj lock held, retiring a submit needs it.
-+	 */
-+	dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP, false,
-+			      MAX_SCHEDULE_TIMEOUT);
-+
-+	/*
-+	 * If the object was opened again in the meantime, then the VMA may be
-+	 * in use again, even if it was closed since then.  The last one to
-+	 * close it tears the VMA down.
-+	 */
-+	if (!msm_gem_lock_vm_and_obj(&exec, obj, vm) &&
-+	    !atomic_read(&msm_obj->share_ref) && msm_obj->share_gen == gen)
-+		put_iova_spaces(obj, vm, true, "share_put");
-+
-+	drm_exec_fini(&exec);     /* drop locks */
-+	drm_gpuvm_put(vm);
-+}
-+
- static void update_lru_active(struct drm_gem_object *obj)
- {
- 	struct msm_drm_private *priv = obj->dev->dev_private;
-@@ -528,10 +608,27 @@ void msm_gem_unpin_active(struct drm_gem_object *obj)
- 	update_lru_active(obj);
- }
- 
-+/*
-+ * For objects that userspace looked up by handle.  If the last handle was
-+ * closed since then, msm_gem_share_put() may be done already, and nobody
-+ * would tear down a VMA that is created in the shared VM now.
-+ */
-+static struct drm_gpuva *get_user_vma_locked(struct drm_gem_object *obj,
-+					     struct drm_gpuvm *vm,
-+					     u64 range_start, u64 range_end)
-+{
-+	msm_gem_assert_locked(obj);
-+
-+	if (to_msm_vm(vm)->shared && !atomic_read(&to_msm_bo(obj)->share_ref))
-+		return ERR_PTR(-EINVAL);
-+
-+	return get_vma_locked(obj, vm, range_start, range_end);
-+}
-+
- struct drm_gpuva *msm_gem_get_vma_locked(struct drm_gem_object *obj,
- 					 struct drm_gpuvm *vm)
- {
--	return get_vma_locked(obj, vm, 0, U64_MAX);
-+	return get_user_vma_locked(obj, vm, 0, U64_MAX);
- }
- 
- static int get_and_pin_iova_range_locked(struct drm_gem_object *obj,
-@@ -596,7 +693,7 @@ int msm_gem_get_iova(struct drm_gem_object *obj, struct drm_gpuvm *vm,
- 	int ret = 0;
- 
- 	msm_gem_lock_vm_and_obj(&exec, obj, vm);
--	vma = get_vma_locked(obj, vm, 0, U64_MAX);
-+	vma = get_user_vma_locked(obj, vm, 0, U64_MAX);
- 	if (IS_ERR(vma)) {
- 		ret = PTR_ERR(vma);
- 	} else {
-@@ -639,7 +736,7 @@ int msm_gem_set_iova(struct drm_gem_object *obj,
- 		ret = clear_iova(obj, vm);
- 	} else {
- 		struct drm_gpuva *vma;
--		vma = get_vma_locked(obj, vm, iova, iova + obj->size);
-+		vma = get_user_vma_locked(obj, vm, iova, iova + obj->size);
- 		if (IS_ERR(vma)) {
- 			ret = PTR_ERR(vma);
- 		} else if (GEM_WARN_ON(vma->va.addr != iova)) {
-diff --git a/drivers/gpu/drm/msm/msm_gem.h b/drivers/gpu/drm/msm/msm_gem.h
-index 3825e8f07a..263617d50e 100644
---- a/drivers/gpu/drm/msm/msm_gem.h
-+++ b/drivers/gpu/drm/msm/msm_gem.h
-@@ -137,6 +137,14 @@ struct msm_gem_vm {
- 	/** @managed: is this a kernel managed VM? */
- 	bool managed;
- 
-+	/**
-+	 * @shared: is this gpu->vm?
-+	 *
-+	 * Every context uses it on GPUs without per-process address spaces,
-+	 * and any context can fall back to it on the others.
-+	 */
-+	bool shared;
-+
- 	/**
- 	 * @unusable: True if the VM has turned unusable because something
- 	 * bad happened during an asynchronous request.
-@@ -259,11 +267,30 @@ struct msm_gem_object {
- 	 * torn down.
- 	 */
- 	atomic_t vma_ref;
-+
-+	/**
-+	 * @share_ref: Number of open userspace handles and dma_buf exports.
-+	 *
-+	 * Like @vma_ref, but without the framebuffers, which don't use the
-+	 * GPU.  When it drops to zero, the VMA in the shared GPU VM will be
-+	 * torn down.
-+	 */
-+	atomic_t share_ref;
-+
-+	/**
-+	 * @share_gen: Incremented when share_ref drops to zero.
-+	 *
-+	 * Tells msm_gem_share_put() if the object was opened and closed again
-+	 * while it waited for the GPU.  Protected by the obj lock.
-+	 */
-+	unsigned int share_gen;
- };
- #define to_msm_bo(x) container_of(x, struct msm_gem_object, base)
- 
- void msm_gem_vma_get(struct drm_gem_object *obj);
- void msm_gem_vma_put(struct drm_gem_object *obj);
-+void msm_gem_share_get(struct drm_gem_object *obj);
-+void msm_gem_share_put(struct drm_gem_object *obj);
- 
- int msm_gem_prot(struct drm_gem_object *obj);
- int msm_gem_pin_vma_locked(struct drm_gem_object *obj, struct drm_gpuva *vma);
-diff --git a/drivers/gpu/drm/msm/msm_gem_prime.c b/drivers/gpu/drm/msm/msm_gem_prime.c
-index e1e74e9b7e..90e750449a 100644
---- a/drivers/gpu/drm/msm/msm_gem_prime.c
-+++ b/drivers/gpu/drm/msm/msm_gem_prime.c
-@@ -47,7 +47,7 @@ static void msm_gem_dmabuf_release(struct dma_buf *dma_buf)
- {
- 	struct drm_gem_object *obj = dma_buf->priv;
- 
--	msm_gem_vma_put(obj);
-+	msm_gem_share_put(obj);
- 	drm_gem_dmabuf_release(dma_buf);
- }
- 
-@@ -91,9 +91,8 @@ struct dma_buf *msm_gem_prime_export(struct drm_gem_object *obj, int flags)
- 	if (to_msm_bo(obj)->flags & MSM_BO_NO_SHARE)
- 		return ERR_PTR(-EPERM);
- 
--	msm_gem_vma_get(obj);
--
- 	struct drm_device *dev = obj->dev;
-+	struct dma_buf *dma_buf;
- 	struct dma_buf_export_info exp_info = {
- 		.exp_name = KBUILD_MODNAME, /* white lie for debug */
- 		.owner = dev->driver->fops->owner,
-@@ -104,7 +103,11 @@ struct dma_buf *msm_gem_prime_export(struct drm_gem_object *obj, int flags)
- 		.resv = obj->resv,
- 	};
- 
--	return drm_gem_dmabuf_export(dev, &exp_info);
-+	dma_buf = drm_gem_dmabuf_export(dev, &exp_info);
-+	if (!IS_ERR(dma_buf))
-+		msm_gem_share_get(obj);
-+
-+	return dma_buf;
- }
- 
- int msm_gem_prime_pin(struct drm_gem_object *obj)
-diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
-index 9c4b07ed4c..1de279a436 100644
---- a/drivers/gpu/drm/msm/msm_gpu.c
-+++ b/drivers/gpu/drm/msm/msm_gpu.c
-@@ -1016,6 +1016,7 @@ int msm_gpu_init(struct drm_device *drm, struct platform_device *pdev,
- 		ret = PTR_ERR(gpu->vm);
- 		goto fail;
- 	}
-+	to_msm_vm(gpu->vm)->shared = true;
- 
- 	memptrs = msm_gem_kernel_new(drm,
- 		sizeof(struct msm_rbmemptrs) * nr_rings,
+> @@ -1293,6 +1319,8 @@ static int fastrpc_get_args(u32 kernel, struct fast=
+rpc_invoke_ctx *ctx)
+>  		rpra[i].dma.offset =3D (u64) ctx->args[i].ptr;
+>  	}
+> =20
+> +	err =3D fastrpc_sync_maps(ctx, true);
+> +
+>  bail:
 
-base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
--- 
-2.98.0
+[Severity: High]
+What happens if dma_buf_end_cpu_access() returns -ERESTARTSYS here?
 
+Exporters are allowed to return -ERESTARTSYS from end_cpu_access() (for
+example i915_gem_end_cpu_access() waits interruptibly).  Because
+fastrpc_internal_invoke() jumps to bail: on error from fastrpc_get_args(),
+-ERESTARTSYS parks the unsent ctx on fl->interrupted before
+fastrpc_invoke_send() has taken the worker reference on ctx->refcount.
+
+When the fd is closed, fastrpc_device_release() assumes every parked ctx
+holds two references: it queues &ctx->put_work and calls
+fastrpc_context_put(ctx), dropping the sole refcount to zero and freeing
+ctx while &ctx->put_work is still queued (use-after-free and double put).
+On syscall restart, wait: blocks forever for a request that was never
+sent.
+
+[Severity: Medium]
+Does this sync transient dma-bufs twice on non-coherent platforms?
+
+For a dma-buf fd not pre-mapped in fl->maps, fastrpc_create_maps() ->
+fastrpc_map_attach() calls dma_buf_map_sgt_unlocked() without
+DMA_ATTR_SKIP_CPU_SYNC, which already syncs the full buffer for the device
+in iommu_dma_map_sg().  Calling fastrpc_sync_maps(ctx, true) immediately
+afterwards cleans the full buffer a second time, and on exit
+fastrpc_sync_maps(ctx, false) followed by fastrpc_free_map() ->
+dma_buf_unmap_sgt_unlocked() invalidates the full buffer twice.
+
+[ ... ]
+
+> @@ -1312,6 +1340,12 @@ static int fastrpc_put_args(struct fastrpc_invoke_=
+ctx *ctx,
+> =20
+>  	inbufs =3D REMOTE_SCALARS_INBUFS(ctx->sc);
+> =20
+> +	if (ctx->retval !=3D -EPIPE) {
+> +		ret =3D fastrpc_sync_maps(ctx, false);
+> +		if (ret)
+> +			goto cleanup_fdlist;
+> +	}
+
+[Severity: High]
+Can -ERESTARTSYS from dma_buf_begin_cpu_access() park an already-completed
+ctx on fl->interrupted?
+
+dma_buf_begin_cpu_access() unconditionally calls
+__dma_buf_begin_cpu_access() -> dma_resv_wait_timeout(..., true, ...),
+which returns -ERESTARTSYS if a signal arrives while waiting on an
+unsignaled write fence.  fastrpc_put_args() then jumps to cleanup_fdlist:
+(releasing fdlist[] maps while skipping remaining output syncs and inline
+copy_to_user()) and returns -ERESTARTSYS, so fastrpc_internal_invoke()
+parks ctx on fl->interrupted.
+
+On syscall restart, fastrpc_internal_invoke() jumps back to wait:.  In
+normal rpmsg mode, the single-shot complete(&ctx->work) was already
+consumed so the thread hangs forever; in poll mode, fastrpc_put_args()
+runs a second time over ctx->fdlist[], which can match a newly created
+FASTRPC_MAP_DMA_HANDLE map reusing the same fd and drop its reference
+(use-after-free).
+
+[Severity: High]
+Can fastrpc_sync_maps() dereference a freed sess->dev if
+fastrpc_rpmsg_remove() runs concurrently?
+
+fastrpc_cb_init() stores sess->dev without taking a device reference, and
+dma_buf_attach() does not call get_device(dev) either.  Here ctx->retval
+is read without a lock (racing with fastrpc_notify_users() and with
+fastrpc_rpmsg_callback() in poll mode) and does not stop
+fastrpc_rpmsg_remove() from destroying sess->dev while fastrpc_sync_maps()
+is in flight:
+
+CPU0                                 CPU1
+fastrpc_put_args()
+  if (ctx->retval !=3D -EPIPE)
+                                     fastrpc_rpmsg_remove()
+                                       fastrpc_notify_users()
+                                         ctx->retval =3D -EPIPE
+                                       fastrpc_cb_devices_destroy()
+                                         of_platform_device_destroy()
+  fastrpc_sync_maps(ctx, false)
+    dma_buf_begin_cpu_access()
+      ...
+        dma_sync_sgtable_for_cpu(a->dev, ...)  <-- use-after-free
+
+fastrpc_get_args() has the same use-after-free window against
+fastrpc_rpmsg_remove() when calling fastrpc_sync_maps(ctx, true).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-fix-fastrp=
+c-v2-1-b30126789f57@oss.qualcomm.com?part=3D1
