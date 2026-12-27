@@ -1,99 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798367955;
-	b=XKqlgpx4o969c0UwUg3ppRMiM7Y67F3SGRY6j0PRI2MNf+1OS8/itRGqY+xzle6vH03A
-	 mcX63TBuOA4HBVmULgYxhBhI3dDVw9B+MEBtqNtsCE8GAr3D4E+PfJiZdad7bjyRzjkPf
-	 jpeiyZRE/N1Lr75qwnpFzLHstvY017fQElR+/5o6b5mGqnvKtch43IRNffpDuPwLYonCz
-	 PMS3CAmIpv3L958GmhuB7ZuaDNSzEk529vNU51lvXKy6sMQ06i65J3fByXe+GoqUP8LFb
-	 aLyKiYAty78XudpbX0jKGtT+kCi5+RqksqB2jkBgzKaOnejMZ+jI3c1n3ojE61O+urg==
+	t=1798370004;
+	b=1j4rIxcy5yHyRfPFdJbLkG9Tcumc9HvovRYkemg+29C4l0/Nwyqt9XS0bNIOppPupzuY
+	 hoYs0l8PlLlBVGA/VgnfBAPeleTfeEz5XQ4CWOig74zVFSW4be5Zo3DqwUDmtXG34cufX
+	 HfdiFQ+KecYkxEw+TqWazVhII9EZBvzEWTlC58q9J4deJwbi54c8dMkkyM//GD5c36n9a
+	 cUpsOYBOjtPuuzRFy1GUwoBEaUDKZ3xZF8wGTXnZrP7jyTfwEAdaqESWUdAnPYj6/a4vA
+	 qgf185dTpJN7s1V6AQT6hXvylBWYWOqCDG7MJylu5eZ7q9OOCMwGXzOfucb4G7XXasw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798367955;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=FFAz+KaaGGtKWuObP+Te9KY3D0j8rJ1QwmkMz9KstzM=;
-	b=SQNJAKXTtWHbNLEgUeK4lO2TSg59Yql9X0N64csuSQ+ntklk9gbUmNE0z7ipJjdOMZ3c
-	 SP6m7MTpE4BXFKMjzhC/k9XjiIrEu9X+MHsR5wcGLdpSJh4JKnwYPYYHdIaCfuA01j+Rr
-	 DDW5ZImk+QA1RixWSEncK8S8hbC5TimvriLDHSF/ASbdKojT61gmBdFb+fX7bygQ679kK
-	 49UAO/FZcMizaibcye5mVT5ZWXDJmntI3ifEZQ1KzdWC307le5idy3oDoFG5p3KMCGaDL
-	 g/OWSDVVBAeuM57pCgfpNpO2BCgLF+R/FggsI0eqvGNUfvE7OUIjQicToKZFHwUiYhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370004;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yyQLrNbcETlTa81GyTJnQbwor+0eizlzvc3TGJ3SF2k=;
+	b=J0ZKcaYWPdRNtsPio7lTvE1DYRLNuLv8/rv29/g77NsRzEgChMXr3mxfxba/WN/HhSG8
+	 A+CBY5H74oXXEcx2kRtgvWBydamH9hirOGp/OGD+wwmA9tosj9Mav3nU9DGHvxhwLw6rj
+	 KePWrCRqmiQlZf5vmj6CtoN1ER+Wag4xbbIEv8gq7lMVN8ciNp194OuLFmDo1S0PZFKCv
+	 q3qoeQhshmK7+RlLNI5uS8o16PphIb7GxP7yFWEsWX3j6UmnJaF8LgdrBgLDwC+OlB0s2
+	 fQcERYEIyfmMJe7q48Idso9tWhNZuzOuEwMFR1DtRNpFoto4vMmFEt8brR/qtWBwDCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCWqwi87;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qErpmz0V;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF34606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 10:39:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF34606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9434A606A31A;
+	Sun, 27 Dec 2026 11:13:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9434A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCWqwi87
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so2844500f8f.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 02:39:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798367954; x=1798972754; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=FFAz+KaaGGtKWuObP+Te9KY3D0j8rJ1QwmkMz9KstzM=;
-        b=VCWqwi872x7e7v/SJ5wPcIo2CkOEix/4MfbIHEaFNluSmX75pZE5RYSRMgBNflnGDt
-         z4GacVAWCyMIJklQ3wsFuFmk6BSm9PgKoVpx8U5bQwwSnm1SRJTFPzsCaeuwSXhCsnFk
-         4so2M/ycO5494rY4A2Q5W3OyjACczKRRBYO0/N+FzBDILt9DEiDKpf/3IzxJK0fNqASC
-         WyUkeHunzjO+vgBjfMPww+7IjL0Xt7F5I5tc6A4i8z+NxCiRh1XHmio+Zm0GDIJfcine
-         Lst0ZTl8icaLvMq6eHWMLTi9xWcLYXvAcbYspI1g6zIs18hJgy6CkoeadgNsmuKz4AZ4
-         gzyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798367954; x=1798972754;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FFAz+KaaGGtKWuObP+Te9KY3D0j8rJ1QwmkMz9KstzM=;
-        b=jIu7zIYYiyZfNdZJKXjUh9zyNm5le45NQGiwO22U6pZObvWXL/fQ1Rh3cm+4p4Rv3J
-         pwlHUh8fPfDBDq4Gds7DkiNqUunKjvzrbyNQnNklZ+OhUjl/gMh1LvfjBjwjMdn6OOLa
-         syPhACq570VLssiQeyRM1lYoXu8AJ92qsFWRrnvypItA/iPJXvQi5S2ajTfaiJi3vH+W
-         75HdTlcCLsRze71U02ccc22HpO7jthYwaaQ+7yNx9HM3obHrtixUpRyg31eWzb21Fe8K
-         LKlH2nXHJiPHGaOPe5EyRxpUw3JGqFm5aY5vgrxJ4L08HJq1+HcC4GKMiYYVGEmZj83e
-         EBgQ==
-X-Gm-Message-State: AB4q+uGMH3X8uT9piV18zmaxtiTma0tyaar8+83o0PuNheY4SqKfSBvu
-	wXI5CDwqRQTbWfPf8s/fuKG7oYvVEHquBncRZbFFyVNJ0Ibbg1ZynXzxgOGz/N6T
-X-Gm-Gg: AZFdTZc37xBevstOT/yvmejJQxODGoBVjSthtEXj/AhvlkFEUxZRzprAR0XU8/fF3p+
-	hd0RvXUWCyjm+gTgVi1wO0wvEYQRym2RT51A9N+dU+LEP0LvCxOB23VnUlFOVY2PKoQTCacYKyA
-	Xb91XuLD5n3HUy9T7UYxjkZHMnNJO2vZcJd5RNTTdeQt8ej8lHGvQDCthsoNCuRglmMGC9VVMdX
-	3fOa3/BsYJOGua4Xah9XofKtJLKQ+UM5FtInradn+B3Gvf/+KzRZWnS236EXyaSrCsV5zeKBhtm
-	dPhtnrJy9x71WJu/dBwZmNQSJl+vYqlMx0pOwCeSmkCRR8YfW7KsyzJUi0VC+n/mF685POU6SRX
-	qc3hTvJ+S/9sKcL6pjfeF0gGZx2J/bKSIwMZUpG0vjq8seIeXIUXzYKiGjXGcPHJYKE8O5lHlRi
-	4W6Gg8Q52LIpRrvyGMqw65vM/I6OWB444tmPkbJxxY1xx6zjrLxdcyryq9YsQn4P5nstL4pPBEq
-	VjwXlfwUggXRM6y+1e09Z67ic3iZ8Q1fgoOvAuOjVA2BnVAT1Mpf6DXyZV23ftfH6GKdrQ2KGj5
-	Zfz1RSIKCbRIRPY52VQHknYHM8Ut3UAmMxJvrvAKWUg0/sy8bZg8PACqJVJdllZpPEqaLYgjDoM
-	C952TRIGYV6rTRhHlCDYfJGc3mQrx9rbKU47ryA==
-X-Received: by 2002:a05:6000:420a:b0:4f1:580e:4506 with SMTP id ffacd0b85a97d-4f1580e487fmr9185799f8f.20.1798367953548;
-        Sun, 27 Dec 2026 02:39:13 -0800 (PST)
-Received: from [192.168.1.11] (a109-51-194-97.cpe.netcabo.pt. [109.51.194.97])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm30930325f8f.55.2026.12.27.02.39.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 02:39:13 -0800 (PST)
-Message-ID: <d34d0fa81a6214de8351ca947982111280a04d99.camel@gmail.com>
-Subject: Re: [PATCH] remoteproc: qcom: Report a running remoteproc to new
- SSR notifiers
-From: Vladlen Grachev <webholt@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, Bjorn
- Andersson <andersson@kernel.org>, Mathieu Poirier
- <mathieu.poirier@linaro.org>, Srinivas Kandagatla	 <srini@kernel.org>
-Date: Sun, 27 Dec 2026 10:39:12 +0000
-In-Reply-To: <sashiko-outbox-289246@kernel.org>
-References: <20261226-op3t-ssr-replay-v1-1-7e0496107225@gmail.com>
-	 <sashiko-outbox-289246@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=qErpmz0V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=yyQLrNbcETlTa81GyTJnQbwor+0eizlzvc3TGJ3SF2k=;
+	b=qErpmz0VoNCV5GzRPRqKKrZTfYGcGhJeuhra1OhtlnMJvPE7RyhnLPYJceO4MK
+	gFvj9HuSobwIteWop/1C0am23dkMm0x7mLgawMEf0iF2gYwATCGz4dGr0OQgUQxv
+	I6LvRKyB6tGZbjfFLHE14Cxz43RmwSmi7r0poclGyKvLs=
+Received: from arm-ubuntu2604-20260523.apptest.webapptest.oraclevcn.com (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD396ed8jBrZuN6RQ--.7903S2;
+	Sun, 27 Dec 2026 19:12:34 +0800 (CST)
+From: Yan Junzhe <yan_kernel@163.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Xin Liu <xin.liu@oss.qualcomm.com>, Liam Girdwood <lgirdwood@gmail.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+ Jizhou Tong <fqwqf@fqwqf.xyz>, linux-sound@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: codecs: wcd-common: skip the IRQ status read
+ without a regmap
+Date: Sun, 27 Dec 2026 19:12:28 +0800
+Message-ID: <179836994899.783807.13682305128230187343@163.com>
+In-Reply-To: <179812626539.962067.7455501718550164356.b4-ty@b4>
+References: <20261212-wcd938x-rx-irq-followup-v1-1-11f5c9ed3365@163.com>
+ <sashiko-outbox-265045@kernel.org>
+ <179705471883.218501.173821693514611031@163.com>
+ <20261224023902.952642-1-xin.liu@oss.qualcomm.com>
+ <179808695436.154218.10228006734580096223@163.com>
+ <179812626539.962067.7455501718550164356.b4-ty@b4>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,34 +72,17 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:_____wD396ed8jBrZuN6RQ--.7903S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUa89KUUUUU
+X-CM-SenderInfo: 51dqsyphuqvzi6rwjhhfrp/xtbC-ALL7Wsw8qLzRgAA3m
 
-> [Severity: High]
-> Can replaying QCOM_SSR_AFTER_POWERUP here cause qcom-ngd-ctrl to
-enable the
-> SLIMbus controller twice on PDR-enabled platforms?
+Hi Mark,
 
-I don't think so, but please correct me if I'm missing something.
+Thanks for applying this.  Please treat it as a temporary fix; Xin Liu
+(cc) has a CI reproducer for the RX crash and will take over the follow-up
+fix.
 
-As far as I can see, qcom_slim_ngd_up_worker() waits for ctrl->qmi_up
-before it enables anything. This completion is signalled once when the
-SLIMbus QMI service shows up, and reset when it goes away. So if the
-work runs twice, the first run enables the controller, and the second
-one just times out with "QMI wait timeout" and returns.
+Thanks,
+Yan
 
-Also, if I read the code right, the driver can already get both events
-today without this patch: when it probes before the ADSP starts, it
-gets
-QCOM_SSR_AFTER_POWERUP from SSR and SERVREG_SERVICE_STATE_UP from PDR.
-
-I only have an MSM8996 device, which has no PDR for audio, so I could
-not check this on SDM845.
-
-> [Severity: Low]
-> Does info->running stay true if the remoteproc crashes with
-> rproc->recovery_disabled set?
-
-Yes, it does. But in that case the notifiers that are already
-registered don't get QCOM_SSR_BEFORE_SHUTDOWN either, so a new notifier
-just sees the same state as the others. running is cleared once the
-crashed remoteproc is stopped. I'm not sure it's worth handling
-separately, but I can look into it if needed.
