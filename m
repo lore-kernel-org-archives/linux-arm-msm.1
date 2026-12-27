@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798344474;
-	b=zkb34cnwVvdlhOVdb/CXr6PhISc5gxkNM6a/OHSCs01JSN5LuDioIUuzjVsyojuSzc4t
-	 UPJ02cru7PuIuatmA7CdvnO5cQFD1rOM02Lb0vZoP2FVxFHPNuDM+eKS/1OOH4nTGsGFC
-	 ZoW07lDFKJFjXsMiHjFL/Gs28T1l9Q7xiRNHSxT4uhywETg7Mo9RI9WYV9mgn41SB9fmE
-	 R5nWlGj0P36Q/duF6I50SE0tVS2hNB6dMUfhe9EryqoC9rkis3zYuCRW1JsrXv14YovI7
-	 rmxBrxaVSEgtz0xBeU3M5DHua6hdAeOh5wrzk/BxUSjfwFiW/m82YsU7qPTNKHEl8Zg==
+	t=1798344563;
+	b=2G0ht3ys7Ho3L2ghWfK1PilG6M1Ywz2D7aN7hUqKvQRZLW/7A93oO8YhdN49er1HNBZ1
+	 hZE9HEy5vN2mDHAFELJ8DWrFiSKi+yn4tOAXeP12Sp2z4oE+MCGW+ej3nzTBrqZEGRiPo
+	 8UTYi7K0r1UgVP9yrQiL0rGswGYWvcUjffgFMjvuhnSZF8Rbvic/DedL+Td5Bsx7VuxAP
+	 OCzl3RQ9XcJ6+tYfN0qY5iJu6bSs0aHcHVX+J5leTPlTY1WgKoeawGKlY5lcAJ8vknRfn
+	 n1YAZHCZrlYVdUvQBCBQySZXDJut5tNSWKeKa6qHQ+5WxYauaM7UQq3TNlO6+ybCwPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798344474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798344563;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=n3vP7dv0qUlQ8Grt8SNsDI3qVYbZP9BOXlwBzT9nqjc=;
-	b=kpWp9Uwyv9Y+S+JKfZv6pGo63PTt/HaFXXYDcCo2Nc0OK4pucoQP3ybT0B3GF9NDOWcI
-	 k7DU4+AKtzygtqeo11JZFWGlQuHEDLqphh2Al5Me4oNBTjaKf6IEp8YspLHL5qklgv9UJ
-	 uwIN076d8A8z96TC/3LmPtP6V7c9BxHuT1ZhfJ9MoyQaYIVYmofLluGju2/8LBTV4IJ/r
-	 EGkG1zkwq7RM/5ld6KBLTmDyvgp/ZMq6dTfKtm60amR2wgH+8AxV6G7ml1KAbciHnWt2a
-	 Pt2lrAlmc2MY7Tf+rNjNGc8J1R71Je16HVEKmlWjDteiNmk2s48U/etFHTQH3Tjlo/Q==
+	bh=e3UrUU97S1gf0Ujo4cHPBuYMZGA3COZS7y5nMhsd4J4=;
+	b=LQ/IpCFwhN8JxYs7/zhqZ3/l2Cj+jRaeeqYBvhCu3WZMY1UQ2rVNqG7Sl7XYAiBtCLg+
+	 W1/75aeMxnj83TNgUG6Fhja47Wijm66fOZP6ValPT3mPjTxv0GLJiGxppTMyIOe6gkbVV
+	 woNfz0HRI2wMqNa0ajlSYuTfU78s4MXB94KtX4UVwn9CNkwjwYcJxEQd0Q2u6v/0IfUYg
+	 PiAAzNCTdUzEDxfX8I8K7t+kIzH39EuQ5yeeUsDHWxGJ37vIjo0ijL1Pt5YZ4T/aKGnR5
+	 PM1J13pPlCdsjMayEmgm/L4i8oKXoztIvD1SU7bEiG3g95LiUpC45KvrnkfXMVC7GcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diFMtNYw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrvHMafo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035AE606A33E;
-	Sun, 27 Dec 2026 04:07:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 528A9606A33A;
+	Sun, 27 Dec 2026 04:09:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diFMtNYw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27BAD1F000DE;
-	Sun, 27 Dec 2026 04:07:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrvHMafo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875D21F000DA;
+	Sun, 27 Dec 2026 04:09:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798344473;
-	bh=n3vP7dv0qUlQ8Grt8SNsDI3qVYbZP9BOXlwBzT9nqjc=;
+	s=k20260515; t=1798344563;
+	bh=e3UrUU97S1gf0Ujo4cHPBuYMZGA3COZS7y5nMhsd4J4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=diFMtNYwQ5t3gYM20fiB9R1D939KsjHspeOgrcdUHnXMdLSGzwQ/WNgt/v5grXt1A
-	 yX9+lqxKKNFpKTP//NFGc1s18/ZJEmNEoTHL1z283jCeUcmZWTOsxldvgAjyla5K0C
-	 yP1hMnMu5BYxcy/0jqKmjH2fYEtbsCslGMwTF7Fjz7TbZ3+W2EbCHKPqtlAECMtEeO
-	 AwMLV5ROB0YIQnSMrzKlpn4nlMMaI1Wj1FimL2x4gUtfQfuVAyaCPVM3nFjw/MPDhk
-	 NFi+xpZpO0JaDK+RaMprrdqp4zGFmj8syeddkNiPzlR/pnEwyTKkHyBt1GhcEOhZRT
-	 /Yu7qN8H2tPTw==
-Message-ID: <sashiko-outbox-289359@kernel.org>
+	b=OrvHMafosQXxq1JzFhV9csmnsAY1yBLxGcQ3nTaPz5L+hbQAu7UrUsrsXYyiysuE8
+	 fgVyMjJm94wWkEwcvAQ0PUZFGf0/OQRMltACQzl4nJgJ2d9ZDkD8pHeizH5j5QZauz
+	 GcjJJb9KhA5tgsHaqId2JLs0oOCuA5rud8oNtoXXDP0F4qeBwwsWqi2XMH5cEGQpOS
+	 s+AbsLsL07YNlLQhzN0OhMAYF6kFPi1R9QPDsXPiLGMklwyuv9NfocVBNhuU9jk6qF
+	 EyemYuzjrVlk633hb30qLu8avMtjtQh+i95VzuZXbHHbBAEDa7Zudfxy5DWWwl5pmX
+	 z51+Gk8KIJTug==
+Message-ID: <sashiko-outbox-289364@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 05/48] driver core: platform: Add
- platform_get_match_data()
+Subject: Re: [PATCH RFC 09/48] nvmem: core: Add a way to get the device and
+ the offset of a cell
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
  Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-9-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
+ <20261227-b4-spmi-pmic-flat-v1-9-b3488aad9392@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -62,97 +62,112 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 04:07:52 +0000
+Date: Sun, 27 Dec 2026 04:09:22 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] driver core: platform: unsafe cached id_entry use in
-  platform_get_match_data()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] nvmem: nvmem_cell_device() bypasses cell bounds, semantics,
+  and refcounting
+- [Low] nvmem: !CONFIG_NVMEM nvmem_cell_device() stub breaks return
+  contract
 --
 
-commit 2fc9cd068c1b782031ebeb3b1f81798ee5be5f93
+commit 18cbad356c2dfc3ae0d146185896aef08993b37c
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-driver core: platform: Add platform_get_match_data()
+nvmem: core: Add a way to get the device and the offset of a cell
 
-This commit adds platform_get_match_data() to look up a platform device's
-match data from its firmware match table first and fall back to its platform
-device ID table entry.
+This commit adds nvmem_cell_device() to return the underlying nvmem_device
+and byte offset for a given nvmem_cell, along with a !CONFIG_NVMEM stub.
 
-> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-> index 7e3d874c9208d..766c77d661f07 100644
-> --- a/drivers/base/platform.c
-> +++ b/drivers/base/platform.c
-> @@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id =
-*id, struct platform_device *p
->  	return NULL;
+> diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+> index 0da4c509ad40d..acd7dcf0e5c34 100644
+> --- a/drivers/nvmem/core.c
+> +++ b/drivers/nvmem/core.c
+> @@ -2283,6 +2283,25 @@ size_t nvmem_dev_size(struct nvmem_device *nvmem)
 >  }
+>  EXPORT_SYMBOL_GPL(nvmem_dev_size);
 > =20
 > +/**
-> + * platform_get_match_data - get match data of a platform device
-> + * @pdev: platform device
+> + * nvmem_cell_device() - Get the nvmem device and the location of a give=
+n cell.
 > + *
-> + * Get the data from the firmware match table of the driver and, if ther=
-e is
-> + * none, from its platform device ID table.
+> + * @cell: nvmem cell.
+> + * @offset: returned offset of the cell in the nvmem device.
 > + *
-> + * Return: match data or NULL if there is none.
+> + * The device can be used with nvmem_device_read() and nvmem_device_writ=
+e() to
+> + * access a part of the cell. It is valid until the cell is put.
+> + *
+> + * Return: nvmem device containing the cell.
 > + */
-> +const void *platform_get_match_data(const struct platform_device *pdev)
+> +struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned=
+ int *offset)
 > +{
-> +	const struct platform_device_id *id;
-> +	const void *data;
+> +	*offset =3D cell->entry->offset;
 > +
-> +	data =3D device_get_match_data(&pdev->dev);
-> +	if (data)
-> +		return data;
-> +
-> +	id =3D platform_get_device_id(pdev);
-> +	if (!id)
-> +		return NULL;
-> +
-> +	return (const void *)id->driver_data;
+> +	return cell->entry->nvmem;
 > +}
-> +EXPORT_SYMBOL_GPL(platform_get_match_data);
+> +EXPORT_SYMBOL_GPL(nvmem_cell_device);
 
 [Severity: Medium]
-Can falling back to the cached pdev->id_entry pointer cause a use-after-free
-or return another driver's driver_data?
+Does returning the raw nvmem_device and cell->entry->offset bypass cell
+bounds, cell semantics, and refcounting?
 
-platform_match_id() stores a pointer into a candidate driver's id_table in
-pdev->id_entry, and nothing clears it on probe failure, unbind, or
-non-id_table matches.
+nvmem_cell_device() does not report the cell size, and nvmem_device_read()
+and nvmem_device_write() only check against nvmem->size, so a consumer can
+read or overwrite outside its cell.  Direct nvmem_device_write() calls also
+bypass the read_only and alignment checks enforced by cell writes.
 
-If modular driver A matches via id_table, is unbound and unloaded, and
-driver B later binds via OF or ACPI with NULL match data,
-platform_get_match_data() dereferences freed module memory (or returns
-driver A's driver_data if driver A is still loaded).
+Providers like qfprom (qfprom_fixup_dt_cell_info()) round cell->offset down
+to a 4-byte boundary and move the remainder into bit_offset, making
+cell->entry->offset wrong as a raw byte offset.  Cells with
+read_post_process hooks also forbid writes, which raw device writes bypass.
 
-__driver_attach(), bind_store(), and platform_find_device_by_driver() also
-call platform_match() -> platform_match_id() without device_lock(dev) or
-checking dev->driver, racing with platform_get_match_data():
+All other consumer APIs returning struct nvmem_device * (such as
+nvmem_device_get() and nvmem_device_find()) return a reference-counted
+handle released via nvmem_device_put().  Returning a borrowed pointer valid
+only until nvmem_cell_put() risks a refcount underflow or use-after-free.
 
-CPU0                              CPU1
-driver_A probe()
-  platform_get_match_data()
-    device_get_match_data()
-      -> NULL
-                                  __driver_attach(driver_B)
-                                    platform_match()
-                                      platform_match_id()
-                                        pdev->id_entry =3D id_B
-    id =3D pdev->id_entry  <-- data race / wrong driver_data
-    return id->driver_data
+Adding bounded partial read/write helpers on struct nvmem_cell taking a
+cell-relative offset and length would keep bounds, read_only, alignment,
+bitfield/post-process checks, and refcounting inside drivers/nvmem/core.c.
 
-In addition, platform_match() returns early on driver_override and OF/ACPI
-matches without setting pdev->id_entry, so platform_get_match_data() returns
-NULL even when the bound driver has a matching id_table entry.
+> diff --git a/include/linux/nvmem-consumer.h b/include/linux/nvmem-consume=
+r.h
+> index 5315bd862f5f3..c4d3d737823dc 100644
+> --- a/include/linux/nvmem-consumer.h
+> +++ b/include/linux/nvmem-consumer.h
 
-Instead of reading pdev->id_entry, platform_get_match_data() could search
-to_platform_driver(pdev->dev.driver)->id_table directly with a read-only
-helper (after checking pdev->dev.driver and id_table), matching
-i2c_get_match_data() and spi_get_device_match_data().
+[ ... ]
+
+> @@ -129,6 +130,12 @@ static inline int nvmem_cell_write(struct nvmem_cell=
+ *cell,
+>  	return -EOPNOTSUPP;
+>  }
+> =20
+> +static inline struct nvmem_device *nvmem_cell_device(struct nvmem_cell *=
+cell,
+> +						     unsigned int *offset)
+> +{
+> +	return ERR_PTR(-EOPNOTSUPP);
+> +}
+
+[Severity: Low]
+Should this !CONFIG_NVMEM stub match the documented nvmem_cell_device()
+return contract and initialize *offset?
+
+The CONFIG_NVMEM implementation and its kernel-doc describe an infallible
+getter that always sets *offset and never returns ERR_PTR().  Callers
+written to that contract will not check IS_ERR() and can hit -Wuninitialized
+warnings or read uninitialized stack memory for offset when CONFIG_NVMEM=3D=
+n.
+
+Other non-ERR_PTR getters in this header (nvmem_dev_name() and
+nvmem_device_find()) return NULL under !CONFIG_NVMEM.  Either initialize
+*offset =3D 0 and return NULL in this stub, or validate cells and document
+ERR_PTR() returns in the CONFIG_NVMEM implementation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-b4-spmi-pm=
-ic-flat-v1-0-b3488aad9392@oss.qualcomm.com?part=3D5
+ic-flat-v1-0-b3488aad9392@oss.qualcomm.com?part=3D9
