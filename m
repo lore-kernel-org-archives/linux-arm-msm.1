@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499141;
-	b=BrK+9TgtpvgzyopTGggurj5fiWh9nFbFpJ7RAXEQkW0MNaeTsGDmpyJBiTDiXSK394xR
-	 rGwmLCkcWiqrmbqoyOGCDNa8qz6rReXdBelpo69FvE0nmHlS8mcEl8pX+0WXlVmC0lyvQ
-	 cph2pYaP/048usjRqQQto6oVmJs5OiF7xC/OjcUeLMEkkvBJhbEVVYjRmYAn6NnjNDnul
-	 YxjxdXENk1HHNbSHIv2sNz87/UHe01Ox1zWBPkSqdl6zm1WccrmNPWdIX+XQoCc+J0rl8
-	 UXeSzRASQpcjpwnOH0JDbxA9DrwMwgBuUuK/XaZyaoBeUGd/rR7eQ3vjzOsLwRsAoFQ==
+	t=1798499149;
+	b=ha2ZpydVnOFsxjbGjAlW7cPiO9uNVbmDit9HrlXzZ3iwFOsj4ye/VuIiJaX05FZELEN7
+	 rd5E1QnlINSPKosHKjgHNN5y56CMTKZKsLl+362No2Hmff7Y3s87KB85KfGMyUY6o6foP
+	 jmNHiqlxJvaF+PbhJkhE5JlBrGcjkLttjsp1HQrlBVCF6UFO4VNytytQM84bQJkyIqY7G
+	 3Tsl2ntKFkLggrCPPevNRoRtUieU0V6+uQqvrD0Z5OQEZqSVzohZooWDA8EkKEtscEHYw
+	 B7G7vxVWebjn5wDXbMgzN3Pn8FXxs1tzmyKyfF1scPa/v9NQy3g90rPpzg4vByrGzNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499149;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=NGg3X6xaFh7fyy5aeU3tUrVXPfLazuz/DcZql/D8O1w=;
-	b=GnGdKNyLpGtYo5C57eXf1ZUJC+HJ9MemahcdHmSKU8LLG31WE4uz8WluOnUG9hyC09Yc
-	 hTgUr57RIBaFg8zx2FyiZ4bWz5XLNAjYuR9lpVE1XsRpPCRD6l3xdgP1y3i43vnCuxDta
-	 zJBMpEunllbWZUFREUSQ0RvF22UYOmIataj/7izv4rxfEAl8788Ee1QG8xhOfHz0BOtif
-	 xYoq7AzWd1RleKoVuCRuYnJ4CxYMpgAz8TDrR328FM2Qp5oSJ0AUspv9KGfZZo3onUMtT
-	 Kayzee5sGeRB4/fG9dMgz9JIPWJujbfMfWCAZyEX/fsRw7+TUtZfkWO9KMbWQ2Wu5Gw==
+	bh=aXXPAFfzvm3LNrkiZkRXtdKTTeekx64V1f+OaSPqXps=;
+	b=EaK8/hlAMG5q5wJIpp73SjeLjL8ak8Xbyn0cQ1nnV/ZK4fURVuuenhXhBp8E4mFbbTpS
+	 H85Ta+JscvAGLKEYUh3vB24fdKzLAAPzkoLaSSfaL3MpdywrhN5oeUP4qV32Wf/oXi3Xs
+	 Hb/S3P11R+OHg7dwC3eJTrpoKH1CGhJa53ZF1FFg2fNSP3BtPLaSWAqkhIPCfp7G+iYIQ
+	 pukCTuovS+SYAbvamCngVuyus9YftWeHyvtMPGEOnu2hobiyjz5GJBYfvYjZ0GjAE58Pc
+	 0IaqOVC1ovLIarcYPzvDK7MORigFy0A+hZFiNTTsNUPYlkpuTbc4qKEK5jdrfz7JwKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6MUZqRW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjy7k11z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58795606A31F;
-	Mon, 28 Dec 2026 23:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134E4606A684;
+	Mon, 28 Dec 2026 23:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6MUZqRW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11511F000D9;
-	Mon, 28 Dec 2026 23:05:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjy7k11z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A778C1F000DE;
+	Mon, 28 Dec 2026 23:05:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499140;
-	bh=NGg3X6xaFh7fyy5aeU3tUrVXPfLazuz/DcZql/D8O1w=;
+	s=k20260515; t=1798499148;
+	bh=aXXPAFfzvm3LNrkiZkRXtdKTTeekx64V1f+OaSPqXps=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=d6MUZqRWQJnD3JNrZcIF8WDnosClE5d8i4HuKY/jjI6em9w6skJGsvtDnfvGIWH6G
-	 GncojDBcqeXKfsVkxCfSHVBio1CmU+r/ikrfB/Co0sDD2XSCtLzc684Pld6FKvabOp
-	 ycK/fmAGKZi+RY4HLUDpiy02hmwl2i2ecRECjaMfrjXlqI52eVrpfkKhB9bIqlJVW+
-	 reSQFecfM3Z2CI3YFN/4RgJ6t9VbVSdhwme1fz3L4jABRzRpj9PTEsj6c9IaFkAEYe
-	 hJflVHJkG5l4ekHpY0Zlk6d3rrjDostj525LWACvXICz9rRAMExhBu6hQ1zebV/0db
-	 nEbuZtsSrX5EQ==
+	b=Mjy7k11zByO9NIocshPP+0BSBdqZyYlI/puDjbFVci4zx13Fg2hPxhqvb7QxqJKMT
+	 4xsBBKq4mrv1A2Eh12zaFHF911ODY5qhAIQ4HiF9Rqd7VKUuGCryEeBOJxIH2R19uy
+	 dUcHFfioNT3EUkKOJlyFiQd95yD4CDsyj+XitQRI4G5SEpiuua/P4Vl2k5SSW1OnAZ
+	 R1+c7tx9IwXvqB+T+Av1rlD+sQu6uzBy0NTXin90NErIy/qg1pdF79GbcNfEcRA+Eo
+	 laopz6CSGXlYXwDLXlrAl+vXYJRRKL5rIcADeJPNi7VymG6kZ4tJiUDvwmdbJ+gDGn
+	 gHXMQ2s+H3fGw==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id C66EA4363638;
-	Mon, 28 Dec 2026 23:05:38 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id DD7CB43636A3;
+	Mon, 28 Dec 2026 23:05:46 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
 To: Srinivas Kandagatla <srini@kernel.org>, 
  Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, David Heidelberg <david@ixit.cz>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- phone-devel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
-References: <20261213-wcd-mbhc-no-jack-v1-0-40a3cda068d0@ixit.cz>
-Subject: Re: [PATCH 0/4] ASoC: qcom: Fix WCD MBHC false jack detection on
- jackless boards
-Message-Id: <179847157341.962067.17481398587595936338.b4-ty@b4>
-Date: Mon, 28 Dec 2026 15:26:13 +0000
+ Takashi Iwai <tiwai@suse.com>, Yun Wang <arsenova@a7snv.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, Parsa Jafari <hi@parsaj.dev>
+In-Reply-To: <20261224185637.4131275-1-arsenova@a7snv.com>
+References: <20261224185637.4131275-1-arsenova@a7snv.com>
+Subject: Re: [PATCH] ASoC: codecs: wcd939x: Use gpiod_set_value_cansleep()
+ for the reset GPIO
+Message-Id: <179833241511.962067.11295007666995037111.b4-ty@b4>
+Date: Sun, 27 Dec 2026 00:46:55 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,26 +68,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1971; i=broonie@kernel.org;
- h=from:subject:message-id; bh=42HAeGgcGfDAJJCzX7aLfxTfnTGU1C2DofxfvDDaMEg=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXjvFVv7y6fHZ+Wnv85Z7FzfPbHiuumOSxYHFcv+/T
- JL/NdmQs6OUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATmbWL4b/z1ze739cIXv0+
- a+Ph+2es2dp+lkv9SAv8ZKe1gpP5/htvhv+1/J9OHq/g6Fu4ZSFfdOCFrJ2p3QfTRS6s9hKUZ8k
- QOMANAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1158; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=EnMGCqOPbpW0aNFFAJq4Ae7Bgz1tjO4Yw8Ekex1UjRI=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXns1KD8pn8h2+H2D+p+6a/M2WWhkPTizcvKzpOPqu
+ 37tMw317ChlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBELLcz/M/4cPGEVtZ78YNF
+ mxwqDMTr3T+tOLFVJu6m9M1lD/69bbrMyLCDscFqZ0xQcLqZxAO2c/2Bcxb+8vjXfqzvR+f6m2/
+ DT7IDAA==
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sun, 13 Dec 2026 19:38:11 +0100, David Heidelberg wrote:
-> ASoC: qcom: Fix WCD MBHC false jack detection on jackless boards
-> 
-> On Qualcomm SDM845 boards without a 3.5mm headset jack that still use
-> WCD934x for DMIC capture (such as Google Pixel 3 using only
-> SLIMBUS_0_TX), sdm845_dai_init() unconditionally creates a "Headset Jack"
-> and attaches it on capture-only SLIMBUS TX links. This starts WCD934x
-> MBHC on unconnected headset detection pins, triggering impedance ramp
-> errors, false MONO plug detection, and spurious button press interrupts.
-> 
-> [...]
+On Thu, 24 Dec 2026 18:56:43 +0000, Yun Wang wrote:
+> ASoC: codecs: wcd939x: Use gpiod_set_value_cansleep() for the reset GPIO
 
 Applied to
 
@@ -95,14 +86,8 @@ Applied to
 
 Thanks!
 
-[1/4] ASoC: codecs: wcd-mbhc-v2: Fix default button threshold unit
-      https://git.kernel.org/broonie/sound/c/0349b9a26b7d
-[2/4] ASoC: qcom: sdm845: Extract sdm845_jack_init() helper
-      https://git.kernel.org/broonie/sound/c/d7e940e9b248
-[3/4] ASoC: qcom: sdm845: Extract sdm845_slim_port_setup() helper
-      https://git.kernel.org/broonie/sound/c/aa54e372bf38
-[4/4] ASoC: qcom: sdm845: Only attach headset jack on RX DAI links
-      https://git.kernel.org/broonie/sound/c/16875e99550c
+[1/1] ASoC: codecs: wcd939x: Use gpiod_set_value_cansleep() for the reset GPIO
+      https://git.kernel.org/broonie/sound/c/fe9b5bad5c7f
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
