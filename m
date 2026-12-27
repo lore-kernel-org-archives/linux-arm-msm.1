@@ -1,56 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798384606;
-	b=PGDIWiFdijdMYPk5SVFRzBUzGGjWSCk80GhMWeeJu+oTTr9QapCjcm7OgE22Y+reE+P0
-	 BWYPbT42uhaPGSj4R6GmuZo+BTiI4tNxqpCZQMLQTZyHa5IallNcjjMIB0qslW8b8dy8M
-	 OK25N/njrGJS/83xGIfyLJv3SgI2LhW3r0s8TZj1IfLJPPeLpsR9ipVjhCNRR//ERyvhH
-	 aFWgSVlS2HRtIBcLKRKXM/GEgXnUpXd608T5cq/l2izoyNawhXDrKheNBgt2nNEtOMELp
-	 qxQb5C+9xWWvo6xAbK4xme4rOtNl2oKEZjO51N8nOrhGvLWQs4vG8GF4cG/FiBHKFRQ==
+	t=1798387727;
+	b=n8nDj7RK+DLLhIupU4cWavcr0U1+6eK6LRhujt4Gk5EvIBLXWstq7PMrrlNZAAE54+DS
+	 3iTRl0ddDW+2fGW9p4Pnm9RQEpYhIBcldQ6PQfvftfOtKr4XisBao0jlCGBqwxabDDb21
+	 yLfmKwZntqM18EG+GDMr5GgKKgy1e//HZnC8TeWPBNkZL4kOp+vwLdSrvBvEpbLi7i+B3
+	 QW6CX3WptBBq/QyxB03Sndd+J4hrvhh5f4lmedA2dt1VDQG87qcSlbdrv6SMpvv13N+s8
+	 wcbUPUv3LyRzKfF6mKCtR1yBe2AiBWBohCEaIjq0E+4eVytS2ZzVyh79HGwU7G1SPsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384606;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=y8W10h1Gn5w0J6D618T+zYPe9SGKaTJXDp+C8R5nxtQ=;
-	b=dHarQVOlFuRrORlTiIwAgra/eXMGPcCVeZGj8+AZxDJiNp3MLyKsA9i09F/jM/tnGSVe
-	 T16EOHxv+lRk/YAXC4RI+hekE4vTdB1OeG4kKefu7EvDtZkWTmkABa9IVh9tTjHSwwdmA
-	 H0C43TxRTBAOacIXC7e6HUn9NndB3+fuCgmEv2CvAkLETepeMMl9TzXI7zqeL0xN544pr
-	 qAW6kZ7ZI+o/7fp1PmrSEnOYbPaA5UodpXABHDuFKzME0qDElDcJoWtFWUxOUpeJSq6cW
-	 l7zClk0GDbnx1chyHuVUtst8dkf1BWpCVh6+wgZKCmxOIQrhlczo32QCzCMuIcglQEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798387727;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uNuXnCXgYcZB8XMj4rZzbXqbcJnHFdUeD6h5wE67x+E=;
+	b=YAIMns3FsFE7gfInZyLEyODPTMfevFhHhhu6aT0UOjifc7HnYMB3soawGy08h3FGUfMZ
+	 1PKSQyIXzZU2D31s1PjYH0Rf8ppq0PNv9kUC/TYn5f8SEyr4YLk7iqiDR0XnbRlRz8IHg
+	 lXuQlFWrPbxkTN86JbSP1wL5GmA0MIafxaE6G2QBiQH3R6Fj/7yT7FvPaIakhWrRDBLZd
+	 E/25pDNae2r3ndWTEDgNnQoz2ljiq7vbS8iNlsUevH+K5PdUuzB7y1CTfJ5PcDSzlBnHN
+	 nnLrQI7dZled93sDk2483HDwgOLGcZCYEcCb245d9m+l7uRHc2x4y198yYWkmpAYm2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXjMVS10;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VBTS+QnE;
+	arc=none smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D8B606A31A
-	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 15:16:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5597E606A320
+	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 16:08:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5597E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXjMVS10
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CE571F000D9;
-	Sun, 27 Dec 2026 15:16:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798384605;
-	bh=y8W10h1Gn5w0J6D618T+zYPe9SGKaTJXDp+C8R5nxtQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GXjMVS10co9vdUVHWK9lEl9zjovvri+xODJ8YuTxsbCvcrtkRNRlLmkmj2oKIDyCF
-	 2KhHd8E47XIzy5uZJ4K88Xii4la/xIu0zZiB3XEMuZ4EfbbtJm2ibg9BIi+DpTVeVP
-	 REBMKfjB23Zakf6BFqJDtuRKocj+AP0O1aG9iXghKj3sL94kDBM47IDZ/XrMFrA0iB
-	 hYjtPoDOuZZR3WpaqOe4iRIIlw5ZxQMtO7ZQPBlZMJN8RD5mTwNOYYE6nwSIgD2xhG
-	 MmVU/3E+FJHefqFIU7BlxhyzpaCBVu1zl2Yy8u+uufHgcfNcjMLGpMvyR1twlWt1Pf
-	 bw1hUtGDKAtRg==
-Message-ID: <sashiko-outbox-289636@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] media: iris: only allocate the IBC buffer for AV1
- decode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Zeknes <zeknes@163.com>
-Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261227151023.1259410-1-zeknes@163.com>
-References: <20261227151023.1259410-1-zeknes@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VBTS+QnE
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5606ff21b94so66057121cf.0
+        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 08:08:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798387726; x=1798992526; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uNuXnCXgYcZB8XMj4rZzbXqbcJnHFdUeD6h5wE67x+E=;
+        b=VBTS+QnEWAm7Mh6zKko3tpAeGSmT7VCKHluDbN+ezjrIzUxol/Inw2badpraodrqDp
+         5MqDWeb5aoLGFUXv13KFpEhwV1C8zkdR/xw6K25t5xIMXKd5Z+fiyQeAdZGUKolMYS7U
+         rRKBrHZVSx4frl8Are37VkCVzYeA5xd2CPHIZiep8i3tIzDHcCt15lvYuEpnBd1QXobp
+         b2Yk+ANieEsJVpBCZAe6T6LeT2Gi8hkpJsBasHOGoTv7TfX9Uavi6Z4jsIS6+9kgvnPZ
+         XKJTWXkf8jlpOUhWRpBy7oNjtKYbehhGaT4Ft0/+YohloUk6rNLy+wVepOtiu6Kee8ft
+         8qIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798387726; x=1798992526;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uNuXnCXgYcZB8XMj4rZzbXqbcJnHFdUeD6h5wE67x+E=;
+        b=YrI/nTBlWDtDUS4fmJ3glk7TfeoUrRB0T6lkxI5OQ0mM4VUOGZHiyzg7HOwWSBD7PE
+         b1scRpuqWd/NEP3T80ewREyTW6SDbN0tgl6nQd/QTwA8cfQf5jq+fX0kioVfoFXfzKRA
+         fL4ezmfPg0JNtC82od8PVkZZ9tB6iRu9zbTAErtD89v5U+uAl4cghphSFiYnR+fL1HMy
+         61BfxuFv7q889Rnc1K4jU/t+y67XjveGZgjVOTKxfX1SKL/Rj2B6eiDS4dIZRrG8FZ6n
+         aU7NBT5VhptAh+Y5Xpte3LC4mFUSTjGN99yzJpY4Fkg3UvGXJWGh5eyIq0KgkME98jzs
+         ZoQA==
+X-Forwarded-Encrypted: i=1; AL+hErGIbnIWWScHLNkAmf+k5/t89nx/NXkgcWEBspBCqTgSMVICB9+dZVrWJtJ3X7DqcR7/we85N45PGFG1vUEZ@vger.kernel.org
+X-Gm-Message-State: AB4q+uFeuwf43aC3HgfOAoXgiZ+6Z0lXnnCZRgZbIu+57ztTmXb14ZvT
+	ILb2rkxUvaFmLqkquNLjEaDR4HenE/ZXYF0ydeizxg8hNE0nMYCHSvA=
+X-Gm-Gg: AZFdTZfzGVRispEdBX2X6ehESGFp4/9mHGddbO8bCmGohyiLpegN92buwt5aNVmZb6a
+	lSgUGESlvQ6y1T9h9offPSor96QcLeWzfRs7+YLwiVlOVgjMHpB6lrrNmINDTaYYFY+jr8CfH6j
+	GpFGa6QJH+N5ZxN4OdOlTRdtpAhVBztIn+hMIGTmYxwikZmswH854fBspR9t4R4p2qQPRjag93K
+	J42Fez3AWxq8teC4zVTFGnjUMHk6ZZ6eu4ARPJsc83yjK8D4AQ3VVQmdr8iIdtBe++uKEcfFDDl
+	QfCunLmX1Rjn+MNF9CuyG8aulWaDS3VEJJvT6T1Z40wXCMRDXUbo8kTnZyI4Q9RVQQ01diPSpmB
+	FMlrxvg3MGRXG2DgkHyNg5e+zay4FY7rZ3NuitKkZkJeirRhxdHT4ZEyv0tMzNU1YqTHyQq37+R
+	mtInIW84oR7BINWClBhDOa2AQKc/9K9Z32DJFVLI+0yhzGe40RH7w5frkAMxVlFa3+RpwBEzI48
+	tnsVV3r2TfD6/bkm/0HEUzwaIy8KF4xQ1mszyzkCrfP+UdDZpKCzv+tbbW8g3fuIQp+GmhC/NdP
+	fXLzc0j9GcMfErF4RGDWTjVNuDAVpUo54xI+nBMmOUVF7Nivz02/CbEYWqOZ01LXdUTcG/GgEQj
+	p4II=
+X-Received: by 2002:a05:622a:2b4b:b0:560:86b6:9794 with SMTP id d75a77b69052e-5608f4a1b1dmr291568851cf.62.1798387726118;
+        Sun, 27 Dec 2026 08:08:46 -0800 (PST)
+Received: from earl.lan ([2601:46:900:b332:36fd:66bd:67fb:f1d3])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5621f45ad18sm69138041cf.1.2026.12.27.08.08.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 08:08:45 -0800 (PST)
+From: Burke Cates <burke.cates@gmail.com>
+To: regressions@leemhuis.info
+Cc: Liviu Nicoara <lnicoara@thinkoid.org>,
+	Simona Vetter <simona@ffwll.ch>,
+	David Airlie <airlied@gmail.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	robin.clark@oss.qualcomm.com,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Xilin Wu <sophon@radxa.com>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Date: Sun, 27 Dec 2026 11:08:40 -0500
+Message-ID: <20261227160840.260172-1-burke.cates@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+References: <564c699b-394e-4111-b603-004be2e415e9@gmail.com> <20261224232857.5670-1-lnicoara@thinkoid.org> <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,33 +114,25 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 15:16:44 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] media: iris: commit message references nonexistent
-  iris_hfi_gen2_no_av1_data
---
+On 12/25/26 10:19, Thorsten Leemhuis wrote:
+> Sadly this missed 7.4 final. Wondering how many people will be affected
+> by this -- and if the answer is "likely quite a few or many" I wonder if
+> we should we ask the stable team to pick this up rather sooner that later.
+> 
+> Burke, Liviu, what do you think?
 
-commit ef3bf772c3ec6b9957ed1053b76e371253caa938
-Author: Zeknes <zeknes@163.com>
+Yes, please. It's in mainline as 190629f1cdcd and fixes 1bda647ce61b,
+which first shipped in v7.4, so only 7.4.y needs it. It cherry-picks
+cleanly onto v7.4.
 
-media: iris: only allocate the IBC buffer for AV1 decode
+It hits any msm DP/eDP output on 7.4 where link training fails. I hit
+it first on a Glymur laptop's built-in panel, and Liviu hit it on an
+X1E with ordinary USB-C monitor hotplug. The result is an abort or a
+silent SoC reset instead of a recoverable error.
 
-This commit returns 0 from iris_vpu_dec_partial_size() for codecs other than
-V4L2_PIX_FMT_AV1 so non-AV1 decode sessions skip allocating the AV1 IBC
-buffer.
+AI coding assistants helped check the trees and draft this reply.
 
-> The HFI Gen2 decoder input internal buffer table
-> (sm8550_dec_ip_int_buf_tbl) includes BUF_PARTIAL for every codec,
-> including platforms using iris_hfi_gen2_no_av1_data.
-
-[Severity: Low]
-Should iris_hfi_gen2_no_av1_data be iris_hfi_milos_data?  There is no
-iris_hfi_gen2_no_av1_data in drivers/media/platform/qcom/iris/; the non-AV1
-firmware data table sharing sm8550_dec_ip_int_buf_tbl in iris_hfi_gen2.c is
-iris_hfi_milos_data.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227151023.1259=
-410-1-zeknes@163.com?part=3D1
+Thanks,
+Burke
