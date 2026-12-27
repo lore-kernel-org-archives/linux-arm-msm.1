@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798346237;
-	b=qU4UW5f5Z7D2EkL57JhGIRmUOdtvQwVaeEB0TNi1/AOLtkqTXswTNRgHkLVDV0Zl4YgQ
-	 qRM1jHyLWMF4FXXNfnrXeKGmIIF5K7gPTrwlKZMi5V6hqalq5sq3w8mb0/4egbzbdqeSa
-	 4txXkxCNSDQ4tVXLcwW19c9da3M8URsU/LHSUV8YdlWLh/z9IcO+Tsck8gf+/zVZkyVYM
-	 L5GjqaJUaf2zcjRDbKWB7rix5/y7tRwObBQ/qvDH376aHQLv/U5QDvW4nHWr0toDm+J0F
-	 qW8ShdLRPScFMvSteiJ97oNu5k5aCeWkvBM/v4yB7n7q+MU9JsuXTCgg/FSmzIffeiA==
+	t=1798346655;
+	b=0ZBqk6K07mRuUzsm8+pkg88/TVpt4BYW1+c/Jb3QG7HiBVF1pXjrTcDfh2nL1mhQQAWU
+	 rF+afHJWU4P5dEnJZoOH0ggPaAG9L39k00FfeZu1+4BZkFYYyok0vbN18PI6v7QC0uQT6
+	 wZU9Y+5Uu7AwM127Hs35TyTq8072FQ2GEywdknahA+B2dSZpNAcCepAV4q/2Um60jLROk
+	 qh0LozXuvJ3/7OfP7pI1Iyk6EP8GVswd1yjgCj/SwnVtpeiFLwWxsR1UTwx96jC6pTwE9
+	 OexndhrWakZRcLmGRY6EQyqefagnidmsP4tk9IQPcBZMbX44K4iRD82I+z0D0eI8FnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798346237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798346655;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=eEvE1KFtyuxrZnOrCqe6cMuxMy8f7ppIX3O3foxcXn0=;
-	b=UxsUVG630XWJBJOlZdDMtor6ZmY8lYIDkhr5isQ8Gfx+4XMQElNCV4PT9JabcdRETXpz
-	 OdRDypsGpXZJs+xkOpVva5f5bCHTfE8AqlO/zqOaMR3Kieie9Z0mpFvQ2lzEEb2zZQPw2
-	 D9RAiDvNAc8/3/ewYozQawSsWNqeVoZOleD5I5+vhUKEXkIeYL4s1w+sD21tVf34rFHcc
-	 dF54DqUTmGaN6kMuF0+rk82jq5xJvFctoE97YsJODxswDYI/J/VygLqFiGp/mfCH67NBd
-	 Sh7fz7DqdXOsPnpMBuX6w6l7osI0DZZwKvzJ93/daEnMUQDDuE+GhPb45G7omUYYuUQ==
+	bh=Fvl9vTKBpgLoxZfQeJL4E5ipDIcCSZZe+wWAl/zgeck=;
+	b=HYPNEWkiYjVy/DzN76fp9cPbm09+IZRIdG9fh9LyNHCmBB1gxZNrznlf0o2ThBM+T2/R
+	 2kbUDAI8tkhY+3JNZZPZ2CAwIHyB/EJQSCC6M1HRd/HBbnVqeIrcJyFAAnIaiUmom9gvE
+	 0xWi86BTy9tCB8e0BQpVjIcRwFJURNwU8Oas/20AXsq5nqsSLAV0/5VKzuboxyropvBkl
+	 dRqdg2M+8n62kvbDZBQC6fYMHCwWE450N5rvaQT+ca0VI4ev22ba3jqnpZCpRlIsdsfzS
+	 j/tJ5Eut+b7Wwq3McPu8YDhd7PzCLVaf9joCtooOclhfVJYACwBxDtq4P39nECo6ptw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AafeHFrw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLaHzFlE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC24606A31A
-	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 04:37:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13EF1606A31A
+	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 04:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AafeHFrw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909FC1F000DA;
-	Sun, 27 Dec 2026 04:37:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TLaHzFlE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94EF61F000D9;
+	Sun, 27 Dec 2026 04:44:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798346236;
-	bh=eEvE1KFtyuxrZnOrCqe6cMuxMy8f7ppIX3O3foxcXn0=;
+	s=k20260515; t=1798346654;
+	bh=Fvl9vTKBpgLoxZfQeJL4E5ipDIcCSZZe+wWAl/zgeck=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AafeHFrwjZ27xOFT4gLodKhN2HTVFkEyX7gHhnBcLSuqiAMlKSSv5/jjSllSyZb/m
-	 RVawTMu2CF5roOZTtz9FJ3v23zUNGTNmdW5/QzDU6UgbauYHKsUy7SHm63L7kHkTQb
-	 btHEE298HLOExWYORQp2TOVhlqX4VJxNMl2+auyKZh5t0NPF6hVbHNscjQtWf5SHCw
-	 LtrOkIbbPDnEqaMF6xspj43wfuuJ5asUp5gu6PfEsVQOhD3ZFxU5cY+sOMMa3G+Ds7
-	 IzoN6ULT6ZHuYGSd1geXN5N/hgELnG3Q0loG/yC5/0pn2MILzrbYZ+G1gN0aoRiPto
-	 C6vHr3o1r0/Gg==
-Message-ID: <sashiko-outbox-289403@kernel.org>
+	b=TLaHzFlE/aCrMRbdRA7EDTdaUDC054EGvNN3DvhOwyLUnG1jDMASUbX9/mRph+4Oo
+	 8+rJ0nf0kb52N4Ij0wEDzcvvZpwA7c+AX8DHndLYxxEDIMRFaWBlb4i/LqLGDPZwjq
+	 2Hxadc/pm2aI/tFLeGHx54MDCgsv1yFoqwzbNVqRDMRdHXURP/l7kv/ikigtiXE5cx
+	 L6hblhTjtuGaDAP3HL1wTeaDnJoxzItBmqKvVlglDgco7j33Aj75NOLOVoh79toTEk
+	 nyUKUazCYFkugN9x0d3MAWeRbB91wf21BDpEQFYnABbYKRJrsmWRlpo7c7o89TYe/b
+	 o15AaLq279l6Q==
+Message-ID: <sashiko-outbox-289405@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] misc: fastrpc: Sync mapped buffers around
- invocations
+Subject: Re: [PATCH v3] drm/msm/gem: Don't unmap shared buffers from a
+ shared GPU VM on close
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+To: "Olivier Pinard" <olivierpinard92@gmail.com>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261227-fix-fastrpc-v2-1-b30126789f57@oss.qualcomm.com>
-References: <20261227-fix-fastrpc-v2-1-b30126789f57@oss.qualcomm.com>
+In-Reply-To: <0e98b021-6b81-49bb-95ca-3a91547e4431@gmail.com>
+References: <4b5c104d-0ed1-41cf-9915-63a80c2a2b0f@gmail.com>
+ <0e98b021-6b81-49bb-95ca-3a91547e4431@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -60,220 +61,133 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 04:37:16 +0000
+Date: Sun, 27 Dec 2026 04:44:14 +0000
 
-Thank you for your contribution! Sashiko AI review found 8 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] misc: fastrpc: unpaired dma_buf_end_cpu_access() in
-  fastrpc_sync_maps()
-- [High] misc: fastrpc: ERESTARTSYS in fastrpc_put_args() hangs or
-  double-cleans ctx
-- [High] misc: fastrpc: ERESTARTSYS in fastrpc_get_args() causes
-  double-put UAF
-- [High] misc: fastrpc: UAF on sess->dev and ctx->retval race in
-  fastrpc_sync_maps()
-- [Medium] misc: fastrpc: whole-buffer invalidation discards shared
-  dma-buf cache lines
-- [Medium] misc: fastrpc: redundant O(K) full-buffer syncs in
-  fastrpc_sync_maps()
-- [Medium] misc: fastrpc: unnecessary dma-buf sync on coherent context
-  banks
-- [Medium] misc: fastrpc: double cache sync on transient dma-bufs around
-  invoke
+- [Medium] drm/msm: msm_gem_share_put() adds VM lock contention on
+  non-shared VMs
+- [Medium] drm/msm: msm_gem_share_put() leaks shared VMA and BO on
+  -ENOMEM
+- [Medium] drm/msm: unbounded wait in msm_gem_dmabuf_release() stalls
+  delayed_fput
 --
 
-commit 8eb31fa02c72fcc22d14b0efaef54adee14ea152
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+commit 225af312b4c1f543af47c0b1e327bf64536aaa40
+Author: Olivier Pinard <olivierpinard92@gmail.com>
 
-misc: fastrpc: Sync mapped buffers around invocations
+drm/msm/gem: Don't unmap shared buffers from a shared GPU VM on close
 
-This commit adds fastrpc_sync_maps() to call dma_buf_end_cpu_access() on
-mapped argument buffers before sending a FastRPC invocation and
-dma_buf_begin_cpu_access() on mapped output buffers after the DSP replies.
+This commit marks gpu->vm as shared and keeps its VMAs alive across
+msm_gem_close() until the last userspace handle and exported dma-buf are
+released via a new share_ref counter.
 
-> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-> index ea0adc8f8d750..42a3f731fa245 100644
-> --- a/drivers/misc/fastrpc.c
-> +++ b/drivers/misc/fastrpc.c
-> @@ -1157,6 +1157,32 @@ static struct fastrpc_phy_page *fastrpc_phy_page_s=
-tart(struct fastrpc_invoke_buf
->  	return (struct fastrpc_phy_page *)(&buf[len]);
->  }
-> =20
-> +static int fastrpc_sync_maps(struct fastrpc_invoke_ctx *ctx, bool for_de=
-vice)
+> diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
+> index 6ee0e7d146157..c949dd2b3b6c6 100644
+> --- a/drivers/gpu/drm/msm/msm_gem.c
+> +++ b/drivers/gpu/drm/msm/msm_gem.c
+
+[ ... ]
+
+> +void msm_gem_share_put(struct drm_gem_object *obj)
 > +{
-> +	int inbufs =3D REMOTE_SCALARS_INBUFS(ctx->sc);
-> +	int i, err;
-
-[Severity: Medium]
-Should fastrpc_sync_maps() skip syncing when the compute context bank is
-already cache-coherent?
-
-On dma-coherent SoCs such as sm8550, dma_dev_need_sync(ctx->fl->sctx->dev)
-is false, yet this still acquires the exporter's buffer->lock on every
-invocation, flushes any unrelated non-coherent attachments or vmaps on
-shared buffers, and runs __dma_buf_begin_cpu_access() ->
-dma_resv_wait_timeout() on every output buffer.  Checking
-dma_dev_need_sync(ctx->fl->sctx->dev) first would avoid that overhead on
-coherent platforms.
-
-> +	for (i =3D 0; i < ctx->nbufs; i++) {
-> +		struct fastrpc_map *map =3D ctx->maps[i];
+> +	struct msm_gem_object *msm_obj =3D to_msm_bo(obj);
+> +	struct drm_gpuvm *vm;
+> +	struct drm_exec exec;
+> +	unsigned int gen;
 > +
-> +		if (!map || (map->attr & FASTRPC_ATTR_SECUREMAP) ||
-> +		    !ctx->args[i].length)
-> +			continue;
-
-[Severity: Medium]
-Can this loop sync the same dma-buf repeatedly when multiple arguments
-slice one shared buffer?
-
-When multiple arguments in one invocation reference the same fd,
-fastrpc_create_maps() places the same struct fastrpc_map in multiple
-ctx->maps[] slots (up to 510 per ioctl), so each slice repeats full-buffer
-cache maintenance, exporter mutex locking, and dma_resv waits.
-Deduplicating unique map->buf pointers across the loop, upgrading to
-DMA_BIDIRECTIONAL when an output argument also references the buffer,
-would avoid the redundant syncs.
-
-> +		if (for_device)
-> +			err =3D dma_buf_end_cpu_access(map->buf, i < inbufs ?
-> +						     DMA_TO_DEVICE : DMA_BIDIRECTIONAL);
-> +		else if (i >=3D inbufs)
-> +			err =3D dma_buf_begin_cpu_access(map->buf, DMA_FROM_DEVICE);
-> +		else
-> +			continue;
-> +		if (err)
-> +			return err;
+> +	msm_gem_vma_put(obj);
+> +
+> +	/* Fast path, this isn't the last one: */
+> +	if (atomic_add_unless(&msm_obj->share_ref, -1, 1))
+> +		return;
+> +
+> +	/*
+> +	 * A submit that had the obj lock before us has added its fence by now,
+> +	 * and later ones fail in get_user_vma_locked().
+> +	 */
+> +	msm_gem_lock(obj);
+> +	if (!atomic_dec_and_test(&msm_obj->share_ref)) {
+> +		msm_gem_unlock(obj);
+> +		return;
 > +	}
-
-[Severity: High]
-Is it safe to call dma_buf_end_cpu_access() here without a matching prior
-dma_buf_begin_cpu_access()?
-
-The dma-buf API requires dma_buf_end_cpu_access() to terminate CPU access
-started with dma_buf_begin_cpu_access(), but input buffers never call
-begin_cpu_access() at all and output buffers call end_cpu_access() first.
-On udmabuf, end_cpu_udmabuf() returns -EINVAL when ubuf->sg was never
-allocated by begin_cpu_udmabuf(), regressing udmabuf-backed invocations;
-on stateful exporters like omapdrm, omap_gem_dmabuf_end_cpu_access()
-unconditionally calls omap_gem_put_pages() and underflows the pin count.
-
-Mid-loop errors in fastrpc_sync_maps(ctx, true) or later failures in
-fastrpc_invoke_send() also leave earlier end_cpu_access() calls
-unbalanced.  On the completion path (for_device =3D=3D false), returning on
-the first error skips syncing the remaining mapped output buffers.
+> +	gen =3D ++msm_obj->share_gen;
+> +	vm =3D get_shared_vm_locked(obj);
+> +	msm_gem_unlock(obj);
 
 [Severity: Medium]
-Can whole-buffer DMA_FROM_DEVICE invalidation here discard dirty CPU cache
-lines in other slices of a shared dma-buf?
+Can this unconditional msm_gem_lock(obj) add VM-wide lock contention on
+VM_BIND and per-process VM workloads?
 
-FastRPC allows arguments to address sub-ranges of a larger shared dma-buf,
-with fastrpc_get_args() computing the offset from vma->vm_start.  On
-non-coherent arm64, dma_buf_begin_cpu_access(map->buf, DMA_FROM_DEVICE)
-invalidates the entire scatterlist via dcache_inval_poc_nosync() without
-writeback, so if another thread is writing CPU data into a disjoint slice
-of the same cached dma-buf while an invocation completes, those dirty
-cache lines are silently lost.
+For MSM_BO_NO_SHARE buffers, msm_gem_new() aliases obj->resv to the
+context VM lock (drm_gpuvm_resv(ctx->vm)).  Because msm_gem_close() calls
+msm_gem_share_put() before the msm_context_is_vmbind(ctx) early return,
+closing private buffers now contends with VM_BIND submits and ioctls.
+
+Gating this path on priv->gpu and whether the object was ever mapped in a
+shared VM would avoid locking obj->resv on non-shared VM and display-only
+paths.
 
 [ ... ]
 
-> @@ -1293,6 +1319,8 @@ static int fastrpc_get_args(u32 kernel, struct fast=
-rpc_invoke_ctx *ctx)
->  		rpra[i].dma.offset =3D (u64) ctx->args[i].ptr;
->  	}
-> =20
-> +	err =3D fastrpc_sync_maps(ctx, true);
+> +	if (!msm_gem_lock_vm_and_obj(&exec, obj, vm) &&
+> +	    !atomic_read(&msm_obj->share_ref) && msm_obj->share_gen =3D=3D gen)
+> +		put_iova_spaces(obj, vm, true, "share_put");
 > +
->  bail:
-
-[Severity: High]
-What happens if dma_buf_end_cpu_access() returns -ERESTARTSYS here?
-
-Exporters are allowed to return -ERESTARTSYS from end_cpu_access() (for
-example i915_gem_end_cpu_access() waits interruptibly).  Because
-fastrpc_internal_invoke() jumps to bail: on error from fastrpc_get_args(),
--ERESTARTSYS parks the unsent ctx on fl->interrupted before
-fastrpc_invoke_send() has taken the worker reference on ctx->refcount.
-
-When the fd is closed, fastrpc_device_release() assumes every parked ctx
-holds two references: it queues &ctx->put_work and calls
-fastrpc_context_put(ctx), dropping the sole refcount to zero and freeing
-ctx while &ctx->put_work is still queued (use-after-free and double put).
-On syscall restart, wait: blocks forever for a request that was never
-sent.
+> +	drm_exec_fini(&exec);     /* drop locks */
+> +	drm_gpuvm_put(vm);
+> +}
 
 [Severity: Medium]
-Does this sync transient dma-bufs twice on non-coherent platforms?
+Will this leak the shared VMA and GEM object if msm_gem_lock_vm_and_obj()
+fails with -ENOMEM?
 
-For a dma-buf fd not pre-mapped in fl->maps, fastrpc_create_maps() ->
-fastrpc_map_attach() calls dma_buf_map_sgt_unlocked() without
-DMA_ATTR_SKIP_CPU_SYNC, which already syncs the full buffer for the device
-in iommu_dma_map_sg().  Calling fastrpc_sync_maps(ctx, true) immediately
-afterwards cleans the full buffer a second time, and on exit
-fastrpc_sync_maps(ctx, false) followed by fastrpc_free_map() ->
-dma_buf_unmap_sgt_unlocked() invalidates the full buffer twice.
+drm_exec_init() and drm_exec_lock_obj() allocate with GFP_KERNEL.  Under
+OOM process teardown, a failed allocation skips put_iova_spaces() after
+share_ref has already dropped to zero.
+
+Because msm_gem_share_put() will not run again, the remaining
+drm_gpuvm_bo holds references to obj and gpu->vm, permanently leaking the
+VMA, VA range, and backing pages.
+
+Locking drm_gpuvm_resv(vm) and obj->resv directly with a stack-allocated
+ww_acquire_ctx would avoid fallible allocations on this teardown path.
 
 [ ... ]
 
-> @@ -1312,6 +1340,12 @@ static int fastrpc_put_args(struct fastrpc_invoke_=
-ctx *ctx,
+> diff --git a/drivers/gpu/drm/msm/msm_gem_prime.c b/drivers/gpu/drm/msm/ms=
+m_gem_prime.c
+> index e1e74e9b7e6a6..90e750449ac38 100644
+> --- a/drivers/gpu/drm/msm/msm_gem_prime.c
+> +++ b/drivers/gpu/drm/msm/msm_gem_prime.c
+> @@ -47,7 +47,7 @@ static void msm_gem_dmabuf_release(struct dma_buf *dma_=
+buf)
+>  {
+>  	struct drm_gem_object *obj =3D dma_buf->priv;
 > =20
->  	inbufs =3D REMOTE_SCALARS_INBUFS(ctx->sc);
-> =20
-> +	if (ctx->retval !=3D -EPIPE) {
-> +		ret =3D fastrpc_sync_maps(ctx, false);
-> +		if (ret)
-> +			goto cleanup_fdlist;
-> +	}
+> -	msm_gem_vma_put(obj);
+> +	msm_gem_share_put(obj);
+>  	drm_gem_dmabuf_release(dma_buf);
+>  }
 
-[Severity: High]
-Can -ERESTARTSYS from dma_buf_begin_cpu_access() park an already-completed
-ctx on fl->interrupted?
+[Severity: Medium]
+Is it safe to run an unbounded uninterruptible dma_resv_wait_timeout()
+inside dma_buf_ops.release?
 
-dma_buf_begin_cpu_access() unconditionally calls
-__dma_buf_begin_cpu_access() -> dma_resv_wait_timeout(..., true, ...),
-which returns -ERESTARTSYS if a signal arrives while waiting on an
-unsignaled write fence.  fastrpc_put_args() then jumps to cleanup_fdlist:
-(releasing fdlist[] maps while skipping remaining output syncs and inline
-copy_to_user()) and returns -ERESTARTSYS, so fastrpc_internal_invoke()
-parks ctx on fl->interrupted.
+When the final fput() on an exported dma-buf runs from a kernel thread
+(such as a foreign importer calling drm_prime_gem_destroy()) or an exiting
+task, it executes on the single global delayed_fput_work worker, which
+drains deferred file releases serially.
 
-On syscall restart, fastrpc_internal_invoke() jumps back to wait:.  In
-normal rpmsg mode, the single-shot complete(&ctx->work) was already
-consumed so the thread hangs forever; in poll mode, fastrpc_put_args()
-runs a second time over ctx->fdlist[], which can match a newly created
-FASTRPC_MAP_DMA_HANDLE map reusing the same fd and drop its reference
-(use-after-free).
+Because exp_info.resv shares obj->resv, msm_gem_share_put() waits
+uninterruptibly with MAX_SCHEDULE_TIMEOUT on all GPU, foreign, and
+DMA_BUF_IOCTL_IMPORT_SYNC_FILE fences.  This stalls all unrelated
+deferred file releases system-wide until those fences signal.
 
-[Severity: High]
-Can fastrpc_sync_maps() dereference a freed sess->dev if
-fastrpc_rpmsg_remove() runs concurrently?
-
-fastrpc_cb_init() stores sess->dev without taking a device reference, and
-dma_buf_attach() does not call get_device(dev) either.  Here ctx->retval
-is read without a lock (racing with fastrpc_notify_users() and with
-fastrpc_rpmsg_callback() in poll mode) and does not stop
-fastrpc_rpmsg_remove() from destroying sess->dev while fastrpc_sync_maps()
-is in flight:
-
-CPU0                                 CPU1
-fastrpc_put_args()
-  if (ctx->retval !=3D -EPIPE)
-                                     fastrpc_rpmsg_remove()
-                                       fastrpc_notify_users()
-                                         ctx->retval =3D -EPIPE
-                                       fastrpc_cb_devices_destroy()
-                                         of_platform_device_destroy()
-  fastrpc_sync_maps(ctx, false)
-    dma_buf_begin_cpu_access()
-      ...
-        dma_sync_sgtable_for_cpu(a->dev, ...)  <-- use-after-free
-
-fastrpc_get_args() has the same use-after-free window against
-fastrpc_rpmsg_remove() when calling fastrpc_sync_maps(ctx, true).
+Offloading the fence wait and VMA teardown to a dedicated workqueue would
+avoid blocking delayed_fput_work and userspace callers closing the last
+dma-buf fd.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-fix-fastrp=
-c-v2-1-b30126789f57@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/0e98b021-6b81-49bb-=
+95ca-3a91547e4431@gmail.com?part=3D1
