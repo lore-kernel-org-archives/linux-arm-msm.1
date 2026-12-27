@@ -1,92 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798366732;
-	b=0XMO0aifuLVGGjMxOud7/DG5fqlmoc8R/mrcRV2AvPsYK28B128RK06arlOozjon+DUC
-	 lzMXbPpbYxoCUFYIFfErwejJ7C677iDJCog7lseHs8SiwmpgD1lG8907EMfw6IgINpjVb
-	 jkXdLbIrO+04KH1Vl+7BJDfaJygEfPSfKfS04/J06DPw8YCsim8kFAAQlXnTq9BrTg+PJ
-	 ptBh8JlyXTW1TLZIQ87sA3slP++nxXe3KDQBPJ1Mx4Gv1rNWMmy4YWSWj539LTaQbrZpE
-	 4TrwZCndxQK8SwPlpsv3iEYiQ4JIOD/iBLyhhI7GHvC7yxpo5qGEyAXD+PsLdxa0lFA==
+	t=1798367955;
+	b=XKqlgpx4o969c0UwUg3ppRMiM7Y67F3SGRY6j0PRI2MNf+1OS8/itRGqY+xzle6vH03A
+	 mcX63TBuOA4HBVmULgYxhBhI3dDVw9B+MEBtqNtsCE8GAr3D4E+PfJiZdad7bjyRzjkPf
+	 jpeiyZRE/N1Lr75qwnpFzLHstvY017fQElR+/5o6b5mGqnvKtch43IRNffpDuPwLYonCz
+	 PMS3CAmIpv3L958GmhuB7ZuaDNSzEk529vNU51lvXKy6sMQ06i65J3fByXe+GoqUP8LFb
+	 aLyKiYAty78XudpbX0jKGtT+kCi5+RqksqB2jkBgzKaOnejMZ+jI3c1n3ojE61O+urg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798366732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367955;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AQj4jrwoC3tA06i3gWkGD1080rPOV3jQ0ytOvQLTEDo=;
-	b=0dq0I2X+0KaQACaOxUStt+LkAhdvKIfeERYbYUTxzTUIJRlXh4avuz0r33evpnBm1ZPZ
-	 8Beo1tBrE0Y4ob2gkkiPvj+hrYiEo0GSB4xlRfwEhybGeG3CaZ3yQnjBWmTdwIT1SRjes
-	 L5wBy/vQ32dcZLPEqbMxhpOYSrNIyNrnLzeM5PUY9TO9317vX1D5yy/YSxyGA9fAF+6og
-	 17bJJWZQaBplbjFFz7a+HNGs4aACSYC5B50P85Qt7gxNSCeA/cNzYioi2+iWU/aLzAYYS
-	 cvqljIfTSh/24CFObJOJoSjBF5tQZmTBrMyrV+RfhLQlZqIu40FAGys03MyozDlVEhA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=FFAz+KaaGGtKWuObP+Te9KY3D0j8rJ1QwmkMz9KstzM=;
+	b=SQNJAKXTtWHbNLEgUeK4lO2TSg59Yql9X0N64csuSQ+ntklk9gbUmNE0z7ipJjdOMZ3c
+	 SP6m7MTpE4BXFKMjzhC/k9XjiIrEu9X+MHsR5wcGLdpSJh4JKnwYPYYHdIaCfuA01j+Rr
+	 DDW5ZImk+QA1RixWSEncK8S8hbC5TimvriLDHSF/ASbdKojT61gmBdFb+fX7bygQ679kK
+	 49UAO/FZcMizaibcye5mVT5ZWXDJmntI3ifEZQ1KzdWC307le5idy3oDoFG5p3KMCGaDL
+	 g/OWSDVVBAeuM57pCgfpNpO2BCgLF+R/FggsI0eqvGNUfvE7OUIjQicToKZFHwUiYhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zidEZlEh;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCWqwi87;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF18E606A31A
-	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 10:18:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF18E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF34606A31F
+	for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 10:39:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF34606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zidEZlEh
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55ece5e9717so59883501cf.1
-        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 02:18:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VCWqwi87
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so2844500f8f.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 02:39:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798366731; x=1798971531; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AQj4jrwoC3tA06i3gWkGD1080rPOV3jQ0ytOvQLTEDo=;
-        b=zidEZlEhWqZJqL7WaRQFo1QxtXyPhYm/Z6NDmgDj8YYzHkMyFjt4olHIvZ5tit/Nrb
-         /+vARz+FIVBYtsWKErMTfNUG7Uf53uK5NZZt3+G0QReaeG9u7qnUTSf+K3wfeYJGYDbJ
-         gbmgz+SILOhmYlhndmNnvAPq04TypyX/7KByKx1j7zINWwqtmwOGO8metZ49Gpukk3y8
-         88WePgLXa2AqnJ7rz1bZUf06bdUttWMTyhiwlVfa3Ju1ZIHVszvNGZ2C3XMIgtz52Te7
-         TM46EMnqJuwsb3eaJTkdPwAOocao3ZR6uue3SJ6AuPavHG3u3/ZhcA7mqaw15UZIbTsh
-         tMgA==
+        d=gmail.com; s=20260707; t=1798367954; x=1798972754; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=FFAz+KaaGGtKWuObP+Te9KY3D0j8rJ1QwmkMz9KstzM=;
+        b=VCWqwi872x7e7v/SJ5wPcIo2CkOEix/4MfbIHEaFNluSmX75pZE5RYSRMgBNflnGDt
+         z4GacVAWCyMIJklQ3wsFuFmk6BSm9PgKoVpx8U5bQwwSnm1SRJTFPzsCaeuwSXhCsnFk
+         4so2M/ycO5494rY4A2Q5W3OyjACczKRRBYO0/N+FzBDILt9DEiDKpf/3IzxJK0fNqASC
+         WyUkeHunzjO+vgBjfMPww+7IjL0Xt7F5I5tc6A4i8z+NxCiRh1XHmio+Zm0GDIJfcine
+         Lst0ZTl8icaLvMq6eHWMLTi9xWcLYXvAcbYspI1g6zIs18hJgy6CkoeadgNsmuKz4AZ4
+         gzyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798366731; x=1798971531;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=AQj4jrwoC3tA06i3gWkGD1080rPOV3jQ0ytOvQLTEDo=;
-        b=Wd7lj01krZSoH1tdbmJVdUjozVKokO6r45YBYvPnYRrk9PO8vAJm2XMswxYIvKIkvU
-         pwT4kLCAC59H5H8ErI8Rg0grQzT6hMKjW9tcPbeJW3cU/MJaP5g7JI04q7VvAEzkslv6
-         HecQmBN2bIzYZOQ+6nx5g6m4bEbLBrXieNL5nYSppSC8FQBEqjZ8hlDTq1nFEVUaIzPH
-         qnAX3ErsjCmYCKikxcQVffoHyhDYaQWTI5uWIQhufj4HUWCJTAtChCfNjFbB0BkAyuGr
-         /3cByGgsa0OMvJQTuDaWR3Pizp2VltK2hHpswKpwOtcBY7/nUMm+i59Fy+HXQJjWdh/9
-         V4gA==
-X-Forwarded-Encrypted: i=1; AL+hErHQ/R1oCMvyL/SMU3o9ew4kUPYS4v3wyzIgWo/g6wR94LXGAhLv79NmDhO2CfKmXRjC7V8sygUonYUb1ton@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXs32qy1Ic3GOWXqHoXO6HZUINBHHo5xnCn0la2NAuae4yeA7j
-	CiDR1eLV8I2wH6NKvLy1vObFwr4VgV7OFe+441S8oMnbo/FSpXPjzSzQ
-X-Gm-Gg: AZFdTZfEbBhG8PmThWw8GRS5szpC+3TiyswNIbqI9dG8ANaFa1lVsJVo+IaFBIRQTxj
-	+UPplwIz9RrGuIp5D7HtzBaeP13YymTSegEfD9d1hMTRSe2qvkHayQYRIL4KrtM8PpToLIAje+9
-	Lkm9A+/4aNTuvChFTZYomuAezSDlAl2EH+g94faQThAk/x8V9TI+cGCJnrWdg74uL1ZiTUJyqnW
-	rDrUF9iXyA6+Ebr/N/yJu9kHaWhFCHI1OHXB4FFmgB6TRPLkdDCC3hyexfxBt4PbhipUJThSBc9
-	rH+fnKwVExfkoiOtlAjCWIZY4qaEwUS1l2JaQacJos4OuSZPPbUQgw43OGD5Mtpt87pA6XJ+474
-	pI+82p9rANpjD/kpHHnZognOxHgLa4DHEe6HGOjxVBLJIXxrqDvOSAZ4TJDeGVm4ECAskSeXcri
-	6XFZ38lIIERCm3d7lDX9TdknEaEhyXjj59IbPq/645ZkfybnPNnL3aF+wRRcc+4kxyldqpd2EHL
-	oxYWgpTzu95HJbUDBiSjP4H5k1p/aj8ylGTuaL9837vl5Aas9WHDCGKFHieqFLANKW1/pxusrOF
-	iUbJPZvNKo8uzKjse5EnnZqJwdd3h63XvA3PxTLKvGix7E4mqSPJRwbTJCrhaGwhQwThaT1IOAK
-	WNehGhTDbu6lXq1r8NtSu9oh+qcHA4CLf8v6ZB4nOODheA/PPcu2GwQmHb/+h2zJjb9COilACCj
-	2nBqWhc2hTAIbaqc3ZK74GkaxugejIzH5UxSiqbY5Uagm09WEEDrfCGqfMM2O1QQ8BntMBmsyZ1
-	A==
-X-Received: by 2002:a05:622a:1f05:b0:55e:2f20:a99d with SMTP id d75a77b69052e-5608cb0b209mr271655041cf.40.1798366730955;
-        Sun, 27 Dec 2026 02:18:50 -0800 (PST)
-Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606e99ffffsm198113571cf.13.2026.12.27.02.18.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 02:18:50 -0800 (PST)
-From: Olivier Pinard <olivierpinard92@gmail.com>
-X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
-Message-ID: <40146f98-e50d-4d56-ba55-4c2428ffa55f@gmail.com>
-Date: Sun, 27 Dec 2026 05:18:19 -0500
+        d=1e100.net; s=20260707; t=1798367954; x=1798972754;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FFAz+KaaGGtKWuObP+Te9KY3D0j8rJ1QwmkMz9KstzM=;
+        b=jIu7zIYYiyZfNdZJKXjUh9zyNm5le45NQGiwO22U6pZObvWXL/fQ1Rh3cm+4p4Rv3J
+         pwlHUh8fPfDBDq4Gds7DkiNqUunKjvzrbyNQnNklZ+OhUjl/gMh1LvfjBjwjMdn6OOLa
+         syPhACq570VLssiQeyRM1lYoXu8AJ92qsFWRrnvypItA/iPJXvQi5S2ajTfaiJi3vH+W
+         75HdTlcCLsRze71U02ccc22HpO7jthYwaaQ+7yNx9HM3obHrtixUpRyg31eWzb21Fe8K
+         LKlH2nXHJiPHGaOPe5EyRxpUw3JGqFm5aY5vgrxJ4L08HJq1+HcC4GKMiYYVGEmZj83e
+         EBgQ==
+X-Gm-Message-State: AB4q+uGMH3X8uT9piV18zmaxtiTma0tyaar8+83o0PuNheY4SqKfSBvu
+	wXI5CDwqRQTbWfPf8s/fuKG7oYvVEHquBncRZbFFyVNJ0Ibbg1ZynXzxgOGz/N6T
+X-Gm-Gg: AZFdTZc37xBevstOT/yvmejJQxODGoBVjSthtEXj/AhvlkFEUxZRzprAR0XU8/fF3p+
+	hd0RvXUWCyjm+gTgVi1wO0wvEYQRym2RT51A9N+dU+LEP0LvCxOB23VnUlFOVY2PKoQTCacYKyA
+	Xb91XuLD5n3HUy9T7UYxjkZHMnNJO2vZcJd5RNTTdeQt8ej8lHGvQDCthsoNCuRglmMGC9VVMdX
+	3fOa3/BsYJOGua4Xah9XofKtJLKQ+UM5FtInradn+B3Gvf/+KzRZWnS236EXyaSrCsV5zeKBhtm
+	dPhtnrJy9x71WJu/dBwZmNQSJl+vYqlMx0pOwCeSmkCRR8YfW7KsyzJUi0VC+n/mF685POU6SRX
+	qc3hTvJ+S/9sKcL6pjfeF0gGZx2J/bKSIwMZUpG0vjq8seIeXIUXzYKiGjXGcPHJYKE8O5lHlRi
+	4W6Gg8Q52LIpRrvyGMqw65vM/I6OWB444tmPkbJxxY1xx6zjrLxdcyryq9YsQn4P5nstL4pPBEq
+	VjwXlfwUggXRM6y+1e09Z67ic3iZ8Q1fgoOvAuOjVA2BnVAT1Mpf6DXyZV23ftfH6GKdrQ2KGj5
+	Zfz1RSIKCbRIRPY52VQHknYHM8Ut3UAmMxJvrvAKWUg0/sy8bZg8PACqJVJdllZpPEqaLYgjDoM
+	C952TRIGYV6rTRhHlCDYfJGc3mQrx9rbKU47ryA==
+X-Received: by 2002:a05:6000:420a:b0:4f1:580e:4506 with SMTP id ffacd0b85a97d-4f1580e487fmr9185799f8f.20.1798367953548;
+        Sun, 27 Dec 2026 02:39:13 -0800 (PST)
+Received: from [192.168.1.11] (a109-51-194-97.cpe.netcabo.pt. [109.51.194.97])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm30930325f8f.55.2026.12.27.02.39.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 02:39:13 -0800 (PST)
+Message-ID: <d34d0fa81a6214de8351ca947982111280a04d99.camel@gmail.com>
+Subject: Re: [PATCH] remoteproc: qcom: Report a running remoteproc to new
+ SSR notifiers
+From: Vladlen Grachev <webholt@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, Bjorn
+ Andersson <andersson@kernel.org>, Mathieu Poirier
+ <mathieu.poirier@linaro.org>, Srinivas Kandagatla	 <srini@kernel.org>
+Date: Sun, 27 Dec 2026 10:39:12 +0000
+In-Reply-To: <sashiko-outbox-289246@kernel.org>
+References: <20261226-op3t-ssr-replay-v1-1-7e0496107225@gmail.com>
+	 <sashiko-outbox-289246@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,54 +103,34 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/2] drm/msm/gem: defer shared GPU VM teardown until
- last VMA user
-To: Vladimir Bely <vlwwwwww@gmail.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
- <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
- Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261204231058.699120-1-vlwwwwww@gmail.com>
- <20261204231058.699120-2-vlwwwwww@gmail.com>
-Content-Language: en-US
-In-Reply-To: <20261204231058.699120-2-vlwwwwww@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Vladimir,
+> [Severity: High]
+> Can replaying QCOM_SSR_AFTER_POWERUP here cause qcom-ngd-ctrl to
+enable the
+> SLIMbus controller twice on PDR-enabled platforms?
 
-I tested this patch on a Samsung Galaxy S5 (Adreno 330, 32-bit), backported
-to 7.3.10 with a few unrelated local changes. It applied with offsets only.
+I don't think so, but please correct me if I'm missing something.
 
-The good part: normal use works. Opening and closing GL windows under
-Hyprland gave no iova faults and no GPU hangs.
+As far as I can see, qcom_slim_ngd_up_worker() waits for ctrl->qmi_up
+before it enables anything. This completion is signalled once when the
+SLIMbus QMI service shows up, and reset when it goes away. So if the
+work runs twice, the first run enables the controller, and the second
+one just times out with "QMI wait timeout" and returns.
 
-But some buffers leak when a submit races with the last close. My test has
-5 workers sharing a DRM fd and submitting jobs that use a buffer, while
-the main thread closes and sometimes reopens it. 867 rounds left 4 objects
-behind. The count is stable when idle, and debugfs shows them with only one
-reference, all fences signalled and the VMA still mapped:
+Also, if I read the code right, the driver can already get both events
+today without this patch: when it probes before the ADSP starts, it
+gets
+QCOM_SSR_AFTER_POWERUP from SSR and SERVREG_SERVICE_STATE_UP from PDR.
 
-  00020000: I  0 ( 1) 0001239c 00000000 00008192
-     vmas: [gpu: vm=2504442c, 02afe000, mapped]
+I only have an MSM8996 device, which has no PDR for audio, so I could
+not check this on SDM845.
 
-From reading the code, I think this is what happens (not traced):
+> [Severity: Low]
+> Does info->running stay true if the remoteproc crashes with
+> rproc->recovery_disabled set?
 
-  - the submit looks up the handle and takes a reference on the object
-  - the last handle is closed, vma_ref drops to 0 and msm_gem_vma_put()
-    tears down the VMA
-  - the submit then locks and pins the object, which creates a new VMA
-
-Nothing tears that VMA down any more, and it holds a reference on the
-object. Not creating a VMA in the shared VM when vma_ref is 0, checked
-under the object lock, stopped the leak in my own version of the fix: 738
-rounds of the same test left nothing behind.
-
-I can share the test program, and test a new version if you send one.
-
-Thanks,
-Olivier
+Yes, it does. But in that case the notifiers that are already
+registered don't get QCOM_SSR_BEFORE_SHUTDOWN either, so a new notifier
+just sees the same state as the others. running is cleared once the
+crashed remoteproc is stopped. I'm not sure it's worth handling
+separately, but I can look into it if needed.
