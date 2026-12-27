@@ -1,71 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798380685;
-	b=CXEAKMc3Pbj5c0Ie6qMh4BTEOg+juqr37DopTBiAgfm3tr+PNjZ/vsv7OE8bAYfe7c5W
-	 Gbrryc+oTaaQ6l6PJtfh99lJvmy6GgmuJKh4oUE5hJy9+PuvgEokgiXwXGaahaPJCPqXv
-	 N70p2mnPCy0K+8y+UuD4qxNhIbp8KMtY0ZMncot8MiWiu2GzW2qHQJJOdivIoSZjNqxIl
-	 DwUGJle0qasOur8wbQtC22NRIm68htGYrjXfBaF3FgDaeb/3EV1Q5VVAf0bBJvFsBmotB
-	 SV8Ow4XyaBfvKXzFkTft0/NCHyHpVJFKRe2f8DKxd33P/p3Gu/yhI8x++cjoRji/xJw==
+	t=1798382588;
+	b=tGkvdKjyCtRPjxMYRpJmqlExLzLuoL9OCwC9Md962YpwbFyoxQ/rPxR8+pIKIWbKgNj+
+	 tx85k/dH43rOLqY/9trZ2GMWzJHlUbn8CNPLgrVJgFiC/37Qv3Q01pgPKdp0nuwPXRrsm
+	 5XTCGeW9CcGNYKZ4u9FiczGFcJbKjGbF2+EjsoPCSUeEYEb9AeZCO8betnmIdnu50znMD
+	 stL29j5fW5kFhptDmtUj1fdPuqN8Jo6RAlPqtA1AnhAdgEp/IRRZ92F9kYukQBgRKdbRm
+	 AH06CzmN2MQB63e3QvD2uJThr+ufD0bdV56icE6v7sayVCl11trFs7QJn5syiyjOUsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798380685;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=fLEgqUdBIbE6apXhN4VqEkFS8VStDyMuQeMUC/4mkBI=;
-	b=ON7DNS+PurMidc5vt+sDbq1NkMMo5Y8Lx4/n/N94crJ9xkQ1b92AHaMHIoQIeI3r4dZU
-	 5vwgM4f9dcuvtgF56V0v9K3TjDLntJelFhwb7TQTLuIyw3lWqMF1KUfZPnQ/IlzGNFmDF
-	 NWAg39TIB1RrnLRW+mBvNIOW9RTr7rQBIMJ/3nN03spK1vgOkvGLXQhdnrs7Fzm0qS7+N
-	 ckRAQkZaa6UG3l6X2UmVxFTKA0+tjAanMkV/DTbz5RKnUbLNTewLUstQNSvutOFK8N1fs
-	 zOF38Nmp0+JUA9c4xIrmZxcYkdc9OTT9W84p6BYUdm8xsZSx8/lLTlgX2tzUQccSCJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798382588;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=bO5R69E5WKDx8N2TV16D72E+yPqLaEA8+OXUrFkRcMM=;
+	b=AwOL/S66UjoxoDDytjlhv5TFqyYKl7BW5ZfxyfTq7pT2jHy8vG1X720rq1yXhF1Y4AeT
+	 qMw95xalTkIeudN33mqw3jwUia+Jo3G/XqJZD4dziv0hzzj3hmOc2nXnqGXs18IizBzB5
+	 90eRj4Rqw5N77dBHoysgSDcDRaKC5Lm1UoSifVCCvJJASqeBG49M/1fomdYIjOXHQIS/G
+	 IkkhpL7ZXkKj++ZkJvbejoVA70+RF8QcRZG7DH/GO38s8JSvN4+tIzlvw2+eiE1zQ/f/a
+	 dyxf+j8MP2AIuglZOPpHph1JB2027gatM6UiQwY8RlJy8MNLg5D5Ysti/Ju9j9h2Jfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=w3reV6tx;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=sJzcS99D;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=k0170Ws8;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E34606A31A;
-	Sun, 27 Dec 2026 14:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07E34606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685F5606A31A;
+	Sun, 27 Dec 2026 14:43:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685F5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=w3reV6tx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=fLEgqUdBIbE6apXhN4VqEkFS8VStDyMuQeMUC/4mkBI=; b=w3reV6txK5jMQIG5qf+LtZ0mhs
-	C8UEOXirooaoX4+0y1yDHOnzkUwi/WB1R+D7oqV0silhQs/1O3KOERv5TFGr+tkQzRkP3WnAGblPZ
-	51X/Mm9IDtMg8F3sYzNta7+X9KtcPI/C0eV+EZIDDQOpjFSJSPkmwSSf4cr9JoQhNUC9pWUlbOMln
-	wCWwoF8RTvZP358TgDiU8nQQf6ZrkSBNBdTfcQeJxpUscovNiKP+rdC1j0m86hvzcpmT1TLyyFAR9
-	OUeFFDPClGDHNFUg+VT0a+4wBopuJFbBheBNXQmR6H473A0Gt/LROFzjQ5z5E9Q1ystyQySQYLh3Z
-	bdxLAQJQ==;
-From: Heiko Stuebner <heiko@sntech.de>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Yuho Choi <oss.patchbox@gmail.com>
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>, Frank Li <Frank.Li@nxp.com>,
- Sascha Hauer <s.hauer@pengutronix.de>,
- Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Linus Walleij <linusw@kernel.org>,
- Alexander Kochetkov <al.kochet@gmail.com>,
- Srinivas Kandagatla <srini@kernel.org>, Vineet Gupta <vgupta@kernel.org>,
- linux-snps-arc@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, imx@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, Yuho Choi <oss.patchbox@gmail.com>
-Subject:
- Re: [PATCH 08/12] clocksource/drivers/rockchip: Put the clocks on init errors
-Date: Sun, 27 Dec 2026 15:11:14 +0100
-Message-ID: <1S74tKlRRVijnVZfIPHHLQ@sntech.de>
-In-Reply-To: <20261224013057.3518964-22-oss.patchbox@gmail.com>
-References:
- <20261224013057.3518964-14-oss.patchbox@gmail.com>
- <20261224013057.3518964-22-oss.patchbox@gmail.com>
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=sJzcS99D;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=k0170Ws8
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1798382575; bh=bO5R69E5WKDx8N2TV16D72E
+	+yPqLaEA8+OXUrFkRcMM=; b=sJzcS99DWunxLg9VDlUDWo78l9HQIABSgW8zM96WCmQQg9qZ15
+	nQSdiORUIahU23nG8eHrAKtlSjhA7qVne5Bw==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1798382575; bh=bO5R69E5WKDx8N2TV16D72E
+	+yPqLaEA8+OXUrFkRcMM=; b=k0170Ws89vG9Q6DLFkKBcvdEweKzLbqwcKubXa46M3C3EQjsb7
+	ebi1Vp5qS6kyMAFqVZ6fd0Oa46/JrIegS1H03Bw3S71hPcQggzLEFWr83NXtveQltyeE+qOO32J
+	2S0m2SQU79cO+96yopUh4Rbv1HjGSjg8USM38WPnQvU3NCV3/QsA2eX6FKTpPEe1ZYfYgqkxdyj
+	6UmhSbQNiyTVi29XInRjdysmCUAFPQl5oMXStbik5ffbv1nOBva+tKMng1rF6IRTQPKK5UPNBlc
+	lPwe4teEjmV7xnqT5n2Iu6n0ioTE9fY3YrfbyyIpM/d5LNzexwKLCm32QQ4RGnTpnNw==;
+Message-Instance: m=1; h=sha256:hnkrH9+dGI3qTHqpWXBYlGcEapUkhl3WU+TINLU7
+	X7E=:0ps6M4hvScf9VlmQ2l+5RoQ81FczC9Yz2ozLdNJ+xIU=;
+DKIM2-Signature: i=1; m=1; t=1798382575; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHRzYm9nZW5kQGFscGhhLmZy
+	YW5rZW4uZGU+,PGNhdGFsaW4ubWFyaW5hc0Bhcm0uY29tPg==,PG1hcmsucnV0bGFuZEBhcm0u
+	Y29tPg==,PHJvYmluLm11cnBoeUBhcm0uY29tPg==,PHBhbG1lckBkYWJiZWx0LmNvbT4=,PGFv
+	dUBlZWNzLmJlcmtlbGV5LmVkdT4=,PG1wZUBlbGxlcm1hbi5pZC5hdT4=,PGFsZXhAZ2hpdGku
+	ZnI+,PG5waWdnaW5AZ21haWwuY29tPg==,PHJpdGVzaC5saXN0QGdtYWlsLmNvbT4=,PGNobGVy
+	b3lAa2VybmVsLm9yZz4=,PGRpbmd1eWVuQGtlcm5lbC5vcmc+,PGd1b3JlbkBrZXJuZWwub3Jn
+	Pg==,PHBqd0BrZXJuZWwub3JnPg==,PHZndXB0YUBrZXJuZWwub3JnPg==,PHdpbGxAa2VybmVs
+	Lm9yZz4=,PG1hZGR5QGxpbnV4LmlibS5jb20+,PHNzaGVnZGVAbGludXguaWJtLmNvbT4=,PGxp
+	bnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=,PGxpbnV4LXJpc2N2QGxpc3Rz
+	LmluZnJhZGVhZC5vcmc+,PGxpbnV4LXNucHMtYXJjQGxpc3RzLmluZnJhZGVhZC5vcmc+,PGlv
+	bW11QGxpc3RzLmxpbnV4LmRldj4=,PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==,
+	PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PG1vbnN0ckBtb25zdHIuZXU+,PHJvYmluLmNsYXJr
+	QG9zcy5xdWFsY29tbS5jb20+,PHNjaHVzdGVyLnNpbW9uQHNpZW1lbnMtZW5lcmd5LmNvbT4=,
+	PGpyb2VkZWxAc3VzZS5kZT4=,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxp
+	bnV4LWNza3lAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5v
+	cmc+,PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206:
+	ed25519-sha256:gEHP/5qnaG/T7tlboAyMgADMsKGG7McnYBsFIzca/K3cud09KTrBBLTQNNlO
+	gAtKU3QA4ffRInHDyRf0wcjhCA==|v2-mldsa44-20261206:mldsa44:+uAdjHn2RlWzS4D8
+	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|v2-rsa-20261206:rsa-sha256:
+	DEnfck1rCs6RHx0dtxCLUjrlPUHaz6RH0tvDib7gw6KNa+2iyFmDE41+/dUUw6yrDdjnTbM+
+	3+Zakpf+9fnWNRay+2h4yPGaEbFtKcprAc6FOnXEuk3LCWRYLjCIvvxT2FcoXHoNPjBYKaC7
+	OPrAqUt/guHY2mlNUwpJPlj3Ws6IVfQe8v94uSZwkbPXH16n1iqHlFhZ8rNiv/cGoHRj6EjP
+	cK6J/m+q+yR4V4dtLzGSl45fy7cJcjsFyp7Vhxin00h3OrydL7yWUUcgLH16w9h/jrDfgUu+
+	MlIiZilDPWq5vAQ4BoQS5z048Gp5Fl8ZDCgbHgSgIaFf+vJQnv1Ptg==;
+From: Nickolay Goppen <setotau@mainlining.org>
+Date: Sun, 27 Dec 2026 17:42:50 +0300
+Subject: [PATCH 1/3] arch: export arch_dma_prep_coherent
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -75,30 +130,149 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261227-qcom-iommu-dma-for-ipa2-v1-1-43b3a124f7bd@mainlining.org>
+References: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
+In-Reply-To: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
+To: Vineet Gupta <vgupta@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Guo Ren <guoren@kernel.org>, 
+ Michal Simek <monstr@monstr.eu>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Dinh Nguyen <dinguyen@kernel.org>, 
+ Simon Schuster <schuster.simon@siemens-energy.com>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Robin Murphy <robin.murphy@arm.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Joerg Roedel <jroedel@suse.de>
+Cc: linux-snps-arc@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ Nickolay Goppen <setotau@mainlining.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382571; l=4108;
+ i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
+ bh=0ps6M4hvScf9VlmQ2l+5RoQ81FczC9Yz2ozLdNJ+xIU=;
+ b=bElRNtqFhEp2un7G+eODLnV2hr5lv3peUp39Qa+ga9DNBz2Euldhmp/mqBFW6Jni/lUCAkffZ
+ czAsWI2ZjEBBakmL7tnsfTIJTxjZeRdCe6Z5w6YPbotP2tVbRVeNvbM
+X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
+ pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-Am Donnerstag, 24. Dezember 2026, 02:30:24 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Yuho Choi:
-> The error path of rk_timer_probe() and rk_timer_cleanup() disable the two
-> clocks of the timer but do not put them.
->=20
-> Put them as well.
->=20
-> Fixes: 468b8c4cf396 ("clockevents: rockchip: Add rockchip timer for rk328=
-8")
-> Fixes: 5e0a39d0f727 ("clocksource/drivers/rockchip_timer: Implement clock=
-source timer")
-> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+ipa.ko calls arch_dma_prep_coherent() for non-coherent DMA pages,
+but the symbol was not exported, so modpost fails for modular
+drivers, so add an export for this symbol.
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+---
+ arch/arc/mm/dma.c                 | 1 +
+ arch/arm64/mm/dma-mapping.c       | 1 +
+ arch/csky/mm/dma-mapping.c        | 1 +
+ arch/microblaze/mm/consistent.c   | 1 +
+ arch/mips/mm/dma-noncoherent.c    | 1 +
+ arch/nios2/mm/dma-mapping.c       | 1 +
+ arch/powerpc/mm/dma-noncoherent.c | 1 +
+ arch/riscv/mm/dma-noncoherent.c   | 1 +
+ 8 files changed, 8 insertions(+)
 
-Though I guess in a real world scenario, this won't matter much.
+diff --git a/arch/arc/mm/dma.c b/arch/arc/mm/dma.c
+index 9b9adb02b4c5..c728b5b88643 100644
+--- a/arch/arc/mm/dma.c
++++ b/arch/arc/mm/dma.c
+@@ -29,6 +29,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 	 */
+ 	dma_cache_wback_inv(page_to_phys(page), size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ /*
+  * Cache operations depending on function and direction argument, inspired by
+diff --git a/arch/arm64/mm/dma-mapping.c b/arch/arm64/mm/dma-mapping.c
+index 7f6f2f40dba2..e83247efc126 100644
+--- a/arch/arm64/mm/dma-mapping.c
++++ b/arch/arm64/mm/dma-mapping.c
+@@ -37,6 +37,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 
+ 	dcache_clean_poc(start, start + size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ void arch_setup_dma_ops(struct device *dev, bool coherent)
+ {
+diff --git a/arch/csky/mm/dma-mapping.c b/arch/csky/mm/dma-mapping.c
+index 82447029feb4..8ae5fa4bd6f1 100644
+--- a/arch/csky/mm/dma-mapping.c
++++ b/arch/csky/mm/dma-mapping.c
+@@ -54,6 +54,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ {
+ 	cache_op(page_to_phys(page), size, dma_wbinv_set_zero_range);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ void arch_sync_dma_for_device(phys_addr_t paddr, size_t size,
+ 		enum dma_data_direction dir)
+diff --git a/arch/microblaze/mm/consistent.c b/arch/microblaze/mm/consistent.c
+index b7ad4a98636d..bd089e036153 100644
+--- a/arch/microblaze/mm/consistent.c
++++ b/arch/microblaze/mm/consistent.c
+@@ -21,3 +21,4 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 
+ 	flush_dcache_range(paddr, paddr + size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+diff --git a/arch/mips/mm/dma-noncoherent.c b/arch/mips/mm/dma-noncoherent.c
+index 97b366041a6c..a7392aced268 100644
+--- a/arch/mips/mm/dma-noncoherent.c
++++ b/arch/mips/mm/dma-noncoherent.c
+@@ -127,6 +127,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ {
+ 	dma_sync_phys(page_to_phys(page), size, DMA_BIDIRECTIONAL, true);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ #ifdef CONFIG_ARCH_HAS_SYNC_DMA_FOR_CPU
+ void arch_sync_dma_for_cpu(phys_addr_t paddr, size_t size,
+diff --git a/arch/nios2/mm/dma-mapping.c b/arch/nios2/mm/dma-mapping.c
+index fd887d5f3f9a..35c620536b74 100644
+--- a/arch/nios2/mm/dma-mapping.c
++++ b/arch/nios2/mm/dma-mapping.c
+@@ -66,6 +66,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 
+ 	flush_dcache_range(start, start + size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ void *arch_dma_set_uncached(void *ptr, size_t size)
+ {
+diff --git a/arch/powerpc/mm/dma-noncoherent.c b/arch/powerpc/mm/dma-noncoherent.c
+index af2a42e47016..beb2b925304b 100644
+--- a/arch/powerpc/mm/dma-noncoherent.c
++++ b/arch/powerpc/mm/dma-noncoherent.c
+@@ -124,3 +124,4 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ {
+ 	__dma_sync_page(page_to_phys(page), size, DMA_BIDIRECTIONAL);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+diff --git a/arch/riscv/mm/dma-noncoherent.c b/arch/riscv/mm/dma-noncoherent.c
+index a1ec2d71d1c9..d5d658e51611 100644
+--- a/arch/riscv/mm/dma-noncoherent.c
++++ b/arch/riscv/mm/dma-noncoherent.c
+@@ -127,6 +127,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 
+ 	ALT_CMO_OP(FLUSH, flush_addr, size, riscv_cbom_block_size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ void arch_setup_dma_ops(struct device *dev, bool coherent)
+ {
 
-If the clocksource does not come up because the clock controller failed,
-the system will have way huger problems and not do anything at all.
-
-
-Heiko
-
+-- 
+2.98.0
 
