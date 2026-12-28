@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451298;
-	b=yLz4lCeguaawhS8Igp/rKKlLLaVMaNI25PlXxppL+gwc2EN2/5PKVJE9vDc2K3RSYBtP
-	 EHlbt1AeZXjMbwsSim7ZzJKR0AeT1rAD5hD49x4kL4o0snkT0b/uswrJUbyobBO3uv1kF
-	 LkN5s1iQ37Q/hu0QbUnlcjvrIM3e/MLOaPOHuk072GxGIM4hOhbMzDCeLW5fUeOD+unec
-	 yem5k3v7C6aDwYziT5qEAzERmAfCXZfIIEHnLpWNsPRtJhql12Gym4PxZFdXJxyMHD5wB
-	 7soazxUwVeUkYoUi3nnMKQBsApzvA4Yal9HEPPOm3PSLbkHcIsoN8bYPKwpoNc5IhZA==
+	t=1798451320;
+	b=HEEsx+tLmvtmXhhDOX1Xp8clI06noKwbYNucisZLy+Ge7OmO+Wf/pZDAMb/AhKls8nSN
+	 aokltZiweiVc07AuwoGTSP/PCzeGhgY1NOUI/8enOfBvVMpLUl0IDPeRSwomTYPc39FaI
+	 4280jP/ZTJM5+1QdIH9tel10kCbdcRoINnIPA+anKaVrFEJCbWwcgMdfIAhrQ5QxJsNVz
+	 nsBgIh9cBy7UDKlhRPAMGNSt9a6B1dzq5lHK2demkMCV18yBIsP87CFJFkqIswyPeoyjF
+	 A9yUrYxBijh7TaakgrccdEvhGnHAp1HEQZ34X3p2oBiigt9rw11ZZ/bwgDD98cOXHgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451298;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9X3H/5x1vLH6ClGJy605Si/a06EuFKfgKVOtESLzELY=;
-	b=Tfe+n4ZAEOqa1QIn/0Au8bVw9I0mQ4I87VeaUcNHalrN2cQ/qAMJtTQkmSdstC0ktHxO
-	 KcYtYPlkpWRZCvX9EW+yi+C8bfRbNbfGX5FjMKSbuGJ1Fd+dvvGwyvsp6n6i5a6KewAk6
-	 ERxrBDiMH1VjN05HJIkxUS3TJ6hx9QynTGKLNX5Ipc42uDeqZOouacyM0dtMIg3Qx0P7J
-	 Wg9Y81k0pWeCxqxLJRInTbp1IpUbFzohR1Be7Qv5vyNTLillqH3nq2fu8KVQxONSlpkk4
-	 9hb6jpn8ZNNuR1/qpgC7CGjl0NGyrysdl3VMeH8mLlr/95GNkKpTbYEMm5Whe1xo2Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798451320;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=RW9ku6FVpQgz3yFOLuQ4b0Olx2CFhxmJlCRCXkm5pcc=;
+	b=kDtr3zZVdMHLCzRLN2Z/WU1ycN9Qbbp8PlfWuCOS1Ad7v6/N2++Q/RomM6QFvoVWK3os
+	 p+T78x/UIcEp0cAV1n1FQzEVkALrkDwd8648aAg3jZHZW2KQbJ7vq2QS0bR/6m26qvx1b
+	 Tf1zPlAhmpvhVQH654qNHVKP4oa28MjeI6/liC3BnxFAWuI+nbGh3P1QeuzN29K/bpOqf
+	 LakBCk0AuNjJtONQlHfxY3m7vE1OjZhEG97x7xnOiwMmtEnPQ7mPCFHvIccuLnWJpcvWX
+	 E9RsWYO1sdLcJY/6aBdFIe5XCUpAH/4QgpWD//xlRXItSd+XWwpTytW54ypVUMdwGyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgHpbouq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="K4njb/Yq";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j+lpEk5l;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FA7606A31F;
-	Mon, 28 Dec 2026 09:48:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7E64606A685
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 09:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7E64606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MgHpbouq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4460A1F000D9;
-	Mon, 28 Dec 2026 09:48:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798451297;
-	bh=9X3H/5x1vLH6ClGJy605Si/a06EuFKfgKVOtESLzELY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MgHpbouqMvPPftFhY4Oya9cVkUmMwcSs9TS+qckfNzWXvF8SiixJiSJYHt/7kVM2g
-	 sPPO8WF2rNvv02JqMfSc/+HWBSoG4kreSDaJkzBEIY9saoEbiKyWc+SahnwDSuYqP2
-	 R4XFdPHpimaZf/x6J1PGlImXajBec6KKANHh/CVAWI2sjkdeDbNawTjHNw6D6+8TUf
-	 luncSFBn54//Y5t0ncIZyT6y7PTniBZGDfWWYmgYh0GKptGO8tnoK8AFrO3uGg/b/S
-	 RT8aHBeheZdTxjAsrImWMv6CBFQ3AsjODA8jxw64SreaOPcOWXY7bo9qPcWNMEL4d5
-	 QwWfBY0ObcGhg==
-Message-ID: <sashiko-outbox-290190@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/2] i2c: qcom-target: Add driver for Qualcomm I2C
- target controller
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Viken Dadhaniya" <viken.dadhaniya@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-i2c-qcom-slave-v7-2-3a8e5b5a06f7@oss.qualcomm.com>
-References: <20261228-i2c-qcom-slave-v7-0-3a8e5b5a06f7@oss.qualcomm.com>
- <20261228-i2c-qcom-slave-v7-2-3a8e5b5a06f7@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K4njb/Yq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j+lpEk5l
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7pJbW2618373
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 09:48:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	RW9ku6FVpQgz3yFOLuQ4b0Olx2CFhxmJlCRCXkm5pcc=; b=K4njb/YqMAjHoacf
+	5um0DxowHXnKjHv7Kat7KA+1Xvw+NLAWwv8sWrSyH9N3SC4E/DtjByHDmXV9T+o8
+	4LPS+WQR+Q+xT/bwd/6OYGS/abQ3ywS9RuLddDGyN64VX2vvljGEmarZZU1kZIao
+	s8NFaRLlbfaQ7SHjYAnz7ESZrnuPTwPedT90aCHYJnW2hS78jGcUFiAaN/z0q5Zx
+	CRYfsxOt+Ru4xHFO7oOZb3zlP9OW8ug4OLfgSuorGsaZNaZozrtuo8QMPS7lESOk
+	PRb7Wj285dzQOvup93MIDon3VPpILnZticn9TpMsncgo6FlBE5zMs3haX+rXvOYl
+	NPe5Jw==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5t0vqk1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 09:48:39 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bba79ca13cso5007423a91.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 01:48:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798451318; x=1799056118; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RW9ku6FVpQgz3yFOLuQ4b0Olx2CFhxmJlCRCXkm5pcc=;
+        b=j+lpEk5lsLx4bhAQvAuLsp6ozBXkwwwNPmByYioDdcV0LvRsAMsKMQbGCNW2+mRwk3
+         X8l99PD1LS13+dzVbFYmcbnY3gV82MISOCSweRZWaDifFn7wz80TA9M7Hwc2QP7z8Aaz
+         iq2VxMwMrseixdZH+d7WkmOQ9HW0irUuNHJDzKauhe2v+7OEwSQTJsCBLu5eSMCHzahO
+         11f2NZyImifYqgfjhDc4rF2XHSroGAW2MDx+CmV5cAH5DuMhQBiYSL86ziQaf4DbnjgI
+         VmznJ2hveI5NMZyVDy3L/DvlZMFvnqz2NiU8daYbCZXjRMD3v7k07Rp5VGEmnJIUx6T/
+         NJzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798451318; x=1799056118;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RW9ku6FVpQgz3yFOLuQ4b0Olx2CFhxmJlCRCXkm5pcc=;
+        b=hZvM01tExPD0qD7SyPzZkSbjW0LmrjAJjsq6jPFj6BJ5zIm8MJ71VwP2EAuKs3WbdK
+         AFmAUxhI9gipFDGg5O3NldEfGMgxKVj+Ai7GcBTcNJGY9UzrQqx7o6Ywq4ZI36zT+s9g
+         NkJAGDCLbipECSVLopEU2KN6Muhle1H2ztw557ni29qRH26DrftVD2tsP62cL2Nsnw+a
+         vfRT4gkd0IvBpB950PjXCZqIcBzegK7h0mNn49T+1k32chIsFK5+husyCjsyeig/LqLf
+         QC2jv9pDP+WiUZbfV+RJ6itK4AgchhfhpllwOTCCSVut3X+rxEcbabJttyZf5agnbOnh
+         a1GQ==
+X-Forwarded-Encrypted: i=1; AL+hErGOpy7lRjWr+NVlKQ/YdRNIfjIfM4iUdmx+kMruXutfQDWGLeDcHv34S6DQuNVHBHtM2Z0FJo62OSTYsjz2@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOhkGvsp5bE4ywD/G4/aZz8vX90HDAmAy5hC93p9Y3vKTrG0Q3
+	Sz8LKc9YlmcF7ajBlgzoRgTUbsLbF/uQDe/AXlbbHiHPinYjtNx8c4t2ReES2b8CgIVBL1cFKRO
+	HnYwtx9vND9erzAlQNE4LqFnSbWTq50JZj/Tdka+2BLI48skGY01uZ/XHB6Lvx8gAFnwE
+X-Gm-Gg: AZFdTZf3Nqnu5rLGpRqNusmYPu/sBkzYk/PIKuTZXt+peg5PXI8buY7lZ7g4je0+obH
+	u3j0bGK4U7ZcDvDQidIYfoWKmfKk2Mnf+LqM7JDg3LWe9HBQ/b1kNTvzLA4oQbHWyL4rMp3M2jx
+	EB7EoZSFD9rGLtbtNdY1QoY4sm28hsg8P9IYlXWnZVw4hcZkTkfB99nCWgE2NTJmsxV2QsQGZuM
+	mTi51hkf9cLpNmwB1ItH8zln5E825AQYi2f0s58x7+XoP6PPWnUv7ReNOnYEP+58yoxuDR5XYQg
+	BF5AH6ab6NxaiZV7eyMrbzJ9uZn4zLAUaK+/VMdyRcIj8ph/mAxAmMEZnjTmdN6Gz47wPXiIzgX
+	bgFTbWhPuY55uObArXZsU/rerjW5dB5kCgpQ2Hi7ORMucYWZYxFu6wT3k5fqBk/yJ2pX5/sUjzR
+	C2qcReiA+xq5JDJA==
+X-Received: by 2002:a17:90b:2692:b0:3bc:7653:5524 with SMTP id 98e67ed59e1d1-3bc7653a622mr2808034a91.49.1798451318432;
+        Mon, 28 Dec 2026 01:48:38 -0800 (PST)
+X-Received: by 2002:a17:90b:2692:b0:3bc:7653:5524 with SMTP id 98e67ed59e1d1-3bc7653a622mr2808018a91.49.1798451317956;
+        Mon, 28 Dec 2026 01:48:37 -0800 (PST)
+Received: from [10.218.4.26] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm40029097a91.15.2026.12.28.01.48.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 01:48:37 -0800 (PST)
+Message-ID: <dcfae5ec-0b71-4109-ac7b-118487bb9d09@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 15:18:33 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,372 +116,68 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 09:48:16 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 0/2] Add Qualcomm I2C target controller driver
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261209-i2c-qcom-slave-v6-0-95a3a3b5d8bd@oss.qualcomm.com>
+ <ay7jW8BXZ85KhQpO@zenone.zhora.eu>
+Content-Language: en-US
+From: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+In-Reply-To: <ay7jW8BXZ85KhQpO@zenone.zhora.eu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=T/8Z3PKQ c=1 sm=1 tr=0 ts=6b323077 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=TtE7i8I6neXHbxci5zQA:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzNyBTYWx0ZWRfX4pWrubjkI5cn
+ KQReZFC7MI7bwVsr86Qe+BCPT+TNBH254nMwISFL1RPjYrNkyod4/mSXYuFjfc9HCBRjUh0GNsi
+ l2yImsv8Rm3m3dEObAaAI0IurqWXBGfewpK/4+vnlQPe9EfH3EJNIOITRrKuTpk0DVQ4TMrpMiz
+ iutIREVCa0SDV1R+nhkxUDW63HVy5uNA1bejS5cTB6vwHQ1XWOXU+E5nC8LFenlaj4JW4mCpyfh
+ DjgIEm9HJkUfr1aTtgRYfDUiEYnSCChZElSbKyPZ7jxW246fMjcdMuns8tFMNRAs0f1aohDS9vx
+ jHd9CCViLkLjuDr8+pj3HQal8VgMbo2+INxhDCK/2wmniZVem7vsGkpLemv3iFEH9B5vOGwAVOW
+ f027farex+W6CQ4V3trd1gXipU20v6qa9kmp3p44Qaf4Fr/mB6lFBRVhcMukl9aNBIq0Vq0GOq/
+ CZ1jmcpb0FdNMd0rJOg==
+X-Proofpoint-GUID: ETAJsKnqJEgDgf1FSxZ7EMRTlXoMIepD
+X-Proofpoint-ORIG-GUID: ETAJsKnqJEgDgf1FSxZ7EMRTlXoMIepD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzNyBTYWx0ZWRfX8kY/DXfONHIF
+ 90R4Wz07YOJzMxbPTgE9bTtWZARZbWiOEMl/3Oe7wjswbmxcURmJ0U+zmcdVcVk+IITy1/rytLp
+ pKO9+9uPxJX83joH8KH/AGAFG7OhZxI=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 adultscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 malwarescore=0 phishscore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280037
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issues to consider:
-- [High] i2c: qcom-target: premature ACK_RESUME in qcom_i2c_target_irq()
-- [High] i2c: qcom-target: RX FIFO misattribution on RESTART in
-  qcom_i2c_target_irq()
-- [Medium] i2c: qcom-target: unbounded hardirq loop in
-  qcom_i2c_target_drain_rx_fifo()
-- [Medium] i2c: qcom-target: stale status and RX FIFO on direction
-  switch without RESTART
-- [Medium] i2c: qcom-target: missing I2C_SLAVE_STOP in
-  qcom_i2c_target_suspend()
-- [Medium] i2c: qcom-target: unguarded RX drain in
-  qcom_i2c_target_handle_stop()
-- [Medium] i2c: qcom-target: late FIFO and IRQ clear in
-  qcom_i2c_target_handle_stop()
-- [Medium] i2c: qcom-target: udelay(20) busy-wait and error IRQ storm in
-  hard IRQ handler
-- [Medium] i2c: qcom-target: missing MMIO readback flush after
-  I2C_S_IRQ_CLR in ISR
-- [Medium] i2c: qcom-target: missing readback flush in
-  qcom_i2c_target_hw_disable()
-- [Low] i2c: qcom-target: clocks and ICC vote held active without a
-  registered target
---
 
-commit d90c1028aa45a4ea6820faa9b4e7c32c792fe31c
-Author: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
 
-i2c: qcom-target: Add driver for Qualcomm I2C target controller
+On 12/26/2026 3:13 AM, Andi Shyti wrote:
+> Hi Viken,
+> 
+>> Viken Dadhaniya (2):
+>>       dt-bindings: i2c: Add Qualcomm I2C target controller
+>>       i2c: qcom-target: Add driver for Qualcomm I2C target controller
+> 
+> can you please check Sashiko's comments? They make sense to me.
+> 
+> Thanks,
+> Andi
 
-This commit adds a driver for the Qualcomm I2C target controller found on
-QDU1000 and compatible SoCs, registering it with the Linux I2C slave
-framework. It handles RX FIFO draining, read/write clock stretching, STOP
-and repeated-start events, software-reset error recovery, clocks,
-interconnect bandwidth voting, and system-sleep PM callbacks.
+Hi Andi,
 
-> diff --git a/drivers/i2c/busses/i2c-qcom-target.c b/drivers/i2c/busses/i2=
-c-qcom-target.c
-> new file mode 100644
-> index 0000000000000..f9c3b7351bfe9
-> --- /dev/null
-> +++ b/drivers/i2c/busses/i2c-qcom-target.c
+I have addressed them in v7.
 
-[ ... ]
+Thanks
+Viken
 
-> +static void qcom_i2c_target_hw_disable(struct qcom_i2c_target *target)
-> +{
-> +	writel(0, target->base + I2C_S_IRQ_EN);
-> +	writel(0, target->base + I2C_S_CONFIG);
-> +	writel(CLEAR_TX_FIFO | CLEAR_RX_FIFO, target->base + I2C_S_CONTROL);
-> +	writel(QCOM_I2C_TARGET_IRQ_MASK, target->base + I2C_S_IRQ_CLR);
-> +}
-
-[Severity: Medium]
-Does qcom_i2c_target_hw_disable() need an MMIO readback flush before
-returning?
-
-Callers such as qcom_i2c_target_suspend() and qcom_i2c_target_remove()
-immediately drop the interconnect vote and disable ahb_clk.  Because
-writel() on arm64 is posted with no post-write barrier, these disable
-writes can still be buffered on the AHB interconnect when ahb_clk is
-gated, risking dropped writes or an AHB bus fault.
-
-[ ... ]
-
-> +static int qcom_i2c_target_drain_rx_fifo(struct qcom_i2c_target *target)
-> +{
-> +	unsigned int rx_count;
-> +	int ret =3D 0;
-> +	u8 val;
-> +
-> +	while (!ret) {
-> +		rx_count =3D FIELD_GET(RX_FIFO_COUNT_MASK,
-> +				     readl_relaxed(target->base + I2C_S_FIFOS_STATUS));
-> +		if (!rx_count)
-> +			break;
-> +
-> +		while (rx_count--) {
-> +			val =3D (u8)readl_relaxed(target->base + I2C_S_RX_FIFO);
-> +			dev_dbg(target->dev, "Data from RX FIFO: 0x%x\n", val);
-> +			ret =3D i2c_slave_event(target->target, I2C_SLAVE_WRITE_RECEIVED, &va=
-l);
-> +			if (ret)
-> +				break;
-> +		}
-> +	}
-> +
-> +	return ret;
-> +}
-
-[Severity: Medium]
-Can this outer loop spin indefinitely in hard IRQ context?
-
-qcom_i2c_target_irq() is registered as a non-threaded hard IRQ handler,
-and there is no per-interrupt byte or iteration cap on re-reading
-RX_FIFO_COUNT_MASK.  With a backend that keeps returning 0 (such as
-i2c-slave-eeprom), a continuous write stream when per-byte work is slowed
-(e.g., with dev_dbg() enabled) or a stuck non-zero I2C_S_FIFOS_STATUS
-read can keep local interrupts disabled and cause a CPU hard lockup.
-
-[ ... ]
-
-> +	udelay(20);
-> +	qcom_i2c_target_hw_init(target);
-> +	writel(target->target->addr, target->base + I2C_S_DEVICE_ADDR);
-> +	writel(I2C_S_CORE_EN, target->base + I2C_S_CONFIG);
-> +}
-
-[Severity: Medium]
-Can a noisy or faulty I2C bus trigger a hard-IRQ storm through
-qcom_i2c_target_handle_error() -> qcom_i2c_target_hw_reset()?
-
-Each ERR_CONDITION or CLOCK_LOW_TIMEOUT interrupt busy-waits for 20 us
-with local interrupts disabled and immediately re-enables all error
-interrupts and I2C_S_CORE_EN.  Repeated unexpected START/STOP conditions
-at standard I2C bus speeds can continuously re-enter the handler and
-starve the CPU; masking error interrupts in hard IRQ context and
-deferring the reset delay to a threaded handler or workqueue with
-usleep_range() would avoid this.
-
-[ ... ]
-
-> +	if (!test_bit(WRITE_IN_PROGRESS, &target->status)) {
-> +		unsigned int rx_count;
-> +
-> +		rx_count =3D FIELD_GET(RX_FIFO_COUNT_MASK,
-> +				     readl_relaxed(target->base + I2C_S_FIFOS_STATUS));
-> +		if (rx_count)
-> +			qcom_i2c_target_write_requested(target);
-> +	}
-> +
-> +	if (!test_bit(WRITE_NACK, &target->status))
-> +		qcom_i2c_target_drain_rx_fifo(target);
-
-[Severity: Medium]
-Can qcom_i2c_target_drain_rx_fifo() deliver I2C_SLAVE_WRITE_RECEIVED
-without a preceding I2C_SLAVE_WRITE_REQUESTED?
-
-When WRITE_IN_PROGRESS is clear (for example, at the end of a read),
-STOP does not clock-stretch and I2C_S_CORE_EN remains enabled.  If a
-back-to-back write latches a byte into the RX FIFO between the rx_count
-read here and the read inside qcom_i2c_target_drain_rx_fifo(), that byte
-is passed to the backend without I2C_SLAVE_WRITE_REQUESTED (corrupting
-stateful backends such as mctp-i2c) and then cut off by I2C_SLAVE_STOP
-and CLEAR_RX_FIFO.  Guarding the drain on WRITE_IN_PROGRESS as well as
-!WRITE_NACK would prevent this.
-
-> +	i2c_slave_event(target->target, I2C_SLAVE_STOP, &val);
-> +	target->status =3D 0;
-> +	writel(CLEAR_TX_FIFO | CLEAR_RX_FIFO, target->base + I2C_S_CONTROL);
-> +	/*
-> +	 * STOP terminates the transaction, so any other Rx or clock
-> +	 * stretch bits latched in this same status read have already
-> +	 * been serviced by the drain above or are now stale. Ack the
-> +	 * whole word rather than just STOP_DETECTED; clearing only STOP
-> +	 * would leave those bits set and immediately re-enter the
-> +	 * handler, which for a co-asserted STRCH_RD would push a stale
-> +	 * byte into the TX FIFO.
-> +	 */
-> +	writel(irq_stat, target->base + I2C_S_IRQ_CLR);
-
-[Severity: Medium]
-As reported by Loic Poulain on v2 [1], can flushing the FIFOs and
-clearing irq_stat after the I2C_SLAVE_STOP callback corrupt a
-back-to-back transaction?
-
-STOP releases the bus without clock stretching, and backends such as
-ipmb_dev_int allocate memory and wake waiters inside I2C_SLAVE_STOP.  If
-a new transaction starts during that callback, CLEAR_RX_FIFO discards
-its incoming bytes and writing irq_stat to I2C_S_IRQ_CLR can clear a
-newly asserted clock-stretch bit, wedging SCL until CLOCK_LOW_TIMEOUT.
-
-[ ... ]
-
-> +	if (!test_and_set_bit(READ_IN_PROGRESS, &target->status)) {
-> +		/* Repeated-start: controller switched direction from write to read */
-> +		clear_bit(WRITE_IN_PROGRESS, &target->status);
-> +		event =3D I2C_SLAVE_READ_REQUESTED;
-> +	}
-
-[Severity: Medium]
-When a direction switch happens without RESTART_DETECTED, does this
-leave WRITE_NACK set and any buffered short-write bytes undrained?
-
-A stale WRITE_NACK will cause qcom_i2c_target_handle_rx_data() to NACK a
-later write, and an unread offset byte in the RX FIFO causes backends
-like i2c-slave-eeprom to serve data from the wrong address.
-
-Symmetrically, qcom_i2c_target_write_requested() sets WRITE_IN_PROGRESS
-without clearing READ_IN_PROGRESS.  On a read-to-write switch without
-RESTART_DETECTED, the stale READ_IN_PROGRESS causes the next read to
-deliver I2C_SLAVE_READ_PROCESSED instead of I2C_SLAVE_READ_REQUESTED
-(skipping the first byte) and causes a subsequent RESTART_DETECTED to
-treat old_read as true and skip draining the active write.
-
-[ ... ]
-
-> +	writel(val, target->base + I2C_S_TX_FIFO);
-> +	writel(ACK_RESUME, target->base + I2C_S_CONTROL);
-> +	writel(BIT(STRCH_RD), target->base + I2C_S_IRQ_CLR);
-> +}
-
-[Severity: Medium]
-Can returning from the level-triggered ISR right after a posted writel()
-to I2C_S_IRQ_CLR cause spurious IRQ re-entry?
-
-The binding specifies IRQ_TYPE_LEVEL_HIGH, and on arm64 writel() does
-not flush posted writes.  Without a readback flush (like the readl() of
-I2C_S_IRQ_STATUS used in qcom_i2c_target_hw_reset()), the CPU can issue
-GIC EOI before the clear reaches the controller across the NoC, causing
-an immediate spurious re-entry on this per-byte TX path as well as in
-qcom_i2c_target_handle_rx_data(), qcom_i2c_target_handle_stop(), and
-qcom_i2c_target_irq().
-
-[ ... ]
-
-> +	if (irq_stat & BIT(STOP_DETECTED))
-> +		return qcom_i2c_target_handle_stop(target, irq_stat);
-> +
-> +	rx_bits =3D irq_stat & (BIT(RX_FIFO_FULL) | BIT(RX_DATA_AVAIL) |
-> +			      BIT(STRCH_WR));
-> +
-> +	if (irq_stat & BIT(RESTART_DETECTED)) {
-> +		bool old_read =3D test_bit(READ_IN_PROGRESS, &target->status);
-> +		bool old_write =3D test_bit(WRITE_IN_PROGRESS, &target->status);
-> +		unsigned int rx_count;
-> +		int ret;
-> +
-> +		dev_dbg(target->dev, "Repeated start bit detected\n");
-> +		/*
-> +		 * A repeated start can leave the last byte of the old write in the
-> +		 * FIFO. The controller can also omit the Rx interrupt for a short
-> +		 * write, so inspect the FIFO before retiring the old transaction.
-> +		 * Do not consume Rx data after a read: it belongs to the new write
-> +		 * phase and must be processed after the old state is cleared.
-> +		 */
-> +		rx_count =3D FIELD_GET(RX_FIFO_COUNT_MASK,
-> +				     readl_relaxed(target->base + I2C_S_FIFOS_STATUS));
-> +		if (!old_read && (old_write || rx_count)) {
-> +			ret =3D qcom_i2c_target_write_requested(target);
-> +			if (!ret && !test_bit(WRITE_NACK, &target->status)) {
-> +				ret =3D qcom_i2c_target_drain_rx_fifo(target);
-> +				if (ret)
-> +					set_bit(WRITE_NACK, &target->status);
-> +			}
-> +			if (ret || test_bit(WRITE_NACK, &target->status))
-> +				writel(CLEAR_RX_FIFO, target->base + I2C_S_CONTROL);
-> +			if (rx_bits)
-> +				writel(rx_bits, target->base + I2C_S_IRQ_CLR);
-> +			rx_bits =3D 0;
-> +		}
-> +		if (old_read)
-> +			writel(CLEAR_TX_FIFO, target->base + I2C_S_CONTROL);
-> +		target->status =3D 0;
-
-[Severity: High]
-Can draining the RX FIFO here and then clearing target->status corrupt
-write transaction boundaries on repeated starts?
-
-On a write-to-write repeated start, post-restart write bytes already in
-the RX FIFO are drained into the old write (because WRITE_IN_PROGRESS is
-still set) or dropped via CLEAR_RX_FIFO if WRITE_NACK was set, and then
-target->status =3D 0 causes later bytes of the new write to trigger a
-mid-write I2C_SLAVE_WRITE_REQUESTED.
-
-On an idle-to-write repeated start with rx_count > 0, the initial bytes
-are delivered, target->status =3D 0 erases WRITE_IN_PROGRESS and
-WRITE_NACK, and later bytes of the same write trigger a second spurious
-I2C_SLAVE_WRITE_REQUESTED (resetting idx_write_cnt in i2c-slave-eeprom).
-If the backend requested NACK, CLEAR_RX_FIFO is written without NACK and
-ACK_RESUME is issued anyway.
-
-Dispatching STOP_DETECTED ahead of RESTART_DETECTED and clearing the
-whole irq_stat word in qcom_i2c_target_handle_stop() also drops the
-repeated-start boundary when both bits assert in the same IRQ window.
-
-> +		if (!(irq_stat & BIT(STRCH_RD)))
-> +			writel(ACK_RESUME, target->base + I2C_S_CONTROL);
-> +		writel(BIT(RESTART_DETECTED), target->base + I2C_S_IRQ_CLR);
-> +	}
-> +
-> +	/*
-> +	 * Coalesce all write-phase Rx bits into a single drain+ACK. When the
-> +	 * RX FIFO fills at threshold, RX_FIFO_FULL, RX_DATA_AVAIL and STRCH_WR
-> +	 * can all assert in the same irq_stat snapshot. Pass the combined mask
-> +	 * so ACK_RESUME is written exactly once and all bits are cleared toget=
-her.
-> +	 */
-> +	if (rx_bits)
-> +		qcom_i2c_target_handle_rx_data(target, rx_bits);
-> +
-> +	if (irq_stat & BIT(STRCH_RD))
-> +		qcom_i2c_target_handle_strch_rd(target);
-
-[Severity: High]
-Does this release clock stretching prematurely when rx_bits is non-zero?
-
-On a read-to-write repeated start (old_read true, STRCH_RD clear,
-rx_bits non-zero), rx_bits is deferred to qcom_i2c_target_handle_rx_data(),
-but the ACK_RESUME check only tests !(irq_stat & BIT(STRCH_RD)) and not
-!rx_bits.  ACK_RESUME is therefore written before consulting the backend,
-bypassing backend NACKs, risking RX FIFO overflow, and writing
-ACK_RESUME twice.
-
-Similarly, when both rx_bits and BIT(STRCH_RD) are handled in the same
-ISR invocation, qcom_i2c_target_handle_rx_data() writes ACK_RESUME (or
-NACK | CLEAR_RX_FIFO) to I2C_S_CONTROL before
-qcom_i2c_target_handle_strch_rd() fills I2C_S_TX_FIFO, releasing read
-clock stretching with an empty TX FIFO.
-
-[ ... ]
-
-> +	ret =3D clk_prepare_enable(target->xo_clk);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to enable XO clock\n");
-> +
-> +	ret =3D clk_prepare_enable(target->ahb_clk);
-> +	if (ret) {
-> +		dev_err_probe(dev, ret, "failed to enable AHB clock\n");
-> +		goto err_disable_xo;
-> +	}
-> +
-> +	target->irq =3D platform_get_irq(pdev, 0);
-> +	if (target->irq < 0) {
-> +		ret =3D target->irq;
-> +		goto err_disable_ahb;
-> +	}
-> +
-> +	ret =3D qcom_i2c_target_icc_init(target);
-> +	if (ret)
-> +		goto err_disable_ahb;
-> +
-> +	qcom_i2c_target_hw_disable(target);
-
-[Severity: Low]
-Should xo_clk, ahb_clk, and the ICC bandwidth vote stay active when no
-I2C target backend is registered?
-
-Probe enables both clocks and places a continuous interconnect vote via
-qcom_i2c_target_icc_init(), then immediately disables the controller.
-When no target is attached (or after qcom_i2c_target_unreg_target()),
-those clocks and RPMh votes remain pinned until system suspend or driver
-removal, preventing idle clock and interconnect power collapse; gating
-them on reg_target()/unreg_target() or runtime PM would avoid this.
-
-[ ... ]
-
-> +	disable_irq(target->irq);
-> +	qcom_i2c_target_hw_disable(target);
-
-[Severity: Medium]
-Should qcom_i2c_target_suspend() notify target->target with
-I2C_SLAVE_STOP before disabling the hardware?
-
-qcom_i2c_target_hw_disable() aborts any in-flight transaction and clears
-pending interrupts, and both the suspend rollback path and
-qcom_i2c_target_resume() zero target->status without resetting the
-backend.  Backends such as i2c-slave-testunit only clear TU_FLAG_NACK on
-I2C_SLAVE_STOP, so suspending mid-transaction can leave them rejecting
-post-resume transfers.
-
-[1] https://lore.kernel.org/r/CAFEp6-0GkLx3G=3D8DxH6Rmk_niEnPKO0D4HZxeME5O9=
-UB3bFZcQ@mail.gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-i2c-qcom-s=
-lave-v7-0-3a8e5b5a06f7@oss.qualcomm.com?part=3D2
