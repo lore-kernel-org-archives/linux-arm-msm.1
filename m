@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436349;
-	b=j7KPaKjQl/RVVBfa/4Ig5y7Hkgjyzbqtdd1OEDUxXAoi7TMF+g7dvG99oFX1CGWywf8T
-	 00JJZwSzabDiwC4Kv5qEPISMRyv1EaiVSRR4ODB3U6TX0jLu8XBwdmfgv9d/Ysw/uJYch
-	 nLWESXN/6NJlK8jZTwLOYPSewjaJyVe/ik04cF7X/0D4oM6Osn4gxzE8G/FxjSzr1SjUo
-	 c4+tUcB+0ql24CH8LsGNNKtvAnFv8sHCjDyfkge4vrqtYD+oV83RIOyFPaMYQChhMqrvB
-	 NFweXmYO8VNnrrYHRaYrzXCZ1/h7QKZlbblbZvwE3bBtQn16hMzDUCVi6WJT9JQWcrw==
+	t=1798436356;
+	b=4zOauZG4znAxQySo1VVNDv/4qa0qi7cgh4Q0UHckGJH1LadiVawC5jBwqF60wEDbyg+i
+	 a9tWLe1RhZr2j29/JncC6tDbSH+rEPxpeL4nljiMJtQOvDq3/TfixwaU9CMaW/uWzxqr5
+	 0mDQeMZzUWhy8SWAh1YV0aCgK5JqyfNB1n8NjL6SzjzuZbdwI31HLILm73JGGOwxYVlJy
+	 7iDx4BamBoGuf5b4xvokHwtoMOyqmwFvJmLFr0QcR82s2eZOp0l6Thu94mlf+iLgWuAfO
+	 Vrli8ye27W20hsKC74sxTmj1UEsBGuQQ928lrO0is6zZeibaypz1pXShIKFkD/68RHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436356;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ImZkGfw7eszXwrc+qHp9ZOMxK+wzqjjc7LBsGk0HAPM=;
-	b=GIZA58eW8OC6VCYXnOOEgDvJe7my5b3+BbiW1evXqeLirXsPeZuMGNmz9kpd3eEqFR2s
-	 su8bhgAnlBgmTCefa0WWsCDI6qenMLTjIEkHXNDrl9o1jyGTNMC3F4T9Ls5LubqyUS0E2
-	 JQP+0/RmDU8EI4cH9qPeilxlzL+GuXiTNMv4fukqr12+izKl0dFM56/cbdk4YLqBdFLIH
-	 ZQmhYN+F4gYQ/SCNonm0TQ+U9+kJLWxfoaVgS2cFD4jJz0ezucw+4fdhHB4RR11ApSzlW
-	 pEeXOYQ07wXKSZLpktrPWvBjzPXwFcfNyiH3Mu14ov/yNW74Nmn0DcO9mZSbFzUbs7w==
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=q6Se6iU9wWiO0H3z6w5jBX6jmoQBAcOr8tjBtpd/tBA=;
+	b=cb/Hl9s/oksxs3VF3Sho8ivNSmR7IPfCFHQL7ZZVhFsmW7y3csOP8FVEAOQWdypFf2nS
+	 Kgtwhk8dfJjXJGuhn5wnmhwRgJ2OC8gEJQTLX4UiGLnPQa0bQx1r0P20MO6rwOkymT8L9
+	 16xKIezPPO//RJRn/ONkkKrqTb83qCR0xyDJNvrh5xo7yvZlOEZ4GQUZmsl+l30DYLVr9
+	 8ZbQh5QOLcPpGA+9XYMvLkA3x3TBwAjYTA+FN4vn1aSTU7F6q4fiDf2zvd4xtEy0yAEgp
+	 Pz1fLNIQHu2G9v97cjDj0NuwpPFdHcQy5DCQqVJrGs6ac9aWXeu/HREQNcRx7cuHJuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PvMc1jTb;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gVkDwsI8;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UUKlfvd5;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="cAOc/crU";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4922606A684
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4922606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1433B606A31F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1433B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PvMc1jTb;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gVkDwsI8
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3pK1Z1583464
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:06 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UUKlfvd5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cAOc/crU
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3ov0j2711665
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:15 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ImZkGfw7eszXwrc+qHp9ZOMxK+wzqjjc7LBsGk0HAPM=; b=PvMc1jTb6RHl/uYR
-	xZtCDWaMUP9QmAQ+jONUNfD+DPD7YKMeQeGtM3xXXFPZi01iacSjrotucdQqGppe
-	BDT3v3lU/x6cbYi/4WoyEUuHqDxzaW2Dy1sIyEcKxzzfFmnE9/Nw/jS4ozL21OeB
-	PYmsjAjViJXBvpnuW1Qa1AyGou895Gb/zivgWGJvWrIuedeuRaYJK6Wxl8eUhJrr
-	VTgU6j/poYgL2nZzDty4fUyTOsdwGD2L3xkEitYO4UzEo+tzit/Z0Pn7aQzahoO6
-	1Oh+gZp5hcQ17lS5UexBspPqtFl2xfnFN/A38NZGm1Z+lQpTdL1cjHeYlQgHYY/V
-	oepAuA==
+	q6Se6iU9wWiO0H3z6w5jBX6jmoQBAcOr8tjBtpd/tBA=; b=UUKlfvd5JFm3JAO5
+	p5AtDKqPO96oaslQw8p8tNXAYRZN9kQjdZRUvM8IUBvSoNc3g/5Konad8FjhRnqj
+	TMwNyqIFV2ISAkOhq899Ge/dhYBtwc/4IyjRHLiKxHPiV0dYIJRZUSLaXAdJHqRk
+	/Ee8GPkZ16+O0d9Svcpt6cmwbY+SeQhT6mvz27506Kaiaos+l9W5pciUUjQj/N7H
+	TuJPHrPW6+XHu8KEKvTT4TqlXl/Vv5PPYKk009tWBm5fYmcxpHjEupjFg+GuJjF0
+	lKYwK/tAtl9I5Aa//zLZFy5GAYOgZqHS9x5OtQ80CYAaKrOqhQ0Nj94UBmM+IZrt
+	6eearw==
 Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5y7m1nr-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4hrm5ad-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:06 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bb8581b2f8so4207061a91.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 21:39:06 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:15 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bb94cdd277so4515787a91.2
+        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 21:39:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798436345; x=1799041145; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798436355; x=1799041155; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ImZkGfw7eszXwrc+qHp9ZOMxK+wzqjjc7LBsGk0HAPM=;
-        b=gVkDwsI8LIIGWVDf61FIS/a0FvaHyHQpsIEg55eF9D+bUiixQdBSMe66Z3da4+6ZWh
-         /9Iz/dzZx1uWaQ2frQ8+RYduvHhijyRFt/1P0ZgqcCVEDqAhuJ+Bv38IHx7EJgfHjBeu
-         1dNSZg1AjLnNSRS6K3TF+zyZF41K0qgWdrPUQ90zb/auThfTl6j7KnxYhTsGXs/GLrRN
-         1F7T46pCeZ1qSW+1t3qD2GQrou3ASOvu5jlFiLYJMvhCm1pqHRT0BlFowUQlWVNStowi
-         r9Ee7m2keMQ38Moo1zGma3oKdcxUdrUn6rNLwllWyEWzKYAkAdAh9FMFcwEWK+ZDmfyq
-         r51A==
+        bh=q6Se6iU9wWiO0H3z6w5jBX6jmoQBAcOr8tjBtpd/tBA=;
+        b=cAOc/crUYM9Jxtv4IOnBpYJWW8XTT0VIRYr5zT1IZRhX4uufaBOWDuhBjZHcbUaUlb
+         prtTfudpPVNupZWz8xPYpQHGq3l4HayZt5/zu9Y1edYYYkMYK0S5HvhpeW8pumEAEKkQ
+         wSW+FM9pn+zGDrsRfublajD2ppfSiuiv4SiTMe1FrdP73ZOG07CKfOTP63TkECLPlqmD
+         Kr9m4vn/tp0+rMv1YXH6K0GmNu3Ni7v0YyoBiUc2NTqXzIYzplrDRSO/8/oNepDvdlVr
+         OgEiJeMnsqkg59joOk6Io5LHJJiIZWs4wW+ZFC0XDxPGnSs5Vuyxs3FolBCu+NEA1koH
+         wjVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798436345; x=1799041145;
+        d=1e100.net; s=20260707; t=1798436355; x=1799041155;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ImZkGfw7eszXwrc+qHp9ZOMxK+wzqjjc7LBsGk0HAPM=;
-        b=GtwlJhcNAQODmO2p6Uq4qqyFDqudGQv+HOevY+vpBPyltbXJ+Jw+w3jq1mVRdxUDEZ
-         BOKRqFvEuzL8XqpOBupT2DfEuR2sQ1xRPvMAW8uKIUN5J0Iq/R/ZbewlS4DJeHZTaRai
-         Ijanho0t2SzTddP8/GbcjWMxSAwB4H4sqZXAF3ZlgyxmkSG/rztIcgsj6rbapoglXFmA
-         1RJ4zIt+RkDebWKPdzM3g2TCEDb/2r/SGFMKyczVppykjIy2BnQXO1bxdfOZLy/h47O7
-         6kmlzgK6T6on1qboG2rY1osBjFzHMP5yywmiIKEZVdkVwsXfALlX8mJJimPocMpAcoBR
-         7c6Q==
-X-Forwarded-Encrypted: i=1; AL+hErEZuW7IEVUjF3nIDozw+fsbMHa6sFJUypWzFMkPOjAL49ub365MNwXBXtQzQt41m6tCvZSL7rhUJGVkxyQd@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCEH6r6KoEqF1/CI+xvxQXrOdjV1/3ncfZtq+Qh4tT0oxW3cYk
-	28HIPN9QR91TbJR2Qe9Dw/mIZixBXXkKmPMt8KWn85hJnKEdmbOojUQTatRiQ5OVbITF1pr034Z
-	0ez3a8qLvAX0rgvAYdwkACgt/Tpl4FNjwodZa8bs0xhQyLLZq38cUO37JJtXJ+oIotl7x
-X-Gm-Gg: AZFdTZeH6nKxD3ZdEXkd7d4aKM3shqGKZZyg3qyLUFpMyDYpd6MOIACcEC9TTw/Lc6r
-	35+0I6OiHp40eyIr2WGTKgsmaIMVIjntieyySMvhpJ9rjhwdzvOjdKTxj4MTxq/GvJZa4Cme4fQ
-	9RQgPkVWAvLWlyejDasukHweIngYbEL/16et7JHdzHl3aaRhZwpbP81Dh+7ko2Dp2hohIZo5De0
-	5qgKroKLbH+lecnzBx8POe70wt+V737Gm2HSa6kPVMd9BmabU0k6xNgWo0wTv2RBuZxHawkJ3Gr
-	kRb90P+B7oF0ij9+EJpD/B1BDrXnPydfNL2xUoSGOkx29UaHwvbvXHKrZEsdEFyRTbjRgB0kxLK
-	T6yjHz15ZZoJVnSv6gdvolh3elXzat3D3LCowUaA9CH1hdetgb1tcSpWDH+dlXjjWFphB4zIqgG
-	9BR8Ft2sZ8TGO4uvQ=
-X-Received: by 2002:a17:90b:4a90:b0:3ac:860e:1af9 with SMTP id 98e67ed59e1d1-3bbbb8db03amr11592881a91.41.1798436344678;
-        Sun, 27 Dec 2026 21:39:04 -0800 (PST)
-X-Received: by 2002:a17:90b:4a90:b0:3ac:860e:1af9 with SMTP id 98e67ed59e1d1-3bbbb8db03amr11592863a91.41.1798436343617;
-        Sun, 27 Dec 2026 21:39:03 -0800 (PST)
+        bh=q6Se6iU9wWiO0H3z6w5jBX6jmoQBAcOr8tjBtpd/tBA=;
+        b=FEJhQ9wYxxzkw4lNj1+nYO9e3o1imrj94nl30Anu2w7uckypu1pkEAHJC/OBK6aZ7H
+         NIEbrQqU/k6K8DsUMt/zWjdbNok13f0UDNfgBDwaDD+2kH0aK5Ov0Tw4QjM3z45ZPil3
+         mnhNtGWyn7VUp+gNxRbZN6YmthRx/9Do50GLTrz3xLOhJPEiAmLC1xkFPdf+PS5Xh2qq
+         NKH3y3itin/zOLd1XLUbahjJBgszRuiM8DNn1qTUfowDi7wx0Z7NF55lmTAJx9iX2zfE
+         YYwPvbauWup2Wt4wOgjGf4jCGULenZA3B/HRiOhMM53wQHwjvg+4rEzVETnBPkjndJ1V
+         2B4g==
+X-Forwarded-Encrypted: i=1; AL+hErHhWg71tuglGOvH6cBe3fujihoeb1R8g22mCoaiQ55CZA8H09u6SDcfSdG1ELxEZd05BdrgUovtfwpk28b3@vger.kernel.org
+X-Gm-Message-State: AB4q+uGSerFQbQGtqhKJmX8LbhavsnSptTCW/FwNSfUHi+xHErRc0PTJ
+	u95guCpqvQQoRiM6GprCB3GJSjXrfFl8D+E2XmL5X3xnI2QyqBRAmjLrC6xu00ngI7DvD+Fb9I/
+	qFk7hodH7Ft+tm6MZmdzV5pB8bCurkO4M7hGZJjk30QuRIJV2vnWjYf6aAA+IHQIGBJRx
+X-Gm-Gg: AZFdTZd0zD/z8CyVSHTbvVv9UMAtKedeZltbrGJfmbltGZHC7opxNBpqZxG9LlQFREn
+	3Ugvt+VfbYMg6k+MvLh8Fiux0YW3fwIhsAft0UoJGkxFGU3dPvzt5iYv2gEqLqlu7MqylcZO45p
+	Lz/z33Zr1v3yv9rhu4Tpt3LmppQgjgTRmaJ7OQybsZ6AYARS3uj8gfiEyTNig66vyLP1xjajOph
+	Ny62GZ+/u3f6iAONtAbm65f66ftTfJzRMKs7c1RMhpmbp7aJqvFUirSTjfPz2qJ8Qv9CC/P4tfT
+	g8oyStId60RHadwvcljJm6Opek1WZROxqfoqokcmkLd4tCH8x/90z6EWqLchhadebGamL49Z+sD
+	7CdRI9gKbGxFD1nCauoq4Emj6i6Y4evrKHZXKWEGFLVy6ZF8501Jgy3/nbfrEMB7ZDW0KUm21xA
+	Y+HuKO/feDEdnE3bk=
+X-Received: by 2002:a17:90a:da8c:b0:3bc:5223:e97e with SMTP id 98e67ed59e1d1-3bc5223eb62mr4520608a91.43.1798436354691;
+        Sun, 27 Dec 2026 21:39:14 -0800 (PST)
+X-Received: by 2002:a17:90a:da8c:b0:3bc:5223:e97e with SMTP id 98e67ed59e1d1-3bc5223eb62mr4520585a91.43.1798436354154;
+        Sun, 27 Dec 2026 21:39:14 -0800 (PST)
 Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.38.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.39.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:39:03 -0800 (PST)
+        Sun, 27 Dec 2026 21:39:13 -0800 (PST)
 From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 11:04:52 +0530
-Subject: [PATCH v5 21/26] accel/qda: Add Audio protection domain attach and
- its remote heap
+Date: Mon, 28 Dec 2026 11:04:53 +0530
+Subject: [PATCH v5 22/26] accel/qda: Add remote session attach to the
+ legacy shim
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qda-v2-v5-21-dedb074068b7@oss.qualcomm.com>
+Message-Id: <20261228-qda-v2-v5-22-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 In-Reply-To: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
@@ -150,484 +150,294 @@ Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
         Bharath Kumar <quic_bkumar@quicinc.com>,
         Chenna Kesava Raju <quic_chennak@quicinc.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=15493;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=10921;
  i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
- bh=sATxfc0YTT5/fqXOcsC+j1vonsj0pKWzNgWfCpY3row=;
- b=p3nMWnYnQaBVB5UUuOS+0aifE8bOdn69C2q7Z/JcYo73IGL5YYaps0yN0VJWwl646WKtbBZwC
- 5BwDgv59ZSZB6EYjtGTALkk6ZXQfb+fq4zUZyH6A9eCwKG4X554Rsno
+ bh=Ttiuk5eN9fwqXuGz0ttVfVHy514nBzz2NLTXXfDscLU=;
+ b=VCp17YEbefF4SpA9z2vWUP00p7Spk8fw1mIpXIbfRpHlhN8cJ73Gr4t5e/xpGnkNX5XAq1OOH
+ r3EA6GoTNp4D1kH6MP14r725YmMZzXgUHwzKMAOw3Gn5N/79uPjnkDJ
 X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
  pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
-X-Proofpoint-GUID: rncYhr5dusHC1GPma-qq8cG11HdyFweJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfXwwBEHzMtZimC
- 7eW+54VCKIZQ2PNVtPCicITr/MuExzlADBDUB+85+KeViMfA4pifqXxGHAVJSirBRMdgj7ysgAF
- /xhrH/r/0PbXqVDVWDoRii02fIwP5vocx8lIXgcSocRoaBIPCawEGUzLrLQne8LY8uKWyaaubrH
- FryfSwrKizovnOEoRj0re5ZIf7NBGinBJ95UB30JMVJI8+2IpebBjlC0gMuYgOCpitODGGLzLD/
- Wz3r0NENJn1D2a8zkPN1PJ0L9KGQ8ruBjdr1uz2sKCfUXEuKcXPs6vSA8XfGZO81xzA36y9Hr6b
- sSAQzyuZ6mySqD1sW6ikkWcTCcPST+0ONSqqXkBmCWjEiSFpxii4JBQzabZVnWiihQ3x068xkCc
- 7UZTAkTttVRuqCnFzQWVbX9YzgOZ1UOReGxfLdJnAY9qnyiLQxPgCWeDl3+dGz/rxGcKAQ/PLqP
- qp7c76zlqp1nUgRFOdQ==
-X-Authority-Analysis: v=2.4 cv=M77YuCws c=1 sm=1 tr=0 ts=6b31f5fa cx=c_pps
+X-Authority-Analysis: v=2.4 cv=OfoNnRTY c=1 sm=1 tr=0 ts=6b31f603 cx=c_pps
  a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=hCFGQVwNc0uK5KlOGT8A:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=2ta114stp1o0pAzQ9HYA:9 a=QEXdDO2ut3YA:10
  a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-ORIG-GUID: rncYhr5dusHC1GPma-qq8cG11HdyFweJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX9Y1zRFy48vq2
- +Jlkbhz2SaLz5uNfoH7W8VRyArXzbNr4OQDkQrT7gQiuL1r42xwzbriXpmOUa+7oMiTZDnBdMR4
- N3Y667Z55J+EmblfvcNThnM0KS66ecI=
+X-Proofpoint-GUID: RFuy0QqBS4SQb4wa6BnOrVjn2YonNNCE
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX5cZ7U/PZpyNR
+ OZpvh0dbddt4J/vuHGVUzgxAF0IMSEw7a26pM+X7ku1XXqG3b5ZG6xZFtWCBkES2pOaXz/spD0B
+ +4upCDuMtMWigasqvdEtb4ph4fXCs3k=
+X-Proofpoint-ORIG-GUID: RFuy0QqBS4SQb4wa6BnOrVjn2YonNNCE
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX5qH56AUzdgC5
+ CUETTqKLIEgMCbmeCim26XUnsxXF6BlMpwmhu9geTRsKTZ8VSuSNYcIlw7CJheKmqz/bGGuTwc8
+ MLrGP0IO4HnFtzZX/LjMaRQgkLo84k18UQi/Dl7/TaBp0V6opUEf6wlMei3bAJkvqhfy782d3HT
+ LR7H/seh0oBvlSQJIOAGyyPCjXjN38Hm2UQdiHLavcIC3hFxJMLB696mBXyaTsuRA5N1Rc3OwR0
+ LQJ9od4wOXHz1sPhGgmQSUfaEiBj3NzU9hhdQhy8WpvYjV2zFF6NomllpN51wNKQIlj7axqlhqw
+ 5kUvuILO71iwCtWTT2JvziTuOEeN3oYOTjoPY9OuHXRcV99/bXIO54/cH1KBF6WL1YZpQrkJn3M
+ QjtkdlwIIR6XhNHBEAGbvBdaDim1qgkJMy/QMqsd9TwOFhk+jN/3mFkHd8uuFzlF/oJM78EwdLt
+ FIQoXUmchV+iUwejNdg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0 adultscore=0
- impostorscore=0 spamscore=0 suspectscore=0 malwarescore=0 priorityscore=1501
+ priorityscore=1501 clxscore=1015 impostorscore=0 spamscore=0 adultscore=0
+ malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280021
 
-Attaching to the Audio PD differs from Root and Sensors PD attach in two
-ways: it names a static PD by a string rather than a fixed protection
-domain value, and the DSP expects a region of memory reserved for it in
-the device tree to be handed over the first time any session attaches
-to it.
+Wire FASTRPC_IOCTL_INIT_ATTACH, FASTRPC_IOCTL_INIT_ATTACH_SNS and
+FASTRPC_IOCTL_INIT_CREATE_STATIC into the legacy FastRPC compatibility
+shim, so existing user space using the /dev/fastrpc-* ioctl interface can
+attach to the Root, Sensors and Audio protection domains.
 
-Parse the "qcom,vmids" property into a VM permission table and the
-reserved-memory region into a physical range at probe time, and use
-qcom_scm_assign_mem() to grant the DSP's VMs access to that range. Only
-the first successful attach on a device sends the region to the DSP;
-later attaches, including after a daemon restart, reuse it. The region
-is handed back to HLOS when the rpmsg channel goes away.
+Root and Sensors PD attach carry no payload. INIT_CREATE_STATIC forwards
+its name and length; memlen is ignored, since the Audio PD remote heap
+size always comes from the device tree rather than from user space.
 
-The region is optional; without it an Audio PD attach fails.
+Move the attach logic out of the ioctl handler into a session-level
+function that both interfaces call. It checks CAP_SYS_ADMIN itself, so
+the legacy path is subject to the same privilege requirement as the
+native one.
 
 Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 ---
- drivers/accel/qda/Kconfig       |  1 +
- drivers/accel/qda/qda_drv.c     |  2 +
- drivers/accel/qda/qda_drv.h     | 19 +++++++++
- drivers/accel/qda/qda_fastrpc.c | 54 +++++++++++++++++++++++++
- drivers/accel/qda/qda_fastrpc.h | 27 +++++++++++++
- drivers/accel/qda/qda_ioctl.c   | 52 +++++++++++++++++++++++-
- drivers/accel/qda/qda_rpmsg.c   | 90 ++++++++++++++++++++++++++++++++++++++++-
- 7 files changed, 243 insertions(+), 2 deletions(-)
+ drivers/accel/qda/qda_fastrpc_shim.c | 38 ++++++++++++++++++++
+ drivers/accel/qda/qda_ioctl.c        | 69 ++++++++++++++++++++++++------------
+ drivers/accel/qda/qda_ioctl.h        |  2 ++
+ drivers/accel/qda/qda_legacy_ops.c   |  1 +
+ drivers/accel/qda/qda_legacy_ops.h   |  3 ++
+ 5 files changed, 90 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/accel/qda/Kconfig b/drivers/accel/qda/Kconfig
-index 640e690a1e03..a2e5ac8aefcd 100644
---- a/drivers/accel/qda/Kconfig
-+++ b/drivers/accel/qda/Kconfig
-@@ -9,6 +9,7 @@ config DRM_ACCEL_QDA
- 	depends on ARCH_QCOM || COMPILE_TEST
- 	depends on RPMSG
- 	select AUXILIARY_BUS
-+	select QCOM_SCM
- 	help
- 	  Enables the DRM-based accelerator driver for Qualcomm's Hexagon DSPs.
- 	  This driver provides a standardized interface for offloading computational
-diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-index a26a63bcbf12..7d787db631b4 100644
---- a/drivers/accel/qda/qda_drv.c
-+++ b/drivers/accel/qda/qda_drv.c
-@@ -267,6 +267,7 @@ struct qda_dev *qda_alloc_device(struct device *dev)
- 
- 	INIT_LIST_HEAD(&qdev->cb_devs);
- 	mutex_init(&qdev->import_lock);
-+	mutex_init(&qdev->remote_heap_lock);
- 	xa_init_flags(&qdev->ctx_xa, XA_FLAGS_ALLOC1);
- 	qdev->ctx_next = 1;
- 	atomic64_set(&qdev->ctx_seq, 0);
-@@ -294,6 +295,7 @@ void qda_deinit_device(struct qda_dev *qdev)
- {
- 	qda_memory_manager_exit(qdev->iommu_mgr);
- 	xa_destroy(&qdev->ctx_xa);
-+	mutex_destroy(&qdev->remote_heap_lock);
- 	mutex_destroy(&qdev->import_lock);
- }
- 
-diff --git a/drivers/accel/qda/qda_drv.h b/drivers/accel/qda/qda_drv.h
-index 46e21780e098..fa4cf242b607 100644
---- a/drivers/accel/qda/qda_drv.h
-+++ b/drivers/accel/qda/qda_drv.h
-@@ -9,6 +9,7 @@
- #include <linux/atomic.h>
- #include <linux/auxiliary_bus.h>
- #include <linux/device.h>
-+#include <linux/firmware/qcom/qcom_scm.h>
- #include <linux/kref.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
-@@ -31,6 +32,9 @@
-  */
- #define QDA_LEGACY_AUXDEV_NAME "fastrpc"
- 
-+/* Upper bound on the "qcom,vmids" DT property */
-+#define QDA_MAX_VMIDS	16
-+
- /**
-  * enum qda_domain - DSP domain an rpmsg channel reaches
-  * @QDA_DOMAIN_ADSP: Audio DSP
-@@ -184,6 +188,21 @@ struct qda_dev {
- 	 * to, or NULL if it could not be created
- 	 */
- 	struct auxiliary_device *legacy_auxdev;
-+	/** @vmperms: VMs the remote heap is shared with, from qcom,vmids */
-+	struct qcom_scm_vmperm vmperms[QDA_MAX_VMIDS];
-+	/** @vmcount: Number of valid entries in @vmperms */
-+	int vmcount;
-+	/** @remote_heap_addr: Physical base of the reserved region, or 0 */
-+	phys_addr_t remote_heap_addr;
-+	/** @remote_heap_size: Size of the reserved region, or 0 */
-+	u64 remote_heap_size;
-+	/**
-+	 * @remote_heap_lock: Held across an Audio PD attach, so the heap is
-+	 * handed to the DSP by exactly one of them. Protects @audio_init_mem.
-+	 */
-+	struct mutex remote_heap_lock;
-+	/** @audio_init_mem: True once the DSP has been given the remote heap */
-+	bool audio_init_mem;
- };
- 
- /**
-diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fastrpc.c
-index 239f2b978dfc..9067456f8fd5 100644
---- a/drivers/accel/qda/qda_fastrpc.c
-+++ b/drivers/accel/qda/qda_fastrpc.c
-@@ -1121,6 +1121,56 @@ static int qda_fastrpc_prepare_args_init_create(struct qda_fastrpc_invoke_ctx *c
+diff --git a/drivers/accel/qda/qda_fastrpc_shim.c b/drivers/accel/qda/qda_fastrpc_shim.c
+index 832384325061..9c2fd9722fa9 100644
+--- a/drivers/accel/qda/qda_fastrpc_shim.c
++++ b/drivers/accel/qda/qda_fastrpc_shim.c
+@@ -16,6 +16,7 @@
+ #include <linux/uaccess.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_gem.h>
++#include <drm/qda_accel.h>
+ #include <uapi/misc/fastrpc.h>
+ #include "qda_drv.h"
+ #include "qda_fastrpc.h"
+@@ -314,6 +315,37 @@ static long qda_shim_init_create(struct qda_shim_file *sf, void __user *argp)
  	return err;
  }
  
-+/*
-+ * INIT_CREATE_STATIC packed layout:
-+ *   [0] inbuf	sizeof(qda_fastrpc_create_static_inbuf)	IN
-+ *   [1] name	namelen, including the NUL		IN
-+ *   [2] heap	sizeof(qda_phy_page)			IN
-+ *
-+ * The heap descriptor is always present; its size is zero, and so pageslen,
-+ * when the DSP already has the remote heap.
-+ */
-+static int qda_fastrpc_prepare_args_create_static(struct qda_fastrpc_invoke_ctx *ctx, void *argp)
++static long qda_shim_attach(struct qda_shim_file *sf, u32 pd_type)
 +{
-+	struct qda_static_pd_args *sargs = argp;
-+	struct qda_fastrpc_create_static_inbuf *inbuf;
-+	struct qda_gem_obj *kernel_gem;
-+	u8 *gv;
-+	int err;
-+
-+	const size_t off_inbuf = 0;
-+	const size_t off_name = off_inbuf + sizeof(*inbuf);
-+	const size_t off_heap = ALIGN(off_name + sargs->namelen, sizeof(u64));
-+	const size_t total_size = off_heap + sizeof(struct qda_phy_page);
-+
-+	ctx->sc = QDA_FASTRPC_SCALARS(QDA_FASTRPC_RMID_INIT_CREATE_STATIC, 3, 0);
-+	ctx->handle = QDA_FASTRPC_INIT_HANDLE;
-+
-+	err = alloc_kernel_args(ctx, 3);
-+	if (err)
-+		return err;
-+
-+	kernel_gem = alloc_kernel_gem(ctx, total_size);
-+	if (IS_ERR(kernel_gem))
-+		return PTR_ERR(kernel_gem);
-+	gv = kernel_gem->virt;
-+
-+	inbuf = (struct qda_fastrpc_create_static_inbuf *)(gv + off_inbuf);
-+	inbuf->remote_session_id = ctx->session->remote_session_id;
-+	inbuf->namelen = sargs->namelen;
-+	inbuf->pageslen = sargs->heap.size ? 1 : 0;
-+
-+	memcpy(gv + off_name, sargs->name, sargs->namelen);
-+	memcpy(gv + off_heap, &sargs->heap, sizeof(sargs->heap));
-+
-+	assign_kernel_gem_arg(ctx, 0, kernel_gem, gv + off_inbuf, sizeof(*inbuf));
-+	assign_kernel_gem_arg(ctx, 1, kernel_gem, gv + off_name, sargs->namelen);
-+	assign_kernel_gem_arg(ctx, 2, kernel_gem, gv + off_heap, sizeof(struct qda_phy_page));
-+	drm_gem_object_put(&kernel_gem->base);
-+
-+	return 0;
++	return qda_legacy_ops_table.attach(sf->session, pd_type, NULL, 0);
 +}
 +
- /*
-  * Find the buffer a mapping request names and describe it to the DSP. The
-  * buffer is held by the context until the request is done, so that closing its
-@@ -1440,6 +1490,10 @@ int qda_fastrpc_prepare_args(struct qda_fastrpc_invoke_ctx *ctx,
- 		ctx->pd = QDA_USER_PD;
- 		err = qda_fastrpc_prepare_args_init_create(ctx, argp);
- 		break;
-+	case QDA_FASTRPC_RMID_INIT_CREATE_STATIC:
-+		ctx->pd = QDA_USER_PD;
-+		err = qda_fastrpc_prepare_args_create_static(ctx, argp);
-+		break;
- 	case QDA_FASTRPC_RMID_INIT_MMAP:
- 		err = qda_fastrpc_prepare_args_map(ctx, argp);
- 		break;
-diff --git a/drivers/accel/qda/qda_fastrpc.h b/drivers/accel/qda/qda_fastrpc.h
-index d404d0b182a3..e633eedde64e 100644
---- a/drivers/accel/qda/qda_fastrpc.h
-+++ b/drivers/accel/qda/qda_fastrpc.h
-@@ -50,6 +50,7 @@ struct qda_session;
- #define QDA_FASTRPC_RMID_INIT_MUNMAP		5
- #define QDA_FASTRPC_RMID_INIT_CREATE		6
- #define QDA_FASTRPC_RMID_INIT_CREATE_ATTR	7
-+#define QDA_FASTRPC_RMID_INIT_CREATE_STATIC	8
- #define QDA_FASTRPC_RMID_INIT_MEM_MAP		10
- #define QDA_FASTRPC_RMID_INIT_MEM_UNMAP		11
- #define QDA_FASTRPC_RMID_INVOKE_DYNAMIC		0xFFFFFFFFU
-@@ -166,6 +167,20 @@ struct qda_fastrpc_create_process_inbuf {
- 	u32 siglen;
- };
- 
-+/**
-+ * struct qda_fastrpc_create_static_inbuf - Input buffer for attaching to a static PD
-+ *
-+ * Layout the DSP expects; do not reorder.
-+ */
-+struct qda_fastrpc_create_static_inbuf {
-+	/** @remote_session_id: Session the attach belongs to */
-+	int remote_session_id;
-+	/** @namelen: Length of the static PD name including the NUL */
-+	u32 namelen;
-+	/** @pageslen: Number of remote heap descriptors that follow the name (0 or 1) */
-+	u32 pageslen;
-+};
++/* memlen is ignored: the Audio PD heap size comes from the devicetree */
++static long qda_shim_init_create_static(struct qda_shim_file *sf, void __user *argp)
++{
++	char name[sizeof_field(struct drm_qda_remote_attach, name)];
++	struct fastrpc_init_create_static args;
 +
- /**
-  * struct qda_fastrpc_map_req_msg - Request to map a whole buffer
-  *
-@@ -414,6 +429,18 @@ struct qda_mem_map_args {
- 	struct drm_gem_object *obj;
- };
- 
-+/**
-+ * struct qda_static_pd_args - Kernel-side arguments for attaching to a static PD
-+ */
-+struct qda_static_pd_args {
-+	/** @name: Kernel copy of the NUL-terminated PD name */
-+	const char *name;
-+	/** @namelen: Length of @name including the NUL */
-+	u32 namelen;
-+	/** @heap: Remote heap to hand the DSP, or zero size if it already has it */
-+	struct qda_phy_page heap;
-+};
++	if (copy_from_user(&args, argp, sizeof(args)))
++		return -EFAULT;
 +
- struct qda_fastrpc_invoke_ctx *qda_fastrpc_context_alloc(struct qda_dev *qdev);
- void qda_fastrpc_context_free(struct kref *ref);
- bool qda_fastrpc_claim_send_ref(struct qda_fastrpc_invoke_ctx *ctx);
++	if (!args.namelen || args.namelen > sizeof(name))
++		return -EINVAL;
++
++	if (copy_from_user(name, u64_to_user_ptr(args.name), args.namelen))
++		return -EFAULT;
++
++	/*
++	 * The core takes @name as a NUL-terminated kernel string, so the
++	 * terminator has to be there before it is handed over rather than
++	 * being checked afterwards by reading past @namelen.
++	 */
++	name[args.namelen - 1] = '\0';
++
++	return qda_legacy_ops_table.attach(sf->session, QDA_ATTACH_AUDIO_PD, name,
++					   args.namelen);
++}
++
+ static long qda_shim_mmap(struct qda_shim_file *sf, void __user *argp)
+ {
+ 	struct fastrpc_req_mmap args;
+@@ -554,6 +586,12 @@ static long qda_shim_dispatch(struct qda_shim_file *sf, unsigned int cmd, void _
+ 		return qda_shim_alloc_dma_buf(sf, argp);
+ 	case FASTRPC_IOCTL_INIT_CREATE:
+ 		return qda_shim_init_create(sf, argp);
++	case FASTRPC_IOCTL_INIT_ATTACH:
++		return qda_shim_attach(sf, QDA_ATTACH_ROOT_PD);
++	case FASTRPC_IOCTL_INIT_ATTACH_SNS:
++		return qda_shim_attach(sf, QDA_ATTACH_SENSORS_PD);
++	case FASTRPC_IOCTL_INIT_CREATE_STATIC:
++		return qda_shim_init_create_static(sf, argp);
+ 	case FASTRPC_IOCTL_MMAP:
+ 		return qda_shim_mmap(sf, argp);
+ 	case FASTRPC_IOCTL_MUNMAP:
 diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
-index 84af8ae0e7be..ccb7dfc34aa6 100644
+index ccb7dfc34aa6..9775f2d724a6 100644
 --- a/drivers/accel/qda/qda_ioctl.c
 +++ b/drivers/accel/qda/qda_ioctl.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0-only
- // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
- #include <linux/capability.h>
-+#include <linux/mutex.h>
- #include <linux/string.h>
- #include <drm/drm_device.h>
- #include <drm/drm_file.h>
-@@ -136,7 +137,8 @@ static int qda_fastrpc_invoke_obj(u32 type, void *data, struct qda_session *sess
- 		qda_session_set_init_mem(session, ctx->init_mem_gem_obj);
- 		if (!err)
- 			WRITE_ONCE(session->pd, QDA_USER_PD);
--	} else if (!err && type == QDA_FASTRPC_RMID_INIT_ATTACH) {
-+	} else if (!err && (type == QDA_FASTRPC_RMID_INIT_ATTACH ||
-+			    type == QDA_FASTRPC_RMID_INIT_CREATE_STATIC)) {
- 		/*
- 		 * The session only moves to the attached domain once the DSP
- 		 * has accepted it; a failed attach leaves it where it was.
-@@ -244,6 +246,52 @@ bool qda_session_needs_release(struct qda_session *session)
- 	return READ_ONCE(session->init_mem_gem_obj) || smp_load_acquire(&session->attached);
+@@ -247,27 +247,24 @@ bool qda_session_needs_release(struct qda_session *session)
  }
  
-+/*
-+ * Attach to a static PD named by @args->name. The DSP expects the remote heap
-+ * with the first attach after it booted and never again, so the heap is sent
-+ * only until one attach has succeeded; the lock keeps two concurrent first
-+ * attaches from both sending it.
-+ */
-+static int qda_attach_static_pd(struct qda_session *session,
-+				const struct drm_qda_remote_attach *args)
-+{
-+	struct qda_dev *qdev = session->qda_dev;
-+	struct qda_static_pd_args sargs = {
-+		.name = (const char *)args->name,
-+		.namelen = args->namelen,
-+	};
-+	int err;
-+
-+	/* @namelen counts the NUL, which must be the only one in the name */
-+	if (!args->namelen || args->namelen > sizeof(args->name))
-+		return -EINVAL;
-+	if (strnlen(sargs.name, args->namelen) != args->namelen - 1)
-+		return -EINVAL;
-+	if (!mem_is_zero(args->name + args->namelen, sizeof(args->name) - args->namelen))
-+		return -EINVAL;
-+
-+	/* A session reaches one domain, so it may neither own a process nor attach twice */
-+	if (qda_session_needs_release(session))
-+		return -EBUSY;
-+
-+	/* A DSP with no reserved region has no heap to give the domain */
-+	if (!qdev->remote_heap_size)
-+		return -ENODEV;
-+
-+	guard(mutex)(&qdev->remote_heap_lock);
-+
-+	if (!qdev->audio_init_mem) {
-+		sargs.heap.addr = qdev->remote_heap_addr;
-+		sargs.heap.size = qdev->remote_heap_size;
-+	}
-+
-+	err = qda_fastrpc_invoke(QDA_FASTRPC_RMID_INIT_CREATE_STATIC, &sargs, session);
-+	if (!err)
-+		qdev->audio_init_mem = true;
-+
-+	return err;
-+}
-+
+ /*
+- * Attach to a static PD named by @args->name. The DSP expects the remote heap
+- * with the first attach after it booted and never again, so the heap is sent
+- * only until one attach has succeeded; the lock keeps two concurrent first
++ * Attach to a static PD named by @name. The DSP expects the remote heap with
++ * the first attach after it booted and never again, so the heap is sent only
++ * until one attach has succeeded; the lock keeps two concurrent first
+  * attaches from both sending it.
+  */
+-static int qda_attach_static_pd(struct qda_session *session,
+-				const struct drm_qda_remote_attach *args)
++static int qda_attach_static_pd(struct qda_session *session, const char *name, u32 namelen)
+ {
+ 	struct qda_dev *qdev = session->qda_dev;
+ 	struct qda_static_pd_args sargs = {
+-		.name = (const char *)args->name,
+-		.namelen = args->namelen,
++		.name = name,
++		.namelen = namelen,
+ 	};
+ 	int err;
+ 
+ 	/* @namelen counts the NUL, which must be the only one in the name */
+-	if (!args->namelen || args->namelen > sizeof(args->name))
++	if (!namelen || namelen > sizeof_field(struct drm_qda_remote_attach, name))
+ 		return -EINVAL;
+-	if (strnlen(sargs.name, args->namelen) != args->namelen - 1)
+-		return -EINVAL;
+-	if (!mem_is_zero(args->name + args->namelen, sizeof(args->name) - args->namelen))
++	if (strnlen(name, namelen) != namelen - 1)
+ 		return -EINVAL;
+ 
+ 	/* A session reaches one domain, so it may neither own a process nor attach twice */
+@@ -293,26 +290,28 @@ static int qda_attach_static_pd(struct qda_session *session,
+ }
+ 
  /**
-  * qda_ioctl_attach() - Attach to a DSP-resident protection domain
-  * @dev: DRM device structure
-@@ -271,6 +319,8 @@ int qda_ioctl_attach(struct drm_device *dev, void *data, struct drm_file *file_p
- 	case QDA_ATTACH_SENSORS_PD:
+- * qda_ioctl_attach() - Attach to a DSP-resident protection domain
+- * @dev: DRM device structure
+- * @data: User-space data (struct drm_qda_remote_attach)
+- * @file_priv: DRM file private data
++ * qda_session_attach() - Attach a session to a DSP-resident protection domain
++ * @session: Session to attach
++ * @pd_type: QDA_ATTACH_ROOT_PD, QDA_ATTACH_SENSORS_PD or QDA_ATTACH_AUDIO_PD
++ * @name: Kernel copy of the static PD name (QDA_ATTACH_AUDIO_PD only), or NULL
++ * @namelen: Length of @name including the NUL, or 0 if the domain is unnamed
+  *
+- * The domains this attaches to are shared by every client of the DSP rather
+- * than created for the caller, so attaching requires CAP_SYS_ADMIN.
++ * Shared by the accel UAPI and the legacy shim. The domains this attaches to
++ * are shared by every client of the DSP rather than created for the caller,
++ * so attaching requires CAP_SYS_ADMIN; the check lives here rather than on
++ * the ioctl so that both interfaces are subject to it.
+  *
+  * Return: 0 on success, negative error code on failure
+  */
+-int qda_ioctl_attach(struct drm_device *dev, void *data, struct drm_file *file_priv)
++int qda_session_attach(struct qda_session *session, u32 pd_type, const char *name,
++		       u32 namelen)
+ {
+-	struct drm_qda_remote_attach *args = data;
+-	struct qda_session *session = file_priv->driver_priv;
+ 	int pd;
+ 
+ 	if (!capable(CAP_SYS_ADMIN))
+ 		return -EPERM;
+ 
+-	switch (args->pd_type) {
++	switch (pd_type) {
+ 	case QDA_ATTACH_ROOT_PD:
+ 		pd = QDA_ROOT_PD;
+ 		break;
+@@ -320,7 +319,7 @@ int qda_ioctl_attach(struct drm_device *dev, void *data, struct drm_file *file_p
  		pd = QDA_SENSORS_PD;
  		break;
-+	case QDA_ATTACH_AUDIO_PD:
-+		return qda_attach_static_pd(session, args);
+ 	case QDA_ATTACH_AUDIO_PD:
+-		return qda_attach_static_pd(session, args);
++		return qda_attach_static_pd(session, name, namelen);
  	default:
  		return -EINVAL;
  	}
-diff --git a/drivers/accel/qda/qda_rpmsg.c b/drivers/accel/qda/qda_rpmsg.c
-index 17ff981bc229..326013899f03 100644
---- a/drivers/accel/qda/qda_rpmsg.c
-+++ b/drivers/accel/qda/qda_rpmsg.c
-@@ -6,7 +6,9 @@
- #include <linux/jiffies.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/of_reserved_mem.h>
- #include <linux/rpmsg.h>
-+#include <linux/string.h>
- #include <linux/wait.h>
- #include <drm/drm_print.h>
+@@ -329,7 +328,7 @@ int qda_ioctl_attach(struct drm_device *dev, void *data, struct drm_file *file_p
+ 	 * Root and Sensors are unnamed domains, so a caller that supplied a
+ 	 * name asked for something this attach does not do.
+ 	 */
+-	if (args->namelen || !mem_is_zero(args->name, sizeof(args->name)))
++	if (namelen)
+ 		return -EINVAL;
  
-@@ -193,6 +195,81 @@ static int qda_rpmsg_cb(struct rpmsg_device *rpdev, void *data, int len,
- 	return ret;
+ 	/* A session reaches one domain, so it may neither own a process nor attach twice */
+@@ -339,6 +338,30 @@ int qda_ioctl_attach(struct drm_device *dev, void *data, struct drm_file *file_p
+ 	return qda_fastrpc_invoke(QDA_FASTRPC_RMID_INIT_ATTACH, &pd, session);
  }
  
-+static int qda_init_vmperms(struct qda_dev *qdev)
-+{
-+	u32 vmids[QDA_MAX_VMIDS];
-+	int vmcount, i;
-+
-+	vmcount = of_property_read_variable_u32_array(qdev->dev->of_node, "qcom,vmids",
-+						      vmids, 0, QDA_MAX_VMIDS);
-+	if (vmcount == -EINVAL || vmcount == -ENODATA)
-+		return 0;
-+	if (vmcount < 0)
-+		return vmcount;
-+
-+	if (!qcom_scm_is_available())
-+		return -EPROBE_DEFER;
-+
-+	for (i = 0; i < vmcount; i++) {
-+		qdev->vmperms[i].vmid = vmids[i];
-+		qdev->vmperms[i].perm = QCOM_SCM_PERM_RWX;
-+	}
-+	qdev->vmcount = vmcount;
-+
-+	return 0;
-+}
-+
-+/*
-+ * A DSP that has a region reserved for it in the devicetree gets it handed
-+ * over on the first static PD attach. Whether a DSP has one is a property of
-+ * the devicetree node, not of the domain's name: a node with no
-+ * reserved-memory simply has no remote heap, and an attach that needs one is
-+ * refused. The region is recorded only once it has been assigned, so teardown
-+ * hands back exactly what was handed over.
++/**
++ * qda_ioctl_attach() - Attach to a DSP-resident protection domain
++ * @dev: DRM device structure
++ * @data: User-space data (struct drm_qda_remote_attach)
++ * @file_priv: DRM file private data
++ *
++ * Return: 0 on success, negative error code on failure
 + */
-+static int qda_init_remote_heap(struct qda_dev *qdev)
++int qda_ioctl_attach(struct drm_device *dev, void *data, struct drm_file *file_priv)
 +{
-+	u64 src_perms = BIT(QCOM_SCM_VMID_HLOS);
-+	struct resource res;
-+	int ret;
++	struct drm_qda_remote_attach *args = data;
 +
-+	if (of_reserved_mem_region_to_resource(qdev->dev->of_node, 0, &res))
-+		return 0;
++	/*
++	 * The bytes of @name past @namelen must be zero, which for an unnamed
++	 * domain is all of them.
++	 */
++	if (args->namelen > sizeof(args->name) ||
++	    !mem_is_zero(args->name + args->namelen, sizeof(args->name) - args->namelen))
++		return -EINVAL;
 +
-+	if (qdev->vmcount) {
-+		ret = qcom_scm_assign_mem(res.start, resource_size(&res), &src_perms,
-+					  qdev->vmperms, qdev->vmcount);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	qdev->remote_heap_addr = res.start;
-+	qdev->remote_heap_size = resource_size(&res);
-+
-+	return 0;
++	return qda_session_attach(file_priv->driver_priv, args->pd_type,
++				  args->namelen ? (const char *)args->name : NULL, args->namelen);
 +}
 +
-+static void qda_deinit_remote_heap(struct qda_dev *qdev)
-+{
-+	struct qcom_scm_vmperm dst_perms = {
-+		.vmid = QCOM_SCM_VMID_HLOS,
-+		.perm = QCOM_SCM_PERM_RWX,
-+	};
-+	u64 src_perms = 0;
-+	int ret, i;
-+
-+	if (!qdev->remote_heap_size || !qdev->vmcount)
-+		return;
-+
-+	for (i = 0; i < qdev->vmcount; i++)
-+		src_perms |= BIT(qdev->vmperms[i].vmid);
-+
-+	ret = qcom_scm_assign_mem(qdev->remote_heap_addr, qdev->remote_heap_size,
-+				  &src_perms, &dst_perms, 1);
-+	if (ret)
-+		dev_err(qdev->dev, "Failed to assign remote heap back to HLOS: %d\n", ret);
-+}
-+
- static void qda_rpmsg_remove(struct rpmsg_device *rpdev)
- {
- 	struct qda_dev *qdev = dev_get_drvdata(&rpdev->dev);
-@@ -210,6 +287,7 @@ static void qda_rpmsg_remove(struct rpmsg_device *rpdev)
- 	qda_fastrpc_flush_pending(qdev);
- 	qda_cb_unpopulate(qdev);
- 	qda_deinit_device(qdev);
-+	qda_deinit_remote_heap(qdev);
- }
- 
- static int qda_count_cb_nodes(struct device_node *parent_node)
-@@ -249,10 +327,18 @@ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
- 		return ret;
- 	}
- 
--	ret = qda_init_device(qdev, qda_count_cb_nodes(rpdev->dev.of_node));
-+	ret = qda_init_vmperms(qdev);
-+	if (ret)
-+		return ret;
-+
-+	ret = qda_init_remote_heap(qdev);
- 	if (ret)
- 		return ret;
- 
-+	ret = qda_init_device(qdev, qda_count_cb_nodes(rpdev->dev.of_node));
-+	if (ret)
-+		goto err_deinit_remote_heap;
-+
- 	ret = qda_cb_populate(qdev, rpdev->dev.of_node);
- 	if (ret)
- 		goto err_deinit;
-@@ -267,6 +353,8 @@ static int qda_rpmsg_probe(struct rpmsg_device *rpdev)
- 	qda_cb_unpopulate(qdev);
- err_deinit:
- 	qda_deinit_device(qdev);
-+err_deinit_remote_heap:
-+	qda_deinit_remote_heap(qdev);
- 	return ret;
- }
- 
+ /**
+  * qda_ioctl_mmap() - Map a buffer into the DSP's address space
+  * @dev: DRM device structure
+diff --git a/drivers/accel/qda/qda_ioctl.h b/drivers/accel/qda/qda_ioctl.h
+index a723243c6f6e..4204b275e0a3 100644
+--- a/drivers/accel/qda/qda_ioctl.h
++++ b/drivers/accel/qda/qda_ioctl.h
+@@ -20,6 +20,8 @@ int qda_ioctl_mmap(struct drm_device *dev, void *data, struct drm_file *file_pri
+ int qda_ioctl_munmap(struct drm_device *dev, void *data, struct drm_file *file_priv);
+ int qda_ioctl_attach(struct drm_device *dev, void *data, struct drm_file *file_priv);
+ int qda_session_init_create(struct qda_session *session, struct qda_init_create_args *create);
++int qda_session_attach(struct qda_session *session, u32 pd_type, const char *name,
++		       u32 namelen);
+ int qda_session_mem_map(struct qda_session *session, struct qda_mem_map_args *args);
+ int qda_session_mem_unmap(struct qda_session *session, u32 map_handle);
+ int qda_session_unmap(struct qda_session *session, struct qda_mapping *mapping);
+diff --git a/drivers/accel/qda/qda_legacy_ops.c b/drivers/accel/qda/qda_legacy_ops.c
+index 1727d7df4dcd..7865f16dfc50 100644
+--- a/drivers/accel/qda/qda_legacy_ops.c
++++ b/drivers/accel/qda/qda_legacy_ops.c
+@@ -196,6 +196,7 @@ const struct qda_legacy_ops qda_legacy_ops_table = {
+ 	.session_create = legacy_session_create,
+ 	.session_destroy = legacy_session_destroy,
+ 	.init_create = legacy_init_create,
++	.attach = qda_session_attach,
+ 	.release = legacy_release,
+ 	.mmap = legacy_mmap,
+ 	.mem_map = legacy_mem_map,
+diff --git a/drivers/accel/qda/qda_legacy_ops.h b/drivers/accel/qda/qda_legacy_ops.h
+index 288623b21ad7..8235944dd35b 100644
+--- a/drivers/accel/qda/qda_legacy_ops.h
++++ b/drivers/accel/qda/qda_legacy_ops.h
+@@ -33,6 +33,9 @@ struct qda_legacy_ops {
+ 	/** @init_create: Create a DSP process from an imported ELF image */
+ 	int (*init_create)(struct qda_session *session, struct drm_gem_object *elf_obj,
+ 			   u32 filelen, u32 attrs, u32 siglen);
++	/** @attach: Attach the session to a DSP-resident protection domain */
++	int (*attach)(struct qda_session *session, u32 pd_type, const char *name,
++		      u32 namelen);
+ 	/** @release: Release the session's DSP process, if it has one */
+ 	int (*release)(struct qda_session *session);
+ 	/**
 
 -- 
 2.34.1
