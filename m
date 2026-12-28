@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798465907;
-	b=uieMad/ztLqY3Oc3KhyJ495rn5j3ht30pE2FPCWYq/A9ieMdanSrrtDOAQTiZ9zDSA6g
-	 G/lKCyJOmasJWaGChoEd4R2/OtkiMDgY/2kr46A3v0tktzDiwBIh7/yVd88SjlNKJwnwk
-	 eMlUhKrv7ZNfLGwmNoIKOxUbKRnsG2LtuTwPtuIH5m0JTodE6ch11wIwfMWVZEtuZsV/X
-	 M5/kOJ/2jAzRUnbF5Lo17TcHir6guKObAl3vOd1rqOgmLaNDax4x5OH4JgFiErEFFX6G3
-	 tsT2mBBQvE7cWMSHSYil84LOcTZdJ1KRhRkYVwjo0uu9Ag3LFyi0ZUVNb0ZsWVhS3AQ==
+	t=1798465913;
+	b=kI0O5VgMpxSQ0/4HqCtoDXZYLL5dtSDJMwQ8ciwZoNJZkUr/DovM1RazfqOxl1afzvSu
+	 6iQ7YbICprHMvcHtle2VQpblbVHtzTHlGoMRgZuAUw29dDoffoZFz1tFs7BaZo0WVie3f
+	 XBgR6jp3fHHzxQrtXwQRwHijOp0Wk/QcPS6aBj0e4JY6ps075u1bYmh4iXoWc0IyoBfB5
+	 7BS9B/2F2cTpznQQriZdTC7BuDB94HZy3pEzK4u9fc/cXFiBCC2KUIUBA5l6UME7VDMIA
+	 B2bj6QZ5yaeoZSpAIgkRdUoQiCcef+u6B83YX8g9tLKcKp7NG5y1oTnOF79g1SDe4gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798465907;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798465913;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
@@ -16,91 +16,91 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VZQWsayO7f5ePXTEVWZLLZsHh5HzsRlStnrHWB++exw=;
-	b=TYsfH0twc5JTuroyLIf4gUayAjC+B5gNsaQV2r5FhOmNW+7lJdGbTVADMaFpTsDJT6dr
-	 tvrKfU9a5ocO2M5U6I9Tbiz7qN2/CNddlNZfgi0u5R749DnVKQNurNGI3cMCpMSqo0CrW
-	 G7+BRMixsYV981NkcFfmrLZ3AQEM0pAKa8itlcPcF1FMjC5Rxe07eNaB7Y75iRaaoH1p1
-	 gybCcMOBHZ/trhwt0wMzVwbZn5qJ6B0GBarJZXAhauQqEV/INGO1T+8Whez4UDr+GVBQI
-	 M4/XCJRWArDODkkpqH3ke8XDHZSlaJleKq7g+Ib1lFtK/NXKSt4vQEN5aTxuvtHDHcw==
+	bh=Kj+TCaWzgMaFqtj7ofMPhWDgUrjBGc9DxwrEpzAFFiU=;
+	b=ZG7hVjxU07uD98tP/wT1cl8g4Cx8wD51h8WDZFmMR4eY5if6us0SXnXf11Jy8Kr0PNZw
+	 qGiGvrhpsPQ8R5pYS56WZQSIAhxx8qc0afrUHPplNJvXWF2WUgK4AM/ERxNMDfZ3qqQGM
+	 52UTpRW7jPHcFbhHBRlzEDFfJJ4FfCd6gLixc9SrbDYTByOWpXsZs1hs5LJmFdJv4b1zK
+	 3p4G/eprxxrSATdwx/SyMGY3hgfWcwv+pL2mIF3ReYaftH5Fl+HdV1BUBj/exW37jBngq
+	 UQC8VaegiPhQ8quHdXM65iyLcu469ZQ81RCqkOjcFOFEn25jK0kdTD4k9UXByxwM2dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GvvpLzBR;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W2qZ+0B6;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dUYptcY9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YJKwTIcc;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03353606A69B
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03353606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382DE606A684
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:51:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 382DE606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GvvpLzBR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=W2qZ+0B6
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dUYptcY9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YJKwTIcc
 Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSBpxhr3148938
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:51:46 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSBpEpo3147840
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:51:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=VZQWsayO7f5
-	ePXTEVWZLLZsHh5HzsRlStnrHWB++exw=; b=GvvpLzBRhCxecIKFVeCetRJAraQ
-	P5WZ6ltbLmngKwdYg1vxJsfyVqbemlxjJrW9xX8A5PfgOdBCooltopkA+vF4OsFf
-	cjU/DdzZg9vzbxFZA0PIp8mz3NbbtuEXxLkFP9hP+14013GkrVCQJE37tiP+N3bu
-	arpbryCIQkhV26quyOwGFF5GzFHgzcsaEeBLQq8LWGqRdrYnmI/PmCpnqaqXqA+n
-	nuLpw4UeGDvaoOPoA9CMrnjt6JjBtE1D3dblxOtBZVSPTZ5kOZAHikIChgvfdQw1
-	MPUrQ3JrQVS2oEoKwBp1gVKyKnVjc301RXdKXy9BWZ4CPWbJLHldJKsXuEg==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5t0wc4k-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Kj+TCaWzgMa
+	Fqtj7ofMPhWDgUrjBGc9DxwrEpzAFFiU=; b=dUYptcY9mMfdlwWZFT2sbBRRxJ5
+	27Jl377Vo7AIoCs+9rQURILILhVHBh3KbUePwXqKyhCKuIw+iP/r7ySv2FaSRk2H
+	M2aZDR5Tk73G+nk6U/6MCWfPRuoqby+dwQlNHugp2QJSgwmNpEiC8oi9+n3wNtSr
+	b3aDQUQLSLGhdcjBM3bRD4A+1Kv3dSftWOvjeClSetCGjbkZMNcQUf/xM4cMCf03
+	iiFG791zeIYSPmDVX7j9wcWhQgJDUIB0UUiRz0qouu5RY2blbnBMcCT2LIYpA3KO
+	lTq63+zqGWcvFF81iWSXgKTvzBRmzipququQXRzmZArWi6j4n3LG9mYDfiA==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5t0wc57-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:51:46 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bb94cdd277so4820526a91.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:51:46 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:51:52 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bc4d101c94so1537803a91.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:51:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798465906; x=1799070706; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798465912; x=1799070712; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VZQWsayO7f5ePXTEVWZLLZsHh5HzsRlStnrHWB++exw=;
-        b=W2qZ+0B6qsUcaSMDipMLbq+fvn0BbxfVHQjFmVWaMvlAwK1Ll6qz9Ia5v3YmEneQmY
-         ePXPiu+qwh+VNsKblqmt4Vn0FvtL7VbEVxBV1XTbjpuVjhpS3ZffHw6FrEmFjO00OQ6i
-         yNjwmajJ9/4WJWbkxWduowZ00VglgghhbGAxA65S02dLfDaHoBFG6Cies10cvYL6fMmN
-         wTXCS49pGfGtjZyx98okjpYrybUoc/Zi7w6bDsnfl+AHLs1szauuqX7o8Z6iDIfacLZ1
-         okDOXO9PtTLZPcaxxN1SZXIWKYsUSohZoF3JI6hV2S5NOzSBczBWhAWmGhS/O2v3CkYL
-         2+fg==
+        bh=Kj+TCaWzgMaFqtj7ofMPhWDgUrjBGc9DxwrEpzAFFiU=;
+        b=YJKwTIccuBFYbKjM/eQyydGtU8Jt3BfkpIrWjTAlKWbzatyerRVWQBnrFnLt2A2s+K
+         Alf0XCWCZ5AxfOm2Uajhm8Uk9IJCM1KiuthO9DwsjZgZSkV7o3mliKlFoGs8YykSb+TC
+         UVfyMnt6IWf/PWkhOohrnrbCrN/Le6BGHN+BjvH3kFPL5mWWIdrWfg21ue9Lqq6ekw1Y
+         ZKQ+wqo4hHt4Q1bEKQCPeiIbAaIvjMCPgBi7R9LRSyZISPwAJZEPgqagqPyQod5VJEQA
+         22OfnaYrb214EAo9H+MHIy+YlRUDhfUoDAG3fkNouthg9ZUO1sFeq8ZsgWQen1wgpjM4
+         ngTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798465906; x=1799070706;
+        d=1e100.net; s=20260707; t=1798465912; x=1799070712;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VZQWsayO7f5ePXTEVWZLLZsHh5HzsRlStnrHWB++exw=;
-        b=SsedJvSfuLGcSTkUqv4TORPXFyV6iN36dhI4t8MR/FWElfK3AoaYXuk1MRg6djkNMP
-         vFXyoXDf7D42vsI2+xPl96Zo1vnt6W+1o93hCFNLHC5DEOS38IoFe8xdF0OoLh4ppLWT
-         eiEqbXJ5baz6Gnk4WfGmrXoCdFNNYz6AKFoP66SSxqw/Ukli5d7ZB5h+lokY1lhph5Za
-         dpPtwKfDSv+PK0ysyL51lLQPkQoh6FfNMwAmL61Zy8bvb43zgMeqpXTVbEhd57D4/6lg
-         SeftwOkgUSlnkr4ySqvu7h8l2naf5SOxG3MJXx9KwmOEZHo/KFhf1n1uh+CW6Sl0uZw3
-         BO7Q==
-X-Forwarded-Encrypted: i=1; AL+hErFb6U5zx/jIia6OQCoVhGL3oFghpGIv24eOt228M6zTHFUOmKnWFkX2DDxanHqpXc7XcqtvDGuVn4ix4CTd@vger.kernel.org
-X-Gm-Message-State: AB4q+uHov9aHcflMjNmmXIgec3XmxiBjV+zfDNMJShZOnAjy3cg6wNER
-	SGJxllOalDKnpzOHPdbqZHTfH+nlc1+rU2M5jZxXCpVl9qwO9zQz14kHkcOIbfqWCC7ZXKhcfPg
-	7Rh03ABQjSwv3aQiEVCpApw8RAh4qSRH8Qm7n9OsDhaYQG9Z1Ob9KUKDSqZweBJgjGWN+
-X-Gm-Gg: AZFdTZeA2V92uaU8jdIqtpUOrBBub5iXkS5mKWjT0iRiE/AtJ0Cq+KP6kQ8/RybiUo9
-	+KD3Ta4M6H8S0lWnfHg+W/76AtU/E9+Oi0ldlNYB7xsqNRxwZkP52ZwgGOEYMfw4B5Wz7qSuWte
-	mVHsD5mg8dcaLNS5ERqza/KrKrikQfqs+CR37Sbz5M5KlCQemAhkfRkSp8U0Gz6Jfa4u8o+tC/f
-	BB8C5amZX+oDyrtBW7bVk40+l6KppWGkR04/2Z1ZK4dyiBVbHdNKXfUbgbE4v23fipyU3oNXm92
-	UJ6uBCWJ4IjYI8WGyQgsdinDUxJR+ntVGc5fx28NdY9U62krqRMKEAXIzxg4C0lm2+w8iZheY8P
-	NEbOh+UWNNKZVrUCDDbe6l+Bm2dSonsLTBrMM5Xdx8g5bBceTUU2BoOFSj0G4Mexzb1zlJOoWeZ
-	FSvS2pEm2RL35VmuI=
-X-Received: by 2002:a17:90b:3851:b0:3bb:884c:a563 with SMTP id 98e67ed59e1d1-3bbbaeb4882mr16118125a91.1.1798465905597;
-        Mon, 28 Dec 2026 05:51:45 -0800 (PST)
-X-Received: by 2002:a17:90b:3851:b0:3bb:884c:a563 with SMTP id 98e67ed59e1d1-3bbbaeb4882mr16118100a91.1.1798465905069;
-        Mon, 28 Dec 2026 05:51:45 -0800 (PST)
+        bh=Kj+TCaWzgMaFqtj7ofMPhWDgUrjBGc9DxwrEpzAFFiU=;
+        b=cRFYdDc7TcS+RnQi+1H81/5v+p+PXHqspzgeDh0AbzC+vnxuVIQcsb/S0ZfGfaQoBZ
+         4lWNhIqShQiIMhYJ8jhQczo1W6VRFh3ps2CnyrKOdXMg2W2i9L39lyUpjeyAfIUMWEer
+         OyEc0MCTuNgc26Wn/NrhL2U4M1BFJdULObZ2OR7wWjxl7CvgjgZRGbpIgiAHOgPP6W/T
+         NdG3j/lfE6s7rl2U4q0D0ielAj0r2FcKRvBBXcIGDaDBQmk6jvRVQhHUtXC92ggwyvbh
+         u1M8J997LZg2LpgwZhV+bCqDkDnXvRbEIYotM5LwsExDlmpTLs9zEFIFE894veLHXVgT
+         I6LQ==
+X-Forwarded-Encrypted: i=1; AL+hErEzeeNm/poJc7jHSWDP36kY4in5HC3LH+uNMyiIXdxMPu9vm2DRbnFahHhrqxKynBcDo3ICpdhQO+lVxtlk@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS2dAPb+wnI5EIlQr+7Jk3b9iY3Re93fHEOwnnwupJRrr//hb/
+	uXwvMtF4DTeaq5fx36GaG4xsmsjgKAFU2E/PBM9kKimKZWA0CRtNAGH5iaMWtC+wvdmqLDySZ8e
+	vmwvzNkWCJtXkkxQ+b4ibEwcT/Tf91im6v0zJ9xRWL0gvpVaPIWkMmOzXIVnz/hkLgQ4c
+X-Gm-Gg: AZFdTZeXhiDJJ4IsqxyhefRJtTejCl5+uzJ84yBmD+yndGl+6ikOdT5bEX7LtCVYkH/
+	8+SEDaXJH7NqPLgN6qjyGzsLRl21QSGXZ5Qpa+SjFz1msq1kLXoT16ZNr7lJxC9uD18LTpk8kq8
+	fxkcXpFcuKGCbtpIa/AeRPVDlEpEWj/h8A+Z882did8fEb4Gw3hNbLp4N54KiCUqB/w166mJ/fM
+	8fVxxchPVAsR2LTdbGeqzTA7LT5uUa0v9vzpsh7EsimJDlB/poF+3l3Cj6suoB6QmqKpbrUIy/F
+	kukpfgGU8/wwK0xb0S9R/+xhWvUiHIReY1tQBj/fAGKW/aXyQCEUmPuV2UBnPAsSjqSwHKwk29w
+	c5RGK4nEfz2HLswgxsdO95t3RX91q5/nw7TFjveBN88p01SbdIwvZhcKk0Ukve72/I5lPfgl2ra
+	QSpEqZEQjbl+Tb9vw=
+X-Received: by 2002:a17:90b:2ecd:b0:3bc:6eb0:b97d with SMTP id 98e67ed59e1d1-3bc6eb0ba7emr4216558a91.59.1798465911331;
+        Mon, 28 Dec 2026 05:51:51 -0800 (PST)
+X-Received: by 2002:a17:90b:2ecd:b0:3bc:6eb0:b97d with SMTP id 98e67ed59e1d1-3bc6eb0ba7emr4216535a91.59.1798465910702;
+        Mon, 28 Dec 2026 05:51:50 -0800 (PST)
 Received: from hu-faisalh-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc919094a3sm5919130a91.2.2026.12.28.05.51.40
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc919094a3sm5919130a91.2.2026.12.28.05.51.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:51:44 -0800 (PST)
+        Mon, 28 Dec 2026 05:51:50 -0800 (PST)
 From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
 To: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org
 Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
@@ -109,10 +109,11 @@ Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         krzysztof.kozlowski@oss.qualcomm.com, robh@kernel.org,
         conor+dt@kernel.org, krzk+dt@kernel.org, p.zabel@pengutronix.de,
         wesley.cheng@oss.qualcomm.com,
+        Shazad Hussain <shazad.hussain@oss.qualcomm.com>,
         Sriram Dash <sriram.dash@oss.qualcomm.com>
-Subject: [PATCH v7 4/6] usb: dwc3: qcom: Restore VBUS override after system resume
-Date: Mon, 28 Dec 2026 19:21:13 +0530
-Message-Id: <20261228135115.2721732-5-faisal.hassan@oss.qualcomm.com>
+Subject: [PATCH v7 5/6] usb: dwc3: qcom: Support firmware-managed resource states for power management
+Date: Mon, 28 Dec 2026 19:21:14 +0530
+Message-Id: <20261228135115.2721732-6-faisal.hassan@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261228135115.2721732-1-faisal.hassan@oss.qualcomm.com>
 References: <20261228135115.2721732-1-faisal.hassan@oss.qualcomm.com>
@@ -126,24 +127,24 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=T/8Z3PKQ c=1 sm=1 tr=0 ts=6b326972 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=T/8Z3PKQ c=1 sm=1 tr=0 ts=6b326978 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
- a=RQiSzOUphahMK7gFWXwA:9 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA1NCBTYWx0ZWRfX1eg1w1qNby8m
- oT8Pk6YXyz4huORcXqcGsjMraDiHXGvyo0ihb4xm5/RS9QDGH4R8aYOYZNgi2+nBxF1051zGfGr
- 9f9b2e7cEcvVWejVUQD6JVwJD/XtS5bxl7CkEIdCU66DTURUCk+1gV3fjfhB82fi0ZBJkFCcdhz
- dfIno7+r9eoy2x/FuZEuiUp3SWRm8a7lKf7VY/9or3hNkIo8ck0shQ1f3y9VP2lemRxuYlRuvwS
- dyDtxrI5Q8bX6FOD4dJcQRtlFNWV7BviPpp7sjdpBMpwY2G6WCVpebHAK5gwhNGbtOsG3D+KcEj
- yufaBsxeafvwj/h2X/RWTynaDl/jSeZJj/91raCbqiNBcRnWAvYOhSBIdh+2/N6KqsEhOvzNJRJ
- KIX4NL5Jd0yAS24UvXQ9RoXYZyz0uX9PghOCzROOUuburSQWeIehLDvpxrcF0ENa3SajM4dusxl
- vxFLbwCZh6NJcXaQYRQ==
-X-Proofpoint-GUID: e6sIbWPcSVzC0jMkNQ2kOiGcn4tX1gUf
-X-Proofpoint-ORIG-GUID: e6sIbWPcSVzC0jMkNQ2kOiGcn4tX1gUf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA1NCBTYWx0ZWRfX7y7g9Km/0vFH
- BSr8ERqbAfwL2JOh9gFQ7W2OIZx54eDAKXsgb+PYEgc4Hm56qa7L44oKZfDk+B4hExYpYkCQTHG
- xdq83XyJ5lBrUKwJgIFPiSPHGUNDGdo=
+ a=wu-IwsCdPRN65cmsMEEA:9 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA1NCBTYWx0ZWRfX9svN3pJWZ4hE
+ VU5/LpqspBwFpe8rMfl5QvnYHCynWaLEyCiwYZ/MrLQkH25vqnxhClAXsS6kSPoiHkJdkUu1EMN
+ PD+YL+wo8lJXXCqCrE7h245gy2q9req87pAglbl9s2I3uEw9jvFMLapvWgFacysooISPjqnYDVe
+ UJW5hCQZsuvxNxIcbujF51eO8JwECasWea1wO2rgj8PQz9jPDcFalR3SrOwnmc0rWFeoH0ayUzL
+ cqLL6dSjJz/Yc52OrNpMn+9O4CjQbPlN2ROPZUpesEqRx+QfttQfT6pAr8Bjie7fsCdDf6YdeSB
+ oKmKe0GitvujZhSkCYp4fWQ4fCRPLHpyc82C6JyeQuZpW+PYMA5p5kOwilyaE19AZInbwRNKF0x
+ aCxRml8TcaU7/0fd3H0OP1NeVrox0rxTfyA1xiS1Va+uf2/2vHiIfKDHT7kyefHA89tBnBbsoLQ
+ DogdVRzZkGaxibgb3kw==
+X-Proofpoint-GUID: mFIlZnD8oEERZ8Cr44miJtPLr6m22p7M
+X-Proofpoint-ORIG-GUID: mFIlZnD8oEERZ8Cr44miJtPLr6m22p7M
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA1NCBTYWx0ZWRfXwmbgY6nyRMWN
+ m0rUsM9OKgC/PzpX/Fj8sziIJc5YQ+X6AA89Xuz9erBmUsuQMcNI9YF1OE5ccUgIaHhBo6zZlvd
+ E4MMaPrWCqR0T8t9nkIChtDDSD0wSZk=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_04,2026-12-23_01,2025-10-01_01
@@ -153,80 +154,661 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280054
 
-The controller reset on system resume returns the Qscratch registers to
-their power-on defaults, which clears the VBUS valid override that was
-set up for device mode. Until the gadget is started again, the PHYs no
-longer see VBUS as valid while the role is still device.
+On SA8255P, clocks, regulators, resets, TLMM and interconnects are owned
+by firmware and exposed to Linux as two SCMI-backed power domains:
 
-Restore the override right after the reset so that Qscratch matches the
-current role again before the core is reinitialized. Do it only when
-the override is wanted for device mode: the role is device, the core is
-not built host-only, and either dr_mode is "peripheral" or a
-usb-role-switch owns the role. In host mode, or with no role set, it
-stays off. Put the condition in a helper, which a later patch also uses
-at probe.
+  - "power": the GDSC supplying the controller
+  - "bus": clocks and interconnects used for data transfer. Register
+    accesses through the controller also need "power" to be on.
 
+Vote the domains directly through runtime PM, "power" first on enable and
+"bus" first on disable. Runtime suspend votes only "bus", as "power" has
+to stay on for accesses that can happen while runtime suspended. System
+suspend drops both. The driver does not assume what state firmware or the
+bootloader left the domains in before probe.
+
+The clock and interconnect handling in probe, remove, suspend and resume
+moves behind dwc3_qcom_resources_enable() and
+dwc3_qcom_resources_disable(), which vote the domains on firmware-managed
+platforms and use clocks and interconnect paths elsewhere. The
+interconnect paths are not requested for firmware-managed platforms.
+The probe error path, and remove and shutdown on existing platforms,
+now disable the resources through the helper, which also disables the
+interconnect paths before they are released. Clear the path handles when
+dwc3_qcom_interconnect_init() fails, so the unwind does not touch handles
+that were released or never obtained.
+
+Attach the domains with devm_pm_domain_attach_list() and
+PD_FLAG_NO_DEV_LINK. A device link would tie both suppliers to the
+consumer's runtime PM state, which cannot express "bus only" for runtime
+suspend and "both" for system suspend, so the driver manages the usage
+counts itself.
+
+Record the votes in power_voted and bus_voted. Runtime suspend keeps the
+"power" vote, so system suspend releases only what is held and resume
+votes only what is missing. This keeps them balanced when system suspend
+runs on an already runtime suspended controller, and when a resume fails
+after the votes were dropped. System sleep holds a PM core usage reference
+on the genpd virtual devices, so the put and get only change the usage
+count and the genpd noirq callbacks do the power transitions.
+pm_runtime_put_sync() drops the count even on error, so a failed vote-off
+is only reported: failing suspend would leave the driver believing the
+vote is still held and unbalance the next pair.
+
+Suspend, resume and remove change the votes and can run concurrently, so
+pm_lock serializes them. Set pm_suspended before the votes are dropped, so
+a wakeup interrupt that was already pending does not runtime resume the
+controller afterwards. The interrupt handler does not take pm_lock, hence
+READ_ONCE()/WRITE_ONCE().
+
+If the runtime resume at the start of remove fails, vote the domains on by
+hand and finish the controller reset that a failed system resume left
+undone, so the children are not left registered with the controller
+powered off. If voting or the reset fails, drop the votes still held and
+skip the teardown, as the controller cannot be accessed.
+
+Enable this for the "qcom,sa8255p-dwc3" compatible. Existing platforms
+keep direct clock and interconnect control.
+
+Co-developed-by: Shazad Hussain <shazad.hussain@oss.qualcomm.com>
+Signed-off-by: Shazad Hussain <shazad.hussain@oss.qualcomm.com>
 Co-developed-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
 Signed-off-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
 Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
 ---
- drivers/usb/dwc3/dwc3-qcom.c | 29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ drivers/usb/dwc3/dwc3-qcom.c | 412 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 353 insertions(+), 59 deletions(-)
 
 diff --git a/drivers/usb/dwc3/dwc3-qcom.c b/drivers/usb/dwc3/dwc3-qcom.c
-index e310d6c9a3a4..a3437d44299d 100644
+index a3437d44299d..91f4d638b0b0 100644
 --- a/drivers/usb/dwc3/dwc3-qcom.c
 +++ b/drivers/usb/dwc3/dwc3-qcom.c
-@@ -140,6 +140,26 @@ static void dwc3_qcom_vbus_override_enable(struct dwc3_qcom *qcom, bool enable)
- 	}
+@@ -9,10 +9,13 @@
+ #include <linux/clk.h>
+ #include <linux/irq.h>
+ #include <linux/of_clk.h>
++#include <linux/cleanup.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/kernel.h>
+ #include <linux/interconnect.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_domain.h>
+ #include <linux/phy/phy.h>
+ #include <linux/usb/of.h>
+ #include <linux/reset.h>
+@@ -72,6 +75,7 @@ struct dwc3_qcom_port {
+ 
+ struct dwc3_qcom_priv_data {
+ 	bool power_lost_in_suspend;
++	bool fw_managed;
+ };
+ 
+ struct dwc3_qcom {
+@@ -97,6 +101,30 @@ struct dwc3_qcom {
+ 	bool			power_lost_in_suspend;
+ 	/* Power was lost in system suspend and the reset is still pending */
+ 	bool			state_lost;
++
++	bool			fw_managed;
++	struct dev_pm_domain_list *pd_list;
++	/* Serializes suspend/resume and the power vote below */
++	struct mutex		pm_lock;
++	bool			power_voted;
++	bool			bus_voted;
++};
++
++/* Firmware-managed power domains, indexed in pd_list->pd_devs[] */
++enum dwc3_qcom_pd {
++	DWC3_QCOM_PD_POWER,
++	DWC3_QCOM_PD_BUS,
++	DWC3_QCOM_NUM_PD,
++};
++
++static const char * const dwc3_qcom_pd_names[] = {
++	[DWC3_QCOM_PD_POWER]	= "power",
++	[DWC3_QCOM_PD_BUS]	= "bus",
++};
++
++static const struct dwc3_qcom_priv_data sa8255p_dwc3_qcom_priv_data = {
++	.power_lost_in_suspend	= true,
++	.fw_managed		= true,
+ };
+ 
+ #define to_dwc3_qcom(d) container_of((d), struct dwc3_qcom, dwc)
+@@ -190,6 +218,182 @@ static int dwc3_qcom_interconnect_disable(struct dwc3_qcom *qcom)
+ 	return ret;
  }
  
 +/*
-+ * Whether the VBUS valid override is to be forced on while this driver
-+ * owns the role. In OTG mode only do so when a role switch owns the role.
-+ * Roles set by other sources (e.g. extcon) are not tracked here, as the
-+ * initial state is applied by the core without notifying this driver. Never
-+ * do so when the core is built host-only.
++ * Firmware-managed resources
++ *
++ * Firmware owns the clocks, interconnects and GDSC and exposes them as two
++ * power domains:
++ * - DWC3_QCOM_PD_POWER ("power"): the GDSC supplying the controller
++ * - DWC3_QCOM_PD_BUS ("bus"): clocks and interconnects, which also need
++ *   "power" to be on for register accesses to succeed
++ *
++ * The domains are voted directly from the PM callbacks. Runtime suspend keeps
++ * the "power" vote, so the driver records which votes it holds (power_voted,
++ * bus_voted). This keeps the votes balanced if a system resume fails after
++ * they were dropped. pm_lock serializes the callbacks that change them.
 + */
-+static bool dwc3_qcom_vbus_override_wanted(struct dwc3_qcom *qcom)
++
++/**
++ * dwc3_qcom_domain_attach() - Attach power domains
++ * @qcom: Pointer to the dwc3_qcom structure
++ *
++ * Attaches power domains for firmware managed resource handling. The
++ * domains are detached automatically when the driver is unbound.
++ * Returns 0 on success, negative error code on failure.
++ */
++static int dwc3_qcom_domain_attach(struct dwc3_qcom *qcom)
 +{
-+	if (IS_ENABLED(CONFIG_USB_DWC3_HOST))
-+		return false;
++	struct dev_pm_domain_attach_data pd_data = {
++		/* Runtime and system suspend need different supplier states */
++		.pd_flags	= PD_FLAG_NO_DEV_LINK,
++		.pd_names	= dwc3_qcom_pd_names,
++		.num_pd_names	= DWC3_QCOM_NUM_PD,
++	};
++	struct device *dev = qcom->dev;
++	int ret;
 +
-+	if (READ_ONCE(qcom->current_role) != USB_ROLE_DEVICE)
-+		return false;
++	ret = devm_pm_domain_attach_list(dev, &pd_data, &qcom->pd_list);
++	if (ret != pd_data.num_pd_names)
++		return dev_err_probe(dev, ret < 0 ? ret : -ENODEV,
++				     "domain attach failed (%d)\n", ret);
 +
-+	return qcom->mode == USB_DR_MODE_PERIPHERAL ||
-+	       (IS_ENABLED(CONFIG_USB_ROLE_SWITCH) &&
-+		device_property_read_bool(qcom->dev, "usb-role-switch"));
++	return 0;
 +}
 +
- static int dwc3_qcom_interconnect_enable(struct dwc3_qcom *qcom)
- {
++/**
++ * dwc3_qcom_power_domain_put() - Vote the power domain off if it is held
++ * @qcom: Pointer to the dwc3_qcom structure
++ *
++ * pm_runtime_put_sync() drops the usage count even on error, so only warn.
++ * Failing the caller would make it think the vote is still held and
++ * unbalance the next get/put pair.
++ */
++static void dwc3_qcom_power_domain_put(struct dwc3_qcom *qcom)
++{
++	int ret;
++
++	if (!qcom->power_voted)
++		return;
++
++	qcom->power_voted = false;
++
++	ret = pm_runtime_put_sync(qcom->pd_list->pd_devs[DWC3_QCOM_PD_POWER]);
++	if (ret < 0)
++		dev_warn(qcom->dev, "failed to disable power domain: %d\n", ret);
++}
++
++/**
++ * dwc3_qcom_domains_get() - Vote the firmware-managed domains on
++ * @qcom: Pointer to the dwc3_qcom structure
++ *
++ * Votes the power domain, then the bus domain, skipping any that is already
++ * held.
++ * Pair with dwc3_qcom_domains_put(). Runtime PM usage counting keeps a domain
++ * on for as long as it is needed, regardless of the state firmware left it in.
++ * Returns 0 on success, negative error code on failure.
++ */
++static int dwc3_qcom_domains_get(struct dwc3_qcom *qcom)
++{
++	struct device *power_dev = qcom->pd_list->pd_devs[DWC3_QCOM_PD_POWER];
++	struct device *bus_dev = qcom->pd_list->pd_devs[DWC3_QCOM_PD_BUS];
++	bool power_taken = false;
++	int ret;
++
++	if (!qcom->power_voted) {
++		ret = pm_runtime_resume_and_get(power_dev);
++		if (ret) {
++			dev_err(qcom->dev, "failed to enable power domain: %d\n", ret);
++			return ret;
++		}
++		qcom->power_voted = true;
++		power_taken = true;
++	}
++
++	if (qcom->bus_voted)
++		return 0;
++
++	ret = pm_runtime_resume_and_get(bus_dev);
++	if (ret) {
++		dev_err(qcom->dev, "failed to enable bus domain: %d\n", ret);
++		if (power_taken)
++			dwc3_qcom_power_domain_put(qcom);
++		return ret;
++	}
++	qcom->bus_voted = true;
++
++	return 0;
++}
++
++/**
++ * dwc3_qcom_domains_put() - Vote the firmware-managed domains off
++ * @qcom: Pointer to the dwc3_qcom structure
++ * @bus_only: If true, leave the power domain untouched and only vote bus
++ *
++ * Outside system sleep, bus is released before power, as bus accesses need
++ * power to be on. During system sleep the PM core holds a reference on the
++ * domain devices, so the order is set by genpd's attach order instead.
++ */
++static void dwc3_qcom_domains_put(struct dwc3_qcom *qcom, bool bus_only)
++{
++	int ret;
++
++	if (qcom->bus_voted) {
++		qcom->bus_voted = false;
++
++		ret = pm_runtime_put_sync(qcom->pd_list->pd_devs[DWC3_QCOM_PD_BUS]);
++		if (ret < 0)
++			dev_warn(qcom->dev, "failed to disable bus domain: %d\n", ret);
++	}
++
++	if (!bus_only)
++		dwc3_qcom_power_domain_put(qcom);
++}
++
++/**
++ * dwc3_qcom_resources_enable() - Enable clocks and interconnect, or vote domains on
++ * @qcom: Pointer to the dwc3_qcom structure
++ *
++ * Returns 0 on success, negative error code on failure.
++ */
++static int dwc3_qcom_resources_enable(struct dwc3_qcom *qcom)
++{
++	int ret;
++
++	if (qcom->fw_managed)
++		return dwc3_qcom_domains_get(qcom);
++
++	ret = clk_bulk_prepare_enable(qcom->num_clocks, qcom->clks);
++	if (ret < 0)
++		return ret;
++
++	ret = dwc3_qcom_interconnect_enable(qcom);
++	if (ret)
++		dev_warn(qcom->dev, "failed to enable interconnect: %d\n", ret);
++
++	return 0;
++}
++
++/**
++ * dwc3_qcom_resources_disable() - Undo dwc3_qcom_resources_enable()
++ * @qcom: Pointer to the dwc3_qcom structure
++ * @bus_only: Firmware-managed only: leave the power domain untouched
++ */
++static void dwc3_qcom_resources_disable(struct dwc3_qcom *qcom, bool bus_only)
++{
++	int ret;
++
++	if (qcom->fw_managed) {
++		dwc3_qcom_domains_put(qcom, bus_only);
++		return;
++	}
++
++	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
++
++	ret = dwc3_qcom_interconnect_disable(qcom);
++	if (ret)
++		dev_warn(qcom->dev, "failed to disable interconnect: %d\n", ret);
++}
++
+ /**
+  * dwc3_qcom_interconnect_init() - Get interconnect path handles
+  * and set bandwidth.
+@@ -202,10 +406,16 @@ static int dwc3_qcom_interconnect_init(struct dwc3_qcom *qcom)
+ 	struct device *dev = qcom->dev;
  	int ret;
-@@ -498,6 +518,13 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom, pm_message_t msg)
- 				  PWR_EVNT_LPM_IN_L2_MASK | PWR_EVNT_LPM_OUT_L2_MASK);
+ 
++	/* Interconnects are managed by firmware */
++	if (qcom->fw_managed)
++		return 0;
++
+ 	qcom->icc_path_ddr = of_icc_get(dev, "usb-ddr");
+ 	if (IS_ERR(qcom->icc_path_ddr)) {
+-		return dev_err_probe(dev, PTR_ERR(qcom->icc_path_ddr),
+-				     "failed to get usb-ddr path\n");
++		ret = dev_err_probe(dev, PTR_ERR(qcom->icc_path_ddr),
++				    "failed to get usb-ddr path\n");
++		qcom->icc_path_ddr = NULL;
++		return ret;
  	}
  
-+	/*
-+	 * The reset above returned Qscratch to its power-on defaults, so
-+	 * restore the VBUS valid override set up for device mode.
-+	 */
-+	if (qcom->state_lost && dwc3_qcom_vbus_override_wanted(qcom))
-+		dwc3_qcom_vbus_override_enable(qcom, true);
-+
- 	qcom->state_lost = false;
- 	qcom->is_suspended = false;
- 
-@@ -717,7 +744,7 @@ static void dwc3_qcom_set_role_notifier(struct dwc3 *dwc, enum usb_role next_rol
- 	pm_runtime_put_sync(qcom->dev);
- 
- 	/* Role changes are serialized by dwc->mutex in drd_work */
--	qcom->current_role = next_role;
-+	WRITE_ONCE(qcom->current_role, next_role);
+ 	qcom->icc_path_apps = of_icc_get(dev, "apps-usb");
+@@ -240,6 +450,9 @@ static int dwc3_qcom_interconnect_init(struct dwc3_qcom *qcom)
+ 	icc_put(qcom->icc_path_apps);
+ put_path_ddr:
+ 	icc_put(qcom->icc_path_ddr);
++	/* Leave no stale handles for the error unwind to disable */
++	qcom->icc_path_ddr = NULL;
++	qcom->icc_path_apps = NULL;
+ 	return ret;
  }
  
- static void dwc3_qcom_run_stop_notifier(struct dwc3 *dwc, bool is_on)
+@@ -411,7 +624,9 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom, pm_message_t msg)
+ 	/* System suspend powers the controller down, runtime suspend does not */
+ 	bool power_lost = qcom->power_lost_in_suspend && !PMSG_IS_AUTO(msg);
+ 	u32 val;
+-	int i, ret;
++	int i;
++
++	guard(mutex)(&qcom->pm_lock);
+ 
+ 	if (power_lost)
+ 		qcom->state_lost = true;
+@@ -424,6 +639,15 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom, pm_message_t msg)
+ 		 */
+ 		if (dwc3_qcom_is_host(qcom) && !wakeup)
+ 			dwc3_qcom_disable_interrupts(qcom);
++
++		/*
++		 * Only the bus domain is dropped while runtime suspended. Drop
++		 * the power domain too if it is still held, so that system
++		 * resume, which votes both domains back on, stays balanced.
++		 */
++		if (qcom->fw_managed && !PMSG_IS_AUTO(msg))
++			dwc3_qcom_power_domain_put(qcom);
++
+ 		return 0;
+ 	}
+ 
+@@ -442,11 +666,8 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom, pm_message_t msg)
+ 					i + 1);
+ 		}
+ 	}
+-	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
+ 
+-	ret = dwc3_qcom_interconnect_disable(qcom);
+-	if (ret)
+-		dev_warn(qcom->dev, "failed to disable interconnect: %d\n", ret);
++	dwc3_qcom_resources_disable(qcom, PMSG_IS_AUTO(msg));
+ 
+ 	/*
+ 	 * The role is stable during suspend as role switching is done from a
+@@ -464,12 +685,33 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom, pm_message_t msg)
+ 	return 0;
+ }
+ 
++static int dwc3_qcom_reset(struct dwc3_qcom *qcom)
++{
++	int ret;
++
++	ret = reset_control_assert(qcom->resets);
++	if (ret) {
++		dev_err(qcom->dev, "failed to assert resets, err=%d\n", ret);
++		return ret;
++	}
++
++	usleep_range(10, 1000);
++
++	ret = reset_control_deassert(qcom->resets);
++	if (ret)
++		dev_err(qcom->dev, "failed to deassert resets, err=%d\n", ret);
++
++	return ret;
++}
++
+ static int dwc3_qcom_resume(struct dwc3_qcom *qcom, pm_message_t msg)
+ {
+ 	bool wakeup = dwc3_qcom_wakeup_enabled(qcom, msg);
+ 	int ret;
+ 	int i;
+ 
++	guard(mutex)(&qcom->pm_lock);
++
+ 	if (!qcom->is_suspended)
+ 		return 0;
+ 
+@@ -481,6 +723,16 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom, pm_message_t msg)
+ 	if (dwc3_qcom_is_host(qcom) && wakeup)
+ 		dwc3_qcom_disable_interrupts(qcom);
+ 
++	/*
++	 * With firmware-managed resources the controller can only be reset
++	 * while its power domain is voted on.
++	 */
++	if (qcom->fw_managed) {
++		ret = dwc3_qcom_resources_enable(qcom);
++		if (ret)
++			return ret;
++	}
++
+ 	/*
+ 	 * Only system suspend loses power; runtime suspend keeps it, so there
+ 	 * is no state to recover on runtime resume. Go by the recorded loss
+@@ -488,29 +740,21 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom, pm_message_t msg)
+ 	 * the next resume, whichever kind it is.
+ 	 */
+ 	if (qcom->state_lost) {
+-		ret = reset_control_assert(qcom->resets);
++		ret = dwc3_qcom_reset(qcom);
+ 		if (ret) {
+-			dev_err(qcom->dev, "failed to assert resets, err=%d\n", ret);
++			if (qcom->fw_managed)
++				dwc3_qcom_resources_disable(qcom, false);
+ 			return ret;
+ 		}
++	}
+ 
+-		usleep_range(10, 1000);
+-
+-		ret = reset_control_deassert(qcom->resets);
+-		if (ret) {
+-			dev_err(qcom->dev, "failed to deassert resets, err=%d\n", ret);
++	/* Firmware-managed domains were voted before the reset above */
++	if (!qcom->fw_managed) {
++		ret = dwc3_qcom_resources_enable(qcom);
++		if (ret)
+ 			return ret;
+-		}
+ 	}
+ 
+-	ret = clk_bulk_prepare_enable(qcom->num_clocks, qcom->clks);
+-	if (ret < 0)
+-		return ret;
+-
+-	ret = dwc3_qcom_interconnect_enable(qcom);
+-	if (ret)
+-		dev_warn(qcom->dev, "failed to enable interconnect: %d\n", ret);
+-
+ 	/* Clear existing events from PHY related to L2 in/out */
+ 	for (i = 0; i < qcom->num_ports; i++) {
+ 		dwc3_qcom_setbits(qcom->qscratch_base,
+@@ -537,7 +781,7 @@ static irqreturn_t qcom_dwc3_resume_irq(int irq, void *data)
+ 	struct dwc3 *dwc = &qcom->dwc;
+ 
+ 	/* If pm_suspended then let pm_resume take care of resuming h/w */
+-	if (qcom->pm_suspended)
++	if (READ_ONCE(qcom->pm_suspended))
+ 		return IRQ_HANDLED;
+ 
+ 	/*
+@@ -799,8 +1043,14 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+ 	qcom->dev = &pdev->dev;
+ 
+ 	priv_data = of_device_get_match_data(dev);
+-	if (priv_data)
++	if (priv_data) {
+ 		qcom->power_lost_in_suspend = priv_data->power_lost_in_suspend;
++		qcom->fw_managed = priv_data->fw_managed;
++	}
++
++	ret = devm_mutex_init(dev, &qcom->pm_lock);
++	if (ret)
++		return ret;
+ 
+ 	qcom->resets = devm_reset_control_array_get_optional_exclusive(dev);
+ 	if (IS_ERR(qcom->resets)) {
+@@ -808,29 +1058,38 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+ 				     "failed to get resets\n");
+ 	}
+ 
+-	ret = devm_clk_bulk_get_all(&pdev->dev, &qcom->clks);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "failed to get clocks\n");
+-	qcom->num_clocks = ret;
++	if (!qcom->fw_managed) {
++		ret = devm_clk_bulk_get_all(&pdev->dev, &qcom->clks);
++		if (ret < 0)
++			return dev_err_probe(dev, ret, "failed to get clocks\n");
++		qcom->num_clocks = ret;
++	} else {
++		ret = dwc3_qcom_domain_attach(qcom);
++		if (ret)
++			return ret;
++	}
+ 
+-	ret = reset_control_assert(qcom->resets);
+-	if (ret) {
+-		dev_err(&pdev->dev, "failed to assert resets, err=%d\n", ret);
+-		return ret;
++	/*
++	 * With firmware-managed resources the controller can only be reset
++	 * while its power domain is voted on. This takes the votes whatever
++	 * state firmware or the bootloader left.
++	 */
++	if (qcom->fw_managed) {
++		ret = dwc3_qcom_resources_enable(qcom);
++		if (ret)
++			return ret;
+ 	}
+ 
+-	usleep_range(10, 1000);
++	ret = dwc3_qcom_reset(qcom);
++	if (ret)
++		goto reset_fail;
+ 
+-	ret = reset_control_deassert(qcom->resets);
+-	if (ret) {
+-		dev_err(&pdev->dev, "failed to deassert resets, err=%d\n", ret);
+-		return ret;
++	if (!qcom->fw_managed) {
++		ret = dwc3_qcom_resources_enable(qcom);
++		if (ret)
++			return ret;
+ 	}
+ 
+-	ret = clk_bulk_prepare_enable(qcom->num_clocks, qcom->clks);
+-	if (ret < 0)
+-		return ret;
+-
+ 	r = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+ 	if (!r) {
+ 		ret = -EINVAL;
+@@ -914,7 +1173,14 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
+ remove_core:
+ 	dwc3_core_remove(&qcom->dwc);
+ clk_disable:
+-	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
++	dwc3_qcom_resources_disable(qcom, false);
++
++	return ret;
++
++reset_fail:
++	/* Only the firmware-managed votes were taken before the reset */
++	if (qcom->fw_managed)
++		dwc3_qcom_resources_disable(qcom, false);
+ 
+ 	return ret;
+ }
+@@ -923,15 +1189,43 @@ static void dwc3_qcom_remove(struct platform_device *pdev)
+ {
+ 	struct dwc3 *dwc = platform_get_drvdata(pdev);
+ 	struct dwc3_qcom *qcom = to_dwc3_qcom(dwc);
++	bool held;
++	int ret;
+ 
+-	if (pm_runtime_resume_and_get(qcom->dev) < 0)
+-		return;
++	held = pm_runtime_resume_and_get(qcom->dev) >= 0;
++	if (!held) {
++		if (!qcom->fw_managed)
++			return;
++
++		/*
++		 * Bring the domains back up by hand and tear down anyway,
++		 * rather than leave the children registered with the
++		 * controller powered off.
++		 */
++		scoped_guard(mutex, &qcom->pm_lock) {
++			ret = dwc3_qcom_domains_get(qcom);
++			if (!ret && qcom->state_lost) {
++				/* Finish the reset a failed system resume left undone */
++				ret = dwc3_qcom_reset(qcom);
++				if (!ret) {
++					qcom->state_lost = false;
++					qcom->is_suspended = false;
++				}
++			}
++			if (ret) {
++				dwc3_qcom_resources_disable(qcom, false);
++				return;
++			}
++		}
++	}
+ 
+ 	dwc3_core_remove(&qcom->dwc);
+-	clk_bulk_disable_unprepare(qcom->num_clocks, qcom->clks);
++	scoped_guard(mutex, &qcom->pm_lock)
++		dwc3_qcom_resources_disable(qcom, false);
+ 	dwc3_qcom_interconnect_exit(qcom);
+ 
+-	pm_runtime_put_noidle(qcom->dev);
++	if (held)
++		pm_runtime_put_noidle(qcom->dev);
+ }
+ 
+ static int dwc3_qcom_pm_suspend(struct device *dev)
+@@ -944,13 +1238,13 @@ static int dwc3_qcom_pm_suspend(struct device *dev)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = dwc3_qcom_suspend(qcom, PMSG_SUSPEND);
+-	if (ret)
+-		return ret;
+-
+-	qcom->pm_suspended = true;
++	/*
++	 * Tell the wakeup IRQ handler to leave the runtime resume to system
++	 * resume before the domains are voted off.
++	 */
++	WRITE_ONCE(qcom->pm_suspended, true);
+ 
+-	return 0;
++	return dwc3_qcom_suspend(qcom, PMSG_SUSPEND);
+ }
+ 
+ static int dwc3_qcom_pm_resume(struct device *dev)
+@@ -963,13 +1257,9 @@ static int dwc3_qcom_pm_resume(struct device *dev)
+ 	if (ret)
+ 		return ret;
+ 
+-	qcom->pm_suspended = false;
+-
+-	ret = dwc3_pm_resume(&qcom->dwc);
+-	if (ret)
+-		return ret;
++	WRITE_ONCE(qcom->pm_suspended, false);
+ 
+-	return 0;
++	return dwc3_pm_resume(&qcom->dwc);
+ }
+ 
+ static void dwc3_qcom_complete(struct device *dev)
+@@ -1044,6 +1334,10 @@ static const struct dev_pm_ops dwc3_qcom_dev_pm_ops = {
+ };
+ 
+ static const struct of_device_id dwc3_qcom_of_match[] = {
++	{
++		.compatible	= "qcom,sa8255p-dwc3",
++		.data		= &sa8255p_dwc3_qcom_priv_data,
++	},
+ 	{ .compatible = "qcom,snps-dwc3" },
+ 	{ }
+ };
 -- 
 2.34.1
 
