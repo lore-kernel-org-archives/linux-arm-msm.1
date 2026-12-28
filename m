@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447415;
-	b=3khcMqFO2ajI1NgNtEVGY59KfXB+6F+6pAX3Ws+TYPIJ9rRizknwG+5XHRnIVuNLDDoq
-	 yu6IA6fRM9VxuFyjJQFfuBvPsnA1ql6UwZSJ3eAmZu6TnVajV7xbPEiyarp9xzdeU8Ta1
-	 ZKQuzR0xZyba8v3IG7CVL/HuiRMnY6FaksmW6T60TGM5KfAeeAUm412jONhRVocS57Aoa
-	 vbGNUTD5wFZVawvSYdW+j7+Wm5Y/7RWQzffShhkB+pYl8dhVNY3a1mEdyyqMIzeLdP9jC
-	 lhr1Lf6i86mWgv3kBcZYJiX57QJH4+uMeMqZwEsADRyH+0N4rjncEDzLBXklmrTt5yA==
+	t=1798447424;
+	b=VsqS+raknHAVgD0LN0nGfhRVAX3wydpUk2vw7lOm8HG7wAs37JMsHiG0dhv2sROhpyIk
+	 0eX+X5gbmTR19VL/p9itI9pJzf79dG+c3+TIkJfTpmCYsNnCDSgx4kJEmAMuc5EC5v5Ix
+	 2TyS8JONNZSVHVaypH9yUM8M3QpxysiYBzncN4SfJzWju0cohvB6muoh/d8Uq17DelAxQ
+	 wvdwRDJnVRfvXqmt+tExqB7WdIBJljaXbhbnHcYZ5wdn3lEspowEhAt9RXw5PYNyZuWuS
+	 gqbxTgoTJ++xUmj3GdYYOS4A3MqrMfo6Ee6BItGqvgMNX7nUGi8e5e+U7BXwsv50saQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447424;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=G+wc1p8YwoNVsog2W6aXS1svq8R6TwA2UayT+veHeo8=;
-	b=fzZbHyIvHSEBnEO1SdbFeec41qxszWekkLRFk5YxFlDGcOEUiDzAcc0wsY6K18N+C+pK
-	 aZoofFb627GUEYtlMqPDSMxWKpGcoSQkW4s5w7uHKAb9HC8ggrgZeggzbf5IfWOfK0oM1
-	 OV8tqSMBntehLp546ab9zt1r9oa6HuSbCXxdMI830/r9lMnX3kYBwB6aZTdFCiTmhpKUK
-	 dye72+hkkcd+iA3+sJoaEV6HVdlAyo1dkxT95TG744l1P0Q8gjUavuqVmIX+q6tbKmbMH
-	 dubN3kAT7PnCtXfRZlTjEkMOulHLD3VfF+tkzhdF8lm22Aj/8rWxLBWnzMxjemJYFaA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hnf4kfeYCS85yuIh5gcnClaorYnft33FJdnxKf3L/vo=;
+	b=p+lSjHInvxrqVIterzgUJTvPGhjNPe/Y9Bil6YwV09iaFAZyr9bW7qwKY7+N+mDLTQDQ
+	 e5sRylWIe+1AuvtsThxsla4GfeyU0+fc8k7srpFW5eceNyczR7wAmWvxGmatFSWgwa4hK
+	 DXj0NUvrQoVN/VU/RvHNq9gshEHnJmcJauTPiRA01OfXDKa3MhjigTF9XhzsTmPm3zJ7N
+	 shUl4JKP9XB1P9zEQKAiaFVps4EePNCC/k4Tuvw3aY0jprz2eD/F/p58Fzbfs3QYA+L/m
+	 9yrrJR+ykYcIC9/Qw7AJnettKChv1eZ1Or7VDF/pl+oLz4re/SOPrdVw5OD/ySO4xyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nTTe/tOj";
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vEim/Cw3";
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE2B606A682
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 08:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE2B606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5256606A31F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 08:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5256606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nTTe/tOj
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c525b413cceso841165766b.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 00:43:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vEim/Cw3
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c566eb60272so792959066b.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 00:43:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798447414; x=1799052214; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G+wc1p8YwoNVsog2W6aXS1svq8R6TwA2UayT+veHeo8=;
-        b=nTTe/tOjQNVP5KV2hG6L9nCgpY4+S/hwd9+J+qmWNZFZqnHWPHd5Ez4qObGYXFFhLY
-         vGFFQV3gzJCk0nHYx4iv6xK/k2PFSOkQZgg/7ffb/jLdsJx9MRBt1jUM/hyqWBxXYe6x
-         3bOpvTe8f9GjsoZca1z8evz55L3zs+fY3Pgf5x3/bmxHDEm2w10BFOMf7V82BFSeyRht
-         ueiAGi1ouK9hyI/iw2+o+7gy1t3hRJ7b3fvQWFzlYKHWXu6uyz5Fe1o0u6vVmFp4VscC
-         QsDoRSIphpckvlxjoEi/OisfXolNEe4DyiouhkSmFTA5bkfFhDRmvT83LqhGrHXYT2Y5
-         yayA==
+        d=gmail.com; s=20260707; t=1798447422; x=1799052222; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hnf4kfeYCS85yuIh5gcnClaorYnft33FJdnxKf3L/vo=;
+        b=vEim/Cw391xATK+f2Ei2OZDt3W8lYyk+KMuF1w2AAoFASV4zH5GYC1zx0KSOfCUalm
+         Mh+kw6n594sv1KktNJjHros4yKib+7yniJl6MLY3baOZBq/57xU/B3N4JZcwz9tRGh/1
+         PUW/0SFA8K+2zgqpuad9154/VnrLIVX7CzTpDZW8zgjJC9uZIPG9Xc6lVOfPKLEmjP1v
+         foYZSyuNWtWJfzXPrLcq3KEa98hsSd2JoOXWj6TYuVFGEBRtr0yg7uFXdoDXNTuMDh2N
+         QilmE5XM37tp9+fvuyNl10oiMb1MIwFgAIZOLgU8XPIru8tCkpBz9hZvp7BKTKMPJ+ua
+         unwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798447414; x=1799052214;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G+wc1p8YwoNVsog2W6aXS1svq8R6TwA2UayT+veHeo8=;
-        b=heSfIeDI15Iaa995tW9YB6DMpkOzVjpo3aym/0mOPxGtkZCIOWBg3ZdpYWJzh1NYU0
-         FW2UL5PaUcBYsBw2OBtWpvaIcgr1DyvrrOFw/Lq1b88l2Tq1eOGeyjO45L5EKH24BhVp
-         iXnocYzv4R5j2QAz97o71aWHaRXFlj5qtiAfiCUDnMX9GJQ2tM+DEyUtrvfKXVjEoPou
-         Gnd0mp5BAXeDQM9DTc3ShibLFThKpHkcYUhWrRoAhiHwhnwJy6YQUrSZbjmKIaH2Doxk
-         Uf3bmVYwVm8G+DDr2WaDjg9DbFGyVwqBQUT/fbGxOdEN4gsybVrqpHBLJL5r74j6n/c8
-         h2hw==
-X-Forwarded-Encrypted: i=1; AL+hErERhwjDoGDDTdE554V8svcpbbVTOCLEM6mg9epcAmm+CoSwMbeMuHXCaYPm5AJ5INdaCAKQOEGIZAkYrsfu@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0yLgzE6iphfw8zqxPFryCfl5TXq/2hKVwSdTiO5IU6AZnNEcq
-	S2qQBLDeZZWGEjyKMBQ3P+btVb8qEXal2UENvaFK3SwJrhvNZMwFCR3L
-X-Gm-Gg: AZFdTZdJ+7r42gDe8HvcFs856T8NhqlbWBKXKZ75yn5GgM+LlQoRBmeveyTxwx1x8/o
-	rJbYL6JTO+zm5BbpklfduzsiuFX1ydOPAlFT6NGlD4N8aLRQKIlE21iZUJP6DYcLyLzEThx4T3i
-	JwHXokI+RTha9jdVLE2ar/p2dGiMk7VDc1wD0UQQArWk9lqklB33k6FtmiTbSHIzZp4UA1XWQJD
-	xGquO3MiYaCV9B3C51r6yohL5hOOIGH/zypYI+OydPvJ2mEO+X5VyrRPQ79rTFOO9jFksXCAhdB
-	/2Tp3gOiKWhbjsp4jSB9CDOrGelInJrLrcJm+0KnCPfLsJJrz00cqX+srwctMirHPSN5fsqvIv/
-	KaeeQkFO0abLKUp0hSd5LyZiLEmeoitxU3r/Fh2YiY1cx8v+dFV6YZ21dT1oWjoMisoNsYZ8GxQ
-	jUKVACslXfsmZ4XdAAvF4qGR9DiKYy0kLnoNts6OaRl4wOsoR+jyVVKSZTMDpW92+9J5H/tc+zh
-	rXm7JSsVJ0sfOM5HGbl+n215wMDfpoamtp2zgEPBoV1BaqbBFiypoixb8pz+HID8zWYetXzgw/t
-	9Zp1nN0DkEi9m7pthiwkjPuOV63S6GBs5yKfwcfCHXiZEF1Z7IiwybwEWVVz1gti2sYez9CNwM7
-	ibvBeeQ==
-X-Received: by 2002:a17:907:a30c:b0:c55:8a36:5c38 with SMTP id a640c23a62f3a-c59ea7be93emr1057910566b.11.1798447413761;
-        Mon, 28 Dec 2026 00:43:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798447422; x=1799052222;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hnf4kfeYCS85yuIh5gcnClaorYnft33FJdnxKf3L/vo=;
+        b=EyrxfuLn4GqJKdrqc7xsLTC4l3XGh8IXd+iBQuWqB/T/qKoGkGCdreePaJav4lTUOx
+         zHww0KbIGpLd6tQOSqBco21Iu0baOML0/eXU1o0h2TR9TkBc6huaUkP0UaXJ3twTKO3b
+         Imq+bIGfAf4+aMUdcPalXoy87AC1yQ13SUJPHNPqge9odK+4CV/Xpl0VDwh41uSDNuPu
+         68Eqy1sbHsdkRq8GL7DuGCnnpYnu1sviXKew2IiiJsZ/Xua68Kjd0AekLSkVRZ1k3d0C
+         xMfpJxqjGA0gduizQ7N1ZL5IxndOWcQ9OnPMpoONI/rwciuwQdV40lOmOTd9+2tcgKWN
+         Sm2Q==
+X-Forwarded-Encrypted: i=1; AL+hErFgMZBbT3SlLYuSS+OPSjtOdj4ck/dFJoqHInjOw6ZCpTlP/OlZfvO1Zp032pHUSpLKjDTmmf7wokIwjahd@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsZ2z555yaYqylIHFOuzit2eOcldXQ7MdBCHqfaXtq3tXTQbbb
+	gerlALuoAqWYA5xnvKEhdUcv9SHUbQUBOV3ZClPx7Fr1FZjBXxA0RJce
+X-Gm-Gg: AZFdTZcSqknlj/OcGxfz0agKrIUzFFWgD+y91AhAjwi05VMYMOmmj6u5aZWumFtvfBH
+	pWRVN/+ilAbkeEWoTex+ArkVjS2auiargd454yuc+HiVeUc+fP8VKWI2H3mj1ZBkipRH2O8t6qQ
+	VHR3AoVvJeXyn3fPJgw8rpBUSTwzGVuFy5ou6ISNRCMrIPCEvPFm2Z+R9Hy3Wp/2UdM5NgFH+Jz
+	aDrmZdb6OYHVST4NGaxme5kBdnfMDVjCTB89qHNG6bzo5/y51zRHMmBJvKpXKaoX77E9WI4sR5X
+	00ubAckJlNwkl5d3iPtCWs54PhlCIMMn7A/LNQ3WjUlIbGR0w5KddMVrJx0KxTt1a06cmumjTQj
+	NIiljd5yhsT+GEAplKOeYI2em5H63uAXyhRyaN8v2ZHNXiCl/Dm5bEn8y2KTIjb3jJ/jvl21uw4
+	boQ/dFsIO/NWhzcu1Sd47U4tiWUDl6DI+9eCysc7eE/1xupQ+kjiDpoeljmTnPSlci6xMzVuv3L
+	swpmOI0TDP+lAw3xQ0ncs6GNzBbjyY6oc+6HxFr70v7iClSfTYy4wNB1VFpgaaTInZpf6FWrHqc
+	fNtNKLsU0+MvDAEM3Z/rih3xippzW27+apnKYwzJs8ejUU0Cr6f0/SWpRQ1+/dQS9OtU155Cx1z
+	AJ2uajA==
+X-Received: by 2002:a17:907:60ce:b0:c51:cbde:cbd7 with SMTP id a640c23a62f3a-c59ea7d3b79mr1055242566b.17.1798447422032;
+        Mon, 28 Dec 2026 00:43:42 -0800 (PST)
 Received: from [127.0.0.1] ([188.0.140.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65cbeesm763461566b.67.2026.12.28.00.43.30
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5ca689sm766621166b.28.2026.12.28.00.43.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 00:43:33 -0800 (PST)
+        Mon, 28 Dec 2026 00:43:40 -0800 (PST)
 From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
 To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
@@ -87,12 +86,10 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
 	linux-usb@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org
-Subject: [PATCH v3 2/2] usb: typec: qcom-pmic-typec: drop the software CC debounce
-Date: Mon, 28 Dec 2026 13:43:18 +0500
-Message-ID: <20261228084245.30213-3-vladislav.poplavskiy2004@gmail.com>
+Subject: [PATCH v5 0/5] usb: typec: qcom-pmic-typec: fix Hard Reset recovery and support wakeup
+Date: Mon, 28 Dec 2026 13:43:31 +0500
+Message-ID: <20261228084245.50421-1-vladislav.poplavskiy2004@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261228084245.30213-1-vladislav.poplavskiy2004@gmail.com>
-References: <20261228084245.30213-1-vladislav.poplavskiy2004@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -104,193 +101,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver ignores CC interrupts for 2 ms after it changes the CC
-setting, then treats CC as valid. The PM8150B also debounces CC when a
-partner changes it. On a Xiaomi Pad 6, TYPEC_DEBOUNCE_DONE was clear
-8.8 seconds after the last software debounce had ended.
+If I plug a charger into a suspended Xiaomi Pad 6, it sometimes stays
+at 5 V until I unplug it and try again. When TCPM tries to recover, the
+PM8150B sends a Cable Reset instead of a Hard Reset.
 
-get_cc() now checks TYPEC_DEBOUNCE_DONE. Remove debouncing_cc, the
-delayed work and the interrupt filter.
+Patches 1 and 2 fix the Hard Reset itself. Patches 3 and 4 restart the
+PD PHY for the next session. Patch 5 handles cable changes during
+suspend and leaves wakeup off by default.
 
-Suggested-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
----
- .../typec/tcpm/qcom/qcom_pmic_typec_port.c    | 59 +++----------------
- 1 file changed, 9 insertions(+), 50 deletions(-)
+This applies on top of the CC debounce series:
+https://lore.kernel.org/r/20261228084245.30213-1-vladislav.poplavskiy2004@gmail.com
 
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-index ea2376e..b5d9ef4 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-@@ -17,7 +17,6 @@
- #include <linux/string_choices.h>
- #include <linux/usb/tcpm.h>
- #include <linux/usb/typec_mux.h>
--#include <linux/workqueue.h>
- 
- #include "qcom_pmic_typec.h"
- #include "qcom_pmic_typec_port.h"
-@@ -178,8 +177,6 @@ struct pmic_typec_port {
- 	struct mutex			vbus_lock;		/* VBUS state serialization */
- 
- 	int				cc;
--	bool				debouncing_cc;
--	struct delayed_work		cc_debounce_dwork;
- 
- 	spinlock_t			lock;	/* Register atomicity */
- };
-@@ -220,19 +217,6 @@ static const char *rp_sel_to_name(int rp_sel)
- #define misc_to_cc(msic) !!(misc & CC_ORIENTATION) ? "cc1" : "cc2"
- #define misc_to_vconn(msic) !!(misc & CC_ORIENTATION) ? "cc2" : "cc1"
- 
--static void qcom_pmic_typec_port_cc_debounce(struct work_struct *work)
--{
--	struct pmic_typec_port *pmic_typec_port =
--		container_of(work, struct pmic_typec_port, cc_debounce_dwork.work);
--	unsigned long flags;
--
--	spin_lock_irqsave(&pmic_typec_port->lock, flags);
--	pmic_typec_port->debouncing_cc = false;
--	spin_unlock_irqrestore(&pmic_typec_port->lock, flags);
--
--	dev_dbg(pmic_typec_port->dev, "Debounce cc complete\n");
--}
--
- static irqreturn_t pmic_typec_port_isr(int irq, void *dev_id)
- {
- 	struct pmic_typec_port_irq_data *irq_data = dev_id;
-@@ -257,8 +241,7 @@ static irqreturn_t pmic_typec_port_isr(int irq, void *dev_id)
- 		break;
- 	case PMIC_TYPEC_CC_STATE_IRQ:
- 	case PMIC_TYPEC_ATTACH_DETACH_IRQ:
--		if (!pmic_typec_port->debouncing_cc)
--			cc_change = true;
-+		cc_change = true;
- 		break;
- 	}
- 
-@@ -377,11 +360,6 @@ static int qcom_pmic_typec_port_get_cc(struct tcpc_dev *tcpc,
- 
- 	attached = !!(misc & CC_ATTACHED);
- 
--	if (pmic_typec_port->debouncing_cc) {
--		ret = -EBUSY;
--		goto done;
--	}
--
- 	*cc1 = TYPEC_CC_OPEN;
- 	*cc2 = TYPEC_CC_OPEN;
- 
-@@ -462,13 +440,6 @@ done:
- 	return ret;
- }
- 
--static void qcom_pmic_set_cc_debounce(struct pmic_typec_port *pmic_typec_port)
--{
--	pmic_typec_port->debouncing_cc = true;
--	schedule_delayed_work(&pmic_typec_port->cc_debounce_dwork,
--			      msecs_to_jiffies(2));
--}
--
- static int qcom_pmic_typec_port_set_cc(struct tcpc_dev *tcpc,
- 				       enum typec_cc_status cc)
- {
-@@ -522,17 +493,15 @@ static int qcom_pmic_typec_port_set_cc(struct tcpc_dev *tcpc,
- 	}
- 
- 	pmic_typec_port->cc = cc;
--	qcom_pmic_set_cc_debounce(pmic_typec_port);
- 	ret = 0;
- 
- done:
- 	spin_unlock_irqrestore(&pmic_typec_port->lock, flags);
- 
--	dev_dbg(dev, "set_cc: currsrc=%x %s mode %s debounce %d attached %d cc=%s\n",
-+	dev_dbg(dev, "set_cc: currsrc=%x %s mode %s attached %d cc=%s\n",
- 		currsrc, rp_sel_to_name(currsrc),
- 		mode == EN_SRC_ONLY ? "EN_SRC_ONLY" : "EN_SNK_ONLY",
--		pmic_typec_port->debouncing_cc, !!(misc & CC_ATTACHED),
--		misc_to_cc(misc));
-+		!!(misc & CC_ATTACHED), misc_to_cc(misc));
- 
- 	return ret;
- }
-@@ -617,8 +586,6 @@ static int qcom_pmic_typec_port_start_toggling(struct tcpc_dev *tcpc,
- 	dev_dbg(dev, "start_toggling: misc 0x%08x attached %d port_type %d current cc %d new %d\n",
- 		misc, !!(misc & CC_ATTACHED), port_type, pmic_typec_port->cc, cc);
- 
--	qcom_pmic_set_cc_debounce(pmic_typec_port);
--
- 	/* force it to toggle at least once */
- 	ret = regmap_write(pmic_typec_port->regmap,
- 			   pmic_typec_port->base + TYPEC_MODE_CFG_REG,
-@@ -662,26 +629,26 @@ static int qcom_pmic_typec_port_start(struct pmic_typec *tcpm,
- 			   pmic_typec_port->base + TYPEC_INTERRUPT_EN_CFG_1_REG,
- 			   TYPEC_INTR_EN_CFG_1_MASK);
- 	if (ret)
--		goto done;
-+		return ret;
- 
- 	ret = regmap_write(pmic_typec_port->regmap,
- 			   pmic_typec_port->base + TYPEC_INTERRUPT_EN_CFG_2_REG,
- 			   TYPEC_INTR_EN_CFG_2_MASK);
- 	if (ret)
--		goto done;
-+		return ret;
- 
- 	/* start in TRY_SNK mode */
- 	ret = regmap_write(pmic_typec_port->regmap,
- 			   pmic_typec_port->base + TYPEC_MODE_CFG_REG, EN_TRY_SNK);
- 	if (ret)
--		goto done;
-+		return ret;
- 
- 	/* Configure VCONN for software control */
- 	ret = regmap_update_bits(pmic_typec_port->regmap,
- 				 pmic_typec_port->base + TYPEC_VCONN_CONTROL_REG,
- 				 VCONN_EN_SRC | VCONN_EN_VALUE, VCONN_EN_SRC);
- 	if (ret)
--		goto done;
-+		return ret;
- 
- 	/* Set CC threshold to 1.6 Volts | tPDdebounce = 10-20ms */
- 	mask = SEL_SRC_UPPER_REF | USE_TPD_FOR_EXITING_ATTACHSRC;
-@@ -689,18 +656,14 @@ static int qcom_pmic_typec_port_start(struct pmic_typec *tcpm,
- 				 pmic_typec_port->base + TYPEC_EXIT_STATE_CFG_REG,
- 				 mask, mask);
- 	if (ret)
--		goto done;
-+		return ret;
- 
- 	pmic_typec_port->tcpm_port = tcpm_port;
- 
- 	for (i = 0; i < pmic_typec_port->nr_irqs; i++)
- 		enable_irq(pmic_typec_port->irq_data[i].irq);
- 
--done:
--	if (ret)
--		disable_delayed_work_sync(&pmic_typec_port->cc_debounce_dwork);
--
--	return ret;
-+	return 0;
- }
- 
- static void qcom_pmic_typec_port_stop(struct pmic_typec *tcpm)
-@@ -710,8 +673,6 @@ static void qcom_pmic_typec_port_stop(struct pmic_typec *tcpm)
- 
- 	for (i = 0; i < pmic_typec_port->nr_irqs; i++)
- 		disable_irq(pmic_typec_port->irq_data[i].irq);
--
--	disable_delayed_work_sync(&pmic_typec_port->cc_debounce_dwork);
- }
- 
- int qcom_pmic_typec_port_probe(struct platform_device *pdev,
-@@ -758,8 +719,6 @@ int qcom_pmic_typec_port_probe(struct platform_device *pdev,
- 	pmic_typec_port->nr_irqs = res->nr_irqs;
- 	pmic_typec_port->irq_data = irq_data;
- 	spin_lock_init(&pmic_typec_port->lock);
--	INIT_DELAYED_WORK(&pmic_typec_port->cc_debounce_dwork,
--			  qcom_pmic_typec_port_cc_debounce);
- 
- 	irq = platform_get_irq(pdev, 0);
- 	if (irq < 0)
+Changes since v4:
+- 1/5, 2/5: No change.
+- 3/5: New, split out of v4 3/4. Start the PHY before the port, so
+  the "started" flag isn't needed (Bryan O'Donoghue).
+- 4/5: Turn the PHY off and on with RX instead of adding a separate
+  reset. This drops rx_on and the mutex (Bryan O'Donoghue).
+- 5/5: Disable the port interrupts during suspend and let the PM core
+  arm the wake interrupt. This drops all three flags (Bryan O'Donoghue).
+  Only attach-detach wakes the tablet now. Replay a cable change that
+  arrives before the interrupt is armed. Drop the 5 second wakeup event.
+
+I tested this on a Xiaomi Pad 6 running 7.3.8. On linux-next I only
+built it.
+
+- I used a test module to stretch the gap before the wake interrupt is
+  armed from 0.2 to 5.4 seconds. Three cable changes in that gap
+  aborted the suspend. Without the noirq callbacks, all four changes
+  in the same gap went unnoticed until the RTC alarm.
+- Three more cable changes woke the tablet from s2idle. An Apple 30 W
+  adapter negotiated 9 V after every plug.
+- With wakeup disabled, the tablet slept until the RTC alarm. TCPM then
+  sent a Hard Reset and the port reached 9 V.
+- With a USB-C hub, both power role swaps to the charger worked, and
+  the hub came up at 9 V in both cable orientations.
+
+The build I tested still had the 5 second wakeup event in the interrupt
+handler. The handler didn't run after four of the six cable changes, and
+the port still recovered.
+
+I haven't tested a Soft Reset or a charger without USB PD.
+
+v4: https://lore.kernel.org/r/20261217064441.54496-1-vladislav.poplavskiy2004@gmail.com
