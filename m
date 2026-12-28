@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798464006;
-	b=YAUvsSGO9Zqnn5yGnQEZr8yO2CrsnDcPaLfBMSV6aGHjj8pcL3+syORoM2WDiNacr6mf
-	 t2k3TdwlYywKgG3Pe6d7FeED1XX+zDJKgAn8OJrKIkbmxr5xazK9EgbImOqE6jKqoFqtJ
-	 MQpNuQ0b/KCpVQVCWiR93KMx5QNMrJatl8wVeHcTiz4CoGXSV+ZXqrIwP2i3YKTI2vnkJ
-	 pOn7nP6qrGjlWUUOWmaM9gYOQh41BHoYLTwh5rRtjUwc85tTVYsRdQh3VCe+NhuSUVmeG
-	 NTgm1SVs0/RebaCnAWqsY9lXfcc6vUeHP3k+310l2qW2vl1orWAA7yWQQajFI3gn4Tw==
+	t=1798464361;
+	b=LOAFTbwL63zOLFQ9BRrmXdhOg3KOTRxQK5QvJhn8FelGb1NYWvz2CCX5X5eziyT+N/KY
+	 +ODJO0mx7ZnlHf2rVa7fXCjpUt98hhn9hb2W6BZboMX4jJSYM21H1t+wCHT4in/LWfPz1
+	 C/4KQZkwhCFzOTpTxE4N6S8tzNCC33XOR/K12ESUE+qaVJYVtO7AtwuXkxf+GhCbRpG4O
+	 be/4iQqaQ3iOxW8vIrJ1FqxrXykdTgK7kufbxmzeZh74SrqqIiYYNh3yHpOHoi+alnkjE
+	 z1gknYgq6c7I0oaZPI3B5xgb21u1da7+QbO+rPgmx/EI/wZwn0qDyBKTQw/rf8vJoTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798464006;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=GwsBzxzL8u9LUXLbrU/UxnFDDlYOA1dUBaL4e3DeSNg=;
-	b=eWfZmDrAak0UZB9Z6qoqoqjT89YpMrNKEQfzKXV+mfC2Zpwec4hK/ca21fZdj/HEBAKX
-	 4R/GVWeeYMHl8wuUrrEXTDsLkC7MVr0H7oo3J4m03by7C5vx7xZ42gezEDOuQIqHPkPRc
-	 rlin2PV08uXAlLSQKkv1J2a+XttiLd5I+Vq831UFfLmdRO2Y7zcLnaXMYfXS2g6ntvnTv
-	 pyyAW+NCu/nSdGA121bKMfLg4R+xLVb+fzqRhR8YM6a+GHW3UAraOAN6qHGgH9u+N5YSx
-	 Q1zm2xghzVyTDT99+cdBETq5UolcZ6tMHiaXdDnFOz70UFDb72iaAscCYnEsGKIOXIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464361;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tH8vDOp+lyQQXbt4Sv7fUAZc1JeIBLxe/hop5ZGoxlM=;
+	b=ZEEhvmmEAe3APAQdvl09dwR8Ulh2rWuk1/oe7eysfKgw0DaQfBMpAbPjd9lnEASagcOv
+	 ajpfmarO3LZJFszX57VHlZzA8CPcprt42fmCumnfYP5+jowbtRFRjPxx0mJPlxG6ARsic
+	 SJt7scEzmj2aL/SOKSwjEZz3Vhuew3lUaCyMn50DSi5IsQ/ToQ995cFELrm+BgdZxJ9iR
+	 rt95lDg5C2FBuU6GMmL71E30VSqCT8x8k16BJXHuubS9J6pxYatObC/M0R51EQQ9RnTiS
+	 kWLDewwpqvvIeDh3/VLHpxUvv3UBLGWznGjiWZnfdy5WMoJ/43vkKoMQuZiyBQp+C2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ccS0PUHT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O5Taqk6T;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9oTwK7j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7020B606A31F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7020B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDD1606A31F;
+	Mon, 28 Dec 2026 13:26:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ccS0PUHT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O5Taqk6T
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSBpTjg1161522
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:20:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=GwsBzxzL8u9LUXLbrU/Uxn
-	FDDlYOA1dUBaL4e3DeSNg=; b=ccS0PUHT6Vzihlbxk3/ycJmznuVNeUIEoLuNtY
-	syvgcTfo0IWCvRpG9fdsfEk/2Pn4CjMSaTOSfUFZ3Bqi1VAedLznqWUOUZfhxr7z
-	Ma9uJ05JbRJoAlxKf50O0FocQNxPjNo+4W/aS3Al24ZQWOLQT1PUoIDr0TGqqaWw
-	CNIV3S5x9O8NOlaCgCVUJlO1ZcTVl6i9F5AQheeD09Kw+SzKoqTwLbRpqSokNBr9
-	eWL22zLPl83m+JzofI3RuaHOfHccq0xhw/UvzRPM+cjvqc10i9iW/R5LsXKMZQjK
-	JyQIWT3YKZPcg0Bbz+qeOrekYC2gFjjk46L2p/yYnC7F6xXg==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jupgn0c06-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:20:04 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95370f75e01so730685585a.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:20:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798464003; x=1799068803; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=GwsBzxzL8u9LUXLbrU/UxnFDDlYOA1dUBaL4e3DeSNg=;
-        b=O5Taqk6TF/mLnpG9K1zjJ6JN5NkqCsHktqChzOrCT6Bv4qYMyuNExEuoEqDk+jR4jP
-         AHYWjJLCVcju2qjIV21CQIFYMMl6i0xXIyHiYQO5N9sUXB4ogZjrnTwGaJP5dPxe8F5O
-         bMjPSxBvK3QQyghfFCqJFCpu3iKL3fNmFXydgmeVJaH+yxra+1AdRCpffyPeKRwGxTwY
-         /6VT8ZEuVQUScm2E1AbTnmBBIJSr21A8yBQ+CoeCqHuuc3SiRbM5ZUg462PGJ3TnWKLt
-         Y6FQPUG0+Z1gFtmQhU8AH/ShQg+IHPOetLyJfSH6e08YWl0K4yRo5k5B+w3ohvh0P4wD
-         AM+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798464003; x=1799068803;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=GwsBzxzL8u9LUXLbrU/UxnFDDlYOA1dUBaL4e3DeSNg=;
-        b=XTr05WC2foTzpFijkhpE1NZh886cfixl6NPJ6mimegNpjSMRrG4rAjUr0+AdpaHM3i
-         8tYw7ZQxbHdR8ClNpmrCKdC9Qty3XjApHjevlu3mH2+Unvl1Bm7gG089+24xzpj6hfkc
-         ZUZNkk5KzvsgqVKzlz5E9NccAMxKglPNh0RbZxy9WlNb5MWEVxwKj5ns41tfGsEMJmYQ
-         w+q3EZ4zoLUFxdf8FL0muO8zkQXAMe05LMKJUr4IHGNdWxxdHkTNXF++/D3IP347im4a
-         FxEOUX/+4qU8msvLPVwLVQdRB5S62NgX/Hi33x9E99XezuxN9ZRy2EI5NlFPTvPpfu2i
-         APTA==
-X-Forwarded-Encrypted: i=1; AL+hErEPMGFCOpsprBT6xi/QcoQbqMT7eTbh2ImzidCOSgNqy81jwHswL9MJQfhzTuxmGekpoBucb9HHWyqvk+US@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSCWY+B1CXa3LmU5JIUlRTWJQiJSU3zwVMvhS0FN9NfcZRI9ku
-	/0jWqnOxK3i8+vbqupdFo2y/hqHnnzQG6IQFqjvsk5Is4o5g9VsG3kMwdWdUU3BaKh9v5s+qSx2
-	Qyjfh3EnMvl5SyZAjnjg7gSmmjG7+uX7WzDaU/W9ESWzS04cGRiYKANss/2p9XL/Bg1IP
-X-Gm-Gg: AZFdTZecjuHQ7hzL3ef3n1OogzcYHqaw5ssqNNM8gb0nAMx5h2I/fPkF/oeM/unCVw8
-	3b5LIgmdp2qu+DpXVt84yU/crm5qjH+gxEhAxGGGYWFipjU488fD341Va/jTmnRLv/2PsSVsNa+
-	JosVFhoQUwwElXN7vj1um67QLNcdQQDGze0sz8WXD79XyANN7vTrmOI705H7LlpI4uhd+LRt8Eo
-	mqGjfBf2SJvG12m1P8pl/+YjhVMAnPDXuEupk+QQAZH1niU8Kb2cXgRDw90b57E1VWk1qoba/A4
-	lTemGi88LNQwVBXOsKXgDrQWfl6F311Oy6xH8rM/gzhB2sO2bpgG0+4EaMePmtSZqg1b3G2UGXM
-	RcCileocXaIXnRhyByIoTS0gJ+82tajvI1cbhP5fnGGY77l/sMxVk4GXduouRKBcwot3B0EpEut
-	jlRqpKqpbE3b9IS2Im0ZWtGWLPI17rLXQZdESAMiw8brd5iWgpP6RFVVXKDN3bY539DDBnKprx
-X-Received: by 2002:a05:620a:4721:b0:95d:462a:5d0d with SMTP id af79cd13be357-95d462a6066mr1603146485a.78.1798464003502;
-        Mon, 28 Dec 2026 05:20:03 -0800 (PST)
-X-Received: by 2002:a05:620a:4721:b0:95d:462a:5d0d with SMTP id af79cd13be357-95d462a6066mr1603140885a.78.1798464002980;
-        Mon, 28 Dec 2026 05:20:02 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3dbdsm26660161fa.25.2026.12.28.05.20.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:20:01 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 15:19:55 +0200
-Subject: [PATCH] arm64: dts: qcom: qcs8550-rb5gen2: disable L1 for the
- Wi-Fi chip
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9oTwK7j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E662A1F000D9;
+	Mon, 28 Dec 2026 13:25:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798464361;
+	bh=tH8vDOp+lyQQXbt4Sv7fUAZc1JeIBLxe/hop5ZGoxlM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=S9oTwK7j+T63HUJ39EarA6B4quWR4l1lrS3M4p7aUD4MGcurzzf7p9v2TS1ukYmmG
+	 zlGUBpEivKmCI4wal+eKQ7Bke3vA+3V8yODKxd3+pl3l3YPw8v7VH+bHRBJzpGQ6ty
+	 VvP4JPbSHd/uL6YBUNBTPyj4DHntZXDl05Ukas7mJFUQfB7lcIOuxEjWqCZqrn13x3
+	 FyV2P3X6rGC9SUXRTGfiMyyo7CjP5b/BcRW1gEm8akJ+Lbqu29ICFqFRQJbs38SA2y
+	 2JKuH61ZLkGoqntOqRj1sRGBhqv0iZIK5fHv1DmOcp1vevmWXhX0Eh/pWNOyWkd1Uu
+	 mg+XKNMbddeWg==
+Date: Mon, 28 Dec 2026 13:25:51 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Cc: 0x200kb@gmail.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>,
+ linux-arm-msm@vger.kernel.org, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for
+ parsed channels
+Message-ID: <20261228132551.2b27c1f8@jic23-hlaptop>
+In-Reply-To: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
+References: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,104 +62,104 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-rb5gen2-no-l1-v1-1-15ba5e7eff37@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAPphMmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyML3aIk0/TUPCPdvHzdHENdE3Nz47RkMzODJEMjJaCegqLUtMwKsHn
- RsRB+cWlSVmpyCcgQpdpaAGEg3K5xAAAA
-X-Change-ID: 20261228-rb5gen2-no-l1-4773fc660b12
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Joe Sandom <jsandom@axon.com>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1501;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=2hVgkvxUzsMBKAxMVKwyLpeIt5VNiv8SxF/lR2TawoY=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMmH8qnWPIYX5vLvCIEkFOjRKwqe2YPWpRXQ8s
- oFz/XE8IVaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazJh/AAKCRCLPIo+Aiko
- 1fptCACbKjNjVlrVNz+1N1ZLh92US0WoznhXm2bJ35Omwf1pGJiBNg7wQT5GTT75fQ3qA9S0yRD
- rQLxbNsqbt38QwnvsxXR6E/HrPDB5CqQ8vcm+/ssGtTpv5DcO2msn2r+lo4OieGJGP6fVz3S1iY
- 5G7bBnrHQNSdBHtNwIK9wJA3Fw97iL2aDhb8w0LdQXBCX0qqOzszHKfeo48WMW/Wi6UZB/ygBoz
- D9ebEy89CHe0Ce+L0/F22XosFUM/Hf6PIc+QwYe2fidDcX3u/i6tW1VPWIeBTVZpYYgmwqYPC9l
- VzGq2ygvdTylGGyF6/FG6kYncJMunV3ykvdpxSgKLc5U1D1h
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA1MSBTYWx0ZWRfXzzkQPUyl1IkP
- eakypwKtM+Z9QtvuHzfk2p0xYU2mIWPuKZ+Z9QS0t66udAMKgMkPWqxlFw+PfGR/MtvZKGMlp3Q
- j23PlYnPfBHKTIvhBQ3MJgzNsMZn7ClaorW42RQcXyuuncq4z38k3dWAeynaIWqgVgzJmW5vmPL
- 22gg59mTaSebYVBhE/L+fg6du284aJ0TVSLPtx1xKhnHJZUqz+Jm3Vo+4h5GFWpyy5H7gfkcUA9
- 1bD/Ig8l4XH9Om4i673ESWMSFBJpWsaLmAK+3XH4LHxavK554zbtoZHlUekVihtRy1aAhrgCdI8
- FCn/ba/y5rxPBZ0GxhuIhTGWSP+Y39OOh8HJbnH4RTt55W6rTEFsXeqprZbssLGZKFiTUlklAyF
- 8BGzZR91NOjjzmIV6n5y4M1Ekwdsp/XmiI6wX5mS4dKTYRsjZhqUw2UTUZAkd4XywRKZRc0pI0W
- Dde5Vqx5Aswn+jxI9iw==
-X-Proofpoint-GUID: wF7ljVEN45WT0Z3AdywJEAq6bThVtKgR
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA1MSBTYWx0ZWRfXw4VDFl6X4Phg
- 98TFJ85RcAHK80ByvfgcFDlTcQ/XqwavqYGr0g5Izt8jG6tOvFtepBoFqgPipbrlhgOXkMncf3f
- wIrS+oDnwOPaJe8nvi7oiMTPPCxdCFo=
-X-Proofpoint-ORIG-GUID: wF7ljVEN45WT0Z3AdywJEAq6bThVtKgR
-X-Authority-Analysis: v=2.4 cv=W96txhWk c=1 sm=1 tr=0 ts=6b326204 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=iZHGr63XvWXUa2g3PhcA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0 suspectscore=0
- clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280051
 
-The WCN7850 behind the TC9563 PCIe switch stops responding soon after the
-interface is brought up:
+On Sun, 27 Dec 2026 02:04:34 +0800
+Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org> wrote:
 
-  ath12k_wifi7_pci 0001:04:00.0: wmi command 20488 timeout
-  ath12k_wifi7_pci 0001:04:00.0: Scan failed -11 , cleanup all scan vdevs
-  pcieport 0001:00:00.0: AER: Uncorrectable (Non-Fatal) Error message received from 0001:01:00.0
+> From: Bin Kong <0x200kb@gmail.com>
+> 
+> pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
+> ADC_ARB_USRP_RSV reference selection bits on variants without
+> broken_ratiometric (PM8018, PM8038, and PM8921), and
+> pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
+> property into local variable rsv. However, ch->amux_ip_rsv is never
+> assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
+> 0 (AMUX_RSV0) for every channel instead of the channel table default or
+> the device-tree override.
+> 
+> Initialize ch->amux_ip_rsv from hwchan->amux_ip_rsv and update it with
+> rsv when "qcom,ratiometric" is present.
+> 
+> Tested on Nokia Lumia 1020 (MSM8960 + PM8921).
+> 
+> Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Kong <0x200kb@gmail.com>
 
-Wi-Fi doesn't work, and the errors make the board hang when it powers
-off. Neither happens if the link to the WCN7850 can't enter L1. Disabling
-only the L1 substates lets the scan work, but the errors and the hang
-remain.
+Given we have to touch this code anyway to fix this bug, I think we can do
+better and modernize it a bit.
 
-Disable L1 for this link.
+The way we do optional properties today in IIO is
+	const char *prop_name;
 
-Fixes: 33cae252054a ("arm64: dts: qcom: qcs8550: add QCS8550 RB5Gen2 board support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts | 2 ++
- 1 file changed, 2 insertions(+)
+	...
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts b/arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts
-index b7ee1573cf67..c53c30e8d8c0 100644
---- a/arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs8550-rb5gen2.dts
-@@ -1210,6 +1210,8 @@ pcie@2,0 {
- 			device_type = "pci";
- 			ranges;
- 			bus-range = <0x4 0xff>;
-+			/* The Wi-Fi link dies if it enters L1 */
-+			aspm-no-l1;
- 
- 			wifi@0 {
- 				compatible = "pci17cb,1107";
+	prop_name = "qcom,ratiometric";
+	if (fwnode_property_present(fwnode, prop_name) {
+		ret = fwnode_property_read_u32(fwnode, propname, &rsv);
+		if (ret)
+			return ret;
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261228-rb5gen2-no-l1-4773fc660b12
+		ch->calibration = VADC_CALIB_RATIOMETRIC;
+		if (rsv > XOADC_RSV_MAX) {
+			dev_err(dev, "%s too large RSV value %d\n", name, rsv);
+			return -EINVAL;
+		}
+		if (rsv == AMUX_RSV3) {
+			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+			return -EINVAL;
+		}
 
-Best regards,
---  
-With best wishes
-Dmitry
+		ch->amux_ip_rsv = rsv;
+	} else {
+		ch->amux_ip_rsv = hwchan->amux_ip_rsv;
+	}
+
+As it both handles corrupted DT entries by error return rather than hiding them
+and makes it obvious we are falling back to a default.
+
+	
+> ---
+> Base: linux-next (next-20261221)
+> 
+> Tool disclosure: an AI coding assistant assisted with investigating the
+> PM8921 XOADC miscalibration and drafting this patch; the fix was verified
+> on real PM8921 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
+> rebased onto linux-next (next-20261221).
+> ---
+>  drivers/iio/adc/qcom-pm8xxx-xoadc.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+> index bb86b2f3a..464f84367 100644
+> --- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+> +++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+> @@ -776,6 +776,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+>  	ch->label = hwchan->datasheet_name;
+>  	fwnode_property_read_string(fwnode, "label", &ch->label);
+>  	ch->hwchan = hwchan;
+> +	ch->amux_ip_rsv = hwchan->amux_ip_rsv;
+>  	/* Everyone seems to use absolute calibration except in special cases */
+>  	ch->calibration = VADC_CALIB_ABSOLUTE;
+>  	/* Everyone seems to use default ("type 2") decimation */
+> @@ -791,6 +792,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+>  			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+>  			return -EINVAL;
+>  		}
+> +		ch->amux_ip_rsv = rsv;
+>  	}
+>  
+>  	/* Optional decimation, if omitted we use the default */
+> 
+> ---
+> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+> change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
+> 
+> Best regards,
+> --  
+> Bin Kong <0x200kb@gmail.com>
+> 
+> 
 
