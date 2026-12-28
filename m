@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437164;
-	b=O+1Brvuw1MvebkeaArDTBhO2IOveANo3vQA+QcGljxhggFNikPy8EdTgTtkHO814cSDF
-	 yRAWK53pBqeT6V5KwyER1OOXC6LnFKOpC+EanskjsBW3yKbj9GOZo+tNY/eHeIKB2k3wU
-	 QvuTTO9EFbkkB3cIHwJVGZtBpLqJqTaAJ0k5D699WqmsrAFSgGMICVc+hYNrj11lBmue2
-	 6OjhkFPlawJrOFeQYrnP/hB3jrR3pYgYhCJs0W4QwKNdu60tA9D44G4awIH4tURJYYYLi
-	 tleh2NJ6tyMBW86Ylk/S0d9LBml4qT/VPI4OquO/slJnWsX8u2qlMlrjKOhICGr7cMg==
+	t=1798437190;
+	b=T/nZE6uZsWeq6iYd0ycsPw/a+nh7N3yzTNi2Ldt61+wWUYxP7jxgsg3c589RoSwnZxI4
+	 y+IOv2PKR9ah7L9KqSbhb12scV6PiCqXNZ4HFgrYony+Tv6EHw1XXNgUtDunwnXXY5nmo
+	 uiHvh+78oi+oEDaXoaL0UdXlBkxKCnzbPE7S94B/5qlmUoQhk3sE4/HwHrpXUrt5pfgXj
+	 1fKjvHjf23fFVIAC7vpWe8SBfZZ3+Qo1wxEwuqVcq0aslBOa3kG3A90Ol5KBXPoOB9bwA
+	 au5vBqV1TDuJ2AhcYd/iAAa2Y/mprzQb9RgUuGiKJodlOr+UJC5i0K2ah0xGKUGnE7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437190;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QzIixcGaolu1CXw3jWhhHUauKyeyj4HxfAAN7qQhEvw=;
-	b=TEE65ihNF0OsrY8eEfI3izSBhpaJbCxyEZQgNbbxSCu8WyvtwsPbEJbCIMMQFuHh9Ebb
-	 hTg4Pw/lalh6cquHh+7w+NQkKGEFAwoxmFvf5FNXypDsGlWw4aSqL6HGfbZjrjEhoKxV1
-	 isfnMLzHaPw4274vc00ek4bCA6mInfQbCK2CZnmolkwapXKkVmoMM8JuV9k0HSb6i0uvK
-	 709+1io5tANJySKuG/ZNSmQ6qZ/9RBCUYGR6pMGSo82FNsGWM1xLLOXlDKMbpNYxZ0RZJ
-	 sVF58w5IBiqUu6VvASLO+M5N99Fyup77hSEiD6Dbq81Aj/u+gchjjNpmxgKvxHZFPBQ==
+	bh=z69pJcvt8bOz3p3AL8/6ww6hPjOvKItDkLM5nflIPog=;
+	b=moE5nVqDQjBgKMa6W+yB53ZTKIv6qyaQ7L30LGGaRk2JVijyHm7+y/yp2EkWpAk5aBpy
+	 EP1id9YHOzXS9ZgPC2YTUuUA6hzCQzEylGKNwtm6iek5WLOky9qs9QOn9/hQRNDrBAmNW
+	 w52S8U2S20ZVoFOut6gL2qtaNjGEpvmFTPoga5G8DseiieOM+fqLz76OBV9v6JeL1GZcL
+	 B2sjCk98K5JiO7AQ49bzJzcfFrXabT0ZYGwaZwFsw+jc/NPE/K+2PPZw9YDqbHJpfNi95
+	 VbGtdPuI7mlaScsAbC8tigFf3GBkF+neCXsz84R1aZDbYg4HTmF5TSnuEqC7XuMiwfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bf/dFTMv";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lje7fX2b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E77606A682
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:52:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95675606A31F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf/dFTMv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37D01F000DA;
-	Mon, 28 Dec 2026 05:52:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lje7fX2b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F30281F000D9;
+	Mon, 28 Dec 2026 05:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798437164;
-	bh=QzIixcGaolu1CXw3jWhhHUauKyeyj4HxfAAN7qQhEvw=;
+	s=k20260515; t=1798437190;
+	bh=z69pJcvt8bOz3p3AL8/6ww6hPjOvKItDkLM5nflIPog=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bf/dFTMv+wtP0yOt/tY3WxzHVnIHSB1jYmyfFF0EV62yhOq5Hkp5JY1af1r9eEDNe
-	 TkxiVUJsn71lz7t2zOrGoby2xUYvpUiLuIzUjIs8p8ycu+HR/SDLHMbLMaNPKOMnNa
-	 fcduAg/0rRTUnmWCQKKsB+8G6qOy2yFWKS3n62aftIze5xnSuHntTV/Km66t8+AvuU
-	 LPPK6trS0vmeKzWdOnZ/QoK243qhuCY9qFXAQE6bh+Zhu4HyIYZ0ggdaqN0MaJWTny
-	 QGI8jCtgFExozrUksCIxRrOWgSJRpNOC/mVuGcuxXRV5iIsaGdpT/QH6PzzSLSFkOD
-	 AjwK3U9mb7nDA==
-Message-ID: <sashiko-outbox-290015@kernel.org>
+	b=lje7fX2blp+OIPjRmlc/B+RaQN7jWcdCcdVcRthLeFYUcw8ZyrRnUsqQISDtIkGqg
+	 RbcOqJGfZ3MuS5+WbO3OzvqQVuDBvucPyPsDnczQhZB0fa3iVA7af26IGiBXOOFuqf
+	 3RzLOMWFJzVr6CG5YukdiDIcKFULZq3ON9Hm7FUY/MQS2Ge3jVZccmkaZtquEwQW8/
+	 7HM9DH/Pe30YupSjoIv47zZTTIofWa+pDWulYLWQBaBLFhrHZX1lXB0yOUijauZgrN
+	 kvWUTfsw1scWlUnekXdF+6CeQ56gQ+NWTenJ6U1XBkKCaC7sP9dOvthyBgz65Vq5bd
+	 fZneHA/4UHaAA==
+Message-ID: <sashiko-outbox-290016@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 01/26] accel/qda: Add QDA driver documentation
+Subject: Re: [PATCH v5 04/26] accel/qda: Assign a context bank to each
+ session
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261228-qda-v2-v5-1-dedb074068b7@oss.qualcomm.com>
+In-Reply-To: <20261228-qda-v2-v5-4-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
- <20261228-qda-v2-v5-1-dedb074068b7@oss.qualcomm.com>
+ <20261228-qda-v2-v5-4-dedb074068b7@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -60,134 +61,173 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 05:52:43 +0000
+Date: Mon, 28 Dec 2026 05:53:09 +0000
 
 Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Low] accel/qda: document nonexistent ioctl and wrong query field in
-  qda.rst
-- [Low] accel/qda: Lifetime and Teardown contradicts memory manager
-  lifetime
-- [Low] accel/qda: DRM_ACCEL_QDA=3Dn drops fastrpc COMPILE_TEST and doc
-  misstates nodes
+- [High] accel/qda: qda_cb_unpopulate() destroys CB device and SMMU
+  while sessions live
+- [High] accel/qda: qdev->iommu_mgr freed on rpmsg remove while
+  drm_device stays alive
+- [Medium] accel/qda: qda_rpmsg_probe() fails with -EINVAL when DT has
+  zero CB nodes
 --
 
-commit dbfc914711bb809b4e67fdc480df96383b1b4df4
+commit 25cd232ce4ab0dbfdfa13c503f5b37cb9d2fd184
 Author: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 
-accel/qda: Add QDA driver documentation
+accel/qda: Assign a context bank to each session
 
-This commit adds documentation for the Qualcomm DSP Accelerator (QDA)
-driver under Documentation/accel/qda/, links it from
-Documentation/accel/index.rst, and adds a MAINTAINERS entry for it.
+This commit adds a context bank registry (qda_memory_manager) to track
+compute context bank devices and assign one exclusively to each open
+session, wiring it into device probe, remove, and session teardown.
 
-> diff --git a/Documentation/accel/qda/qda.rst b/Documentation/accel/qda/qd=
-a.rst
-> new file mode 100644
-> index 0000000000000..649115442bcd9
-> --- /dev/null
-> +++ b/Documentation/accel/qda/qda.rst
-> @@ -0,0 +1,399 @@
-
-[ ... ]
-
-> +QDA and ``CONFIG_QCOM_FASTRPC`` bind the same devicetree nodes and creat=
-e the
-> +same device nodes, so the two drivers are mutually exclusive: ``QCOM_FAS=
-TRPC``
-> +depends on ``DRM_ACCEL_QDA=3Dn``. This Kconfig dependency is between the=
- two
-> +*drivers*; it does not apply to the shim.
-
-[Severity: Low]
-Should this Kconfig dependency allow COMPILE_TEST, i.e.
-DRM_ACCEL_QDA=3Dn || COMPILE_TEST?
-
-With an unconditional DRM_ACCEL_QDA=3Dn (as implemented in drivers/misc/Kco=
-nfig
-by commit "accel/qda: Add initial QDA DRM accelerator driver"), allmodconfig
-and allyesconfig enable DRM_ACCEL_QDA and force QCOM_FASTRPC=3Dn, silently
-dropping drivers/misc/fastrpc.c from automated compile-test coverage.
-
-Also, QDA itself only creates /dev/accel/accelN nodes; the /dev/fastrpc-*
-device nodes are created only when the optional qda_fastrpc_shim module is
-enabled.
-
-[ ... ]
-
-> +* Everything the driver needs for the lifetime of the accel device, the
-> +  memory manager and its locks included, shares the ``drm_device``
-> +  lifetime rather than the lifetime of the RPMsg binding.
-> +* An ioctl runs inside a ``drm_dev_enter()`` section while it touches de=
-vice
-> +  resources, but not while it waits for the DSP, so an unplug is never
-> +  stalled behind a DSP round trip. A wait that is interrupted by an unpl=
-ug
-> +  fails with ``-EPIPE``.
-> +* On RPMsg removal the driver unplugs the accel device first, so no new
-> +  ioctl can start, then fails the invocations that are still outstanding,
-> +  then flushes the work that completes them, then releases the context b=
-anks
-> +  and finally the memory manager. Nothing is freed while an ioctl can st=
-ill
-> +  reach it.
-
-[Severity: Low]
-Do these two bullets contradict each other on the lifetime of the memory
-manager?
-
-The first states that the memory manager and its locks share the drm_device
-lifetime rather than the RPMsg binding lifetime, while the last states that
-RPMsg removal releases the context banks and the memory manager (considering
-only active ioctls and not post-unplug file close or GEM release paths).
-
-In the implementation, qda_init_device() allocates qdev->iommu_mgr on the
-RPMsg device with devm_kzalloc(), and qda_rpmsg_remove() tears down context
-banks, qdev->iommu_mgr, and qdev's locks via qda_deinit_device().  The text
-should reflect the actual lifetime split.
-
-[ ... ]
-
-> +1.  **Pick the node.** Open each ``/dev/accel/accel*`` in turn and issue
-> +    ``DRM_IOCTL_QDA_QUERY`` with ``QDA_QUERY_DSP_NAME``; keep the one wh=
-ose
-> +    name is the wanted domain, for example ``cdsp``::
+> diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
+> index 892d63676c982..ec1e891cbda82 100644
+> --- a/drivers/accel/qda/qda_cb.c
+> +++ b/drivers/accel/qda/qda_cb.c
+> @@ -8,8 +8,44 @@
+>  #include <drm/drm_print.h>
+>  #include "qda_cb.h"
+>  #include "qda_drv.h"
+> +#include "qda_memory_manager.h"
+>  #include "qda_soc.h"
+> =20
+> +static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_d=
+ev)
+> +{
+> +	struct qda_iommu_device *iommu_dev;
+> +	int ret;
 > +
-> +        fd =3D open("/dev/accel/accel0", O_RDWR);
-> +        q =3D { .query_type =3D QDA_QUERY_DSP_NAME };
-> +        ioctl(fd, DRM_IOCTL_QDA_QUERY, &q);     /* q.dsp_name =3D=3D "cd=
-sp" */
+> +	iommu_dev =3D kzalloc_obj(*iommu_dev);
+> +	if (!iommu_dev)
+> +		return -ENOMEM;
+> +
+> +	iommu_dev->dev =3D cb_dev;
+> +	iommu_dev->qdev =3D qdev;
 
 [ ... ]
 
-> +7.  **Clean up.** Closing ``fd`` releases the DSP process, which makes t=
-he DSP
-> +    drop any mapping still present, and frees the session's buffers and =
-its
-> +    context bank. ``DRM_IOCTL_QDA_REMOTE_SESSION_RELEASE`` does the proc=
-ess
-> +    part on its own.
+> @@ -105,6 +147,7 @@ void qda_cb_unpopulate(struct qda_dev *qdev)
+> =20
+>  	list_for_each_entry_safe(entry, tmp, &qdev->cb_devs, node) {
+>  		list_del(&entry->node);
+> +		qda_cb_teardown_device(&entry->pdev->dev);
+>  		of_platform_device_destroy(&entry->pdev->dev, NULL);
+>  		kfree(entry);
+>  	}
 
-[Severity: Low]
-As reported by Dmitry Baryshkov on v1 [1], does this Usage Example still
-omit concrete build and execution instructions using the open-source
-toolchain (LLVM, QAIC, and FastRPC) as expected by
-Documentation/gpu/drm-uapi.rst?
+[Severity: High]
+Does qda_cb_unpopulate() tear down the context bank platform device and its
+SMMU state while open sessions still reference it?
 
-The example assumes pre-compiled libexample_skel.so and elf_image artifacts,
-and the Testing section only points to fastrpc_test.
+In this commit, qda_cb_setup_device() stores cb_dev without get_device(), so
+of_platform_device_destroy() during qda_rpmsg_remove() frees the
+platform_device and leaves session->assigned_iommu_dev->dev dangling.
 
-There are also two UAPI mismatches in the example.  Step 7 references
-DRM_IOCTL_QDA_REMOTE_SESSION_RELEASE, which does not exist in
-include/uapi/drm/qda_accel.h or qda_ioctls in drivers/accel/qda/qda_drv.c;
-DSP process release only happens on file close in qda_postclose().
+Commit "accel/qda: Add buffer allocation for the DSP" later adds
+get_device()/put_device(), but of_platform_device_destroy() still runs
+device_del() -> iommu_release_device() -> iommu_deinit_device(), clearing
+dev->dma_iommu and freeing the SMMU domain synchronously.
 
-In step 1, q.dsp_name should be q.payload.dsp_name to match the payload
-union in struct drm_qda_query.
+When a buffer allocated from that bank is later freed via
+dma_free_coherent() on session close or DMA-BUF release, dma_free_attrs()
+falls back to dma_direct_free() and interprets the SMMU IOVA as a physical
+address, leaking pages and corrupting page-allocator memory.
 
-[1] https://lore.kernel.org/r/paiohsil5pmvm7cf6jxrhaj2225bgvlt3scrag4x6gbky=
-osow5@l4tbakbnxcvo
+Deferring context bank platform-device destruction until all sessions and
+buffers referencing the bank are released would keep the IOMMU domain intact
+for DMA teardown.
+
+> diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
+> index 6ecb6a966f686..a99e23933f6ba 100644
+> --- a/drivers/accel/qda/qda_drv.c
+> +++ b/drivers/accel/qda/qda_drv.c
+
+[ ... ]
+
+> @@ -70,6 +76,26 @@ struct qda_dev *qda_alloc_device(struct device *dev)
+>  	return qdev;
+>  }
+> =20
+> +int qda_init_device(struct qda_dev *qdev, int num_cbs)
+> +{
+> +	int ret;
+> +
+> +	qdev->iommu_mgr =3D devm_kzalloc(qdev->dev, sizeof(*qdev->iommu_mgr), G=
+FP_KERNEL);
+> +	if (!qdev->iommu_mgr)
+> +		return -ENOMEM;
+> +
+> +	ret =3D qda_memory_manager_init(qdev->iommu_mgr, num_cbs);
+> +	if (ret)
+> +		drm_err(&qdev->drm_dev, "Failed to initialize memory manager: %d\n", r=
+et);
+> +
+> +	return ret;
+> +}
+> +
+> +void qda_deinit_device(struct qda_dev *qdev)
+> +{
+> +	qda_memory_manager_exit(qdev->iommu_mgr);
+> +}
+
+[Severity: High]
+Can qdev->iommu_mgr be freed on rpmsg unbind while open DRM files still keep
+qdev alive?
+
+qda_alloc_device() allocates qdev with devm_drm_dev_alloc(), so qdev outliv=
+es
+rpmsg removal until the final drm_dev_put().  Here qdev->iommu_mgr is
+allocated with devm_kzalloc(qdev->dev, ...), and qda_rpmsg_remove() calls
+qda_deinit_device() -> qda_memory_manager_exit() before devres frees it.
+
+When an open session closes after rpmsg unbind, later paths such as
+qda_postclose() -> qda_release_dsp_process() ->
+qda_memory_manager_assign_device() acquire assignment_lock inside the freed
+qdev->iommu_mgr, causing a use-after-free.
+
+Allocating iommu_mgr with drmm_kzalloc() (or embedding it in qda_dev) and
+running qda_memory_manager_exit() from drmm_add_action_or_reset() would ali=
+gn
+its lifetime with qdev.
+
+[ ... ]
+
+> diff --git a/drivers/accel/qda/qda_memory_manager.c b/drivers/accel/qda/q=
+da_memory_manager.c
+> new file mode 100644
+> index 0000000000000..87e8d3485e811
+> --- /dev/null
+> +++ b/drivers/accel/qda/qda_memory_manager.c
+
+[ ... ]
+
+> +int qda_memory_manager_init(struct qda_memory_manager *mem_mgr, int max_=
+devices)
+> +{
+> +	if (max_devices <=3D 0)
+> +		return -EINVAL;
+> +
+> +	mem_mgr->devices =3D kcalloc(max_devices, sizeof(*mem_mgr->devices), GF=
+P_KERNEL);
+
+[Severity: Medium]
+Should qda_memory_manager_init() allow max_devices =3D=3D 0 instead of fail=
+ing
+with -EINVAL?
+
+Compute context bank child nodes are optional in the qcom,fastrpc devicetree
+binding, and nodes can also be disabled.  When qda_count_cb_nodes() returns=
+ 0
+during qda_rpmsg_probe(), rejecting max_devices =3D=3D 0 aborts the RPMsg p=
+robe,
+which causes the DSP to repeatedly reopen the channel in a loop.
+
+Allowing max_devices =3D=3D 0 with a NULL devices array would let the probe
+succeed and match qda_cb_populate(), which already tolerates zero active
+context banks.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qda-v2-v5-=
-0-dedb074068b7@oss.qualcomm.com?part=3D1
+0-dedb074068b7@oss.qualcomm.com?part=3D4
