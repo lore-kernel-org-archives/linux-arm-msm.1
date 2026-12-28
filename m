@@ -1,60 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435530;
-	b=5HjTr5/+z2XsG34KIJk7c/MfcD9Hbw5DEGatBnjmNqaQcYY2z/BjNdUmJgDHczlWHrWm
-	 PMplzM52iUoOHSnd1YzIjfBRFWqqBHhm/DF+J+u0skz7+Bfr3/uEYiAJ+3UAkJeMFYYTd
-	 GgAp2yJsCxSFPbJ3KCuEvs8CsUqqizVrfU8SKhcNOdyJfsO/NWGaiPikv6VePd5kYLuep
-	 FLCGBjnv/9HbEA5sO2FuWes9BOQPIUGiLb0dSGciQ27fKipB0ge9vBpP/P6bPBcB6oaUJ
-	 o9thwQsbp9+JRFuKMtacQ2p3DjlIehdw4UssL+pAkZQHKWRg1CdVhseXEc8i4Kkgy6Q==
+	t=1798436127;
+	b=u8Z8xhJQKvMDvRga/N1GgEqAT+neOPcIuutgUs5eTuovp42yFAIgamr6Q8Aqm6xWgfMa
+	 j0TShriDbrVhNoE+7VZoUO7tmUK6fyUU4c6ZEoapli7Y3htvLsYs3QE/zhVhzHd/fX3XU
+	 UFEpBXrNbFX+aXWvHpaYcZj1FHEI5I9lwEl1Qw3uIlg8Uw+LJlP7SHxXZxnCNqwlzqhjY
+	 ceJZil5OnRmHPj4TtFgi3uc4eE7xOltJqqJ+8ZmHjVExCr/CF7KAymuhnJEsbXsad1SkK
+	 OA0b7qTVCmJrouQUJWDGj06GPv43C543ZX8It1drCL64rBOfKuee7FzGzZ53J0yx87w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435530;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=UoMvZ7RcxYlzoh8U8UAmw2VU9PKMCm2fvEcoH3RUOOE=;
-	b=ZATUDAQYvIatv7vkaiI2upRUWmLzfV85LDbzOF89p72c3RqoCabwI98hD5rlFzP0hBCr
-	 AfO60yt5EyFFA6RqdeerWBJybVliepMZgBEGiUPe8RBpnGmxgXnY6VBKpy9L3mEj0NcDZ
-	 JLfhJFmV0zysuhGEcslhVTfe7wjdhpD6v/zBxQxaQTnnTqpih9zlcbTdiWYa7HGIoY9Z8
-	 ajFGqezwobX/Vx9y8ToqGVlY6r04wSu4nO6ddMjzKVKpH3IKVj101BLHC8A8mwZjv1hIx
-	 pUJLBgFwE2t46HAFClmBsUhn6agVy64Rw4KoOKpjBbIrQH+n7dw5y9eKKeK82OOdRLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436127;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=C4opZyDgwTuhicSzWS/ctGdkDJBV0RQR3wlmFnyJu7g=;
+	b=HP1jMmdED0mnFSf6x/jsqDxA4zT2+bSu6rNrNUF86LMvaxW1GSFZHPL0ZqFZdX88wJ4J
+	 vB6iMDc+Uo1xghfn5M/sr8ZDScKXJHRmgNR/PfGoZhPOGDMRbrPDHzlwzOJOj5JzTpBbn
+	 5NVnkkCQ9Xq2RHNRXX55c8HI7t8R7Wkizl5M2A/DO4IPe+Lga3IbvprD+duCQK97aCgIg
+	 6ObgxM38PaC7T0Ym8noP7L19b2rckhbdg08y8qeu4IQfwD8WUIJT+ffVpUcKdaQxydljN
+	 3tmPfiC5MjZYeSYUd1pw7xbRcTP5L+VddO/ckYTGoURUFqGbnFYGOIZ4zg9V+mIw5Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvyjIFmG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T8cXnwEd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YUceuuHQ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A96606A31F;
-	Mon, 28 Dec 2026 05:25:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD2B606A682
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:35:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD2B606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvyjIFmG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2956C1F000DA;
-	Mon, 28 Dec 2026 05:25:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798435529;
-	bh=UoMvZ7RcxYlzoh8U8UAmw2VU9PKMCm2fvEcoH3RUOOE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=CvyjIFmG0rgA1xmbzFXUjWeujHBYKttdT3x9AaqQFpWoHndSZef6fkmtt+H0KsD5U
-	 mjjHfoijOAnaXHfCU4qBuCxGTT9M8NdkSaK3zI/1kY+WME3xY2MqcdB0X0O7gJjq04
-	 AzUKt5y5sQpbzpecvn/QRlBWhPgwzP0ILawaepFEdoVZ7NRyA9K5dv8nJ0Je2A7wE3
-	 U3lDvfYQdFYofts5JNKrL9zgnJKNGAXQDD5lFcbFnZ8SWj6kNhaEFjUOgTckATMaQw
-	 187P+JOypD02AVlqlpUovtagK1kQAuljPH7IjeRnobuck7cMW0NRzmtzRkJqtPMz9S
-	 1UzbkZJdah50w==
-Subject:
- Re: [PATCH net] net: phy: aquantia: read AQR113C abilities from the PMA
-From: netdev-bot+sashiko@kernel.org
-To: shengchao.guo@oss.qualcomm.com
-Cc: kuba@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, hongmei.xu@oss.qualcomm.com, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 28 Dec 2026 05:25:28 +0000
-Message-ID: <179843552871.179043.2552975627739680788@kernel.org>
-In-Reply-To: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
-References: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T8cXnwEd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YUceuuHQ
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3p8Ww4046527
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:35:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=C4opZyDgwTuhicSzWS/ctG
+	dkDJBV0RQR3wlmFnyJu7g=; b=T8cXnwEdS2LADolSaQYmAD0OrT7vQdJKq5UAOe
+	cumWjRMWf3i9+GL0sAfUT+jt4HbZmHOFXUTuJrMT/qLHgBdllcdioqm+9dFDdKBG
+	oqA/5nZ5D4pj0ex3knUZlHntr2qSVARIMrDRxsIEE9HXnUY4oP3B5t3VM/JDVw8/
+	eRo4jJNvBBMtLdveJxDKqs3Xv+wkyWlGEcHXyyiwhtXcEuNJWbnC+tZlde2l/gRL
+	fYIelMZinK8zMZJkRNHPrIlvS81doVn3wsqBV/GR75DLxRX6KHhlbNKxZW8HGG5g
+	z/zMZ+spK2/43zPHa2OFjTpCKVXLoanjr2y0PU6lZw32VKSg==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns40jb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:35:25 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f75b246980so40221275ad.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 21:35:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798436125; x=1799040925; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=C4opZyDgwTuhicSzWS/ctGdkDJBV0RQR3wlmFnyJu7g=;
+        b=YUceuuHQVbmZl6CpcHk2Dx42S95LQBi6YXu8D4z8NvmXtAbS7DM1qy2nRPTYnM1vJb
+         QIsbhrbKsmyJ+dP+dic0KU6+BcOjzwp/JsftLAluysAd+UwHseRqAfKiIO7NlP+7F8FO
+         KI8HLvw+mbgdtkLSspwKDXGsZ17J7DuMOzVvosI/IQ0Z3Fi/OESBWrOeEpK7kQ/Ad2/K
+         PGCJeWR4PT/aXmimalWYIUB/kQ85HJJKXwfp4zZ9OVQk3W5PejIX0mfq0ax8KF/axXta
+         1RB9pb7iysRsKaWNePGOkC+ABFnNinq2PnzZhGS7KLOCieKpIMyx5LjVloOsWO4S6NIB
+         LQAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798436125; x=1799040925;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C4opZyDgwTuhicSzWS/ctGdkDJBV0RQR3wlmFnyJu7g=;
+        b=1+l8Ukfj1zvx6fBYG8DM5osNVtzIBeiXj526BYef4GPAIiC6//FQaZWJ6GgMEwi6+V
+         GDjmqrwzDJ7HdVouUKyVWIVbA7QIrCf5+CyYDWQedZXTp1mXvQZDQDfnNgNDSt8K4jQz
+         H00K9dtyQ6pEDOzQUeZ22qJT8cbqYcORyVa1t8Jt8xq+nP55cHQ1DvJXb5UPqTbz7UmS
+         xDzuUisl835joGs39anggI2+S15lXRwkydMH075QfAc5TcVeVv9jKqhSAEcERhRE/hMA
+         0CSORg0LSliuQPT4jdc3tob5c5NbHlmBuaCqAoNKOzxJ+sL92LCjT3ZB/2iY/0cDyLll
+         jqOQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwSXJIElMC2tS7R5RGGzjJlj5ihDy5xdwurMauaF6/BSP0a7zA/BcWMqDURBPBWKhXTU3nFb2b6pOVzJQR@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjbAJRG1IN0qja1UkGp0Ex4+SOw3nyluJGOcZVjjO9TUuHrZDD
+	oCOPLsUvioiMzXtWdPVOUG0YQd/qLEnXVX2//w6X2u9FhwQiyrfZb6su1APcio9kHKn1Qc2jsZJ
+	D35C6XCJHsWin4YCjWaZauR4ZzGQFHWJ1Eg6GWD2xQnIet0fsIDMjaA3rbmLob/FVs2pR
+X-Gm-Gg: AZFdTZfZi1lnD+yi8PeXfmQ0cK/4ZtPq0OMSHKP25Pgqq45AqUc/L0v6+lZ9eVBxWrj
+	moMEozBriZUICF8sVYoDI0kA+iMw+XHMGROEtHSM3+Y2BMcMPwCX0uarWIkbeLExI+zwTxISoV4
+	Rd7aq+/KjevW6urr8PsxLdDS+YzOs+/qh2v4vvpMiRTk5g1IHuENgl82llgmxbsifON0DkRD7bZ
+	HQQHz9roPBWs5trOTQwhRmrB4RpFIODQ1FsoDq1bOHssL3AhxHcaDUT5jjY8dNBOIeRMDtYGKAe
+	QG/bVsBDLOuCkJUbe0oyoC2zjCTscZA0QTJn2GQykCHSQ+k97yLl8BFX5jWWBLlTtWMweFCPBjx
+	zaEo+I8mj1YyAR50Kfo9XES2tKaJmQuKHjW494r0z2mlO2lT/C2VIT9Uuek1CfpVn1M+ylU14Zz
+	kzgKfZwXQG/0mhzYs=
+X-Received: by 2002:a17:90a:d888:b0:3bc:a2c:c84b with SMTP id 98e67ed59e1d1-3bc0a2cc9ecmr5871445a91.33.1798436124041;
+        Sun, 27 Dec 2026 21:35:24 -0800 (PST)
+X-Received: by 2002:a17:90a:d888:b0:3bc:a2c:c84b with SMTP id 98e67ed59e1d1-3bc0a2cc9ecmr5871425a91.33.1798436123423;
+        Sun, 27 Dec 2026 21:35:23 -0800 (PST)
+Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.35.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 21:35:22 -0800 (PST)
+From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Subject: [PATCH v5 00/26] accel/qda: Qualcomm DSP Accelerator driver
+Date: Mon, 28 Dec 2026 11:04:31 +0530
+Message-Id: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,142 +115,416 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOf0MWsC/2WNywqDMBBFf0WybmQyxFdX/kfpIuqkptSmJiot4
+ r83sdBFC5eBC+fcWZknZ8izY7IyR4vxxt5DyQ4Ja3t1vxA3XegMAXMoRcHHTvEFeVESdkILyLB
+ iAX440ua5D53On+7n5krtFO1I9MZP1r32TwtG7m80BHheKUCqoIJO1tb7dJzVrbXDkIbD4vYiv
+ 7YQEDQZA7wsNWqUKtPQ1ONkfsxt2966T/P47wAAAA==
+X-Change-ID: 20260817-qda-v2-78e2d1f10529
+To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Sumit Semwal <sumits@kernel.org>,
+        =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>
+Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
+        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
+        dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+        krzk@kernel.org, dmitry.baryshkov@oss.qualcomm.com,
+        andersson@kernel.org, rob.clark@oss.qualcomm.com,
+        lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com,
+        sandheep@qti.qualcomm.com,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Daniel Pereira <danielmaraboo@gmail.com>,
+        Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        Bharath Kumar <quic_bkumar@quicinc.com>,
+        Chenna Kesava Raju <quic_chennak@quicinc.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=16643;
+ i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
+ bh=MDK5nOH87b5GRRPjiCAaEArKGNacLH6fBqx4zRCoimo=;
+ b=BezjC7XXkyTIga4icaEJC1GC/2zYCC6SjvbmXbo/5sF6CLfgVm+9BBp9wWKH5Glt5wWfjy8yp
+ 03v+B0JzT93B4HDyxL/SUMRk6IrVQDjYlG6Uxo5OB7Gb0gDFSWf+PFt
+X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
+ pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX8liC+Mnxf7h1
+ AmAWZk0OkMV/LPZsbwQ+67eLdh3c3/CH655hJodAHpE51jBT0lNp4qEYalbNWONPX9ULNpSFsQ+
+ hMR5uAsmb5IqScfyuH0oJD5Sz5MfTdw=
+X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b31f51d cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=o1evDD71sZsmUWqdlQwA:9
+ a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-GUID: ZHmGCBjCLOlg2BGtZLftVTEyrcYtqdCK
+X-Proofpoint-ORIG-GUID: ZHmGCBjCLOlg2BGtZLftVTEyrcYtqdCK
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX1YMuBr4VTCUo
+ Q2dNSoe33DhfstElStM+vtCaY1r4gytNHFm72sdM45R/anTVAovYLIEEw8DrRJXwie4Nhlw8H+t
+ JmoIyRZ+ZKKBnrTUsSbSnv1ALglbE50lAhTbQHbNkt6SsJa1SqBpbC5moc57xsHQ+6zt09HrDdK
+ FuBlyLJy7PMne5vfVf4cBbdfxOa+MiTI6UvNZuNUM6MA1A3SpsocMpT2IzEJaLRsGfRoqDsxsc9
+ kYHKYxilJt8S4eaKYWJlxnaguD7wQanuRRR2tn3cBZK0AlzzFIjC/lD2oFRQcPBZRi163oG7PjD
+ bkilrJpK/AuPiV5odcrervnrjngFsjnQx4lbIYfCoAURKg/uULXyoDba3uPxjuT4OTox4Ugw874
+ CwE+mCHUErC1sHg10SaBAqSEcVh+kHl8VVIJqY2hY2HMQjKVhN0Jz6NYgSiYMw9k9jNPDZZL3FD
+ RYEuj+Gf1WnmbP838ng==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
+ suspectscore=0 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280020
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+This series adds QDA, a DRM accel driver for the Hexagon DSPs on
+Qualcomm SoCs. It is meant to replace drivers/misc/fastrpc.c. It speaks
+the same FastRPC protocol to the same DSP firmware over the same RPMsg
+channel, and it binds the same devicetree nodes. It adds no new DT
+binding or compatible.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Existing user space keeps working. The series also adds a separate
+module, qda_fastrpc_shim, which serves the /dev/fastrpc-* ioctl
+interface on top of QDA. A distribution can therefore switch from
+CONFIG_QCOM_FASTRPC to CONFIG_DRM_ACCEL_QDA without breaking FastRPC
+users.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Why a new driver
+================
 
-- [Medium] aqr113c_get_features()
-  (drivers/net/phy/aquantia/aquantia_main.c:1137) returns the unfiltered…
-- [Medium] aqr113c_get_features() now builds the speed and Autoneg
-  capabilities entirely from live PMA/AN registers, but nothing…
+drivers/misc/fastrpc.c predates the accel subsystem. As a miscdevice it
+implements its own buffer tracking, buffer sharing and per-process
+state, all of which DRM already provides as common, well-reviewed code.
+It keeps buffers in driver-private per-file lists, accepts raw DMA-BUF
+fds, user pointers and inline data as invocation arguments, and keys
+state on the calling process. Each of these has needed driver-specific
+fixes over time, and none of that code is shared with any other driver.
 
---
+Converting fastrpc.c in place was discussed on v3. The conclusion was
+to build the core cleanly on accel, and to keep the historical
+interface in a separate shim module that can later be deprecated and
+dropped.
 
-net: phy: aquantia: read AQR113C abilities from the PMA
+What moving to accel gives us
+-----------------------------
 
-This commit replaces the fixed AQR113C link mode list with the abilities
-reported by genphy_c45_pma_read_abilities(). It also sets the PMA/PMD and AN
-bits in mmds_present so the read works when the PHY was found via Clause 22,
-and keeps the TP link mode set explicitly.
+- GEM provides buffer lifetime, reference counting and per-file handle
+  tables; DMA-BUF import goes through PRIME; device registration, file
+  handling and unplug follow the accel/DRM model.
+- Every buffer argument is a (GEM handle, offset, length) triplet,
+  checked against the buffer size. The accel UAPI accepts no user
+  pointers, raw fds or inline payloads.
+- Each session gets an IOMMU context bank of its own. A buffer that
+  belongs to another session's context bank is rejected. The one
+  exception is the ADSP, which has too few banks (see patch 26).
+- No state is keyed on PID or TGID; isolation follows the open file.
+- Context IDs carry a sequence number, waits are interruptible, and a
+  DSP crash fails pending invocations with -EPIPE and later ioctls with
+  -ENODEV instead of hanging or touching freed state.
+- Both interfaces share one implementation of the protocol, buffer and
+  session logic, so a fix lands once and applies to both.
 
-> diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/aquantia/aquantia_main.c
-> index 312bae4927a8f..a3c57350d0d7f 100644
-> --- a/drivers/net/phy/aquantia/aquantia_main.c
-> +++ b/drivers/net/phy/aquantia/aquantia_main.c
-> @@ -1136,20 +1136,14 @@ static int aqr111_get_features(struct phy_device *phydev)
->  
->  static int aqr113c_get_features(struct phy_device *phydev)
->  {
+Backwards compatibility and the path to removing fastrpc.c
+==========================================================
 
-[ ... ]
+qda_fastrpc_shim (CONFIG_DRM_ACCEL_QDA_FASTRPC_SHIM) binds to an
+auxiliary device the core creates for each DSP domain, registers the
+same /dev/fastrpc-<dsp> and /dev/fastrpc-<dsp>-secure nodes as
+fastrpc.c, with the same secure/non-secure rules, and translates the
+legacy ioctls onto QDA sessions. The core is keyed on struct
+qda_session rather than struct drm_file, so a session can exist with no
+DRM file behind it.
 
-> +	phydev->c45_ids.mmds_present |= MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
->  
-> -	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
-> -			 phydev->supported);
-> +	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
->  
-> -	genphy_c45_read_eee_abilities(phydev);
-> -	return 0;
-> +	return genphy_c45_pma_read_abilities(phydev);
+QDA and fastrpc bind the same compatibles and create the same device
+nodes, so they are mutually exclusive: QCOM_FASTRPC now depends on
+DRM_ACCEL_QDA=n (rather than !DRM_ACCEL_QDA, which would still allow
+both as modules).
 
-[Severity: Medium]
-Does aqr113c_get_features() now also report backplane modes in
-phydev->supported?
+Shim coverage, against include/uapi/misc/fastrpc.h:
 
-The commit message says:
+  FASTRPC_IOCTL_ALLOC_DMA_BUFF       supported
+  FASTRPC_IOCTL_FREE_DMA_BUFF        -ENOTTY, as in fastrpc.c
+  FASTRPC_IOCTL_INVOKE               supported
+  FASTRPC_IOCTL_INIT_CREATE          supported
+  FASTRPC_IOCTL_INIT_ATTACH          supported
+  FASTRPC_IOCTL_INIT_ATTACH_SNS      supported
+  FASTRPC_IOCTL_INIT_CREATE_STATIC   supported (Audio PD)
+  FASTRPC_IOCTL_MMAP / MUNMAP        supported
+  FASTRPC_IOCTL_MEM_MAP / MEM_UNMAP  supported
+  FASTRPC_IOCTL_GET_DSP_INFO         supported
+  FASTRPC_IOCTL_SET_OPTION           supported (poll mode)
 
-    1.11 = 0x40fc and 1.21 = 0x0003, i.e. 100M, 1G, 2.5G, 5G and 10G.
+Known behavioural differences from fastrpc.c:
+- INIT_CREATE with the ELF image as a bare user pointer instead of an
+  GEM handle fails with -EOPNOTSUPP.
+- INIT_CREATE_STATIC ignores memlen; the Audio PD remote heap size
+  always comes from the devicetree.
+- Mappings are tracked per open file. MUNMAP with a length other than
+  the mapped one is refused, and so is mapping the same fd twice with
+  MEM_MAP.
+- An invocation on the reserved init handle (1) is refused with -EPERM,
+  as in fastrpc.c.
 
-0x40fc also has the 10GBASE-KX4 (0x0008), 10GBASE-KR (0x0010) and
-1000BASE-KX (0x0040) bits set, and these are mapped into the supported mask:
+Proposed plan: merge QDA together with the shim, then remove
+drivers/misc/fastrpc.c, then deprecate the shim and eventually drop it
+once user space has moved to the accel interface.
 
-drivers/net/phy/phy-c45.c:genphy_c45_pma_read_ext_abilities() {
-    ...
-	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKX4_Full_BIT,
-			 phydev->supported,
-			 val & MDIO_PMA_EXTABLE_10GBKX4);
-	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKR_Full_BIT,
-			 phydev->supported,
-			 val & MDIO_PMA_EXTABLE_10GBKR);
-    ...
-	linkmode_mod_bit(ETHTOOL_LINK_MODE_1000baseKX_Full_BIT,
-			 phydev->supported,
-			 val & MDIO_PMA_EXTABLE_1000BKX);
-    ...
-}
+How a client runs code on the DSP
+=================================
 
-The fixed list being replaced had none of these modes. They would now be
-advertised by default and reported to userspace on a twisted-pair port.
+Tomeu asked on v4 for every ioctl a client issues. The driver never
+takes machine code: a compute kernel is a function in a Hexagon shared
+object that the DSP loads itself. QDA carries the request to load it and
+the calls into it. In the style of the Thames example:
 
-phy_ethtool_ksettings_set() only masks the requested advertisement with
-phydev->supported, so a request for just KR, KX4 or KX would now be accepted
-where it previously returned -EINVAL.
+  /* pick the node */
+  fd = open("/dev/accel/accelN");
+  QUERY(QDA_QUERY_DSP_NAME)                -> "cdsp"
 
-Neither aqr_config_aneg() nor genphy_c45_an_config_aneg() can program those
-modes. Would such a request clear every BASE-T speed advertisement and leave
-the link unable to come up?
+  /* create the DSP process from the DSP's process loader image */
+  elf = GEM_CREATE(size); mmap via GEM_MMAP_OFFSET; write image
+  REMOTE_SESSION_CREATE(elf)               /* DSP checks signature */
 
-Assuming the AQR113C has no usable backplane media side, could the three modes
-be cleared after a successful PMA read? If exposing them is intended, could
-the commit message say why?
+  /* load the shared object: an ordinary invoke on remote handle 0 */
+  name = GEM_CREATE(); h = GEM_CREATE();   /* name in, handle out */
+  REMOTE_INVOKE(handle = 0, sc = OPEN(1 in, 1 out), { name, h })
+  example = *h;                            /* DSP resolved and loaded it */
 
-[Severity: Medium]
-Can these registers be read before host-loaded firmware has finished starting?
+  /* call the function */
+  in = GEM_CREATE(); out = GEM_CREATE();   /* or PRIME_FD_TO_HANDLE */
+  write values -> in
+  REMOTE_INVOKE(handle = example, sc = SUM(1 in, 1 out), { in, out })
+  /* synchronous: returns once the DSP has replied */
+  read results from out
 
-If no firmware is running at probe time, aqr_firmware_load() loads an image
-from nvmem or the filesystem. aqr_fw_boot() then releases the microprocessor
-and returns immediately:
+  close(fd);                               /* releases the DSP process */
 
-drivers/net/phy/aquantia/aquantia_firmware.c:aqr_fw_boot() {
-    ...
-	phy_write_mmd(phydev, MDIO_MMD_VEND1, VEND1_GLOBAL_CONTROL2,
-		      VEND1_GLOBAL_CONTROL2_UP_RUN_STALL_OVD);
+There is no bind step and no job/fence: the invocation carries the SMMU
+address of each buffer it names, and the call is a synchronous remote
+procedure call. REMOTE_MMAP keeps a buffer mapped across calls when the
+DSP needs it longer than one invocation. Documentation/accel/qda/qda.rst
+has the same flow with the full argument structures.
 
-	return 0;
-}
+Changes in v5
+=============
 
-aqr_wait_reset_complete() isn't called again after that, so the sequence is:
+Process
+- Keep the change-id of v3 (20260817-qda-v2-78e2d1f10529) so that b4
+  diff and trailer tracking work from here on. v4 was posted with a new
+  one by mistake (Krzysztof).
+- Add code in its final form in the patch that introduces it, instead
+  of adding it and rewriting it a few patches later. Match data is
+  added together with its users, and comments that refer to later
+  patches are gone (Krzysztof, on 02, 03 and 16).
+- Use for_each_available_child_of_node() where the scoped variant was
+  not needed (Krzysztof).
+- QCOM_FASTRPC depends on DRM_ACCEL_QDA=n so that the two cannot both
+  be built as modules.
 
-phy_probe()
-  aqr107_probe()
-    aqr_firmware_load()
-      aqr_wait_reset_complete()    <- -ETIMEDOUT, no firmware running
-      aqr_firmware_load_nvmem() or aqr_firmware_load_fs()
-        aqr_fw_boot()              <- returns without waiting
-  aqr113c_get_features()
-    genphy_c45_pma_read_abilities()
+UAPI
+- Define struct drm_qda_remote_attach with its final layout in the
+  patch that adds it, instead of growing it mid-series (Arnd).
+- DRM_IOCTL_QDA_QUERY: each query type's payload is a member of a
+  fixed-size union documented in the header, bytes the type does not
+  use must be zero, and a reserved member fixes the struct size. See
+  "Open items" for the single-ioctl question (Arnd).
+- DRM_IOCTL_QDA_REMOTE_MMAP returns a mapping handle and
+  DRM_IOCTL_QDA_REMOTE_MUNMAP takes it, so the driver does not trust
+  user space to describe a mapping it already knows. A mapping holds a
+  reference on the buffer it maps.
+- An invocation on the reserved init handle is rejected with -EPERM, on
+  both the accel UAPI and the shim. Without that, an unprivileged
+  client could send a root PD attach without going through
+  REMOTE_SESSION_ATTACH and its CAP_SYS_ADMIN check.
+- REMOTE_SESSION_CREATE rejects process attributes outside the
+  unprivileged set unless the caller has CAP_SYS_ADMIN, instead of
+  forwarding them to the DSP.
 
-If AN STAT1 and PMA STAT2 still read as zero at that point,
-genphy_c45_pma_read_abilities() skips the extended abilities and returns 0
-with no speed modes and no Autoneg. phy_probe() then does:
+Lifetime and robustness, from an internal security review reported on
+the v4 thread:
+- The DSP-crash flush no longer drops a reference it does not own: it
+  and the response handler each claim the response reference, and only
+  the winner completes the waiter (13).
+- A GEM object holds a reference on its context bank and that bank's
+  device, so freeing a buffer after the channel or the session is gone
+  no longer uses freed memory (04, 06).
+- Context banks get of_dma_configure() so that a missing SMMU defers
+  the probe instead of leaving a bank without its IOMMU domain; a bank
+  that fails otherwise is dropped and the channel comes up with the
+  rest (03).
+- DMA-handle arguments are bounds-checked like buffer arguments, and an
+  argument without a buffer no longer carries an address to the DSP
+  (12).
+- Shim MEM_MAP no longer publishes a mapping before the DSP has made
+  it, which closed a use-after-free against a concurrent MEM_UNMAP (19).
+- Teardown waits for releasing a process and removing a mapping
+  uninterruptibly, bounded by a timeout, since the memory behind them is
+  released as soon as the request returns.
 
-	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
-			       phydev->supported))
-		phydev->autoneg = 0;
+New
+- 26: let the ADSP share its last context bank between up to five
+  sessions. It has too few banks for the FastRPC daemons plus
+  applications; every other domain and bank stays exclusive.
 
-Would that leave the PHY with no usable speeds and autonegotiation disabled
-until it is probed again? The fixed list didn't depend on this timing.
+Documentation
+- "devicetree" spelling and an ambiguous "they" (Daniel).
+- New "Lifetime and Teardown" section stating what a buffer pins, when
+  a context bank is freed, what runs under drm_dev_enter() and the
+  unplug order.
+- The usage example now lists every ioctl a client issues, including
+  how the shared object is loaded (Tomeu).
 
-What these registers return while the firmware boots depends on the hardware
-and couldn't be confirmed from the code. The driver does already poll in
-aqr_wait_reset_complete() and aqr_gen2_fill_interface_modes() for values that
-aren't valid right away.
+Open items
+==========
 
-Could aqr_wait_reset_complete() be called after a host firmware load, or
-before reading the abilities here?
+- "label" (Krzysztof, on v4 21/25). QDA still reads the DSP domain from
+  "label", like fastrpc.c. "label" is a required property of
+  qcom,fastrpc.yaml and is restricted to an enum there (adsp, adsp1,
+  mdsp, sdsp, cdsp, cdsp1, ...), so the values are documented binding
+  ABI rather than free-form names, and they are also what existing user
+  space relies on to find /dev/fastrpc-<label>. The value is
+  interpreted in exactly one place, qda_rpmsg_resolve_domain() in patch
+  02, and per-domain behaviour hangs off the resulting enum. If you
+  would still rather have the domain come from somewhere else (for
+  example the compatible), please say what you would accept there; I
+  did not want to invent a new property without agreement.
 
->  }
->  
->  static int aqr_gen4_config_init(struct phy_device *phydev)
+- One query ioctl vs. one ioctl per property (Arnd, on v4 23/25). I
+  kept a single selector-based DRM_IOCTL_QDA_QUERY and SET_OPTION, as
+  in DRM_IOCTL_AMDGPU_INFO, DRM_IOCTL_AMDXDNA_GET_INFO and
+  DRM_IOCTL_IVPU_GET_PARAM, with the payload of each selector documented
+  and a fixed struct size. Happy to split them if you still prefer that.
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224051715.1129100-1-shengchao.guo%40oss.qualcomm.com
+- 64-bit offset/length in the MEM_MAP request (Konrad, on v4 17/25).
+  The UAPI offset and size are 64-bit. The wire message to the DSP keeps
+  32-bit offset and data_len because that layout is defined by the DSP
+  firmware and shared with fastrpc.c; an offset above S32_MAX is
+  rejected before the message is built, and data_len is set by the
+  driver, not by user space.
+
+Testing
+=======
+
+Tested on platforms with fastrpc_test from the open-source FastRPC
+user-space library, built with the open-source QAIC IDL compiler, both
+through the accel UAPI and, unmodified, through qda_fastrpc_shim:
+
+  fastrpc_test -d 3 -U 1 -t linux -a v68
+
+User space
+==========
+
+- FastRPC library: https://github.com/qualcomm/fastrpc
+  (accel support: https://github.com/qualcomm/fastrpc/tree/accel/staging)
+- QAIC compiler:   https://github.com/qualcomm/QAIC
+
+Patch organisation
+==================
+
+01      Documentation and MAINTAINERS
+02      Driver skeleton and RPMsg binding; QCOM_FASTRPC depends on QDA=n
+03-04   Context-bank devices and per-session assignment
+05      UAPI header and DSP name query
+06-07   GEM buffer allocation and DMA-BUF import
+08-09   Legacy ops table, auxiliary device and shim skeleton
+10-14   Invocation: contexts, RPMsg send and receive, argument packing,
+        invoke ioctl, invoke through the shim
+15-16   DSP process creation and release, and through the shim
+17-19   Remote mmap and munmap, and map/unmap through the shim
+20-22   Root/Sensors PD attach, Audio PD attach with remote heap, and
+        attach through the shim
+23-24   DSP capability query, and through the shim
+25      Poll mode for invocation completion (accel UAPI and shim)
+26      ADSP context-bank sharing
+
+Previous versions
+=================
+
+v4: https://lore.kernel.org/all/20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com/
+v3 (posted as "v2"): https://lore.kernel.org/all/20260817-qda-v2-v2-0-69a02e9090d4@oss.qualcomm.com/
+v2 (posted as "v1"): https://lore.kernel.org/all/20260519-qda-series-v1-0-b2d984c297f8@oss.qualcomm.com/
+v1 (RFC):            https://lore.kernel.org/dri-devel/20260224-qda-firstpost-v1-0-fe46a9c1a046@oss.qualcomm.com/
+
+v4 used a different change-id, so b4 diff against v4 needs the v4
+message-id given explicitly; from v5 on the change-id is stable.
+
+Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+---
+Ekansh Gupta (26):
+      accel/qda: Add QDA driver documentation
+      accel/qda: Add initial QDA DRM accelerator driver
+      accel/qda: Add compute context bank devices
+      accel/qda: Assign a context bank to each session
+      accel/qda: Add UAPI header and DSP query ioctl
+      accel/qda: Add buffer allocation for the DSP
+      accel/qda: Add DMA-BUF import
+      accel/qda: Add legacy ops base and auxiliary device
+      accel/qda: Add legacy FastRPC shim skeleton
+      accel/qda: Add FastRPC invocation contexts
+      accel/qda: Add RPMsg send and response dispatch
+      accel/qda: Add invocation argument validation and packing
+      accel/qda: Add the invocation ioctl and teardown on unplug
+      accel/qda: Add invocation through the legacy FastRPC shim
+      accel/qda: Add DSP process creation and release
+      accel/qda: Add DSP process creation and release to the legacy shim
+      accel/qda: Add remote memory mapping to the DSP address space
+      accel/qda: Add remote memory unmapping from the DSP address space
+      accel/qda: Add remote memory map and unmap to the legacy shim
+      accel/qda: Add remote attach to root and sensors protection domains
+      accel/qda: Add Audio protection domain attach and its remote heap
+      accel/qda: Add remote session attach to the legacy shim
+      accel/qda: Add DSP capability query
+      accel/qda: Add legacy shim support for DSP capability query
+      accel/qda: Add poll mode for invocation completion
+      accel/qda: Let the ADSP share a context bank between sessions
+
+ Documentation/accel/index.rst          |    1 +
+ Documentation/accel/qda/index.rst      |   13 +
+ Documentation/accel/qda/qda.rst        |  399 ++++++++
+ MAINTAINERS                            |   11 +
+ drivers/accel/Kconfig                  |    1 +
+ drivers/accel/Makefile                 |    3 +-
+ drivers/accel/qda/Kconfig              |   45 +
+ drivers/accel/qda/Makefile             |   21 +
+ drivers/accel/qda/qda_cb.c             |  206 ++++
+ drivers/accel/qda/qda_cb.h             |   29 +
+ drivers/accel/qda/qda_drv.c            |  345 +++++++
+ drivers/accel/qda/qda_drv.h            |  261 +++++
+ drivers/accel/qda/qda_fastrpc.c        | 1646 ++++++++++++++++++++++++++++++++
+ drivers/accel/qda/qda_fastrpc.h        |  487 ++++++++++
+ drivers/accel/qda/qda_fastrpc_shim.c   |  804 ++++++++++++++++
+ drivers/accel/qda/qda_gem.c            |  173 ++++
+ drivers/accel/qda/qda_gem.h            |   61 ++
+ drivers/accel/qda/qda_ioctl.c          |  664 +++++++++++++
+ drivers/accel/qda/qda_ioctl.h          |   33 +
+ drivers/accel/qda/qda_legacy_ops.c     |  216 +++++
+ drivers/accel/qda/qda_legacy_ops.h     |   84 ++
+ drivers/accel/qda/qda_memory_dma.c     |  109 +++
+ drivers/accel/qda/qda_memory_dma.h     |   24 +
+ drivers/accel/qda/qda_memory_manager.c |  309 ++++++
+ drivers/accel/qda/qda_memory_manager.h |  107 +++
+ drivers/accel/qda/qda_prime.c          |  222 +++++
+ drivers/accel/qda/qda_prime.h          |   29 +
+ drivers/accel/qda/qda_rpmsg.c          |  374 ++++++++
+ drivers/accel/qda/qda_rpmsg.h          |   26 +
+ drivers/accel/qda/qda_soc.c            |   63 ++
+ drivers/accel/qda/qda_soc.h            |   49 +
+ drivers/misc/Kconfig                   |    1 +
+ include/uapi/drm/qda_accel.h           |  343 +++++++
+ 33 files changed, 7158 insertions(+), 1 deletion(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20260817-qda-v2-78e2d1f10529
+
+Best regards,
+--  
+Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+
