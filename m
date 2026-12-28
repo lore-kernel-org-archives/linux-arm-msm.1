@@ -1,61 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443242;
-	b=WpOcOyBmKtArLC48lDoV/MtSU0D1sWx7IDopQqCAJLOoVM6kwbhO+mZGrlW9AM8j3+V7
-	 uwJTGo8OZYZym+pSMYO99UZyM1sUNTHUg5fA3s77G2DoFQ4B2hAXh7aQr13oROUC6yFu8
-	 5DUws8NsyoSVmi2tcNIKc/2yXGUazsNguIUVWMQYa6Oe1gjJJWh8dI5K3TESjmzjmqQmW
-	 YDsYqLAZ5hCZzB3t3DltgUq7wYn/MJwAB5HIU6BOox8Up5w+xs1oDqMHISV4G4BHJ1kWZ
-	 TEgplXWSfwqwFTxZSL4NiIg710rTkuIZwqlazZgxDBUlbRO6MLldGgp9Npup8iSR8VQ==
+	t=1798444099;
+	b=HvA09q6vvzFki+n/lMqZ1Vm799vk5johJ18V5BlAOUVNKHVnKs+0ucDLmZg/d0xYJvHI
+	 mxfI3KKy4w0m4hwZc/BopW9a8A5zMXLbc2P0SBsiOjsCDdsOgPIcjeyG9j/79bhXF2NN0
+	 z/bJc43htno8AW/T974tx8NNbMH+ZaIwwCMMSszjNi6h4TlDcZ7Ekmy8G1sCKYQnT4efc
+	 +B2hDWUjdzLmtnYST0jqLmC4teR2SCoJynqS1oi3J+VS/fQTWECl7cf/s7kAX7WSRA5+P
+	 eD8OBEMG17a6h5/8VGxm+MF5B3Ba6eIjaxf3S2sCTgy7HYfqG5F2hrzscpKth6H3TKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443242;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N6BFm0ru2Fe3OhCWZfKMvF4e+rMb0PhcCwp9k1y2cZ8=;
-	b=pYic9CY5S3o4/HNsZ6eGAOF1tLip3I62f9UJMWdVMlUD3IWgqxyh2c58St8/CziqrJ2u
-	 Lv1WHDw8/VPZLkvgrDMcLBLlfTbMPunUDn7+/Hp2wCFYL1nN4sS7tgu8SbqqwepL9TUcn
-	 a8W14tMNZA7iWH//eMN97ke8/Cs4MkPzljghDC2uYJoDZgJzeIzbwrqLNxRDOHDUhFPwq
-	 czWgJxPA1WvqxASnT1HZz4bQgRFqaeHPlwgwIwr9cpxjGRZgm1L5qQlmlqxpkzKLTKCbg
-	 vW+s1fBv/vUUwbjXQ1Gyvwr9mNtMydwyW9PSIKypxNiGsYXJa6ZTnpnCXHoAOR7kv6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798444099;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=ZvA3TVY7gYS3m0/0MuX2Ky0rdJVuEb5W5trqz3f5q1Y=;
+	b=1AZJLm5NRfQQJEJNBuHoSQJ8AkVKqZT88bHj+TJDudg00+elE5A6Rj1kaFmzolw5Pl5T
+	 zt43JBEk+98+EeKoxhMyvFUYoHRCLrh7woRVRe9ZDrE0DqiTyq10wJ27ruHi3HI62Qrw2
+	 139ygvw7uL+YUxGsgUwnjh4GkvI3kzJ7YuiPPGhlE3pO6/ZarFGbhmuiyrMpUlf99KU9W
+	 wGTcsRkvmDvrMr5DKFwmm02RncSr4/MVQyPCNrfE9z/lpFQHVOWXeNizLb64r1IlKfxWM
+	 8c3Uc9vuv9QmQTUEW2xzrB1/8odFSQNIcBQ847PlNxSxpD10eNLc7VdWhkQfivo8gMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNdRNlO+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfY4TVBZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC601606A31F;
-	Mon, 28 Dec 2026 07:34:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAE3606A31F;
+	Mon, 28 Dec 2026 07:48:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNdRNlO+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E36B1F000D9;
-	Mon, 28 Dec 2026 07:34:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfY4TVBZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338601F000D9;
+	Mon, 28 Dec 2026 07:48:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798443242;
-	bh=N6BFm0ru2Fe3OhCWZfKMvF4e+rMb0PhcCwp9k1y2cZ8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LNdRNlO+TCx8UuWpbOu2pQ0aIG+PqJovUes2K8RqqEtRb0Vlj3io5hESqWPkDH7ir
-	 R2KcUZt6r0hZkacpm3beJ4gBosjv2UACWHIaH42GCBq6hoT4ssdJS7vWBAgpm90tU4
-	 jJB18Xlc6hrsxCj7O+9gFYPxU1KlWzxtwsy+StP14Qs97qq0RwOwRpo0pqd5cR/YYm
-	 o+M18KxMRWcsPO4gEMCBtvoSly+CL4C2gD1W0X9ePRZ/2sienhMefwXmqF4wcovLqf
-	 aext1bYOCqIDYzj2fmIHoV+JXM5j8IbH7x/1z6NO8Uk078Cr6mVeP4d6ib/VetUJMi
-	 mgp0xbdJI9LdA==
-Date: Mon, 28 Dec 2026 08:33:57 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Imran Shaik <imran.shaik@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-clk@vger.kernel.org, Maulik Shah <maulik.shah@oss.qualcomm.com>, 
-	Taniya Das <taniya.das@oss.qualcomm.com>
-Subject: Re: [PATCH v2 00/11] Add support for CESTA Resource Manager & clock
- control using it
-Message-ID: <20261228-magnetic-tactful-wren-4f0d1d@quoll>
-References: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
+	s=k20260515; t=1798444099;
+	bh=ZvA3TVY7gYS3m0/0MuX2Ky0rdJVuEb5W5trqz3f5q1Y=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=bfY4TVBZG1U2hMqGsVrwsuenHGQzVAO+j1PC9ivFsPikAJdlRXHrTHHpPcm5SjaWz
+	 q3NYL+1YncQfKJ1iFs2qv9V+y29u92yZKYjxiBJyFd1X2KQ3g0+t4yoNB+imTzLffC
+	 uGrfJjawhbMwV1FV1QlB3Fi+WkrxyshUB2KlIfyQil4iq5KV30duRJXFt+pnOQJFSJ
+	 EtFWMdqiKy/GtlR1gKePksbTeiDgLlPaDOgtH9R/jPy73fuNC/8B0M1ntmYzuaGYmO
+	 4qIh30rHYhagnKv5PjQNeq5ZV+tOrlnTFnEzk12wdq3KVjBY8KGjWa5ezdQWvlzIJK
+	 0XoT1uWNMjdUA==
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,20 +49,43 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/4] dt-bindings: arm: qcom: Add HP OmniBook 5 16
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Rahul Pon <theflyingrahul@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Douglas Anderson <dianders@chromium.org>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261227125433.396-2-theflyingrahul@gmail.com>
+References: <20261227125433.396-1-theflyingrahul@gmail.com>
+ <20261227125433.396-2-theflyingrahul@gmail.com>
+Date: Mon, 28 Dec 2026 08:48:14 +0100
+Message-Id: <179844409440.57310.959652345955903905.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Fri, Dec 25, 2026 at 09:57:36PM +0530, Jagadeesh Kona wrote:
-> The CESTA (Client State Aggregation) Resource Manager (CRM) accepts
-> clock performance-level and interconnect bandwidth requests from
-> clients. CESTA aggregates these requests and adjusts the clocks,
-> interconnect bandwidth and associated voltage requirements.
+On 2026-12-27 18:24 +0530, Rahul Pon wrote:
+> Document the HP OmniBook 5 Laptop 16-bf1xxx, a laptop with the
+> Snapdragon X2 Elite X2E84100 (Mahua) SoC.
+> 
+> Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 
-I do not see how you responded to my comments:
-https://lore.kernel.org/all/5337c2c4-8f04-4185-9d09-130d9e99d147@kernel.org/
-nor how you implemented them.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
 
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
