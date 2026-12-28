@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442646;
-	b=wsUWXbYNazeknnphbbqtCZ89S0KRayqXr4n2/3YU9YeF6TUN5Yy1jF8LZMQtF4Kxl2nv
-	 WdxuEdBAM7vIgzlkS7VLKQaGaKqvnSDtUbwmlLBDjh0wrdSICeb3oIFHKD+x66g+g042r
-	 E4wysKTlGvWGapyGQWqs+wBdpVfVNgkZ08CAclgmOgdrSq+rmIsllbRrKDUmKSi6B2NoU
-	 0VMvm0r84S0hCErD0YBAyhvBNFDfl0T7bnLFKUqaWbCYjD4Og5BKUgMHHRFPcYMiawFT0
-	 qbJlIUafzByifMvyYD87P/tvubjdjN+DVCbmQfPLL7N72xS0MahcvfIJMKaVTMLrOZg==
+	t=1798442664;
+	b=Qpyl7mgJ3uskk1gjY0uCFkUVPAx/xdZ9e1R9lW0QjxPd/zTwMTSF5eZpnH+GhRED5/uF
+	 3H/LghuH5aLq/FevGZQy+V34JkYU1SFQQYujdq2aiPDjZo6cOdkSD2zMDGHRcjycFhsAB
+	 AU+G3bSLwKdx1bpgyf6YRvhM+HyB1e5WgKtRMnQzzbpNsOwLXtsrOVmzb3oui2EAuh/7k
+	 Y2MDO5ZFhA1m1D2sE/RMMCY1VVafjC4AzFiyc1L+GKB1iOxCquUtIFg4QLg6f+aSqe7g7
+	 ycA73JQJvA5LhzplFiaHbca5652DW9UqyAJZiGvFZM+6uuVv47bas0R0dTnwvgVqgvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442664;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hurywepDfeAt+Tp1jdzkdAhJVwTSxSvfswpRBByJnJc=;
-	b=wnbcz5w0foC/gF+O60Wx7w+Umy9OGn66NZmYXhJ3YfclO3Tw4awS7Z5Kqq/ahL/6TnIQ
-	 Bda4j/ACd5uGA+yVLY5OleK3nmX7BVOMsVmz3DtWcrHXGPf/cnnVSRfni14U97b8wpnI9
-	 /oHALUS1E3usyE55jt4Thh3GgmXmStix9D2+GTfS2+4dTb0rtTVuLFFyySFPjYmqL/HgS
-	 kr0eoEx5sWmPHGSFHnFBk7rR847tiMM5OL6ifYfkjmYb1wR3nsO41YVto0JNank/newIx
-	 f7JmbVTiSx0ExRi2Woi7/ulcuPa5N+nKN86VuFpRe1Y3qhggdYySeHj0s5fgyp9SA9A==
+	bh=I6b430D8sY4rj2EFGstWYpSeXygwvqL2+Gxh4CnJc88=;
+	b=5EquQ2VHjCyifftKJoBCqWzFr9xd8wELpW9aRwTUq8rIFtPPLtlIFDQOP4D1AeyFx3Zv
+	 zpmZNOrwlVZKqE0/8vPDcPNxSEkVKvl5DE+OB31v5qpbhboZTyZuMbdy82XEiz+y32//t
+	 cBIubE8KFgD8dUZY+TUKibu2evhkEDUZdBlweyDSFaH1IK4ttptkYXOSdxpNvvZd0yHUM
+	 5vXJatLtGR0PMoQt/ZxbZ20ULCWKZKxoIxb5U8tST0EK6FBbKFTv+EUfTIYDqeNg5+Kkf
+	 LNt4v+Q6WOX3IMmVs471Bia+KdGaLI6aki11K9aflotxenXjs+SHWf8xNotwhKqNnaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1oKLtDu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEgPpn36;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442E7606A31F;
-	Mon, 28 Dec 2026 07:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDFB3606A31F;
+	Mon, 28 Dec 2026 07:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1oKLtDu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B0A1F000D9;
-	Mon, 28 Dec 2026 07:24:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FEgPpn36
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6230C1F000DA;
+	Mon, 28 Dec 2026 07:24:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798442645;
-	bh=hurywepDfeAt+Tp1jdzkdAhJVwTSxSvfswpRBByJnJc=;
+	s=k20260515; t=1798442664;
+	bh=I6b430D8sY4rj2EFGstWYpSeXygwvqL2+Gxh4CnJc88=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m1oKLtDujourZzbfjyBo1In7I4wGT1DNUajXTTsVsXBGqkouMrZy9XcejunxqsKyX
-	 r/KqgDnumZAAostXeb7Wvxgm5MiVVfqC8MZn/FiEJOXCvic5VVHWRaAO/5O8WXVJE3
-	 m0O8xX4jHmihBmsj/Rh4FnU3EemnGhN4t9NweRq+f6Hntgeb5Xeow69L3QpYNUPvuD
-	 2nQaW/rxZ4EnJ0crtlEXKTCbC86vtqqRnbdF39a5tP0YLUKOHp00VA0h3UvV0Bu2F3
-	 RQGLxy+RoRwmDIXbdNZR1xD5P/VDMX0RkVI514NSmzLAcIoTMfnDYKxCI0spZ1S740
-	 Jz1Sfnr4Jzx5g==
-Date: Mon, 28 Dec 2026 08:24:01 +0100
+	b=FEgPpn36BrDXEf28T2ccoM+z8AqY2pvrxx/6dSWwlpjT4YEsldVCZGOuQklxNmYyR
+	 FTtaKKtXL53ZDaWxcNvYnYBpWVdNxxbcULnmcnujIm6vCpLzwCGvQq2Coe2fAsxwN3
+	 1vrNTMp2Ur4O/n67eSGtEq2yxaziGMu4LjjXWiq9Ag3XA6pEpM6tJg4cNWEfa+iwXh
+	 yqW619Dz564F+8m0f64gSBWRDERQs/FsBYGRxaGBLgSNfSKXCC4l+tIKI1x1BjH6za
+	 AmXCLZPQv7PppoP47vnesGxOOo3kbY74IyInvMR+GEQYfteiDOcaDJ6CxYhrt8K/1l
+	 T/A0zMB7PfOUA==
+Date: Mon, 28 Dec 2026 08:24:19 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nizat Mikayilli <nacht@dxdmail.cc>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: display: panel: anapass,ana38407:
- Drop vddio-supply
-Message-ID: <20261228-international-airborne-oarfish-a45e87@quoll>
-References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
- <20261225-gts9wifi-enable-display-v2-1-9753842637b4@dxdmail.cc>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	devicetree@vger.kernel.org, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+	Conor Dooley <conor+dt@kernel.org>, Will Deacon <will@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Srinivas Kandagatla <srini@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Bhupesh Sharma <bhupesh.sharma@linaro.org>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, iommu@lists.linux.dev, 
+	Bjorn Andersson <andersson@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-remoteproc@vger.kernel.org
+Subject: Re: [PATCH v3 3/5] dt-bindings: remoteproc: qcom,sm8150-pas: Add
+ SM8150 fallback for SC8180X SLPI
+Message-ID: <20261228-passionate-grateful-wapiti-e9230f@quoll>
+References: <20261227-sdm845-slpi-v3-0-7c8e1e575302@oss.qualcomm.com>
+ <20261227-sdm845-slpi-v3-3-7c8e1e575302@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,16 +68,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261225-gts9wifi-enable-display-v2-1-9753842637b4@dxdmail.cc>
+In-Reply-To: <20261227-sdm845-slpi-v3-3-7c8e1e575302@oss.qualcomm.com>
 
-On Fri, Dec 25, 2026 at 01:26:42PM +0100, Nizat Mikayilli wrote:
-> The panel node in the vendor device tree of the Galaxy Tab S9 Wi-Fi lists
-> only one supply, which the binding describes as vci. The panel also works
-> with L12B, the vddio-supply in the example, turned off.
 
-Vendor sources are usually incorrect and incomplete. You need to provide
-reasons in terms of hardware.
+On Sun, 27 Dec 2026 10:31:21 +0200, Dmitry Baryshkov wrote:
+> The SC8180X SLPI compatible is documented on its own, but nothing uses
+> it, and the SLPI has the same PAS interface as on SM8150: the same PAS
+> ID, power domains, interrupts and crash reason item. Make
+> qcom,sm8150-slpi-pas its fallback, so that the remoteproc driver doesn't
+> need a separate match entry. With no users of the standalone compatible,
+> this doesn't break the ABI.
+> 
+> The conditional for the LCX and LMX power domains matched the
+> compatible as a whole, so wrap it in contains to keep checking the
+> SC8180X SLPI, and drop the SC8180X SLPI entries the fallback now
+> covers.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/remoteproc/qcom,sm8150-pas.yaml  | 16 +++++++++-------
+>  1 file changed, 9 insertions(+), 7 deletions(-)
+> 
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
