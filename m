@@ -1,57 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798476515;
-	b=yo3tIYZeyRwWvWpEJbgkogk34QydOafcdPaaVX12eJaLjyIAIzRgH26XKupzG6RoHeQn
-	 INQWPvE/lumufRNXvL0xD7kgnqmrV+rbi4swdCyT02sDnQeZzN8s//YUDzYSGUfRl7Yo0
-	 fonA2t0AtX/EfisajzvtzWxTeeoa1KDx5Nqesh5EyVIU7Ox9QWcEtdIMMvm0VSBTVCg42
-	 M08DdtTWPhS+Tx/SJDnPUN4TBNg+L+LSmevCTwtqc2SgGWbLBBzT6n1BwLYT88vvzMpj0
-	 fpuYgpnJSxK9RJ7/XE9JxGVws7ecDa05V0wgTT/Ti1qUms9dy2ol5g5DLCqM7HDxaag==
+	t=1798476787;
+	b=JvQuEBQ8Lkivjl0KRipIt5IgKcdEI7xEP9+fTkPXP2gutl8lg65xqTIODHMLw57cRxs+
+	 4qh6N4J/cAp1LrxHKLRuLDylLvuhMC9tv2XYaSaHPNf9mTID0SKROrMBve9iF2QEq2/PU
+	 e9iMzHqkwA2rnX0mhD9nkoz/IRLc++65pzAZ+UMTFjip5aZBQyD/NEOGZypCFak4gyV9n
+	 XEeuyFuFAvwcwUv5ZQmYkWhfyUMjsTS610Zoxs4trW7rCrjMPteKC9y4hvfzMbG7TCeWO
+	 S/EBE2kBscSi5ytulUZFWK5K7jMe5nB+6F+g42mcoXBFbJEB01m0Gr3vD24YYYruXxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476515;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HicaFzg7awUvcrrmMWni7n4xrvqYSzw0+bi5TKzjso0=;
-	b=B9OBLaFlSb0Z7x7/rZga0+2TRKP+NmW8JcT3gpF4TpeIeRt4xT8+xFc1SSzeOmRWfX2m
-	 RDTzK1zSOs4IJq+7CXzJctK9AUa7ggPKqLA+vQW/M03vZTQdpJl8qjWIqDDC1bGKjXra0
-	 6MDk4mvynAhWFLLt6kv9tedWs0gTGtGZjCD3fLAUwRB06A1qa6LvVIPlPg0F+RMx+u8H6
-	 HpwhgOCofQvpmYxuRZtz1XurKu2XqOSQMiQvIJ6vMFneyhjm8Dacud3fiiQrsHmnNmxSb
-	 9FY+/KDlGi5Qon2Y1Aoiql93Jrk7cKfdP+3vivNCEKeSvmbU1f9Z1L/l7YLxR+klllA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476787;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=iuZZJPKgpDHSCwauF9jAuv2/qqWRAy8y6DcwyDB2YUA=;
+	b=aoUxIk3z1AwNW5e/fhhB49EZM7M/eiR0vcDDRzaY0lfK73Dl28C8O/fBdHYImDND6pIX
+	 EfBeNmYNPe5pREBbNhVHAkAlobME5pn+palWBtICc21NTrXvAeZS3PIpiztWXCl6Ns6yj
+	 6Wcx8wj0QvovkhE1nTTOKl1nDB5MoPbjr5IZmnx/Qp/UxAKB9lbK6c1YtuqEH8fvcK+ef
+	 lqZH+ryyRNWAN35wgx0tufqUEKYnO018kb2msqWFYHNDh4M2btILHdpRoxf3L3BX5Mxw6
+	 439iTWnVLdzJYM2yi4blCZjeqsBK/aSv40L/GV8S69thRY7bxJKXe8ABQ7uz7a3D7ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEJpLWH4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ez4ffxwr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PSyW3dkY;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAB4A606A68F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 16:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F04606A31F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 16:53:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58F04606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEJpLWH4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1102A1F000DB;
-	Mon, 28 Dec 2026 16:48:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476515;
-	bh=HicaFzg7awUvcrrmMWni7n4xrvqYSzw0+bi5TKzjso0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OEJpLWH4QTyMrwsVmFiA6W+TexlDmod5CM1Czj5uM/kaY1EgZiIiCuv7p08rbROPe
-	 lZnnTYsWt/DKMIPlRic4otntHeqfUM+Bfb+E7CnvZ2zgqddvuapTzSK5OCJrFpyVJO
-	 ucNT+xlc1Q/kCqGGIJghEgxae+jxb9A4rDfVYKQb3CdB/EJyVSkO4+sQm0uv9Z3C+v
-	 OxscFEBYDlstq1rwcJ4uVMtHPZJu6TcrwgVEGMhsa+JCMg/40gHvqTIwdRaydsBzV7
-	 rI0j9Mihq4GqopMeKD0rDE9KtarKtMg4kePNmFvXsAQQwC4RF4R+B5J7VkhZ+FFNpx
-	 PSt2+Q53Mhvtg==
-Message-ID: <sashiko-outbox-290630@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/3] Bluetooth: hci_qca: apply two pending upstream
- candidates
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "River Zhou" <riverzhou2000@163.com>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261228162759.6710-1-riverzhou2000@163.com>
-References: <river-v2-10-wireless-cover-20261228@163.com>
- <20261228162759.6710-1-riverzhou2000@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ez4ffxwr;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PSyW3dkY
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSFkaU63664707
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 16:53:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	iuZZJPKgpDHSCwauF9jAuv2/qqWRAy8y6DcwyDB2YUA=; b=Ez4ffxwr/mGoi7bV
+	Da8BtotFZtPinqRXuBhB2q/j7wma137ZNJ75Asw93QcVm2Rj829mZgEvWHI3pHUz
+	XuHBYQfrYr2X+1Ji4m+pVr6Lo7h6kw2ti2GumVTOr5VFYTJiiri6bBVNTTowA+a/
+	FvpYz1kKpdyF6wDCPEiN/eMOzN6v9xI0DZ2OoGlzJID/zW6dc3cdc4mcIDZfR4Pd
+	0L68yCLFqHTxvUKs6mnSdGiJW6YYrfhriFatyXvjX0lZcEYcJZaNiSyiQHl9aPTe
+	/ByWPDzp1Omsoe5x9N8tpHmOrnHRbuLpJhtgoyoV9r4yZQ2I9i4gkUnrnWjZ0RTP
+	rv8H3g==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5t0wvd9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 16:53:06 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93cb7f9bb86so1115628785a.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 08:53:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798476785; x=1799081585; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iuZZJPKgpDHSCwauF9jAuv2/qqWRAy8y6DcwyDB2YUA=;
+        b=PSyW3dkYVqjdmzgpWDsHxMD6fQi+75FAz7s+WDDgFpofuM4DVHf5lBTNcaPIK+/qDW
+         Y4QI8XVwMFWRtb0UhC6tRW1mm0uOFAiKayb2kw0ryYZBAeS4q0WP5eLctNFn8Dnao9iy
+         /SQBdc/qhk/s9l809aLoGRzOnvjI3cfDqtiHPFohdBFwel3IfeOS1ix72MtHtSv39JTv
+         /2FDiRMv4y/7w2xYtZS0PRr/mq5T5NEwylfAHPkYqbZmUPVl0d6VxmM7v5InEom54Nwk
+         grA3ltUKT+qnuJC6RlHDQRLa0IfeoSuohAaae+dPYEMdp5MSXtHOdTIAJkOklGcRNUxr
+         dxSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798476785; x=1799081585;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=iuZZJPKgpDHSCwauF9jAuv2/qqWRAy8y6DcwyDB2YUA=;
+        b=i9rSkTOsvksqwOlysMFN0ZUbja6hygce9TsG74WcvPl2X5QTQnxdM2lW8McLepRZFX
+         ZAOLD8MS67iMoABqNTBNwpVifLtWyjZxndhImhgEc39vzlJt1VhfgfZYgAiQB3K4JuAI
+         gS8ETy9qlOk9cqg7fJegtKzJCb8fjjmzeP1Pv+CHS8UMD+og3KDnSuWPjamSQ3/7G20o
+         9BB9i60d/M/DNALkXjnWDHjpCdTpvMYH0UdTaXAHAEnhavcxn6kQ+M1vNufSbF5z9Sgt
+         T+KVBbf+Ue2Mad0w0lXkBOAGxXVyAXVi4avhFzhBcmZ/7AzWcOF9rQoiAbVYugqukTCO
+         4KJg==
+X-Forwarded-Encrypted: i=1; AL+hErG/b+1EYbggEU8n2uRj3+Fd0lhjASjo8chQHQGqcta0u0ZB653uGRlj2NCo5LJnNJ4jMRLS1Gs+DmtFwHeG@vger.kernel.org
+X-Gm-Message-State: AB4q+uGr8DaurhO0ROrlXrN2tZ8mb90bZpCdHvWy22WK0YAOsqpjjbuz
+	Phc3yMnEWVMjnyssV8RFtZ7BscXLCtgA0987XjdEGOi7yYODGfHSAtkMuzEMGoUwo6eU0EG2Ybv
+	NTDxvGWQea3grmA+hOMlPFgzGyUg550jZOAQkQIKH3mGb4g6rceII5BQ6wIZzijG9TxUt
+X-Gm-Gg: AZFdTZc88veHABvwdEc3hclgPXdWiQpLsD4qsK5NfW34cQGlnMc7czdPJ/GfNcyRzYg
+	b4pUrPhmgqhbXdGRihkQlFlCsDLBavk/2C4lGdx8C+ua3ctdqdrFwbS66HJyjvx24Jp5WgwXcYC
+	jiIanxAelxNIAvEVG5u9hreBXXRNa+8VWWpEyD3HP5AzUsb+WbRQGZOmwfNW7thE56mhER/oJXs
+	1g21Wgas9UyCn1IJYImEbNshRtv2dQXiJq3h3kH6ZYm/vSrk+47J/WJKQ1G8UQeRcaQAGKawJSk
+	M2QOAWSlaGqURQcP0YBm6fOX3AmnnSzltMeEDYS6oE2Jqn18F0ibtd0EmMYQNUNUT4852ty6iko
+	12OhWPKwbdfZiQ6p19rso4tbtlYmM3XWJbW1e6bEcDGKMQQnn8AbM3qUbr1Gk+H6bgrqJj4mIw7
+	9FprMhe8kh5hgl2Xg/JuIf7m1mLpobKNskfbzcYXnlPey/edH813GGnKNANPhxXRedCaKTf0PTM
+	OzhDQU=
+X-Received: by 2002:a05:620a:a705:b0:949:73f3:843 with SMTP id af79cd13be357-9562c4db86cmr2770765885a.74.1798476785416;
+        Mon, 28 Dec 2026 08:53:05 -0800 (PST)
+X-Received: by 2002:a05:620a:a705:b0:949:73f3:843 with SMTP id af79cd13be357-9562c4db86cmr2770762685a.74.1798476784927;
+        Mon, 28 Dec 2026 08:53:04 -0800 (PST)
+Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm35413626f8f.11.2026.12.28.08.53.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 08:53:04 -0800 (PST)
+Date: Mon, 28 Dec 2026 17:53:02 +0100
+From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
+To: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        Jianping Li <jianping.li@oss.qualcomm.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Bharath Kumar <bkumar@qti.qualcomm.com>,
+        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/4] misc: fastrpc: add UAPI flags for extended IOVA
+ mapping
+Message-ID: <azKT7rGR28l-BUPo@tern>
+References: <20261007-extended-mapping-v2-0-5dca3aa2c2d3@oss.qualcomm.com>
+ <20261007-extended-mapping-v2-4-5dca3aa2c2d3@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,224 +133,67 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 16:48:34 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261007-extended-mapping-v2-4-5dca3aa2c2d3@oss.qualcomm.com>
+X-Authority-Analysis: v=2.4 cv=T/8Z3PKQ c=1 sm=1 tr=0 ts=6b3293f2 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=G1Z-9kc-5AjfLdkYsBkA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA2NiBTYWx0ZWRfX8J7bX4rUX+Vb
+ Jy8p3qhBFaeMBBBQNKUC03FOdxo2Wf3yRosxY/PHIe55tUMyGy3yAwC1nuFeEnAvmq7Ka9GUiyL
+ cNnAFof9W77Eukn9BoiqgUo+jE8YYsx3orzhxFN5Xmlw+tlQw14q9/aWQ280xLIndgFyb0jRF0m
+ uFCPwMOR0iP8cF/QCeehFHyGEqfETD+WBRnmJrOoFCGi9ZMk2bhvWFpZ7n2VpepQJCF4FscRDAs
+ m3aLZZkk1gxmKk8tl8tMvfNYLi+xtJ3RJxHnSRpNFWQGThF7mGmDcI41p9MMn4l/ijr9omoNMxi
+ E++Z+YwDZP7XqvANwKr7F84Tv0Upev9MRQg1JMfR44hXlW+GLsD3HsHUsj34rpE+pX0rR6GBTfz
+ P9Beqc5Aax0S+LqRuuWCWE561IcFpDygGcOZQc/Ztuc7qOmGnotDRK06wBew6tf3/lPiorqt1TD
+ g01qAOF5p9MsCeTIFVw==
+X-Proofpoint-GUID: TAnF8jq0ywe3piLicyASSUEm9EQiaNCj
+X-Proofpoint-ORIG-GUID: TAnF8jq0ywe3piLicyASSUEm9EQiaNCj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA2NiBTYWx0ZWRfX9VP7IC86dNV2
+ sN+3gFqg8gwVlYRt01bIPQY+4w0+U2WqeHWcOhGr/5+cNBHO3NE/uM0F7ocFrufFZwidW4vxUE3
+ xMKJkvMVXVZl2vV58geptceZgP6dIzc=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_05,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 adultscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 malwarescore=0 phishscore=0 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280066
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] Bluetooth: hci_qca: serport tty UAF via hdev->flush() before
-  qca_port_close()
-- [Medium] Bluetooth: hci_qca: incomplete error_reset cancellation in
-  qca_setup()
-- [Medium] Bluetooth: hci_qca: uncancelled vote-off works and stuck
-  votes in power off
-- [Medium] Bluetooth: hci_qca: IBS RX handlers ignore QCA_IBS_DISABLED
-  in qca_power_off()
-- [Medium] Bluetooth: hci_qca: racy cancel_work() and late rx_work flush
-  in qca_setup()
-- [Low] Bluetooth: hci_qca: missing Fixes trailers for bundled bug fixes
---
+Hi Vinayak,
 
-commit 71d2b55074d20da1d83f18dd7e453e15d4276cfa
-Author: River Zhou <riverzhou2000@163.com>
+On Wed, Oct 07, 2026 at 05:07:51PM +0530, Vinayak Katoch wrote:
+[...]
+> --- a/drivers/misc/fastrpc.c
+> +++ b/drivers/misc/fastrpc.c
+[...]
+> @@ -252,6 +257,7 @@ struct fastrpc_map {
+>  	u64 len;
+>  	u64 raddr;
+>  	u32 attr;
+> +	u32 flags;
+[...]
 
-> Bluetooth: hci_qca: apply two pending upstream candidates
->
-> - Reset the in-band sleep state on power off: stop IBS work/timers and put
->   tx/rx IBS state back to asleep when the controller loses power.
-> - Break endless crash and recovery loop: flush hci tx, rx_work and cancel
->   error_reset before retrying BT power on.
-> Signed-off-by: River Zhou <riverzhou2000@163.com>
+While rebasing this series on v7.4, I hit a conflict between this patch
+and f116b7202308 ("misc: fastrpc: avoid duplicate DMA mappings in
+fastrpc_create_maps()"), which was merged after you posted v2.
 
-[Severity: Low]
-This bundles two independent bug fixes without Fixes: trailers.  Should the=
-se
-be split into separate patches with their corresponding tags?
+Both add a "flags" field to struct fastrpc_map, but with different
+meanings: v7.4 uses it for the internal FASTRPC_MAP_DMA_HANDLE flag,
+while this patch stores the flags from userspace in it and compares
+them when looking up an existing map. The two uses need to be kept
+apart, otherwise the comparison defeats the fix in f116b7202308, and
+userspace could set the internal flag.
 
-  Fixes: 035a960e7a27 ("Bluetooth: hci_qca: Disable IBS state machine and f=
-lush Tx buffer")
-  Fixes: bb2500ab0270 ("Bluetooth: hci_qca: Retry btsoc initialize when it =
-fails")
+For my rebase, I made the lookup only compare whether the maps are
+regular or extended, and only stored the two new extended flags from
+userspace. This is only build-tested, but I can share the patch if it
+helps for v3.
 
-> diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-> index d693e28427251..769170ffa422c 100644
-> --- a/drivers/bluetooth/hci_qca.c
-> +++ b/drivers/bluetooth/hci_qca.c
-> @@ -2094,12 +2094,18 @@ static int qca_setup(struct hci_uart *hu)
->  		if (retries < MAX_INIT_RETRIES) {
->  			bt_dev_warn(hdev, "Retry BT power ON:%d", retries);
->  			if (hu->serdev) {
-> +				if (hdev->flush)
-> +					hdev->flush(hdev);
->  				qca_port_close(hu);
-
-[Severity: High]
-Can calling hdev->flush() right before qca_port_close() cause a use-after-f=
-ree
-on serport->tty?
-
-For serdev devices, hdev->flush is hci_uart_flush(), which calls
-__hci_uart_flush(hdev, true).  That re-enables hu->write_work and replays a=
-ny
-pending HCI_UART_TX_WAKEUP via hci_uart_tx_wakeup().  Immediately afterward,
-qca_port_close() closes the serdev port without holding hu->proto_lock or
-keeping hu->write_work disabled:
-
-CPU0                                  CPU1
-qca_setup()
-  hdev->flush(hdev)
-    __hci_uart_flush(hdev, true)
-      enable_work(&hu->write_work)
-      hci_uart_tx_wakeup(hu)
-                                      hci_uart_write_work()
-                                        ttyport_write_buf()
-                                          tty =3D serport->tty
-                                          test_bit(SERPORT_ACTIVE, ...)
-  qca_port_close(hu)
-    serdev_device_close(hu->serdev)
-      ttyport_close()
-        tty_release_struct(tty, ...)
-        serport->tty =3D NULL
-                                          set_bit(..., &tty->flags)
-                                            <-- use-after-free
-
-This reproduces the same flush-before-close race that commit 62fd917f6d2d
-("Bluetooth: hci_serdev: stop write_work before closing the port") fixed in
-hci_uart_close().
-
->  				ret =3D qca_port_open(hu);
->  				if (ret) {
->  					bt_dev_err(hdev, "failed to open port");
->  					return ret;
->  				}
-> +				flush_work(&hdev->rx_work);
-> +				if (cancel_work(&hdev->error_reset))
-> +					bt_dev_warn(hdev, "Cancel hardware error 0x%2.2x recovery on retry",
-> +						    hdev->hw_error_code);
->  			}
->  			retries++;
->  			goto retry;
-
-[Severity: Medium]
-Can cancel_work(&hdev->error_reset) miss an hci_error_reset() that is alrea=
-dy
-running?
-
-When qca_setup() runs in process context (such as hci_dev_open() via
-HCIDEVUP), hdev->req_workqueue is idle while qca_setup() holds hdev->req_lo=
-ck.
-An incoming HCI_EV_HARDWARE_ERROR starts hci_error_reset() immediately:
-
-CPU0 (hci_dev_open)                   CPU1 (req_workqueue)
-hci_dev_do_open()
-  hci_req_sync_lock(hdev)
-  qca_setup()
-    /* HCI_EV_HARDWARE_ERROR arrives */
-                                      hci_error_reset()
-                                        hci_dev_do_close(hdev)
-                                          hci_req_sync_lock(hdev)
-                                            <-- blocks on req_lock
-    cancel_work(&hdev->error_reset)
-      /* returns false: running */
-  hci_req_sync_unlock(hdev)
-                                          /* tears down & reopens hdev */
-
-Because hdev->error_reset is already executing rather than pending,
-cancel_work() returns false, and hci_error_reset() tears down and reopens t=
-he
-controller right after qca_setup() releases hdev->req_lock.
-
-In addition, flush_work(&hdev->rx_work) runs after qca_port_open() has alre=
-ady
-re-enabled RX, so incoming bytes on the reopened port can queue rx_work and
-error_reset after the flush and race with reading hdev->hw_error_code.  The
-flush should happen while the port is closed.
-
-[Severity: Medium]
-Does skipping this cleanup on retry exhaustion still leave the endless
-recovery loop open?
-
-When qca_setup() returns an error after exhausting MAX_INIT_RETRIES, on a
-failed qca_port_open(), or on a non-serdev retry, hdev->error_reset is not
-cancelled.  hci_dev_open_sync() then flushes hdev->rx_work without cancelli=
-ng
-hdev->error_reset and leaves HCI_UP clear, so hci_error_reset() sees
-hci_dev_do_close() return 0 and calls hci_dev_do_open(), re-entering
-qca_setup() with retries reset to 0.
-
-Also, hci_qca is reaching directly into private HCI core fields
-(hdev->rx_work, hdev->error_reset, hdev->hw_error_code) that no other
-transport driver touches; suppressing or cancelling setup-phase hardware er=
-ror
-recovery belongs in HCI core.
-
-> @@ -2268,7 +2274,22 @@ static void qca_power_off(struct hci_uart *hu)
->  	 */
->  	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
->  	set_bit(QCA_IBS_DISABLED, &qca->flags);
-> +	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
-> +
-> +	/*
-> +	 * The controller loses the IBS state with its power and comes back
-> +	 * with both sides asleep, as qca_open() assumes.  Stop the IBS work
-> +	 * and timers, drop what they queued and start over from there.
-> +	 */
-> +	cancel_work_sync(&qca->ws_awake_device);
-> +	cancel_work_sync(&qca->ws_awake_rx);
-> +	timer_delete_sync(&qca->wake_retrans_timer);
-> +	timer_delete_sync(&qca->tx_idle_timer);
-> +
-> +	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
->  	qca_flush(hu);
-> +	qca->tx_ibs_state =3D HCI_IBS_TX_ASLEEP;
-> +	qca->rx_ibs_state =3D HCI_IBS_RX_ASLEEP;
->  	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
-
-[Severity: Medium]
-Can incoming IBS RX bytes defeat this quiescing while the serial port is st=
-ill
-open?
-
-qca_power_off() runs before power is cut or the port is closed, but
-device_want_to_wakeup() and device_woke_up() only check QCA_SUSPENDING (and
-device_want_to_sleep() checks neither) instead of QCA_IBS_DISABLED:
-
-CPU0 (qca_power_off)                 CPU1 (RX / workqueue)
-set_bit(QCA_IBS_DISABLED, ...)
-cancel_work_sync(&qca->ws_awake_rx)
-...
-qca_flush(hu)
-qca->rx_ibs_state =3D HCI_IBS_RX_ASLEEP
-                                     device_want_to_wakeup()
-                                       queue_work(..., &qca->ws_awake_rx)
-                                     qca_wq_awake_rx()
-                                       qca->rx_ibs_state =3D HCI_IBS_RX_AWA=
-KE
-                                       send_hci_ibs_cmd(HCI_IBS_WAKE_ACK, h=
-u)
-                                       hci_uart_tx_wakeup(hu)
-                                         <-- TX queued after flush
-
-Similarly, an incoming HCI_IBS_WAKE_ACK between
-timer_delete_sync(&qca->tx_idle_timer) and resetting tx_ibs_state runs
-device_woke_up(), which re-arms tx_idle_timer after timer_delete_sync() has
-already returned.
-
-[Severity: Medium]
-Should qca_power_off() also cancel ws_tx_vote_off and ws_rx_vote_off and vo=
-te
-off the serial clocks?
-
-If hci_ibs_tx_idle_timeout() fires just before
-timer_delete_sync(&qca->tx_idle_timer), ws_tx_vote_off stays queued and runs
-qca_wq_serial_tx_clock_vote_off() asynchronously during power-off or port
-close, calling hci_uart_tx_wakeup() and serial_clock_vote().
-
-Conversely, when TX or RX is awake during qca_power_off(), deleting
-tx_idle_timer and forcing both IBS states to asleep skips the normal vote-o=
-ff
-path without voting clocks off (unlike qca_suspend()), leaving qca->tx_vote
-and qca->rx_vote stuck true.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/river-v2-10-wireles=
-s-cover-20261228@163.com?part=3D3
+Best,
+- Loïc
