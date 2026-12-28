@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436367;
-	b=M4yvJ0KfiWyZ/kGrCBZBaVsS5xeFWBkDyY40oZNlk7Q52HWg7M8H3oNJtNn016xkySik
-	 P+ZFqCh4i36Mc/dETUoSJPnur8vODat0VHqNj374AWLf7lbs5kGsmGvOuYchqpLtprj8p
-	 FH/7Yzgw8gu/Ej8lvzKXqqTyQ6TP8rXBQMlp4eI4ZMQRPJN2dItHQ5fi4VdVTllfkxg+Y
-	 WvyjpQ+fOjA28411d9q43e4VOfgUnep9NxjQTv7ROkBqfviE4lG+nty1hORatX0AWP8ZV
-	 eDO0M3ncE2/8Hw3eK8aqwe8g5p8qAIDsMpkOzN6bEYUoJFo9dOXD7E+7iSDMAT96C3A==
+	t=1798436377;
+	b=gMFLsNfbZCWuy0Wppz8dfKk7ksA8X+F50Ym/B78J7tzKW1yuCNS7+JoKjZxFL7etQRAw
+	 qNxjbnaMh+cmvs8IpfQaItm/ZFIkRSU6PSTa95pbin34LcVpzSpEfjig2EdIVSOE9GQ4u
+	 WsMYTHCxgydXlb4TD0V9+/fTJ/faYeVzPLcENe3OpmPjKNBGrk/GQmykLnKMl3kpcowjt
+	 Ib+TXBr/XnJtUxM7tvNX3MwLtziJ2+n4P39AUX4E2lR/9Ea2CDg0dzFv4IJOQ0iJ7IwtK
+	 g6FmNHszHkQc2uqktDkUiCWk1mcxjFY6P2qmBQvWTr9y8E5t/PrpkT6+ZPOWRj4kIkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436377;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=56EMEYlOp6EsLKzIJ/lBS2g+55EfWR3gjI+FKsCytBI=;
-	b=mGLF8Q7Cd2K0mRn4jwtPJgSj7yehfGMeS3+UUaHv9E00wAZhJD7mPzZsCDaYM12cuU4v
-	 HsZuNHcXCtR3fv7llFd+Ft6RadPpCn/STG5m1IeJlxAYutv5LTEImoMO2RnTfXcz4X6rm
-	 oXfozqbmuzlZ4Vx+7Fw6fhuC4dEb0cr2ApxfWj45PBxDA6s5LDT+sZ/Jo49spdTVb47mQ
-	 r02Kyrv0UqgXv3HOuAulqnvX6vIlFljkmUkdFE2PLjUn76pT6CvUmjiZ/4cU37dWeL7G3
-	 2ErjoweONlhfN8KVaYo05uQJHmCCKztZ3enba0qvbCXO0plY+nUaSXqAYPkpigyaKSg==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QBF1rHyVyolN2AmE9oQCR5thDNBm0E80wsCo7pOZzVs=;
+	b=L/5VDMmDeizIrXpigUiMxKp0VVTpWYqNMO7Jza2T027OUucgDEMXHM/mvsB+LylsB5CR
+	 sZYRZYQE3Qb/OxHbSsfUQrW/XvwW+1wsFxavRczwbuCed0jdqHhF+896+qqX3+aCMBvGq
+	 Mb7+oCn4Vn+sUhyqEGRjXbTUTgUxHjp+4dFdeRInnTc7xlcx2mRRiv6SzolX36B6ykDSH
+	 PfmXBTLl6OQ2SmMHO+SMczt5xtVlSwVG2Ux/jSJQmXZMtBSF/s5TV4i8s7OgWQuxfZeoh
+	 iJdYAixBMeUNYSFJd6cj1n0b2wNGd7k/zaBYE8CWltAHwvx5j6oXGHIq6K2bbeWv1dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fYmoXWgi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SK2VE4X+;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YZ29Yl3Q;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bT33FW0z;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E481606A687
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E481606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6486B606A682
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6486B606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fYmoXWgi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SK2VE4X+
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3pKkE1583454
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:26 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YZ29Yl3Q;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bT33FW0z
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3p7wr106412
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:36 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	56EMEYlOp6EsLKzIJ/lBS2g+55EfWR3gjI+FKsCytBI=; b=fYmoXWgi/QsH7TRI
-	WG5wfgdem7RQ3MrepO5poyJ23tx8iK4k+0zZ54uR9DAr05c0sWO8UcdKqTnn4/Vc
-	caulMseaYesaoBcrOgaUt+ulcWUTkowirLhL163N86dHM7EbAtOUXZn8uAXzBATu
-	DOHV6TmQIB268rXTFfNztIcTTxL3L3E5JSjxyctsWm/8QLRhazest1jQkrjGVRgq
-	zujUldhuPebUm5RgSBh474qMZGkqUngNEozi+5y11qVNlLBJL0UpCNEtVGa2xyLx
-	rf+GmcJXwJWWsfBhzAtjptDccPwwHawT3aHStElCNAlJeU4RGmHPgWgx9h7fBgTd
-	DufAAw==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5y7m1q3-1
+	QBF1rHyVyolN2AmE9oQCR5thDNBm0E80wsCo7pOZzVs=; b=YZ29Yl3QC8DqfWmV
+	gMPSuA0VeUQSGQeeRMjppl9O7Fgu66LurI73fWr8PBOjRxkeWhfZXECeFyZXLGov
+	WzxzGXa5U4J9f0C3yu1KmeM+LMxtvT2BexzCRqcphtMmGXioYCiioR/LUCiLFLtq
+	fPT/A7G9XhLE85zjVzhNxWuI8H1P1ItTeu9JYUpN1Y5ofjxduXCGrPpS7RmxicWU
+	uiBSoBMwHQTp8J6ctWVC9V1EX2vyxdrQi3Zc5tX4p6JeGVuXWPWOuc9YHP7Kw8am
+	8yCMxLH8IcQgKWfTrl5xH5prOw5Gr24qfJk46TaqpUsOhK+zrjKEHx2LDB3YM3BQ
+	oLGUVQ==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt2xp49h2-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:26 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f71fe5dfaaso72384135ad.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 21:39:26 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:36 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bc4d101c94so1211451a91.1
+        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 21:39:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798436365; x=1799041165; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798436375; x=1799041175; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=56EMEYlOp6EsLKzIJ/lBS2g+55EfWR3gjI+FKsCytBI=;
-        b=SK2VE4X+A0aFy17eOLqAvdWpgCXYOn+hHRWjIpdarbXawrKLb67490U58QFDSE+dUw
-         LLvinwzzZD8Puwfc8ZeVqaGtr12ZYNIQL61PTg0fs0KIJl4GpFghkMUyF54G+CxBDK6c
-         SkWk+VwjF9lk4mRTomQLhllGE+6txXrJwNsfk5HeJMbAs7ygztZ+jCwVwn+QdS9IqJqI
-         qzd4h+/5TEBKrUABNhwEAA4DiVZmd2oK7r8S8fgRxo9feYkzhoO1CMGHGEmqaW/MOMl0
-         5HRdwc4JFhA6LsMCu/1u4g5HPKvBjHTj/fLhkHF7jqbUDdeiHO/JVt0GfeBzVNa8VO+K
-         pQSA==
+        bh=QBF1rHyVyolN2AmE9oQCR5thDNBm0E80wsCo7pOZzVs=;
+        b=bT33FW0zHZblfqTuUwWcjA2GyD/sKQua3171UG8M4/oydimfkzJnlFleiiGMFCL2xs
+         d5bNzLyk03t4mW62XbpbrqxBwoiyM3l7V90l47z6mk7Wi4yjBCv6XiTemHOb/4Ic8u1o
+         vkJtLTNPbAdhgeHlVRil5TwOMjNWC66g+t2vHueOrShN4EYkAMArHqd/y3M8/S1UDmC5
+         pnKJZsE1qStZeDESobDckcnefcHi+B3p/5vmZgfWfM3VdNb5c/vu8Il3iLkWBnHNsPUb
+         KxcXx028BnRXlRcq7FaCSXe+UKWdCJrcqXez50MEOQEZTH7SN1mwOQmmoF/+u3yXN0zp
+         5gvg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798436365; x=1799041165;
+        d=1e100.net; s=20260707; t=1798436375; x=1799041175;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=56EMEYlOp6EsLKzIJ/lBS2g+55EfWR3gjI+FKsCytBI=;
-        b=yzfxkWd6dCjHtSe08pum79JFd69EPRW1shf179IY6IVXbgvngEE1+94LeLb4SGz4d2
-         IQvAyqAaH05OdgsfBonHV/h7h2a2Lo6aA5k/00uxTQFW35d6+MP6O+kPQaOVpskwFuF/
-         l8lE5alV9MYpwk2DHrYguOOEIHUQer2mmsV1T8MwkbQv29mfwvdyTu0Y+ubM4goDfzo0
-         RAuimxNocm7AFHiBGooSFQzdM6I78qMfCyo+LFej4snSj2hDwErfS3lpHDfJKsRdowbj
-         KQwWyOm3Xil5FSxBt0zH/Tc6rg3GOxNarP4KpLGjyiwVqs14TJhtq90bRHmERfcfRncC
-         ftaw==
-X-Forwarded-Encrypted: i=1; AL+hErGZgdgxaaMPDH/B8s1A/uNCoMSp+AOk830twxnuN9XVn2zNCiCntEKqpEGFzale+igeW0NPQKYjz5W7Hf+d@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+oxFXBSSk/fcZOdKrud0kuwvkxZb0+LCeAe11TMHZUENAvdnk
-	TusDjuYuxN7h+kLqhQGQiullPJGgSmgoTRDuH9irRLngGmPrpqkY0vMmg/1M2dia7w+o6hlOGeQ
-	azoLSMwgTi44RBYqABXjDc+myOFOaW39GYRBhsRa4+nwTh9piDBpHfOWBWGZjsKzxGR9O
-X-Gm-Gg: AZFdTZfEFhTk5yZRId0b7zBR3Nkt8sI9Ayd1tpJYaJUNSqVyMDN9YDJisJgT50CAqB+
-	dJYOOLbCK4QfcxHVjv9Ufh5lUipbMH5J4VqNlrcC8J08HwTHwrJFPw4KnmFUDBzIpU5djAoD2+p
-	6UTFgfQ0phrM6WlfBMXb5Q13O0o3VRGKQt9mSO/LoOn1P99/4QpUWicC+T98pBHACkx4+A3rkKU
-	PyPNAekpEgfw4AVgEMv5lgiAuo12muwZIfb0ob+ZRLhH5+VgR6BSfLYRyNw/aJJezvn4jez1Lyn
-	ajjC8nQM6n3HOoPKqkeEcmaYSR0UQ2nViQpzAgXBL5dhp8UBRKzNXBEKknuN02lrw/3/nbSY3CY
-	oqu3+FMWKn19aewTjpsjFMX4er0krHdvgcvWhUDDHiMr38V1mhjxB2Shlm3S65VQ3+j0ZSRSmOx
-	yc8gMeqRQV7/VoWOU=
-X-Received: by 2002:a17:90b:1847:b0:3bb:6577:5ab with SMTP id 98e67ed59e1d1-3bbbb438d7dmr14870317a91.20.1798436365056;
-        Sun, 27 Dec 2026 21:39:25 -0800 (PST)
-X-Received: by 2002:a17:90b:1847:b0:3bb:6577:5ab with SMTP id 98e67ed59e1d1-3bbbb438d7dmr14870274a91.20.1798436364474;
-        Sun, 27 Dec 2026 21:39:24 -0800 (PST)
+        bh=QBF1rHyVyolN2AmE9oQCR5thDNBm0E80wsCo7pOZzVs=;
+        b=Gs6XZ2/F8jKlZnp0Nuq+w1ZhfqXLsdUBNmRvNX5ENd9rDUbPS0D9JjaelXBrrTOoKu
+         SDGzpEReJNqx50Rk5XVLbzwnRq7UMUy7SEMin9gMeR5SbG4R3WyAHVZC11SoWG5VPYbb
+         L/crvGkoyuiFbFmmcRpB1pPd+bUpmOblUYgJsy/YbpUBO+8y0ipL0bI7BDMV4a1cIE/D
+         sx3cGX0MYAI8hoG2A6hwg3qkSUjRIA8GhQ3Lte2YClT+wfS1jdfBKdV0fEo6qJ7tNXcK
+         mNHL/VaIw6bX5LpKOfuAZTqSkmw2WqYHcisJiFItDIGeer5ScM9srWb/UmeHp09uEqp3
+         C2RQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcIOZB+STvoxGW2p6SkvJI3KeZian4ydvk3Fmi76XzpcG+24wZcYsHXd08gD/jP7EJUcfkMwVWfydhLZWs@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8n04MppsIi8D5anJQTQAOQRpIv6UpWXJfk7F4kgWbqF7gbbWr
+	CX9Kxg147LijqgINiMyUQ9S8n/lkj+yT8HOZ6GopemX1MYWZf5yXhHdiORNwlxz0uw0B6ALWukh
+	wYClo5uJlt9gENUb57WlJMiMnjx37tFM0Pa2qw/mJnlonm32X5qXE59Q+u4Zm2v57cboj
+X-Gm-Gg: AZFdTZeCvQDx7rKFgzkGKFSGaw6OQkjSR02U5GFcRng5IgPpKHoZi9EbCCjWJAqJVz8
+	+1xuA3ppWZJFVjogNRkLuqulYmNlLhqyHnvEq9pkCJjEZgASk6GrcVKAkfg+RLtJuBYNU7f2VoA
+	6Y30Jior6GUioaI4H/J+vQnhAzI12tCajEB5hz4NpMy7Vk8hvpbt1EqMnYGi38zkqWpuPIYdyl1
+	1ltH7+FVZ1JvtB3aShatpv2FBkVk4NZjkZalcmDoFG18FCjCnnKrnQ+/H/HFqOoG3U1gcU6IcDi
+	jjGhVdAqzLKvOKWcjlKhWIMvQI7FJFD7FzkpNNqf6ueoygFPb2KqO/LE7hWWOPsYKi3iz59X2TN
+	8G14F0MZivNy0oV6JQK+O9ZAB7VThQdJnZcjpwp8ltNXeJdzfzgyGUkbUTVjfZchMWZVkfNAsFn
+	bn0rN9EB3GiV0E2Js=
+X-Received: by 2002:a17:90b:384a:b0:3bc:7325:1d9b with SMTP id 98e67ed59e1d1-3bc73251e81mr3190497a91.20.1798436375390;
+        Sun, 27 Dec 2026 21:39:35 -0800 (PST)
+X-Received: by 2002:a17:90b:384a:b0:3bc:7325:1d9b with SMTP id 98e67ed59e1d1-3bc73251e81mr3190465a91.20.1798436374783;
+        Sun, 27 Dec 2026 21:39:34 -0800 (PST)
 Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.39.14
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.39.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:39:24 -0800 (PST)
+        Sun, 27 Dec 2026 21:39:34 -0800 (PST)
 From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 11:04:54 +0530
-Subject: [PATCH v5 23/26] accel/qda: Add DSP capability query
+Date: Mon, 28 Dec 2026 11:04:55 +0530
+Subject: [PATCH v5 24/26] accel/qda: Add legacy shim support for DSP
+ capability query
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qda-v2-v5-23-dedb074068b7@oss.qualcomm.com>
+Message-Id: <20261228-qda-v2-v5-24-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 In-Reply-To: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
@@ -149,359 +150,146 @@ Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
         Bharath Kumar <quic_bkumar@quicinc.com>,
         Chenna Kesava Raju <quic_chennak@quicinc.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=12498;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436113; l=4483;
  i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
- bh=bI8tzgn4+hYmH6C65uu602kcvUPzVc0WPVt7ysQ+h2M=;
- b=1+8hem6d6lDrkjqibz+gpDpRv90V3AWoDc73UO/SUm5TiJFX+Zc10OWzFW7kY9tPSLVF7AUF0
- zRo41K3OcZ1CckYyYzg7eZFzPDZHx/00jJXXI6unBVh6Wn5m8Qaja2o
+ bh=UxFM9bZhoRpf44xSdHRlnsEy7C7mErND8gmQe07zzBg=;
+ b=qlDarN4BChmPLzA50hoWukLw/iBEUNJGYyboAax4EUiNM8uam9QDM3Daps+SJS93NVB3xUl1j
+ iCVxmNdxuJOATTWt2Ft9P0wii3Wx0ZKPx2KdXJClBFk+QgeN3jPzIGX
 X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
  pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
-X-Proofpoint-GUID: rF323VwIA1fs7xnZQ9ykB78M-9kmDTj7
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX5XoHAxWsQBKh
- sx2spDX3OB1p0gyq9lLdcpkG0dgTifssoLSMRyr7zcmKQGO5sAUM3WMY60TmnN/VyzpXNF3KO9L
- Bpnf6Sx1uuEx65nXSW47IaxIlzRHPt6Y7eF42K99sXJVV1df/ifQSLKEZIX/8jIp+EHsd1VWeFT
- /Ob9bXGsUaKAXFChnXUATYdJwq+G2wbtPz7CCIsFuC9iFWA1cZXWh504N/zXCTX0MNWOLbCMF9C
- cnLuiRn/DI+40SOo+0znOf6+S/sQC5lflbwTVfXMzTHrleYZmqr9hT644OW/SpuGYLmmUGlUg5+
- KWXP5/vEMElgqoDprAHBmc/ueFGKD1xSR0rpFVer96Q3CXWZr4u47uqlmD6rGx1B1JKRzdAoNY6
- Go3wAkQsVj55Z5LQA49pbDVyP1FLkobURt4PQz+DpZF8sgiChuklF++vqWaM2BlHTcCJP/M0Fqx
- M3bbPNBoLkrnkn/EHcA==
-X-Authority-Analysis: v=2.4 cv=M77YuCws c=1 sm=1 tr=0 ts=6b31f60e cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-ORIG-GUID: wayL65c110RE6GZfhyW1xo_uIvDV1H5A
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX3VYglzpWrHz4
+ ZPKKQOgoyyInz7t+oGBnfUQMh4mp2BqiKXQT/o6jvkcwtstWF9uZMXMCkwrDpuizOygSeRGDjMd
+ 3i1klxM+wWvNEEku71j/IbHoYZ6nLdNZaWC7N9DXGj61bmw+2SESTQE+d7ehxPR55/0FHHFGyv6
+ LdWBrGkdYmEscX9nnOx7AtPMvpFjR8vi+13XSNQ0Rumz/zzceGevr+Nx9LVVxw8aMmhMm5w2mZ6
+ K3z0Qi3ma1VpjM4b+w3eUk2NtT1bP/KDjbI8pBQFRdYDt+8abvnad8bOMh9ufYtvPZ/Smsg7LSc
+ tMtiXVHoo+3EgRp+NOu0Oyfm9h8mnw4NjwJG77n73kQlOambsTMrwCZNKbYYWKRdlVpZkvBBw33
+ hfIvRsCLSfD5Z3YuT3H9ZTmPZVmSOk7pRnyHYroZYwCbxC4Nulzs2e4kgRmPjQ/5InHrWBF2HvX
+ K5ZNM5E3U65ocZ4PV9Q==
+X-Proofpoint-GUID: wayL65c110RE6GZfhyW1xo_uIvDV1H5A
+X-Authority-Analysis: v=2.4 cv=CrEq4X4D c=1 sm=1 tr=0 ts=6b31f618 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=jCTkvYzvtLQ-SfVfoygA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-ORIG-GUID: rF323VwIA1fs7xnZQ9ykB78M-9kmDTj7
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX2Rwvr9ugBVyp
- XAsZcC0OHQIFhqvLU3n6J81YILPDIeL/+2w+zP0eSG4jZSibyqZ1JGtYAF7TY5ze49se5Theaii
- uYOt5+J0Su8kYZmYauSm+S9BVH5dyPA=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=U4yWcFW1HpRfxSaVVWsA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX4ro3rW39gKIl
+ TlHe4yXcxGPrhTs2GMbwxkqSSOMFTrs2B/j7Eg1PoGH97e6JpBRZXnF8w1d+oAvLH51Hs6HbFXD
+ 1b2fGuDHnnaax8rbuP8EDCRXJABvp8I=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0 adultscore=0
- impostorscore=0 spamscore=0 suspectscore=0 malwarescore=0 priorityscore=1501
+ impostorscore=0 phishscore=0 adultscore=0 clxscore=1015 malwarescore=0
+ spamscore=0 bulkscore=0 lowpriorityscore=0 priorityscore=1501 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280021
 
-Add a DRM_IOCTL_QDA_QUERY query type that returns a DSP capability
-attribute, such as async support, unsigned PD offload or VTCM size, so
-user space can ask the DSP what it supports without a separate ioctl.
+Wire FASTRPC_IOCTL_GET_DSP_INFO into the legacy FastRPC compatibility
+shim on top of qda_get_dsp_capability(), so existing user space can
+query DSP capabilities through the /dev/fastrpc-* interface exactly as
+it could with the driver this one replaces.
 
-The attributes are fetched from the DSP through its stateless utilities
-handle, which needs no process context, and cached on the device the
-first time any session queries them. Later queries from any session are
-served from the cache. Index 0 of the attribute array is reserved for a
-value the DSP does not provide, so only the attributes above it are
-exchanged with it. A DSP without capability support makes the query
-fail with -EOPNOTSUPP.
+The shim does not query the DSP itself. It calls the same core helper
+the native DRM_IOCTL_QDA_QUERY path uses, so both interfaces share one
+device-wide cache, one bound on the attribute index and one translation
+of the DSP's "unsupported" status: a capability fetched through either
+interface answers the other without a second round trip to the DSP. The
+shim's only work is translating between the legacy
+fastrpc_ioctl_capability layout and that call.
 
 Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 ---
- drivers/accel/qda/qda_drv.c     |  2 ++
- drivers/accel/qda/qda_drv.h     |  9 +++++++
- drivers/accel/qda/qda_fastrpc.c | 52 ++++++++++++++++++++++++++++++++++++
- drivers/accel/qda/qda_fastrpc.h | 13 +++++++++
- drivers/accel/qda/qda_ioctl.c   | 59 ++++++++++++++++++++++++++++++++++++++---
- drivers/accel/qda/qda_ioctl.h   |  2 ++
- include/uapi/drm/qda_accel.h    | 12 +++++++++
- 7 files changed, 145 insertions(+), 4 deletions(-)
+ drivers/accel/qda/qda_fastrpc_shim.c | 27 +++++++++++++++++++++++++++
+ drivers/accel/qda/qda_legacy_ops.c   |  6 ++++++
+ drivers/accel/qda/qda_legacy_ops.h   |  6 ++++++
+ 3 files changed, 39 insertions(+)
 
-diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-index 7d787db631b4..d06c4b615345 100644
---- a/drivers/accel/qda/qda_drv.c
-+++ b/drivers/accel/qda/qda_drv.c
-@@ -268,6 +268,7 @@ struct qda_dev *qda_alloc_device(struct device *dev)
- 	INIT_LIST_HEAD(&qdev->cb_devs);
- 	mutex_init(&qdev->import_lock);
- 	mutex_init(&qdev->remote_heap_lock);
-+	mutex_init(&qdev->attr_lock);
- 	xa_init_flags(&qdev->ctx_xa, XA_FLAGS_ALLOC1);
- 	qdev->ctx_next = 1;
- 	atomic64_set(&qdev->ctx_seq, 0);
-@@ -295,6 +296,7 @@ void qda_deinit_device(struct qda_dev *qdev)
- {
- 	qda_memory_manager_exit(qdev->iommu_mgr);
- 	xa_destroy(&qdev->ctx_xa);
-+	mutex_destroy(&qdev->attr_lock);
- 	mutex_destroy(&qdev->remote_heap_lock);
- 	mutex_destroy(&qdev->import_lock);
- }
-diff --git a/drivers/accel/qda/qda_drv.h b/drivers/accel/qda/qda_drv.h
-index fa4cf242b607..6b2e394ca85b 100644
---- a/drivers/accel/qda/qda_drv.h
-+++ b/drivers/accel/qda/qda_drv.h
-@@ -35,6 +35,9 @@
- /* Upper bound on the "qcom,vmids" DT property */
- #define QDA_MAX_VMIDS	16
- 
-+/* Size of the cached DSP attribute array; index 0 is reserved */
-+#define QDA_MAX_DSP_ATTRIBUTES	256
-+
- /**
-  * enum qda_domain - DSP domain an rpmsg channel reaches
-  * @QDA_DOMAIN_ADSP: Audio DSP
-@@ -188,6 +191,12 @@ struct qda_dev {
- 	 * to, or NULL if it could not be created
- 	 */
- 	struct auxiliary_device *legacy_auxdev;
-+	/** @attr_lock: Serialises the DSP capability query and protects the cache below */
-+	struct mutex attr_lock;
-+	/** @valid_attributes: True once @dsp_attributes has been queried from the DSP */
-+	bool valid_attributes;
-+	/** @dsp_attributes: Cached DSP capability attributes */
-+	u32 dsp_attributes[QDA_MAX_DSP_ATTRIBUTES];
- 	/** @vmperms: VMs the remote heap is shared with, from qcom,vmids */
- 	struct qcom_scm_vmperm vmperms[QDA_MAX_VMIDS];
- 	/** @vmcount: Number of valid entries in @vmperms */
-diff --git a/drivers/accel/qda/qda_fastrpc.c b/drivers/accel/qda/qda_fastrpc.c
-index 9067456f8fd5..7f4eeda3984d 100644
---- a/drivers/accel/qda/qda_fastrpc.c
-+++ b/drivers/accel/qda/qda_fastrpc.c
-@@ -804,6 +804,13 @@ void qda_fastrpc_return_result(struct qda_fastrpc_invoke_ctx *ctx, void *argp)
- 	int idx;
- 
- 	switch (ctx->type) {
-+	case QDA_FASTRPC_TYPE_GET_DSP_INFO:
-+		/* @argp is the attribute array; entry 0 is reserved */
-+		((u32 *)argp)[0] = 0;
-+		memcpy((u32 *)argp + 1,
-+		       (u8 *)to_qda_gem_obj(ctx->gem_objs[1])->virt + ctx->args[1].offset,
-+		       ctx->args[1].length);
-+		return;
- 	case QDA_FASTRPC_RMID_INIT_MMAP:
- 		idx = 2;
- 		break;
-@@ -1171,6 +1178,48 @@ static int qda_fastrpc_prepare_args_create_static(struct qda_fastrpc_invoke_ctx
+diff --git a/drivers/accel/qda/qda_fastrpc_shim.c b/drivers/accel/qda/qda_fastrpc_shim.c
+index 9c2fd9722fa9..23587fc9cc8a 100644
+--- a/drivers/accel/qda/qda_fastrpc_shim.c
++++ b/drivers/accel/qda/qda_fastrpc_shim.c
+@@ -515,6 +515,31 @@ static long qda_shim_mem_unmap(struct qda_shim_file *sf, void __user *argp)
  	return 0;
  }
  
 +/*
-+ * DSP capability query packed layout:
-+ *   [0] count	sizeof(u32), the capacity of the array below	IN
-+ *   [1] attrs	(QDA_MAX_DSP_ATTRIBUTES - 1) * sizeof(u32)	OUT
-+ *
-+ * Index 0 of the cached array is reserved, so only the rest is exchanged.
++ * args.unused named a domain in the driver this replaces, which stopped
++ * checking it once the field was deprecated. It is ignored here too: a node
++ * serves one DSP, so the field cannot select anything, and callers that still
++ * fill it in must keep working. attribute_id is left to the driver, which owns
++ * the range.
 + */
-+static int qda_fastrpc_prepare_args_get_dsp_info(struct qda_fastrpc_invoke_ctx *ctx)
++static long qda_shim_get_dsp_info(struct qda_shim_file *sf, void __user *argp)
 +{
-+	const u32 attr_count = QDA_MAX_DSP_ATTRIBUTES - 1;
-+	struct qda_gem_obj *kernel_gem;
++	struct fastrpc_ioctl_capability args;
 +	int err;
 +
-+	const size_t off_attrs = sizeof(u32);
-+	const size_t total_size = off_attrs + attr_count * sizeof(u32);
++	if (copy_from_user(&args, argp, sizeof(args)))
++		return -EFAULT;
 +
-+	ctx->sc = QDA_FASTRPC_SCALARS(0, 1, 1);
-+	ctx->handle = QDA_FASTRPC_DSP_UTILITIES_HANDLE;
-+
-+	err = alloc_kernel_args(ctx, 2);
++	err = qda_legacy_ops_table.get_dsp_info(sf->session, args.attribute_id, &args.capability);
 +	if (err)
 +		return err;
 +
-+	kernel_gem = alloc_kernel_gem(ctx, total_size);
-+	if (IS_ERR(kernel_gem))
-+		return PTR_ERR(kernel_gem);
-+
-+	*(u32 *)kernel_gem->virt = attr_count;
-+
-+	/*
-+	 * The DSP writes the attributes into argument 1, which is why the
-+	 * reply is read back from the payload rather than returned: the
-+	 * cached array is filled by qda_fastrpc_return_result().
-+	 */
-+	assign_kernel_gem_arg(ctx, 0, kernel_gem, kernel_gem->virt, sizeof(u32));
-+	assign_kernel_gem_arg(ctx, 1, kernel_gem, (u8 *)kernel_gem->virt + off_attrs,
-+			      attr_count * sizeof(u32));
-+	drm_gem_object_put(&kernel_gem->base);
++	if (copy_to_user(argp, &args, sizeof(args)))
++		return -EFAULT;
 +
 +	return 0;
 +}
 +
- /*
-  * Find the buffer a mapping request names and describe it to the DSP. The
-  * buffer is held by the context until the request is done, so that closing its
-@@ -1494,6 +1543,9 @@ int qda_fastrpc_prepare_args(struct qda_fastrpc_invoke_ctx *ctx,
- 		ctx->pd = QDA_USER_PD;
- 		err = qda_fastrpc_prepare_args_create_static(ctx, argp);
- 		break;
-+	case QDA_FASTRPC_TYPE_GET_DSP_INFO:
-+		err = qda_fastrpc_prepare_args_get_dsp_info(ctx);
-+		break;
- 	case QDA_FASTRPC_RMID_INIT_MMAP:
- 		err = qda_fastrpc_prepare_args_map(ctx, argp);
- 		break;
-diff --git a/drivers/accel/qda/qda_fastrpc.h b/drivers/accel/qda/qda_fastrpc.h
-index e633eedde64e..1404f2a5a0fc 100644
---- a/drivers/accel/qda/qda_fastrpc.h
-+++ b/drivers/accel/qda/qda_fastrpc.h
-@@ -62,6 +62,19 @@ struct qda_session;
-  */
- #define QDA_FASTRPC_INIT_HANDLE		1
- 
-+/*
-+ * ctx->type tag for the DSP capability query. Not a wire method ID: the query
-+ * is addressed by QDA_FASTRPC_DSP_UTILITIES_HANDLE, method 0.
-+ */
-+#define QDA_FASTRPC_TYPE_GET_DSP_INFO		0xFFFFFFFEU
-+
-+
-+/* Handle of the DSP's utility calls, which include the capability query */
-+#define QDA_FASTRPC_DSP_UTILITIES_HANDLE	0x2
-+
-+/* Status the DSP returns when it does not support the capability query */
-+#define QDA_FASTRPC_DSP_UNSUPPORTED_API		0x80000414U
-+
- /* Protection domains a request can be directed at */
- #define QDA_ROOT_PD			0
- #define QDA_USER_PD			1
-diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
-index 9775f2d724a6..14d5c05ea0ea 100644
---- a/drivers/accel/qda/qda_ioctl.c
-+++ b/drivers/accel/qda/qda_ioctl.c
-@@ -19,7 +19,9 @@
-  * @file_priv: DRM file private data
-  *
-  * The payload a query type does not use must be zero, so that a field given a
-- * meaning later cannot already carry a value an older caller left in it.
-+ * meaning later cannot already carry a value an older caller left in it. The
-+ * check is therefore per type: the bytes a type defines are its own, and only
-+ * the rest have to be zero.
-  *
-  * Return: 0 on success, negative error code on failure
-  */
-@@ -27,15 +29,25 @@ int qda_ioctl_query(struct drm_device *dev, void *data, struct drm_file *file_pr
+ static long qda_shim_invoke(struct qda_shim_file *sf, void __user *argp)
  {
- 	struct qda_dev *qdev = qda_dev_from_drm(dev);
- 	struct drm_qda_query *args = data;
--
--	if (!mem_is_zero(args->payload.reserved, sizeof(args->payload.reserved)))
--		return -EINVAL;
-+	u8 *payload = args->payload.reserved;
- 
- 	switch (args->query_type) {
- 	case QDA_QUERY_DSP_NAME:
-+		/* Takes no input, so the whole payload must be zero */
-+		if (!mem_is_zero(payload, sizeof(args->payload.reserved)))
-+			return -EINVAL;
-+
- 		strscpy(args->payload.dsp_name, qdev->dsp_name,
- 			sizeof(args->payload.dsp_name));
- 		return 0;
-+	case QDA_QUERY_DSP_CAPABILITIES:
-+		if (!mem_is_zero(payload + sizeof(args->payload.cap),
-+				 sizeof(args->payload.reserved) - sizeof(args->payload.cap)))
-+			return -EINVAL;
-+
-+		return qda_get_dsp_capability(qdev, file_priv->driver_priv,
-+					      args->payload.cap.attribute_id,
-+					      &args->payload.cap.capability);
+ 	struct qda_legacy_invoke_arg *largs;
+@@ -602,6 +627,8 @@ static long qda_shim_dispatch(struct qda_shim_file *sf, unsigned int cmd, void _
+ 		return qda_shim_mem_unmap(sf, argp);
+ 	case FASTRPC_IOCTL_INVOKE:
+ 		return qda_shim_invoke(sf, argp);
++	case FASTRPC_IOCTL_GET_DSP_INFO:
++		return qda_shim_get_dsp_info(sf, argp);
  	default:
- 		return -EINVAL;
- 	}
-@@ -220,6 +232,45 @@ int qda_session_init_create(struct qda_session *session, struct qda_init_create_
- 	return qda_fastrpc_invoke(QDA_FASTRPC_RMID_INIT_CREATE, create, session);
+ 		/*
+ 		 * Includes FASTRPC_IOCTL_FREE_DMA_BUFF, which the driver this
+diff --git a/drivers/accel/qda/qda_legacy_ops.c b/drivers/accel/qda/qda_legacy_ops.c
+index 7865f16dfc50..f4b68e0954c9 100644
+--- a/drivers/accel/qda/qda_legacy_ops.c
++++ b/drivers/accel/qda/qda_legacy_ops.c
+@@ -192,6 +192,11 @@ static int legacy_invoke(struct qda_session *session, u32 handle, u32 sc,
+ 	return qda_fastrpc_invoke_legacy(session->qda_dev, session, handle, sc, args);
  }
  
-+/**
-+ * qda_get_dsp_capability() - Read one DSP capability attribute
-+ * @qdev: Device whose DSP to query
-+ * @session: Session the query is issued on if the cache is still empty
-+ * @attribute_id: Attribute to read
-+ * @capability: Receives the value of the attribute
-+ *
-+ * The attributes are fetched from the DSP once per device and served from the
-+ * cache afterwards, to every session. The cache is only written by a query
-+ * that succeeded.
-+ *
-+ * Return: 0 on success, negative error code on failure
-+ */
-+int qda_get_dsp_capability(struct qda_dev *qdev, struct qda_session *session,
-+			   u32 attribute_id, u32 *capability)
++static int legacy_get_dsp_info(struct qda_session *session, u32 attribute_id, u32 *capability)
 +{
-+	int err;
-+
-+	if (attribute_id >= QDA_MAX_DSP_ATTRIBUTES)
-+		return -EOVERFLOW;
-+
-+	guard(mutex)(&qdev->attr_lock);
-+
-+	if (!qdev->valid_attributes) {
-+		err = qda_fastrpc_invoke(QDA_FASTRPC_TYPE_GET_DSP_INFO, qdev->dsp_attributes,
-+					 session);
-+		if (err == (int)QDA_FASTRPC_DSP_UNSUPPORTED_API)
-+			return -EOPNOTSUPP;
-+		if (err)
-+			return err;
-+
-+		qdev->valid_attributes = true;
-+	}
-+
-+	*capability = qdev->dsp_attributes[attribute_id];
-+
-+	return 0;
++	return qda_get_dsp_capability(session->qda_dev, session, attribute_id, capability);
 +}
 +
- /**
-  * qda_release_dsp_process() - Tear down a session's DSP process
-  * @session: Session whose process is released
-diff --git a/drivers/accel/qda/qda_ioctl.h b/drivers/accel/qda/qda_ioctl.h
-index 4204b275e0a3..3cd678195b5b 100644
---- a/drivers/accel/qda/qda_ioctl.h
-+++ b/drivers/accel/qda/qda_ioctl.h
-@@ -22,6 +22,8 @@ int qda_ioctl_attach(struct drm_device *dev, void *data, struct drm_file *file_p
- int qda_session_init_create(struct qda_session *session, struct qda_init_create_args *create);
- int qda_session_attach(struct qda_session *session, u32 pd_type, const char *name,
- 		       u32 namelen);
-+int qda_get_dsp_capability(struct qda_dev *qdev, struct qda_session *session,
-+			   u32 attribute_id, u32 *capability);
- int qda_session_mem_map(struct qda_session *session, struct qda_mem_map_args *args);
- int qda_session_mem_unmap(struct qda_session *session, u32 map_handle);
- int qda_session_unmap(struct qda_session *session, struct qda_mapping *mapping);
-diff --git a/include/uapi/drm/qda_accel.h b/include/uapi/drm/qda_accel.h
-index 31a642689852..eca30615635f 100644
---- a/include/uapi/drm/qda_accel.h
-+++ b/include/uapi/drm/qda_accel.h
-@@ -46,6 +46,7 @@ extern "C" {
- 
- /* Query type definitions for drm_qda_query */
- #define QDA_QUERY_DSP_NAME		1
-+#define QDA_QUERY_DSP_CAPABILITIES	2
- 
- /**
-  * struct drm_qda_query - Device information query structure
-@@ -55,6 +56,10 @@ extern "C" {
-  *                    one of the domain names the fastrpc devicetree binding
-  *                    enumerates, for example "cdsp"
-  *                    (output, QDA_QUERY_DSP_NAME)
-+ * @payload.cap: DSP capability attribute (QDA_QUERY_DSP_CAPABILITIES)
-+ * @payload.cap.attribute_id: Index of the attribute to read, as the DSP defines it
-+ *                    (input)
-+ * @payload.cap.capability: Value of that attribute (output)
-  * @payload.reserved: Fixes the size of @payload; must be zero on input
-  *
-  * Used with DRM_IOCTL_QDA_QUERY to query a property of the device. One query
-@@ -63,6 +68,9 @@ extern "C" {
-  *
-  * - QDA_QUERY_DSP_NAME: no input beyond @query_type, returns
-  *   @payload.dsp_name.
-+ * - QDA_QUERY_DSP_CAPABILITIES: takes @payload.cap.attribute_id, returns
-+ *   @payload.cap.capability. Fails with -EOVERFLOW if the attribute is out of range,
-+ *   and with -EOPNOTSUPP if the DSP does not support capability queries.
-  *
-  * The whole of @payload must be zero on input for every query type defined so
-  * far; a query type added later may take input in its own member, but never in
-@@ -76,6 +84,10 @@ struct drm_qda_query {
- 	__u32 query_type;
- 	union {
- 		__u8 dsp_name[16];
-+		struct {
-+			__u32 attribute_id;
-+			__u32 capability;
-+		} cap;
- 		__u8 reserved[28];
- 	} payload;
+ const struct qda_legacy_ops qda_legacy_ops_table = {
+ 	.session_create = legacy_session_create,
+ 	.session_destroy = legacy_session_destroy,
+@@ -205,5 +210,6 @@ const struct qda_legacy_ops qda_legacy_ops_table = {
+ 	.alloc_dmabuf = legacy_alloc_dmabuf,
+ 	.import_dmabuf = legacy_import_dmabuf,
+ 	.invoke = legacy_invoke,
++	.get_dsp_info = legacy_get_dsp_info,
  };
+ EXPORT_SYMBOL_FOR_MODULES(qda_legacy_ops_table, "qda_fastrpc_shim");
+diff --git a/drivers/accel/qda/qda_legacy_ops.h b/drivers/accel/qda/qda_legacy_ops.h
+index 8235944dd35b..468d827e452b 100644
+--- a/drivers/accel/qda/qda_legacy_ops.h
++++ b/drivers/accel/qda/qda_legacy_ops.h
+@@ -69,6 +69,12 @@ struct qda_legacy_ops {
+ 	/** @invoke: Run a method on the DSP; takes ownership of each @args[i].obj */
+ 	int (*invoke)(struct qda_session *session, u32 handle, u32 sc,
+ 		      struct qda_legacy_invoke_arg *args);
++	/**
++	 * @get_dsp_info: Read one DSP capability attribute. The driver bounds
++	 * @attribute_id, so the caller does not. @session only names the DSP:
++	 * the attributes describe the device, not the session.
++	 */
++	int (*get_dsp_info)(struct qda_session *session, u32 attribute_id, u32 *capability);
+ };
+ 
+ extern const struct qda_legacy_ops qda_legacy_ops_table;
 
 -- 
 2.34.1
