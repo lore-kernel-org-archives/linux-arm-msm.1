@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437671;
-	b=kDsxXFFnJFDhoWDW2Zymc36qQ8HSydQwWc+4bsm9I38uvgc6vDOTDFCQcNg9fU9wnby8
-	 MP31hnytRNs1bFq/pTDK/IvoL8K6UNhc1tBkqlCjY1Gq1MNlSHm+EIfGZnPPkRh0I7F8z
-	 tcW6wmrWFbKv6JiwmXtTyl6qfwIuGwlsu1dfJ6rqUq879fE7IFjLzBXXFzupYPoMFjLC5
-	 m776BVW6EwCjUdzqsjek2+ujm09V5H2CNYptiKYDSE9EJDTSiVccYLY3zBiBcINaWhy2Q
-	 IglT/U6ZGoJR9GSPDcCKhCUfwL/rtgXsWCctUW9W6MNNE30qGhMyJ4BqZcHghzoQ+Mg==
+	t=1798437734;
+	b=cJhCktaT6kfCp+hfm8e+tb3X5oU/fV+znMFd7iZRRxi7y2mGl6Chh6HJHHmd20TQbqrr
+	 WNhAHEKIrN9TcaXm9fierxlOSVoEeuS3+GqPPIVpY0U5cEtWb6+6Z7cW3cs1uQBlLxEQs
+	 L0/UtKe/L7BBTKf8A1dXq42z9RSKAam/ODwkfug3/fGKJxoY6P+0xYoZhZW6PD+6jbKag
+	 vUUp1gcL7hnhZmmh8AmN2X9W3YCH42lUohNcTtar0JqBfuNJ3EFZvMTG9eF1+VSbCphxM
+	 5fbDewSdmjbgia4+ETqctjtKACNt3baNTK7wjywloqtYUtgvDVI8JyzMS+sG7TqI7Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437734;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=5dTFoG4UwtgbVTLbfKBCNG1/PwHkfOYR2368GM9eUe8=;
-	b=pZr64bYuD+mdasi05AJGty0VV+rtHvYTU7TVCGHs3oRWziWFAp43OPmDEQ6m22z7PXQM
-	 BjdWEPUFdhT5Wseqo7StRLOvra+DtdIao085X0/k9izJcHSA9XTkeWL0qG+BtROBeah1d
-	 D4A3Eka8IOemxeDtGOnUjpaQsTIBWj33K5oKZe7FfveBXEnJyQ4F9243/15vErlt7M5t5
-	 tHwrg2yavbIib+88xc0I2l5EWWYC8/dlAahoeUIphu85/NIliCJWvIN9/Ndr/HXdDeewz
-	 Ukmo2JKsArWHzmqxjadTw0lS965EHLzKaPJckdGWCTDbsbPElkop8/bjzlImXjVpPLA==
+	bh=e6rArVLl0s2+vyS9RJ5oLRsjzoSnOUmv5jKJLNPHnNA=;
+	b=kyq4IpXYEMq38WAJThKPwd13yPaKR3B9CEbfgyoN/HC+aqrXuu4laCI0j8V6B1d25dIv
+	 Lz1fQnK/eGSpZBurGLKaVHTnJoIbf7VY+KKEVsX08491Re5NpEa9s9DMXwDqyTWq7q6OG
+	 evou8TdaP+xB/nWqC6dSEV8gF4Xo4E3eKtqZEyCdqOGOYdXTgFGLhX1p/45Ib0Qb36A0V
+	 NYeTnC/uHovVYa+5dVZNx6/3QeSpZa6gJe/FWqBbXpN5DB/RWbphTwL12f6tcBnUmcs8i
+	 BItPctiB7HKrMUQHZYxASSsaNiVjGvjMFe+G6U7arUTAZs0wEtfqFvv3oiGa8SH8Ekg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwJTJ7nO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1X63zwq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A7A606A31F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 06:01:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23560606A31F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 06:02:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwJTJ7nO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 929A51F000DA;
-	Mon, 28 Dec 2026 06:01:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1X63zwq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E1EC1F000DA;
+	Mon, 28 Dec 2026 06:02:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798437670;
-	bh=5dTFoG4UwtgbVTLbfKBCNG1/PwHkfOYR2368GM9eUe8=;
+	s=k20260515; t=1798437733;
+	bh=e6rArVLl0s2+vyS9RJ5oLRsjzoSnOUmv5jKJLNPHnNA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZwJTJ7nObbT6g7boIPBcVR+Jb4U2EEp+X2J46zj4bT8UTL/yISQHrhJ5mwrV3QvIX
-	 iajqkLKu9/ufef3SCZZR439WNwMapeR368zfaF5Oo46mz3zJc83CHWF+lOoiHf3rQh
-	 /W5zsoDdMjUyjEpKDHSJHBsuaQOsGMt0DXOGiSyAu+nApyVgT+VJ9nvDsOJh7X8p6c
-	 bY586O3CGo5TsYqDT6xhcprUWJmGcfd9EcBMrdC1jk2fuwFfE77L6cFvgYNM1zxukY
-	 GXL64B5HVBALA3ze1sKTIBAGlNy2bwTfMtfPZF9vNO2DKOBXPl4bPb2Upue/zl8QtX
-	 WbGNKjFLRnQbg==
-Message-ID: <sashiko-outbox-290031@kernel.org>
+	b=P1X63zwqFOROSfMtuYi2X7C+hCpCTuLF/c1JZIlQwxar55Vru5q0j3L/BF6ctbns9
+	 9YhFdxjGkzfl3IL8pWS4gcanheCOd3CkAdobkm6BYIisGrKrvworXEIgfdssTcugLd
+	 cMzyjeJzQJB7wNDdwgzDcuOF4G6MFjgTgSbG6Pc1XxtdoyRp18lSkc/FfCa5m/qN9L
+	 0hgETulo4NEkxFTmG9RZMHJ28XSmVjZnOYpcblO1u0h+VCYM4HhEwP1Cd10a0IuGP+
+	 64JtR9aB1tMxG6CWX8ndTaKYevYbSdpJjOa7e160jxCX3pVVvY8bxJDSCBcheCan6d
+	 Iez7r4t4qlsmg==
+Message-ID: <sashiko-outbox-290033@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 06/26] accel/qda: Add buffer allocation for the DSP
+Subject: Re: [PATCH v5 16/26] accel/qda: Add DSP process creation and
+ release to the legacy shim
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261228-qda-v2-v5-6-dedb074068b7@oss.qualcomm.com>
+In-Reply-To: <20261228-qda-v2-v5-16-dedb074068b7@oss.qualcomm.com>
 References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
- <20261228-qda-v2-v5-6-dedb074068b7@oss.qualcomm.com>
+ <20261228-qda-v2-v5-16-dedb074068b7@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -60,375 +61,296 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:01:10 +0000
+Date: Mon, 28 Dec 2026 06:02:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 10 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Critical] accel/qda: deferred DMA free/mmap uses CB device after
-  IOMMU teardown
-- [Critical] accel/qda: qda_gem_mmap_obj() lacks drm_dev_enter() unplug
-  guard
-- [High] accel/qda: qda_gem_get_sg_table() calls undeclared
-  qda_dma_get_sgtable()
-- [High] accel/qda: qda_ioctl_gem_create() lacks drm_dev_enter() unplug
-  guard
-- [Medium] accel/qda: qda_gem_dsp_addr() truncates stream ID on 32-bit
-  dma_addr_t
-- [Medium] accel/qda: qda_gem_create_object() uses shmem
-  drm_gem_object_init()
-- [Medium] accel/qda: qda_gem_mmap_obj() zeroes vm_pgoff, breaking
-  dma-buf offset mmap
-- [Medium] accel/qda: unbounded size in qda_gem_create_object() and
-  qda_dma_alloc()
-- [Medium] accel/qda: dma_set_mask() leaves coherent_dma_mask at 32 bits
-  for CDSP
-- [Low] accel/qda: commit message contradicts stream ID handling on free
-  and mmap
+- [High] accel/qda: qda_cb_unpopulate() breaks DMA/IOMMU state for live
+  buffers
+- [High] accel/qda: qda_shim_release() UAFs freed qdev->iommu_mgr after
+  remove
+- [High] accel/qda: repeated INIT_CREATE frees active DSP heap
+  init_mem_gem_obj
+- [High] accel/qda: qda_shim_ioctl() unplug TOCTOU UAFs qdev->iommu_mgr
+  on remove
+- [Medium] accel/qda: INIT_RELEASE targets QDA_ROOT_PD after failed
+  INIT_CREATE
+- [Medium] accel/qda: INIT_CREATE attrs checks break legacy ABI and
+  UAPI/doc contracts
+- [Medium] accel/qda: qda_shim_init_create() ignores args.file offset
+  with filefd
+- [Medium] accel/qda: UAF on qdev in put_work after
+  legacy_session_destroy()
 --
 
-commit e749f30ca47bacc866512819b2f41223cf229a18
+commit 201d323d0713d1a49ec95e9003c0b1ed2938a02c
 Author: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 
-accel/qda: Add buffer allocation for the DSP
+accel/qda: Add DSP process creation and release to the legacy shim
 
-This commit adds GEM buffer allocation and mmap offset support for the
-QDA driver using coherent DMA allocations from per-session compute
-context banks, along with DRM_IOCTL_QDA_GEM_CREATE and
-DRM_IOCTL_QDA_GEM_MMAP_OFFSET.
+This commit adds FASTRPC_IOCTL_INIT_CREATE and process release on file close
+to the legacy FastRPC shim, routing them through the shared QDA process
+creation and release helpers.
 
-> The DMA API must never see
-> those bits, so they are stripped again before each free and mmap.
+> diff --git a/drivers/accel/qda/qda_fastrpc_shim.c b/drivers/accel/qda/qda=
+_fastrpc_shim.c
+> index fde9dcf7940ba..18f2c63437ae1 100644
+> --- a/drivers/accel/qda/qda_fastrpc_shim.c
+> +++ b/drivers/accel/qda/qda_fastrpc_shim.c
 
-[Severity: Low]
-Is this sentence accurate?  qda_dma_alloc() stores the plain DMA API
-address in gem_obj->dma_addr without folding in the stream ID, and
-qda_dma_free() and qda_dma_mmap() pass it straight through without
-stripping any bits; qda_gem_dsp_addr() folds the stream ID in on demand.
-The unused qda_soc_dma_addr() helper in drivers/accel/qda/qda_soc.h looks
-like a leftover from that earlier design (commit "accel/qda: Add DMA-BUF
-import" later deletes it unused).
+[ ... ]
 
-> diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
-> index ec1e891cbda82..524e0bb5b294d 100644
-> --- a/drivers/accel/qda/qda_cb.c
-> +++ b/drivers/accel/qda/qda_cb.c
-> @@ -20,12 +20,21 @@ static int qda_cb_setup_device(struct qda_dev *qdev, =
-struct device *cb_dev)
->  	if (!iommu_dev)
->  		return -ENOMEM;
+> @@ -102,6 +114,7 @@ static int qda_shim_release(struct inode *inode, stru=
+ct file *file)
+>  {
+>  	struct qda_shim_file *sf =3D file->private_data;
 > =20
-> -	iommu_dev->dev =3D cb_dev;
-> +	/*
-> +	 * The context bank platform device is destroyed when the rpmsg channel
-> +	 * goes away, but buffers allocated from it can be freed later still,
-> +	 * for example when a DMA-BUF fd is closed after the device node. Hold
-> +	 * a reference so the device outlives every buffer that names it.
-> +	 */
-> +	iommu_dev->dev =3D get_device(cb_dev);
-
-[Severity: Critical]
-Does get_device(cb_dev) actually keep the context bank device usable for
-deferred DMA frees and mmaps after qda_rpmsg_remove()?
-
-get_device() only defers kfree of struct device; it does not stop
-qda_cb_unpopulate() -> of_platform_device_destroy() -> device_del() from
-running iommu_release_device() -> iommu_deinit_device(), which frees
-group->default_domain, clears dev->iommu_group, and calls
-dev_clear_dma_iommu(dev).
-
-Once dev_clear_dma_iommu() runs, dma_alloc_direct() becomes true in
-dma_free_attrs() and dma_mmap_attrs().  A surviving GEM buffer freed
-later via qda_dma_free() then enters dma_direct_free() with an SMMU IOVA
-in gem_obj->dma_addr, leaking the vmalloc pages and freeing unrelated
-physical pages, while a concurrent qda_dma_free() can dereference the
-freed default_domain.  An mmap() on an exported PRIME dma-buf fd after
-removal similarly enters dma_direct_mmap(), mapping arbitrary physical
-pages read-write into unprivileged userspace.
-
-[ ... ]
-
-> diff --git a/drivers/accel/qda/qda_gem.c b/drivers/accel/qda/qda_gem.c
-> new file mode 100644
-> index 0000000000000..05c7ed29bfea7
-> --- /dev/null
-> +++ b/drivers/accel/qda/qda_gem.c
-
-[ ... ]
-
-> +static int qda_gem_mmap_obj(struct drm_gem_object *gem_obj, struct vm_ar=
-ea_struct *vma)
-> +{
-> +	struct qda_gem_obj *qda_gem_obj =3D to_qda_gem_obj(gem_obj);
-> +	int ret;
-> +
-> +	/* The fake offset only identifies the object, it does not index into i=
-t */
-> +	vma->vm_pgoff =3D 0;
-
-[Severity: Medium]
-Should this subtract drm_vma_node_start(&gem_obj->vma_node) instead of
-zeroing vma->vm_pgoff?
-
-With DRIVER_GEM enabled, DRM_IOCTL_PRIME_HANDLE_TO_FD exports buffers via
-drm_gem_prime_export().  When userspace mmaps an exported dma-buf at a
-non-zero page offset, drm_gem_prime_mmap() adds
-drm_vma_node_start(&obj->vma_node) onto the requested offset before
-calling qda_gem_mmap_obj().  Unconditionally zeroing vma->vm_pgoff
-discards that offset, so dma_mmap_coherent() silently maps page 0 instead
-of the requested range.
-
-> +
-> +	ret =3D qda_dma_mmap(qda_gem_obj, vma);
-
-[Severity: Critical]
-Should qda_gem_mmap_obj() guard qda_dma_mmap() with drm_dev_enter() and
-drm_dev_exit()?
-
-drm_gem_prime_mmap() calls qda_gem_mmap_obj() with no unplug check at all,
-and drm_gem_object_lookup_at_offset() on the accel fd only does an
-unlocked drm_dev_is_unplugged() check without entering drm_unplug_srcu:
-
-CPU0                              CPU1
-qda_rpmsg_remove()
-                                  drm_gem_mmap()
-                                    drm_gem_object_lookup_at_offset()
-                                      /* !drm_dev_is_unplugged() */
-  drm_dev_unplug()
-  qda_cb_unpopulate()
-    of_platform_device_destroy()
-      ...
-        dev_clear_dma_iommu()
-                                    qda_gem_mmap_obj()
-                                      dma_mmap_coherent()
-                                        dma_direct_mmap()
-                                          <-- maps IOVA as phys PFN
-
-On an exported PRIME dma-buf fd, this happens deterministically after
-qda_rpmsg_remove() without any race, mapping arbitrary physical memory
-read-write into unprivileged userspace.  Guarding qda_gem_mmap_obj() with
-drm_dev_enter()/drm_dev_exit() and returning -ENODEV when unplugged
-synchronizes in-flight mmaps with drm_dev_unplug().
-
-[ ... ]
-
-> +/*
-> + * Lets another context bank map this buffer when a session imports the
-> + * dma-buf this object was exported as: see qda_gem_prime_import().
-> + */
-> +static struct sg_table *qda_gem_get_sg_table(struct drm_gem_object *gem_=
-obj)
-> +{
-> +	struct qda_gem_obj *qda_gem_obj =3D to_qda_gem_obj(gem_obj);
-> +	struct sg_table *sgt;
-> +	int ret;
-> +
-> +	if (drm_gem_is_imported(gem_obj))
-> +		return ERR_PTR(-EOPNOTSUPP);
-> +
-> +	sgt =3D kzalloc_obj(*sgt);
-> +	if (!sgt)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	ret =3D qda_dma_get_sgtable(qda_gem_obj, sgt);
-> +	if (ret) {
-> +		kfree(sgt);
-> +		return ERR_PTR(ret);
-> +	}
-> +
-> +	return sgt;
-> +}
-> +
-> +const struct drm_gem_object_funcs qda_gem_object_funcs =3D {
-> +	.free =3D qda_gem_free_object,
-> +	.mmap =3D qda_gem_mmap_obj,
-> +	.vm_ops =3D &qda_gem_vm_ops,
-> +};
+> +	qda_legacy_ops_table.release(sf->session);
+>  	qda_legacy_ops_table.session_destroy(sf->session);
+>  	kfree(sf);
 
 [Severity: High]
-Does this compile at this commit?  qda_dma_get_sgtable() is neither
-declared nor defined yet, which fails the build with
--Werror=3Dimplicit-function-declaration whenever CONFIG_DRM_ACCEL_QDA is
-enabled and breaks bisectability.
+Can closing a /dev/fastrpc-* file after qda_rpmsg_remove() corrupt the page
+allocator when freeing session->init_mem_gem_obj?
 
-qda_gem_get_sg_table() is also an unused static function here because
-.get_sg_table is not wired into qda_gem_object_funcs.  Commit
-"accel/qda: Add DMA-BUF import" later adds qda_dma_get_sgtable() and
-assigns .get_sg_table, so qda_gem_get_sg_table() should move into that
-commit.
+During rpmsg teardown, qda_rpmsg_remove() calls qda_cb_unpopulate(), which
+synchronously invokes of_platform_device_destroy() on each context-bank
+device even while open sessions still hold buffers allocated from it.
+Despite the driver's get_device() reference, device_del() triggers
+iommu_deinit_device() -> dev_clear_dma_iommu(dev) and frees the default
+IOMMU domain.
+
+When legacy_session_destroy() later frees session->init_mem_gem_obj via
+qda_dma_free() -> dma_free_coherent(), dev->dma_iommu is already cleared, so
+dma_free_attrs() routes to dma_direct_free() instead of iommu_dma_free().
+dma_direct_free() then passes the IOMMU IOVA to dma_direct_to_page() and
+dma_free_contiguous(), feeding bogus struct page pointers to the page
+allocator while leaking the real backing pages.
 
 [ ... ]
 
-> +struct drm_gem_object *qda_gem_create_object(struct drm_device *drm_dev,
-> +					     struct qda_memory_manager *iommu_mgr,
-> +					     u64 size, struct qda_session *session)
+> +static long qda_shim_init_create(struct qda_shim_file *sf, void __user *=
+argp)
 > +{
-> +	struct qda_gem_obj *qda_gem_obj;
-> +	size_t aligned_size;
-> +	int ret;
+> +	struct drm_gem_object *elf_obj =3D NULL;
+> +	struct fastrpc_init_create args;
+> +	int err;
 > +
-> +	/*
-> +	 * Rounding up must not wrap, and the result has to be representable
-> +	 * as the size_t the allocator takes, so that no caller is given a
-> +	 * buffer smaller than the one it asked for.
-> +	 */
-> +	if (size > SIZE_MAX - (PAGE_SIZE - 1))
-> +		return ERR_PTR(-EINVAL);
+> +	if (copy_from_user(&args, argp, sizeof(args)))
+> +		return -EFAULT;
+> +
+> +	if (qda_shim_session_rejected(sf, args.attrs & FASTRPC_MODE_UNSIGNED_MO=
+DULE))
+> +		return -ECONNREFUSED;
 
 [Severity: Medium]
-Can an unprivileged DRM_IOCTL_QDA_GEM_CREATE caller trigger a
-WARN_ON_ONCE() splat or OOM with an oversized size here?
+Does forwarding args.attrs into qda_fastrpc_prepare_args_init_create() break
+unprivileged legacy unsigned-PD callers that set additional process flags?
 
-On IOMMU-backed context banks, __iommu_dma_alloc_noncontiguous() computes
-an unsigned int page count and calls __iommu_dma_alloc_pages() ->
-kvzalloc_objs(*pages, count) with default GFP_KERNEL before
-iommu_dma_alloc_iova() checks dev->coherent_dma_mask.  Passing 1 TiB on
-4 KiB pages overflows INT_MAX in __kvmalloc_node_noprof() and fires
-WARN_ON_ONCE(!(flags & __GFP_NOWARN)), while sizes between the 4 GiB or
-16 GiB DMA aperture and 1 TiB try to allocate pages up to OOM before IOVA
-allocation fails.
+Unlike drivers/misc/fastrpc.c, qda_fastrpc_prepare_args_init_create()
+requires CAP_SYS_ADMIN for any bit outside QDA_INIT_ATTR_UNPRIVILEGED, so
+unprivileged unsigned-PD clients using FASTRPC_MODE_DEBUG,
+FASTRPC_MODE_PTRACE, FASTRPC_MODE_CRC, or FASTRPC_MODE_ADAPTIVE_QOS now fail
+with -EPERM.
 
-Bounding size against the context bank's DMA address window here, and
-passing GFP_KERNEL | __GFP_NOWARN in qda_dma_alloc() (which also avoids
-order > MAX_PAGE_ORDER warnings on non-IOMMU banks), prevents both.
+In addition, qda_fastrpc_prepare_args_init_create() has an empty
+CAP_SYS_ADMIN branch that forwards arbitrary unknown attrs bits to the DSP
+and returns -EPERM instead of -EINVAL for unprivileged callers, contradicti=
+ng
+include/uapi/drm/qda_accel.h.  Documentation/accel/qda/qda.rst also
+contradicts both this commit message and the code by stating that signed
+process creation depends on device node permissions rather than a capabilit=
+y.
 
 [ ... ]
 
-> +	ret =3D drm_gem_object_init(drm_dev, &qda_gem_obj->base, aligned_size);
-> +	if (ret) {
-> +		kfree(qda_gem_obj);
-> +		return ERR_PTR(ret);
+> +	if (args.filelen && args.filefd) {
+> +		elf_obj =3D shim_import_fd(sf->session, args.filefd);
+> +		if (IS_ERR(elf_obj))
+> +			return PTR_ERR(elf_obj);
 > +	}
+> +
+> +	err =3D qda_legacy_ops_table.init_create(sf->session, elf_obj, args.fil=
+elen, args.attrs,
+> +					       args.siglen);
 
 [Severity: Medium]
-Should this use drm_gem_private_object_init() instead of
-drm_gem_object_init()?
+Should qda_shim_init_create() honor or reject a non-zero args.file offset
+when args.filefd is provided?
 
-QDA buffers are backed solely by dma_alloc_coherent() and never use
-base.filp, so drm_gem_object_init() creates and tears down an unused
-shmem/tmpfs file on every buffer allocation and subjects DMA buffers to
-shmem limits.  If shmem_file_setup() fails inside drm_gem_object_init(),
-this error path also frees qda_gem_obj without calling
-drm_gem_private_object_fini() to clean up obj->_resv and obj->gpuva.lock.
+In drivers/misc/fastrpc.c, fastrpc_init_create_process() passes init.file
+alongside init.filefd so fastrpc_get_args() computes the VMA offset inside
+the mapped DMA-BUF, matching what qda_fastrpc_invoke_legacy() does for
+legacy invokes.  Here args.file is never passed down, leaving
+ctx->args[2].offset at 0, so a legacy caller placing the ELF image at a
+non-zero offset in a DMA-BUF will silently hand the DSP bytes starting at
+offset 0.
+
+[ ... ]
+
+> @@ -210,6 +267,8 @@ static long qda_shim_dispatch(struct qda_shim_file *s=
+f, unsigned int cmd, void _
+>  	switch (cmd) {
+>  	case FASTRPC_IOCTL_ALLOC_DMA_BUFF:
+>  		return qda_shim_alloc_dma_buf(sf, argp);
+> +	case FASTRPC_IOCTL_INIT_CREATE:
+> +		return qda_shim_init_create(sf, argp);
+>  	case FASTRPC_IOCTL_INVOKE:
+>  		return qda_shim_invoke(sf, argp);
+
+[Severity: High]
+Can qda_shim_init_create() race with qda_rpmsg_remove() and use-after-free
+qdev->iommu_mgr?
+
+qda_shim_ioctl() only performs a point-in-time drm_dev_is_unplugged() check
+instead of holding drm_dev_enter()/drm_dev_exit(), so drm_dev_unplug() in
+qda_rpmsg_remove() does not wait for in-flight shim ioctls:
+
+CPU0                              CPU1
+qda_shim_ioctl()
+  drm_dev_is_unplugged() -> false
+  qda_shim_init_create()
+    copy_from_user()
+                                  qda_rpmsg_remove()
+                                    drm_dev_unplug()
+                                    qda_deinit_device()
+                                      qda_memory_manager_exit()
+                                      xa_destroy(&qdev->ctx_xa)
+                                    devres_release_all()
+                                      kfree(qdev->iommu_mgr)
+    shim_import_fd()
+      qda_prime_import_dmabuf()
+        qda_memory_manager_assign_device()
+          mutex_lock(&mem_mgr->assignment_lock)  <-- use-after-free
+
+Wrapping device access in drm_dev_enter()/drm_dev_exit() would prevent
+qda_rpmsg_remove() from tearing down iommu_mgr, import_lock, and ctx_xa
+while an ioctl is active.
 
 [ ... ]
 
 > diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
-> index 6ba2bbbf5fd53..3f1415177ce22 100644
+> index 0f97067d44990..a6dfacb6e588a 100644
 > --- a/drivers/accel/qda/qda_ioctl.c
 > +++ b/drivers/accel/qda/qda_ioctl.c
-> @@ -35,3 +37,46 @@ int qda_ioctl_query(struct drm_device *dev, void *data=
-, struct drm_file *file_pr
->  		return -EINVAL;
->  	}
->  }
-> +
-> +/**
-> + * qda_ioctl_gem_create() - Allocate a buffer the DSP can access
-> + * @dev: DRM device structure
-> + * @data: User-space data (struct drm_qda_gem_create)
-> + * @file_priv: DRM file private data
-> + *
-> + * Return: 0 on success, negative error code on failure
-> + */
-> +int qda_ioctl_gem_create(struct drm_device *dev, void *data, struct drm_=
-file *file_priv)
+> @@ -158,17 +158,36 @@ int qda_ioctl_invoke(struct drm_device *dev, void *=
+data, struct drm_file *file_p
+
+[ ... ]
+
+> +int qda_session_init_create(struct qda_session *session, struct qda_init=
+_create_args *create)
 > +{
-> +	struct qda_dev *qdev =3D qda_dev_from_drm(dev);
-> +	struct drm_qda_gem_create *args =3D data;
-> +	struct drm_gem_object *gem_obj;
-> +
-> +	if (args->pad)
-> +		return -EINVAL;
-> +
-> +	gem_obj =3D qda_gem_create_object(dev, qdev->iommu_mgr, args->size,
-> +					file_priv->driver_priv);
+> +	return qda_fastrpc_invoke(QDA_FASTRPC_RMID_INIT_CREATE, create, session=
+);
+>  }
 
 [Severity: High]
-Can qda_ioctl_gem_create() race with qda_rpmsg_remove() and hit a
-use-after-free on qdev->iommu_mgr?
+Can a second INIT_CREATE on the same file free the live DSP process heap
+session->init_mem_gem_obj while the DSP is still running on it?
 
-drm_ioctl_kernel() only performs an unlocked drm_dev_is_unplugged() check
-without entering drm_unplug_srcu, so drm_dev_unplug() does not wait for
-in-flight calls here:
+Nothing serializes QDA_FASTRPC_RMID_INIT_CREATE per session or rejects a
+repeat call when session->init_mem_gem_obj is already set, and
+qda_fastrpc_invoke() unconditionally calls qda_session_set_init_mem() after
+qda_fastrpc_invoke_common() even when err is non-zero.  Because
+qda_session_set_init_mem() swaps the pointer with xchg() and immediately
+drops the previous reference via drm_gem_object_put(), a failing or
+concurrent second INIT_CREATE unmaps and calls dma_free_coherent() on the
+active process heap, triggering SMMU faults or a DSP crash.
 
-CPU0                              CPU1
+[ ... ]
+
+> -int qda_release_dsp_process(struct qda_dev *qdev, struct qda_session *se=
+ssion)
+> +int qda_release_dsp_process(struct qda_session *session)
+>  {
+>  	return qda_fastrpc_invoke(QDA_FASTRPC_RMID_INIT_RELEASE, NULL, session);
+>  }
+
+[Severity: Medium]
+Does qda_release_dsp_process() send INIT_RELEASE to QDA_ROOT_PD instead of
+QDA_USER_PD after a failed INIT_CREATE?
+
+When QDA_FASTRPC_RMID_INIT_CREATE fails (for example, interrupted with
+-ERESTARTSYS after the DSP has already mapped the heap), qda_fastrpc_invoke=
+()
+still records init_mem_gem_obj on the session so close will issue
+INIT_RELEASE, but only updates session->pd to QDA_USER_PD when !err.
+qda_fastrpc_prepare_args() then initializes ctx->pd from session->pd (still
+QDA_ROOT_PD) and does not override it for QDA_FASTRPC_RMID_INIT_RELEASE, so
+the user-PD process is never torn down before qda_session_release() unmaps
+and frees init_mem_gem_obj.
+
+[ ... ]
+
+> diff --git a/drivers/accel/qda/qda_legacy_ops.c b/drivers/accel/qda/qda_l=
+egacy_ops.c
+> index 74ee4995350e2..0fb52c48e72be 100644
+> --- a/drivers/accel/qda/qda_legacy_ops.c
+> +++ b/drivers/accel/qda/qda_legacy_ops.c
+> @@ -38,6 +39,46 @@ static void legacy_session_destroy(struct qda_session =
+*session)
+>  	drm_dev_put(drm_dev);
+>  }
+
+[Severity: Medium]
+Can ctx->put_work use-after-free qdev after legacy_session_destroy() drops
+the drm_dev reference?
+
+legacy_session_destroy() calls drm_dev_put(drm_dev) immediately after
+qda_session_put(session) even when an in-flight qda_fastrpc_invoke_ctx
+(such as an INIT_RELEASE that timed out in qda_shim_release()) still holds a
+session reference and a raw ctx->qdev pointer:
+
+CPU0                              CPU1 / kworker
+qda_shim_release()
+  legacy_release() -> -ETIMEDOUT
+  legacy_session_destroy()
+    qda_session_put(session)
+    drm_dev_put(drm_dev)
+                                  qda_rpmsg_cb()
+                                    qda_fastrpc_claim_response()
+                                    schedule_work(&ctx->put_work)
+                                    drm_dev_exit()
 qda_rpmsg_remove()
-                                  drm_ioctl_kernel()
-                                    /* !drm_dev_is_unplugged() */
-                                    qda_ioctl_gem_create()
   drm_dev_unplug()
-  qda_cb_unpopulate()
+  qda_fastrpc_flush_pending()
   qda_deinit_device()
-    qda_memory_manager_exit()
-      kfree(mem_mgr->devices)
-      mutex_destroy(...)
-  /* devm frees qdev->iommu_mgr */
-                                      qda_memory_manager_alloc()
-                                        mutex_lock(&assignment_lock)
-                                          <-- use-after-free
+  devres_release_all()
+    drm_dev_put() -> frees qdev
+                                  qda_fastrpc_context_put_wq()
+                                    qda_fastrpc_context_free()
+                                      xa_erase(&ctx->qdev->ctx_xa, ...)
+                                        <-- use-after-free
 
-Bracketing the device and memory-manager access in drm_dev_enter() and
-drm_dev_exit() ensures drm_dev_unplug() drains active allocations before
-tearing down the context banks and qdev->iommu_mgr.
+Tying the drm_dev reference to qda_session_release() (or the invocation
+context lifetime) would keep qdev alive until put_work finishes.
 
 [ ... ]
 
-> diff --git a/drivers/accel/qda/qda_memory_dma.c b/drivers/accel/qda/qda_m=
-emory_dma.c
-> new file mode 100644
-> index 0000000000000..cab941e4abf98
-> --- /dev/null
-> +++ b/drivers/accel/qda/qda_memory_dma.c
-
-[ ... ]
-
-> +dma_addr_t qda_gem_dsp_addr(struct qda_gem_obj *gem_obj)
+> +static int legacy_release(struct qda_session *session)
 > +{
-> +	struct qda_iommu_device *iommu_dev =3D gem_obj->iommu_dev;
+> +	/* Only a session that created a process has one to release */
+> +	if (!READ_ONCE(session->init_mem_gem_obj))
+> +		return 0;
 > +
-> +	/*
-> +	 * A buffer only loses its context bank in qda_dma_free(), by which
-> +	 * point nothing can still be packing it into a message.
-> +	 */
-> +	if (WARN_ON_ONCE(!iommu_dev))
-> +		return gem_obj->dma_addr;
-> +
-> +	return gem_obj->dma_addr + qda_soc_sid_offset(iommu_dev->soc_data, iomm=
-u_dev->sid);
+> +	return qda_release_dsp_process(session);
 > +}
 
-[Severity: Medium]
-Should qda_gem_dsp_addr() return u64 instead of dma_addr_t?
+[Severity: High]
+Can legacy_release() use-after-free qdev->iommu_mgr when a /dev/fastrpc-*
+file is closed after qda_rpmsg_remove()?
 
-drivers/accel/qda/Kconfig permits 32-bit builds without
-CONFIG_ARCH_DMA_ADDR_T_64BIT, where dma_addr_t is 32 bits wide.  Because
-sid_pos is 32 or 56, narrowing the return value to dma_addr_t silently
-drops the stream ID, causing all DSP accesses on those builds to resolve
-to context bank 0.
-
-[ ... ]
-
-> +int qda_dma_alloc(struct qda_iommu_device *iommu_dev,
-> +		  struct qda_gem_obj *gem_obj, size_t size)
-> +{
-> +	dma_addr_t dma_addr;
-> +	void *virt;
-> +
-> +	virt =3D dma_alloc_coherent(iommu_dev->dev, size, &dma_addr, GFP_KERNEL=
-);
-
-[Severity: Medium]
-Are coherent allocations on 34-bit Kaanapali CDSP context banks still
-clamped to 32 bits here?
-
-dma_alloc_coherent() uses dev->coherent_dma_mask (passed to
-iommu_dma_alloc_iova()), whereas qda_create_cb_device() calls
-dma_set_mask() instead of dma_set_mask_and_coherent().  Because
-platform_device_alloc() sets dev.dma_mask to &pdev->platform_dma_mask
-rather than aliasing &dev.coherent_dma_mask, dma_set_mask() leaves
-coherent_dma_mask at DMA_BIT_MASK(32), so sessions on 34-bit CDSP banks
-hit -ENOMEM once active allocations exceed 4 GiB.
+qdev->iommu_mgr is allocated with devm_kzalloc(qdev->dev, ...) in
+qda_init_device(), so once qda_rpmsg_remove() runs qda_deinit_device() and
+returns, devres_release_all() frees qdev->iommu_mgr and qdev->ctx_xa is
+already destroyed.  Because legacy_release() skips any unplug check,
+qda_release_dsp_process() runs qda_fastrpc_context_alloc() on the destroyed
+ctx_xa and qda_fastrpc_prepare_args_release_process() -> alloc_kernel_gem()
+-> qda_memory_manager_assign_device() locks mem_mgr->assignment_lock inside
+the freed qdev->iommu_mgr before qda_rpmsg_send_msg() ever checks
+drm_dev_enter().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qda-v2-v5-=
-0-dedb074068b7@oss.qualcomm.com?part=3D6
+0-dedb074068b7@oss.qualcomm.com?part=3D16
