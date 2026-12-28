@@ -1,95 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455085;
-	b=miAP2QXUwI40FIDrEyjRgzbssgQlaQPXnp4uwog7ZzGO/0kBxluKbC6Yt36n0otywGIi
-	 t0ytK5VIwkLP2/EILfpph4KwUcE3lK1e48LX/wUbuRgvvZ0S55AxpWbLCV/ufbVVStTJk
-	 W6UKUuizv4zCIgNkelFMnKXqz5u8vbu9HcJ74dykwBVzwBtZF6Fu1xWro4mo+h79r+wLO
-	 p5ByX2Iq0+/6FFQ0DskpJWDSU0FUpG8VEUeUcfGjN+0F0BesqDKuku1UjpZqUsuOU64cy
-	 OqHI8v0FwsCM0Sx/dto1G9XCl/Ct0ZF/7Gz8mFpmvQ//Q+0kipI5kflmBCxU5RVQNOg==
+	t=1798455095;
+	b=0yqfpyOMRiQai5L8zOXblgAq7SUzHxv1C9lOQfv/wCxRR7lqj1qiAegDIb57R3Yhd6Tf
+	 ZXdWs35hyqiJFFmSCv+B5Ly/zrs5no+MuufL1sgAZBQAQDY0Yf/1JTSDYFvtnD4+p1RlW
+	 9HmCsP5pcqCLRZalrbLU7jCRrpVm0Rv8vwDoGlP/ioeyPywdI5MfewocwGsEvrVOYBJPR
+	 7k2vgbqc3IMN2oiER7AdNHooeB52IEGQ8N6pr2Ms7vzTMzJAkrb3GBC3cpokfMSxALRKp
+	 B7PDQ36eEzdbh9mTm7Bq+uXFv7MWRdLBJrm6UMq9vny6zyGqvnX48VRCe/RplvKEq7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455085;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=X1Kkfa7GxaXKWYwOI3VtzZ2F8tUsaq0eO1yzXbAcfbE=;
-	b=IbsMvck+OsC+G5j9SbcfxU0eC8/wyd1cOJn+FhcDpVzQtG9Q7/CrvfaHSBAYYYzt9+06
-	 5FpBPygns8HpN/2tUCJuMIAqTzJmPENrhGns17WCpx8m9gWNOZ5GDtdJU7Z9kBrQqfXQz
-	 KLcJSJJXO76ISHSqUtsTKcQ5hFcZ9/VgvYhFaNDDaBt+Usln4qe/pMu+6TRc+N0FoQE1d
-	 sRSUiXZiqj59XrCI4ZbRGnfLoQ2IV6HDOWGzFsSjDPKfe/t1AWsl/wsj+uMCuMcGNyP5q
-	 0U9xOZBxRvTpLDwXXa+8x9zIe9rmTA/IqnBEuD8iKUf92pieBmxuqnXsI+qgJ7c16AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455095;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=9MxaS0RAD/qJU2aN1dVJb6V+mILshZC0+2zCN2x0ieA=;
+	b=Wo5vwHWpIflsP5qfcOGVIQt2pfo+5psyhvBHHvVS6RyOv1UG+h0XWOeGFGZl/asNNaui
+	 5VsetVsKNdhX6NUzwWxj4HI5KCFuDvXROyPFrJNpQTV1uaKyp45H7pQDHgRKn9l87pGA+
+	 9psnimrENSvr3Qs1XLOY1Cphk9o1VKXuK/B9NPR7+XsYuNzXiwdxdkuyPo81s9d/lKy1X
+	 RkvpBnpoyahu+TKDzvMFVIK55e39uxNuYZZ8vjTzG9TEkNAeAJwwhQBg+TWoYhcQBJSv1
+	 cFOhJghipYdX6iNEIU1HxY/bKxlQr9SZA1hJaOM+MIOvgyK4WtCfmjT33Sc8JNRvsTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=solkMfA9;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TjLadvqV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GQpcsHVQ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCD9606A682
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFCD9606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DBB606A683
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:51:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DBB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=solkMfA9
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so35480485e9.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 02:51:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TjLadvqV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GQpcsHVQ
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSAGm6j3820086
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:51:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	9MxaS0RAD/qJU2aN1dVJb6V+mILshZC0+2zCN2x0ieA=; b=TjLadvqVDkcSLy6I
+	PL5IXSaW+em9RynHfBVnJFKQSGcwtsv+SPloxAqQ+CUb7hF0xomHGiC6Iq+2h2bd
+	rL8tSMPgLWajeMS7sUcDiOiQYLBBmSFyu336YUoQSP2rVjVS68FLaWE1+4WiDLdW
+	I8I4l3ZtGUhhKhpImX7ULLNEj8Ez0LqXvTg+kRmTFnwKyIrsqvhFKA5PKNAQYGY6
+	t8E1CwMp4hrIWHDoS3h2kmfMpc9NeRO2OxqQ7vd019CeC1feXDBWDRAb5psWRuF1
+	Y54AU84s8enxKozlsPGmM7aYzD3kJNUyuAleneUqFtJt1nQtcq2qhysHwcLKe+9o
+	IzidSQ==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4junver2ms-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:51:34 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bbd9ebc831so3761017a91.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 02:51:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798455083; x=1799059883; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X1Kkfa7GxaXKWYwOI3VtzZ2F8tUsaq0eO1yzXbAcfbE=;
-        b=solkMfA96PS1kpHOG4zjpOq1glp2yHUz3uVDhDqaNWRYafnY/n5RYYEitWF/rmODq3
-         hYj5hsW1wUAV3j0DFMOMXwNfgJyYOKYvOstZInrdbf9WW7fEhYqzpn5aaegZZ6dl2pyh
-         595EcSFF5OJaLdRtp8JZQE1fwvXpDPDHMZiIF/SeoEsNb5oDu72jpTiHzfxXnMnn4IWM
-         eq3O32JjoC0G4v0puDKbQy3k76/bU5BOqlSsjvU9yftUMuPICfLioewQLNj4y6ULxhtI
-         R+izzJLHROz6+t1KO8ZVWXYcULEH4bN4Zzxo9C7DMRjonksqP8H5bPGMRkO9cFlPGH4V
-         UzFA==
+        d=oss.qualcomm.com; s=google; t=1798455094; x=1799059894; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9MxaS0RAD/qJU2aN1dVJb6V+mILshZC0+2zCN2x0ieA=;
+        b=GQpcsHVQ+rlKBxDW+SJPeABin3/nDcgoxDilmWl3Qjtr2KVmUjeKsl4VRZpJRfz0EF
+         GO4EdMt82jBZL2jsZ+Mt9NHzGjkBKjI8RArsMsfz4mxxPPQLRRxcImAdd4mUe192S1HU
+         tRd9pqxWRDaWHlHf14KG7UVJzcCWj8sfT79ruk3ZMdItJowodm1/4Ee7xbmX4QTR5Mty
+         2kKU0G/Ce04lD/oTiCr7hn+yjwtJfaKSiNZSzOOWSF6aHDphBFfW8qo/tTk0GUqe0STy
+         46/eYE/AisCRKmS3/KWWGTuo73Em6FuBXKdSFjiib8p1W+MqA/rRtS/L+56OmyvPefpp
+         J1HQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455083; x=1799059883;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=X1Kkfa7GxaXKWYwOI3VtzZ2F8tUsaq0eO1yzXbAcfbE=;
-        b=rtAJG/fT4qpq5PD14SwT7fCr8QXfyjvQrT4B7qSDfJ2M8lGQHQMNmfjnfEOjil0n62
-         XjL58kp7sUREQb8lRO/k80qEPBTwrLcU2UKdSfR4sTjObZsaPIzEeMyPpPNgyWXg9s3U
-         mKz2vP9lzUfS2RkF5RS8n2ggXdctJeJecrymgbNG1BaHeJZw4llGuMllP72D5hKKTsWD
-         ZyN6JNBMJmfwDfSHNWHPc1asH9uUVaUCKwiKJ+gqtCGIoIF0j9fzu+SYE2MKNOLqyh2T
-         uzw2zGrv6KBunVrPwytJWEy1e86Db8M54qlYdCNvW6OBlp0RYnq78h+Y2rN70iWJkW7h
-         Indw==
-X-Gm-Message-State: AB4q+uGjZXpqNXI0rLWjdlrsq0zw7d3Gh75XlCek35q7VEMun3M+tER4
-	bppibKAkPlznqFnZfSAOqC4WsWoJa0Tf5W0bQX4OPpVQbOp2MPPZLYhsQNMrkCbxHzg=
-X-Gm-Gg: AZFdTZfmh+HWBzmRtBvJaZC2Z1PbVX9z9k3xKioJWCtpezR4u8H9ch0mC53Idh9tVHZ
-	Rx2i5rWIDT7sPhF06qx1vh/iiPQqTHDL/WsTNG/Au/wmt+udqac2AWdHpT6ZupbO9taU+57jvZJ
-	DoOyKC+LdGPZl9p+vrgw+ruWKaxlUGUpYZd47oV+AsSJ8/taynaEvi0sJfDiMcTwyJFQ8wS72kM
-	F9sQck3fv82C0pOCOyjKSYx+I+B0q0hTeZjs7jvh+5SByDpb+rX+1LdNn/7N1c8609mk6z3KJlY
-	UNYdQENWo8F9nUvfGNslDYfyEzb3eSjPx8EccsZBD3nKy7DD3P+jLjmqVRaeIwaZXD24P97/mx2
-	la1BmYjufjNGXtZq2Tm59BzT5Rghz1k+1WuUCshnMWjxtJF4v7ycqBfDs7seWdfRsOKIEZ5xhwD
-	4T2ahPuTWsQQYekTPn0x9kjKDDfRTi0moK5w/tvTCTW8ldHbqZfFVNLTV55f52n0HUSUb4g283S
-	C82OhDiqpuxC54kNfG4UTGx39C1r/nTzHuyzA1SSU7B3BMX92sHadclhjHl46RBSmXi3Auwifxu
-	Q1UMxDsdXBFtHLsOjMf1GMAu6lSfAm44Tt83KraG/6Lt9W/yzaU4a+hQXLBPFWmNprQ2/Ic5K5e
-	LTE49
-X-Received: by 2002:a05:600c:83c4:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bdcf8a0addmr284838865e9.18.1798455083205;
-        Mon, 28 Dec 2026 02:51:23 -0800 (PST)
-Received: from linaro.org ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm722133815e9.0.2026.12.28.02.51.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:51:22 -0800 (PST)
-Date: Mon, 28 Dec 2026 11:51:18 +0100
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 2/9] pinctrl: qcom: spmi-mpp: Make direction changes
- exclusive
-Message-ID: <azI_JgUpNsJhPkEb@linaro.org>
-References: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
- <20261228-spmi-mpp-fixes-v1-2-6892b3a73c69@linaro.org>
- <sashiko-outbox-290226@kernel.org>
+        d=1e100.net; s=20260707; t=1798455094; x=1799059894;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9MxaS0RAD/qJU2aN1dVJb6V+mILshZC0+2zCN2x0ieA=;
+        b=amyMov3B3S/g5amozYdwvQ262x6FTMO1SVv2Rm+uoV23C1FqdbehI/T4SYN91nqXJl
+         xdbi412AgmZ//z2P7Jzv7ucGSFX71vk5MGJ2Tqo6IOc4auVsTBU3fi1SsIt5ZagsJ43S
+         dadUb6uQTRRrtrbAx9Dgj0mD5Nyz/SdSlSDWoVy3vpPSdAzEORfPRRCP57qMHALotUP/
+         l6IPrW1KV5S6Fnj7DfJ7MWUjpLnDj4sLSSzWa2SbzwiC+y+yKSnJHAFthz170wqX5A8S
+         NiJLE3NB5agqMrom57snLt9xx+j6Kjiq2WxzfAWrdAY3xupye72iBlHxTXM4RGAvSht1
+         ykYg==
+X-Gm-Message-State: AB4q+uHrA43MjbtokxoP5Iueu3qWafEwWv4BlFkfXYMVgXn52nkZ51+T
+	+VGsZke+jZH8Myn3OafUV8RsIvmeFbiWj2wmO0pAIjjQK2OQtza5XthW/ZDU82lAXIBC4KsSV+7
+	uWLOamSNPb3AjqwzNA9SRK79jgdF57r+o9ldx+vfvVR3JbSc1kUDyoYOw+0sZLtioEJQg
+X-Gm-Gg: AZFdTZchQswu9WSCz9CpHOLBLM3TGAol/hFPthbyJceTSNXaFB8RwXwLObMCmZVML52
+	rDamIp6sRUb1F5QGf9JcOsj/g/KbAeEy4sWavHd3K+6XVBl278BQ9tTtqALozK5UTnMpqlnKzcK
+	XmErRWpgo58XcTHnF3BjvnPGbOW4cbvrjV09Z7vECR5GQHMMIOEhqop5HvpuVDxMOUpyPYHSToR
+	EvJSQ6KWeyi1ZauFOtehuumbI6t3Xs2wO5ZVX/kuZcFVhUpAxEH0bKCK1IqpXKjh44ovJJNcfhN
+	m9X8v0c6J1akwQfHzSOJPcYuB28Js9PTbAGrxLUCMJlesFweraMKFXSTLjFZCQrxYpbOktMvPXk
+	qKOz5ScP4igg/yjYSYhZz6MqcgTMm7STNZrK5mXORROIIJ4F0Ix1CPCIo0w1wcaSeu0q1+Z4GrO
+	N/qBAnTdw=
+X-Received: by 2002:a17:90b:3d8a:b0:3bc:2e3c:b7e3 with SMTP id 98e67ed59e1d1-3bc2e3cb8a3mr7432152a91.56.1798455093799;
+        Mon, 28 Dec 2026 02:51:33 -0800 (PST)
+X-Received: by 2002:a17:90b:3d8a:b0:3bc:2e3c:b7e3 with SMTP id 98e67ed59e1d1-3bc2e3cb8a3mr7432125a91.56.1798455093293;
+        Mon, 28 Dec 2026 02:51:33 -0800 (PST)
+Received: from [10.219.2.72] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb971ad0c3sm18050980a91.1.2026.12.28.02.51.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 02:51:32 -0800 (PST)
+Message-ID: <9a9cafdd-f24b-4748-990a-e0a858867741@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 16:21:28 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -99,111 +114,65 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-290226@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] dt-bindings: pinctrl: qcom: Add QCS615 LPASS LPI
+ pinctrl bindings
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Bjorn Andersson
+ <andersson@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261117075100.272535-1-karthik.s@oss.qualcomm.com>
+ <20261117075100.272535-2-karthik.s@oss.qualcomm.com>
+ <f290ccf7-1475-44c2-8152-b88db79d46fb@kernel.org>
+Content-Language: en-US
+From: Karthik S <karthik.s@oss.qualcomm.com>
+In-Reply-To: <f290ccf7-1475-44c2-8152-b88db79d46fb@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=P42vFSAu c=1 sm=1 tr=0 ts=6b323f36 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=RNBaOA7U7YlJmn67oloA:9 a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-GUID: 93Gjzv4EIDJTQhNH6PEk7zn7fAz3w8Jb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX5dBn1UprSD1R
+ qcBF4wB+du6yb2sFRt/QD4FJDxFjXLajBlo1kQLomuSSL7TO116Ddbj1b5q5zedV1yu4hIrXHQB
+ bA2E2Jhyaju9eriXOp0x754PuOYC7D9v3nSdOdrkOuV9XATaaR1ZlDg1ceaJDo7O1KJY37vM/cu
+ GzuSktT8VwYRKe4IVPAp5cRyhk3uQf5B/eQjjtZmt9AVpgisOGI2W7WN6kYRNiFz6j9rEM65wGM
+ yoo0zO+BDHbgpLNVUOjcToaiuFLwy7RB8Ixw6dKeGtz7qWBvcXXtvox4oS7UmnV4yOVLkrmt5wR
+ oHkekBi1Kwbz2r4h8bITT7X6NLaYQJkiSLOEpbg7PtwzEYD1zWSG4oZ9IP+LSXV9+a3aAGcsjMj
+ IIn5HCrj7otaDsoJFi5/WXmqKWOXPVM3vUTU5m0Iy8rHPaLhTWQC8XJxSocXa8bApqW7pntC+XY
+ qpou3XTHOb+eRQ/cJzA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX5KILhyK9BjPR
+ Yy+UkScDbZFCOLeH+tGLomaX7tBtGAcqOsMXjCk1sNGuiJo7/HCrJvNPMfWll7fotkokq0fPjf7
+ fJsHCeamopCEwkxfRQWgc7G+h8PnI3g=
+X-Proofpoint-ORIG-GUID: 93Gjzv4EIDJTQhNH6PEk7zn7fAz3w8Jb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
+ suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 priorityscore=1501
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612280042
 
-On Mon, Dec 28, 2026 at 10:30:27AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] pinctrl: spmi-mpp: pmic_mpp_config_set() output-disable drives
->   OUTPUT
-> - [Low] pinctrl: spmi-mpp: missing PIN_CONFIG_OUTPUT_ENABLE in
->   pmic_mpp_config_get()
-> --
-> 
-> commit d67827d4c2615e021c9988ab0aa77801ebcd34ce
-> Author: Stephan Gerhold <stephan.gerhold@linaro.org>
-> 
-> pinctrl: qcom: spmi-mpp: Make direction changes exclusive
-> 
-> This commit updates pmic_mpp_direction_input() and
-> pmic_mpp_direction_output() to disable the opposite direction when
-> switching GPIO direction, and adds PIN_CONFIG_OUTPUT_ENABLE handling to
-> pmic_mpp_config_set().
-> 
-> > diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-> > index b429957c2ce99..e91fe10db9b31 100644
-> > --- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-> > +++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-> > @@ -450,6 +450,9 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
-> >  		case PIN_CONFIG_INPUT_ENABLE:
-> >  			pad->input_enabled = arg ? true : false;
-> >  			break;
-> > +		case PIN_CONFIG_OUTPUT_ENABLE:
-> > +			pad->output_enabled = arg ? true : false;
-> > +			break;
-> >  		case PIN_CONFIG_LEVEL:
-> >  			pad->output_enabled = true;
-> >  			pad->out_value = arg;
-> 
-> [Severity: Low]
-> What happens if a pinconf caller passes PIN_CONFIG_OUTPUT_ENABLE with
-> arg 0 (such as output-disable) when pad->input_enabled is false?
-> 
 
-This cannot really happen in practice because the DT bindings do not
-allow it. It's only for internal use here.
 
-> Because pmic_mpp_config_set() is the public pin_config_group_set
-> callback, this now succeeds instead of returning -EINVAL and sets
-> pad->output_enabled = false with pad->is_enabled = true.  In
-> pmic_mpp_write_mode_ctl(), when both input_enabled and output_enabled
-> are false, the else branch still programs PMIC_MPP_MODE_DIGITAL_OUTPUT
-> (or PMIC_MPP_MODE_ANALOG_OUTPUT), so hardware actively drives the pin
-> while pmic_mpp_config_dbg_show() reports it as an input.
-> 
-> Handling (!pad->input_enabled && !pad->output_enabled) in
-> pmic_mpp_write_mode_ctl() or keeping the direction change in an internal
-> helper would avoid exposing that mismatched state.
-> 
-> [Severity: Low]
-> Should pmic_mpp_config_get() also handle PIN_CONFIG_OUTPUT_ENABLE to
-> match pmic_mpp_config_set()?
-> 
-> Because pmic_mpp_pinconf_ops.is_generic is true, debugfs pinconf-groups
-> queries PIN_CONFIG_OUTPUT_ENABLE through pin_config_group_get(), which
-> falls through to -EINVAL and omits the output enabled state.  Matching
-> the PIN_CONFIG_INPUT_ENABLE case in pmic_mpp_config_get() would keep
-> get/set symmetric.
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org?part=2
+On 11/17/2026 3:51 PM, Krzysztof Kozlowski wrote:
+>> +      function:
+>> +        enum: [ dmic1_clk, dmic1_data, dmic2_clk, dmic2_data, gpio, i2s1_clk,
+>> +                i2s1_data, i2s1_ws, spkr_i2s_mclk_a ]
+> It's the first time spkr_i2s_mclk_a name appears. Are you sure that is
+> the name of the pin function in the datasheet? You won't be able to
+> change it later.
 
-Anyway, I added the following fixup locally for v2 that should fix
-those.
+yes, this is the name of the pin function in the talos LPASS HPG.
 
-Thanks,
-Stephan
-
-diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-index 4611b95bdedf..ac30c0552f92 100644
---- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
-@@ -379,6 +379,11 @@ static int pmic_mpp_config_get(struct pinctrl_dev *pctldev,
- 			return -EINVAL;
- 		arg = 1;
- 		break;
-+	case PIN_CONFIG_OUTPUT_ENABLE:
-+		if (!pad->output_enabled)
-+			return -EINVAL;
-+		arg = 1;
-+		break;
- 	case PIN_CONFIG_LEVEL:
- 		arg = pad->out_value;
- 		break;
-@@ -494,6 +499,13 @@ static int pmic_mpp_config_set(struct pinctrl_dev *pctldev, unsigned int pin,
- 		}
- 	}
- 
-+	/*
-+	 * Neither direction would be enabled, which the mode encoder turns
-+	 * into digital output. Reject it before any register is written.
-+	 */
-+	if (!pad->input_enabled && !pad->output_enabled)
-+		return -EINVAL;
-+
- 	val = pad->power_source << PMIC_MPP_REG_VIN_SHIFT;
- 
- 	ret = pmic_mpp_write(state, pad, PMIC_MPP_REG_DIG_VIN_CTL, val);
+Thanks and regards,
+Karthik S
