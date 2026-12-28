@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439430;
-	b=fzidWncWAvmS5JtUTRyWJzrWdw4VTjKDCk4nOvxV+dwW/5/PegabrtvstrRW9XXF3oEF
-	 oNdH5VBhKzkyyIi6eXxGRRd7ooEbxn/cEUdje4d1CNdulsu8QOeCqfySzsQLr9JVLoNDd
-	 XYK10HqCdh5APvTRauXdJaXsS1SiME0MPScs4nLxj1Mz2Yw9bZzNdMhyF0jIaFfnhJ26x
-	 jU/9E+rFBKNARJjat7e1KUIAuIBSKIgdKrpqBip9Cn6NeQsLOKjjDwvXKfXky1rZP03I/
-	 dEmR/hTQMbAp7WrW663eLul7HwyjUhrzsyC7dWWzf30kDJbV3f4A3tMHDb3PlNQ4qwg==
+	t=1798439425;
+	b=liJna90VL5Wf3QJOWr54DZKUEOsc57uUoxKiN27ssQbanrkvGjjsDvQzec5yjhLsgCyx
+	 jDB4tUE/h2Zv0W+xkhFrg7avzLWDihAz0ijAdbSKm90l/VSo2iKVNFWMt6NpFFbMJmzWF
+	 2d3NE/cu8esFHZeaF9ieRMSdDJNfeFTrza1F3OaOVMjE4s+kuLQPhuzCFnpa6cjbp7eAU
+	 K6eP65kSwQ9i7j/zgND6Qtj8Pjp/wlGy28CIabrF5l/1NY467NXw2pWtXCDBEiN3KwAg5
+	 PY09pwM2M24MwfwU8yxBjuQNYZpVnOUKuwiAEUJdNxVmS7w6oCfqY1JprtEddOYESFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439425;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=uxv6ZJ6pnBSOMxalDoLTC9zkq+nd6BCaJBe4K+Su2nk=;
-	b=0G5S9p7LFXSzaE4wLqnMd+K4jUDNugP2KogKK/aL3oEpF/vOgofOwi7VZk7UzYOmBFaO
-	 rcCHVKRxGmAFTTOTjbdzzbXDXBjQhBjXZ+qhtGzRI7IpSoNRA3Ee01/YZjhzAlIhU992T
-	 4feDTEE8HDdKWYyj4Etlj61WqJPgGBOduoapxRXVWGoTQHETs02ZK/hQLhk0R1sQdjcs4
-	 1taQsb5NvpMuUm3f5R0zlVvXDQ+PyvI0oL3Ywix8i7VxxD1j4Zxi7h5ZWCIK4LasZCyva
-	 eFquWXMGUk/xSdJJSCqcOAG6CBrAeXkPLo08HitPsBbKLJREmMyqTGvwa5siLH2A/vA==
+	bh=/lwILlND8JfJHFmBwpfF87/uRMwxS0bYPAkJB7OpFpY=;
+	b=cmqY4dWHm7PYQ6Dv1LBRZ6vuWRExT5WS/ZohFcivlsiytOSkj4qD15zY6sLOu4uHZusA
+	 n6aJUmb6vn6/ALhEbwmyIo8L2UJ+Am4ylZYyJ8HKYzQs5maqZqYgMf1VKY54kzyzEdWlP
+	 HMn7tGURKjcYy+AOXiWcaqEf/QDRepxJb91iHi6P5YVKOCh+haPFqxYLKz+RWYKJJTp2J
+	 lysNNhiBeIb0sISkWsa81ywtHvxlENYBEmeJECKZgqx08bNdLbd4vqqqN8qPOCWFmb8as
+	 l1AjcPAEIZlC9jd0yc3UVCk48tywhQ+FCtPZFRHKXegA+ISwnlzTnLm109KFM1531qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pzcx+TiX;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="D10P/87s";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6971560A3835;
-	Mon, 28 Dec 2026 06:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6971560A3835
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B70F60A2607;
+	Mon, 28 Dec 2026 06:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B70F60A2607
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pzcx+TiX
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=D10P/87s
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ux
-	v6ZJ6pnBSOMxalDoLTC9zkq+nd6BCaJBe4K+Su2nk=; b=Pzcx+TiXMdmRdIi+xW
-	89wKY6hlDlAJXp59AicSdQHlk402JIAVpaxbv4vs62Vt46w/w25ZGER+rOUkDCkH
-	yWxmArhcyeYe6nxmnSApnpYsxK2QR8mDA1aGMkhfUQJe4SFGuxEMYczOF3YorneM
-	4WBQ3GOZzVTkkspfqZM9Sorvc=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/l
+	wILlND8JfJHFmBwpfF87/uRMwxS0bYPAkJB7OpFpY=; b=D10P/87sAiFw9weaAC
+	hhNHrKzB6uKTzVsTaePEULCCYauPGWMERkONFMzEsYN+vpobT/CQ41QUZdpUs8Jk
+	Kd6jqXe/n3g7KukJOUDhTFDrudf5JI6Jm8CzsXNfC5cEdTzHsParKsXhtbxVi1JF
+	fSthAaoWCEWaz+oRBJPsBE2/4=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S5;
-	Mon, 28 Dec 2026 14:28:32 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S11;
+	Mon, 28 Dec 2026 14:28:39 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,9 +67,9 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 3/13] drm/msm/dsi: trigger read commands on the link that issued them
-Date: Mon, 28 Dec 2026 14:28:15 +0800
-Message-ID: <20261228062827.1604-3-riverzhou2000@163.com>
+Subject: [PATCH 9/13] drm/msm/dsi: toggle 7nm PHY resync FIFO before panel init
+Date: Mon, 28 Dec 2026 14:28:21 +0800
+Message-ID: <20261228062827.1604-9-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
@@ -83,121 +83,151 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S5
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXr13Ww1kGF18KFyxAr4kCrg_yoWrtrWrpF
-	W2qw4Ykr40y3WavwnFya1UAa43A3WSqayxGa45K343A3Waqw1UWF4qqa47KFy5ta48WF4j
-	qanFyFyUWr1SyrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jRVb9UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BHLz2syAZEU-wAA3b
+X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S11
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrW8Cr4kKr1fAw4fKF4Uurg_yoW7Kw4kpF
+	WUt34jyrWjyFZaqwsrC3W7C3W5C3WSqayxK3W7K343Z3Zrt34UWFs8AryYgFy5tas7tr17
+	t3Z7AFZxWF1xtrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcEfOUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BfM0GsyAZcWDQAA3z
 
-From: ShioUmiusi <i@seaslug.moe>
+From: Jiekai He <i@seaslug.moe>
 
-msm_dsi_manager_cmd_xfer_trigger() refuses to start a transfer on DSI_0
-whenever the two links are bonded, so that the slave link's write is started
-by the master's trigger. cmd_xfer() already exempts reads from that rule -
-it returns the expected length instead of silently dropping them - but the
-trigger path did not, so a read issued on DSI_0 was accepted and then never
-started, and the caller waited for a completion that could not arrive.
+Add toggle_resync_fifo() PHY op for 7nm DSI PHYs and invoke it in
+dsi_mgr_bridge_power_on() once both bonded link HS clocks are running,
+before panel prepare/enable and video-engine start. Keep CLK_EN_SEL set
+in C-PHY mode.
 
-Pass the direction down and apply the skip to writes only.
+Verified on Lenovo Legion Y700 (TB-9707F, SM8250) in #19/#20/#21
+(records/display/2026-12-10-cphy-sync-k19-verify.md).
 
-While here, stop committing the same host twice: for a write on DSI_0 the
-master and slave pointers are the same host, and the old code called
-msm_dsi_host_cmd_xfer_commit() twice on it, the second time while the DMA was
-already running. Writes on the slave link still commit both hosts, reads
-commit only the link that issued them.
-
-Signed-off-by: ShioUmiusi <i@seaslug.moe>
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/dsi.h         |  3 ++-
- drivers/gpu/drm/msm/dsi/dsi_host.c    |  7 ++++---
- drivers/gpu/drm/msm/dsi/dsi_manager.c | 21 ++++++++++++++++-----
- 3 files changed, 22 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/msm/dsi/dsi.h             |  1 +
+ drivers/gpu/drm/msm/dsi/dsi_manager.c     | 15 ++++++++++++---
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.c     |  8 ++++++++
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy.h     |  1 +
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 17 ++++++++++++++++-
+ 5 files changed, 38 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index 93c028a12..06401fc00 100644
+index 06401fc00..d63a7bede 100644
 --- a/drivers/gpu/drm/msm/dsi/dsi.h
 +++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -51,7 +51,8 @@ struct msm_dsi {
- int msm_dsi_manager_connector_init(struct msm_dsi *msm_dsi,
- 				   struct drm_encoder *encoder);
- int msm_dsi_manager_cmd_xfer(int id, const struct mipi_dsi_msg *msg);
--bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len);
-+bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
-+				      bool is_read);
- int msm_dsi_manager_register(struct msm_dsi *msm_dsi);
- void msm_dsi_manager_unregister(struct msm_dsi *msm_dsi);
- void msm_dsi_manager_tpg_enable(void);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index d21438a5b..0245843c2 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -1448,7 +1448,7 @@ int dsi_dma_base_get_v2(struct msm_dsi_host *msm_host, uint64_t *dma_base)
- 	return 0;
- }
+@@ -141,6 +141,7 @@ struct msm_dsi_phy_clk_request {
  
--static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len)
-+static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len, bool is_read)
- {
- 	const struct msm_dsi_cfg_handler *cfg_hnd = msm_host->cfg_hnd;
- 	int ret;
-@@ -1466,7 +1466,8 @@ static int dsi_cmd_dma_tx(struct msm_dsi_host *msm_host, int len)
- 	dsi_wait4video_eng_busy(msm_host);
- 
- 	triggered = msm_dsi_manager_cmd_xfer_trigger(
--						msm_host->id, dma_base, len);
-+						msm_host->id, dma_base, len,
-+						is_read);
- 	if (triggered) {
- 		ret = wait_for_completion_timeout(&msm_host->dma_comp,
- 					msecs_to_jiffies(200));
-@@ -1561,7 +1562,7 @@ static int dsi_cmds2buf_tx(struct msm_dsi_host *msm_host,
- 		return -EINVAL;
- 	}
- 
--	ret = dsi_cmd_dma_tx(msm_host, len);
-+	ret = dsi_cmd_dma_tx(msm_host, len, msg->rx_buf && msg->rx_len);
- 	if (ret < 0) {
- 		pr_err("%s: cmd dma tx failed, type=0x%x, data0=0x%x, len=%d, ret=%d\n",
- 			__func__, msg->type, (*(u8 *)(msg->tx_buf)), len, ret);
+ void msm_dsi_phy_driver_register(void);
+ void msm_dsi_phy_driver_unregister(void);
++void msm_dsi_phy_toggle_resync_fifo(struct msm_dsi_phy *phy);
+ int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
+ 			struct msm_dsi_phy_clk_request *clk_req,
+ 			struct msm_dsi_phy_shared_timings *shared_timings);
 diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-index 959daa88b..199cbfb67 100644
+index 1e59c6b32..082b1cf83 100644
 --- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
 +++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-@@ -539,17 +539,28 @@ int msm_dsi_manager_cmd_xfer(int id, const struct mipi_dsi_msg *msg)
- 	return ret;
+@@ -240,6 +240,15 @@ static int dsi_mgr_bridge_power_on(struct drm_bridge *bridge)
+ 		}
+ 	}
+ 
++	/*
++	 * Both link HS clocks (byte0/byte1) are now running with CLK_EN_SEL
++	 * set; toggle PHY resync FIFO before panel init and video-engine start
++	 * instead of after VID_MODE_EN is already running.
++	 */
++	msm_dsi_phy_toggle_resync_fifo(msm_dsi->phy);
++	if (is_bonded_dsi && msm_dsi1)
++		msm_dsi_phy_toggle_resync_fifo(msm_dsi1->phy);
++
+ 	/*
+ 	 * Enable before preparing the panel, disable after unpreparing, so
+ 	 * that the panel can communicate over the DSI link.
+@@ -570,9 +579,9 @@ bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
+ 	/*
+ 	 * The bonded-sync skip applies to writes only: cmd_xfer() already
+ 	 * exempts reads, and a read has to be triggered on whichever link
+-	 * issued it. A write on the slave link is also started by the
+-	 * master's trigger, so commit both; on DSI_0 the two pointers are
+-	 * the same host and committing twice would restart the transfer.
++	 * issued it. A write on the slave link is started by the master's
++	 * trigger as well, so commit both; on DSI_0 the two pointers are the
++	 * same host and committing twice would restart the transfer.
+ 	 */
+ 	if (!is_read && IS_SYNC_NEEDED()) {
+ 		if (id == DSI_0)
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+index 1fb3899b8..e7815d69a 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+@@ -734,6 +734,14 @@ void __exit msm_dsi_phy_driver_unregister(void)
+ 	platform_driver_unregister(&dsi_phy_platform_driver);
  }
  
--bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len)
-+bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len,
-+				      bool is_read)
++void msm_dsi_phy_toggle_resync_fifo(struct msm_dsi_phy *phy)
++{
++	if (!phy)
++		return;
++	if (phy->cfg->ops.toggle_resync_fifo)
++		phy->cfg->ops.toggle_resync_fifo(phy);
++}
++
+ int msm_dsi_phy_enable(struct msm_dsi_phy *phy,
+ 			struct msm_dsi_phy_clk_request *clk_req,
+ 			struct msm_dsi_phy_shared_timings *shared_timings)
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+index f5d3e806f..d2277a976 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+@@ -21,6 +21,7 @@ struct msm_dsi_phy_ops {
+ 	void (*save_pll_state)(struct msm_dsi_phy *phy);
+ 	int (*restore_pll_state)(struct msm_dsi_phy *phy);
+ 	bool (*set_continuous_clock)(struct msm_dsi_phy *phy, bool enable);
++	void (*toggle_resync_fifo)(struct msm_dsi_phy *phy);
+ 	int (*parse_dt_properties)(struct msm_dsi_phy *phy);
+ };
+ 
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 59a740303..319e4e94f 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -472,8 +472,13 @@ static void dsi_pll_disable_global_clk(struct dsi_pll_7nm *pll)
+ 
+ static void dsi_pll_enable_global_clk(struct dsi_pll_7nm *pll)
  {
- 	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
- 	struct msm_dsi *msm_dsi0 = dsi_mgr_get_dsi(DSI_0);
- 	struct mipi_dsi_host *host = msm_dsi->host;
+-	u32 cfg_1 = DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN | DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN_SEL;
++	u32 cfg_1 = DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN |
++		    DSI_7nm_PHY_CMN_CLK_CFG1_CLK_EN_SEL;
  
--	if (IS_SYNC_NEEDED() && (id == DSI_0))
--		return false;
 +	/*
-+	 * The bonded-sync skip applies to writes only: cmd_xfer() already
-+	 * exempts reads, and a read has to be triggered on whichever link
-+	 * issued it. A write on the slave link is also started by the
-+	 * master's trigger, so commit both; on DSI_0 the two pointers are
-+	 * the same host and committing twice would restart the transfer.
++	 * Vendor sets CLK_EN | CLK_EN_SEL prior to resync FIFO toggle on both
++	 * master and slave PHYs, and keeps CLK_EN_SEL set in C-PHY mode.
 +	 */
-+	if (!is_read && IS_SYNC_NEEDED()) {
-+		if (id == DSI_0)
-+			return false;
+ 	writel(0x04, pll->phy->base + REG_DSI_7nm_PHY_CMN_CTRL_3);
+ 	dsi_pll_cmn_clk_cfg1_update(pll, cfg_1, cfg_1);
+ }
+@@ -1298,6 +1303,15 @@ static const struct regulator_bulk_data dsi_phy_7nm_98400uA_regulators[] = {
+ 	{ .supply = "vdds", .init_load_uA = 98400 },
+ };
  
--	if (IS_SYNC_NEEDED() && msm_dsi0)
--		msm_dsi_host_cmd_xfer_commit(msm_dsi0->host, dma_base, len);
-+		if (msm_dsi0)
-+			msm_dsi_host_cmd_xfer_commit(msm_dsi0->host,
-+						     dma_base, len);
-+	}
- 
- 	msm_dsi_host_cmd_xfer_commit(host, dma_base, len);
- 
++static void dsi_phy_7nm_toggle_resync_fifo(struct msm_dsi_phy *phy)
++{
++	/* Toggle RBUF 0->1; mirrors vendor dsi_phy_hw_v4_0_toggle_resync_fifo. C-PHY: no clk_en_sel clear. */
++	writel(0x0, phy->base + REG_DSI_7nm_PHY_CMN_RBUF_CTRL);
++	wmb();
++	writel(0x1, phy->base + REG_DSI_7nm_PHY_CMN_RBUF_CTRL);
++	wmb();
++}
++
+ const struct msm_dsi_phy_cfg dsi_phy_7nm_cfgs = {
+ 	.has_phy_lane = true,
+ 	.regulator_data = dsi_phy_7nm_36mA_regulators,
+@@ -1309,6 +1323,7 @@ const struct msm_dsi_phy_cfg dsi_phy_7nm_cfgs = {
+ 		.save_pll_state = dsi_7nm_pll_save_state,
+ 		.restore_pll_state = dsi_7nm_pll_restore_state,
+ 		.set_continuous_clock = dsi_7nm_set_continuous_clock,
++		.toggle_resync_fifo = dsi_phy_7nm_toggle_resync_fifo,
+ 	},
+ 	.min_pll_rate = 600000000UL,
+ #ifdef CONFIG_64BIT
 -- 
 2.43.0
 
