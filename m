@@ -1,59 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798416012;
-	b=sgoy1HBBMpxaMusokfG/vAGmlA4nI28vazH7AIuMGif9Ao3sp/cJ+KYKoTDCEBTic6GL
-	 78E/8xwvG1elp9hPwcg3jv3K8MQcNopYCCy7qv/6F1/6oTwvgYrp9HkwB5p1W8n/9P0e7
-	 aqHKdIwFr0nqzXz58am17Qkn1dEvnjFW7yWgPSxx4yJX+DeYh0g0Aklaal1MiC4D9Mvrr
-	 ElcScAqzKXdFpH/LkwHI5cesc16xjyTlV0+MELR/ZK4v3+rxh9drb9Ed3x6Dx3eI9cXb+
-	 snAsQMkF0aEC96Hr+GILyqBhZYnJis2iIOsYUs53QGBJeKyPz3b/eZMrJrq/UNphOvw==
+	t=1798422236;
+	b=r5Ub7Gs3zOixkXcTZVOQMf8MqJGwOCZ4zO6JwrfGVaicRsXPNGn6AUGwMZbQJiH0TzFX
+	 68Fcav3cLtyJwlNRaG9l9QYm1HV4ENB8DsKhkT2GtxGSJGpLgizBb45tOAd+TWFALZEvr
+	 zrOwULartuVwDsBlT696NoCMH0bm0RnWe4lgJLL3ljQxSOVn0VaXraIh8Re+F6nPcL4RR
+	 k7kpqNPEC5qjp/LevftFRhAEBDZUA3kah3W4euVxDdoITP1P54EpvgWkp9K2j0sEfIiEC
+	 ctxARzPwR8yt3vXGpIFN/ias+8eNDzLDLnf1MUAxXKV/CdViFHzejQix1YLd5uZR31A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798416012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422236;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lG4zwQ/1/uax+1xDzyoDdfhODgoCpxRaiqR2msonAIY=;
-	b=BSVrXjGpjSiThX0wNKN2xBtCI3mUMsVy9wFSqW5Cuox5LuDeb45NRGUcH0v7McHOXXzq
-	 3Nv4LZKQ4SYzTwgH0Wmb+0EnIjcfHO//ZLg9V/KE211RvoM22hI7UcdKhSQDDwG020OaO
-	 mBgg9/kEllNkXpuymch2Hw+RVDj2mOhSAyMlEzMrN7bhibifkBFys3rurURPzO3SjUSmD
-	 Oh20wNtMqlA4l/9virczfYxEgjSguLp+LVGhns0h2TWg5ru9UkhCP5QLQxY0AvWfCYYGz
-	 dt7hyiO3GE7+PNsObsTF+4ploolhvJAgckJYpzAxoZ5PJNcm1bhnHIeP9ZnWijLo5gQ==
+	bh=U4j9WIbPB0kdDvjsK6IpUPI3BEuIqHZn24IfzVEI9oc=;
+	b=xd17ilPf1v/P7exI4sEiCbm+tIBQnz9aan7PXRoP0TIQ8qBd3XGUGasZDGlyPVavX0gG
+	 eo0hu3ywbIQ6Nhy54MpFIQGSGnjG1tBXxiliwcHrBu8XdZ9gps6swA2GnB30YLWm6OITo
+	 dwBu0fK/I4VnHEkJYBTJZKJ4MpNvnuU7f3LZMG31O/Mtuf3u41FpIhaFknU41dXv+11KK
+	 tO5K2O3Q/vpULuQ2lbWQ1uXJWw9h51DQLFn3lOjD7m+XD/TKtqNGbbi+hXqPsDPPwrh++
+	 XUTod88e9M+gXmk2YQYJQapeCc93F6T3DQuHTGY+P2mp4szT7jTK2ftViO3V3DPtPkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vhgypi8N;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80017606A32C;
-	Mon, 28 Dec 2026 00:00:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80017606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Zr8IGWIJ;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 047A4606A31F;
+	Mon, 28 Dec 2026 01:43:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 047A4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vhgypi8N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=lG4zwQ/1/u
-	ax+1xDzyoDdfhODgoCpxRaiqR2msonAIY=; b=vhgypi8NhHwYYmtcWDj56VERk9
-	RhCHbK9VpS/pAqGfftyDnULrDZ56k5ktii2qrfaBjVEXyAfTIeBDS6S3pY8jD3XV
-	uRF717Y7cA98LqymEcZMghCm762nFNRtFeBeIJ6dbGQVZS9xiDgVTAti0vhFz+mU
-	MzVvg7gpIkdQZnxQc=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.181.160])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDnYziFpjFrA7OiAQ--.1864S2;
-	Mon, 28 Dec 2026 08:00:05 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Zr8IGWIJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=U4
+	j9WIbPB0kdDvjsK6IpUPI3BEuIqHZn24IfzVEI9oc=; b=Zr8IGWIJYG5P110suk
+	eoeCpp+txPadYiPOkXthQDUT/vzj//EiO+WmaRqmRj0vqrWM3PePWYrxLxZU9NOU
+	h9zV7jjtkqYuA0EvBNOvoI76/QTlHwKrEPL3TmC3oLneMpX0cEaOlL3eTrGRPM/N
+	du43GIZY+SCYghLtyExCNenjo=
+Received: from rog (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wDnr4TCvjFr4sZESA--.29291S2;
+	Mon, 28 Dec 2026 09:43:30 +0800 (CST)
+From: Zeknes <zeknes@163.com>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Wangao Wang <wangao.wang@oss.qualcomm.com>,
+	linux-media@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	abelvesa@kernel.org
-Subject: [PATCH v2] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
-Date: Mon, 28 Dec 2026 08:00:05 +0800
-Message-ID: <20261228000005.397233-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	stable@vger.kernel.org
+Subject: [PATCH v2] media: iris: only allocate the IBC buffer for AV1 decode
+Date: Mon, 28 Dec 2026 09:43:23 +0800
+Message-ID: <20261228014323.3586628-1-zeknes@163.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,56 +69,66 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDnYziFpjFrA7OiAQ--.1864S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrZF1UZw45Xr1DKw1DJrWfGrg_yoWkZFcEyF
-	47CFy8Kw4rAr42q3Z8Wr1SqFWak3y8uFWrJ347XFnrJry7J398JFWDta1kCF1DuFW0krZ3
-	CF45Jayqyw1jyjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUb2AYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl
-	42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
-	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r
-	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
-	6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j1rWrUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sxn6gCtwAAsA
+X-CM-TRANSID:_____wDnr4TCvjFr4sZESA--.29291S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw4kJry5Xr47Jr1xAw43Wrg_yoW8KF1xpa
+	1FkFWxCr48JF10yr4kGa1rAFs5tFyqgFW5uFZ29343Aw15ZFsF9rnYkF1fGFWDZFyIva45
+	ZFnrXFWI9a1qvr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U9IDcUUUUU=
+X-CM-SenderInfo: x2hn0vrv6rljoofrz/xtbC7gMHgmsxvsPx0wAA3t
 
-The iris video codec is wired on this board and the signed firmware
-(vpu35_4v.mbn) is available from the stock firmware.  Enable the node and
-point firmware-name at a board-specific path, so a shared rootfs carries
-one firmware image per board instead of relying on the driver default.
+The HFI Gen2 decoder input internal buffer table
+(sm8550_dec_ip_int_buf_tbl) includes BUF_PARTIAL for every codec,
+including platforms using iris_hfi_milos_data. Because
+iris_vpu_dec_partial_size() unconditionally calls
+hfi_buffer_ibc_av1d(), H.264, HEVC, and VP9 decode sessions also
+allocate a full UBWC AV1 intra block copy surface.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+At 1920x1080, 3840x2160, and 7680x4320 this wastes 4,210,688,
+16,736,256, and 66,670,592 bytes respectively per set of input internal
+buffers. At the first source change, the replacement set is allocated
+before firmware release replies free the previous set, doubling the
+wasted DMA/IOVA space.
+
+Return zero for codecs other than V4L2_PIX_FMT_AV1.
+iris_create_internal_buffer() already skips zero-sized buffers.
+
+Fixes: 819fcf055438 ("media: iris: Add internal buffer calculation for AV1 decoder")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zeknes <zeknes@163.com>
 ---
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  I
-reviewed every line, checked every quoted claim against the tree, and
-take responsibility for the content.
----
- arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 6 ++++++
- 1 file changed, 6 insertions(+)
+Changes in v2:
+- Fix firmware data struct name in commit message
+  (iris_hfi_gen2_no_av1_data -> iris_hfi_milos_data).
+- Link to v1: https://lore.kernel.org/linux-media/20261227151023.1259410-1-zeknes@163.com/
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-index 73f4452f46120..c25e80f39987b 100644
---- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-@@ -61,6 +61,12 @@ &gpi_dma2 {
- 	status = "okay";
- };
+Tested on Lenovo Legion Tab Y700 5th Gen (TB323FU, Kaanapali / Iris4
+VPU4x): 34/34 bit-exact V4L2 hardware decode runs (H.264 8-bit, HEVC
+8/10-bit, VP9 8/10-bit, AV1 8/10-bit across 720p/1080p/1440p/4K and
+portrait), plus H.264 and HEVC 1080p hardware encode, with 0 Iris
+errors in dmesg.
+
+Note: this also protects VPU4x once the pending AV1 buffer patch
+(which adds BUF_PARTIAL to iris_vpu4x_buf_size()) lands.
+
+ drivers/media/platform/qcom/iris/iris_vpu_buffer.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+index 574df1b8e..eb151337f 100644
+--- a/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
++++ b/drivers/media/platform/qcom/iris/iris_vpu_buffer.c
+@@ -1294,6 +1294,9 @@ static u32 iris_vpu_dec_partial_size(struct iris_inst *inst)
+ 	u32 height = f->fmt.pix_mp.height;
+ 	u32 width = f->fmt.pix_mp.width;
  
-+&iris {
-+	firmware-name = "qcom/sm8750/LENOVO/elden/vpu35_4v.mbn";
++	if (inst->codec != V4L2_PIX_FMT_AV1)
++		return 0;
 +
-+	status = "okay";
-+};
-+
- &qupv3_2 {
- 	status = "okay";
- };
+ 	return hfi_buffer_ibc_av1d(width, height);
+ }
+ 
+
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-2.53.0
+2.98.0
 
