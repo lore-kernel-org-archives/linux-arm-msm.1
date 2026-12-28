@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798452538;
-	b=HbjPS+CY7gADdK1MJvEzA8YeEK7a5HfRlAWw9KYB+fRt3QnpIO3mdmu0ajItCfYISAN7
-	 SgIIpxr15N/5u3v0qARXNpeFu0OROHTxTOiOkWD0l/iLSZetEeMMDX14zXw2KS5USppV4
-	 EyFcBxtRcjxaafMUA3v8MUmujAXkKMIM3hsTNfR7ZVb8suEoFtRjPFFy52+8iM1yMWdm9
-	 pv3wrH8+0nPJyTvJHstVZ2nk1SLaCEvB0lBBuHGkjtS7uvBJe/wNlURtnHB3fOVckRKVW
-	 m1nCslwyJ5VK0UgLhxfAgMONBO9etyFIMDAImJ9x9cReVFdMQL1z8DySyzRHXTYMoBg==
+	t=1798452774;
+	b=VU+XqKXt5jVKh5iopvCHMNVUdMc9FpOGCfQxXHhDkZAZiArIZA8LDIYlR6CTOZSii+jV
+	 7ykwR65cY//IICLb1a0WPMoKsqLD/yKzKfO6WElO+xwivO0nASZlakKtj8wU0Yuk4VifR
+	 etkbUUolQo3/k/7+uj0B7XVZJ83OH7Ii/e5J2qd8vyPhx712XeeESEKsvibkfjCw4q/h+
+	 L6um1HKYsLBDL7OW66FMtl9BhfHWHmTGCCa9TlDgPixNXbCI9R7h1GQ4DwRmhsMoObMAj
+	 5fmj0qD8vQe52Y1rAlDTYoG7E3yys1psMvAn+HUhZhrw2dsrEiotaTIymdYv4zqGAJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452774;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=MrAoLhZjKhrBAdeuMfLCzUdqG/Usiua/lxg+FCrCyS4=;
-	b=OeYO5ZeyTV2ag5S2lGGJzqmXoc/e6YysYJNcKcb52m9avgeipGdCk+7+VdA8mzWJX0IP
-	 4+nUOnq6Y+uMXCrB8rwtWLN8BG7KHVBXprlmTOgwD5U8kxWxF3IMrIyjTj4eFnSKxo2lB
-	 NN5c0D90s1uMRnssT6a0yAOvKo+pzMcj0EuBNCe+lYWWOCXs1I+9W1TtaH3p7L8Sox0sp
-	 HfvgMUl+sRDtdab99DvyDMewe73KAE1f+AE/OWWGL0SMj02Xg0VGMWEhwN/WgMLl10tKq
-	 mn5t/BeQdKst1hOt2PlLHEqQcskhVnMBf1AnEWxtyMCTnrLsa7nCy5Ab1kXLkw+lQsw==
+	bh=H8qIfD1lYaNNf/E3a2GSyowV8nw8mCI8nhaanf1x1Qw=;
+	b=Fd3EqwsnlLGOmXMX4JD430vIXU4l/DBqUIlJu+Js3xg/SmY0XxGOnsdVPfCJwYVtP/fg
+	 0wODdbUyFQAcCEMfQSsU2RgXKqz+9TTrMmzV7ZagH7PjBb1RbJaZm6bGXo7sXGePNYykJ
+	 FJHdnb6BEqUNRcckPcAwgF5pdKPVYA1zIrcQdLMDPqFqdB4OY616zCK5Igd8MsivTYn1d
+	 trbbprZkP0eOpN+cKXX57a3EwRhaWoG4PAnlBeZ7a9rwSj2HxDw52sJbOH1TYzBJul5CM
+	 lLt3wdIAHO0g4p0wjj5AmDsCXk4vTurHiaux/AkRJbiHD9QbiRn9+B2ILAEFzcaA5yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nmaz87HP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2lkgIbe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5F3606A31F;
-	Mon, 28 Dec 2026 10:08:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D58606A689
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:12:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nmaz87HP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7F091F000D9;
-	Mon, 28 Dec 2026 10:08:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2lkgIbe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69CB11F000DE;
+	Mon, 28 Dec 2026 10:12:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798452538;
-	bh=MrAoLhZjKhrBAdeuMfLCzUdqG/Usiua/lxg+FCrCyS4=;
+	s=k20260515; t=1798452774;
+	bh=H8qIfD1lYaNNf/E3a2GSyowV8nw8mCI8nhaanf1x1Qw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Nmaz87HP3iOyF0cCjKYXu6IRaS07/NpClsrR/j2wZRLdoEvdsCdg/1rLmFoijwKKx
-	 eoO6gXykZ6jdrtuA7zcyns2HsvGn4hGdQFMQX5JU5ysIBIGD84VviwCSLKLM2+1aBy
-	 MedDDare8bjksZllxuz9xuXwpAB7BXKqMB6+wiiqgQgDCldKeuuL+sFdP6uoMjJKUs
-	 snMu1liyNb7eTIESGeFCXXZb9DLQ9JK9u+Kv7WlzeLolmkUHhLaGg256Ykgo4XdAJd
-	 C1RUTsaI9cPvqMNDHBu5wnDtROWAzUrdCVl9rhtKc8xF2ENYVYjjbrs5rzIrOihb5V
-	 9CrN2VIK0TPbQ==
-Message-ID: <sashiko-outbox-290202@kernel.org>
+	b=A2lkgIbelqBr4EeWnhWnNpMIUZm9DDb7bX9sESCan9BT8k9UADamdwcxI4RtjqGhT
+	 ooIH405yUXQgrUm9HQT23DZsCxmGGgVLFuslxUHfX8x+80RvuuFzsZYmlKU4gNDa3g
+	 4Sylk1qhleagJuWPxDPZ/bXTCG3/espu5s1YprENUYJfNbMLmmIOrBB+lWOLmEDaUj
+	 qaCCHchecv+N1pRXBbDRHCEKQkyw4TUYPoBMonI7tQvlr/DEWOho/AENZ4TUve9cxM
+	 ZBPhw7/mG84qFy/PvYrtEDimFfCInWE5uH40v7SBW8nfGjUXNk2EW5Kx21FCzuIzqJ
+	 tTzpwNjL8cK0A==
+Message-ID: <sashiko-outbox-290208@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] usb: typec: qcom-pmic-typec: support waking system
- from USB events
+Subject: Re: [PATCH v2] iommu/qcom: program the context banks on every
+ attach
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rakesh Kota" <rakesh.kota@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-add_wakeup_support_pmic_typec-v1-2-620b971aa401@oss.qualcomm.com>
-References: <20261228-add_wakeup_support_pmic_typec-v1-0-620b971aa401@oss.qualcomm.com>
- <20261228-add_wakeup_support_pmic_typec-v1-2-620b971aa401@oss.qualcomm.com>
+To: "Yijie Yang" <yijie.yang@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261228-qcom-iommu-reattach-v2-1-4bd39b1de94d@oss.qualcomm.com>
+References: <20261228-qcom-iommu-reattach-v2-1-4bd39b1de94d@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,107 +60,108 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 10:08:57 +0000
+Date: Mon, 28 Dec 2026 10:12:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] usb: typec: qcom-pmic-typec: leak wakeup source on probe
-  error and remove
-- [Low] usb: typec: qcom-pmic-typec: port suspend/resume callbacks
-  should be static
+- [High] iommu/qcom: domain-wide TLB invalidation inside per-CB loop
+- [Medium] iommu/qcom: missing write barrier before enabling
+  ARM_SMMU_CB_SCTLR
+- [Medium] iommu/qcom: DMA bypass window widened by TLB sync in
+  qcom_iommu_init_domain()
 --
 
-commit 9152ade43ea10aba4c4b4e47ed1ab418e3fe1371
-Author: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+commit b528fcadb1051c3411603d6b183fee4b8c6dca2a
+Author: Yijie Yang <yijie.yang@oss.qualcomm.com>
 
-usb: typec: qcom-pmic-typec: support waking system from USB events
+iommu/qcom: program the context banks on every attach
 
-This commit adds system suspend and resume callbacks to the Qualcomm PMIC
-Type-C driver to enable and disable IRQ wake on the port interrupts when
-the "wakeup-source" DT property is set.
+This commit changes qcom_iommu_init_domain() to reprogram the context
+banks, invalidate the TLB, and update ctx->domain on every attach to an
+already initialized domain, while keeping page table allocation on the
+first attach only.
+
+> diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/=
+arm-smmu/qcom_iommu.c
+> index 7ecbf659c6260..e194bca6c6576 100644
+> --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+> +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 
 [ ... ]
 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers=
-/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> index d433fc3e7e563..599ad1a945ba4 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> @@ -701,6 +701,34 @@ static void qcom_pmic_typec_port_stop(struct pmic_ty=
-pec *tcpm)
->  	disable_delayed_work_sync(&pmic_typec_port->cc_debounce_dwork);
->  }
+> @@ -251,6 +259,7 @@ static int qcom_iommu_init_domain(struct iommu_domain=
+ *domain,
+>  	domain->geometry.aperture_end =3D (1ULL << pgtbl_cfg.ias) - 1;
+>  	domain->geometry.force_aperture =3D true;
 > =20
-> +int qcom_pmic_typec_port_suspend(struct pmic_typec *tcpm)
-> +{
-> +	struct pmic_typec_port *pmic_typec_port =3D tcpm->pmic_typec_port;
-> +	int i;
-> +
-> +	if (!device_may_wakeup(pmic_typec_port->dev))
-> +		return 0;
-> +
-> +	for (i =3D 0; i < pmic_typec_port->nr_irqs; i++)
-> +		enable_irq_wake(pmic_typec_port->irq_data[i].irq);
-> +
-> +	return 0;
-> +}
-> +
-> +int qcom_pmic_typec_port_resume(struct pmic_typec *tcpm)
-> +{
-> +	struct pmic_typec_port *pmic_typec_port =3D tcpm->pmic_typec_port;
-> +	int i;
-> +
-> +	if (!device_may_wakeup(pmic_typec_port->dev))
-> +		return 0;
-> +
-> +	for (i =3D 0; i < pmic_typec_port->nr_irqs; i++)
-> +		disable_irq_wake(pmic_typec_port->irq_data[i].irq);
-> +
-> +	return 0;
-> +}
-> +
->  int qcom_pmic_typec_port_probe(struct platform_device *pdev,
->  			       struct pmic_typec *tcpm,
->  			       const struct pmic_typec_port_resources *res,
+> +program_ctx:
+>  	for (i =3D 0; i < fwspec->num_ids; i++) {
+>  		struct qcom_iommu_ctx *ctx =3D to_ctx(qcom_domain, fwspec->ids[i]);
 
-[Severity: Low]
-Can qcom_pmic_typec_port_suspend() and qcom_pmic_typec_port_resume() be
-marked static, with their prototypes removed from qcom_pmic_typec_port.h?
+[ ... ]
 
-They are only assigned to tcpm->port_suspend and tcpm->port_resume inside
-qcom_pmic_typec_port_probe(), matching qcom_pmic_typec_port_start() and
-qcom_pmic_typec_port_stop().
-
-> @@ -781,6 +809,10 @@ int qcom_pmic_typec_port_probe(struct platform_devic=
-e *pdev,
+> @@ -303,20 +312,27 @@ static int qcom_iommu_init_domain(struct iommu_doma=
+in *domain,
+>  		if (IS_ENABLED(CONFIG_CPU_BIG_ENDIAN))
+>  			reg |=3D ARM_SMMU_SCTLR_E;
 > =20
->  	tcpm->port_start =3D qcom_pmic_typec_port_start;
->  	tcpm->port_stop =3D qcom_pmic_typec_port_stop;
-> +	tcpm->port_suspend =3D qcom_pmic_typec_port_suspend;
-> +	tcpm->port_resume =3D qcom_pmic_typec_port_resume;
-> +
-> +	device_init_wakeup(dev, of_property_read_bool(dev->of_node, "wakeup-sou=
-rce"));
-> =20
->  	return 0;
->  }
+> -		iommu_writel(ctx, ARM_SMMU_CB_SCTLR, reg);
+> +		/* The previous domain used the same ASIDs */
+> +		qcom_iommu_tlb_inv_context(qcom_domain);
+
+[Severity: High]
+Can calling qcom_iommu_tlb_inv_context() inside the per-context-bank loop
+access later context banks before their secure configuration is restored?
+
+qcom_iommu_tlb_inv_context() loops over all fwspec->num_ids banks and
+polls ARM_SMMU_CB_TLBSTATUS for up to 5 seconds each.  On a multi-bank
+device such as the msm8916 GPU, iteration 0 accesses the second bank
+before qcom_scm_restore_sec_cfg() runs, risking an abort or timeout.
+
+This also bypasses the ctx->secured_ctx check on mixed devices, flushes
+later banks while the previous domain is still enabled on them, and scales
+as O(N^2) in invalidations and sync polls.  Invalidating and syncing only
+the current ctx inside the loop would avoid these issues.
 
 [Severity: Medium]
-Does this leak the wakeup source on probe failure, probe deferral, or
-driver removal?
+Does running qcom_iommu_tlb_inv_context() before re-enabling
+ARM_SMMU_CB_SCTLR widen a DMA bypass window during domain replacement?
 
-When "wakeup-source" is set, device_init_wakeup() allocates and attaches a
-wakeup_source, but neither the later error paths in qcom_pmic_typec_probe()
-(such as -EPROBE_DEFER from tcpm_register_port()) nor
-qcom_pmic_typec_remove() call device_init_wakeup(dev, false).
+Earlier in the loop, clearing ARM_SMMU_CB_SCTLR drops ARM_SMMU_SCTLR_M and
+puts the bank into 1:1 bypass mode.  Running the loop on re-attach while
+waiting on qcom_iommu_tlb_sync() widens this window during live switches
+like iommu_replace_group_handle(), letting DMA access arbitrary memory.
 
-Because device_unbind_cleanup() does not tear down unmanaged wakeup state,
-the wakeup_source remains attached and device_wakeup_attach() returns
--EEXIST (silently ignored) on a subsequent re-probe or rebind.
+> =20
+> +		/* A fault can be raised as soon as translation is on */
+>  		ctx->domain =3D domain;
+> +
+> +		iommu_writel(ctx, ARM_SMMU_CB_SCTLR, reg);
 
-Using devm_device_init_wakeup(dev) when "wakeup-source" is present and
-checking its return value would handle cleanup automatically.
+[Severity: Medium]
+Can qcom_iommu_fault() still observe a NULL or stale ctx->domain despite
+reordering these lines?
+
+iommu_writel() wraps writel_relaxed(), which has neither a compiler
+barrier nor a hardware write barrier on ARM/ARM64.  The MMIO write
+enabling ARM_SMMU_CB_SCTLR can become visible to the hardware before the
+store to ctx->domain is visible to another CPU handling a fault:
+
+CPU0                              CPU1
+qcom_iommu_init_domain()
+  /* reordered ahead of store */
+  writel_relaxed(reg, CB_SCTLR)
+                                  qcom_iommu_fault()
+                                    readl_relaxed(CB_FSR)
+                                    report_iommu_fault(ctx->domain, ...)
+                                      domain->cookie_type <-- NULL deref
+  ctx->domain =3D domain;
+
+qcom_iommu_fault() reads ARM_SMMU_CB_FSR via readl_relaxed() and passes
+ctx->domain without READ_ONCE() or a NULL check, so an immediate fault can
+hit a NULL pointer dereference or use-after-free.  Using WRITE_ONCE() with
+wmb() (or writel()) here and readl() with READ_ONCE() there orders this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-add_wakeup=
-_support_pmic_typec-v1-0-620b971aa401@oss.qualcomm.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qcom-iommu=
+-reattach-v2-1-4bd39b1de94d@oss.qualcomm.com?part=3D1
