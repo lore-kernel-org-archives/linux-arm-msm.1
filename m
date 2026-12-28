@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437190;
-	b=T/nZE6uZsWeq6iYd0ycsPw/a+nh7N3yzTNi2Ldt61+wWUYxP7jxgsg3c589RoSwnZxI4
-	 y+IOv2PKR9ah7L9KqSbhb12scV6PiCqXNZ4HFgrYony+Tv6EHw1XXNgUtDunwnXXY5nmo
-	 uiHvh+78oi+oEDaXoaL0UdXlBkxKCnzbPE7S94B/5qlmUoQhk3sE4/HwHrpXUrt5pfgXj
-	 1fKjvHjf23fFVIAC7vpWe8SBfZZ3+Qo1wxEwuqVcq0aslBOa3kG3A90Ol5KBXPoOB9bwA
-	 au5vBqV1TDuJ2AhcYd/iAAa2Y/mprzQb9RgUuGiKJodlOr+UJC5i0K2ah0xGKUGnE7Q==
+	t=1798437223;
+	b=GvEpBT/+GD9Wn4uylk6rQ7yvNS6No+3cValYHivdvugbQmZsbzSz/4XccjWMtQWSbgH7
+	 mx/Ju3QH7e0EsqXfg5CLS4VcYm/d6Q9R+O8xZ7Tgs8R8qfXeulHQlPn1AOqlZkRH1BxVT
+	 ATWDkbep7rPtLnqu7Y+xAUdnjoIe9DWWoBkxwXqnrmpgpu2J8JRKmZ/tQBXiR8hByIuV+
+	 4XUbERkDdj7wIB1YT5m0805FB/9O+KAyqfISrRFwyEXdmjprvnjn2f7B2MIniXSs56PbT
+	 mtzXI4tBFcbn3OFsvD8RhwwMwdDXSYfA+OMpXVbMYJGkdkCZ4hzmAKh5yUvzkbWywAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437223;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=z69pJcvt8bOz3p3AL8/6ww6hPjOvKItDkLM5nflIPog=;
-	b=moE5nVqDQjBgKMa6W+yB53ZTKIv6qyaQ7L30LGGaRk2JVijyHm7+y/yp2EkWpAk5aBpy
-	 EP1id9YHOzXS9ZgPC2YTUuUA6hzCQzEylGKNwtm6iek5WLOky9qs9QOn9/hQRNDrBAmNW
-	 w52S8U2S20ZVoFOut6gL2qtaNjGEpvmFTPoga5G8DseiieOM+fqLz76OBV9v6JeL1GZcL
-	 B2sjCk98K5JiO7AQ49bzJzcfFrXabT0ZYGwaZwFsw+jc/NPE/K+2PPZw9YDqbHJpfNi95
-	 VbGtdPuI7mlaScsAbC8tigFf3GBkF+neCXsz84R1aZDbYg4HTmF5TSnuEqC7XuMiwfg==
+	bh=NOaXEIRzxCOlyqeg1lxoqzMbZdiUYMpHZtM+XjX8K4U=;
+	b=M43aBUlOrPdOlwmjUvqyIk2CQK3Wy9HaldHoUdfTadh6hfR+99vyXgjY/L2DPZ8BIR1I
+	 gxS+eecfzJNKBeEQYJ6vai6W1IeqdpTcZ8ELZyKjHYtKWsTIoHuUHkUphugaqbywWAGSU
+	 toBp3oaqxUcm+ZDNNw+6pUDHwQKATtVArfRLCeePqYqnIzwULNCanAka9GTbmOqq8hbkR
+	 XjA0ODrhwqzekwNhLzLLfVx9m6Xet12fNEsZRQ4hCDPuOR1DbqnsFQ2SyYpzaWUWahlMd
+	 j8EU7K98MHi2B025zslWHLhCUiBUTvGgS7HKaNZmGQy0hAO5hLOupER+fST4njoZe4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lje7fX2b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JKeZx/Pd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95675606A31F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32935606A31F;
+	Mon, 28 Dec 2026 05:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lje7fX2b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F30281F000D9;
-	Mon, 28 Dec 2026 05:53:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JKeZx/Pd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C63EE1F000D9;
+	Mon, 28 Dec 2026 05:53:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798437190;
-	bh=z69pJcvt8bOz3p3AL8/6ww6hPjOvKItDkLM5nflIPog=;
+	s=k20260515; t=1798437223;
+	bh=NOaXEIRzxCOlyqeg1lxoqzMbZdiUYMpHZtM+XjX8K4U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lje7fX2blp+OIPjRmlc/B+RaQN7jWcdCcdVcRthLeFYUcw8ZyrRnUsqQISDtIkGqg
-	 RbcOqJGfZ3MuS5+WbO3OzvqQVuDBvucPyPsDnczQhZB0fa3iVA7af26IGiBXOOFuqf
-	 3RzLOMWFJzVr6CG5YukdiDIcKFULZq3ON9Hm7FUY/MQS2Ge3jVZccmkaZtquEwQW8/
-	 7HM9DH/Pe30YupSjoIv47zZTTIofWa+pDWulYLWQBaBLFhrHZX1lXB0yOUijauZgrN
-	 kvWUTfsw1scWlUnekXdF+6CeQ56gQ+NWTenJ6U1XBkKCaC7sP9dOvthyBgz65Vq5bd
-	 fZneHA/4UHaAA==
-Message-ID: <sashiko-outbox-290016@kernel.org>
+	b=JKeZx/PdAX+ddjrydjt9ywYVepv98/WHx/M18gXOA3AGR+AeJMwcsmofVPMfXOs7r
+	 7u/CQBZv8qxYeW2faoS0AYjgKaXbWoAajWJGC+P5ysfRqNRGtbBje6LQpZhk5JVHPt
+	 5uq7s2EdStB5G5rQbMgV537OrqODaaYuZ38/1FZuhYsGJZ5ZrR0zAvbWd2bu9Zi4nY
+	 w2J1oR3u2tqzY/DSYioxf3NjyV7LbspYe05F7DdgkwvmOp/hluPL0KHTwYRXWvYv/r
+	 b2DeysCLjj6NhgvPElPZxuvcdw9OnSLmQKlhFtzGFFUfZ1tKOPwB5HyR2Vw/AyFIDB
+	 lopCvJnW319UQ==
+Message-ID: <sashiko-outbox-290017@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 04/26] accel/qda: Assign a context bank to each
- session
+Subject: Re: [PATCH 1/4] dt-bindings: clock: Add Qualcomm Netrani GCC
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261228-qda-v2-v5-4-dedb074068b7@oss.qualcomm.com>
-References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
- <20261228-qda-v2-v5-4-dedb074068b7@oss.qualcomm.com>
+To: SignKirigami <prcups@krgm.moe>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261228-netrani-clock-v1-1-72194960bb04@krgm.moe>
+References: <20261228-netrani-clock-v1-0-72194960bb04@krgm.moe>
+ <20261228-netrani-clock-v1-1-72194960bb04@krgm.moe>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,173 +60,57 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 05:53:09 +0000
+Date: Mon, 28 Dec 2026 05:53:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] accel/qda: qda_cb_unpopulate() destroys CB device and SMMU
-  while sessions live
-- [High] accel/qda: qdev->iommu_mgr freed on rpmsg remove while
-  drm_device stays alive
-- [Medium] accel/qda: qda_rpmsg_probe() fails with -EINVAL when DT has
-  zero CB nodes
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: clock: qcom,netrani-gcc.yaml misstates SM4450 PCIe
+  clock input
 --
 
-commit 25cd232ce4ab0dbfdfa13c503f5b37cb9d2fd184
-Author: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+commit cb07aa6aafb1e889d5ed5efb258398f85310c784
+Author: SignKirigami <prcups@krgm.moe>
 
-accel/qda: Assign a context bank to each session
+dt-bindings: clock: Add Qualcomm Netrani GCC
 
-This commit adds a context bank registry (qda_memory_manager) to track
-compute context bank devices and assign one exclusively to each open
-session, wiring it into device probe, remove, and session teardown.
+This commit adds the Device Tree binding schema and clock, reset, and
+power-domain ID header for the Qualcomm Netrani Global Clock Controller.
 
-> diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
-> index 892d63676c982..ec1e891cbda82 100644
-> --- a/drivers/accel/qda/qda_cb.c
-> +++ b/drivers/accel/qda/qda_cb.c
-> @@ -8,8 +8,44 @@
->  #include <drm/drm_print.h>
->  #include "qda_cb.h"
->  #include "qda_drv.h"
-> +#include "qda_memory_manager.h"
->  #include "qda_soc.h"
-> =20
-> +static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_d=
-ev)
-> +{
-> +	struct qda_iommu_device *iommu_dev;
-> +	int ret;
-> +
-> +	iommu_dev =3D kzalloc_obj(*iommu_dev);
-> +	if (!iommu_dev)
-> +		return -ENOMEM;
-> +
-> +	iommu_dev->dev =3D cb_dev;
-> +	iommu_dev->qdev =3D qdev;
-
-[ ... ]
-
-> @@ -105,6 +147,7 @@ void qda_cb_unpopulate(struct qda_dev *qdev)
-> =20
->  	list_for_each_entry_safe(entry, tmp, &qdev->cb_devs, node) {
->  		list_del(&entry->node);
-> +		qda_cb_teardown_device(&entry->pdev->dev);
->  		of_platform_device_destroy(&entry->pdev->dev, NULL);
->  		kfree(entry);
->  	}
-
-[Severity: High]
-Does qda_cb_unpopulate() tear down the context bank platform device and its
-SMMU state while open sessions still reference it?
-
-In this commit, qda_cb_setup_device() stores cb_dev without get_device(), so
-of_platform_device_destroy() during qda_rpmsg_remove() frees the
-platform_device and leaves session->assigned_iommu_dev->dev dangling.
-
-Commit "accel/qda: Add buffer allocation for the DSP" later adds
-get_device()/put_device(), but of_platform_device_destroy() still runs
-device_del() -> iommu_release_device() -> iommu_deinit_device(), clearing
-dev->dma_iommu and freeing the SMMU domain synchronously.
-
-When a buffer allocated from that bank is later freed via
-dma_free_coherent() on session close or DMA-BUF release, dma_free_attrs()
-falls back to dma_direct_free() and interprets the SMMU IOVA as a physical
-address, leaking pages and corrupting page-allocator memory.
-
-Deferring context bank platform-device destruction until all sessions and
-buffers referencing the bank are released would keep the IOMMU domain intact
-for DMA teardown.
-
-> diff --git a/drivers/accel/qda/qda_drv.c b/drivers/accel/qda/qda_drv.c
-> index 6ecb6a966f686..a99e23933f6ba 100644
-> --- a/drivers/accel/qda/qda_drv.c
-> +++ b/drivers/accel/qda/qda_drv.c
-
-[ ... ]
-
-> @@ -70,6 +76,26 @@ struct qda_dev *qda_alloc_device(struct device *dev)
->  	return qdev;
->  }
-> =20
-> +int qda_init_device(struct qda_dev *qdev, int num_cbs)
-> +{
-> +	int ret;
-> +
-> +	qdev->iommu_mgr =3D devm_kzalloc(qdev->dev, sizeof(*qdev->iommu_mgr), G=
-FP_KERNEL);
-> +	if (!qdev->iommu_mgr)
-> +		return -ENOMEM;
-> +
-> +	ret =3D qda_memory_manager_init(qdev->iommu_mgr, num_cbs);
-> +	if (ret)
-> +		drm_err(&qdev->drm_dev, "Failed to initialize memory manager: %d\n", r=
-et);
-> +
-> +	return ret;
-> +}
-> +
-> +void qda_deinit_device(struct qda_dev *qdev)
-> +{
-> +	qda_memory_manager_exit(qdev->iommu_mgr);
-> +}
-
-[Severity: High]
-Can qdev->iommu_mgr be freed on rpmsg unbind while open DRM files still keep
-qdev alive?
-
-qda_alloc_device() allocates qdev with devm_drm_dev_alloc(), so qdev outliv=
-es
-rpmsg removal until the final drm_dev_put().  Here qdev->iommu_mgr is
-allocated with devm_kzalloc(qdev->dev, ...), and qda_rpmsg_remove() calls
-qda_deinit_device() -> qda_memory_manager_exit() before devres frees it.
-
-When an open session closes after rpmsg unbind, later paths such as
-qda_postclose() -> qda_release_dsp_process() ->
-qda_memory_manager_assign_device() acquire assignment_lock inside the freed
-qdev->iommu_mgr, causing a use-after-free.
-
-Allocating iommu_mgr with drmm_kzalloc() (or embedding it in qda_dev) and
-running qda_memory_manager_exit() from drmm_add_action_or_reset() would ali=
-gn
-its lifetime with qdev.
-
-[ ... ]
-
-> diff --git a/drivers/accel/qda/qda_memory_manager.c b/drivers/accel/qda/q=
-da_memory_manager.c
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,netrani-gcc.yam=
+l b/Documentation/devicetree/bindings/clock/qcom,netrani-gcc.yaml
 > new file mode 100644
-> index 0000000000000..87e8d3485e811
+> index 0000000000000..ca641d37db41a
 > --- /dev/null
-> +++ b/drivers/accel/qda/qda_memory_manager.c
+> +++ b/Documentation/devicetree/bindings/clock/qcom,netrani-gcc.yaml
+> @@ -0,0 +1,85 @@
 
 [ ... ]
 
-> +int qda_memory_manager_init(struct qda_memory_manager *mem_mgr, int max_=
-devices)
-> +{
-> +	if (max_devices <=3D 0)
-> +		return -EINVAL;
+> +description: |
+> +  Qualcomm global clock control module provides the clocks, resets and p=
+ower
+> +  domains on Netrani (Qualcomm codename parrot).
 > +
-> +	mem_mgr->devices =3D kcalloc(max_devices, sizeof(*mem_mgr->devices), GF=
-P_KERNEL);
+> +  The controller is register compatible with the SM4450 one, but its clo=
+ck
+> +  tree is not: it has no GPLL3, no HLOS1 vote clocks and no VCODEC0/Venus
+> +  functional clocks or associated GDSCs.  It adds the QUPV3 SE5/QSPI0 cl=
+ocks
+> +  of both wrappers and the video AXI0 clock.  It also consumes a PCIe 0 =
+pipe
+> +  clock input that the SM4450 controller does not.  Clock IDs therefore =
+come
+> +  from qcom,netrani-gcc.h and are not interchangeable with SM4450's.
 
-[Severity: Medium]
-Should qda_memory_manager_init() allow max_devices =3D=3D 0 instead of fail=
-ing
-with -EINVAL?
+[Severity: Low]
+Is the claim that SM4450 does not consume a PCIe 0 pipe clock input
+accurate?
 
-Compute context bank child nodes are optional in the qcom,fastrpc devicetree
-binding, and nodes can also be disabled.  When qda_count_cb_nodes() returns=
- 0
-during qda_rpmsg_probe(), rejecting max_devices =3D=3D 0 aborts the RPMsg p=
-robe,
-which causes the DSP to repeatedly reopen the channel in a loop.
-
-Allowing max_devices =3D=3D 0 with a NULL devices array would let the probe
-succeed and match qda_cb_populate(), which already tolerates zero active
-context banks.
+In drivers/clk/qcom/gcc-sm4450.c, DT_PCIE_0_PIPE_CLK is a DT clock input
+used as the parent of gcc_pcie_0_pipe_clk_src, and qcom,sm4450-gcc.h
+exports the GCC_PCIE_0_PIPE_CLK IDs.  Removing that sentence avoids
+misdocumenting the SM4450 controller.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qda-v2-v5-=
-0-dedb074068b7@oss.qualcomm.com?part=3D4
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-netrani-cl=
+ock-v1-0-72194960bb04@krgm.moe?part=3D1
