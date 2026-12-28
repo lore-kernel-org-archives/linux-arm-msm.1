@@ -1,145 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.121
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798469446;
-	b=tVDGVpeO5zZSNsnTUhUqpx6PoV/kbxcn75umAg+xBX5ntN99p6LL6f9DWK0palxsHPfm
-	 uLcs7XF01GT+OOIuGF3K0r+de0E3LWIdTBju2eZbhGa+R+Pf/6hBLFK07ij65df2P2MrO
-	 k1hDUdNFRwAPhBMVCK2UiH/IgsR3jFINP0sw///UgJ1fR6QgSeuZlleV02wAG9WZfpAid
-	 ul53ECUA5o7WaWOeFkR0AyYKCDf4L5dJa3FLM9M/CB0k/Cf0jnc3NtnSI4pkdHfY0QzXm
-	 rut8fsovo+9NBDBbtGOsqmueMwcJAwvvsQwIm+KsbT6h6XueaWU+BwZ5jFfFfbxoqfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469446;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=lv31lwgRxgrdx34f+b6fghVnUvPFMW2/NkxEg5XKwUQ=;
-	b=Hh4fJQyBO4cy5QcwH2ITXMCqMUghTi2YOqVZpJ2ADcDTJ4t+nS78n+VNM7Tk0gVjuT4d
-	 6V0tHd2MvonINB3LV2OYIvLMriO41IV+Oa8Yp+nc4u3OClPVjzls1fZNyKWLSkkomoo7+
-	 pgd+E7YGwLkjISdZfvVcB1ILQzGJH7ViBDEZ+WGs3TdHmSCYKZsfL4rYrKYcI5+nyeMBD
-	 T7Y0GAAMLRTR/0pcF0hlBGFOj8gdyrpDlUuW0tLFK8IgYtlsiVWstT6jFYYWsAfSwUhdr
-	 ZVT5TzJlokyNGKQwo6rG0QvNNK5aQa3c2u9BGIoqAmAstbp0cWQSIcwqlOpTpHLv3Mg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atlr-engineering.com;
-	spf=pass smtp.mailfrom=atlr-engineering.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.121
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11023121.outbound.protection.outlook.com [52.101.72.121])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798469529;
+	b=vv/GNPI9H8MNMsOZ0kFr9dqIoi9b6QDXsFtiCfqPJoTuS5t5ZGguN/qVKRAr9z49N9eh
+	 U4XO4NAiumfKMKcUk5wZoR1UVBZRPvnl8HoaexkUrRuF9QJYj53dHZ2v4auVVFUVmfr6Q
+	 GHGPYpq1LPgybjUZ0X3ASGr92HhbhcKm99+IotSLZntRa5gs/s0D9quwN88G43ivUDsdt
+	 0+rKKJG7mVlUTlVKuH3YK9txZ47T0ShxvXTOs+3LooWO85MVqduyc9V5urErbQR+vwYsE
+	 QdlIVDXih/g2XLsezr82QEudMyYyg6GK67AgtnHL/gS+FkhS+fnBaC5JaMDRl9pXiMQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469529;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=xf8j8zKI/NqHMT5rBzW3oobmjOrUMeJrCTOw3TywpKM=;
+	b=jtnT03wmphMRuxm8/670u/xTIpP2LhN+Y0v2ZLKO3mkUW419hhxjHXWQ45VijAH6aslC
+	 8J3XfmXt2ItdXYVTm2VPokQrwt1KyhvVByWYLsG1j0jwjEs/XHdyn90pj1JMYVucxv/61
+	 5ehFHUL6X9zyMshUqtgR3abndGKCN6hWbxqgfIGRAwk1wCBt2jVJjyvGipmi21o6f+lMG
+	 nWtL46QK7i7ZyDtaKf3ylZngdfRyCaJHaeXBcLehCK2/aI21cH4yx343ytPyPjI1hQCEU
+	 7vTtWLVelTHfRrjut4aR5toLUiPuPTc2Bpym5f47BIXUPuJIDZIKitrTk7I6arMdgRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pD3Ggw00;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85E9606A31F;
-	Mon, 28 Dec 2026 14:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85E9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=atlr-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atlr-engineering.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SWwQ4AL3fAHNi1UPwcJz/HDSHnlkvORDqPyt2OqIELNmecBkPYGGlwh/QRKQToBcJCDtG/6XO9i5JCjCUeToKn7RqMEn7vK/ok+S1RVMEEB8y5jFwFv14IYiR3nxZAD9Qy8ej6P8Shxq4Gyvuy+1ihoefLsgSuo7ps8cPtJOBCsiPmAy+Sid1qlz40XdPk6Yrrn1/AsBowgxv13EUYNYn/FORAt8PjHg95qlJWPIeD41wJt5k7p3BiUhyi5xl6dtF8Z/ELvXhDPumqfNpWD0BhfytN7qR7GQCxZRjuuKJwczfHPrEacRIKWvm4QIgou0ibVMXn3Zd6wLlmciAbA29w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=lv31lwgRxgrdx34f+b6fghVnUvPFMW2/NkxEg5XKwUQ=;
- b=d4IplHBpXXqPlSagVr4k9Oi160IIJQEW3B1H7gth7TkKIaFpfg/1c7jFqS550yDA+52ii5cIJmKfl9GLsovL26P/Ungliv4WxIeRWznf0Xi5uOOw32SNJmaX/up9JJpF3FJe27ct7bwZjGXv+lxHPondPFoupkv2oc6+KgcKFv5ba4uRqJ7iMxOk8u31i/b4U+WSbwHn+/K7fFRIAhrwUg8OhSaDMHqe4U4i0AHqN08g79f7PxnVdo2RjQcA+r+lz1hZbaRjDt339sQ9GqnbMRWScvNVPpkhcCNJPxKxgQGGiOHmUrz++B91G/wCZrHTtYiZAnDT8hjoXNxWvSTFxQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=atlr-engineering.com; dmarc=pass action=none
- header.from=atlr-engineering.com; dkim=pass header.d=atlr-engineering.com;
- arc=none
-Received: from VE1PR06MB7086.eurprd06.prod.outlook.com (2603:10a6:800:1b1::24)
- by AS8PR06MB8242.eurprd06.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
- 2026 14:50:41 +0000
-Received: from VE1PR06MB7086.eurprd06.prod.outlook.com
- ([fe80::a84:ce4c:fbd1:4704]) by VE1PR06MB7086.eurprd06.prod.outlook.com
- ([fe80::a84:ce4c:fbd1:4704%5]) with mapi id 15.21.0755.012; Mon, 28 Dec 2026
- 14:50:41 +0000
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-To: "sashiko-reviews@lists.linux.dev" <sashiko-reviews@lists.linux.dev>
-CC: "linux-remoteproc@vger.kernel.org" <linux-remoteproc@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>, Bjorn
- Andersson <andersson@kernel.org>, "mathieu.poirier@linaro.org"
-	<mathieu.poirier@linaro.org>
-Subject: RE: [PATCH 4/4] rpmsg: qcom_smd: Receive packets larger than the fifo
-Thread-Topic: [PATCH 4/4] rpmsg: qcom_smd: Receive packets larger than the
- fifo
-Thread-Index: AQHdltbuv8wrVfUMAkmOpk5glHbs+bdyg9wAgAADuTU=
-Date: Mon, 28 Dec 2026 14:50:40 +0000
-Message-ID:
- <VE1PR06MB7086B45A5C50B215E59D3F548522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
-References:
- <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
- <20261228-smd-rx-fixes-send-v1-4-fe09cb9bc14d@atlr-engineering.com>
- <sashiko-outbox-290540@kernel.org>
-In-Reply-To: <sashiko-outbox-290540@kernel.org>
-Accept-Language: fr-FR, en-US
-Content-Language: fr-FR
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=atlr-engineering.com;
-x-ms-traffictypediagnostic: VE1PR06MB7086:EE_|AS8PR06MB8242:EE_
-x-ms-publictraffictype: Email
-client-request-id: ed444481-8b3e-40cc-b8de-5402348f1649
-request-id: 38f74d01-f368-420f-9be3-08df64f1f161
-x-ms-office365-filtering-correlation-id: 38f74d01-f368-420f-9be3-08df64f1f161
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|10070799003|1800799024|376014|366016|23010399003|261223233116899003|22082099003|18002099003|38070700021|10067099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|261026121527099003|56012099006|4143699003;
-x-microsoft-antispam-message-info:
- fSqSMk5oLpSl+tf8R05vSR1zMg+u/hVaxbhlG11VQhFGIwU4KHpQtgDTOiWbxm21rxreaFl0fweEf93kkLlwKQYKP7YGvPxNfrCdtQv7IVxFkgK/7TfPrLEYkwc2zyjRcda314fx4ob9iRDNvCd5AOBChAYcnUllvXYjPn29k4cylB0XpAICnzaeum+gx4YRGLkZZQYmqNsBLaFpJPNt1Y3iT3IYbfxuuQytuCS+D8RepvlT9kc9POO0pu1RrI31KAsagggBk4ijTRHHB0QsRnUsoZadKXqZU1YREk3DS8O13w8RReDAUdN4Gc1zHRukQmuR2mf+NGoWYggK9BUpNIzV3vjJKP427zdevhwHu7YjbEJHd/+aQzZ6SfCM8tnAEHdXlg4HBwK/1MrbO7/OQregp5qXWXN9vFMazV6RlRR+/JbG2EIKWeN1sTopgnZGLKiNog4SoCRYKOR29Jo9xE6LqWAiepCECb9/AR/HI3scV82WZ+II9+9Mup5UFxWAB2SyMHnfDGfNgGmPMemSW19sd+qKywiiY+ubU8kLSa/DTLuQM4/nFsOfUpnBBYnRpxrxgQMD6O3JiKRwYcPGeIEIQG0VncLUBgRqQ3kr9u/016GyKU2QXjzzpiMxlQeC/Xx61NwmKRT7ZrS0JeLTH0+hFWu0LO7eHHLjqjulpFdAVh2ipEuQ/dA7YUVrbfajd6PGIBEy9gU6CBRiKDqBwczGAeUn1I4wOmGbuygvwt0=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(376014)(366016)(23010399003)(261223233116899003)(22082099003)(18002099003)(38070700021)(10067099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(261026121527099003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?K6guatZEl4Ct9rk66q3CplAlz4JQiQf29q7I1aIn6Pr2ZrrMXZZbe7An9D?=
- =?iso-8859-1?Q?S9F1kewAx/OFPtIXsS9I0rI9oT52VgXomMAxk+9yWn4ZJe90ZEhb0dgyoS?=
- =?iso-8859-1?Q?jfm/hY2QGUpUELJB5JRzhVZxth4R5ouxMRkQuO93TQhhs8N/HJpBot39Uc?=
- =?iso-8859-1?Q?NVAlC+BHJNXxuBRSG6wAj+HbgkFeJDseHTAlSGBlsYIT7q5Rx6o+PY3618?=
- =?iso-8859-1?Q?/OXN5E81ofJFxBT2XLpdIifqSeSi0kTS7Nc/oZjxGHBv0gjhbHSLqiM1/7?=
- =?iso-8859-1?Q?hNI0qvIYngqzEZT2Szh3CgMnMc/7gadsApD67DGs4+wCiNOQEdylpm1MOV?=
- =?iso-8859-1?Q?bSB1mIGjWFyov219W/ryfOYS6T/aIZQfimFX/u9JzOmiZ2Fj0t0abZ8Uoh?=
- =?iso-8859-1?Q?uNqmPSew0D7G24teEgrNlB/AgxVfK+QG9YOZ3whUG9G9ZyxHrdVyPKetM+?=
- =?iso-8859-1?Q?CNXQa9cCDQ5l6lJ7XVaqxY37l3a3Pt3H0/tVRLIavj9VNF1YUo1OFWXQgF?=
- =?iso-8859-1?Q?jBn9RZYS3Zmp4YIsyB8O/XPn7hwRGhFGOS9HdX8YAn4n3Eg1DsMAUsqFhk?=
- =?iso-8859-1?Q?zBVyOMGFGISuUMX+T1pPz0tys5R7co/SJE+23I/CFV17r7yafwmpqcQ5Qc?=
- =?iso-8859-1?Q?+jxtYr5D6pHcRF/276Ohn/YG/N3BxEk4RHHK+X0c275MghtIVB9JtkuLc7?=
- =?iso-8859-1?Q?oysp357udh6enKkXYwvra63IjFmi27ouUfDe3n+Oi5hwQWsYXlcvW/R7mb?=
- =?iso-8859-1?Q?jRTktVwho02KBBIy9p1AHc6pPFIAyDuhTg1O0zOw0liG10OrvWjkMdiJ34?=
- =?iso-8859-1?Q?DFJ8de9qbv69s55GWTXTaqYrAoAnCGaMWiujsOdTLGugrOS5KDN3A7TbKn?=
- =?iso-8859-1?Q?DsiWDKW93vMDNErvexip8wDL/W/5OThGa2CePwwY4f1iewMjRWXWnf1aYw?=
- =?iso-8859-1?Q?dAuw7hfG+Om0EQfyYEY9qo028sg50bGPmfQIUAujDC9DuIEMYF7r+bNTk/?=
- =?iso-8859-1?Q?MWlJgl709WCweLKGqG1rv9XWdrbUw17yLKwQ2Dqug8NdLQ8TjC5Gpyu2lU?=
- =?iso-8859-1?Q?+30mryfYgsCZtqnTwdn1cKl8mk1D0RRKb6oGgR26yMK/+QIUhZTevXbKpQ?=
- =?iso-8859-1?Q?xi+VPW7s2xiPQP2Pmkg3LSCDRt7lndM4/ncuPh8/LVnOm0km0rDokYb5sq?=
- =?iso-8859-1?Q?GDLoyzn+YkS6RQeR1TKC7VlAZh9BXdIZPmxfe8ZEJdTPe84Lht8cYrY14J?=
- =?iso-8859-1?Q?WvfVluGaG/ZTQshDflku+ytY7AfYu+tNODhpqjt4ZRAzI8AfBtL8pAjyWa?=
- =?iso-8859-1?Q?w4GEEWg7sLIE/PrXGNpzi4zaRVCIDLcvZRaKRz0gthhTrPJkRdYtqd0HGT?=
- =?iso-8859-1?Q?hud8LW+tzYBuLUIEIleVHrJoCH8q+nQoZ14W1pkIyMsfgOZ+Ml4ci+uqgG?=
- =?iso-8859-1?Q?u5JtUc1SwE1YGtRESxHDolgoqVsoA4ynAMO4yl297ctL6ioh1s8KBlBbFs?=
- =?iso-8859-1?Q?8LVjGDprIIRDNE/TbdlD113bwR3wCEo+SoXfUPCarUWd8UKGPAEsVmQMlQ?=
- =?iso-8859-1?Q?C0JO5gqPeD2osRD4LSN3scvbMDFjQ4dwcJyvUR1YeEm27LVEdwYM+f/wUl?=
- =?iso-8859-1?Q?rOoY2/DX1Niy+mxaVRzRBwE8ic1TCcJuz/3iIPdTcIZSIWgY4vgNuxT9Ut?=
- =?iso-8859-1?Q?cQpEgNiDOshibw8NyeGA+VlCnfNicMHKYiqK40AFDR5Xpkw8qdbLzw3cgZ?=
- =?iso-8859-1?Q?76sGCbAizM+10m/4vLnt46eCAjI90PVOIt4wg757BmMGGl4VUYeXdfukuq?=
- =?iso-8859-1?Q?okuACsbzNQvwgY8SM5ppMGqnVAyvHwvCshsCy7pv88QZ707nswDp7Revto?=
- =?iso-8859-1?Q?rF?=
-x-ms-exchange-antispam-messagedata-1:
- DK+jUmXEOwxIyd0lbKUC4ybw3AJ/Zz9qjrUA0ZUyaMig92KjGfDBGg3o
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8D9606A684
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 14:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C8D9606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pD3Ggw00
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so39541185e9.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 06:52:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798469527; x=1799074327; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xf8j8zKI/NqHMT5rBzW3oobmjOrUMeJrCTOw3TywpKM=;
+        b=pD3Ggw00zVW+j7rHEkYcOb3rPSnZXOy6tgf/xMR+I3d0wnqV8eegpf5xlD2XK4emRd
+         sN5Qhfkgowd6vCEZS0rW/+tVM/yaPfK0jt/kaWf3pbkahXYgPK6f/99z5m048exaSBHr
+         5ZjiWJ4L38rJSGyF8ymZq7B9Ix4QWCroxwsg95iLCOJAmFzEMX127t6Qc+geEJM+pRhE
+         9PBIDiq2/JXO/KAbv8oq++sAr8TWeXpUBklNIHdYz97n1ySemN3pv35M8AGiLST5X0yL
+         ZnlstkI9YbqzDGQujx4pQKOA7409o4z1hItAqJrIEZraSdcDkwZ8AlMZnZF9cWsdthRn
+         eU+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798469527; x=1799074327;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xf8j8zKI/NqHMT5rBzW3oobmjOrUMeJrCTOw3TywpKM=;
+        b=haFsV+rOOnouIz1CAgf7cTiFcNbgpaoNNLTN5IVpRIKOq3kCw29BLvLMErDu7oLXFu
+         KZd+MrQ0Hmk49NxKXMqFT/3GP11omo6/FJ7VINSBYkhMT7aBq8WP3OuV+8YAEkcWcO13
+         EUwDaCL4xKVFU+nj8gFjRB++Jhx9QgzGN55u79vAc7L4fAZALO9v5c6eePzKFcuwP2Ga
+         7ZjGk49QVMilD4nf08bcrPqgj3+H+URIqrFh8x5XY2kPBZQ2XUoYoX/hank9lDySv3HY
+         aosLiF0fTWjnVClfOeldAzfWbQan5shegv0Nor1seB0mUTpXiEseaZIZhpig6hPBD1DH
+         yzLg==
+X-Forwarded-Encrypted: i=1; AL+hErHhp8BfSxaYjUbI1TMOTVEfdgHImcBdeNYGi6BmnWTIX+UAMbyb74da0B+MohBTBfHt8RuuFK+UQ4AfVi1I@vger.kernel.org
+X-Gm-Message-State: AB4q+uFeBIMXFf9Uuuk3UijhGTjXjVBOWjgorTFdMGLrvFJ9rkHP+/HG
+	Z41kTqIfJJ2XRRWKpVwO9noXiF1KJCU7L6Ky+6oLPZnY3rsDNhHMgwUM2qkMYHLizjQ=
+X-Gm-Gg: AZFdTZd7ngFRHvTj+mW4UBYU46CFLgfah4e8FwPCR2XPW9RLSFaxK6aERMwEhc/f4Fj
+	Zy5bh7x7l7QI2wJVwl3+eu/nkvBFK9TPxmqQKf8dJfEvXdGqjNEgAReWjP85tVK8xDYiAR8EX8v
+	TzO5QxRaZTsdFnmVwaa13mx32EG7cktnSsgHNQnw+XR9h8qC6Aoh4YgXv+PVRDFdiro3vr16ZPN
+	XAfagN4TeTUNPe211Tt6fUo0WzPvXwfGzXR18oEuStdaI8yTeyjYISypbmVKAlHG3AsukTJpP2H
+	0ughmX8xEeb28pA2Q9fj2Ce9y9uSho+32LcnamCK2LQ3zhOIz/HKwt5mKc0c+a4R0isRfsMo0gw
+	QD9tknJxpdEXD8oNtbao6bnfyICeUJoeCwzDej2qucfQWBHotIqVuZvlZqqD8rPEYlfpQKZDLkk
+	EAm9xa8NX+FCoMKEbetSJxu0uNgbmDOLMI9ANZkrqEmOcjFktgclzTbQp78zU19QiepsTlN8+ub
+	T2IV6nmr7mbhUxfPAssnRazIPxNkWj39h28qO1dJJxnmI/ug/+FqgOqc091G0xNcXI2NfAc75nc
+	9+nxby7AQim36Lpdg3KeM9vQB9YussF7WPKKamiV/vprfEo3hQxcuLAuFltz
+X-Received: by 2002:a05:600c:3f0d:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdcf85be62mr280780945e9.3.1798469526694;
+        Mon, 28 Dec 2026 06:52:06 -0800 (PST)
+Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm364823625e9.0.2026.12.28.06.52.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 06:52:06 -0800 (PST)
+From: Stephan Gerhold <stephan.gerhold@linaro.org>
+Subject: [PATCH 0/7] ASoC: qcom: qdsp6: Add PCM port support and MDM9607
+ machine driver
+Date: Mon, 28 Dec 2026 15:51:48 +0100
+Message-Id: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -149,44 +92,88 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: atlr-engineering.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR06MB7086.eurprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 38f74d01-f368-420f-9be3-08df64f1f161
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 14:50:40.9441
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: ba695f87-644d-4185-a9a0-94d2dfd2f6c9
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: b5l+cZrUnUTeq3Zbd8QTuCGbCfh4d13xlmdxvX8KJO3MgBwczaMupidpQ9heaAMztDjG7BRDmBRo+WYxXgFhasHr4yH7DhSQ9F0gsA1sUZo=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR06MB8242
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ML3cKU4gIz3YLkXF0Ts5RE86TEZAsLQzMloPqCotS0zAqwWdGxEH5
+ xaVJWanIJyACl2loA+rvIrW0AAAA=
+X-Change-ID: 20261218-qdsp6-pcm-46da7bac8816
+To: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-arm-msm@vger.kernel.org, 
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-> Can channel->fifo_size - sizeof(u32) underflow here?=0A=
-=0A=
-The remote sets the fifo size, I don't see this happen in practice.=0A=
-=0A=
-> Should channel->pkt_size be bounded before passing it to kmalloc() here?=
-=0A=
-=0A=
-Only a corrupt size gets that large. With the size forced to 2 GiB the=0A=
-allocation fails and the packet is dropped.=0A=
-=0A=
-> Can an unaligned len corrupt the stream and leak uninitialized heap bytes=
-=0A=
-> on word-aligned channels?=0A=
-=0A=
-qcom_smd_channel_recv_single() has the same problem today when a packet=0A=
-wraps. I have not tested this one.=0A=
-=0A=
-> Can a negative return from ept->cb() pin pkt_buf and stall the channel?=
-=0A=
-=0A=
-Tested on the Fairphone 2 by returning -ENOMEM for up to 200 packets in=0A=
-the middle of a stream. All packets still arrive. A refused packet is=0A=
-passed on at the next interrupt, as in qcom_smd_channel_recv_single().=0A=
-=0A=
-> Does checking qcom_smd_channel_pkt_is_large() before avail >=3D=0A=
-> channel->pkt_size unnecessarily demote near-FIFO packets off the fast=0A=
-> path?=0A=
-=0A=
-Right, I'll change that in v2.=0A=
+This series adds QDSP6 support for PCM interfaces and an ASoC machine
+driver for MDM9607. This enables audio playback and capture with an
+external codec on the primary PCM interface.
+
+The QDSP6 PCM ports are similar and related to TDM ports, with slightly
+different configuration options. TDM is also functional on the board
+I have with some workarounds, but PCM is the more reliable choice:
+
+ - PCM is the proven configuration on MDM9607. The vendor kernel uses
+   the PCM ports and has no TDM support for this SoC. It is unclear if
+   all ADSP firmware versions have support for TDM.
+
+ - Both modes use the same DSP bit clock IDs. On MDM9607 the bit clock
+   fails to start with the inverted clock attribute that q6afe uses for
+   TDM. The new PCM DAIs request normal polarity, which allows leaving
+   the existing TDM clock setup unchanged.
+
+ - PCM is simpler to configure for this codec: The DSP's short-sync
+   PCM mode already provides the required timing. With TDM, the device
+   tree would also have to specify details such as the sync pulse
+   polarity, data delay and alignment.
+
+Patches 1-5 add the port IDs, AFE configuration, DAIs and mixer routes
+for the six PCM interfaces. They also expose the senary PCM bit clocks
+through the Q6AFE clock provider. Machine drivers use set_fmt() to select
+the clock provider and set_tdm_slot() to configure the frame and slots.
+
+Patches 6-7 add DT bindings and a machine driver for MDM9607 boards.
+Currently, it supports PRI_PCM_RX/TX with the slot configuration taken from
+the DT. The Waveshare SIM7600G-H 4G HAT board I tested with uses the
+reference circuit for the SIMCom SIM7600 module with a NAU8810 codec. The
+codec uses the PCM bit clock as its master clock, so the device tree
+specifies 16 slots of 16 bits each (PCM clock = 256 x sample rate).
+
+Only PRI_PCM_RX/TX have been tested on hardware. The remaining port IDs
+and the senary PCM bit clock IDs come from the downstream msm-5.4 kernel.
+
+Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+---
+Stephan Gerhold (7):
+      ASoC: dt-bindings: qcom,q6dsp-lpass-ports: Add PCM port and clock IDs
+      ASoC: qcom: qdsp6: q6afe: Add support for PCM ports
+      ASoC: qcom: qdsp6: q6afe-clocks: Add senary PCM bit clocks
+      ASoC: qcom: qdsp6: q6afe-dai: Add PCM port DAIs
+      ASoC: qcom: qdsp6: q6routing: Add PCM port mixers
+      ASoC: dt-bindings: qcom,apq8016-sbc-sndcard: Add MDM9607
+      ASoC: qcom: Add MDM9607 machine driver
+
+ .../bindings/sound/qcom,apq8016-sbc-sndcard.yaml   |  95 ++++++++-
+ include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h |  15 ++
+ sound/soc/qcom/Kconfig                             |  13 ++
+ sound/soc/qcom/Makefile                            |   2 +
+ sound/soc/qcom/common.h                            |   2 +-
+ sound/soc/qcom/mdm9607.c                           | 215 +++++++++++++++++++++
+ sound/soc/qcom/qdsp6/q6afe-clocks.c                |   2 +
+ sound/soc/qcom/qdsp6/q6afe-dai.c                   | 161 +++++++++++++++
+ sound/soc/qcom/qdsp6/q6afe.c                       | 149 ++++++++++++++
+ sound/soc/qcom/qdsp6/q6afe.h                       |  15 ++
+ sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c           |  47 +++++
+ sound/soc/qcom/qdsp6/q6dsp-lpass-ports.h           |   1 +
+ sound/soc/qcom/qdsp6/q6routing.c                   |  66 +++++++
+ 13 files changed, 776 insertions(+), 7 deletions(-)
+---
+base-commit: 15f4f7a83fc9080678d04991e00865fcc5fc3535
+change-id: 20261218-qdsp6-pcm-46da7bac8816
+
+Best regards,
+--  
+Stephan Gerhold <stephan.gerhold@linaro.org>
+
