@@ -1,38 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436815;
-	b=TbnZVREJ0NXl/ZtdAeJZo4fGKWS6VvAYCtRaB/MiRVD7Ry1w4W+yyo2OC5BRRjlUKtJ5
-	 Zxe7UP0BTGuQu4G3f+YTzcB3UT/Pdc8iRM5ltdwWzVolYkgL2E7lyam0MZODpQfEd0lk6
-	 KdWXkcfrNIrIgN4H5MoJzEhia8djsoskaHxw2TLcudqKcdsYcvZdkfkl2TyKan3uKtl34
-	 e3yZMHFcACAlwJwhhIet/sw3DhuRJ/Katvp2ebvZdHhKjuAas0EQlZnlWkvqaLc8Nfz0a
-	 vl0L14+a9t8Pkfdp7rzWlEErPq5BBBGEXTYKw9maqsFKottmVpTqsVPh+Z/PlfaOrqw==
+	t=1798436982;
+	b=iIXEAU4hXS3ai8EQ6D3rvjg91IE5NStqFTayscHmGIZSOjEVNuVFdwRuFdzNzWhg+3s9
+	 pHuG8Xqwdbie8TENdfX1qRTwfKjeSavEgnDKkUInXAO+4//87GWMfrnLXqjgvOF76GEQf
+	 HYikgT98ae7E9nT1NJbxuweH4baK9rJBDn/MTkZiqMjrFWSf7pJR0XFAICnKwdO4hqRVR
+	 aw2YBdBbAJcCJrFmdxF2/H28af/nGoMtZpHnW6++20kCDsJ4pw2BjJoTb5X04OsHuHzll
+	 JZFP7Bwgb8+iRI1R1y4Bewmwq1JEqk0qqziQ+P3CnqlWTBr6qglOxuxDwlYwQAPU1Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436815;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=iJagcfzb6jGSZpLaTFSExXaHjq4DPbwKuk6Q+W4RKq0=;
-	b=S9qp0LTaVbotlGzWdEq0yHg/PF3yDy34VPfu9eA1tVq8+ZA/sqoQXjNQpn4ZOPilV6ky
-	 43oK/G/WWs2j+Xv8SS65GK2Gm3uzuJ0Zc/8b4YHNoAq40Dk9LartyomhLkvhRtIu6jL3T
-	 M4+FpM0eVOqIegqb/7kfiUWz/GLc9xJ3QnFm7lKeuL4bkkjfGbSLq3cZ1EJQda5tNplfZ
-	 iDv/78cTx4BBs4X+fIBA7NS7LO6WCJ+55W5FVeQbxkLq5QNnQPoVfpiPRStv0+s7jlK10
-	 CabSuT4IlBbZvVbnWHb8HUAA7Dx943EwiXa16ASD3h8VKpZ6le4ZQhxQ79VaVM6qDjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436982;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/LgswxBvDV3jeIGPvGSYBFoVMQhIMP8X0xSonM901zk=;
+	b=aLYnGh6rUkmdC11kiryNfmWUYX7BwvCmSojhrbJ8NDJ+710UUE4MtJq+cFu8wj1Avijk
+	 sWdUEShEiy6fD+SdghCs1ZgcEZFT+yftPNW7qmHgSl44gDVAV+sk5fLwTBficpUp5yKkh
+	 VU6P2ZIWLqkMTnFgh/kzjvCoKve2BQSQyoKDU7uKxXHrjoTDpI8+wXV0jed6vvyA/BSBk
+	 XkaQLbSpfKsGgu3IXUGUIH18psagLhaxw47IYR+MvM6SYwcKOpuz8pzx6/qMRMlt0ygB1
+	 CkLeAopIr7EL5mAcR8+4MtAOesKFnJaOIrU8tXvnEuMNaKm//gLIZCRAT4IQ1UL4jKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=krgm.moe;
-	spf=pass smtp.mailfrom=krgm.moe;
-	arc=none smtp.remote-ip=103.47.186.116
-Received: from krgm.moe (krgm.moe [103.47.186.116])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8CDD606A698;
-	Mon, 28 Dec 2026 05:46:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8CDD606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
-Received: from [10.42.0.96] (unknown [114.242.206.180])
-	by krgm.moe (Postfix) with ESMTPSA id 4D4E4818;
-	Mon, 28 Dec 2026 11:16:51 +0530 (IST)
-From: SignKirigami <prcups@krgm.moe>
-Date: Mon, 28 Dec 2026 13:44:57 +0800
-Subject: [PATCH 3/4] dt-bindings: clock: Add Netrani RPMh clocks
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPZOj5Bl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EED0606A31F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:49:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPZOj5Bl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5EA1F000D9;
+	Mon, 28 Dec 2026 05:49:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798436981;
+	bh=/LgswxBvDV3jeIGPvGSYBFoVMQhIMP8X0xSonM901zk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TPZOj5Blw4puEvxCPMngYDsjXRaPNzx+6xqGLNu+kvRHu3KVR3zpUyy6P1wXnicP2
+	 2/Y0QiWGbJLethnryopdocrELeuY8N4nRp9LEknRiw/sGV8dkvmiHp0aomkxI+sVNR
+	 mT/Rvg9wFrcy4hFdVX3theFTphZIO02f+5vqMyAjuqDadcsnDYDv+pG3EGnSS7BCLh
+	 hrrKWWmOzttN0YxoweOsB5CiejdyU3VgirAytb0R1SL2enMtSPa8+UAxGBu/1nKf0i
+	 7Fju9iKILTMPv06x54biEEjFUyCPX+Au2uT3j1e8j0CdOXjsIq4WGaCDPaqiczfRew
+	 joP8jOIJ21M+Q==
+Message-ID: <sashiko-outbox-290008@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 05/26] accel/qda: Add UAPI header and DSP query ioctl
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261228-qda-v2-v5-5-dedb074068b7@oss.qualcomm.com>
+References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
+ <20261228-qda-v2-v5-5-dedb074068b7@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -42,56 +60,63 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-netrani-clock-v1-3-72194960bb04@krgm.moe>
-References: <20261228-netrani-clock-v1-0-72194960bb04@krgm.moe>
-In-Reply-To: <20261228-netrani-clock-v1-0-72194960bb04@krgm.moe>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: Dra <oss@bydra.dev>, linux-arm-msm@vger.kernel.org, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, SignKirigami <prcups@krgm.moe>
-X-Mailer: b4 0.15.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=787; i=prcups@krgm.moe;
- h=from:subject:message-id; bh=ERhLcZrPlRwKUEj4GbEjXsSPxN0kCZOoWA59qsl7SgE=;
- b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrMfduIL4yLkp80gOKRDuEOONt/6punEcAM/b3e
- K3dREomkviJAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCazH3bhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmNLMgv/WdL3eCO8hzqF9R0xo6HmEjuvFs3ttG4
- mZ45GkFMrRGEeHkJDMDfx5y6M1eXX8dlMHIjUiztR6moNaqqXPS8/bzNyTpEslPyYt8Ffe9zaW1
- /A4JuES00UdDM9YDQn9MbqWiANNefiYgfAcI+Vd7GDSojckkogNlbdilEt3BZMsV/xyPEuVhs4q
- Mzqu0jnqIjzfqC9ptIBOXz1hYsZQBQnt2E3rl8HVnNuriXauFsghYjfuYiTkAMeQquKEJo71Wwk
- taZkBLE5T8AMiITLtWs7vyH+bMtFp091PKa/Izk1TZghshgFx0UKeIoTCHopqLZIRU5phHgki2f
- 4g6MJZZ4SEJ734YufNdPA90A2bJqRyzkIC7vWdNTyxLayu5dpQ/3Os2K9YA/0s3Phc4Li9MS79g
- cg7kTtLT5a2P/jB13T7x2gr4Nj3e66f4rDyqrNMWwqWyDLgPNWcxFeUOjpEz48+QZ1yve8cVaKx
- pVdQJkVcAsiPC533s2EepHXbFD5WQZ7
-X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
- fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
+Date: Mon, 28 Dec 2026 05:49:41 +0000
 
-Document the Netrani RPMh clock controller.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] accel/qda: struct drm_qda_query lacks padding and 64-bit
+  alignment
+- [Low] accel/qda: qda.rst example references q.dsp_name instead of
+  q.payload.dsp_name
+--
 
-Signed-off-by: SignKirigami <prcups@krgm.moe>
----
- Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml | 1 +
- 1 file changed, 1 insertion(+)
+commit bcd978aba22f0b61b9c3f2e01462aa7584c99d63
+Author: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 
-diff --git a/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml b/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
-index 43e6aa56ca4..2536e4b2f8c 100644
---- a/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
-@@ -25,6 +25,7 @@ properties:
-           - qcom,kaanapali-rpmh-clk
-           - qcom,kuno-rpmh-clk
-           - qcom,milos-rpmh-clk
-+          - qcom,netrani-rpmh-clk
-           - qcom,nord-rpmh-clk
-           - qcom,qcs615-rpmh-clk
-           - qcom,qdu1000-rpmh-clk
+accel/qda: Add UAPI header and DSP query ioctl
 
--- 
-2.56.1
+This commit adds the UAPI header for the QDA accelerator driver and
+implements the DRM_IOCTL_QDA_QUERY ioctl to return the DSP domain name
+for a given accel node.
 
+> diff --git a/include/uapi/drm/qda_accel.h b/include/uapi/drm/qda_accel.h
+> new file mode 100644
+> index 0000000000000..e99b024d9c040
+> --- /dev/null
+> +++ b/include/uapi/drm/qda_accel.h
+> @@ -0,0 +1,60 @@
+[ ... ]
+> + * kernel apart from one that returned nothing. @payload.reserved fixes =
+the
+> + * size of the structure, so adding a query type does not change the ABI.
+> + */
+> +struct drm_qda_query {
+> +	__u32 query_type;
+> +	union {
+> +		__u8 dsp_name[16];
+> +		__u8 reserved[28];
+> +	} payload;
+> +};
+
+[Severity: Medium]
+Can struct drm_qda_query break the ABI if a future query type adds a 64-bit
+member to payload?
+
+Right now payload starts at offset 4 with 1-byte alignment in a 32-byte
+struct.  Adding any __u64 or __s64 field (such as a user pointer) raises its
+alignment to 8 on 64-bit and ARM32 EABI, inserting 4 bytes of implicit
+padding after query_type and growing the struct to 40 bytes.
+
+That would shift existing payload fields, change the size encoded in
+DRM_IOCTL_QDA_QUERY, and diverge from 32-bit x86 where __u64 is 4-byte
+aligned.  Adding an explicit __u32 pad (verified zero in qda_ioctl_query())
+and making payload.reserved a __u64 array would keep the layout stable.
+
+[Severity: Low]
+The usage example in Documentation/accel/qda/qda.rst references q.dsp_name
+instead of q.payload.dsp_name, which does not match the named payload union
+here.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qda-v2-v5-=
+0-dedb074068b7@oss.qualcomm.com?part=3D5
