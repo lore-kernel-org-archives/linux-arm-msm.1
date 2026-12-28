@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439417;
-	b=VcTppK27nducC4PsJfIw6zHYpDcc8l9FGQ/zEsGbAg2JVAYIa54Asj6ACV5/44C9q0sj
-	 ZjNeNlN6yI/ZB/4qOD9Ze6itUevO4FMyNJox5axhtYbkTX/ImfyrQDolu1tmL3etgQPrI
-	 UZdI6IGDQYAeSuujy4hNYz39Trg9fx1YbgkCK2BFV/0fLr93pU82K3J9qqp+w1EBxLB/z
-	 9nds/SWjNMaeKEyNeLAmtc1ztbXtp/hMJHAOWW6cClvjR+aYklRYx0T/HwS9R73htDIRu
-	 IgbkuUjcvGv2TGT1xvA3C+xH22+3kSUcMkIyPnM4X/dJMAMwioye8NRCzjlQprGuBZA==
+	t=1798439418;
+	b=162iBU8Wkh0Jz75yH2/6apuN0sBGHK2k3qLxnPDNZlzbKIOPZa3pey9S/P5EYGEiusXj
+	 bbQxjO/s2PRvJnmNtTU7L2Z4fRZYALgCtBLL4O+8EJ1ylpJTwvYF0kUqH1aUADDrWzbmd
+	 XRLjZP/oFtlNTul6WzZVG1YZh9607QrZPPzYj3lNXSkEB/+xYxZrOTHr/acfkPT6G4O+h
+	 MBp48Bi3lUvOtAnqAi2dUS8m6MkP3Auq3AObKi6knuUohJUYFz00OZzSjZJZFN/z99Xfa
+	 LphJkVd/xWSaMeZnwcpCTp+mDvlTzeYtcmHQ2f55OtVcCR8dUHv5ZjVeAn7Y5p1xa8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439418;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=RqAvODXUdpntnd4tMCw7xk6wDwYEtZit4Zu07g+XwPk=;
-	b=kMiXRyzBb5lG9fN/G/+xGzMkxaXMfzvUgXl6STT+FoQ2zqzq2zoOX6j2LaodJkQCQ1P3
-	 jEQP62kK6JfQJz9c37Dp8DGmcf16Wbj91xttWa+T0NnvIxGV8UOWIAkA5KVaIn20cHn+w
-	 t7Wlls96jHhPNXb1kbw0J0j9NI/qR4d5kLXqwM7YgGaZIHDVm8v4LOZ4267jJIqWnU4cL
-	 59J/5ckIu6MKcuU1u2szL/s3uPSom+rvLvFG1Csx+duPr0sbGEOZylPdN88ZUVmoDuJ6m
-	 RXX2vKdyE5YMfbPEGSygqHAJQCZKRdjdZpU2KFO32revW4ZX+9favt26MWUG0DXHcCg==
+	bh=t5z1T6A/2FkxtlXf0JYXKbe+rH1DR9uIDf/vLEBwauo=;
+	b=NnB5YmCp/yb8J0koiGMiO5ECDtnbUmD5mBXDVpRX/jeS1P2fJWw3y3NIEJ5C9hCJhasB
+	 7nhNBVnkhEdjyyRkBWik6OglObX1KTEVc7+yb8dZXdPBq/abioVbvICwwqndmJQUYF+31
+	 I3qVlC2Dd2KW1bjae2oG9lLsMgKR/zCET9uDFnn4kg2AjgKHXskollfrFCjUlPL5BJV8H
+	 HrXgdodswS05nKioWNASYJ8bD4jipogtB9yFbTuvX10vYKWZnpH5eu/hPLuasxKISpdUL
+	 Kg+rgqhs+yTeEPvOZ1HhEj8pv/jGvZRABETVFJxcyK+DxTNNrXxx3dZrqMl2uTSFWQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ogay8ILU;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="XykK8gd/";
 	arc=none smtp.remote-ip=117.135.210.2
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E36606A684;
-	Mon, 28 Dec 2026 06:30:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8E36606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44EF606A695;
+	Mon, 28 Dec 2026 06:30:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C44EF606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ogay8ILU
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XykK8gd/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Rq
-	AvODXUdpntnd4tMCw7xk6wDwYEtZit4Zu07g+XwPk=; b=Ogay8ILUG6QtLPNwh6
-	+dJbCvp2c72zeALeQFlzM8Rr9BSmfX9OrTxsrnznYxIOr0rI3gyGhqIx9BX70gXi
-	iv8/z5ZwzNSggNpWJwwmC69PTSXlznLQLzSvMiw05SGOVc8kT91FLiSNd6dZZmCI
-	c4ALpT7dgLaf2b3KXh9szgd9U=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=t5
+	z1T6A/2FkxtlXf0JYXKbe+rH1DR9uIDf/vLEBwauo=; b=XykK8gd/F1cjtsr/Ys
+	K52MRoC0BFk7gnWqJQUCb8YUISEwt9ctXPbkpUpRmHAw7i48RY5FKqvkawUCJW1o
+	3raFjxQ9UQXTgTLmDfzSGQ6z6sulO4XElZWKBQbq7oOZSMm9EcS1cALhkrwxKDX2
+	gTUQ/qMfsa23WHtYJ15pf/3Mo=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S8;
-	Mon, 28 Dec 2026 14:28:36 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S7;
+	Mon, 28 Dec 2026 14:28:35 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,9 +67,9 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 6/13] drm/msm/dpu: start only the master INTF timing engine for C-PHY dual-DSI
-Date: Mon, 28 Dec 2026 14:28:18 +0800
-Message-ID: <20261228062827.1604-6-riverzhou2000@163.com>
+Subject: [PATCH 5/13] drm/msm/dsi: keep the video engine down across a controller reset
+Date: Mon, 28 Dec 2026 14:28:17 +0800
+Message-ID: <20261228062827.1604-5-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
@@ -83,228 +83,95 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S8
-X-Coremail-Antispam: 1Uf129KBjvJXoW3trW8Ww4kAw1xJr4kKw43GFg_yoWDXFWkpF
-	WUXF4Fyr48Aa1Sv392yFn8Cry5t3WIqayxGayvkwnxC3Wav34jyFnxZa4j9ryjya97Wr13
-	ta1qka4UWF1IyrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S7
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrW7JFy5KFW7uFWfAFy7Wrg_yoW5ur1xpF
+	WaqryDtr4kAF1akwsxZF1UAw1Fk3Zaqayxt34DGw1xXa45X34UXrnFkFyjgFy7ta4xW3ya
+	kFsFka45WF92gFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkR6wUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BTM0GsyAZQVhwAA36
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BPLz2syAZMVWgAA3-
 
-From: Jiekai He <i@seaslug.moe>
+From: ShioUmiusi <i@seaslug.moe>
 
-The DPU starts one INTF timing engine per physical encoder in
-dpu_encoder_kickoff(). For a bonded dual-DSI display that gives the
-slave INTF a start of its own, although the two INTFs are driven as one
-split display: dpu_encoder_helper_split_config() already programs the
-split-display registers, and only the master reports vblank - slave
-encoders do not enable the vblank IRQ - so the frame is confirmed
-through the master. The downstream implementation enables the timing
-engine on the master only.
+dsi_sw_reset() reads DSI_CTRL, toggles the reset, then writes the value it
+read straight back. When Linux takes over a display the bootloader already
+started, that value has VID_MODE_EN set, so the write immediately restarts
+the video stream the reset was meant to stop, and the command engine stays
+blocked behind it.
 
-On C-PHY this difference matters. There is no forwarded clock lane: each
-receiver recovers its clock from its own data stream, so the two links
-share no receiver-side timebase and the phase between them is set by
-when each stream starts. Starting both engines independently leaves that
-phase to chance on every start. On the panel used here the symptom is
-one half vertically blurred while still live and the other stuck on a
-stale frame, consistent with a phase error between the two links.
+Re-enable the controller with VID_MODE_EN cleared, but only for the callers
+that are about to reconfigure the pipe (msm_dsi_host_power_on() and
+msm_dsi_host_disable()). The error recovery path (dsi_err_worker() on a FIFO
+underflow) must restore the engine it found: clearing VID_MODE_EN there
+would leave the panel showing its last frame permanently, because nothing
+re-enables the video path until the next mode set.
 
-Enable the timing engine on the master only, and only for a C-PHY bonded
-dual-DSI display in video mode, the configuration where the problem was
-observed and the only one that could be tested here: no D-PHY dual-DSI
-hardware was available. D-PHY dual-DSI and the single-link case keep
-starting both engines as before.
-
-Tested on a Lenovo TB-9707F (SM8250) with a Novatek NT36523 C-PHY bonded
-dual-DSI panel in video mode: both halves render correctly, the CRTC
-reports two 800x2560 mixers and a rising frame count, dmesg shows no DPU
-errors, and the trace shows a single INTF timing-engine enable per
-cycle, on the master. The slave half keeps rendering although its timing
-engine is never enabled. The intermittent corruption that motivated this
-change did not reproduce during the test window.
-
-Fixes: 5ac178381d26 ("drm/msm/dsi: support CPHY mode for 7nm pll/phy")
-Link: https://github.com/LineageOS/android_kernel_samsung_sm8250/blob/lineage-24.0/techpack/display/msm/sde/sde_encoder_phys_vid.c#L1179-L1190
-Signed-off-by: Jiekai He <i@seaslug.moe>
+Signed-off-by: ShioUmiusi <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c    | 11 +++++++++++
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h    |  4 ++++
- .../drm/msm/disp/dpu1/dpu_encoder_phys_vid.c   | 18 +++++++++++++++++-
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c        |  1 +
- drivers/gpu/drm/msm/dsi/dsi.c                  |  5 +++++
- drivers/gpu/drm/msm/dsi/dsi.h                  |  1 +
- drivers/gpu/drm/msm/dsi/dsi_host.c             |  7 +++++++
- drivers/gpu/drm/msm/msm_drv.h                  |  5 +++++
- 8 files changed, 51 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 23 +++++++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-index a5fa286f1..20b85d010 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-@@ -291,6 +291,17 @@ bool dpu_encoder_is_widebus_enabled(const struct drm_encoder *drm_enc)
- 	return false;
- }
- 
-+/**
-+ * dpu_encoder_is_cphy - return true if the encoder drives a C-PHY DSI link
-+ * @drm_enc:    Pointer to previously created drm encoder structure
-+ */
-+bool dpu_encoder_is_cphy(const struct drm_encoder *drm_enc)
-+{
-+	const struct dpu_encoder_virt *dpu_enc = to_dpu_encoder_virt(drm_enc);
-+
-+	return dpu_enc->disp_info.is_cphy;
-+}
-+
- /**
-  * dpu_encoder_is_dsc_enabled - indicate whether dsc is enabled
-  *				for the encoder.
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
-index 4942097e7..e172dba7c 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.h
-@@ -28,6 +28,7 @@
-  * @h_tile_instance:    Controller instance used per tile. Number of elements is
-  *                      based on num_of_h_tiles
-  * @is_cmd_mode		Boolean to indicate if the CMD mode is requested
-+ * @is_cphy:		Whether the DSI link is C-PHY (one timing-engine start)
-  * @vsync_source:	Source of the TE signal for DSI CMD devices
-  */
- struct msm_display_info {
-@@ -35,6 +36,7 @@ struct msm_display_info {
- 	uint32_t num_of_h_tiles;
- 	uint32_t h_tile_instance[MAX_H_TILES_PER_DISPLAY];
- 	bool is_cmd_mode;
-+	bool is_cphy;
- 	enum dpu_vsync_source vsync_source;
- };
- 
-@@ -72,6 +74,8 @@ int dpu_encoder_get_vsync_count(struct drm_encoder *drm_enc);
- 
- bool dpu_encoder_is_widebus_enabled(const struct drm_encoder *drm_enc);
- 
-+bool dpu_encoder_is_cphy(const struct drm_encoder *drm_enc);
-+
- bool dpu_encoder_is_dsc_enabled(const struct drm_encoder *drm_enc);
- 
- int dpu_encoder_get_crc_values_cnt(const struct drm_encoder *drm_enc);
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-index fd458a643..9dde45359 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-@@ -254,6 +254,21 @@ static void programmable_fetch_config(struct dpu_encoder_phys *phys_enc,
- 	spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
- }
- 
-+/*
-+ * On C-PHY the two links share a frequency but not a phase: each receiver
-+ * recovers its clock from its own stream, so the phase between the two
-+ * links is set by when each stream starts. Only the master may start its
-+ * INTF timing engine then; the slave keeps the split-display programming
-+ * and derives its timing from the master.
-+ */
-+static bool dpu_encoder_phys_vid_single_start(
-+		struct dpu_encoder_phys *phys_enc)
-+{
-+	return phys_enc->split_role != ENC_ROLE_SOLO &&
-+	       dpu_encoder_is_cphy(phys_enc->parent) &&
-+	       phys_enc->intf_mode == INTF_MODE_VIDEO;
-+}
-+
- static void dpu_encoder_phys_vid_setup_timing_engine(
- 		struct dpu_encoder_phys *phys_enc)
- {
-@@ -662,7 +677,8 @@ static void dpu_encoder_phys_vid_handle_post_kickoff(
- 		trace_dpu_enc_phys_vid_post_kickoff(DRMID(phys_enc->parent),
- 				    phys_enc->hw_intf->idx - INTF_0);
- 		spin_lock_irqsave(phys_enc->enc_spinlock, lock_flags);
--		if (dpu_encoder_phys_vid_is_master(phys_enc))
-+		if (!dpu_encoder_phys_vid_single_start(phys_enc) ||
-+		    dpu_encoder_phys_vid_is_master(phys_enc))
- 			phys_enc->hw_intf->ops.enable_timing(phys_enc->hw_intf, 1);
- 		spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
- 		phys_enc->enable_state = DPU_ENC_ENABLED;
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-index da3556eb6..f47c0a748 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-@@ -614,6 +614,7 @@ static int _dpu_kms_initialize_dsi(struct drm_device *dev,
- 			info.h_tile_instance[info.num_of_h_tiles++] = other;
- 
- 		info.is_cmd_mode = msm_dsi_is_cmd_mode(priv->kms->dsi[i]);
-+		info.is_cphy = msm_dsi_is_cphy(priv->kms->dsi[i]);
- 
- 		rc = dpu_kms_dsi_set_te_source(&info, priv->kms->dsi[i]);
- 		if (rc) {
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
-index 3c9f01ed6..4b82f13bb 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi.c
-@@ -12,6 +12,11 @@ bool msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi)
- 	return !(host_flags & MIPI_DSI_MODE_VIDEO);
- }
- 
-+bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi)
-+{
-+	return msm_dsi_host_is_cphy(msm_dsi->host);
-+}
-+
- struct drm_dsc_config *msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi)
- {
- 	return msm_dsi_host_get_dsc_config(msm_dsi->host);
-diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
-index d63a7bede..8b895bd22 100644
---- a/drivers/gpu/drm/msm/dsi/dsi.h
-+++ b/drivers/gpu/drm/msm/dsi/dsi.h
-@@ -124,6 +124,7 @@ void msm_dsi_host_snapshot(struct msm_disp_state *disp_state, struct mipi_dsi_ho
- void msm_dsi_host_test_pattern_en(struct mipi_dsi_host *host);
- struct drm_dsc_config *msm_dsi_host_get_dsc_config(struct mipi_dsi_host *host);
- bool msm_dsi_host_is_wide_bus_enabled(struct mipi_dsi_host *host);
-+bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host);
- 
- /* dsi phy */
- struct msm_dsi_phy;
 diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index aff0171b8..1a694d5a2 100644
+index 0245843c2..20b1295f1 100644
 --- a/drivers/gpu/drm/msm/dsi/dsi_host.c
 +++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -808,6 +808,13 @@ static bool msm_dsi_host_version_geq(struct msm_dsi_host *msm_host,
- 	       msm_host->cfg_hnd->minor >= minor);
+@@ -1135,7 +1135,13 @@ static void dsi_timing_setup(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
+ 	}
  }
  
-+bool msm_dsi_host_is_cphy(struct mipi_dsi_host *host)
-+{
-+	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
-+
-+	return msm_host->cphy_mode;
-+}
-+
- bool msm_dsi_host_is_wide_bus_enabled(struct mipi_dsi_host *host)
+-static void dsi_sw_reset(struct msm_dsi_host *msm_host)
++/*
++ * stop_video: leave the video engine off after the reset. Set it when the
++ * caller is about to reconfigure the pipe (power on, or disabling the host);
++ * the error recovery path must restore the engine it found, or a FIFO
++ * underflow would leave the panel showing its last frame for good.
++ */
++static void dsi_sw_reset(struct msm_dsi_host *msm_host, bool stop_video)
  {
- 	struct msm_dsi_host *msm_host = to_msm_dsi_host(host);
-diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
-index eb4bbae85..257b73402 100644
---- a/drivers/gpu/drm/msm/msm_drv.h
-+++ b/drivers/gpu/drm/msm/msm_drv.h
-@@ -300,6 +300,7 @@ void msm_dsi_snapshot(struct msm_disp_state *disp_state, struct msm_dsi *msm_dsi
- bool msm_dsi_is_cmd_mode(struct msm_dsi *msm_dsi);
- bool msm_dsi_is_bonded_dsi(struct msm_dsi *msm_dsi);
- bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi);
-+bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi);
- bool msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi);
- struct drm_dsc_config *msm_dsi_get_dsc_config(struct msm_dsi *msm_dsi);
- const char *msm_dsi_get_te_source(struct msm_dsi *msm_dsi);
-@@ -331,6 +332,10 @@ static inline bool msm_dsi_is_master_dsi(struct msm_dsi *msm_dsi)
- {
- 	return false;
+ 	u32 ctrl;
+ 
+@@ -1160,6 +1166,15 @@ static void dsi_sw_reset(struct msm_dsi_host *msm_host)
+ 	wmb(); /* controller out of reset */
+ 
+ 	if (ctrl & DSI_CTRL_ENABLE) {
++		/*
++		 * The value read above can come from the bootloader, which
++		 * leaves ENABLE|VID_MODE_EN|CMD_MODE_EN|LANE0/1/2 set; writing
++		 * it back restarts the video stream the reset was supposed to
++		 * stop, and the command engine stays blocked. The video path is
++		 * started later by dsi_op_mode_config().
++		 */
++		if (stop_video)
++			ctrl &= ~DSI_CTRL_VID_MODE_EN;
+ 		dsi_write(msm_host, REG_DSI_CTRL, ctrl);
+ 		wmb();	/* make sure dsi controller enabled again */
+ 	}
+@@ -1584,7 +1599,7 @@ static void dsi_err_worker(struct work_struct *work)
+ 
+ 	pr_err_ratelimited("%s: status=%x\n", __func__, status);
+ 	if (status & DSI_ERR_STATE_MDP_FIFO_UNDERFLOW)
+-		dsi_sw_reset(msm_host);
++		dsi_sw_reset(msm_host, false);
+ 
+ 	/* It is safe to clear here because error irq is disabled. */
+ 	msm_host->err_work_state = 0;
+@@ -2476,7 +2491,7 @@ int msm_dsi_host_disable(struct mipi_dsi_host *host)
+ 	 * the cmd engine will be blocked.
+ 	 * Reset to disable video engine so that we can send off cmd.
+ 	 */
+-	dsi_sw_reset(msm_host);
++	dsi_sw_reset(msm_host, true);
+ 
+ 	return 0;
  }
-+static inline bool msm_dsi_is_cphy(struct msm_dsi *msm_dsi)
-+{
-+	return false;
-+}
- static inline bool msm_dsi_wide_bus_enabled(struct msm_dsi *msm_dsi)
- {
- 	return false;
+@@ -2539,7 +2554,7 @@ int msm_dsi_host_power_on(struct mipi_dsi_host *host,
+ 	}
+ 
+ 	dsi_timing_setup(msm_host, is_bonded_dsi);
+-	dsi_sw_reset(msm_host);
++	dsi_sw_reset(msm_host, true);
+ 	dsi_ctrl_enable(msm_host, phy_shared_timings, phy);
+ 
+ 	msm_host->power_on = true;
 -- 
 2.43.0
 
