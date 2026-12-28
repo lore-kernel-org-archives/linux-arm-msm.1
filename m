@@ -1,116 +1,115 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798487456;
-	b=BNoDn59tFpqCKeOK46RXPaO23/GGaDcEltwOnJsf1owyv9oJI/GjX1JvCmTCPIpdwtvc
-	 U10dHaDFlKg+En5SKHNe66I8NW58CcRS1uoGkIZcOxcBq6SNQvaP/xj3cZ6dfGM75PXiE
-	 MXkpt3Jo1a65y1u/OXLv2M3c5lbGmnl5drV7v03ncMw7gOVyP2zUfCBzgwtmV2KCYDelZ
-	 pE7HTNidggZsjHDRs5r8OXtU7cD43NH98viTQ23rjD5mfZWBbrflcc9VpFdRbjcNgTCQT
-	 C5AhZPAe1HsJ23Z7a5sJ2lOZjhFuUim09m0fR5HZbMLw2m8AqIjK/KzfvQA9rBFdUGQ==
+	b=FsN2si8PTG6pRB9jgDqHrhtqVqO+tIxQOUnCZGHvDhD2aWI8sFaTIghLVpp27EKDvOf7
+	 0peBGozPSM2EdDWIMX5LpR+DaE6UCPJfWIE+Lwc/EqOo44XitWePRDIuebS70jvR9Fbvz
+	 K4TSkLu7O6Fhd0ypn61tymurNKzHXOynH6MvwLf9JSJKbabCo1oKLDw/3A21DPMnpW63X
+	 Ch5M7iO7wLCq0ayZSIXJCYtvBwsrvsJG+GwcPOHLQGuRjQbmX7YtKBi+DW10jbw9qWjK4
+	 nkKRLHZ7bvVJeVamtQ7eBDGqjlX1oC3q1l0vd1PyNyjd0PXTW20UeOxbHYF74VSZdYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798487456;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=67sBK6J45wwWUWMwa38N0SrtD/goR0W6MtR2jELgOGU=;
-	b=LnPUR3CX8bujWUDk7p7AcHgJHK29eTa56eEWPzd0asfphggQQ1eEWLXVTLmeQ3RgWY12
-	 cR77iPz2m5ff3fXsUtmTwLVH5yZI+CbomyIiW/teQRdEB3M6uMDchM4BtRCQ4WhvGojIH
-	 a77LYUN+X01t1XiJmlVZizmW5MLjKbJRDofApRLXsVKJSEqS5JNXkaUL4DEFYJqq+YwE2
-	 m+AwJWGUvtjGz8GdA3whtR3tObWdEpCiqaWm04t2IbXdpU2qkQOHQTJGvim9VtlKFk1e1
-	 l39A0I1lYkb8acPcznrYZMkxUbQs8ARCPMPlezqewupLxCm0WgehB0qdyh7FoGaqI1Q==
+	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=APYp3e8L3TOEK2xHZmmnL2QS87vpRxqoK7oghv9ROMY=;
+	b=rxKE/7ggPjmIkUlocRnwN/AhdFj0L4qtQ+aaRskGZ05jroJU1RdTiabKbr11yhtapHm7
+	 SQbxuSewaX2IG9yXRmFse0EADHowb22mX5elOqe1EMTG4jUvnusMtr95QqhEY3AkN/I9D
+	 /1tXG4NKXBA5NNBiwB09ZYUHmWTndKiydEh7Q92c7oofOsSdZQcjtIgI7ywS0WLtgK1Ye
+	 +JHDhMIhBA+wNutfSlDnyukOHmAWOWHEio5wtUM0KWj8N/eK5sYkDsB42KlUnNbrBYQkj
+	 fx1c4k9IALdyWbLHUfd65HSylRT4mdDK2PVQmMnHPmdk8pDymP6KQSZyAeDm+GiDxAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=92FLAuvq;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=PgBs3WuJ;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=G3MbcBzH;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=knhZnzDK;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04DB5606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E43606A684
 	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 19:50:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04DB5606A683
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04E43606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=92FLAuvq;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=PgBs3WuJ
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=G3MbcBzH;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=knhZnzDK
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798487367; bh=67sBK6J45wwWUWMwa38N0Sr
-	tD/goR0W6MtR2jELgOGU=; b=92FLAuvq7sBEiZNuvtUzuSnol5RWXzBni6/BzqdFKH/OaIDXTJ
-	4F1MPkwIxoEJHlbVEygi1Kmx29r48/ERd/DQ==;
+	h=To:Message-Id:Subject:Date:From; t=1798487368; bh=APYp3e8L3TOEK2xHZmmnL2Q
+	S87vpRxqoK7oghv9ROMY=; b=G3MbcBzHqWlCFRQWTHLs4TAGh7Z2x/ePgClVA2Ec0uYFKz6nh/
+	1B5cUP6ZqC6LAqA6UnNduCRs8mQ0r/Ci2PBA==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798487367; bh=67sBK6J45wwWUWMwa38N0Sr
-	tD/goR0W6MtR2jELgOGU=; b=PgBs3WuJJsVM2tOdzgbYDjZjV+hLJjIwS6ryzu+8YLiA+stFdD
-	OVl3nBqspQowiBQ4n2Fh0bbndL3dejmSNsTuGxTxIITHia/MSJB+csbXNwH+nDM3RBzV+olTH6t
-	92e7Sp8NbGRuq9vyfD8156IThFdK7dCkyGCaaIcOBLOqnknhcLIbzKwvZrrwDW3CB2odQBZKUPR
-	WU++wSMGAxf/qWgsMb1kSsJABTiRMynzJmbXwHK6VYjfwphKx6cqFg63vMCIq/4CfKh0ZulSbm5
-	HscQgYscTYqZNg4R/pDzVHJjcMPg3T/BsF0dGfPBYKxmL2ydhmgwxbSwqUWu7YEpUSg==;
-Message-Instance: m=1; h=sha256:btz1eR3HEq7rxBcv0cOp5T32BlvC1eHZCA5yL0gW
-	wLo=:+J63U2DGNmdWoPjcZXkANggRP4tJs9O7E8VejaV5Bxk=;
-DKIM2-Signature: i=1; m=1; t=1798487367; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1798487368; bh=APYp3e8L3TOEK2xHZmmnL2Q
+	S87vpRxqoK7oghv9ROMY=; b=knhZnzDKFYRCu2UMDvwg+MobZ89nsqmv7mhycAbCtO+bqeM4JV
+	wMe96dAuCqLGxSddEsa9q3M47bHeUldIjVKrmbodQu+aHi7UVRrtLy03hllKMundfClLoaJxqfp
+	jYF7vs9iNc+NhaphNEraNe9M/1Xt6qgvcdpaWNuIxfq4if+MKtYhD0yiN1HdG6k93IBhZ72VxI9
+	qrQ9TkvRYYVv8x4UAYxE1nJ8pOxjI1SzjRV4yOswT/5PzEt21PmVjyzJd+57fH9rUEvKI5jPxEk
+	vsBj8RCll+D8ddBHPxUsIoJot17EEJ9/gCGN7IiwT4KqnPR1AGZM/ZenU0Iros1RKRA==;
+Message-Instance: m=1; h=sha256:kXiyG9UrfP5JG99u7Mi/4iXJBi3Bg+ol5sf9/bZr
+	0JA=:qNDfs9P4yInEhsA4OoqRP+pyJS1n/WEOEvXYqz0u3y8=;
+DKIM2-Signature: i=1; m=1; t=1798487368; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHJvYmluLm11cnBoeUBhcm0u
 	Y29tPg==,PHdpbGxAa2VybmVsLm9yZz4=,PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFk
 	ZWFkLm9yZz4=,PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=,PHNldG90YXVAbWFpbmxpbmluZy5v
 	cmc+,PHJvYmluLmNsYXJrQG9zcy5xdWFsY29tbS5jb20+,PGpyb2VkZWxAc3VzZS5kZT4=,PGxp
 	bnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206:
-	ed25519-sha256:mw2J8i1C1ZdR6BppFiTKyuVEFPSZPkoo5SJh2RNpzE55jVqrX0aaM8Qeo/0P
-	dG+3gvz+XRlMQP6OMCXUO+j6DQ==|v2-mldsa44-20261206:mldsa44:fTGFtqGaJk0F5fmV
-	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|v2-rsa-20261206:rsa-sha256:
-	iGzgkQ3VMAdG20pWKVobPS/zusQ9xBuez6VH4NbQ+4dA97ChBTTc7dylPgcy7J9tnRf4h8qT
-	20+7HXuldN2DURjr3iEPqgsVLrKG3syGD36TM88fEg4qaZKbMwUmfO9U5NqGdQFg9UcFlbEI
-	W/V+SRZT1WYMz9vbcjG20hNrqQasn2zuG22B7/fntwnQlawG6QPuQvdtg9YM0t84PB2apiXG
-	8Ytvd+xEl+BJG5TxVImRVgmJHr3kdsT6ahiF9KcIynW/OkGQFgxejxszVQTNVHKLmHbbrFmF
-	d1O/dENMf3BNZj/IN+YxJ4MIl3HkzSJwDn2UOZxE3kY94UP25sXkhA==;
+	ed25519-sha256:PTtxGnm/ls67xdYMvyeRImiFKDAFIiJkuIFCzU3feA33k1MYUDuRHTwP5D0U
+	mHRo0yvi0FccLg8sEhK0KAIhAw==|v2-mldsa44-20261206:mldsa44:ZMiwX3k4dTv/9cTW
+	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|v2-rsa-20261206:rsa-sha256:
+	Ie4Ea85CBDChHQNbHqAq0QPbUZ5gMehdycuexBxPWw6UZu3mfYca73yOVL3+e/7aljAuEJMF
+	iKoAT9E1Luon9OLGG0z9y9Pa9d1pNwlK9XwzfenU+n0WDkigXIDcde0/goK3NpCKrSsAdsEp
+	CYct47om3rm0bh6PM+T4uev7tLEMJTX3WsyJptJG3mxidZKlcMsbRTt5fBQF7UtVioDhhIAx
+	R8ys6L+6qXrJE2CymzAfahAEVKIcD6nVcI5eYH5F5WNVyuukXj2kNtTdwcPJIvSK8qXoEZ5t
+	q5XgGHnHKkZAg3G4iVkNpNamxSIgAfEy4JYnSNqiazsbLgJUbNoQVA==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Subject: [PATCH v2 0/2] iommu: preparations for ipa2 support
-Date: Mon, 28 Dec 2026 22:49:20 +0300
-Message-Id: <20261228-qcom-iommu-dma-for-ipa2-v2-0-863c61cce9a3@mainlining.org>
+Date: Mon, 28 Dec 2026 22:49:22 +0300
+Subject: [PATCH v2 2/2] iommu/qcom: Group devices that share context banks
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -122,11 +121,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr2Jm7RjaEmtceQ/DopQpjLEttkA0h
- LsLeACXL3n//RkyJaYM18MMiSbOHMMK8ngA25nQEnKzMshCnoWUGl82euTo/YiNN+hiQu6NRO1
- ImFJrZS8K1nWfyPF7L9+rH+exfpAdttxmdJyHmD779SQ27//LJLDAUtXKCFk6XTc3bzg8OXBoT
- zG1UC3L8gWI5v1a1QAAAA==
-X-Change-ID: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
+Message-Id: <20261228-qcom-iommu-dma-for-ipa2-v2-2-863c61cce9a3@mainlining.org>
+References: <20261228-qcom-iommu-dma-for-ipa2-v2-0-863c61cce9a3@mainlining.org>
+In-Reply-To: <20261228-qcom-iommu-dma-for-ipa2-v2-0-863c61cce9a3@mainlining.org>
 To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
  "Joerg Roedel (AMD)" <joro@8bytes.org>, 
  Rob Clark <robin.clark@oss.qualcomm.com>, Joerg Roedel <jroedel@suse.de>
@@ -134,50 +131,470 @@ Cc: Nickolay Goppen <setotau@mainlining.org>,
  linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
  linux-arm-msm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798487366; l=1468;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798487366; l=14836;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=+J63U2DGNmdWoPjcZXkANggRP4tJs9O7E8VejaV5Bxk=;
- b=38pqgLAjsniIXXoUH7UUG80uN/dmzA36xC+n9EqTMk1c13ArFo+rJscE0XJ2xH6l9uchcNL24
- 8C/GL1sR37bDH044PBO84Q5yZIovpiMhvKM0cc/LKtNhM7Qv/NMrIkP
+ bh=qNDfs9P4yInEhsA4OoqRP+pyJS1n/WEOEvXYqz0u3y8=;
+ b=BrINFbvPKs9P3gX4tSlz4sGudQlfH8T0SGntrFcdwc4ZgRjntWE1fthPMg/3TNmxfmKtHhzfE
+ 2XxBRAMHtDpB+bj6CbsvFtzEuNy9EaKKGSQ35b2ZOw/BT0mK7ZOz5iw
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-This series adds support for device grouping in qcom_iommu driver to
-support ipa2 on systems such as msm8953 and fixes probe-order bug 
-where ipa driver should be probed first, and then ipa_bam on arm-smmu 
-systems, such as sdm660. This is a prerequisite for upcoming ipa2-series
-respin.
+generic_device_group() would give every device its own group, and
+thus its own default domain.  That is wrong when two masters are
+routed through the same context bank: the page-table base register
+and ASID are per-context-bank, so the last domain attached would
+overwrite the other's, and every DMA mapping made through the
+overwritten domain would fault as a translation error.
 
+This happens with IPA v2.x, where the IPA core and its BAM DMA
+controller share a stream ID (e.g. 0x18 on msm8953): the BAM
+controller fetches descriptors from memory allocated through the
+IPA device's domain, and the IPA core walks buffers mapped through
+the same domain.  They must therefore end up in one group and one
+domain, exactly like devices sharing a stream ID under arm-smmu's
+arm_smmu_device_group().
+
+Fixes: 0ae349a0f33f ("iommu/qcom: Add qcom_iommu")
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
-Changes in v2:
-- Dropped export of internal dma function
-- Fixed early return in arm_smmu_device_group (Sashiko)
-- Fixed memory-management issues in qcom_iommu (Sashiko)
-- Link to v1: https://patch.msgid.link/20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org
-
-To: Will Deacon <will@kernel.org>
-To: Robin Murphy <robin.murphy@arm.com>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>
-To: Rob Clark <robin.clark@oss.qualcomm.com>
-To: Joerg Roedel <jroedel@suse.de>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: iommu@lists.linux.dev
-Cc: linux-arm-msm@vger.kernel.org
-
----
-Nickolay Goppen (2):
-      iommu/arm-smmu: do not clobber group with ungrouped SID
-      iommu/qcom: Group devices that share context banks
-
- drivers/iommu/arm/arm-smmu/arm-smmu.c   |  30 ++--
  drivers/iommu/arm/arm-smmu/qcom_iommu.c | 252 ++++++++++++++++++++++++++------
- 2 files changed, 224 insertions(+), 58 deletions(-)
----
-base-commit: e79dd793b0596318e0edde5d622e8d6d07c58566
-change-id: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
+ 1 file changed, 205 insertions(+), 47 deletions(-)
 
-Best regards,
---  
-Nickolay Goppen <setotau@mainlining.org>
+diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+index 7ecbf659c626..63ac6e2a6bb1 100644
+--- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
++++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+@@ -52,6 +52,8 @@ struct qcom_iommu_dev {
+ 	void __iomem		*local_base;
+ 	u32			 sec_id;
+ 	u8			 max_asid;
++	/* Protects the per-context-bank group assignments */
++	struct mutex		 group_mutex;
+ 	struct qcom_iommu_ctx	*ctxs[];   /* indexed by asid */
+ };
+ 
+@@ -62,6 +64,12 @@ struct qcom_iommu_ctx {
+ 	bool			 secured_ctx;
+ 	u8			 asid;      /* asid and ctx bank # are 1:1 */
+ 	struct iommu_domain	*domain;
++	/*
++	 * Group of the device(s) claiming this context bank, set by
++	 * qcom_iommu_device_group(); see the comment there.
++	 */
++	struct iommu_group	*group;
++	unsigned int		 group_users;
+ };
+ 
+ struct qcom_iommu_domain {
+@@ -70,7 +78,7 @@ struct qcom_iommu_domain {
+ 	struct mutex		 init_mutex; /* Protects iommu pointer */
+ 	struct iommu_domain	 domain;
+ 	struct qcom_iommu_dev	*iommu;
+-	struct iommu_fwspec	*fwspec;
++	struct io_pgtable_cfg	 pgtbl_cfg;
+ };
+ 
+ static struct qcom_iommu_domain *to_qcom_iommu_domain(struct iommu_domain *dom)
+@@ -115,13 +123,19 @@ iommu_readq(struct qcom_iommu_ctx *ctx, unsigned reg)
+ static void qcom_iommu_tlb_sync(void *cookie)
+ {
+ 	struct qcom_iommu_domain *qcom_domain = cookie;
+-	struct iommu_fwspec *fwspec = qcom_domain->fwspec;
+-	unsigned i;
++	struct qcom_iommu_dev *qcom_iommu = qcom_domain->iommu;
++	unsigned int i;
+ 
+-	for (i = 0; i < fwspec->num_ids; i++) {
+-		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
++	if (!qcom_iommu)
++		return;
++
++	for (i = 0; i <= qcom_iommu->max_asid; i++) {
++		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, i);
+ 		unsigned int val, ret;
+ 
++		if (!ctx || ctx->domain != &qcom_domain->domain)
++			continue;
++
+ 		iommu_writel(ctx, ARM_SMMU_CB_TLBSYNC, 0);
+ 
+ 		ret = readl_poll_timeout(ctx->base + ARM_SMMU_CB_TLBSTATUS, val,
+@@ -134,11 +148,18 @@ static void qcom_iommu_tlb_sync(void *cookie)
+ static void qcom_iommu_tlb_inv_context(void *cookie)
+ {
+ 	struct qcom_iommu_domain *qcom_domain = cookie;
+-	struct iommu_fwspec *fwspec = qcom_domain->fwspec;
+-	unsigned i;
++	struct qcom_iommu_dev *qcom_iommu = qcom_domain->iommu;
++	unsigned int i;
++
++	if (!qcom_iommu)
++		return;
++
++	for (i = 0; i <= qcom_iommu->max_asid; i++) {
++		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, i);
++
++		if (!ctx || ctx->domain != &qcom_domain->domain)
++			continue;
+ 
+-	for (i = 0; i < fwspec->num_ids; i++) {
+-		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
+ 		iommu_writel(ctx, ARM_SMMU_CB_S1_TLBIASID, ctx->asid);
+ 	}
+ 
+@@ -149,17 +170,24 @@ static void qcom_iommu_tlb_inv_range_nosync(unsigned long iova, size_t size,
+ 					    size_t granule, bool leaf, void *cookie)
+ {
+ 	struct qcom_iommu_domain *qcom_domain = cookie;
+-	struct iommu_fwspec *fwspec = qcom_domain->fwspec;
+-	unsigned i, reg;
++	struct qcom_iommu_dev *qcom_iommu = qcom_domain->iommu;
++	unsigned int i, reg;
++
++	if (!qcom_iommu)
++		return;
+ 
+ 	reg = leaf ? ARM_SMMU_CB_S1_TLBIVAL : ARM_SMMU_CB_S1_TLBIVA;
+ 
+-	for (i = 0; i < fwspec->num_ids; i++) {
+-		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
++	for (i = 0; i <= qcom_iommu->max_asid; i++) {
++		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, i);
++		unsigned long addr = iova;
+ 		size_t s = size;
+ 		unsigned long addr;
+ 
+-		addr = (iova >> 12) << 12;
++		if (!ctx || ctx->domain != &qcom_domain->domain)
++			continue;
++
++		addr = (addr >> 12) << 12;
+ 		addr |= ctx->asid;
+ 		do {
+ 			iommu_writel(ctx, reg, addr);
+@@ -217,7 +245,8 @@ static irqreturn_t qcom_iommu_fault(int irq, void *dev)
+ 
+ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+ 				  struct qcom_iommu_dev *qcom_iommu,
+-				  struct device *dev)
++				  struct device *dev,
++				  struct iommu_domain *old)
+ {
+ 	struct qcom_iommu_domain *qcom_domain = to_qcom_iommu_domain(domain);
+ 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
+@@ -226,42 +255,73 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+ 	int i, ret = 0;
+ 	u32 reg;
+ 
++	if (!fwspec)
++		return -ENODEV;
++
+ 	mutex_lock(&qcom_domain->init_mutex);
+-	if (qcom_domain->iommu)
++	guard(mutex)(&qcom_iommu->group_mutex);
++	if (qcom_domain->iommu && qcom_domain->iommu != qcom_iommu) {
++		ret = -EINVAL;
+ 		goto out_unlock;
++	}
+ 
+-	pgtbl_cfg = (struct io_pgtable_cfg) {
+-		.pgsize_bitmap	= domain->pgsize_bitmap,
+-		.ias		= 32,
+-		.oas		= 40,
+-		.tlb		= &qcom_flush_ops,
+-		.iommu_dev	= qcom_iommu->dev,
+-	};
+-
+-	qcom_domain->iommu = qcom_iommu;
+-	qcom_domain->fwspec = fwspec;
+-
+-	pgtbl_ops = alloc_io_pgtable_ops(ARM_32_LPAE_S1, &pgtbl_cfg, qcom_domain);
++	pgtbl_ops = qcom_domain->pgtbl_ops;
+ 	if (!pgtbl_ops) {
+-		dev_err(qcom_iommu->dev, "failed to allocate pagetable ops\n");
+-		ret = -ENOMEM;
+-		goto out_clear_iommu;
++		qcom_domain->pgtbl_cfg = (struct io_pgtable_cfg) {
++			.pgsize_bitmap	= domain->pgsize_bitmap,
++			.ias		= 32,
++			.oas		= 40,
++			.tlb		= &qcom_flush_ops,
++			.iommu_dev	= qcom_iommu->dev,
++		};
++
++		pgtbl_ops = alloc_io_pgtable_ops(ARM_32_LPAE_S1,
++						 &qcom_domain->pgtbl_cfg, qcom_domain);
++		if (!pgtbl_ops) {
++			dev_err(qcom_iommu->dev, "failed to allocate pagetable ops\n");
++			ret = -ENOMEM;
++			goto out_unlock;
++		}
+ 	}
++	pgtbl_cfg = qcom_domain->pgtbl_cfg;
+ 
+ 	domain->geometry.aperture_end = (1ULL << pgtbl_cfg.ias) - 1;
+ 	domain->geometry.force_aperture = true;
+ 
++	/* Validate all context banks before changing any of them. */
+ 	for (i = 0; i < fwspec->num_ids; i++) {
+-		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
+-
+-		if (!ctx->secure_init) {
+-			ret = qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, ctx->asid);
+-			if (ret) {
+-				dev_err(qcom_iommu->dev, "secure init failed: %d\n", ret);
+-				goto out_clear_iommu;
+-			}
+-			ctx->secure_init = true;
++		struct qcom_iommu_ctx *ctx = qcom_iommu->ctxs[fwspec->ids[i]];
++
++		if (!ctx) {
++			ret = -ENODEV;
++			goto out_free_ops;
++		}
++		if (ctx->domain && ctx->domain != domain && ctx->domain != old) {
++			ret = -EINVAL;
++			goto out_free_ops;
+ 		}
++	}
++
++	/* Restore secure configuration before programming any context. */
++	for (i = 0; i < fwspec->num_ids; i++) {
++		struct qcom_iommu_ctx *ctx = qcom_iommu->ctxs[fwspec->ids[i]];
++
++		if (ctx->domain == domain || ctx->secure_init)
++			continue;
++
++		ret = qcom_scm_restore_sec_cfg(qcom_iommu->sec_id, ctx->asid);
++		if (ret) {
++			dev_err(qcom_iommu->dev, "secure init failed: %d\n", ret);
++			goto out_free_ops;
++		}
++		ctx->secure_init = true;
++	}
++
++	for (i = 0; i < fwspec->num_ids; i++) {
++		struct qcom_iommu_ctx *ctx = qcom_iommu->ctxs[fwspec->ids[i]];
++
++		if (ctx->domain == domain)
++			continue;
+ 
+ 		/* Secured QSMMU-500/QSMMU-v2 contexts cannot be programmed */
+ 		if (ctx->secured_ctx) {
+@@ -309,14 +369,15 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
+ 	}
+ 
+ 	/* Publish page table ops for map/unmap */
++	qcom_domain->iommu = qcom_iommu;
+ 	qcom_domain->pgtbl_ops = pgtbl_ops;
+ 
+ 	mutex_unlock(&qcom_domain->init_mutex);
+ 
+ 	return 0;
+-out_clear_iommu:
+-	free_io_pgtable_ops(pgtbl_ops);
+-	qcom_domain->iommu = NULL;
++out_free_ops:
++	if (!qcom_domain->iommu)
++		free_io_pgtable_ops(pgtbl_ops);
+ out_unlock:
+ 	mutex_unlock(&qcom_domain->init_mutex);
+ 	return ret;
+@@ -345,6 +406,7 @@ static struct iommu_domain *qcom_iommu_domain_alloc_paging(struct device *dev)
+ static void qcom_iommu_domain_free(struct iommu_domain *domain)
+ {
+ 	struct qcom_iommu_domain *qcom_domain = to_qcom_iommu_domain(domain);
++	unsigned int i;
+ 
+ 	if (qcom_domain->iommu) {
+ 		/*
+@@ -354,7 +416,15 @@ static void qcom_iommu_domain_free(struct iommu_domain *domain)
+ 		 * is on to avoid unclocked accesses in the TLB inv path:
+ 		 */
+ 		pm_runtime_get_sync(qcom_domain->iommu->dev);
++		guard(mutex)(&qcom_domain->iommu->group_mutex);
+ 		free_io_pgtable_ops(qcom_domain->pgtbl_ops);
++
++		for (i = 0; i <= qcom_domain->iommu->max_asid; i++) {
++			struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, i);
++
++			if (ctx && ctx->domain == domain)
++				ctx->domain = NULL;
++		}
+ 		pm_runtime_put_sync(qcom_domain->iommu->dev);
+ 	}
+ 
+@@ -375,7 +445,7 @@ static int qcom_iommu_attach_dev(struct iommu_domain *domain,
+ 
+ 	/* Ensure that the domain is finalized */
+ 	pm_runtime_get_sync(qcom_iommu->dev);
+-	ret = qcom_iommu_init_domain(domain, qcom_iommu, dev);
++	ret = qcom_iommu_init_domain(domain, qcom_iommu, dev, old);
+ 	pm_runtime_put_sync(qcom_iommu->dev);
+ 	if (ret < 0)
+ 		return ret;
+@@ -402,13 +472,20 @@ static int qcom_iommu_identity_attach(struct iommu_domain *identity_domain,
+ 	if (old == identity_domain || !old)
+ 		return 0;
+ 
++	if (!fwspec || !qcom_iommu)
++		return -EINVAL;
++
+ 	qcom_domain = to_qcom_iommu_domain(old);
+ 	if (WARN_ON(!qcom_domain->iommu))
+ 		return -EINVAL;
+ 
+ 	pm_runtime_get_sync(qcom_iommu->dev);
++	guard(mutex)(&qcom_iommu->group_mutex);
+ 	for (i = 0; i < fwspec->num_ids; i++) {
+-		struct qcom_iommu_ctx *ctx = to_ctx(qcom_domain, fwspec->ids[i]);
++		struct qcom_iommu_ctx *ctx = qcom_iommu->ctxs[fwspec->ids[i]];
++
++		if (!ctx || ctx->domain != old)
++			continue;
+ 
+ 		/* Disable the context bank: */
+ 		iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
+@@ -591,13 +668,17 @@ static int qcom_iommu_of_xlate(struct device *dev,
+ 	qcom_iommu = platform_get_drvdata(iommu_pdev);
+ 
+ 	put_device(&iommu_pdev->dev);
++	if (!qcom_iommu)
++		return -ENODEV;
+ 
+ 	/* make sure the asid specified in dt is valid, so we don't have
+ 	 * to sanity check this elsewhere:
+ 	 */
++	guard(mutex)(&qcom_iommu->group_mutex);
+ 	if (WARN_ON(asid > qcom_iommu->max_asid) ||
+-	    WARN_ON(qcom_iommu->ctxs[asid] == NULL))
++	    WARN_ON(qcom_iommu->ctxs[asid] == NULL)) {
+ 		return -EINVAL;
++	}
+ 
+ 	if (!dev_iommu_priv_get(dev)) {
+ 		dev_iommu_priv_set(dev, qcom_iommu);
+@@ -613,13 +694,86 @@ static int qcom_iommu_of_xlate(struct device *dev,
+ 	return iommu_fwspec_add_ids(dev, &asid, 1);
+ }
+ 
++/*
++ * The first device to claim a context bank creates the group and
++ * records it in ctx->group; later devices claiming the same ASID get
++ * that group back.  A device whose streams span two already-grouped
++ * context banks is rejected, as in arm-smmu.
++ */
++static struct iommu_group *qcom_iommu_device_group(struct device *dev)
++{
++	struct qcom_iommu_dev *qcom_iommu = dev_iommu_priv_get(dev);
++	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
++	struct iommu_group *group = NULL;
++	struct qcom_iommu_ctx *ctx;
++	unsigned int i;
++
++	if (!qcom_iommu || !fwspec)
++		return ERR_PTR(-ENODEV);
++
++	guard(mutex)(&qcom_iommu->group_mutex);
++
++	for (i = 0; i < fwspec->num_ids; i++) {
++		ctx = qcom_iommu->ctxs[fwspec->ids[i]];
++		if (!ctx)
++			return ERR_PTR(-ENODEV);
++
++		if (group && ctx->group && group != ctx->group) {
++			/* The device spans multiple existing groups */
++			return ERR_PTR(-EINVAL);
++		}
++
++		if (ctx->group)
++			group = ctx->group;
++	}
++
++	if (group)
++		group = iommu_group_ref_get(group);
++	else
++		group = generic_device_group(dev);
++
++	/* Remember the group for every context bank claimed by this device. */
++	if (!IS_ERR(group)) {
++		for (i = 0; i < fwspec->num_ids; i++) {
++			ctx = qcom_iommu->ctxs[fwspec->ids[i]];
++			ctx->group = group;
++			ctx->group_users++;
++		}
++	}
++
++	return group;
++}
++
++static void qcom_iommu_release_device(struct device *dev)
++{
++	struct qcom_iommu_dev *qcom_iommu = dev_iommu_priv_get(dev);
++	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
++	struct iommu_group *group = dev->iommu_group;
++	unsigned int i;
++
++	if (!qcom_iommu || !fwspec || !group)
++		return;
++
++	guard(mutex)(&qcom_iommu->group_mutex);
++	for (i = 0; i < fwspec->num_ids; i++) {
++		struct qcom_iommu_ctx *ctx = qcom_iommu->ctxs[fwspec->ids[i]];
++
++		if (!ctx || ctx->group != group)
++			continue;
++		if (WARN_ON(ctx->group_users == 0))
++			continue;
++		if (--ctx->group_users == 0)
++			ctx->group = NULL;
++	}
++}
++
+ static const struct iommu_ops qcom_iommu_ops = {
+ 	.identity_domain = &qcom_iommu_identity_domain,
+ 	.capable	= qcom_iommu_capable,
+ 	.domain_alloc_paging = qcom_iommu_domain_alloc_paging,
+ 	.probe_device	= qcom_iommu_probe_device,
+ 	.def_domain_type = qcom_iommu_def_domain_type,
+-	.device_group	= generic_device_group,
++	.device_group	= qcom_iommu_device_group,
+ 	.of_xlate	= qcom_iommu_of_xlate,
+ 	.default_domain_ops = &(const struct iommu_domain_ops) {
+ 		.attach_dev	= qcom_iommu_attach_dev,
+@@ -755,6 +909,7 @@ static int qcom_iommu_ctx_probe(struct platform_device *pdev)
+ 
+ 	dev_dbg(dev, "found asid %u\n", ctx->asid);
+ 
++	guard(mutex)(&qcom_iommu->group_mutex);
+ 	qcom_iommu->ctxs[ctx->asid] = ctx;
+ 
+ 	return 0;
+@@ -767,6 +922,7 @@ static void qcom_iommu_ctx_remove(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, NULL);
+ 
++	guard(mutex)(&qcom_iommu->group_mutex);
+ 	qcom_iommu->ctxs[ctx->asid] = NULL;
+ }
+ 
+@@ -782,6 +938,7 @@ static struct platform_driver qcom_iommu_ctx_driver = {
+ 	.driver	= {
+ 		.name		= "qcom-iommu-ctx",
+ 		.of_match_table	= ctx_of_match,
++		.suppress_bind_attrs	= true,
+ 	},
+ 	.probe	= qcom_iommu_ctx_probe,
+ 	.remove = qcom_iommu_ctx_remove,
+@@ -818,6 +975,7 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 	qcom_iommu->max_asid = max_asid;
+ 	qcom_iommu->dev = dev;
++	mutex_init(&qcom_iommu->group_mutex);
+ 
+ 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+ 	if (res) {
+
+-- 
+2.98.0
 
