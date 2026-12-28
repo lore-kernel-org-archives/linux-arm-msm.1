@@ -1,110 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482035;
-	b=ACZxVydFUu83jpsJI7z0qpL07gCvKWdkibXXPsd14xiFglBxasb4nqAlXnDQ5k+nNHEA
-	 ev3et9AKVmk1P6PM80PFSE9ZABeRxKF1dHmh+i8kLwAz3QP4us99YdTVffSdguzUtlB+u
-	 YLJTn+spd7sW7vW8NGhLZKlX4i1e0XO1aZRimibP/lLbCSRPQ9aQbHKEqyZ1mgBnNQMPo
-	 ONfCP5A440Jawq4INUNHkQ5AeUd0TtXCVJuH2gLFS9NiqZU6JysqT/A0zGyyuxcMeHKMo
-	 MbjXcO8Lywg1Elulm62gNMu1QvGTGnQr5oYXK1e9nQOaQvpvNC7nCXFmQLwpQLRH3ig==
+	t=1798483810;
+	b=h2jbqjXxPlyZSY4GG8yFsotCCUfD/puE+0jgrWsUtL/eBcfNW2opxII3/WgklQkUX91C
+	 LbpE6mAHqp9IsnCoiQde78f8xdInKa8d8mdqJ814nN89eANr0P/79Ot9kigudPir2AwB2
+	 8X7dX14Ic4TIuUozkjLIjdilGZvtAOgu+804G2OteO0XeDEsNoT0ZmvPTwzLexBWR+NI5
+	 +9pRJE1xZLmf9kpf+6Mp6JfSL0X/F38aqNwEs5sSCsc7lZ+++JvxJg6dCeE6KiQmlKa8n
+	 yxY+8Do2l26Hq2Fur/wLFw2RIiJsCljcsESYN2bRzarcvWd8fYQZBu3ngm8GHCacwPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482035;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=bWDSGyRQvh8zzs1sEUWtYXLN2I25wosfLsbZv46PdNc=;
-	b=GIZuHELaIdVP5X/ZrIjwUNAkNbs8i4TAUvw5G2uEUHAr2sMatrHmE3URrqThqtR3C8ZB
-	 NQEBmtLbcRvjs/8+Hzj6yRMejWHPT5GI2vdEMJ4IpZH55rF++C4ofILgSxgWGAVm65A5C
-	 OHgEI8jbj+3dQLbR10iAqVwpY5eGrNEZP9gIiy9LP8PP8Q4pu4PKg+gOtFBToaDRKbF/t
-	 HyFQnxgGhCO1vuRfy0XsBRJ2iCekWNzWvZd1lnCzvPZJS71W5oZndHJMkreD89Wy353px
-	 vjVwK/KsK2OpkD+1GfdkOFhglQq3Kp/Af+rG+EdypmJ8NxU3v3WWKpveVb+YXIYv2yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798483810;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=An6iyXVDg8WxaC9i6+BPmxne9OVYx2MTaGsDCvIIeuo=;
+	b=15b5jlLE3tTsSq3s9gFsTL5onLmgtKM3YdfKD0rG9xxZxhS9YTXT2LYLVpr9Ch/sBNFk
+	 /pG5xIMp3sQ2J4b8VxmJdO+CwFWLHq7TUT+CR7ahs+EIBqPopanyjdE75jWhGjYi47Aiw
+	 XWc+29l7Fzp7MsWZHYGWhf5qO5TsJxkYX7A7wsmNnbq8D8UH+Kk9JB4NpzxknAvX82AoP
+	 2uDOXK+K3UZwQ4UpYbPGtk5vcjQb0FpmY7UMxSnFhvDrsRgFnGoUG97bujJ/StsjceMeF
+	 aeIqyNzOoUd4Y8yVL5pgw6xw7io8ecxb4QnInYFKdQbGNi9U7t7nEDgSFdjbBcgASuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ba8knErv;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iYfA4p6e;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ui7xckeU;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC68606A335
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 18:20:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CC68606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B120606A335
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 18:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B120606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ba8knErv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iYfA4p6e
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSFkros096092
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 18:20:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=bWDSGyRQvh8zzs1sEUWtYX
-	LN2I25wosfLsbZv46PdNc=; b=ba8knErvIistXPL4x9uDV1B/HxNVwjB6qs9GAr
-	rL1qNoad8pUT6MLo/1Moy3wm3oaLmDVcW2QkQj12OLx3JLV/f6amcGT0rAD3kIkF
-	k8Hf3PunK8MKwq3iAtQxuC29lPYciT7SN61Rmfafw+jQH+U5NvXauDiRsdMqrvtG
-	8Q+069oz/GSqlf86yiV7DuLZwQV6YbsaobD/RiJN0mkTUo5GscDrwgq6ObYMbZb4
-	iRMbBE2IXW1yQe8yw9PRLv7ieI6XqvjTdFtrWezwcJC4UvFWNfsMcoXK/g4Yk6A+
-	Bl1olb7yO9ozBdq79n50cUA7XQV/vW9UjP2ny1oyk2jaC6hg==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4hrp9gf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 18:20:33 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f79999c4dfso8433435ad.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:20:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ui7xckeU
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b7839816d1so6950001c88.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:50:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798482033; x=1799086833; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bWDSGyRQvh8zzs1sEUWtYXLN2I25wosfLsbZv46PdNc=;
-        b=iYfA4p6ejlgSdQlQAfK9ZIwg3ppw1Gxst+3djaZtSq7Ezil00p43oVHJpv9BoVPB1j
-         KyjH8fnPkhCsoP5oaxQPWVf0vMPok1g1UfxZcFShp8gwQgFRR1ty+21zO8Ixghhrg4D3
-         faRWvOb7WBGFUgIKQF0HT2mM068RkIO3niX602wLjCHPa6YlZ9xwPn6HyiYO0PDJi7m0
-         +qrmb++rr9fXBdAx7BJdMFrDBslbYBcrAv1Vl4AQV7H7iMOP1/yYh0N9qSzt8TA+gvdr
-         KFS9af5u70bE5xLUN90DIzXMm8lgh8ZNF4ccy+QpG6SLeYkDEFctshG5dsNm9Ame+dql
-         t7Bw==
+        d=gmail.com; s=20260707; t=1798483809; x=1799088609; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=An6iyXVDg8WxaC9i6+BPmxne9OVYx2MTaGsDCvIIeuo=;
+        b=ui7xckeUbF+7eqlwr4A2y5i212KBXiPN8d9Mi408Xc/EcW0EP8I5QoJaUCzjLUihQZ
+         bwciV1UEZfB6177JSi+MZAVOsw3Zm/0hypLYEPkFAUfdDe37+QHFRLNpTb2yO90NuNLC
+         ZxQN1areBSocCuIjFHvX5mCXrtr8PkQyhjc2jr74v19WOH4Ro9d02/IO/JADI2/SJS8f
+         nhvdbv3Y4ojSvpqWXCZLP/WjoTE0skOTp4LhVUFoGJMYjYQUEfzfah55iY6/KLpWmEbJ
+         sCNVYD5e0t5rfAWThDbSSXtjcL60xDbKLoRKb3k7UrIJ7gxm/y8tyeCCqepFIbrRp0X6
+         LQkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798482033; x=1799086833;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=bWDSGyRQvh8zzs1sEUWtYXLN2I25wosfLsbZv46PdNc=;
-        b=Nu/aOymRzr3ducYGqoR3yrOzGqdnkpy2pbY5H0AmwWXI51ffhuA9+QJax1aQniguP1
-         LMkaIW/DdFm9Cn/9StXCWBQjoUuAsetm9pGw4NzcPX9rdmVCX3rzaim+XzVV58sVImX6
-         BytnuB155CIfsr+dxxdVqzy7m8rs9y0l8nejDJ2ArJHKb6OsgC9U/nqpcoiLYXgBBpi9
-         9W3HjRXk5KTaAoHFqDD49FWsTk51et35dDLYMI29gqtB8zeJmAC9tM74fd/kUF+BsRzh
-         uGkmTeIO5tePKfrPLDszssofEpigPXst+q58yn7/evsEXI000tm8F0YMEn35w8CHMuZI
-         3cvw==
-X-Gm-Message-State: AB4q+uGCRL26jjAqbqyKFuqwM3NT62lYmMtFKZzFtkY16D6PkGMiErrl
-	4BKtFiUsS7BkQbVZClJHH0g3NS2ADrPig1ZiH2Ybyz5ooNxq2Q110HYkGwuNQo/JWbaBvugofs6
-	wmAZwKS2BnxAkd3t1BrKpiT8y1whf1LfUViLvFFUpyEv3ZCLj0Ww0mzfeLkBymlsnJg8K
-X-Gm-Gg: AZFdTZc0qGzoHLJ05BsPntEwzzmlUsLQAP4Wj3ySJo9umyFoWoKmOZJ8Pnmw6aS1kuP
-	WTdbWFRwXhKxR3uD9Sv+ltY5zgxsUcQX6zvdZegt7KGKYXceMMtDD2ZdSp1n/rZtdasAzC4f+Sg
-	V09Zti+BWvtghjmWQxJxlQk7SEXaKXmWEfC9FSNWb5cgcM3FkbBLsi+19gEsPf3PWlGWjSOYVZX
-	c2RPc1+UW6ubzLjG9dIvXSffrG2Q1FmlvKvRNDNKSRiU6LGzpRoveVa/EI1tHTAie8qlbcORfKL
-	Km40vj8rTXvnXfuIgFE/fLhP6J/1PzBO55diOOtpapZOxyTkH6jZOLRSfu/ibBJdcKkvwxwa4HR
-	bnLXShYibK+mbTsuFXEctrb9a4ewImQDrxoJDMVA9NimneAOr5Y+WX2Vwj6YNAzRvJCZe2w9YbB
-	q2/59ysRNpT/+KX3udO0BecysdX+rnJ0l+o0/9Qq0ZyU0UyIAXEtYBgqGoHcBgBjsBrSznhVElP
-	LszhBhXBN87XmjFNZDA/PxiL2iTVew3dErp/KM=
-X-Received: by 2002:a17:902:e811:b0:2ef:ee1a:1383 with SMTP id d9443c01a7336-2f7722fc662mr281481195ad.3.1798482032926;
-        Mon, 28 Dec 2026 10:20:32 -0800 (PST)
-X-Received: by 2002:a17:902:e811:b0:2ef:ee1a:1383 with SMTP id d9443c01a7336-2f7722fc662mr281480885ad.3.1798482032378;
-        Mon, 28 Dec 2026 10:20:32 -0800 (PST)
-Received: from hu-vishsain-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm188610165ad.2.2026.12.28.10.20.28
+        d=1e100.net; s=20260707; t=1798483809; x=1799088609;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=An6iyXVDg8WxaC9i6+BPmxne9OVYx2MTaGsDCvIIeuo=;
+        b=G9SMddXonioXDrie4ToQcOYHpWnIAFoIERHb8ymntDlFKpYdW5JwyKIWj+P86QpDzV
+         6XZekvlbM0+b+1zlCn+XOVeun2AXDy7x/YLefWcU/fDTtWIIrncnD2ByMt7OiSYOfBsf
+         nkMTPbJczG5t1wRLIVJo7sTTG32nlQZ23M00pYzHW5aP3kaBEPv9vZAVl1NvyIU9q5BX
+         U0kUI/hmHFYx8B5PDuVpn8O25k2mv8zJ0joryUMeeLXh5nWewz4Jd1u1QNS3WTFF7y+N
+         XGFs0PO6cbLc2xB9EntiBt40C89hGu6m7ymwe4nxP1ClR3mlqL1RyqA581alQiv2/b3e
+         XLTg==
+X-Forwarded-Encrypted: i=1; AL+hErGgDwK1RThERvEQxbtMVY8/aHYWzS+Pvnj1xiLKZMsuhwey3VsYZD6hLTiSdSECcIjJ15M85wt+4TRHe6EO@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjknjumGnbxZ5MS1e7aSPW6M0seO3KqEIXGQiXr/fkLHGm6Xeq
+	NO8QXCiAL2RSNUzhlSSfjtFXT/ijMUmEkKuGoc4igrf9YhMLPp5jWHKs
+X-Gm-Gg: AZFdTZepkmpkH7RusK/HXJBNa8FS6JuSioNQubNz3s4LiJaWensff/f3HImoGyGn/7P
+	Oa9pYhwWz24ZYstPeRZ08E05rzbuj11yRO4YeSquGcrJG5oUTSqXv6mXqavtZca/jlyxXE83Lxa
+	ZbzAiQOSfKCm0yI+cqMmzJnpGLByBh9/+ZvnQ2XsQxiexEV5ZGvDd0b8ALxL845BIUo0Cez1p7G
+	T0CBTt+MMDwdjhrFNxMLu33jryBhSqgNp9DXjltMV4uwyGxlbDYx3MOrvsHkgNo+y31MtuojBGS
+	A3O8zwDf2ubLTCvezWP4+2TQNzCXMu3qGY7N69Q6IW6ADfI6988dwr8JDmB9lfNY4+F88jQi0Md
+	TB2i7CESM0njuXoymVlvSB2RxHhitzmAndSx5EPCnZQLA5S/JXON1RaDWjscVm+FB9X1665VW1a
+	BwQFej9VT9aPVYK/XSMuMDYUDmqq0SdF6qNOXFaP0eiaa3Tbw152fmKw37HmYtCE1wDjhvOjQPb
+	4r8EBTAbemRZ2zAOqRI7KcfztgJnLakI7sresmPnH+XOGytE/E9RYWSP+47yacTEin+/vld5zxy
+	nHbVXmKnyncpLfFBjCw9ttQuupiF3vSAT56lHui3rrAzQxf47+yJKKlS6m/IHglUPAA2zwdMysU
+	l+Bg9FUsiEhES
+X-Received: by 2002:a05:701a:cc4f:20b0:166:b307:5855 with SMTP id a92af1059eb24-1c9adab7401mr20567233c88.0.1798483809154;
+        Mon, 28 Dec 2026 10:50:09 -0800 (PST)
+Received: from localhost.localdomain ([2402:8100:317b:9d36:1850:db3c:f557:e4ec])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm83138626c88.13.2026.12.28.10.49.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 10:20:31 -0800 (PST)
-From: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 23:50:23 +0530
-Subject: [PATCH v3] arm64: dts: qcom: eliza-evk: Enable DisplayPort over
- USB Type-C
+        Mon, 28 Dec 2026 10:50:08 -0800 (PST)
+From: Shubham Suryawanshi <shubhamsuryawanshi646@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Swati Agarwal <swati.agarwal@oss.qualcomm.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Shubham Suryawanshi <shubhamsuryawanshi646@gmail.com>
+Subject: [PATCH] arm64: dts: qcom: lemans-evk: Fix swapped secondary USB QMP PHY supplies
+Date: Tue, 29 Dec 2026 00:19:27 +0530
+Message-ID: <20261228184927.7699-1-shubhamsuryawanshi646@gmail.com>
+X-Mailer: git-send-email 2.47.1.windows.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,185 +104,54 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-eliza_evk_display-v3-1-a9aa66ef2eb3@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAGaoMmsC/33NwQ6CMAyA4VchOzvCCgz05HsYQxpWZBEYbrqIh
- Hd3cPJAvDT5m/TrzBxZTY6doplZ8tppM4RIDxGrWxxuxLUKzSABKQTknDr9wYr8vVLajR1OXEC
- ZY6MSCRmxcDdaavR7My/X0K12T2On7YUX6/af5gUXvCgxl6o5FgjybJyLHy/satP3cRhsRT38Q
- sUeBDzhlAGkMs0Qod6BlmX5AokkziUCAQAA
-X-Change-ID: 20261125-eliza_evk_display-1285afd0624e
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        venkata.valluru@oss.qualcomm.com,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Vishnu Saini <vishnu.saini@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798482028; l=3844;
- i=vishnu.saini@oss.qualcomm.com; s=20251113; h=from:subject:message-id;
- bh=SYrlP3zFKmnewOVnhEKiU3IkxkXoyugevepZ5DLfEck=;
- b=jvxpal5xnWzF4mUcEyj8rabVzJpluIo6u8JNcqHY2L6hLrbSJbPnGsKfm1s05iP9LXY9OPa/A
- 1lANZrvYBVzCLfKtTKfNv8YzK8GDRJWUI6TqlvgQhww95sGxhU/ddOU
-X-Developer-Key: i=vishnu.saini@oss.qualcomm.com; a=ed25519;
- pk=8hlXlF8j/3GeOaDK3w2LYhkv9FanCQru0c7kRH/It7k=
-X-Authority-Analysis: v=2.4 cv=OfoNnRTY c=1 sm=1 tr=0 ts=6b32a871 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=AIj_pAh4h62sHa6oVukA:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-GUID: ctp54BgHpO8AOnO3IZbKmSP_dWXW3JQJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA3MiBTYWx0ZWRfX2+mG/5mDytD1
- TVfn3GDi0HvMkRwclnhcm7qMuqRXlwcu+XFevkGiYvVi/boAy5oV1Tnl+CQ2/JeNTFbnwWoYLBv
- Kd9xhZzSnyvVLyReSbzctEyz/TEM0oU=
-X-Proofpoint-ORIG-GUID: ctp54BgHpO8AOnO3IZbKmSP_dWXW3JQJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA3MiBTYWx0ZWRfXy1xb32dbKzKe
- SbWy0LrqqeIx4KWkWJ1GZgQUoJp30NP3phz1Uj7bEBrRrPqmvPwIpcTVNJBlTLPk4sWL/4SCvDQ
- JqdhJjMn0nscvQgBPVSbHKNDuwDjSnY82QLaO04431h25afiO30XmGQ5WoF4zX9uZMo8WBTErVx
- yU6jKhuFsM7yCWcydIXAQ8+t09ugOaCzKW7lO3tysksLhZvamcmBfAYNy++PNma6dUJaOU1TFoN
- taDHCuxjh82c+PihlWsDFuYyG/HaO6GmnXW/2FVh2UNXmoSTHg7uCvb94D0yi63tNjKLgFBB/KU
- Umz46oDQ/kGisjNEfww1yLNsomyZPIsT+D8KKmVMF4O2DfjYVc38zmANLrBZZh2pojTarIx7737
- GlEJtpOmn88o518MArYSEKh4GcLxs/xBI2Wra6PI7NQ4loO58VoMuHoXSVNUgAl0TjPYmRzwTZ1
- nnqX/Kzj1T2pIDYTVEw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 impostorscore=0 spamscore=0 adultscore=0
- malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280072
+Content-Transfer-Encoding: 8bit
 
-The EVK routes DP0 to a USB Type-C connector driven by pmic_glink.
-Enable MDSS and DP0, and describe the SBU path needed for DP alt mode.
+The QMP PHY expects the vdda-phy supply to be the lower voltage (~0.8V)
+and the vdda-pll supply to be the higher voltage (~1.2V). But these two
+supplies are swapped for the secondary USB QMP PHY on this board, feeding
+1.14V to vdda-phy and 0.72V to vdda-pll.
 
-An onsemi FSUSB43L10X on the EVK board routes the DP AUX pair to the
-connector. Model it as a gpio-sbu-mux, with enable on TLMM 177, select
-on TLMM 178, and L17B as its supply.
+Commit 932113c3c778 ("arm64: dts: qcom: lemans: Fix swapped USB QMP PHY
+vdda-phy/vdda-pll supplies") fixed the same mistake for the primary USB
+QMP PHY on this board and for both USB QMP PHYs on the Lemans Ride
+boards, but missed the secondary one on this board.
 
-Wire the pmic_glink SBU port to the mux and mark it as both a mode and
-orientation switch, so AUX follows the cable orientation.
+Fix it by swapping the two supplies back, so that both USB QMP PHYs use
+the same regulators in the same order.
 
-Tested with a DP sink on the Type-C port in both cable orientations.
+Found by SiliconScout, a tool I built that compares the QMP PHY supply
+voltages of all Qualcomm boards.
 
-Signed-off-by: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+Fixes: 224d718f2f6b ("arm64: dts: qcom: lemans-evk: Enable secondary USB controller in host mode")
+Assisted-by: Claude:opus-5-6
+Signed-off-by: Shubham Suryawanshi <shubhamsuryawanshi646@gmail.com>
 ---
-Qualcomm Eliza EVK routes DisplayPort 0 to its USB Type-C connector
-through pmic_glink. The board also uses an onsemi FSUSB43L10X
-GPIO-controlled SBU mux to route the DP AUX pair according to the cable
-orientation.
 
-Enable MDSS and DP0 on Qualcomm Eliza EVK and describe the SBU mux path
-needed for DisplayPort alt mode.
+Notes:
+    Compile-tested only, with no new dtc warnings. Not tested on hardware,
+    and dtbs_check was not run. In the compiled dtb only these two properties
+    change, and they now match the primary USB QMP PHY on this board.
 
-The SBU mux node uses a vcc-supply, which depends on the optional vcc
-regulator support added to the gpio-sbu-mux driver. That driver patch is
-sent separately to the USB tree:
+ arch/arm64/boot/dts/qcom/lemans-evk.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  https://lore.kernel.org/all/20261228-gpio_sbu_vcc-v3-1-cbc0fb2e6199@oss.qualcomm.com/
-
-Tested with a DisplayPort sink on the Type-C port in both cable
-orientations.
----
-Changes in v3:
-- Keep label references sorted in eliza-evk.dtsi: move &mdss and
-  &mdss_dp0 to their alphabetical position (Konrad).
-- Split the series: drop the gpio-sbu-mux driver patch, which is sent
-  separately to the USB tree (Krzysztof). This series is DT-only now.
-  USB patch: https://lore.kernel.org/all/20261228-gpio_sbu_vcc-v3-1-cbc0fb2e6199@oss.qualcomm.com/
-- Link to v2: https://lore.kernel.org/r/20261127-eliza_evk_display-v2-0-e4223634aa2c@oss.qualcomm.com
-
-Changes in v2:
-- Add gpio-sbu-mux support for an optional vcc regulator.
-- Make it a 2 patch series: driver vcc support and Eliza EVK DT
-  enablement for DP over Type-C.
-- Link to v1: https://lore.kernel.org/r/20261125-eliza_evk_display-v1-1-78a56df97a26@oss.qualcomm.com
----
- arch/arm64/boot/dts/qcom/eliza-evk.dtsi | 49 +++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/eliza-evk.dtsi b/arch/arm64/boot/dts/qcom/eliza-evk.dtsi
-index 02e58a4bc91d..7b0a003df98d 100644
---- a/arch/arm64/boot/dts/qcom/eliza-evk.dtsi
-+++ b/arch/arm64/boot/dts/qcom/eliza-evk.dtsi
-@@ -61,6 +61,35 @@ pmic_glink_ss_in: endpoint {
- 						remote-endpoint = <&usb_dp_qmpphy_out>;
- 					};
- 				};
-+
-+				port@2 {
-+					reg = <2>;
-+
-+					pmic_glink_sbu: endpoint {
-+						remote-endpoint = <&sbu_mux_in>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	sbu_mux: sbu-mux {
-+		compatible = "onnn,fsusb43l10x", "gpio-sbu-mux";
-+
-+		enable-gpios = <&tlmm 177 GPIO_ACTIVE_LOW>;
-+		select-gpios = <&tlmm 178 GPIO_ACTIVE_HIGH>;
-+
-+		vcc-supply = <&vreg_l17b>;
-+
-+		pinctrl-0 = <&sbu_mux_en_state>, <&sbu_mux_sel_state>;
-+		pinctrl-names = "default";
-+
-+		mode-switch;
-+		orientation-switch;
-+
-+		port {
-+			sbu_mux_in: endpoint {
-+				remote-endpoint = <&pmic_glink_sbu>;
- 			};
- 		};
- 	};
-@@ -218,6 +247,14 @@ &lpass_vamacro {
- 	qcom,dmic-sample-rate = <4800000>;
+diff --git a/arch/arm64/boot/dts/qcom/lemans-evk.dts b/arch/arm64/boot/dts/qcom/lemans-evk.dts
+index 603a3fa18..f5fbed755 100644
+--- a/arch/arm64/boot/dts/qcom/lemans-evk.dts
++++ b/arch/arm64/boot/dts/qcom/lemans-evk.dts
+@@ -1253,8 +1253,8 @@
  };
  
-+&mdss {
-+	status = "okay";
-+};
-+
-+&mdss_dp0 {
-+	status = "okay";
-+};
-+
- &pcie0 {
+ &usb_1_qmpphy {
+-	vdda-phy-supply = <&vreg_l1c>;
+-	vdda-pll-supply = <&vreg_l7a>;
++	vdda-phy-supply = <&vreg_l7a>;
++	vdda-pll-supply = <&vreg_l1c>;
+ 
  	status = "okay";
  };
-@@ -491,4 +528,16 @@ m2_w_disable1: m2-w-disable1-state {
- 		drive-strength = <2>;
- 		bias-pull-up;
- 	};
-+
-+	sbu_mux_en_state: sbu-mux-en-state {
-+		pins = "gpio177";
-+		function = "gpio";
-+		bias-disable;
-+	};
-+
-+	sbu_mux_sel_state: sbu-mux-sel-state {
-+		pins = "gpio178";
-+		function = "gpio";
-+		bias-disable;
-+	};
- };
 
----
-base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
-change-id: 20261125-eliza_evk_display-1285afd0624e
-
-Best regards,
+base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
 -- 
-Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+2.47.1.windows.1
 
