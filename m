@@ -1,73 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468763;
-	b=Wty6XRnXMu9CQzRpcHkkdBtNLBaa3KiO8xstf7x0pxR38XHkrbujw8ctU92AT3iET00m
-	 NEwmHH/0dw9sRcpaOCPQhJPUV6SILACT/HrPMIkpb4LC7JL91p/l93+2gOAPx4DOegBgG
-	 UwwYXZcvko0ub64CM/iraORtDCch4rZQydlO/Y3V4Xr40faO8tntZqRY7e6oeIUdJoRjW
-	 k49nGtZAdIIHuRZBv309xgYVYHKZyz5sWsxx1wVUjOvqEkmlhyi10X7kw51zeYK5gVFUW
-	 n2gavWRGtYRHoBauXNZ3DgY8d/nBNhu3wb5Ev4x5h0DPnR4sALQbuRtX01+Pn2ETKQg==
+	t=1798469435;
+	b=JXiKoi4BLT7r+pAZzH2Iq+pBZC1W0zxWGoKHLaCzLS6M7YhEpRZOl4uZkET0+sYg2JlO
+	 +/XuP9Qdj8ALSFRO27yuxFZVxE0FnXkTziFXuEyzO3qnzAU1eA/+oUB6mLJophExV8XN4
+	 1VmS9pEGG9ubxwCPyDsFZmri4ZCIbhygHQvRLBdQIGDVWcYfcl21T8VoNbVRvbUTJSH3J
+	 qDd4Im6QWzB05jqlrpfAf0LVWaKKN7uF5LEdRYGh+rWU86cmuF9rs4nqNKqTorLrmyDCE
+	 JCpEIcNL6ba9RoDNmouQxKkl/6VEWdZeBxResGe2EUVE6e9j6hK5qHd3OWT6zVOu81g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468763;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zS0L/3f0LyTrwP+jiWtgE5p9CJoGbohjsjqwRi/gtCg=;
-	b=rKid2+xKaiZrOTpEvnD8xRMOoJmK617DS0+1ALf60YzP2OiGDyHgkkE2paEmvZQeN/8M
-	 mPwwuvRPk8iRox9mlalxooLin5UHsPHXYDMfo9aj8y5/ukgXe3Jh3qvQccfKwJ/9ow+8M
-	 BdaR4YIHs0KMxUwcQ1YI6oBWq9rO296IhxBK3k7NJdb2KPgVfsOEfgk8iMRoKIy/2YMnq
-	 PgrGmelGl9iL8bz3xywugVrmXQza/Tk+99IXlxnF2TMYsXnNLStGUqa8L/BmqNvBjjjVE
-	 F9NvYRGe/0e9C6QCCEdPXu17zxQWcmk7fGw++RHlWxEAjqoAmfCNcLBXGfO7GSSKoXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469435;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=8rm6yJ9cYeSZnCldowaDMRw7W2B7ovrpQI2DKEJfwto=;
+	b=FTijwXy8Z84KHUXJEnAj3KY1GkPNvbNgJVmdECMx7d7RYEqpTRTwoFrdFKJjMIYlPERT
+	 ij/DzN1x2yshxJr5M/lcCXSAzOyWBS47EFZN7H0XmLtmLkC6UZBgt3+ungHGtkv1rKDXg
+	 8t7mC8mVH1VO/oJNJeHPvMhFmPmZ0ttfnOw+f8rxVsmmhsFLbNV3o+3BBjFfeIfVnXWdx
+	 UE7qj0eNQkE38KqbTjuBNVxcr1BLvuzOYFqfRa3YGCeCUlGp6Iii2En+uu82V5LqlUvap
+	 SwzQHWe4zXZlTQMPm4vu+zijgvgGoGCYT0NHNVPiXI1tl71ZixJ1W+3n/hdoW7U5iZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wjo+ZeIh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hF/jzug2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C28606A31F;
-	Mon, 28 Dec 2026 14:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CE7606A31F;
+	Mon, 28 Dec 2026 14:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wjo+ZeIh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430631F000DA;
-	Mon, 28 Dec 2026 14:39:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF/jzug2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE981F000D9;
+	Mon, 28 Dec 2026 14:50:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798468763;
-	bh=zS0L/3f0LyTrwP+jiWtgE5p9CJoGbohjsjqwRi/gtCg=;
+	s=k20260515; t=1798469434;
+	bh=8rm6yJ9cYeSZnCldowaDMRw7W2B7ovrpQI2DKEJfwto=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Wjo+ZeIh713sEW/7IkHKHz+sgAZZNLxE3Wi2kzmNoanyInO9C6RKiFTYQ38y9tK2H
-	 WLo1flQumDHwLWhpwRyakm3BLZVBCm3SdczSSzsXYo3g7oaE9Fc48KzWb2kjpYB71i
-	 23EaqdDNQklpD6q+X3u0GkS5OvEcXXONI5MOxoJlSBrFamP6gQqYCPwddOQWKsv2nh
-	 cGoF6br24ZMoYPe5Xl2MnyNpQx6udHRkn1vqmYJwnbWkTuIx0tJVtLl7Z3oVOOxGZj
-	 qxRatR14l5rHwDhOukS0dkQyNZm7Xq3NDQ4fC08wxBDpG5zhnlaxMdbv0mSBiGDJJE
-	 Jjy1u2s4FF5RQ==
-Date: Mon, 28 Dec 2026 08:39:22 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	freedreno@lists.freedesktop.org,
-	Krzysztof Kozlowski <krzk@kernel.org>, linux-kernel@vger.kernel.org,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>, Simona Vetter <simona@ffwll.ch>,
-	Maxime Ripard <mripard@kernel.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-phy@lists.infradead.org, David Airlie <airlied@gmail.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	linux-arm-msm@vger.kernel.org,
-	Thomas Zimmermann <tzimmermann@suse.de>
-Subject: Re: [PATCH v3 2/9] dt-bindings: phy: qcom,eliza-hdmi-phy: Add Eliza
- HDMI PHY
-Message-ID: <179846876162.4147987.5927254450003395437.robh@kernel.org>
-References: <20261221-drm-msm-hdmi-eliza-v3-0-cc003c7f5175@oss.qualcomm.com>
- <20261221-drm-msm-hdmi-eliza-v3-2-cc003c7f5175@oss.qualcomm.com>
+	b=hF/jzug2iZbMF+UUZrC25N/9a63Xx6HNG8gXmxCIRMYlacoZTFIN2UvQJLqlxi9Pw
+	 8n5jtoMojMX6wr+pUPmp02H2pL/tu4jWIEmzmmFx8IKAKyWWVISD3CIscgH7D9AjCT
+	 sVKsTklaZ+Ng2GgAqWuuBGIbA4lyfWm+sC/wKUYMyl4slqUrmLTEhFQiSJ/0hYi3XF
+	 tlsEZ8JVqrHvxa1a51p3etCYRoO0LUur4v5amrlozCwLTi830+7T3MymPhI4jLbipt
+	 YCYXf+MTF5LSkTkKw44Jvi1k4a9EtPRtULz5Wri3aF912aWblumnpD2qfjWwrMCwG4
+	 7fAgirHBMyo0Q==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 30204427A8E0; Mon, 28 Dec 2026 14:50:28 +0000 (GMT)
+Date: Mon, 28 Dec 2026 14:50:28 +0000
+From: Mark Brown <broonie@kernel.org>
+To: River Zhou <riverzhou2000@163.com>
+Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev, srini@kernel.org,
+	david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+	lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, i@seaslug.moe,
+	j@metarealtyinc.ca, gregkh@linuxfoundation.org, arpith99@gmail.com,
+	hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+	linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 0/17] ASoC: qcom and codec fixes for SM8250/Y700
+Message-ID: <61ec3b3d-5c74-4920-b5f9-986c9b6ab77f@sirena.org.uk>
+References: <03-audio-cover-20261228@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -77,22 +66,34 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="A6agx2hINB3C9F8x"
+Content-Disposition: inline
+In-Reply-To: <03-audio-cover-20261228@163.com>
+X-Cookie: Phasers locked on target, Captain.
+
+
+--A6agx2hINB3C9F8x
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221-drm-msm-hdmi-eliza-v3-2-cc003c7f5175@oss.qualcomm.com>
 
+On Mon, Dec 28, 2026 at 02:29:38PM +0800, River Zhou wrote:
+> This series contains ASoC: qcom and codec fixes for SM8250/Y700 for the Lenovo Legion Y700 Gen1
+> (TB-9707F, SM8250-AC).  It is a focused subset of the Y700 out-of-tree
+> work rebased onto Linux 7.3.11; each patch is intended to be reviewed
+> independently by the subsystem maintainers.
 
-On Mon, 21 Dec 2026 15:03:27 +0100, Krzysztof Kozlowski wrote:
-> Qualcomm Eliza SoC comes with an Synopsys HDMI phy, unlike previous
-> variants with HDMI support, thus no compatibility is expressed.  There
-> is no documentation, except register list and register programming
-> sequence, and downstream sources do not point to any supplies.
-> 
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> ---
->  .../bindings/phy/qcom,eliza-hdmi-phy.yaml          | 70 ++++++++++++++++++++++
->  1 file changed, 70 insertions(+)
-> 
+This doesn't apply against current code, please check and resend.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+--A6agx2hINB3C9F8x
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJ3MwAKCRAv73Ows9A4
+iWe0AQCFeEBQrVtN0TykIIxnpJQiSY9Ighsmd5tcqXABFHyeWgEAtHRV+6Z+XFch
+0MxU+i3Ieo97F6gI5E0o0ZwJLsYNhgA=
+=jV53
+-----END PGP SIGNATURE-----
+
+--A6agx2hINB3C9F8x--
