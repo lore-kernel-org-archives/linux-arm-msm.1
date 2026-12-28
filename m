@@ -1,88 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469540;
-	b=DM+E3jxeqfUGVAxOtB8JxlIRWGMtjXEY/Z00rf8Y993uoaahVbUXvwoZoBsSUCem8OBV
-	 4gZ+SnC8Rred+4I1U23KTRF6Udbvmz9Pm8QP3JOes5ASzoMIwK+yL43h7EQ/rSPHVABgi
-	 t9DFjJ/Dtr1y+OpFVKWb0MQMnkSzwLhMcRoYq6tnCvRzRoXn8WpNdAf4GZNPE+Pewv1MV
-	 hBrA+KRY1FdkXcBywxRDf3nvL5v45UwJKg7VP/+oSyJS4AKRYUZfBiRDNUl6XaXXWiYVe
-	 QvoXgcRIvJ+ssWXxdKJNru2IiFDbqG4phcWc7S13yyWTJo3VLBWa5wtL/TodkfWH+fA==
+	t=1798469559;
+	b=Qwn7/0BcBRVj32WskwuSDzl+Cz4cdhs4NfQ1ZMkpa79dM/r9KQC39rUx7oMLCh+0Co/2
+	 J9uzonaQa3qv/itKsC/G/1Wd7koE1dw2wNjg2IzjmVVUPjn5yQ7Qocj75Qp28bPq7Yihb
+	 T4Uh75CnywR+PE4q4KzaaA4iOYJT/8LKVGkgM9dKBCLxMhHLF3e27ZN0EcrSuIZFh41ML
+	 TJK1O24tH+sdeJatYXD0WdUaGC7N99Uicjn1ywiP+W1rsElkCGiFKxczHWsmYpMXeKGbo
+	 aMxWqknb7FTNK+4n/y4M1bv1kIdhItEKBESequcdIGk0Ag3BBa9LfyM9jg93sGla+6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=QrntrE0DkVdA3/qMXM7vgX1q/D+E3tExikBM5/x6x5E=;
-	b=IPidEaUAvAs0c8y84Ko6/OhaWDXGl03Dv03Pg8oWVdmDFb4Dojf4EnCC8oiGNMhaLXBB
-	 gf8ILSbG7BmobEALonsfrUNfROr6xaFWf8Q5k4jeTPQSgJjEqS5FLq4Ouq1JOAG4kKl57
-	 bc9n7FgPl0x+uiSusvChgHfM4YWBNY5L5DJ54ly5dogePPsGwNIWGUmLyL2ar9V5v6kzk
-	 WpooDdcc6k/GDwwiriJLrx3baLpnwDLdv1QtMTNCVOZ16/ljbwZV8HHIkQetG5TvQWwga
-	 2uyzqPF5lldz4wNDCXojmvpMUohMAYn/uNpW8LxKYDIXu8+/kv93T8xXVcYi8TEsyQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469559;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=r8DLszRPFEpa8cYpqne6lOE+l0mWEZDaH6eg+SQhQo8=;
+	b=29numIzamLxEM5HWPKugokTb5Idy+BSqJBt+QANHtwiuPtBTRd63TBOxnNbmA5RXB1n2
+	 wCZwlUadnciPNzUh2uHe9iIQZFjhcBhMNM7cV4D6k6yqyfFIYcSXyLO7x2iW5q8za+tuH
+	 WNc5ZuLJnwLTeWb3Qlt+1pxyz2Ccb5zUZ0NZsq1WNYzxb0sYaNIkPVTr3+VKIzTiutdPE
+	 D7qVtniVddpAAMMMga98C1CmigxsQofbvdziE0gohNUpdrrWuJqYJtvG63Tcmy+NzUCYx
+	 AgT/5bnrhjCVHlnsGJHS0vo0S5xWBy5fzyoFIVFnAbjWSWmIkbq+hepVyzqDXU+kwPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xlFNIB3U;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF1qzOyR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C96B606A69A
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 14:52:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C96B606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BB8606A686;
+	Mon, 28 Dec 2026 14:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=xlFNIB3U
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso42522995e9.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 06:52:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798469538; x=1799074338; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QrntrE0DkVdA3/qMXM7vgX1q/D+E3tExikBM5/x6x5E=;
-        b=xlFNIB3UToaDfJUx0pMtQC69Vk0MjzNj6kn6PBwWMLsFghfrW398Wdv59YJrJae6aY
-         82ZSkuqZLAv/J1Ng5Gsdv72AiyPBn/GTlYb78+gZ8oiyPvlwFroKfpM7oJ0FGR64y/9p
-         +W5KOrVFndqUNudZ/rrzKW3Zwy9niVVqq/0MEkDPrCL3+Aja4jGHzpffRfNeesbwZXUd
-         pTo/vgzXIhuXJzjOF4wK2sjxxgjV36RBqxv1XB9+qdA+x5wFxIIX/VlxadEBSZzQKjHj
-         JO1DMYZ+BgQluLKuLV6sfEo5Latfj6UXQ2dxWvybjTYWNek72b6MTnsSFY92I5tlLKn4
-         Z/Gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469538; x=1799074338;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QrntrE0DkVdA3/qMXM7vgX1q/D+E3tExikBM5/x6x5E=;
-        b=UQNHL+Z+MoPcCDPxyyKEMS7XRV9Etrl89TeNz7UY6pbNXcVSZzJSak6vD5DLRHjWEQ
-         pTGAfSUFAmbqlE23bsWneVWK1ZTYoZX/wvSZYWjjrEy1HjFH3wOR59UGmiS6EYokaetU
-         HwdMNQ8GuPKZAkLFkQuTOYnx7N4mqCbfD+AtQz0rrc1O73Mm5tZEVDbWs+mQYxTlYUoI
-         19MHQR60IZ3whT1/0HxQ08qpNbgdhQkSAnbVTEnGkyTS4yQaRxQEJzCrI5qT4gWZhZfp
-         DTdyESVAvgTUErnK7oxyvADWcu/uTsuubMMO1Vo5vAezJweQOplUeGve0RCpge4iTEzc
-         gK6w==
-X-Forwarded-Encrypted: i=1; AL+hErG3voleJJZDVJec9EKzwdOFUi8O87e06gAwN/xUhBOUGrAsQ8SUoj3dWY7q/ta4fqiK53Sfj85RdPi4V5wh@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJGVs8tzomzPwkS8YUT9XnPj+5wfh/RrFlBzC3rjpqVfnsU+8q
-	SkGVArAxC5srqL7Yi3SghxjvABILjezP4khZ4Bkcr8bC89SDYcaYD8tez7Nr2Z9g+eg=
-X-Gm-Gg: AZFdTZeU+c/tvDqCZ0FTfvZDBQbNV9JU2tWjp+qgChIwTvt1jsFFwfqlYHBOdMNf6R9
-	m+I6qvCup/FohSUJ40PU4/I/DMU0hYxJr8MEYVGhNCOn2Cr6t39FpbU61z/rfpMUq0Ud0LWuMm9
-	5EQwA21tDgZxtLWS7xmhYhEYj9fUu0Bh28Xf3vmMDQvMELkwfqfuNi6ksuzODZZOmQYW5tCRBGT
-	lyMfLJvnrVZjYv6EemdP5hq8VAILQsxQsW+RNNGBiTdwenACi3ARyKxQFj47odXebWBisiVuR8j
-	Xm4UJAFbMIBhvT7Zlhegy+eR0AjRYJGaKI+LHiUNz9KX0++j7+chAv8LlnYeompueQ8HlFevVOK
-	nXZljailBl96rv19Eril+sBA+NVg5osGFmg6tqqdjAogdQOpjSvOmkjH8jK7858BZ1zXb8dctLr
-	3gPn02EqpFdlzJbPq+m/xfiTLE2kKeZDZN7g6TBqC5DvN4y28FS0KbtYnOWjiKLc/G5OwWVS7Zy
-	UBAL2q6/0aHvmo9+L6xM2ZN1u8GYAxDTPar2Q9LtqMSpAJmngxOuLiWSXREHzUvlbscbaAab7Bp
-	WxEfgKSzTWCD0cKJJiUN/AUI5wRSiPklwPbougllvMrBFTDdke/4Uh22wp0EcPmfQ0TkmLB/+Dz
-	GJjEt0A==
-X-Received: by 2002:a05:600c:a08b:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bdcf8d692bmr309678525e9.19.1798469537673;
-        Mon, 28 Dec 2026 06:52:17 -0800 (PST)
-Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm364823625e9.0.2026.12.28.06.52.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:52:17 -0800 (PST)
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Mon, 28 Dec 2026 15:51:55 +0100
-Subject: [PATCH 7/7] ASoC: qcom: Add MDM9607 machine driver
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF1qzOyR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D97F1F000DD;
+	Mon, 28 Dec 2026 14:52:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798469558;
+	bh=r8DLszRPFEpa8cYpqne6lOE+l0mWEZDaH6eg+SQhQo8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jF1qzOyRlCV87y7yefLvZnSDjQ+yzct8ed0ZSlDeevy13nr7RJkbBBLfvj/RBXoce
+	 fIxnw46SuBeAgghmhY2YoVViX2c4iicHZy0ji4jwqQPWVtICLPsuPW8dbygj6Dj4wd
+	 dIRa4iLBUlKqDpovkFy5li0OUT+GCbxJrW3m7nmw5VQFyNnb4H5za5qcykTJ93AcAr
+	 G2MpKIZ4viLAeW1+ox+VmarTBypTrUqVtF7u5iz+tKEec81Mpv+YRa+Lr0nGvy3zBf
+	 /7XGo2HZ1GdMUw5Zvbn2sI/4AT5zuRpSMn2fOoQSHmnKmAgRm9yjFjbcEo0FJZL4tE
+	 Bj5Q7ozwEhOEA==
+Date: Mon, 28 Dec 2026 08:52:37 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Del Regno <angelogioacchino.delregno@somainline.org>,
+	devicetree@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	Barnabas Czeman <barnabas.czeman@mainlining.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Todor Tomov <todor.too@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: dt-bindings: qcom,camss: Drop redundant minItems
+Message-ID: <179846955699.4170679.5221063713915094671.robh@kernel.org>
+References: <20261223114908.90488-2-krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -92,314 +67,27 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qdsp6-pcm-v1-7-27884c52e380@linaro.org>
-References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
-In-Reply-To: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
-To: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, linux-arm-msm@vger.kernel.org, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223114908.90488-2-krzysztof.kozlowski@oss.qualcomm.com>
 
-Add a QDSP6 machine driver for MDM9607 boards, such as the Waveshare
-SIM7600G-H 4G HAT. Read the slot configuration from DT and derive the
-shared bit clock from the frame size.
 
-The NAU8810 codec requires setting the system clock to 256 times the sample
-rate. On the SIMCom SIM7600 reference design, the NAU8810 codec uses the
-PCM bit clock (BCLK) as its master clock (MCLK). The DT configuration is
-responsible to specify 16 slots to reach the required BCLK in that case.
-On boards with a separate MCLK the NAU8810 codec driver can use the PLL to
-generate the same system clock.
+On Wed, 23 Dec 2026 12:49:09 +0100, Krzysztof Kozlowski wrote:
+> When minItems for a list is misisng, it is implied by maxItems for
+> schemas which do not reference any other schema.  Drop redundant
+> minItems with the same constraint as maxItems, to avoid copying old code
+> into new bindings.
+> 
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> ---
+>  .../devicetree/bindings/media/qcom,msm8916-camss.yaml        | 3 ---
+>  .../devicetree/bindings/media/qcom,msm8953-camss.yaml        | 3 ---
+>  .../devicetree/bindings/media/qcom,msm8996-camss.yaml        | 3 ---
+>  .../devicetree/bindings/media/qcom,sdm660-camss.yaml         | 3 ---
+>  .../devicetree/bindings/media/qcom,sdm845-camss.yaml         | 3 ---
+>  .../devicetree/bindings/media/qcom,sm8250-camss.yaml         | 5 -----
+>  6 files changed, 20 deletions(-)
+> 
 
-Since playback and capture share the bit clock and frame sync, use a
-fixed sample rate of 48 kHz. SIMCom uses 8 or 16 kHz, but 48 kHz works
-better for non-voice use cases.
-
-The machine driver is similar to apq8016_sbc.c, but uses PCM instead of
-MI2S and a single I/O mux region. apq8016_sbc.c already handles both DSP
-and DSP bypass configurations, so keeping the MDM9607 setup separate is
-simpler. The goal is to reuse the same machine driver for other similar
-boards in the future.
-
-Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
----
- sound/soc/qcom/Kconfig   |  13 +++
- sound/soc/qcom/Makefile  |   2 +
- sound/soc/qcom/mdm9607.c | 215 +++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 230 insertions(+)
-
-diff --git a/sound/soc/qcom/Kconfig b/sound/soc/qcom/Kconfig
-index d9b626cd1bc9..71f22060207b 100644
---- a/sound/soc/qcom/Kconfig
-+++ b/sound/soc/qcom/Kconfig
-@@ -179,6 +179,19 @@ config SND_SOC_QDSP6
- 	 audio drivers. This includes q6asm, q6adm,
- 	 q6afe interfaces to DSP using apr.
- 
-+config SND_SOC_MDM9607
-+	tristate "SoC Machine driver for MDM9607 boards"
-+	depends on QCOM_APR
-+	depends on COMMON_CLK
-+	select SND_SOC_QDSP6
-+	select SND_SOC_QCOM_COMMON
-+	imply SND_SOC_NAU8810
-+	help
-+	  Support for audio on Qualcomm MDM9607 SoC-based systems,
-+	  with the audio processed by the DSP, such as the SIMCom
-+	  SIM7600 with NAU8810 codec.
-+	  Say Y if you want to use audio devices on this SoC.
-+
- config SND_SOC_MSM8996
- 	tristate "SoC Machine driver for MSM8996 and APQ8096 boards"
- 	depends on QCOM_APR
-diff --git a/sound/soc/qcom/Makefile b/sound/soc/qcom/Makefile
-index b2c5f9f387b6..902b11f26505 100644
---- a/sound/soc/qcom/Makefile
-+++ b/sound/soc/qcom/Makefile
-@@ -24,6 +24,7 @@ obj-$(CONFIG_SND_SOC_LPASS_SM8650) += snd-soc-lpass-sm8650.o
- snd-soc-storm-y := storm.o
- snd-soc-apq8016-sbc-y := apq8016_sbc.o
- snd-soc-apq8096-y := apq8096.o
-+snd-soc-mdm9607-y := mdm9607.o
- snd-soc-sc7180-y := sc7180.o
- snd-soc-sc7280-y := sc7280.o
- snd-soc-sdm845-y := sdm845.o
-@@ -36,6 +37,7 @@ snd-soc-qcom-offload-utils-objs := usb_offload_utils.o
- 
- obj-$(CONFIG_SND_SOC_STORM) += snd-soc-storm.o
- obj-$(CONFIG_SND_SOC_APQ8016_SBC) += snd-soc-apq8016-sbc.o
-+obj-$(CONFIG_SND_SOC_MDM9607) += snd-soc-mdm9607.o
- obj-$(CONFIG_SND_SOC_MSM8996) += snd-soc-apq8096.o
- obj-$(CONFIG_SND_SOC_SC7180) += snd-soc-sc7180.o
- obj-$(CONFIG_SND_SOC_SC7280) += snd-soc-sc7280.o
-diff --git a/sound/soc/qcom/mdm9607.c b/sound/soc/qcom/mdm9607.c
-new file mode 100644
-index 000000000000..a73ebe8be372
---- /dev/null
-+++ b/sound/soc/qcom/mdm9607.c
-@@ -0,0 +1,215 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2026 Linaro Limited
-+ */
-+
-+#include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
-+#include <linux/bitops.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/property.h>
-+#include <sound/pcm.h>
-+#include <sound/pcm_params.h>
-+#include <sound/soc.h>
-+#include "common.h"
-+#include "qdsp6/q6afe.h"
-+#include "../codecs/nau8810.h"
-+
-+/* Offsets in the "iomux" region */
-+#define LPAIF_SPKR_CTL			0x04
-+#define LPAIF_PRI_MODE_MUXSEL		0x08
-+
-+#define SPKR_CTL_TLMM_SCLK_EN		BIT(2)
-+#define MODE_MUXSEL_PCM			BIT(0)
-+
-+#define MDM9607_PCM_RATE		48000
-+
-+struct mdm9607_data {
-+	struct snd_soc_card card;
-+	void __iomem *iomux;
-+	unsigned int bclk;
-+	unsigned int stream_count;
-+};
-+
-+static unsigned int mdm9607_dai_tdm_num_slots(struct snd_soc_dai *cpu_dai,
-+					      int stream)
-+{
-+	return hweight32(snd_soc_dai_stream_tdm_mask_get(cpu_dai, stream));
-+}
-+
-+static int mdm9607_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
-+				      struct snd_pcm_hw_params *params)
-+{
-+	struct snd_interval *channels = hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS);
-+	struct snd_interval *rate = hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE);
-+	struct snd_mask *fmt = hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	unsigned int num_channels;
-+
-+	switch (cpu_dai->id) {
-+	case PRIMARY_PCM_RX:
-+		num_channels = mdm9607_dai_tdm_num_slots(cpu_dai, SNDRV_PCM_STREAM_PLAYBACK);
-+		break;
-+	case PRIMARY_PCM_TX:
-+		num_channels = mdm9607_dai_tdm_num_slots(cpu_dai, SNDRV_PCM_STREAM_CAPTURE);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	rate->min = rate->max = MDM9607_PCM_RATE;
-+	channels->min = channels->max = num_channels;
-+
-+	snd_mask_none(fmt);
-+	snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S16_LE);
-+
-+	return 0;
-+}
-+
-+static int mdm9607_pcm_init(struct snd_soc_pcm_runtime *rtd)
-+{
-+	struct mdm9607_data *data = snd_soc_card_get_drvdata(rtd->card);
-+	struct qcom_snd_tdm_slot_cfg cpu_cfg, codec_cfg;
-+	struct snd_soc_dai *codec_dai;
-+	unsigned int bclk;
-+	int i, ret;
-+
-+	ret = qcom_snd_get_dai_tdm_slots(rtd, &cpu_cfg, &codec_cfg);
-+	if (ret)
-+		return ret;
-+
-+	if (!cpu_cfg.slots)
-+		return -EINVAL;
-+
-+	ret = qcom_snd_apply_dai_tdm_slots_cfg(rtd, &cpu_cfg, &codec_cfg);
-+	if (ret)
-+		return ret;
-+
-+	bclk = MDM9607_PCM_RATE * cpu_cfg.slots * cpu_cfg.slot_width;
-+	if (!data->bclk) {
-+		data->bclk = bclk;
-+		/* Route the primary interface to PCM and the TLMM pins */
-+		writel(MODE_MUXSEL_PCM, data->iomux + LPAIF_PRI_MODE_MUXSEL);
-+		writel(SPKR_CTL_TLMM_SCLK_EN, data->iomux + LPAIF_SPKR_CTL);
-+	} else if (bclk != data->bclk) {
-+		return dev_err_probe(rtd->dev, -EINVAL, "Inconsistent PCM bit clock rates\n");
-+	}
-+
-+	for_each_rtd_codec_dais(rtd, i, codec_dai) {
-+		if (!device_is_compatible(codec_dai->dev, "nuvoton,nau8810"))
-+			continue;
-+
-+		/* NAU8810 requires an internal MCLK of 256 times the sample rate */
-+		ret = snd_soc_dai_set_sysclk(codec_dai, NAU8810_SCLK_MCLK,
-+					     256 * MDM9607_PCM_RATE, SND_SOC_CLOCK_IN);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int mdm9607_pcm_startup(struct snd_pcm_substream *substream)
-+{
-+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+	struct mdm9607_data *data = snd_soc_card_get_drvdata(rtd->card);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	int ret;
-+
-+	/* Playback and capture share the primary PCM bit clock */
-+	if (!data->stream_count) {
-+		ret = snd_soc_dai_set_sysclk(cpu_dai, Q6AFE_LPASS_CLK_ID_PRI_PCM_IBIT,
-+					     data->bclk, SND_SOC_CLOCK_OUT);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	data->stream_count++;
-+
-+	return 0;
-+}
-+
-+static void mdm9607_pcm_shutdown(struct snd_pcm_substream *substream)
-+{
-+	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-+	struct mdm9607_data *data = snd_soc_card_get_drvdata(rtd->card);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+
-+	if (!--data->stream_count)
-+		snd_soc_dai_set_sysclk(cpu_dai, Q6AFE_LPASS_CLK_ID_PRI_PCM_IBIT,
-+				       0, SND_SOC_CLOCK_OUT);
-+}
-+
-+static const struct snd_soc_ops mdm9607_pcm_ops = {
-+	.startup = mdm9607_pcm_startup,
-+	.shutdown = mdm9607_pcm_shutdown,
-+};
-+
-+static void mdm9607_setup_dai_link(struct snd_soc_dai_link *link)
-+{
-+	switch (link->id) {
-+	case PRIMARY_PCM_RX:
-+	case PRIMARY_PCM_TX:
-+		/* PCM controller provides the bit clock and frame sync */
-+		link->dai_fmt = SND_SOC_DAIFMT_DSP_A | SND_SOC_DAIFMT_NB_NF |
-+				SND_SOC_DAIFMT_CBC_CFC;
-+
-+		link->init = mdm9607_pcm_init;
-+		link->ops = &mdm9607_pcm_ops;
-+		link->be_hw_params_fixup = mdm9607_be_hw_params_fixup;
-+		break;
-+	}
-+}
-+
-+static int mdm9607_snd_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct snd_soc_dai_link *link;
-+	struct mdm9607_data *data;
-+	struct snd_soc_card *card;
-+	int ret, i;
-+
-+	data = devm_kzalloc_obj(dev, *data);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	card = &data->card;
-+	card->dev = dev;
-+	card->owner = THIS_MODULE;
-+
-+	ret = qcom_snd_parse_of(card);
-+	if (ret)
-+		return ret;
-+
-+	data->iomux = devm_platform_ioremap_resource_byname(pdev, "iomux");
-+	if (IS_ERR(data->iomux))
-+		return PTR_ERR(data->iomux);
-+
-+	snd_soc_card_set_drvdata(card, data);
-+
-+	for_each_card_prelinks(card, i, link)
-+		mdm9607_setup_dai_link(link);
-+
-+	return devm_snd_soc_register_card(dev, card);
-+}
-+
-+static const struct of_device_id mdm9607_snd_device_id[] = {
-+	{ .compatible = "qcom,mdm9607-sndcard" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, mdm9607_snd_device_id);
-+
-+static struct platform_driver mdm9607_snd_driver = {
-+	.driver = {
-+		.name = "qcom-mdm9607",
-+		.of_match_table = mdm9607_snd_device_id,
-+	},
-+	.probe = mdm9607_snd_probe,
-+};
-+module_platform_driver(mdm9607_snd_driver);
-+
-+MODULE_AUTHOR("Stephan Gerhold <stephan.gerhold@linaro.org>");
-+MODULE_DESCRIPTION("Qualcomm MDM9607 ASoC machine driver");
-+MODULE_LICENSE("GPL");
-
--- 
-2.56.1
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
