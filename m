@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798472818;
-	b=0LmVdxjIO9/frY+tP2JnKvy60ArCwQh2kJ7tYBkBX6dOLw1iz7AticZtEoQ0w4H4ptv3
-	 9wDXu8cY2oTcZLk6T62lL2eO8sK8AMbsu/dOOurJz2usdMl7b1etZsJipfst0gKBiar5M
-	 Bbm6UITcW6jXYkd1LZch3d080Ubebid8L5FEEOD3JS0jkhPQbtjFVMgOM0OW9U3IFaa2u
-	 mPOXNdJM7lYxJdmEtLDGvl1RqE0zzUNTFmZoZ/XMUweEOeHEJsBCgFONIt6sfA2d3PiM7
-	 GBBla88MaJF+agqAVhV443dMsKqgn1noOq2ESTmIQBNgaXkkdwoswCZWSt6UNivALug==
+	b=IRrBxOZ1qumtf46SkFv0tIe7/7cNmANvTMaxDmlSKHxjwhltILgU8+FXJPiOY0Tn5sLD
+	 X+So6evfWfBTkQ9LnLlNCoCUaGKFtdYRTtUfWex/BGF44v9Z/lnCOdmjFifU6yC2+FHg4
+	 PeQyfp9vFaC4l80N6Pp/5epcpJcl+Bkbx4+0wS0rBcdLTqkxMOW+vxUKqqPshHHW4nNC0
+	 6v4RSAU/Xn5YCs3SBVWCxsdYeupfrvodD++IrUj9zqEcRQGfZf7xFyYdPMa+rNxeO/KOh
+	 2bmYd6AC5hGjaT4xa/HQ9iN7Mfp1FPhL4ZkXkuVCvYrGQQaec4SXcv3uMihC39pLZfQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798472818;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=MTlBhb/WfexUHaiGyn/CPPb1qlDArxfRWg2qYmeiaQ0=;
-	b=O0iIKEejUnNPSLRPGAOYHP/ga3CBiuhJ+uqXIh7UjLz8HUMt0YQcWls3KE1IYhWe+lEZ
-	 flPlSJ5VI/zyoG3zniuMQdwGdc2RuZjJ0PvqpEE2EGqbyI6Kw9DHMdDKy9NAuoj+Dv9xf
-	 OZGn25jc9ZTghHfCojd2i24Ob2xYdfcxjgoQH7J/2Zs+999KiGPRze1U52yn08WodM9zS
-	 GtbJAacGs9vKZ1074KNZahFTfvef+cvvWfKl7DgLi+oGnYEvbIQtHxPU1gP4G0uaK423H
-	 1LOQ1eAuXXXtHgILx8EjyRM+rUB+2nhFJa2OkF6LYBNClWN7kCb/VfUA0u6BiaB2Ktg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=toK5+h+J9U4Bj+FBpLyAIN/0eWzSswvM2C/RglJS/9U=;
+	b=vl2ltcsy3SWnp1Iu6WNl5KZbgV6IzALkeA5UbniQRJ3TeThqpKTpr9hjsoDUkzY6wegH
+	 4qNeiQ6GYvNyFYfMmMGjKaPcMX5/kwOUuisN02pMkH3cy2vcYXHtN5Yb1YeisP1PBiorj
+	 vQWGub1XR0SilwFhXJ2FVU8iKPsCWlymywYVVuNXupwcuqMsDbUpCNRo78xCCxjnf5rja
+	 1xuIrAXwxFQ5SkVMbGBuHs7hrLSIoyqX+gFXlXJ56fuRzRxKw5TvAzXqz4mObMjjqE4gg
+	 4pqjGtC6FLpAHwrsdzEnUkO7t3rIkThJ/wbvs0MPuAbcbnDl2PhDscRPxekcNqfLn/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYqu+dMy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNDAKWat;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4005F606A335;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA1E606A697;
 	Mon, 28 Dec 2026 15:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYqu+dMy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNDAKWat
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798472817;
-	b=pOcsYYVFSYwFf1qExRhqfbPmqpYIyAZlkD0t/hxXxZPJ1GMRs10XSoJUcJ8j18o/aSTN
-	 sI2xxC6lRXIoXr1UCGkqIpmZj7E+6ycJEgUqrnHnffjIgBuClbMIPkjkWwlRAuQxpb1hV
-	 Whhg50IOWelMVJ4xfvioM/vfo44xGWEtME1i1uVgq0JgLOfVdDYmzbz3QQ9lGrEynXK7w
-	 yhc7rDNUE1UnQFu1bNUvTD6eGUKkZCFT+9gwKG9s3dK6rPtxVOoeifrAA3PwRhNeBROAn
-	 QB3MqZujIqEonvrCDHD6UlvrqecrqY4iBnRLzPBdbKHGFYGgGpNv6hNeBZfsmpL7ksg==
+	t=1798472818;
+	b=Nw3lHQnV4Rez/ucbiNd/6qHJoc9/89xwJ15K0DKAHpO/7fSAeA3IuD1DG8UGwIsY4LRZ
+	 TKTdpgYk+AqSsyZUiFKsnfeJLWTxcUfveARQb918FMqgrqOrPsabuNm4SypKzNI5A26Z3
+	 qpS4+slOiybo3Rkw59CtlvU3hsqAiWwp3qYF+qsXOrG77QoDd5eIRQ/HLp6Rm7OHhban9
+	 hREOR/EsZIufqINoj9klzakG9OGri6YV7Kbl/UL8WVKaAJllMMjc8X3g38cPeV1dM7xrW
+	 nFJn5xJsI9UAg86WV2PyQJSojLVNWpvFhkuKCSY4TDfNTVOKuUYEHCzXFWXupHNbRQg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798472817;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=MTlBhb/WfexUHaiGyn/CPPb1qlDArxfRWg2qYmeiaQ0=;
-	b=2NqZnBCuptF5pYPx51x+wf1Q4olg5wQbyA9F52MdG9aPIjeCxLqkdsyJk+x46YCcfyNl
-	 4rfGPiq1sJT8Jq3YvPXx5XaCwMtCFxqeGUMiIpNs2MFbLKRR+MUbtB8nX+U/ugf5SUr3H
-	 fVUclBrI75zWHRCr1BFmTrVWPNJfsM8J+UXmdSzoBPRao1EGpIdIPQ5i2OPup+cb5IgOT
-	 5E0WXoMX5oz2oD8GLz+gZRkufjl5a7JdTOAdkR/OLXooubtPaZUCRTveuzmA8bv+FMZFy
-	 qgTGafyXDz8cAWVd49XlYd/ivthq6Cuy3TElSQBunBX+XpToe1BHZG8mM/14S9x/f6w==
+	c=relaxed/relaxed; t=1798472818;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=toK5+h+J9U4Bj+FBpLyAIN/0eWzSswvM2C/RglJS/9U=;
+	b=OinsNelfdH/bx2i49CrMdGfk7iUYWszTlzvb0u9XAsSG6q0fDpTUvWLiYkZyMJHnPoXo
+	 G85NL2mMrwAti+SCdqm1dcBgimQioTA0RB6XgUEn/8E90o437O5n/8x6To27e/Phw38R/
+	 sJ9RQF4C+jmolW6ysXIqPzV5DwdAejMTmsmwzUBvrHruMRBr8LSAF4sEPzkN9GajVQtFi
+	 xA07LGSWw0EFHwVQdITA6BMmVe9fMlrLBsWjT3qUwwCAsiAe+YlcEprcLGncQLC8tDVGn
+	 /n7BTJE6ZgbUNMuaYsCor2IAzwzuvpPUdbOV3SEYxTwEYD0JnoT9VS7PFOEKQ+ssO/g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4C9A61F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id EEA741F000E4;
 	Mon, 28 Dec 2026 15:46:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798472817;
-	bh=MTlBhb/WfexUHaiGyn/CPPb1qlDArxfRWg2qYmeiaQ0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=VYqu+dMyjX53r24BXai8CNkh8NmUp8D6cROruGgVHEnw9c5viBfLTW4rMX8FBHuyd
-	 xwFX4TXai44pFtP9ujE3Mnw1ke2x1e5rU//Nyp58/C/BTqCUF/FDGJ1oXTEKDwH8Bd
-	 1tsL/lG1TAS0xbmPpgFfXV9Pkju3HkxCyN2DH8CCmh/JYMtXJFmxACAJjd2FQ4IVQ6
-	 x8lDylOkyxfGOSOKPqIXFoFf+2VOb4xojToIkDfsukwu/b/1hWS9leLA7HUL8s04EM
-	 q0bTJsX3fYK3mv5UmSmgWaz+z55mR3i6KLGn92Q1QWevLXFGuUz2sOT37WfiU3VxiF
-	 co1H/AzQ4lT9A==
+	s=k20260515; t=1798472818;
+	bh=toK5+h+J9U4Bj+FBpLyAIN/0eWzSswvM2C/RglJS/9U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=VNDAKWatZVVgH9JPNqewpAh5QiS5rG4DwSPPXEA9+ZbE77ct9ko0IeQh/2Ae/G8Xa
+	 0nSdqmZuwXccLctHSytusPjkthlT21wcH1gMHFOUqi5Voqh2dMGyHj/ChSPphMw0j9
+	 MTZftrAM8IMB/Ln7n+ukpKsfW9iaKPXbfefkHc2blGgRtED6sGICZfbkzDV0cMfI+w
+	 jiRp+Qbib6yCU6w+0VhHqwWoRh0RfkynDjhvoEOVJFSRS57lUd0o5euaTtKuuPFUVk
+	 O3XJDOezgl8kM6Q/Cf/JtnV9jjf726ECQIGKnfyZUGELoxzZ0hh6NwFpDY+z94tV5m
+	 At51bGGJ7LOnw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A3726583AD;
-	Mon, 28 Dec 2026 15:46:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7D168583B5;
+	Mon, 28 Dec 2026 15:46:57 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Subject: [PATCH net 0/4] net: ipa: Four small fixes
-Date: Mon, 28 Dec 2026 09:46:55 -0600
-Message-Id: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
+Date: Mon, 28 Dec 2026 09:46:58 -0600
+Subject: [PATCH net 3/4] net: ipa: Make room for a full INDICATION_REGISTER
+ request
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,73 +84,72 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAG+EMmsC/yWMQQrCQBAEvxL67IA7oka/Ih7WbEfHwybsJCKE/
- N1Vj1VN9QJnMTrOzYLCl7kNuULYNOgeMd8plipDt3oIqq3YGKUf5iK9velyPOk+xTYF7iJqNBb
- +htpckDnh+pc+357spu8V1vUDO6rPx3cAAAA=
-X-Change-ID: 20261228-ipa-four-fixes-7925da8d1e3a
+Message-Id: <20261228-ipa-four-fixes-v1-3-644f89377e7d@gmail.com>
+References: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
+In-Reply-To: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
 Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472816; l=1927;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472816; l=1739;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=NasJ6EPX2hXNO7u9sB9RJ4uZ+Tes4GcoQBMz8HOo2vA=;
- b=vAYuKpBCNXX6Rw+Vu5EtLJjRn8pnkezDOU3ZlvNpPibJ1ODDSuaeON9CQfGtKDmeNhfyhKYDT
- 1faZX1r+sP9BqmsrF+PGSJUIoEsThqZvySuUxW0gTdBf9IrTjx/NsIo
+ bh=WwlCOuS0ExXAptub9FUN/V8iHPnyDrYgc965PcsSGGY=;
+ b=dBRdBrcxjIfjN+FT4nP74equSXQGNwa3SyBDI80jlOxjIFLQWQVqQs8lLZvWVKW06W6LVyQ/W
+ QZTvnlFC5stBB4xHptewIqwYzlkjj92llC0vJbPPs8AttJEiD8A95BD
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
  christophergriffin05@gmail.com/20261024 with auth_id=1309
 X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Four bugs found by reading the driver while adding support for another
-IPA version. Each patch stands alone.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Patch 1 matters after a crash of the modem: the wrong entries of the
-filter tables are reset then, and with IPA v5.0 and v5.5 one of the
-writes lands in the next table. Patch 2 is about cleaning up after an
-error while probing. Patches 3 and 4 are about the messages exchanged
-with the modem.
+An INDICATION_REGISTER request takes up to 20 bytes since two more
+optional fields were added to its description, up from 12. The maximum
+size of a message the QMI server receives was left at 8.
 
-Compile tested only, for arm64 with W=1, after each patch. None of this
-has run on hardware, and I have not seen any of the four bugs happen.
+qmi_handle_init() makes its receive buffer at least as large as a QRTR
+control packet, which is 20 bytes, and the 7 byte QMI header has to fit
+as well. That leaves 13 bytes, enough for three of the five optional
+fields. A request with more of them is cut off, and as qmi_decode() does
+not check that a whole field header is left before it reads one, it can
+read a few bytes past the end of the buffer.
 
-The limits for reads in QSB_MAX_READS had a bug as well. It is fixed
-already, by commit 28180aece46c ("net: ipa: preserve DDR QSB_MAX_READS
-fields when configuring PCIe"), so it is not part of this series.
+The impact is small: it takes a modem that sends more than three of the
+fields, and none is known to do so.
 
-A question, as I have no hardware to try it on: the limits for IPA v5.5
-in ipa_qsb_data[] look as if reads and writes were swapped. The driver
-has no limit for writes, and 12 (DDR) and 8 (PCIe) for reads. The vendor
-driver has 12 and 8 for writes, and 16 for reads, which does not fit the
-field and becomes 0, no limit. Is that on purpose?
+Set the maximum to the size of the largest request, as the comment above
+it says. This only makes room for valid requests. It does not make
+qmi_decode() safe against malformed messages.
 
-This work was written with Claude, an AI coding assistant, from the
-analysis to the text.
+Found by reading the code.
 
+Fixes: 6ec7a9c2e8be ("net: ipa: extend the INDICATION_REGISTER request")
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
-Christopher Griffin (4):
-      net: ipa: Reset the right slots of the filter tables
-      net: ipa: Clean up the right channels when gsi_channel_init() fails
-      net: ipa: Make room for a full INDICATION_REGISTER request
-      net: ipa: Send the plain size of the statistics regions to the modem
-
- drivers/net/ipa/gsi.c         | 8 +++++---
- drivers/net/ipa/ipa_qmi.c     | 4 ++--
  drivers/net/ipa/ipa_qmi_msg.h | 2 +-
- drivers/net/ipa/ipa_table.c   | 6 ++++--
- 4 files changed, 12 insertions(+), 8 deletions(-)
----
-base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
-change-id: 20261228-ipa-four-fixes-7925da8d1e3a
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
+diff --git a/drivers/net/ipa/ipa_qmi_msg.h b/drivers/net/ipa/ipa_qmi_msg.h
+index 1924ac2df..d0fc73e3b 100644
+--- a/drivers/net/ipa/ipa_qmi_msg.h
++++ b/drivers/net/ipa/ipa_qmi_msg.h
+@@ -34,7 +34,7 @@
+ #define IPA_QMI_DRIVER_INIT_COMPLETE_RSP_SZ	7	/* <- server handle */
+ 
+ /* Maximum size of messages we expect the AP to receive (max of above) */
+-#define IPA_QMI_SERVER_MAX_RCV_SZ		8
++#define IPA_QMI_SERVER_MAX_RCV_SZ		20
+ #define IPA_QMI_CLIENT_MAX_RCV_SZ		25
+ 
+ /* Request message for the IPA_QMI_INDICATION_REGISTER request */
+
+-- 
+2.43.0
 
 
