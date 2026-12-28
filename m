@@ -1,57 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461914;
-	b=Mrk3Hx+MLYDyigCsL8dSEi1k0Kf6HVG7OBVvDdQ/KrVssDhWYkqfS8p7dLClvcDHQYs3
-	 Ow9DKmxQcXyb5oKI5uYh6ikYLM1mAE+fZCeuOGKC9uEo24Vs6DNN/nVLf5d0KeOo9IQF1
-	 hxuHx8N6I8ogwljS3DOvEaQMJdWsCWqcNmMZRnrCyhO+BDEIv9L8rQv5rrhYPbNJV3mAx
-	 aQ9Q5TjgbM9jeqcwvF7MPVgH+/ssd/yaIUM1lw6SM8ujGwc/VmLxKtWDIKbTSqV7HQH5J
-	 Gq5NHU078+cNjkm3UUn4om3YgjSnNKfpopqTyVNcLK0RD8TE3adj/xhrilQlxemehIQ==
+	t=1798462009;
+	b=qlE9+xTMRouzjyv63T9t4rWbR/sOwIR1t1JzzGZ1MYY58213rzspar1Duww/Swn8Gn55
+	 mR1MQhmdhD/EUR2/4neNIredmEaQDZL2tqjvx0l3TgSn1bXz4zTY8Kp1dBTxCTziXEOhQ
+	 jVaJaQqhX402I7zld+oB1n8eMmdaqy4R4+YL5cGRwE2y82mFQ5vpX0QQOKuhF6iUd6mfF
+	 LS57f6QgJm4gjmAfiYu/9BSm9BjXHWrL//uWLT07yU8qJIo0ymounD9QdQXfXtyqH9Fm2
+	 r1dSjhJv+ftDb92Bomdj3PwpYFNJ6/TfNPBuYPxedwnD/f5FFV5APCrW2JPivgTctog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461914;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-Id:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:Date:X-CM-SenderInfo;
-	bh=dPX+7EDUbdCfq3RY+yuRsW52KD7NaeVrTx99wvGY830=;
-	b=KduMoTcnCvAXC7ZS/HIZQ0fqNoLIUOKrl82m0iBa+roKGL0OXd93Zbfgnl/JldlpwXP8
-	 mVzxYX/hEIpsBS6c6KqMbbAHDVs2DqvDs8T10Cvzp0DV3HaC3/trLdobUkuELg4d3KG5P
-	 N4+2JtB9i7/ZflUKTypXcE5h9ZBP7GLWpCUXJMhRM1nXljvVd1TjMd4n81PhscemFznP5
-	 AmviH3jy2iloG63r9G0ay2JwJrBVjmbgFDRjJrdN+LohloHSsmMEDJsRbTkf3g9gJateJ
-	 S9u5n7WnK2R0raQSawhArL3TNWFWDeJNpySdjKLGwbEcAFi5JRod04GTSXQExb0QDOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462009;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=9/mJuAqTqDGGpRLnp1DApMAKz6G7PlyXG2M3N79BOf0=;
+	b=tNx2gFH/zOH1SnfGg/Qu67svVv+TWNd6XEjjrXRAoK0nkuCxTMjGsuM3K5dGXG6mJ4F5
+	 H7WLrpPWbE8bV40XRVc3eCYn5wiB+93YBO88NZ5b/93aisfQ/U2gX0JPOr25U9BfX2fGI
+	 xtpoSljGe1sBHdL7+HKOzLP9EjXgrUE8sgaVV8hVEwobbnDYCUDilV1ZUXta73zf8G6mm
+	 2qy+QF5/7u9Snm9jWiaGrhcOZdmmmCaDEBmMvrdkul/ECYPtVAhc2z+GVozQaL+EIezdW
+	 Nxd7UdZwK9BPA+ryHYYOBmW+GdoUXdGaVMYTcJYD5/UdrnzkgMZb2alI3HwazwWN2aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=T4DJfKWG;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HXH8D82b;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A28606A31F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 12:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7A28606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F40A606A31F;
+	Mon, 28 Dec 2026 12:46:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F40A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=T4DJfKWG
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HXH8D82b
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Message-Id:Content-Type:
-	MIME-Version:Date; bh=dPX+7EDUbdCfq3RY+yuRsW52KD7NaeVrTx99wvGY83
-	0=; b=T4DJfKWG1CX9pLS1SOPu9/Z8K06vNqVMSbw2Vvs+dl7yRKYN+03hZ5NV8o
-	vz6wPAlqw4OgYAWpuVkJnJwrs7Gk2FJ/ck4VsG6rqPCqgYgaZUZJANuVvC96Nxdy
-	vqYQLoGG8kYSjUyXdXJ7ywiDsynpnU+CViLSG7Ys3MZ81PpLk=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3n9S4WTJrKkxPTA--.17645S2;
-	Mon, 28 Dec 2026 20:44:40 +0800 (CST)
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=9/mJuAqTqDGGpRLnp1DApMAKz6G7PlyXG2M3N79BOf0=;
+	b=HXH8D82bK6ZQ+vXnEpHcnRQN3B/MqfxMimMQVsyeEIeUOH3AbZMAa6uwUQ8yMz
+	crNh5umx89y2x1Y9qbxK7vZARYI1avKGNEYPjCYKjEqDltykC+o1FauHTzY+E7vF
+	Uh526mrL8BnmTVBDyVm4WuaAZzv5d9O2ewRDf/xN0d+Uc=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P6O5WTJr6DrzOQ--.4232S2;
+	Mon, 28 Dec 2026 20:44:42 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: alsa-devel@alsa-project.org, linux-arm-msm@vger.kernel.org
-Cc: Val Packett <val@packett.cool>, Jiekai He <i@seaslug.moe>,
- ShioUmiusi <i@seaslug.moe>
-Subject: Re: [PATCH 0/17] ASoC: qcom and codec fixes for SM8250/Y700
-In-Reply-To: <03-audio-cover-20261228@163.com>
-References: <03-audio-cover-20261228@163.com>
-Message-Id: <retract-audio-lists-20261228@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+To: maarten.lankhorst@linux.intel.com
+Cc: mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	robin.clark@oss.qualcomm.com,
+	lumag@kernel.org,
+	abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	arpith99@gmail.com,
+	hverkuil+cisco@kernel.org,
+	gregkh@linuxfoundation.org,
+	sakari.ailus@linux.intel.com,
+	j@metarealtyinc.ca,
+	i@seaslug.moe,
+	arpit.saini@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/3] drm/msm: fixes and C-PHY dual-DSI support for SM8250
+Date: Mon, 28 Dec 2026 20:44:37 +0800
+Message-ID: <river-01-drm-msm-cover-20261228@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,20 +80,19 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3n9S4WTJrKkxPTA--.17645S2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgD3P6O5WTJr6DrzOQ--.4232S2
 X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUohFxDUUUU
-Date: Mon, 28 Dec 2026 20:44:41 +0800 (CST)
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Bjr72syWbi7pAAA3X
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU22QDUUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xrr72syWbqMswAA3w
 
-Hello,
+This is a corrected series containing only patches authored by River Zhou.
+The earlier mixed-author series was withdrawn.
 
-Please disregard the series that I sent earlier today under this subject.
-It included patches authored by other developers which I forwarded without th=
-eir explicit consent. I withdraw the entire series and ask that none of its p=
-atches be applied. I will resubmit only my own patches separately.
+drm/msm: fixes and C-PHY dual-DSI support for SM8250
 
-I apologize for the noise.
-
-River Zhou
+Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+with Linux 7.3.11 and the corresponding board support.
+---
 
