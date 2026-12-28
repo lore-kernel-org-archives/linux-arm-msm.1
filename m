@@ -1,66 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422849;
-	b=eIxg/2YpI5ALZ2+Csg6vlebEuuzWE5LfIW/7KXcZg3G0KA7leOpKIUk229PuebkE6mEr
-	 78XVI/I6GU1pMiqSbwWFUYMmYOhVhmkkHjG2l0AdZQQAo+X67/aWCk1/8/A78CNO8a1N1
-	 NCYDnnOMRjjC0tYl5z8rp5jilbCytRMRYqUS/dr4ZIwLcTsMQrMvukhDZq5BBa/Z6kic4
-	 iEcks+QbYwP2gPyODfhGtVMHMsO6va1zlbAg60HY41uWKZzTCg2VHUvShuXQL8ZeJ9voS
-	 3pZUv3OTfE2J4+/OQAk5MS0VvfU9R1YbtqXQVWvSLT+MlVIS/AVq7XgS+vam1w4MUcA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422849;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
-	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
-	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
-	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=/HfMZ+YJ+GyAZtu54sYi0DezsCtlwlDCX2wy2h9p0tQ=;
-	b=A1KMKwcOJF5WjbhZDrIgNfBSUrR/1Dy8PXp+zgih+bCBpiP8fzCtqGc7Lfwtrbf1ZTDd
-	 ofRgk6yMQDXYgAWk+nT45rqx4XTMDUws5n6t+B6B16m62fYNku7SPR8vPOqk6+5pUtsVZ
-	 r8rORvTAoB9+RL3hERPBZrhEqgmoWkRKRP7vEOln/MRptI14JPIuaYaPk4ZkVLkTUJB2a
-	 N5M7i28Sd1rME+IXKMOqHw7vCBSP5XMMCICFy3K+o8rZuRRK9Lx5CIB7GI4Q3fJRwTYnN
-	 V2oi+qOTLaXhYN+eApc4NsPHjLt4XqPINnUPWeC1hOun/El93kuMxBlhKO8oa4zKnGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnCUXZLe;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798424881;
+	b=ShD73Yvoo050G6RuDf84Kj3KqL5m8iy4yrjsheqPAeD3bpDhQoDcTXePrBzgFFI5TVqV
+	 08tAUEXbIJ+gCQavRNhzOGuET7TMWdZM4sowH8Hu7SCxq2Osbj6NR5IoXS8/NgEgTPSER
+	 2YHwlUUNijCOFm3XAVsWThR/Gj0q/qRTH6wsMyZFBlJec6xL9kkYZfzsgkqd5HianYFTe
+	 ydOyX79crojJBJ7J3k0XhqWzvZHP/ihfo8yD40IbKyA9XwJlVQrbiwfFtfICKEkdx1D3H
+	 /ZUIe27TnHrJ4q+kb+jaNLAJ/0zH/D9H2R9G11QVwq8inrn4MRvykcPaPl3rnVhFeXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798424881;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=sFq45GxAz5z/izfj4WluqKF/E9u06C1zt578L9XAN1E=;
+	b=xlbmtJu3Lw4F2Sazp/NCMuSOPnYYviaOsOBW2JeITZRzEXXwnGTb7MxNYCESCKtmHHtl
+	 90mEUo5aIR8m9jBWbXgKENwKi/UaS1A025hNNwToef51EY5CFIuozuYx9rkaTHImKJWfX
+	 XoLnIUyrbagdAMZKCoYAQRBL7tCuFtsEJ4C+5N9NEoitzgIxAejqA7N89QlSNAoxLDzsB
+	 uIFdHjf3qJ6xkiuIEi5eJqJlh+cu1JwmotDrTHK1l8qxwm30CjaIb63oNy4injWa9BvvL
+	 UL7hLsDbNOt96VkFvZPFo1CPG+z6EGGKMt5mrjOrufEGA9fPFae7LtaizkxJdh+xkuw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nWSZT/XO";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E7B606A31F;
-	Mon, 28 Dec 2026 01:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E7B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0499606A683
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 02:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0499606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fnCUXZLe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
-	Message-ID; bh=/HfMZ+YJ+GyAZtu54sYi0DezsCtlwlDCX2wy2h9p0tQ=; b=f
-	nCUXZLem43ddY6qP4whVB2ulGuYSv61IXJ3kRPUOIjv+yiU0wXPGoi79jmhSeypw
-	KkO45FreAugerQ8OJyzmg5sr62iqxLM+tPAw06NLYMTEsftUALso5QwZDx2Pg8qn
-	O9zn/OqdSD8wRKXH65+EkL40hzaROQAa3fzdi3dNsE=
-Received: from slark_xiao$163.com (
- [2408:8459:3830:d47d:41cc:7e2f:ab38:9a1d] ) by ajax-webmail-wmsvr-40-120
- (Coremail) ; Mon, 28 Dec 2026 09:53:40 +0800 (CST)
-Date: Mon, 28 Dec 2026 09:53:40 +0800 (CST)
-From: "Slark Xiao" <slark_xiao@163.com>
-To: "Manivannan Sadhasivam" <mani@kernel.org>
-Cc: "HyeongJun An" <sammiee5311@gmail.com>, jeff.hugo@oss.qualcomm.com,
-	mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-pci@vger.kernel.org
-Subject: Re:Re: bus: mhi: host: pci_generic: DW5930e does not come back from
- D3cold on a Latitude 9420
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
- 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
-In-Reply-To: <aywAGJrkVI_vtGcq@debian>
-References: <20261106141605.2918662-1-sammiee5311@gmail.com>
- <axafv71RtE4Yt4Aq@debian> <20261213024124.3949740-1-sammiee5311@gmail.com>
- <aywAGJrkVI_vtGcq@debian>
-X-NTES-SC: AL_Qu2SCviZvUAp5iaeYukckk4WhuY7WcOyuPkg2YZSc/MEpybhxw0GZnh4En3k8fK0LDqKjz6PThZI8s1jRoN/l5o3XClWzPs56BaaSlTjNA==
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nWSZT/XO
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-9265d3719feso31243206d6.3
+        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 18:27:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798424879; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FPfc8sL1bhQyli4UAv/rDuw9JuVXnJqnuUaVscn2q5iAGeXxMllIHu6RGfpbM0NJA/
+         Qfeq7LxpAGUOAA8/6uU/ZpSOm45oRz5+jIV9NNmstd7f2bjFDtY9Kkq0MMyUniRQYaeQ
+         fvl07BBL5M6lV750mlQCPW+LLNtTRczV5k8N/o/62n+PKnxuWBNvyS6l/CP4qtwNwrH0
+         1fr0WABrI4+hcU8eBF+Ra3zvxmzPG4Vx+q6P5s29SnMXaqvCh3p8gBflxTvZCbnirrRQ
+         dq7Q2Q0iXt9WJgFgcWm4uutgZcivdEQu1XN/Kyws97kb6EwLqtQ+ixpMUd7dWnGpxuwV
+         c38w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=sFq45GxAz5z/izfj4WluqKF/E9u06C1zt578L9XAN1E=;
+        fh=eyU+4qUY0lVn0CV2AhqRNqV53IwQi0Gb7VHPeQiipOc=;
+        b=l534bciAOVtLh6ExVfHat7DYybpg6oagzPoXC62EHLNkxmIe0Ngkilc83t4h6OEyEA
+         HWSMyXtISL0qi6Kd3Kcsj6eGPkTDZDZZ4cneLH+Xewrmqtk9EECKfDy4A/fnu8oyGnqO
+         9Yh+NI6S2SYWEHMhEnDyvHY1k6yqjetQthtMmo6+yU933jyl4SdlVAcoYgrJwMFfuFhl
+         04t/vnwQPMi5+sytL3Wz02wlsuHuzU/+CGhsXkYIRLuuIAn+Cs16EaN9Zk3rp/ltgHC7
+         tn5DKyZIKYpgPRab8/3huG/YuBViPYT0MDy4Kmv/dh92BoYuvn8x0OIbYtamfvp0XD8b
+         i5JQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798424879; x=1799029679; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sFq45GxAz5z/izfj4WluqKF/E9u06C1zt578L9XAN1E=;
+        b=nWSZT/XOc6scqrravSgcWqws/a54fw9rF2h69mDkjrzmrZlycsDQT61Zx4jxJvC8Co
+         hzMpK/vSJyvZDstkDAgzuP8YJC9PClcc9CSWfIlT1UzI7msvOi18Sh7LUK0dIBYPCfrm
+         r15At9xqBnvPAHIMzFgkWMge85iBJqiTHrW3RmhvA6vk4t0qQ0S5SxbjCgbVeLb7HuBt
+         ze4HyRX0FrHlYVDHDmFYI4GKls4Mt21AhmzJwPIgpaS9DHUksr/d/pHB2hpSDF7nhBy3
+         JAe1YWR6AzoEACjEOOJWx7unUF/VNK+rSRAOVWSvIwS5yGY4BiJCHFQouP3nYWh/bROE
+         u7ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798424879; x=1799029679;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sFq45GxAz5z/izfj4WluqKF/E9u06C1zt578L9XAN1E=;
+        b=eVCi3gApQsDEnsNO18y3oBDb0EHHzM9LA8MtzRSPGoXzjitJVwOKM9IL46N/YlZglV
+         pqC7bWm0KoiXtUbMi7sRaHEXwK3oZ8eUkWQFlUHbNGGYKgj/jemAcXg1iwUYHgeQ8Adk
+         yp5tt0q9F5E6dsZW7U7CviqKrN6w8o/9U/RwwvP6YJ6XFvMig2R7voqdPdimT82xBBTp
+         4JCYNzwth3F7SuAWXaKHc6fzD9r58JOjrUzJ3J3Ie/WymjRMeOMgIimly+bLny6dOIVa
+         heImBlsVaETib4qiH6xiTM7yt0iFAgkutqOGo89EEwqsk8FUCFnCdgKn54J/IOspaMhS
+         eC2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGSzD0oFIiIv7n+i86tQv2HeUgkaqk7iXVunubVDKqeq09DYOLmwM+7COYxvIfTM8xW1ggxMqIXAJGpDBdU@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9rw4sqFf/BiT8vICPQ2zmGHWDqCM3DxYCPisUKF5hywZNsIgE
+	ZUTPU7aq8LHhhEEaWoHPFZt0wNGxgq90qyfwHG2h3KAddQdK+5kbhRLCrDtKb+nzc4/FLsvpTWr
+	inkTZS/VO4ZTdqjEC9jf0aTybz0ZpMEiRt+j5J+rsiA==
+X-Gm-Gg: AZFdTZc0QkmeBsyfxIF2iWPhe0k+6arcDWiqFUegLRQj0ldIfGYKRASQALAwYFb+7L3
+	T4xDkOYXDK/ZhQ/u4Pe9bHKJt6EU5DF0HbzvOgXZ88iBCadbwxXQg+X2CYGmgRL6Gn0BXAl6u1+
+	7z/+vU8bZj0PQSeMbmuqBS12nEre0jZAZBtWlTgMhmnmctDwSxFzAcorRd8BEf3RtvWL4xdSXy0
+	yy/6zaKwjfvY7e+Pvi0p7FEo/yrUQMSJKDFtipIBeEkhq1dtAvonvMKBTGmBatXXnOiFqVJlwK2
+	rFQn1yyMPuOc1SbXJM3IVVyETPYA0XOyoQ3KcQoV9/2gSFE1NzLs047gXGRMRvzdFlIxQKbu/3Q
+	4zNNzfNpEZ6ZQ876XPk/24F+tlQ69HLmOYI2KpFPQLHoD2S95koUnPAx89g==
+X-Received: by 2002:ad4:5e88:0:b0:924:87ad:30f2 with SMTP id
+ 6a1803df08f44-9249fc97c58mr336688786d6.23.1798424878880; Sun, 27 Dec 2026
+ 18:27:58 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,52 +104,118 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <4335362c.1572.1a2ba5a7744.Coremail.slark_xiao@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:eCgvCgDnj+EkwTFrWZqLAA--.23390W
-X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC6ASgBWsxwSR6dwAA37
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+References: <20261227-lumia-03-clk-rcg-dsi-v1-0-92ddf380ee8b@gmail.com>
+ <20261227-lumia-03-clk-rcg-dsi-v1-2-92ddf380ee8b@gmail.com> <sashiko-outbox-289146@kernel.org>
+In-Reply-To: <sashiko-outbox-289146@kernel.org>
+From: 512KB <0x200kb@gmail.com>
+Date: Mon, 28 Dec 2026 10:28:00 +0800
+X-Gm-Features: Aa3M54qaSD3VbnyyAJHC-2U5FGjAz0uHGolyyNfO2sP8aevTAFrLvYjyW2ztgWc
+Message-ID: <CANBr_bobjaDnbwMVB5dDSQ=HVmG5OMuZhL=Tk8XRDjWFsWLQtw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] clk: qcom: clk-rcg: Round up divider in clk_rcg_esc ops
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-CgpBdCAyMDI2LTEyLTI0IDAxOjA5OjA2LCAiTWFuaXZhbm5hbiBTYWRoYXNpdmFtIiA8bWFuaUBr
-ZXJuZWwub3JnPiB3cm90ZToKPk9uIFN1biwgRGVjIDEzLCAyMDI2IGF0IDExOjQxOjI0QU0gKzA5
-MDAsIEh5ZW9uZ0p1biBBbiB3cm90ZToKPj4gSGkgTWFuaSwKPj4gCj4+IE9uIE1vbiwgRGVjIDA3
-LCAyMDI2IGF0IDEyOjA3OjI3UE0gKzAwMDAsIE1hbml2YW5uYW4gU2FkaGFzaXZhbSB3cm90ZToK
-Pj4gPiAyZjRkZGYyYmQxYmEgQUNQSTogc2NhbjogU3RvcCBjYWxsaW5nIGFjcGlfYnVzX2luaXRf
-cG93ZXIoKSBlYXJseQo+PiA+IDU2MzZlZWJiN2JiMSBBQ1BJOiBQTTogRHJvcCBwYXJlbnQgc3Rh
-dGUgdXBkYXRlIGZyb20gYWNwaV9kZXZpY2VfZ2V0X3Bvd2VyKCkKPj4gPgo+PiA+IFRyeSByZXZl
-cnRpbmcgdGhlbSBzZXBhcmF0ZWx5IGFuZCBzZWUgaWYgaXQgaGVscHMuIElmIG5vdCwgdGhlbiBJ
-J2Qgc3VnZ2VzdAo+PiA+IHJ1bm5pbmcgZ2l0IGJpc2VjdCB0byBmaW5kIHRoZSByZWFsIGN1bHBy
-aXQuCj4+IAo+PiBUaGFua3MgZm9yIHRoZSBwb2ludGVycy4gSSB0cmllZCBib3RoIG9uIHY3LjQt
-cmM2LiBSZXZlcnRpbmcKPj4gMmY0ZGRmMmJkMWJhICh0b2dldGhlciB3aXRoIGl0cyBmaXggYjkx
-YWQzOWYyOWNlLCB3aGljaCBjb25mbGljdHMKPj4gb3RoZXJ3aXNlKSBvciA1NjM2ZWViYjdiYjEg
-ZG9lcyBub3QgY2hhbmdlIGFueXRoaW5nLiBUaGUgZmlyc3QgcmVzdW1lCj4+IHN0aWxsIGZhaWxz
-IHdpdGggLTIyLCBhbmQgdGhlIGxvb3AgcmVwZWF0cyBhYm91dCBldmVyeSA1OCBzZWNvbmRzLgo+
-PiAKPj4gSSB0aGVuIGxvb2tlZCBmb3IgYSBnb29kIGtlcm5lbCB0byBzdGFydCBhIGJpc2VjdCBm
-cm9tLCBhbmQgZm91bmQgbm9uZS4KPj4gTWFpbmxpbmUgNi4xLjE5MywgNi42LjE2NCBhbmQgNi4x
-Mi4xMjEgZmFpbCB0b28uIE9uIHRoZXNlIGtlcm5lbHMgdGhlCj4+IGZpcnN0IHJlc3VtZSBmcm9t
-IEQzY29sZCBhZnRlciBib290IHdvcmtzLCBhbmQgdGhlIHNlY29uZCBvbmUgZmFpbHMuCj4+IEl0
-IHN0YXJ0cyB3aXRoIHRoZSBzYW1lICJVbmFibGUgdG8gY2hhbmdlIHBvd2VyIHN0YXRlIGZyb20g
-RDNjb2xkIHRvCj4+IEQwLCBkZXZpY2UgaW5hY2Nlc3NpYmxlIiwgYW5kIGFib3V0IDIwIHNlY29u
-ZHMgbGF0ZXI6Cj4+IApIaSwKSSBoYXZlIHRvIGNvbW1lbnQgaGVyZTogdGhpcyBpc3N1ZSBjb21l
-cyBmcm9tIHRoZSBCSU9TIHNldHRpbmdzLgpXZSBnb3Qgc2FtZSBpc3N1ZSBvbiBEVzU5MzJlIGFu
-ZCBEVzU5MzRlLgpUaGUgcm9vdCBjYXVzZSBpcyB0aGUgQklPUyBkaWRuJ3QgY29ycmVjdGx5IGhh
-bmRsZSB0aGUgUEVXQUtFIHNpZ25hbApkdXJpbmcgdGhlIHdha2UgdXAuCgpDYW4gSSBmaW5kIG91
-dCBpZiB0aGlzIG1vZGVsKExhdGl0dWRlIDk0MjApIGhhcyBvZmZpY2lhbGx5IHN0YXRlZCBzdXBw
-b3J0CmZvciBMaW51eD8gQWxzbywgaXMgdGhpcyBwbGF0Zm9ybSBjdXJyZW50bHkgYXQgdGhlIGVu
-ZCBvZiBpdHMgbGlmZSAoRU9MKT8KCklmIHllcywgeW91IGNhbiByZXF1ZXN0IERFTEwgdG8gZG8g
-YSBCSU9TIHVwZGF0ZS4gT3IgeW91IGNhbiB0cnkgdG8gZGlzYWJsZQptMyBieSBhZGRpbmcgbm9f
-bTMuCgpUaGFua3MKCj4+ICAgbWhpIG1oaTA6IERpZCBub3QgZW50ZXIgTTAgc3RhdGUsIE1ISSBz
-dGF0ZTogTTMsIFBNIHN0YXRlOiBNMy0+TTAKPj4gICBtaGktcGNpLWdlbmVyaWMgMDAwMDphNTow
-MC4wOiBmYWlsZWQgdG8gcmVzdW1lIGRldmljZTogLTUKPj4gCj4+IFRoZSByZWNvdmVyeSB0aGVu
-IGJyaW5ncyB0aGUgbW9kZW0gYmFjaywgaXQgcnVudGltZSBzdXNwZW5kcyBhZ2FpbiwKPj4gYW5k
-IHRoZSBmYWlsdXJlIHJlcGVhdHMgYWJvdXQgZXZlcnkgODAgc2Vjb25kcy4KPj4gCj4+IFRoZSA2
-LjEga2VybmVsIHJ1bnMgd2l0aG91dCBETUEgcmVtYXBwaW5nIGFuZCBsb2dzIG5vIERNQVIgZmF1
-bHRzLCBidXQKPj4gaXQgZmFpbHMgdGhlIHNhbWUgd2F5LiBTbyB0aGUgRE1BUiBmYXVsdHMgbG9v
-ayBsaWtlIGEgcmVzdWx0IG9mIHRoZQo+PiBmYWlsdXJlLCBub3QgaXRzIGNhdXNlLgo+PiAKPj4g
-U28gdGhpcyBkb2VzIG5vdCBsb29rIGxpa2UgYSByZWdyZXNzaW9uLiBJdCBsb29rcyBsaWtlIHRo
-ZSBtb2RlbSBkb2VzCj4+IG5vdCBmdWxseSBjb21lIGJhY2sgZnJvbSBEM2NvbGQgb24gdGhpcyBt
-YWNoaW5lLCBhcyB5b3Ugc2FpZC4gSSB3aWxsCj4+IHRha2UgaXQgdG8gdGhlIFBDSSBhbmQgQUNQ
-SSBzaWRlIG5leHQsIHVubGVzcyB5b3Ugd291bGQgbGlrZSBtZSB0byB0cnkKPj4gc29tZXRoaW5n
-IG9uIHRoZSBNSEkgc2lkZSBmaXJzdC4KPj4gCj4KPlNvcnJ5LCBNSEkgaXMgaG9wZWxlc3MgaGVy
-ZS4KPgo+LSBNYW5pCj4KPi0tIAo+4K6u4K6j4K6/4K614K6j4K+N4K6j4K6p4K+NIOCumuCupOCu
-vuCumuCuv+CuteCuruCvjQo=
+Thanks for catching this.
+
+Agreed that switching clk_rcg_esc_determine_rate() and
+clk_rcg_esc_set_rate() to DIV_ROUND_UP() breaks dsi_calc_clk_rate_v2()
+(which passes a floor-truncated escape clock rate) and inflates the
+divider past pre_div_max when src_rate is not an exact multiple of
+div.
+
+Maintainers, please drop this patch (2/2). I have dropped it from v2
+and resent patch 1 standalone as "[PATCH v2] clk: qcom: clk-rcg:
+Bypass pre-divider in clk_rcg_bypass2_set_rate()" (Message-Id:
+20261227-lumia-03-clk-rcg-dsi-v2-1-d64c12aca35a@gmail.com).
+
+<sashiko-bot@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8827=E6=97=A5=E5=91=
+=A8=E6=97=A5 02:13=E5=86=99=E9=81=93=EF=BC=9A
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [High] clk: qcom: clk_rcg_esc_set_rate() inflates div and silently
+>   fails at max
+> - [High] clk: qcom: clk_rcg_esc_determine_rate() rejects
+>   dsi_calc_clk_rate_v2() rates
+> --
+>
+> commit 6c04ec01201c1fb64dd762eaa232ec998bd463e4
+> Author: Bin Kong <0x200kb@gmail.com>
+>
+> clk: qcom: clk-rcg: Round up divider in clk_rcg_esc ops
+>
+> This commit switches clk_rcg_esc_determine_rate() and
+> clk_rcg_esc_set_rate() from truncating division to DIV_ROUND_UP() when
+> computing the pre-divider.
+>
+> > diff --git a/drivers/clk/qcom/clk-rcg.c b/drivers/clk/qcom/clk-rcg.c
+> > index 4c47e8b85dfd1..97d9c0077e684 100644
+> > --- a/drivers/clk/qcom/clk-rcg.c
+> > +++ b/drivers/clk/qcom/clk-rcg.c
+> > @@ -691,7 +691,7 @@ static int clk_rcg_esc_determine_rate(struct clk_hw=
+ *hw,
+> >
+> >       src_rate =3D clk_hw_get_rate(req->best_parent_hw);
+> >
+> > -     div =3D src_rate / req->rate;
+> > +     div =3D DIV_ROUND_UP(src_rate, req->rate);
+> >
+> >       if (div >=3D 1 && div <=3D pre_div_max) {
+> >               req->best_parent_rate =3D src_rate;
+>
+> [Severity: High]
+> Can this break DSI link setup for dsi_calc_clk_rate_v2()?
+>
+> The only in-tree users of clk_rcg_esc_ops are dsi1_esc_src and dsi2_esc_s=
+rc
+> (pre_div_max =3D 16).  In drivers/gpu/drm/msm/dsi/dsi_host.c,
+> dsi_calc_clk_rate_v2() computes esc_clk_rate =3D byte_clk_rate / esc_div =
+with
+> truncating division and passes that rate to clk_set_rate().
+>
+> When byte_clk_rate is not divisible by esc_div, DIV_ROUND_UP() rounds up =
+to
+> esc_div + 1.  At esc_div =3D=3D 16 this returns -EINVAL and regresses DSI=
+ link
+> bring-up; for smaller esc_div it programs a slower clock than the rate
+> passed to msm_dsi_dphy_timing_calc().
+>
+> dsi_calc_clk_rate_v2() would also need to stop passing a floor-truncated
+> rate (for example, using DIV_ROUND_UP(byte_clk_rate, esc_div)).
+>
+> > @@ -728,7 +728,7 @@ static int clk_rcg_esc_set_rate(struct clk_hw *hw, =
+unsigned long rate,
+> >               }
+> >       }
+> >
+> > -     div =3D parent_rate / rate;
+> > +     div =3D DIV_ROUND_UP(parent_rate, rate);
+> >
+> >       if (div >=3D 1 && div <=3D pre_div_max) {
+> >               f.pre_div =3D div;
+>
+> [Severity: High]
+> Will clk_rcg_esc_set_rate() inflate div and silently fail at pre_div_max?
+>
+> clk_rcg_esc_determine_rate() still computes req->rate =3D src_rate / div =
+with
+> truncating division.  When src_rate % div !=3D 0, DIV_ROUND_UP(parent_rat=
+e,
+> rate) here computes at least div + 1 instead of recovering div.
+>
+> When div =3D=3D pre_div_max (16 on MSM8960) with a remainder, this comput=
+es 17
+> and returns -EINVAL without updating ns_reg.  Because clk_change_rate()
+> ignores the return value of ops->set_rate(), clk_set_rate() silently
+> succeeds while leaving the hardware divider stale.
+>
+> For smaller dividers, this programs a lower rate than determine_rate()
+> reported, breaking PRE_RATE_CHANGE/POST_RATE_CHANGE notifier symmetry on
+> repeated calls.  Rounding req->rate up with DIV_ROUND_UP_ULL() (as in
+> divider_determine_rate()) would let set_rate() recover the same divider.
+>
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227-lumia-03=
+-clk-rcg-dsi-v1-0-92ddf380ee8b@gmail.com?part=3D2
