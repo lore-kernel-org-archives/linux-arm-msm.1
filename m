@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475332;
-	b=EbueA/b6rQFgZKWaBEDJova6cpwQRGr/4c2v5Ui1wxdAG3IvA7q/Z46fogLO12wXWb/5
-	 N6/T3RBpigymx4LYSzq8X8BgHf1z035ewobtDQu6hGFKTvaGin9e1TsJbGDcepyctserQ
-	 dBnVuV864Ujq1ufPw++fqo/6w6zjSXxM6l7YOpTJ/VJxwFuRkHBXdMi7F0icmIEz4fGhs
-	 sqYfFKbCOlZKKvBOuR7AuYVzNIiaDeUVPUPQEH/LFNUr5dZBebYVUpGxd/rPB0ZW0bxFf
-	 vKsJeM+t3pUT0rMKDCCXEpAIgSPZnOA3CrW8QXWQ6+wAaZ8EJv+diDrjO65Dgu3Qs4Q==
+	t=1798475354;
+	b=ieEIrOXbWw4NDbKcwuF23jPqOGmf6CEEhzOyW3XCIwnKNkrzsY4V5tFyu2llpiL4CFCs
+	 Op/lwhiVRsibSkCBKQPhcpIAQhMvsbNNI56CW5mbiJc3taeVPopuZUTGgqaqLtk8GqYXg
+	 7Jgj+SMD7Zn8igbdVupMhKNHdDILhcaCrRh/7ytqjIJJmyy3JchQ71bBlauLsOfBGBwTa
+	 3JJ1tPfC5RjTw3GQp6EkkyXrlz+TcqAJ82AAnhvn+89TyHFF2ncjC1SQd1ewSCnMaM/y6
+	 YjtRclt8hvRsJ990iAQCh1QgGU5VW2isBDYP1KsGCtb5gq5ZVx09hO5QBtTWcIivgaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475332;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6jMd771diIiAaIzLgjZh4sjPJGdL+pyh2Bva95BTFz4=;
-	b=3tMjebM00weV3cDEsFl2Ef7xc9LRM5d4nbE1uP3t3Yf35QVD/J+kba/VeQW1QXDx78/K
-	 rWhtqIFKFFiAyB3M7V7w14KEZ3jQoZYsF8ClkauqZy4UnobSAW5b6NR3w2Th9VahFJU/1
-	 PzbQ81padP+fS9y8a54bVQu7A41Y91qruXx7/+PBscjDcEhwnWIaeNxKY4mSuyhxuaCQj
-	 Y0ty63Xz7N8sv4bXoVVRT9g0gwTjSni9V4Mjcrx+Tn9LzUUqkmxpxWjfePe+GKGJ77IrR
-	 I2QdkPRCALnlWryYqIiXs8utF8yzS00L4tfRT0o/o1aISvFchM6aSisMu1lH631UGxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475354;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=uoJRPJTRApmZIEdtDpg5U37xOcpZ4mPwzmPONZ1eBEI=;
+	b=pVo7tFxYxAtHsVYgTHDWf8ywN2LFJNKxcZhAT1CG+zOLidCqGD9bZu/MKpRNJ5GZJUc1
+	 T6/PUor/IxUYVwHnKp3yd7AL2hYlb4zFjvsf5X1WClbcYTTCTzkCIHruwxqQO1h7C7BDf
+	 ZWOO2bFRMjSj0AB6DguNowYVoiAgf3elYlj49YHswcPKASmi0xH6lFomUdf+ADOlLcY4P
+	 UKGGroIWk1D4stPI6mCY30qfde2OuYqSkjZOc2Da71fn43zpm599NHhYirOcSCcHb+VFD
+	 JzEQ5N7SGE7Jc3ZLNsTDNsaRyxXA5k6O3duKHIjTpejPATI0k1Ni3+kOAHIFsvU+vXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKISAZeg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gwPrjiDu;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD2DF606A31F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 16:28:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B849606A31F;
+	Mon, 28 Dec 2026 16:29:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B849606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKISAZeg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 692051F000DB;
-	Mon, 28 Dec 2026 16:28:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798475332;
-	bh=6jMd771diIiAaIzLgjZh4sjPJGdL+pyh2Bva95BTFz4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hKISAZeg/YKFD+uUu4rDEi5aV09z1Xzz5U2LhtPTnxOrPx1M5oyTB0S1TGw82b5I0
-	 pYOfX+jJb2N3TK6y7MyaHwTM0IMYtzzQSO8XVISccDFSNjuWMpdY1A1RnihxIacvRj
-	 xWvoIt8uzsw52JwU2cM8JR//u0EfHklA5FZ6txDkT+evHZa6QmZoh6USIllT1TlTUb
-	 KMADhpUz9OpINLqAwqw6cvNQ59FARmMaTVNatXoK7kZNMp/oH4vyEp+SYlIgbUFa+g
-	 Qe/I27qKvnW/5w4NKtL7v4AJ+8/qhdjsJvEDg+XfbS5s+YKM2ANLr2UlyX315abosu
-	 dZfeXU9TBmxKg==
-Message-ID: <sashiko-outbox-290617@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] power: supply: bq27xxx: expose the gauge charge
- voltage
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "River Zhou" <riverzhou2000@163.com>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261228161700.6363-1-riverzhou2000@163.com>
-References: <river-v2-05-power-cover-20261228@163.com>
- <20261228161700.6363-1-riverzhou2000@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gwPrjiDu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uo
+	JRPJTRApmZIEdtDpg5U37xOcpZ4mPwzmPONZ1eBEI=; b=gwPrjiDuqrLY1s5U/x
+	bH+IwKe6gYi1lKwQLck1weca2BGNu+yF1fgHENkuQT2QBL7Pk5bhHCg+ult5rXRc
+	2emTMDr8Nlwwzy0Ux4nqLJyQ3fDMZ7JRBc3+rdZHvc4bY4/DWr75yW/XuBY6JHVW
+	drl6R8Z9e4BeJK/EwiphcxM1g=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgDn1Y9NjjJrwwAPOg--.3840S2;
+	Tue, 29 Dec 2026 00:29:02 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: andersson@kernel.org
+Cc: konradybcio@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v2 4/8] arm64: dts: qcom: y700: enable WiFi, Bluetooth, audio and DisplayPort
+Date: Tue, 29 Dec 2026 00:29:01 +0800
+Message-ID: <20261228162901.6736-1-riverzhou2000@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <river-v2-12-dts-cover-20261228@163.com>
+References: <river-v2-12-dts-cover-20261228@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,192 +67,146 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 16:28:52 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgDn1Y9NjjJrwwAPOg--.3840S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAr4kuFy3Gr1UAF4DJF4xZwb_yoWrtF1xpF
+	y3GFs7K392gF40va1DJr1j9r4rW39YkFWrCrnYkry8Cw1jk34DtFZYyF1SgF1UWFW8J3y3
+	XFWagF929F4Dtw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUJ5rUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7A4eImsyjk4MyQAA3C
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] power: supply: bq27xxx: omitted REG_CHGVOLT reads reg 0x00 on
-  other chips
-- [Medium] power: supply: bq27xxx: bq27xxx_battery_get_property()
-  ignores read errors
-- [Medium] power: supply: bq27xxx: unlocked cache.charge_voltage read
-  races update
-- [Medium] power: supply: bq27xxx: GAUGE_VOLTAGE breaks microvolt unit
-  and UAPI rules
-- [Medium] power: supply: bq27xxx: bq27xxx_battery_get_property() drops
-  read errors
-- [Medium] power: supply: missing GAUGE_VOLTAGE attr in
-  power_supply_attrs[] in patch 1
-- [Low] power: supply: bq27xxx: eager REG_CHGVOLT polling adds bus/lock
-  overhead
---
+Enable the QCA6390 WiFi/BT, the ADSP/Q6 audio path (WCD9385, dual
+CS35L45) and the USB-C DisplayPort output (4 lanes, HBR3 link
+frequencies) for the Lenovo Legion Y700.
+Signed-off-by: River Zhou <riverzhou2000@163.com>
 
-commit c55ca1b889fa1d56b9ed898709b1976589d3fe3a
-Author: River Zhou <riverzhou2000@163.com>
+---
+ .../boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi  | 56 ++++++++++++-------
+ 1 file changed, 37 insertions(+), 19 deletions(-)
 
-power: supply: bq27xxx: expose the gauge charge voltage
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi
+index b3945bcd4..c23831985 100755
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi
+@@ -385,10 +385,10 @@ mailbox_region {
+ 	};
+ };
+ 
+-/* Audio DSP bring-up is not complete; keep the remoteproc disabled. */
++/* Audio DSP (QDSP6/ADSP) for WCD9385, CS35L45 and the Q6 audio services. */
+ &adsp {
+ 	firmware-name = "qcom/sm8250/adsp.mbn";
+-	status = "disabled";
++	status = "okay";
+ };
+ 
+ &apps_rsc {
+@@ -847,17 +847,17 @@ &mdss_dsi1_phy {
+ 	status = "okay";
+ };
+ 
+-/* QCA6390 Wi-Fi bring-up is not complete; do not leave PCIe deferred. */
++/* QCA6390 Wi-Fi (ath11k PCIe endpoint). */
+ &pcie0 {
+ 	vdda-supply = <&vreg_l5a_0p88>;
+ 	vddpe-3v3-supply = <&vddpe_3v3>;
+-	status = "disabled";
++	status = "okay";
+ };
+ 
+ &pcie0_phy {
+ 	vdda-phy-supply = <&vreg_l5a_0p88>;
+ 	vdda-pll-supply = <&vreg_l9a_1p2>;
+-	status = "disabled";
++	status = "okay";
+ };
+ 
+ &pcieport0 {
+@@ -916,10 +916,16 @@ PDO_FIXED(9000, 2000, 0)
+ 			     PDO_FIXED(12000, 1500, 0)>; /* vendor dtbo:458 has 5V/3A+9V/3A+12V/2.25A but that assumes the SMB1396 pump; no pump here, so conservative: 12V at 1.5A = 18W. PDO entries are cell lists: no commas between them. */
+ 
+ 		/*
+-		 * Do not advertise DisplayPort Alt Mode while mdss_dp is disabled.
+-		 * Otherwise TCPM binds typec_displayport even to non-DP partners and
+-		 * the probe fails with -EPROTO during every boot.
++		 * DisplayPort Alt Mode declaration (matching qrb5165-rb5.dts).
++		 * Must sit directly under connector (sibling of ports) so TCPM
++		 * registers port0.0 and binds typec_displayport.
+ 		 */
++		altmodes {
++			displayport {
++				svid = /bits/ 16 <0xff01>;
++				vdo = <0x00001c46>;
++			};
++		};
+ 
+ 		ports {
+ 			#address-cells = <1>;
+@@ -1517,6 +1523,9 @@ &txmacro {
+ 
+ &vamacro {
+ 	status = "okay";
++	/* Vendor fragment@47: va-vdd-micb-supply = S4A, va-dmic-sample-rate = 600000. */
++	vdd-micb-supply = <&vreg_s4a_1p8>;
++	qcom,dmic-sample-rate = <600000>;
+ };
+ 
+ &swr1 {
+@@ -1756,7 +1765,8 @@ cs35l45_1: speaker@30 {
+ 		#sound-dai-cells = <1>;
+ 		reset-gpios = <&tlmm 131 GPIO_ACTIVE_HIGH>;
+ 		interrupt-parent = <&tlmm>;
+-		interrupts = <68 IRQ_TYPE_EDGE_BOTH>;
++		/* Vendor DTBO: <0x44 0x08>, i.e. TLMM 68, level-low. */
++		interrupts = <68 IRQ_TYPE_LEVEL_LOW>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&cs35l45_reset_default &cs35l45_irq_default>;
+ 		vdd-a-supply = <&vreg_s4a_1p8>;
+@@ -1772,7 +1782,7 @@ cs35l45_2: speaker@31 {
+ 		#sound-dai-cells = <1>;
+ 		reset-gpios = <&tlmm 131 GPIO_ACTIVE_HIGH>;
+ 		interrupt-parent = <&tlmm>;
+-		interrupts = <68 IRQ_TYPE_EDGE_BOTH>;
++		interrupts = <68 IRQ_TYPE_LEVEL_LOW>;
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&cs35l45_reset_default &cs35l45_irq_default>;
+ 		vdd-a-supply = <&vreg_s4a_1p8>;
+@@ -2164,18 +2174,26 @@ &sdhc_2 {
+  * DisplayPort over USB-C (DP Alt Mode, 2-lane HBR2 + USB 3.0 Pin Assignment D).
+  */
+ &mdss_dp {
+-	/*
+-	 * Bring-up: keep the DP controller disabled.  MDSS is a component master
+-	 * and waits for the DP component; with the old config it stays in
+-	 * EPROBE_DEFER (aux_bridge has no drm_bridge / typec@1500 defers) so the
+-	 * DRM card never registers and the panel stays dark.  DP over USB-C can
+-	 * be brought back once the typec chain is debugged.
+-	 */
+-	status = "disabled";
++	status = "okay";
+ };
+ 
+ &mdss_dp_out {
+-	data-lanes = <0 1>;
++	/*
++	 * The VG2781-4K and similar 4K60 monitors only advertise USB-C DP pin
++	 * assignments C/E (4 lanes).  With 2 lanes HBR2 the link tops out at
++	 * 4K30.  The SM8250 combo PHY and NB7VPQ904M redriver both support the
++	 * four-lane DP-only path; use all four lanes.  This was verified with
++	 * the VG2781-4K (C/E); a D-mode USB3 + 2-lane-DP dock is not verified
++	 * with this max-lane setting (use the 2-lane subsystems9 DTB for that).
++	 */
++	data-lanes = <0 1 2 3>;
++	/*
++	 * Without this property the MSM DP link parser falls back to HBR2
++	 * (5.4 Gbps/lane), limiting 2-lane output to 4K30.  The SM8250 combo
++	 * PHY has HBR3 tables and the connector advertises HBR3; allow the
++	 * full RBR/HBR/HBR2/HBR3 range.  The sink/cable still negotiate down.
++	 */
++	link-frequencies = /bits/ 64 <1620000000 2700000000 5400000000 8100000000>;
+ 	remote-endpoint = <&usb_1_qmpphy_dp_in>;
+ };
+ 
+-- 
+2.43.0
 
-This commit adds BQ27XXX_REG_CHGVOLT (0x30) to the bq27z561 register map,
-caches its value in bq27xxx_battery_update_unlocked(), and exposes it as a
-new POWER_SUPPLY_PROP_GAUGE_VOLTAGE property.
-
-> diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/suppl=
-y/bq27xxx_battery.c
-> index 45f0e39b8c2dd..f71b6d7928da7 100644
-> --- a/drivers/power/supply/bq27xxx_battery.c
-> +++ b/drivers/power/supply/bq27xxx_battery.c
-
-[ ... ]
-
-> @@ -499,6 +500,7 @@ static u8
->  		[BQ27XXX_REG_SOC] =3D 0x2c,
->  		[BQ27XXX_REG_DCAP] =3D 0x3c,
->  		[BQ27XXX_REG_AP] =3D 0x22,
-> +		[BQ27XXX_REG_CHGVOLT] =3D 0x30,
->  		BQ27XXX_DM_REG_ROWS,
->  	},
->  	bq28z610_regs[BQ27XXX_REG_MAX] =3D {
-
-[Severity: Medium]
-Does leaving BQ27XXX_REG_CHGVOLT uninitialized in the other 18 register maps
-cause unintended reads of register 0x00 on every other bq27xxx chip?
-
-INVALID_REG_ADDR is 0xff, so static zero-initialization leaves
-di->regs[BQ27XXX_REG_CHGVOLT] set to 0x00 in all non-bq27z561 tables.  The
-check against INVALID_REG_ADDR in bq27xxx_battery_update_unlocked() then
-passes and issues a 16-bit read of register 0x00 on every update.  On
-bq27521 register 0x00 is unmapped, on 1-wire HDQ gauges it runs multiple
-slow transfers across unrelated 8-bit registers 0x00 and 0x01, and on other
-I2C gauges it reads Control() concurrently with bq27xxx_battery_settings().
-
-Unsupported register tables should initialize [BQ27XXX_REG_CHGVOLT] to
-INVALID_REG_ADDR.
-
-[ ... ]
-
-> @@ -1923,6 +1926,8 @@ static void bq27xxx_battery_update_unlocked(struct =
-bq27xxx_device_info *di)
->  		cache.flags =3D -ENODEV; /* bq27000 hdq read error */
->  	if (cache.flags >=3D 0) {
->  		cache.capacity =3D bq27xxx_battery_read_soc(di);
-> +		if (di->regs[BQ27XXX_REG_CHGVOLT] !=3D INVALID_REG_ADDR)
-> +			cache.charge_voltage =3D bq27xxx_read(di, BQ27XXX_REG_CHGVOLT, false);
-> =20
->  		/*
->  		 * On gauges with signed current reporting the current must be
-
-[Severity: Low]
-Why is BQ27XXX_REG_CHGVOLT polled on every update instead of being read on
-demand?
-
-cache.charge_voltage is not checked in the power_supply_changed() condition
-in bq27xxx_battery_update_unlocked().  Reading it here adds an extra I2C
-transfer (and potential -EBUSY retry sleeps in bq27xxx_battery_i2c_read())
-under di->lock on every poll, IRQ, and 5-second refresh even when nobody
-queries the property.
-
-Reading BQ27XXX_REG_CHGVOLT on demand in bq27xxx_battery_get_property(),
-matching bq27xxx_battery_voltage(), avoids the extra bus traffic and caching
-overhead.
-
-[ ... ]
-
-> @@ -2209,6 +2214,9 @@ static int bq27xxx_battery_get_property(struct powe=
-r_supply *psy,
->  	case POWER_SUPPLY_PROP_MANUFACTURER:
->  		val->strval =3D BQ27XXX_MANUFACTURER;
->  		break;
-> +	case POWER_SUPPLY_PROP_GAUGE_VOLTAGE:
-> +		val->intval =3D di->cache.charge_voltage;
-> +		break;
->  	default:
->  		return -EINVAL;
->  	}
-
-[Severity: Medium]
-Can POWER_SUPPLY_PROP_GAUGE_VOLTAGE return 0 with a negative errno in
-val->intval when reading BQ27XXX_REG_CHGVOLT fails?
-
-If BQ27XXX_REG_FLAGS succeeds in bq27xxx_battery_update_unlocked() and the
-subsequent bq27xxx_read() of BQ27XXX_REG_CHGVOLT fails on I2C, the negative
-error code is stored in di->cache.charge_voltage.  Unlike
-POWER_SUPPLY_PROP_CAPACITY, which checks for errors via
-bq27xxx_simple_value(), this case copies di->cache.charge_voltage directly
-and returns 0, reporting a bogus negative voltage to sysfs and charger
-policy consumers.
-
-[Severity: Medium]
-Does reading di->cache.charge_voltage outside di->lock introduce a data race
-with bq27xxx_battery_update_unlocked()?
-
-Adding charge_voltage grows struct bq27xxx_reg_cache to 12 bytes, so the
-struct assignment di->cache =3D cache is non-atomic even on 64-bit systems.
-Because bq27xxx_battery_get_property() unlocks di->lock before checking
-di->cache.flags and reading di->cache.charge_voltage, a concurrent update
-from bq27xxx_battery_irq_handler_thread() can interleave:
-
-CPU0                              CPU1
-bq27xxx_battery_get_property()
-  mutex_lock(&di->lock)
-  mutex_unlock(&di->lock)
-  di->cache.flags >=3D 0
-                                  bq27xxx_battery_irq_handler_thread()
-                                    bq27xxx_battery_update_unlocked()
-                                      cache.flags =3D -EIO
-                                      cache.charge_voltage =3D 0
-                                      di->cache =3D cache
-  val->intval =3D di->cache.charge_voltage  <-- returns 0 on error
-
-The reader then succeeds with a bogus 0 voltage instead of propagating the
-error.  Snapshotting di->cache under di->lock, or reading
-BQ27XXX_REG_CHGVOLT on demand, avoids the race.
-
-[ ... ]
-
-> diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
-> index 7a5e4c3242a01..6644bcd2627cf 100644
-> --- a/include/linux/power_supply.h
-> +++ b/include/linux/power_supply.h
-> @@ -178,6 +178,7 @@ enum power_supply_property {
->  	POWER_SUPPLY_PROP_MANUFACTURE_DAY,
->  	POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
->  	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
-> +	POWER_SUPPLY_PROP_GAUGE_VOLTAGE, /* bq27xxx: gauge Charge Voltage (mV) =
-*/
->  	/* Properties of type `const char *' */
->  	POWER_SUPPLY_PROP_MODEL_NAME,
->  	POWER_SUPPLY_PROP_MANUFACTURER,
-
-[Severity: Medium]
-Should POWER_SUPPLY_PROP_GAUGE_VOLTAGE be replaced with an existing standard
-microvolt property instead of adding a chip-specific millivolt property?
-
-The power_supply class requires all voltages in microvolts (as documented in
-include/linux/power_supply.h and Documentation/power/power_supply_class.rst=
-),
-and other voltage getters such as bq27xxx_battery_voltage() scale raw
-millivolt registers by 1000.  Exposing raw millivolts here creates a 1000x
-unit mismatch with the subsystem ABI, and adds an undocumented global
-property when existing drivers already use standard properties such as
-POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX (in sbs-battery.c) or
-POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE for gauge charge voltage.
-
-[Severity: Medium]
-Does adding POWER_SUPPLY_PROP_GAUGE_VOLTAGE without updating
-power_supply_attrs[] break bisectability?
-
-In drivers/power/supply/power_supply_sysfs.c, the new slot in
-power_supply_attrs[] is left zero-initialized with prop_name =3D=3D NULL.  =
-With
-only this patch applied, power_supply_init_attrs() logs a pr_warn at boot on
-every CONFIG_POWER_SUPPLY kernel, the sysfs attribute is hidden, and
-add_prop_uevent() emits malformed POWER_SUPPLY_(null)=3D<value> uevent lines
-for bq27z561 devices.
-
-This omission is fixed later in the series by commit "power: supply: add the
-missing GAUGE_VOLTAGE sysfs attribute", which should be squashed into this
-patch so intermediate commits do not regress boot logs and uevents.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/river-v2-05-power-c=
-over-20261228@163.com?part=3D1
