@@ -1,110 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798465398;
-	b=UaTuWXmzNyB78zqRkwuH6A/HKpcN1uASGo9ImUehVYkKKyYrwMOLzF4O9UUOPpYC1PTD
-	 PHYZRbYFtGaNYOJ6peXbYNj+46s0JTd1RjqhV/Vx/cuSRP6jOUEVK/UVMo8X6ilYEjiS+
-	 5Wdz6/QOzTE9pqRh7LZRkrVkuuQRt1iTPfuYNt/c5wfY0WADE5SHkH48suKg4Z0tX0e2L
-	 kZg8AFdAzKeLqewgly0SXGoxwHxd8ujoniQb8CETw/IYF6+jIUnGvbDLyi3evTN2yeNEd
-	 4vjrXWdVc+l4t8LQnazbZ3imlhCYHwfqli5/4BMBI/tJOq6Ykvahwbi38VuW0Xvc+7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798465398;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+SEwMGuG5ZoGhHQiA+ZjeG2D4kzo8okFSlDgZQL1iFM=;
-	b=g8jJ9jl5ATn7/Xvms08HxqkezSEz97ZJ/K6ttJKiQKtKz+oBjMI8jybhLgFKTtqNdlfL
-	 g7W7OwEL96MFIQc1FZqPyanrUNNtetpO98ttLwbxgi2todriE6LBLTNupRhK4B73lzOLD
-	 PooNo5g2KicJFquFJ0VHciLMMNyXfiFdYb6S2nCC8qCT8BlTyMrmKvqE0KtTUc8v63F/s
-	 BRi1KrYe/LFiZ73tST+UyIaMRz0Y7a2Jt7wOmthdFrXZrz6xaN+AQDSeIxdEgXzytunGx
-	 DO431H7/NknJ0Z2JR6EYBRxq1DNvfZ/CzpRefivMNG4GqoMwA8q0JPX5LmoIj7Zdr4Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DPiWgz5g;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LPhLAlby;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798465464;
+	b=Lw6Qkjrmb6aZpH5ShnGwSpjZbrbxedM3iqulVZ22pGxERZ8/NdWzcYygoLdO+dVTSlsX
+	 /iG7OHjcEKFCLFMxb8Od6X4RzzPTmqJOWZf9eMQOGTJVWOvyFallCXnIirHFNZjzEMcdr
+	 dhhWQiYmB+GjVS4XxQcrF9ZaphETqgZzBg1JYvfnCJpFPQUkzOcGb+IsRi11ojZXZsnY5
+	 IL2QxXakJiwtCrGQpL9L8Tx55A+IDfZ1j7J9y5mCJdIRIdvumt1jZN4f+HEq3KjykgcbK
+	 2Kc4TeCgT4d0+T+TZs7gui7P+E7OQPZrXERgT1YQUQl6g4vU+1C+zKt+IdMeHGdA4LA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798465464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=mtAH148lNj+6QuBDSlvYyVqFVDgc6UTGWCEf/i1boBY=;
+	b=l73N3DMd2zfkQTTxzvhqIHMylBnGS+EJl56JNFVti3u73Lqr8Ur6561iC/A7fxeM6I7E
+	 qaR0EqsUSQzkc5mNsxp96L4uFfPjrKUEb5CsCH1aap6Zz29WbVCXB66Yb0vR9Jh1kAkIl
+	 9XpW2NTUYU5c3hNnelHxyW/+wE9PtVmmqgR6wpIrRTNX01XHqwrrs86G3Dv0lnFIZv5l+
+	 vfmc2uheQurPKi96iwpOSkPyWoySFVO6NZFnyWhgePsSyQxEND3axTJkTmEacEaoPrlQ/
+	 sXazRwe1M7d9Dzd//VdBvCWJjgIIheZcUBhAo2n1GDToRblqjjkz4o88IG0FhJS2VsQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYFiaWtw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138FD606A682
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 138FD606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2748A606A683
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:44:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2748A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DPiWgz5g;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LPhLAlby
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSBpc7H910026
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:43:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	+SEwMGuG5ZoGhHQiA+ZjeG2D4kzo8okFSlDgZQL1iFM=; b=DPiWgz5gTqMbPSGY
-	uZS4/V6i7K1Br0Gox6c6r5h9OqWFgNHAGEgHG5BPEAE4yLm+RBE1QB/Vhp9X1A0t
-	165RUVf+Yl5a5hrCYYVCmjPkDxerEz3kEAU3AeM0SiO63LzRKuXGm0+SnB2ihGAp
-	IAGivpi5xDBIcU4cas6aEl1rJwvKZnO8zLL6rbjCY9qFLoVsSgJ3fq7DZDPe23Vq
-	sZEZXCUHoR+3K+iSJZNkmP0CWP0BUIz7wFEPNEF4Z1PvR/80HDwoXQ1pU3hMtbUo
-	u63WB1ERquG60shonlASGWDrMER1OiafoVJj89buo09iDtTc0m2WZ5Kn+zVtHFN2
-	z60XCg==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns5c2h-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:43:16 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f71fe5dfaaso75810205ad.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:43:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYFiaWtw
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7d0db49c8so43361657b3.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:44:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798465462; cv=none;
+        d=google.com; s=arc-20260327;
+        b=V3JYat7IwWfr8uSuY69vk1XizTDPLuQVxmiSp4KPHA86cOTGtWHA8ivoDz/5DnFlmf
+         ZuOElcWK/dhcKVC5Hd9svIWp63F2+tGxZASbErwymYC7//vQY9Kl8+OUjOZcqcUaUWHK
+         Q0WfBnC+dnjYIsDSkiUVWx9FrGg7Q2mGdhylpN82ok5DoZwyVv1HqvGOZqJMYsGj8Agp
+         JGfK5S4w3QR9Syvxf86a3LNAX3eD7InoZwr2wBgftHkfwFThU4Xal/TI87128k7uFu9W
+         Bff7jhSy6JdtNcwoqsnEsq302h4LN06Afpd/K7ehPEKB5fpq7tXwhqHap3JnYNyWN+fl
+         b7Gg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=mtAH148lNj+6QuBDSlvYyVqFVDgc6UTGWCEf/i1boBY=;
+        fh=G+gUpDvqtfmxEMOEGgLkb0BNpEBM0yyVGkJxbi7mJVI=;
+        b=L6Vo7foEpYFlNEUY2nqDrrfKjAF32g+6zzIJpV0hhRCfbqdOIpUsRzok4forK9SqJo
+         BdkseT8pAoj1V2PjJfzvfg09JjwRNSk5eKx+Ke4vNud1g7RRUcpG+hrWlQKdNu3ue7uX
+         rath4yRe8kq2KfKTt7DWPz416TyI4Cnlxuara/lol8NgERHawDRZTDZC/cP40eIhegHZ
+         6eHYjvyBsMnlLX8tSt/wqmqzQmTRFvV88nOFjQblUlk3X73Z+wlg928rcwlhRrbUupcg
+         KeMKF2g+N0PiGeNQcBHwGpkYhxJ7VnuZ27utL6znoPrSNIRwtRrTr9Kf9YKMrVFvnbgt
+         06bw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798465396; x=1799070196; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+SEwMGuG5ZoGhHQiA+ZjeG2D4kzo8okFSlDgZQL1iFM=;
-        b=LPhLAlbyg2Y1URz5cBPQaxyYr4BULYD1pVDPG/voK2f3kKozNKhTXKVExow0lxdvso
-         AolfHDUT6XNOyo2njsKnfIwGwEqebuAal+oLN/yMFKMb06WFXVDeJawK2Vr3SWImah5X
-         wWrXFnI4hp9m6Di1ko62ZQNokOgCMxzCBTVrK2nrZmWkNE2ROg3/bhL60N+XE8qWFTll
-         rQfZa+G0LY2PTONl5wtzhNvjjGIFEj68krQ252e4Td8ZNl6V6aTj4rMHIZfJRpuwbJh1
-         8c6bNoeFB12DIgiEVEv6mrW/FQLbrPWlzhvYE43MBmC5klyx2yHCT2HLpWxHYtWD8L8U
-         /tsQ==
+        d=gmail.com; s=20260707; t=1798465462; x=1799070262; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mtAH148lNj+6QuBDSlvYyVqFVDgc6UTGWCEf/i1boBY=;
+        b=mYFiaWtw8zsDQX6PKlKvet24IID+tV0Ji0OWKLdL9buP15fQ9bUSlTRP6SGG7pZW/3
+         mLHdPemwCoLPV6+jql+p0Mn3+7iOLavKz8H1Ma4jqYed8iQ3ROQLXQ37cOcomeRV1+jf
+         3Ws/1OSMIkDoSIBdPvbDROmndK0AYqE6YtBaEUBnAHj+HvRNdwp+4dyUQgh+Zf9CnGyQ
+         f5YmcnlRNcCz7uJqYiq75gUaEsDghQwEampSjo8cUzwdnKStb7glaVgAiYjJbnKhoOSW
+         50T75juZSq2XNrLex1a6X8cSvLC9Rt/gMzTaKX044+If9vplIiP+AGCNXPI+hjJZNrKk
+         cGww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798465396; x=1799070196;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+SEwMGuG5ZoGhHQiA+ZjeG2D4kzo8okFSlDgZQL1iFM=;
-        b=LfkgdoGhSPHG8Pi5/7R0f6Jy4WbVxayXTT/JAAZupqp3grdb8aNJnekiOhk5YP2vVe
-         CJyLGgg67acjCOH7ygZhunXEPWFqe6YfsMLLtTJnfbWArlK+cMXvPKQmpkSgY0X4slGA
-         Bhgr9kw5amXyDqYAEQ8jlXLwX5tjQtS0ma1WQqjivbaTzRDAoxDUnUxwz9aJNO6PMpAm
-         9jLowfXq0RNzGR4y3NF74FmcV4aiHFSqC4y2PBSbUAcBLoeQoorzZGcMs2YqvREtixge
-         AiQbb6abS6SmRDJTUrukYtDpnztTG0q/wRYbq/HFpkfWoqyt5wYxGeVbWYSWvj0MKzT1
-         nR3A==
-X-Gm-Message-State: AB4q+uEyxFcdQrE6TPZvMRgCf1o6nAptT7spw+XzVJHX9OXQthZhU/do
-	tywmVut0ua+uv/uBljkSTcNeDqmFkFssTRaInC9yTNB+04/IvkneU5/FrJ8HyfDE34zNLe9laWM
-	ZprRJJopQfA6H3OjrSixgX5CARXKCerx1Bi0p9bQM160G5S1dvz/of+ZmSsdzvSzgZHOb
-X-Gm-Gg: AZFdTZdfFW7OnOQlSUhSPHgYlnDJFrHCtbIQGGLgVz2JcuTHA7DLKF3NrwyPTWSQYfj
-	LaP0rIgshYb+CXOJigscrDMaB46YnMS4FUdR9wa1vBIkBMNmByD7KrkRx9aGuv+SAwaI/algzuM
-	jCZ+w8RExXZsZC7DMkf6q1/0X5GtUxUXGim/mfSITyCoQyXzFze3oHNe5YPFYWhNbvl9tNNhJzQ
-	MMjfslL4GaJ2yb140MDGryeF/WaqoV+y+g/5QV2MMwEEiFUqyyZioYFBmiTAxOy0y1fHQ1UHbT9
-	6cVLIjxfqzIGrXbnXGihr7IFjQkwBMyC/zpMQukCNMH5IlcM7XO/07J5l+EfaS/t97qmXjnGpUM
-	8LDOTYCCof3cHGjQM6wvut38IGkx6qSvSlMYbcfx5Ew8aovXAIRGkUUBXfyqRbjHJfrLkkawfbw
-	bCjEs4YGB9g34kxa6ijfsgmUkEr4qnmH8l5GXKvTxesBDzKYJYQ/Jezg==
-X-Received: by 2002:a17:90b:1c09:b0:3ba:d4f:77e8 with SMTP id 98e67ed59e1d1-3bbbbbcc91dmr16780524a91.67.1798465395580;
-        Mon, 28 Dec 2026 05:43:15 -0800 (PST)
-X-Received: by 2002:a17:90b:1c09:b0:3ba:d4f:77e8 with SMTP id 98e67ed59e1d1-3bbbbbcc91dmr16780505a91.67.1798465395062;
-        Mon, 28 Dec 2026 05:43:15 -0800 (PST)
-Received: from [10.133.33.27] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbbae813c7sm34328645a91.8.2026.12.28.05.43.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 05:43:14 -0800 (PST)
-Message-ID: <cfc9087b-8647-49d6-8591-1ef87e841dd2@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 21:43:09 +0800
+        d=1e100.net; s=20260707; t=1798465462; x=1799070262;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mtAH148lNj+6QuBDSlvYyVqFVDgc6UTGWCEf/i1boBY=;
+        b=lGgphHk5cE1F8znDKeJcxtTzRafn9PhLXUWnikirZ9JH4cQ/vcA4Px9hcsTPnzVYLn
+         8W3Ao9mIMxS4gbNz8IbQpp1c+0dmKLg6RVzZhE7P3rdWKq+I4Qrwbhh4Ws++rIhzvL1W
+         3Om2c+n47k33CVVce2dPAnQwcfV3NV3lijxCa4AhPAXFaKvXyeOsAntrR9kxbMGGBJwb
+         GBLO17awOGFeTfhq4MECoqECqQcBGU/3r1g2jLfZebovQLFWs2RxLUtmCeRc8CNOoXUd
+         tl4h8011UBi0425SwTxUC7x5tRiWEE2VmDsvti92r68cNqBZRbhqMivIku4EghqlMM/8
+         DhNg==
+X-Forwarded-Encrypted: i=1; AL+hErE2Yu6yVBLIA3ffMKsAqP1SadxG+ND7MX2b/WTHYKRAuNSmTwkLdwefuG4qgqaik91ZEq29x193N0YQXV5H@vger.kernel.org
+X-Gm-Message-State: AB4q+uHb8xMam2m4yVTEkngEzibtc1ElGpGHrMp1d22TQVSTjYdUnVSX
+	0/1LkaUkseND+2GQFnMjTR3M7dx/IOsgZpJbZ8A7g+1zqq33wyPjrfHTHq/v/JEsC9EjTbLieYM
+	R4/1fQYZ/QNacbQ6acJy737a6VskBIZs=
+X-Gm-Gg: AZFdTZe8deHfSdf6ueakZwBRPiDT6TxBD5mxLdRrmU6fGOHJ/erOrZ1heCS+Zh5bJK6
+	P1H1O005vk0cRP0QBzddfA/mTIS1RdYHryIyO01iGE52HMpc/Wc1Js9K7Z0R3FdT11Q/sSaNO/T
+	YhKL/yXjLnOhl4U4pDTwG0egwo96uDIyRuTteNjixdkOCi6hqvssbYz7Zel40glCLdozlLq3wqH
+	pr8BGNBtAn3r8l3sGzz8rPL7Mj5gARt7Q3tWULbTMMAD/uN27PK6kJL1HbIOTc7Yw6srbvi+GMX
+	RplfeLMUeuBM10nVysLFQlBTDHu6a4Yqqnlk9vnDpQ/pm8qy89YWUMtUWtUyr0ArXQrdKH3okN3
+	UzOAyykPcljv2Kll2w2xlgukO6xXbysreFCm81+x8Y+d6GguwoNuQ/5J8NC3jr2hsNI91VmQWys
+	BvHw4Fo6yVXng34QUzUC3CmtU7LXPOuX4OSzOPSN2QbtZRoctZQZy4phfADFM5ljxqGZH079Bz9
+	g==
+X-Received: by 2002:a05:690c:34c9:b0:8b9:3800:b664 with SMTP id
+ 00721157ae682-8b93800c2fbmr34198067b3.67.1798465461942; Mon, 28 Dec 2026
+ 05:44:21 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -114,170 +106,166 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/14] cpufreq: qcom-cpufreq-hw: report the applied
- frequency on OSM platforms
-To: dmitry.baryshkov@oss.qualcomm.com,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        devicetree@vger.kernel.org,
-        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
- <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
-Content-Language: en-US
-From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA1MyBTYWx0ZWRfX8CfHNkJHF6FS
- CQt8NJ17Ozw3zkUHkXtp9UFuqoK/VUZ6NBW0q+JC/71Bcj2ufGBd93/IUwGyBWnsEGQG4zUVCVN
- /0mdyWWZPiByDOqQfK9xMYcRjft/N+0=
-X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b326774 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=rfcGvpclrC_oI6WEMNQA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-GUID: 7J0UZl5ZHET95AJCl30Zo7lNHQknxQq4
-X-Proofpoint-ORIG-GUID: 7J0UZl5ZHET95AJCl30Zo7lNHQknxQq4
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA1MyBTYWx0ZWRfXz3u0wL7lFXKa
- 1KQgnHL1u3zmHLMJzkQxTbRTvRLHFcHDUTD2YnCDNS+mOpDFC2WqMlic3xbZKN6+eHCQUa+MG++
- k9DTRgKZXgNuxGILSjTaFLB4C6b5WxHR2uLi4FXVSlkLHZDX7Q/UayT6RB3LLmHYYIEuGZrjKT2
- wbujhHZz6qooJNPbfm2fXsWfakqC+bIKD8B5YuRBciQVKYtAgPBvJfZRNlbptNio6PdbvTAgnAA
- C5F1SUs92nTJAhx6m+442OOyB13szoEyIGO3MXLVybcNFDQSmUsU7GBdqapIotIejSfgBLhSQCk
- 09qGCa/axAMAwZR0EunxfU65TPnpkqIlHK7hf80a2HpMcNlLfk49GNz7We6gfq65lPxsjOM+AV6
- bFU500KN/jsUPYRRlWVutrkrTwwugUitGKXtnUrY+rF7MejfBPcKWb/96n1baVVqE7dWSAlAyJR
- 8hBNcz+b9EXPX/ihmtQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
- suspectscore=0 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280053
+References: <20261228125528.482525-1-robimarko@gmail.com> <20261228125528.482525-3-robimarko@gmail.com>
+ <sashiko-outbox-290430@kernel.org>
+In-Reply-To: <sashiko-outbox-290430@kernel.org>
+From: Robert Marko <robimarko@gmail.com>
+Date: Mon, 28 Dec 2026 14:44:09 +0100
+X-Gm-Features: Aa3M54pkhBfV-RKu0ZCuUAM2xF8nwUGL2TrGzH7WPcz-c_aAX0fj7l8hZQwL7lE
+Message-ID: <CAOX2RU6WsewzM_qFgdyri9cj9hehkTVr+Wwrp0v5wKB+Ks53PQ@mail.gmail.com>
+Subject: Re: [PATCH v5 2/7] pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/23/2026 8:18 AM, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> On OSM platforms with an LMh interrupt, such as Qualcomm SDM845 and
-> QCM2290, cpufreq_driver->get() returns the frequency from register
-> 0x704. That register holds the LMh frequency limit rather than the
-> frequency the cluster runs at: it reads 2995.2 MHz whenever the cluster
-> is not throttled, whatever cpufreq has requested, so cpuinfo_cur_freq
-> reports a frequency the CPU never runs at.
-> 
-> Bits 23:16 of register 0x700 hold the L value OSM applies: the request,
-> capped by the active limits. On SDM845, QCM2290 and SM8150 it follows
-> the requested frequency and the LMh throttling. Report it instead. Keep
-> using the limit for the HW pressure, as it describes the capacity
-> available regardless of the current request.
-> 
-> Fixes: c72cf0cb1d77 ("cpufreq: qcom-hw: Fix the frequency returned by cpufreq_driver->get()")
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+On Mon, 28 Dec 2026 at 14:12, <sashiko-bot@kernel.org> wrote:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] pmdomain: qcom: cpr_ctl_disable() does not wait for CPR4 busy
+>   bit to clear
+> - [Low] pmdomain: qcom: cpr4: cpr_get_apm() reads private
+>   dev.links.status field
+> --
+>
+> commit 1d959d7348ae8442959273e6cec4e8a7b1731b9c
+> Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.=
+org>
+>
+> pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
+>
+> This commit adds a Qualcomm CPRv4 power domain driver for IPQ8074 that
+> derives CPU voltage corners from SoC fuses, exposes them as genpd
+> performance states, and handles closed-loop voltage scaling and array pow=
+er
+> mux switching.
+>
+> Link: https://lore.kernel.org/r/20240708-topic-cpr3h-v15-9-5bc8b8936489@l=
+inaro.org
+>
+> > diff --git a/drivers/pmdomain/qcom/cpr4.c b/drivers/pmdomain/qcom/cpr4.=
+c
+> > new file mode 100644
+> > index 0000000000000..418090c787f91
+> > --- /dev/null
+> > +++ b/drivers/pmdomain/qcom/cpr4.c
+>
+> [ ... ]
+>
+> > +static void cpr_ctl_disable(struct cpr_thread *thread)
+> > +{
+> > +     cpr_irq_set(thread, 0);
+> > +     cpr_masked_write(thread, CPR4_REG_CPR_CTL,
+> > +                      CPR4_CPR_CTL_LOOP_EN_MASK, 0);
+> > +     cpr_irq_clr(thread);
+> > +}
+>
+> [Severity: Medium]
+> Should cpr_ctl_disable() wait for CPR4_CPR_STATUS_BUSY_MASK in
+> CPR4_REG_CPR_STATUS to clear before clearing interrupts?
+>
+> An in-flight measurement takes roughly 25-30 us to finish after LOOP_EN i=
+s
+> cleared.  When cpr_set_performance_state() switches to a corner whose
+> voltage equals drv->last_uV, cpr_set_voltage() returns immediately, so
+> cpr_corner_restore() and cpr_irq_set() run before that measurement finish=
+es.
+>
+> When the old measurement completes, it latches CPR4_REG_IRQ_STATUS after
+> interrupts are unmasked, causing cpr_irq_handler() to step the new corner=
+ by
+> one regulator step in the wrong direction.  Polling
+> CPR4_CPR_STATUS_BUSY_MASK before cpr_irq_clr() would prevent this.
 
-Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+I instrumented the driver to sample CPR_STATUS, CPR_CTL, RESULT0 and
+IRQ_STATUS before disabling the loop and for approximately 100 us
+after disabling it and clearing the interrupts.
 
-> ---
->   drivers/cpufreq/qcom-cpufreq-hw.c | 26 +++++++++++++++++++++-----
->   1 file changed, 21 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
-> index 8c9e5017278d..a93277b89836 100644
-> --- a/drivers/cpufreq/qcom-cpufreq-hw.c
-> +++ b/drivers/cpufreq/qcom-cpufreq-hw.c
-> @@ -43,6 +43,7 @@ struct qcom_cpufreq_soc_data {
->   	u32 reg_perf_state;
->   	u32 lut_max_entries;
->   	u8 lut_row_size;
-> +	u8 domain_state_lval_shift;
->   };
->   
->   struct qcom_cpufreq_data {
-> @@ -132,16 +133,27 @@ static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
->   	return 0;
->   }
->   
-> +static unsigned long qcom_cpufreq_get_domain_state_freq(struct qcom_cpufreq_data *data)
-> +{
-> +	const struct qcom_cpufreq_soc_data *soc_data = qcom_cpufreq.soc_data;
-> +	unsigned int lval;
-> +
-> +	lval = readl_relaxed(data->base + soc_data->reg_domain_state);
-> +	lval = (lval >> soc_data->domain_state_lval_shift) & LUT_L_VAL;
-> +
-> +	return lval * xo_rate;
-> +}
-> +
->   static unsigned long qcom_lmh_get_throttle_freq(struct qcom_cpufreq_data *data)
->   {
->   	unsigned int lval;
->   
-> -	if (qcom_cpufreq.soc_data->reg_current_vote)
-> +	if (qcom_cpufreq.soc_data->reg_current_vote) {
->   		lval = readl_relaxed(data->base + qcom_cpufreq.soc_data->reg_current_vote) & 0x3ff;
-> -	else
-> -		lval = readl_relaxed(data->base + qcom_cpufreq.soc_data->reg_domain_state) & 0xff;
-> +		return lval * xo_rate;
-> +	}
->   
-> -	return lval * xo_rate;
-> +	return qcom_cpufreq_get_domain_state_freq(data);
->   }
->   
->   /* Get the frequency requested by the cpufreq core for the CPU */
-> @@ -173,7 +185,7 @@ static unsigned int __qcom_cpufreq_hw_get(struct cpufreq_policy *policy)
->   	data = policy->driver_data;
->   
->   	if (data->throttle_irq >= 0)
-> -		return qcom_lmh_get_throttle_freq(data) / HZ_PER_KHZ;
-> +		return qcom_cpufreq_get_domain_state_freq(data) / HZ_PER_KHZ;
->   
->   	return qcom_cpufreq_get_freq(policy);
->   }
-> @@ -405,6 +417,7 @@ static irqreturn_t qcom_lmh_dcvs_handle_irq(int irq, void *data)
->   
->   static const struct qcom_cpufreq_soc_data qcom_soc_data = {
->   	.reg_enable = 0x0,
-> +	.reg_domain_state = 0x700,
->   	.reg_dcvs_ctrl = 0xbc,
->   	.reg_freq_lut = 0x110,
->   	.reg_volt_lut = 0x114,
-> @@ -412,6 +425,7 @@ static const struct qcom_cpufreq_soc_data qcom_soc_data = {
->   	.reg_perf_state = 0x920,
->   	.lut_row_size = 32,
->   	.lut_max_entries = LUT_MAX_ENTRIES,
-> +	.domain_state_lval_shift = 16,
->   };
->   
->   static const struct qcom_cpufreq_soc_data epss_soc_data = {
-> @@ -424,6 +438,7 @@ static const struct qcom_cpufreq_soc_data epss_soc_data = {
->   	.reg_perf_state = 0x320,
->   	.lut_row_size = 4,
->   	.lut_max_entries = LUT_MAX_ENTRIES,
-> +	.domain_state_lval_shift = 0,
->   };
->   
->   static const struct qcom_cpufreq_soc_data shikra_epss_soc_data = {
-> @@ -436,6 +451,7 @@ static const struct qcom_cpufreq_soc_data shikra_epss_soc_data = {
->   	.reg_perf_state = 0x320,
->   	.lut_row_size = 4,
->   	.lut_max_entries = 12,
-> +	.domain_state_lval_shift = 0,
->   };
->   
->   static const struct of_device_id qcom_cpufreq_hw_match[] = {
-> 
+Testing on Qnap 301W (IPQ8072A) across 5051 corner transitions yielded:
 
+    captures=3D5051
+    busy_before=3D0
+    busy_after=3D5051
+    late=3D0
+    late_steps=3D0
 
--- 
-Thx and BRs,
-Zhongqiu Han
+The following is a representative measurement:
+
+    ns_after_clear  loop  busy  result_busy  irq_raw
+    before          1     0     0            0x5
+    938             0     1     1            0x1
+    13073           0     1     1            0x1
+    24271           0     1     1            0x1
+    35365           0     1     1            0x1
+    46459           0     1     1            0x1
+    57605           0     1     1            0x1
+    68646           0     1     1            0x1
+    79792           0     1     1            0x1
+    90834           0     1     1            0x1
+    101928          0     1     1            0x1
+    113073          0     1     1            0x1
+
+It appears that disabling the loop causes BUSY to be asserted and
+remain asserted while the loop is disabled.
+
+Interestingly, the downstream Qualcomm CPR3/CPR4 driver also explicitly
+waits for BUSY=3D1 and LOOP_EN=3D0 in its interrupt recovery path.
+
+The driver already clears IRQ status again before unmasking interrupts
+for the new corner, and I have not observed any late interrupts during
+testing.
+
+While these measurements do not rule out an in-flight measurement
+during a same-voltage corner transition, polling for BUSY=3D0 after
+disabling the loop appears incorrect on this hardware.
+
+>
+> [ ... ]
+>
+> > +     /*
+> > +      * Hold the APCS device lock until the link protects its regmap.
+> > +      * Check for an unbind already in progress, as device_is_bound()
+> > +      * stays true while the core drops the lock to unbind consumers.
+> > +      */
+> > +     guard(device)(&apcs->dev);
+> > +     if (apcs->dev.links.status !=3D DL_DEV_DRIVER_BOUND)
+> > +             return -EPROBE_DEFER;
+>
+> [Severity: Low]
+> Can cpr_get_apm() avoid inspecting apcs->dev.links.status directly?
+>
+> struct dev_links_info::status is internal driver-core state maintained un=
+der
+> device_links_write_lock() in drivers/base/core.c.  Reading it directly fr=
+om
+> a platform driver couples cpr4 to driver-core internals; this check shoul=
+d
+> go through a driver-core helper or a fw_devlink/syscon supplier interface=
+.
+>
+
+I would also prefer to avoid accessing driver-core internals here.
+
+However, device_is_bound() can still return true while the supplier is
+being unbound, as the driver core temporarily releases the supplier
+device lock to unbind its consumers.
+
+Furthermore, device_link_add() can successfully create a link to a
+supplier that is already being unbound, in which case the link is
+created in DL_STATE_SUPPLIER_UNBIND.
+
+The APCS mailbox driver owns the regmap used to control the array power
+mux, so its lifetime needs to be protected.
+
+I am not aware of an existing driver-core helper that provides the
+required guarantees. Suggestions on how to achieve this without
+accessing the internal state would be appreciated.
+
+Regards,
+Robert
+
+> --
+> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228125528.48=
+2525-1-robimarko@gmail.com?part=3D2
