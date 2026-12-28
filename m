@@ -1,78 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439482;
-	b=QLDAj302xr4l9CeC5CCfJxmu80gb8f+DimKKp/O1di4VYNH183GrEy3wDuU4MvPO9dF2
-	 GSOcNWhRr8Q0A3/t68Mwp3AJFlknZ4PajnuyiuBE5GQvZAsAeNsTEmkDmWnkt47X+jU9B
-	 aT0e5+QkVvrFAkOLvav6wAwwN3IAzbBgQOoYuWHO4PciwfQ0WaCscqDcPezKZiK4hMZmK
-	 jo1exPk5LBwiE/Ngqh8PZVIXunOBK6z+YNieBqD3iQzh92fOTWK6/ALSZ2e5SylInvIRb
-	 1iuWuedTsyqOxMPcrN6pGcXvt/BJTDKNgQOAOUGAwrTvXN9uQCtolBuilZGKu+50whQ==
+	t=1798439486;
+	b=o4Bq6CGsXVPEzGjEUSDmo6ktKQJEGJx/7W4QWREIvPFON0cKft5rQJdOR3jLUYllWcsE
+	 ZquBfaCyXiummFgE0tjwOo9FqnB1KV0Dn9Nh1DuWK2AxOtTiLqIe6JogBFo6h2dNAngk2
+	 eoASKVMXt/ZuOtshw/11ovsQwqxdyYNDhPpHS0oRHcoTXAyHMWxTkjGcLk3w3V7ZyAFH/
+	 H5DtGBN7SURYs6xPA7hh295bWjEiGV9W+JijwmaFLMAF8N0Mhu9Ck49Ud21P6EvEYGCqr
+	 2eEYm+kcfFGKfnpZNZNtlNkKQheaqstMGtD1NAagbEj9jmvfF034qd43d60qC1/GMmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439486;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=QBA/SMLn3rdm9A35/GPDyUnceacjgeC9YEqTB21rYf0=;
-	b=e8uTusZMG5oqjqe3whyl3Yrtoe3GrWdYNAB39KTs2pzApySK6tUT1ntaRMbSG4Qa56Lf
-	 jww2hmEBAB7aronNfZ53kZILGcqMI4FF4TC/lwM6HHYMr2Yen0SD0sHxQ9sHFIDM2QXMK
-	 bCdL/ce6YH6od/ZYiRNIWZmG7SvNdw8iXkUB9ulVuiEe4MNFf4DleEKNIqUrEF1SMk4xi
-	 O7bDQ09mh6QY2LQ60ARXL8W86gBZdLvhVsbowpAy73WSXFJd8jRRWITzLyFudOCDzq2lg
-	 Nn/i3Fy8c+E3hYFPIHXwokCwxLfyCRzAcKJmmPtLsdFKr5aX6Cjs/6dEDGS87ngfIuQ==
+	bh=BbXJEcc3GsknVC9xsp1oJCCe6Yiu+RCafubUQpwjE3c=;
+	b=zS3zwtjhKPfEiit+878KzWMMIxGWJZZT1LZSetzFUUlpcVjvZEuU7jDwAe9Rqn/ml68W
+	 3ikIjNPKzLc2HDZLU2Q+zF7Ia4+3T6V9bXm8GCb25Qhkp5p4kD3xazVuf7TRMygvHENej
+	 ZnTUHP9GToAyQ9/3PoUtZQ6BaZGumH6JWmAIc6WqS9JkgjETQEJOxvQ5YF9MIFygpXGlS
+	 ujeCuDfAfVA6XKCP7wU4A8ZLrhuYjpFtbSnokI/DEdfv/WKuPZtVgzXL1PNR1qBEZNp+h
+	 eE4V2Fg8na+eqm+fv1EhOitoKBhVD5lbGiN+G2vxYtvva9fHzGE6tX5FPKxh/9bDHBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TMC7DAzL;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FJM9wxsR;
 	arc=none smtp.remote-ip=117.135.210.5
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1867C606A684;
-	Mon, 28 Dec 2026 06:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1867C606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA64F606A6A8;
+	Mon, 28 Dec 2026 06:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA64F606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TMC7DAzL
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FJM9wxsR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=QB
-	A/SMLn3rdm9A35/GPDyUnceacjgeC9YEqTB21rYf0=; b=TMC7DAzLkH0YQlKLMA
-	jqDNiwbHAWNUMC/AxV85gFKe/ljFoJLQDuFw4lbqeepX2N9vpForHOiWrLAUAhov
-	gfis6Qjw2ZuoVfDhjSya46U/+yjo0lUB0QOVu+3PIugklfnEYU0kMMMOng1l6bR2
-	O8Q40Cp8NoeDD3CLIKGjKHGrE=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Bb
+	XJEcc3GsknVC9xsp1oJCCe6Yiu+RCafubUQpwjE3c=; b=FJM9wxsRwoUhuPGTS2
+	mcGkZSspfcAqCAJ52O7zGHmaMvo2tX9tl6mOv+EP9i4TZ31R1+OUTtPK9yK9HyPE
+	BkFf/Hv7BxjYmKtyC29foF6qQk6mgSb13drHNrE0VgLKDtWGELpUmbI+DYIu6wjG
+	qSV9R+pBX9smnZQREq+hPtB28=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S9;
-	Mon, 28 Dec 2026 14:28:37 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3f17jATJre_86Rg--.17986S2;
+	Mon, 28 Dec 2026 14:29:56 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: maarten.lankhorst@linux.intel.com
-Cc: mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	robin.clark@oss.qualcomm.com,
-	lumag@kernel.org,
-	abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	srini@kernel.org,
+	david.rhodes@cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	i@seaslug.moe,
+	j@metarealtyinc.ca,
+	gregkh@linuxfoundation.org,
 	arpith99@gmail.com,
 	hverkuil+cisco@kernel.org,
-	gregkh@linuxfoundation.org,
 	sakari.ailus@linux.intel.com,
-	j@metarealtyinc.ca,
-	i@seaslug.moe,
-	arpit.saini@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+	alsa-devel@alsa-project.org,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 7/13] drm/msm/dsi/phy: 7nm: configure slave PHY clock dividers before PLL start
-Date: Mon, 28 Dec 2026 14:28:19 +0800
-Message-ID: <20261228062827.1604-7-riverzhou2000@163.com>
+Subject: [PATCH 7/17] ASoC: codecs: wcd938x: fix wrong RDAC HD2 register in HPHL DAC POST_PMD
+Date: Mon, 28 Dec 2026 14:29:53 +0800
+Message-ID: <20261228062953.1856-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <01-drm-msm-cover-20261228@163.com>
-References: <01-drm-msm-cover-20261228@163.com>
+In-Reply-To: <03-audio-cover-20261228@163.com>
+References: <03-audio-cover-20261228@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,82 +81,44 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S9
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1xAFy7GFy7XFyUur4xCrg_yoW5tr4DpF
-	W8tw1jk3yqyF97WrsrXF4DZrZ5CF1SqFWxtF17Kw13Can3t345GrW5C3s5GFy3Cr97uFsr
-	X3sFkayDXF1FvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jctxDUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BXM0GsyAZUVsAAA3N
+X-CM-TRANSID:_____wD3f17jATJre_86Rg--.17986S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrtw17tw1DAFWUWw1DKr17KFg_yoW8Jr47p3
+	93CrWkJ345Kr1Fy3WSv3Z5Aas7G348uFs3C3Wjy3y5Ars8WrZrWFn3ta4ayFWkXryagrnI
+	9FZxCrZ7Jr15K3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j-jjgUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7ATg5GsyAeQinAAA3u
 
 From: Jiekai He <i@seaslug.moe>
 
-In bonded dual-DSI mode, msm_dsi_phy_enable() resets both PHYs and then
-explicitly skips msm_dsi_phy_pll_restore_state() for MSM_DSI_PHY_SLAVE.
-In dsi_pll_7nm_vco_prepare(), the driver enables PLL bias, digital reset,
-global clock, and RBUF_CTRL on the slave PHY, but never reprograms the
-slave PHY's CMN_CLK_CFG0 divider or CMN_CLK_CFG1 DSICLK_SEL fields.
+wcd938x_codec_hphl_dac_event() programs
+WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_L (0x3133) on POST_PMU, but erroneously
+writes WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_R (0x3136) on POST_PMD. This
+leaves the left channel HD2 resistor divider stuck at 0x82 after
+teardown and corrupts the right channel divider if HPHL powers down
+while HPHR is active.
 
-As a result, after PHY reset on a 7nm bonded C-PHY link (SM8250 / Lenovo
-TB-9707F), the slave PHY remains at its reset defaults for these fields
-(CMN_CLK_CFG0 = 0xf1, DSICLK_SEL = 0) while the master PHY runs with
-CMN_CLK_CFG0 = 0x11 and DSICLK_SEL = 3.
+Write WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_L in HPHL POST_PMD to match
+POST_PMU and wcd937x/wcd939x.
 
-Match the hardware programming sequence in dsi_pll_7nm_vco_prepare()
-before asserting CMN_PLL_CNTRL: mirror the master PHY's pix_clk_div
-(DIV_CTRL_7_4) with bit_clk_div = 1 (DIV_CTRL_3_0) to the slave PHY's
-CMN_CLK_CFG0, and mirror the master PHY's DSICLK_SEL to the slave PHY's
-CMN_CLK_CFG1. Mirroring the master's current DSICLK_SEL rather than
-hardcoding a value keeps the sequence valid for both D-PHY and C-PHY
-configurations.
-
-After this change, both cold boot and suspend/resume converge cleanly to:
-  dsi0_phy: CMN_CLK_CFG0 = 0x11, CMN_CLK_CFG1 = 0x33
-  dsi1_phy: CMN_CLK_CFG0 = 0x11, CMN_CLK_CFG1 = 0x37
-
-Fixes: 1ef7c99d145c ("drm/msm/dsi: add support for 7nm DSI PHY/PLL")
+Fixes: 8da9db0cd669 ("ASoC: codecs: wcd938x: add playback dapm widgets")
 Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ sound/soc/codecs/wcd938x.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-index 43f9182a3..59a740303 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-@@ -500,6 +500,20 @@ static int dsi_pll_7nm_vco_prepare(struct clk_hw *hw)
- 	if (pll_7nm->slave)
- 		dsi_pll_enable_pll_bias(pll_7nm->slave);
- 
-+	if (pll_7nm->slave) {
-+		u32 cfg0 = readl(pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_CLK_CFG0);
-+		u32 cfg1 = readl(pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_CLK_CFG1);
-+
-+		/* Mirror pix_clk_div (DIV_CTRL_7_4) and force slave bit_clk_div = 1 */
-+		dsi_pll_cmn_clk_cfg0_write(pll_7nm->slave,
-+					   (cfg0 & DSI_7nm_PHY_CMN_CLK_CFG0_DIV_CTRL_7_4__MASK) |
-+					   DSI_7nm_PHY_CMN_CLK_CFG0_DIV_CTRL_3_0(1));
-+		dsi_pll_cmn_clk_cfg1_update(pll_7nm->slave,
-+					    DSI_7nm_PHY_CMN_CLK_CFG1_DSICLK_SEL__MASK,
-+					    cfg1);
-+		wmb(); /* ensure slave clock divider/mux config lands before PLL start */
-+	}
-+
- 	/* Start PLL */
- 	writel(BIT(0), pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_PLL_CNTRL);
- 
-@@ -721,9 +735,9 @@ static int dsi_7nm_set_usecase(struct msm_dsi_phy *phy)
- 
- /*
-  * The post dividers and mux clocks are created using the standard divider and
-- * mux API. Unlike the 14nm PHY, the slave PLL doesn't need its dividers/mux
-- * state to follow the master PLL's divider/mux state. Therefore, we don't
-- * require special clock ops that also configure the slave PLL registers
-+ * mux API. In bonded mode, dsi_pll_7nm_vco_prepare() mirrors the master PHY's
-+ * pixel divider and DSICLK_SEL (with bit_clk_div = 1) to the slave PHY before
-+ * starting the PLL, so special slave-aware clock ops are not required here.
-  */
- static int pll_7nm_register(struct dsi_pll_7nm *pll_7nm, struct clk_hw **provided_clocks)
- {
+diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
+index 9a9ea37ec..6b553eee2 100644
+--- a/sound/soc/codecs/wcd938x.c
++++ b/sound/soc/codecs/wcd938x.c
+@@ -506,7 +506,7 @@ static int wcd938x_codec_hphl_dac_event(struct snd_soc_dapm_widget *w,
+ 		break;
+ 	case SND_SOC_DAPM_POST_PMD:
+ 		snd_soc_component_write_field(component,
+-			WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_R,
++			WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_L,
+ 			WCD938X_HPH_RES_DIV_MASK, 0x1);
+ 		break;
+ 	}
 -- 
 2.43.0
 
