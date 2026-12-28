@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471422;
-	b=Ar0SLS6YoyoST03eAbLuIApvFm8EeomgBHYibQYSwJUuFAr5KnBmbSg7Fcry7HW3kPBS
-	 boUneVu/EA+DvDs2Jnm8hZG8jyGb2/jOn/1i/sS3nHfw/3WVEZpWap9/yRpXwtrLyBeSI
-	 gskV5dIt+jgae8z48Xchpz7VVWDVNvyLS6yd+/1TQmo/+N825An4Mb0x4jeODFHV5BHFB
-	 jDkBFsQGIZfncaKq/MKgNo+oMFx02z3MkbA7k6h+eNGlpHrqEI0w+/1frn2QqGkUaqnWr
-	 aaYOeMZeMrZ/25i2jw1wO+ENqiEudhvM3FVlj0KG1N4bu37OML8ui8XM36lOVrXHtiw==
+	t=1798471861;
+	b=u0KlOgy3FsK3nVAW2IFsqkhLORYEqcdX1fSGS9/Hz6ADOiBghsqbBe9skbIGcZNxMKoe
+	 kgogm8b7+SD5LLzyOpLFFNczLp7YIeGesITCJ5DvJ5Ynz5XxDmGBWvMn7O19VYRbeQpdF
+	 8nbYcF4VkfrDCp2BbPOExZSXhQ0qwnufauTDK/JJDPrk1TegupSfR6+p7LYbpzL6iQfLx
+	 Hzj9qS7oldFHj5UI215k79cgcrma+EIApyJ+zmUvvRn/iDKiFa7qwVliJGcEkppIpBwp3
+	 XEUb7IjZbocgMonSMHGwhwhpmAHBo0Yv09z4t0frOXsK20qOgSUnX0shRJzN3tDU2Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=vnSgq3Z5h8C6SKMkMHIZKlpzYn3H9wf7l/+t5he+Q8Q=;
-	b=jUswjkW5VD95u4igyWhuWb7vM1/TO9imY++ec2+YXIju8HBJ9nxMf6pP2EQD2tMYvZyx
-	 kFmS1uK20VLa+N/hqI1ewavSjscTk8LM0rMcO36xCVLI+GSfO3gzWhbYjISOHyzfQqHFi
-	 JtNurz5aJVD7zR1c+0T3lZDXdIj2cP8/tcdYs4eWmgdWmmhzaBlTEIPWNpWjUNTepqs3E
-	 YzAdN5ko4J0DahlSQTkGgH6cvm4hQLZN/sTPgxZC/lqCz/z+gu9LHiTyNk62yFwqqjqmg
-	 lQaxLjhZUjE+pe1N0KktsYYyFBQjdMdLGQJStTuYHgKWsqDSeNavOBBUHe92H9oUABQ==
+	bh=J659+LLf7RqMsrWfmL7+u7gUec+TbZ1yl06yE4urruU=;
+	b=RqENf4us3ihLye+ijOSVHBNsPmel50lVvZuCTEaC6Ev9mRbvQnxId3Yjx4ixDwJN5NO4
+	 QAvZxih5hPDtms/BFgKyyol/82M7SHrQrb6VWBDsLHsCepMI3FuOXdVWbwwu8Gl/0XEGn
+	 /7yoDBiv9cueATOZPzrSMbvol8w7dLw/zRfy0ihxaWitIsh0zlEZkUwWc8tIVECQPzp5a
+	 7Zv3AUEZP/ezVewaVUgyyfIx5IaHs+PRRc8/R9G0hY52k0U9aBzzk2lKj7BktlGUlzyL9
+	 oiFu3lmBrk6fEZINsbFH5kYsbPetAVcgfN2jJGNodujKJeBfsXNNLL1oSR25CRsObxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="waV1/DSF";
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=A1QBM2gC;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226FE606A31F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 15:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 226FE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5E9606A682
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 15:31:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F5E9606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=waV1/DSF
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso4986227f8f.1
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 07:23:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=A1QBM2gC
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f154008758so2261964f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 07:31:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798471420; x=1799076220; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798471859; x=1799076659; darn=vger.kernel.org;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vnSgq3Z5h8C6SKMkMHIZKlpzYn3H9wf7l/+t5he+Q8Q=;
-        b=waV1/DSF7AnF2oSQ/xs3Ur2vQkHcCCLhDk1WRYwTFyhwgz0eUq+JtrEg5fk3760M18
-         Cggoo20qC6DjJiYHKIZt44t77AyJv05NtWFkcHIV6WI7OnSYqgN0fa5P2jfwIIbJAuA+
-         xC3dFXH6XlV00qZukKecV17kT4XsRg5n/sZo5SEaD5EvxAA3NBvLvV85Qa7ziQ1BM2qf
-         JxrykXAcCnm+3MUUofYMX8XJYRj2wNBkvqSHwKjvqreQyggbPRps3fW3C5mV4AB2nPSi
-         BpEaVISbT78AvJAboflb1tivmt9Xz1s52y3Z0uTOp0cJNDE2icBS76crsw5xK4CSqBUf
-         nf+Q==
+        bh=J659+LLf7RqMsrWfmL7+u7gUec+TbZ1yl06yE4urruU=;
+        b=A1QBM2gChk+SiTmZ3JscCec13mTJrzl/Ld0wCb5vbeyj4Tl/JmaTWdp9hQZODGc04/
+         6kKbey+rH6yExnh+8ey9J1aezyh+1eaDLKL6Raoa2LoLQ+1+aCEMfzMgr2yutXx97hgc
+         QJAX+2BXq9+dqkgdjdEV54eLkl5N8kwRZmepI9MCHPDjbnGsRBMb+QP2VIuo5u+gXZd3
+         xf7YGV4LkINndqpxOJW3KcogV2+WnQ31kTr27r3kXgcPOjupIMiXToEhEmTHEGzyOk6t
+         5tQbzqKvOx3oTThZiDPbvWSYcg/SijrGKgoa+4czdCuTNNoBwyD81uCTL+oRnEUiOqem
+         8gPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798471420; x=1799076220;
+        d=1e100.net; s=20260707; t=1798471859; x=1799076659;
         h=in-reply-to:content-transfer-encoding:content-disposition
          :content-type:mime-version:references:message-id:subject:cc:to:from
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=vnSgq3Z5h8C6SKMkMHIZKlpzYn3H9wf7l/+t5he+Q8Q=;
-        b=NO+VDy4tX+ZA6W++MyCh5+eOlrljm9KRHHDArD9Hl5xnugSXLMx8wxklTtvxZMGCMB
-         opPoQKVOjhnloJZy+3t/OXxZfbe+qMrkQMwzc2fcYSclBmdWPRCYlGLWKULYdfltI243
-         iywSFK5sICmHDrO/h8TULO5YIBQuW/S3+h49wqH7t7hGCeT2knBfPjMvvUKRorNvXlLm
-         g3VlhZJGr3XMPBmHSnt7ZOuex/iciJ9qlEc5Cvp+87EssEXtxMScXeAszVEOsA1U2wCa
-         FgmZ1ntsBJAq1mqqJDH2E+pfyeF8lan2COpUSK4paB/wDYHKF6IwQzO91X53MEMn+p+t
-         +xPQ==
-X-Gm-Message-State: AB4q+uG79h3+xB+ZsWwQY54QjajHgnhgrhXCh7ET04JPexJqz3v/Nkhv
-	j85NIP0aSJqj9RGp5EvwW3zRP5tg572xVgYpxtAka74VEJ+sHaZ+PSDL55/cTTj0BVI=
-X-Gm-Gg: AZFdTZfg9+5XZSRG0YP3nNNqvrh2MbBtYyD1z2Nfj2wK4g23wl/vfgYJCemQVK9d7Ph
-	hKQ9S4LgYyDjXmBzowT4Pk863AFO5OOe0+xW1en6juHpsokdkhN1beF026DlqGdRcx0t9ov+NTm
-	DBsq/9iDj88UTDi7opMPVPDwFqWwwQ5lFzYDryc7QZeMNSQpVH3McdFOrXyLOlLp8HIBtHju26S
-	yxgyX99ssGGBAZZfg5okO1YiTrbOUZ3DXqQT9KVdccSTKc4EApYMR9lFfqAoqAFQVQ7HRS3nw72
-	96XzVyOtNyTpghY+DvrEIfiaqy9XhGfC5FCbduR/3UhytCc7iHsfclZsw8xG1hoKANonuN4PNB5
-	Qwk/Q8N1IGtKSzIMhHwzp8eDyIF42I+Oobx+IgTRZ9/KwQIzwGEvoc5IUmuyCm9KaXBMjl22xgj
-	mvdCsuaeMqrlbfo5jNV/znD30q/afrMG+tnORCGRvE9ucpjG3t4mrJmx3+BIpDI+wwlDb5Jo9wB
-	N5rbadRmMIL+98JJ7+nwZoyv9cvj3ESuxZRCIJ79Ke5D7CoL2enZOTxQEH67iTqJUF97AogIVNX
-	hSnA/8Mq+BvNl6Nmwd6FUa2g0o5s2/E4WYWMLmElZHRDUa1DyHIZLR9L34o=
-X-Received: by 2002:a05:6000:2284:b0:4ef:ec52:5206 with SMTP id ffacd0b85a97d-4f00dbffbbbmr34290493f8f.26.1798471420481;
-        Mon, 28 Dec 2026 07:23:40 -0800 (PST)
+        bh=J659+LLf7RqMsrWfmL7+u7gUec+TbZ1yl06yE4urruU=;
+        b=yFg9g0UMaHZRgUHqV6RoPMeSFuEAOL4S+XJBLR9fhEqlxKa1QeS+0LUWxYJXFlktxW
+         +buuvbvVBzFHWDlGFxnypVb8NGkNEtoYVDVukT2sV6VJ230jEk8/n1HZQzb4HsEepaDo
+         yE0xhwoTQl0gpNsPtIjheYj1KZ5uTfjQj/kliZ7jTVa5Pum8a6GkGzGTNjeCjdXfv3d2
+         kkc5csY45QcpqaC62K45nyUtuZ3prflqGi8s2IcuxW7oKYb/26w5RtvkmOCEidp3RFBd
+         xPrsJwiu9EqoFkBlHodSxH0JQjIQsxmjV69Vq9Bk2F8PRNWuwRzG1UkXDmR5PYRtPeWQ
+         aXtg==
+X-Gm-Message-State: AB4q+uH7fm6lIx1WTt+u13Ds5iPCRnSXEKNCPXO6T+U+EFMIaz1/8Zuw
+	tw9kS6qEmv4JnAoCulHnqNfihFUfRT4a1yllvhEARHVRfe9mGE4UEPfNYr2n7PYQmRI=
+X-Gm-Gg: AZFdTZfiEj6cZlLc9QvtltZdmJEj79lPNqL+NtdabNKD9FUO/wEVlNkKqv2da4lHsZc
+	5B1uMy6fnGcnOdTnzaT3uXHCS7NL1BO3C1h3M3u2vA992r/Qsm16gONOqnFqmTIJeoJ4gnJo8vV
+	1KKxH8UFiJBfNMQoPqGjMmaxNWUyCvtoSxLKYd/d92rYHMrXV7EmxgTq+h1wzqekCpFjsLeedT9
+	9lace3Lj5r1ejKsWnAJv+fJt8NZOOaEDcgOcl7GM5hxsS73w1wccnmBwwbAm2IZ3/AaOzo7njIF
+	yYKuhN/4ps9U4F5MZHNxDn1e3j/RX57HW8Y4MByUSk70RL2IPb9oZpbBYsOnlKy+IOx7HLtB9oT
+	q2GcJBczN3W2MUTzKKV2SGfBEPa1GZyDjDBLgfzuVf5HIhCFnN7WxiyNXJeK5ny+DzLvF7+G3S/
+	xjL26rU5xdrfFQfE3PNrdjodjsHDMPAykf0xpP/ljQMKwBiaxU94wpMeXarRXEDhXvkMpkVFgMV
+	poXRjVpsOw97QX6NXx9EzT09pNTUfwloDkpuXIadWWhqWQW+OjP6veLcaD6ORk7wwlT91z3e/lb
+	LoXQibw3cUStEarZ00v1P7PEvVZM0d462/NR2L95lbpXDDodKQ1dr/P4FKQ=
+X-Received: by 2002:a05:6000:144b:b0:4f1:53b3:7130 with SMTP id ffacd0b85a97d-4f153b373a8mr19183746f8f.41.1798471858521;
+        Mon, 28 Dec 2026 07:30:58 -0800 (PST)
 Received: from linaro.org ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm38961567f8f.51.2026.12.28.07.23.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm41948897f8f.13.2026.12.28.07.30.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 07:23:40 -0800 (PST)
-Date: Mon, 28 Dec 2026 16:23:35 +0100
+        Mon, 28 Dec 2026 07:30:58 -0800 (PST)
+Date: Mon, 28 Dec 2026 16:30:56 +0100
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
 	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 2/7] ASoC: qcom: qdsp6: q6afe: Add support for PCM ports
-Message-ID: <azJ-9xxRmaFxjQW7@linaro.org>
+Subject: Re: [PATCH 7/7] ASoC: qcom: Add MDM9607 machine driver
+Message-ID: <azKAsACC8SE8vqui@linaro.org>
 References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
- <20261228-qdsp6-pcm-v1-2-27884c52e380@linaro.org>
- <sashiko-outbox-290562@kernel.org>
+ <20261228-qdsp6-pcm-v1-7-27884c52e380@linaro.org>
+ <sashiko-outbox-290570@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -100,78 +100,120 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <sashiko-outbox-290562@kernel.org>
+In-Reply-To: <sashiko-outbox-290570@kernel.org>
 
-On Mon, Dec 28, 2026 at 03:00:36PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] ASoC: qcom: q6afe: order-4 allocation for struct
->   q6afe_dai_data
+On Mon, Dec 28, 2026 at 03:07:11PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] ASoC: qcom: mdm9607: unbounded channels in
+>   mdm9607_be_hw_params_fixup()
+> - [Medium] ASoC: qcom: mdm9607: skipped IOMUX programming on card rebind
 > --
 > 
-> commit 2b9cd95f841b67bd7e9cb6795ce2316044b34a6b
+> commit 47d00769f0e3a0a98048a0ef4851f50b23ea46c4
 > Author: Stephan Gerhold <stephan.gerhold@linaro.org>
 > 
-> ASoC: qcom: qdsp6: q6afe: Add support for PCM ports
+> ASoC: qcom: Add MDM9607 machine driver
 > 
-> This commit adds Q6AFE port definitions, configuration handling, and clock
-> IDs for the primary through senary PCM ports.
+> This commit adds an ASoC machine driver for Qualcomm MDM9607 boards using
+> QDSP6 and the primary PCM interface, configuring TDM slots from DT, routing
+> the I/O mux, and deriving the shared bit clock for playback and capture.
 > 
-> > diff --git a/sound/soc/qcom/common.h b/sound/soc/qcom/common.h
-> > index 4d489db393565..76b101ecec6d3 100644
-> > --- a/sound/soc/qcom/common.h
-> > +++ b/sound/soc/qcom/common.h
-> > @@ -7,7 +7,7 @@
-> >  #include <dt-bindings/sound/qcom,q6afe.h>
-> >  #include <sound/soc.h>
-> >  
-> > -#define LPASS_MAX_PORT			(AIF_TDM_TX_12 + 1)
-> > +#define LPASS_MAX_PORT			(SENARY_PCM_TX + 1)
-> >  
-> >  struct qcom_snd_tdm_slot_cfg {
-> >  	unsigned int tx_mask;
+> > diff --git a/sound/soc/qcom/mdm9607.c b/sound/soc/qcom/mdm9607.c
+> > new file mode 100644
+> > index 0000000000000..a73ebe8be3720
+> > --- /dev/null
+> > +++ b/sound/soc/qcom/mdm9607.c
 > 
 > [ ... ]
 > 
-> > diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
-> > index 1ac70eb628574..846bbbd1635b1 100644
-> > --- a/sound/soc/qcom/qdsp6/q6afe.h
-> > +++ b/sound/soc/qcom/qdsp6/q6afe.h
-> 
-> [ ... ]
-> 
-> > @@ -239,6 +252,7 @@ struct q6afe_port_config {
-> >  	struct q6afe_hdmi_cfg hdmi;
-> >  	struct q6afe_slim_cfg slim;
-> >  	struct q6afe_i2s_cfg i2s_cfg;
-> > +	struct q6afe_pcm_cfg pcm_cfg;
-> >  	struct q6afe_tdm_cfg tdm;
-> >  	struct q6afe_cdc_dma_cfg dma_cfg;
-> >  	struct q6afe_usb_cfg usb_audio;
+> > +static int mdm9607_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+> > +				      struct snd_pcm_hw_params *params)
+> > +{
+> > +	struct snd_interval *channels = hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS);
+> > +	struct snd_interval *rate = hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE);
+> > +	struct snd_mask *fmt = hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT);
+> > +	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+> > +	unsigned int num_channels;
+> > +
+> > +	switch (cpu_dai->id) {
+> > +	case PRIMARY_PCM_RX:
+> > +		num_channels = mdm9607_dai_tdm_num_slots(cpu_dai, SNDRV_PCM_STREAM_PLAYBACK);
+> > +		break;
+> > +	case PRIMARY_PCM_TX:
+> > +		num_channels = mdm9607_dai_tdm_num_slots(cpu_dai, SNDRV_PCM_STREAM_CAPTURE);
+> > +		break;
+> > +	default:
+> > +		return -EINVAL;
+> > +	}
+> > +
+> > +	rate->min = rate->max = MDM9607_PCM_RATE;
+> > +	channels->min = channels->max = num_channels;
 > 
 > [Severity: Medium]
-> Does expanding LPASS_MAX_PORT and struct q6afe_port_config push struct
-> q6afe_dai_data over 32 KB into an order-4 allocation?
+> Can this force an unsupported channel count onto the backend when a board DT
+> omits explicit TDM slot masks?
 > 
-> In sound/soc/qcom/qdsp6/q6afe-dai.c, q6afe_dai_dev_probe() allocates struct
-> q6afe_dai_data (which embeds port_config[AFE_PORT_MAX]) via
-> devm_kzalloc_obj().  Bumping LPASS_MAX_PORT from 205 to 217 and growing
-> q6afe_port_config from 120 to 140 bytes pushes it from ~32 KB to ~38 KB.
+> When neither dai-tdm-slot-tx-mask nor dai-tdm-slot-rx-mask is set in DT,
+> snd_soc_xlate_tdm_slot_mask() sets all bits up to slots (8 or 16).  Setting
+> channels->min and channels->max to hweight32() of that mask then causes
+> q6pcm_hw_params() to fail with -EINVAL because q6afe_pcm_cfg.slot_mapping
+> only supports up to 4 channels.
 > 
-> On 4 KB-page kernels, kmalloc rounds that up to 64 KB (order 4), exceeding
-> PAGE_ALLOC_COSTLY_ORDER.  This wastes ~26 KB and makes probe susceptible to
-> compaction stalls or -ENOMEM under fragmentation, including during ADSP
-> subsystem restart on memory-constrained platforms like MDM9607.
+> Similarly, if DT specifies only the opposite direction's mask,
+> snd_soc_xlate_tdm_slot_mask() leaves the active stream mask at 0, which sets
+> channels to 0 and passes it into codec hw_params() before q6pcm_hw_params()
+> rejects it.
 > 
-> Converting struct q6afe_port_config to a union, matching union
-> afe_port_config in q6afe.c, would shrink it to 44 bytes and reduce struct
-> q6afe_dai_data to ~18 KB since each DAI ID uses only one protocol config.
+
+These configurations are invalid, so I don't think it matters much when
+or where we return an error, as long as there is a safe error reported
+(which is the case in hw_params() already). I could fill the machine
+driver with lots of extra validations, but that would just end up taking
+over the responsibilities of the ASoC core / DAI driver, which already
+specify those constraints. I would leave this as-is.
+
+> [ ... ]
+> 
+> > +static int mdm9607_pcm_init(struct snd_soc_pcm_runtime *rtd)
+> > +{
+> > +	struct mdm9607_data *data = snd_soc_card_get_drvdata(rtd->card);
+> > +	struct qcom_snd_tdm_slot_cfg cpu_cfg, codec_cfg;
+> > +	struct snd_soc_dai *codec_dai;
+> > +	unsigned int bclk;
+> > +	int i, ret;
+> 
+> [ ... ]
+> 
+> > +	bclk = MDM9607_PCM_RATE * cpu_cfg.slots * cpu_cfg.slot_width;
+> > +	if (!data->bclk) {
+> > +		data->bclk = bclk;
+> > +		/* Route the primary interface to PCM and the TLMM pins */
+> > +		writel(MODE_MUXSEL_PCM, data->iomux + LPAIF_PRI_MODE_MUXSEL);
+> > +		writel(SPKR_CTL_TLMM_SCLK_EN, data->iomux + LPAIF_SPKR_CTL);
+> > +	} else if (bclk != data->bclk) {
+> > +		return dev_err_probe(rtd->dev, -EINVAL, "Inconsistent PCM bit clock rates\n");
+> > +	}
+> 
+> [Severity: Medium]
+> Will gating the IOMUX writes on !data->bclk skip restoring PCM routing when
+> the card rebinds?
+> 
+> When a bound component unregisters, such as during a QDSP6 subsystem restart,
+> snd_soc_component_unregister_unlocked() calls snd_soc_card_unbind(card, true)
+> without reprobing the mdm9607 platform device, leaving data->bclk non-zero.
+> On snd_soc_card_rebind() -> mdm9607_pcm_init(), both writel() calls are
+> skipped, leaving primary PCM routing unconfigured if the LPASS registers were
+> reset.  Writing these idempotent IOMUX registers unconditionally (as
+> apq8016_dai_init() does) or clearing data->bclk on card unbind would avoid
+> this.
 > 
 > -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org?part=2
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org?part=7
 
-This is the same comment as in my other patch, the fix is submitted in
-https://lore.kernel.org/r/20261228-b4-q6afe-port-config-union-v1-1-08e126e4103b@linaro.org/
+I don't think the IOMUX registers ever lose state, but I'll change it to
+do the register writes unconditionally in v2 just because the code for
+that is actually a bit simpler.
 
 Thanks,
 Stephan
