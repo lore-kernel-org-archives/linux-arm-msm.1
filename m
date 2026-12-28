@@ -1,57 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798488373;
-	b=XRupymG/j2z2l3nWlN52NEHy/iMrmI+UVkvsT7ofCqEbG1YPuhpsljel8/IHvXVVI9f1
-	 ZixtNcVSNgwp9UeWL5+1mixMquK3iozOn/fvm2wjJMzj7rHeziCNbWaZnLOFS4lBJDAqa
-	 DgEoE24A7saypFCwud/OvtQ/IhDCFZjNvlrhz5DkSb+pooj2Q1Mw4unKjmVZrUVP1vo61
-	 YqzDnVF6MVT8p/CK77OZUR5I2l73qIB3jVmjus8WMIznrkxw0Guslliw2fPEsdjisSjwC
-	 ibXw937C/pLxZ2WBuXPCuDDKQRdYvvxCPPLCfhA1/AXruDprFosWS0yqeWlvlUWTY2w==
+	t=1798489923;
+	b=EVbXYngDbnT3+t4rSG1I4hYtzr/PcDP2ODakRxF/WWsUPQo18kLmvDWbYzmdHfCP/m9r
+	 whFyuA0/Ib2TgUmAgwaOcfIli6s9HQM6LM6dgE9x807/ZfMtHlKvm/0B5MCXBP2nB6EXB
+	 oy7bnVsRRnLN7QqBFB7diOm+woTdNqZD6w0lJTKjxO2GSDBXsrPEWYQ4gl0aD7m0omlKT
+	 tNjpbYnYqJYbfEdeVadWksAxmTRgWSdm9zJ/yoOw8anKL/ezV9KzQqxQb9q5RWR97J5hE
+	 eSC2DEIf01HgvFwA8b372SfLkqn8v5y8eKW72sKM9wUuWig2dMdQWzmFfw2txrwSNCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798488373;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sksZqM3NxbebZg3k6zufDFDHYWGEs6YjQGSBmZ/sHiA=;
-	b=lFxqlHwAfvFdXTiya62tZ1OgfV/nyUJU+CBWdSo2DScRIwzb53i5OIf2TdkP+6qp0Tt1
-	 12Wg6nJNOUuwhT8uZ9aFB1VtifBtw0OTXYBMreQ1m+W5I1p2ppl1k8RFNy2w2OqrsbRDl
-	 4KVw+IhyYTWyJL/k7Qs3U8H2uqh+eG+tHvsI5veUjqCerFifAznBwd0TVlOo2PX4KXpy1
-	 T6s8WbFxjcqpmAwted+RwYV4jrYcbIPhk6ewq6syVyfdQBw+OBQ3fvPdOm6Hg4GAiMMYO
-	 zaTCtKbR2fbLmTajDtq+Z/ujn+HIQjitmURXPgY3Km2ZrOBzMRDasv+PcRtAY4HjkJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798489923;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=p8e1lZ2FA3l+2QoPVV14F26OqLTpNfoAZrSZ+7AFkDQ=;
+	b=CSBjI1iDgG9bVpLtSvqulAYwpC+iEOuRQx6fR5KlkoOEu1GnH/nMdu4RwFpQadbKlS5O
+	 XrZGb9qLbrTQ0/NVLR0DAUZ/y6jnLBXR/7UOZOGrYLWSh8zvGHAwlkngtjrwKnMP91+dZ
+	 tIlYOl/WS35y+X0or4zi6uXbaJmgc6iSMLOhDe6hz2Jr7RnHVPBhMyecUhBVMrAy6vsKX
+	 R3sz4xuqraN05anJhKwFwNc6CPuzNM6vLn/SjRjfp4nQ5M0tNIRdnDBRpAfooaxcvTyVG
+	 f2H0p0Nz3t5X0zFQ+Tb0Vjiv2y7zvkGyg5v4+mNfdjqtDe1TxUYFX/b8IiyjSlZEySA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRKrZpG5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LJtH7OaM;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QkJcz0QZ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2279E606A31F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 20:06:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDCE606A682
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 20:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDCE606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRKrZpG5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4711F000D9;
-	Mon, 28 Dec 2026 20:06:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798488372;
-	bh=sksZqM3NxbebZg3k6zufDFDHYWGEs6YjQGSBmZ/sHiA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CRKrZpG5NVr4Va1fL3pcNlM1IudfZ2zPkKD/lLfkEstCo4upJ9ZLQBG3GEtcUoCAu
-	 EDqvS4t5wADvtNoMVXyh9K4NuJA6as53zb4HFVCIP6X1/zQyzZan543MA0VaOajblG
-	 ydf2IFncQdTVG12Z9t45xbqnTIbV2BaFM/oFVwErQaocftpDn69hSqU9dLUbUvC63f
-	 HBMqcd6kUVObLw5wW7Yjlf26jwDZZdiU7/eGwlLRGnbtEOX7Q9uD9sfeFkbaDCOZR9
-	 tCIfAYYqzrHNfYmvs+kwJvevkYY39Nx7d8FOKiZnxpNq4nalsaCTlb2Ee7dzO8j3Fk
-	 ELIFAhbBzBoFA==
-Message-ID: <sashiko-outbox-290837@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] iommu/qcom: Group devices that share context
- banks
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nickolay Goppen" <setotau@mainlining.org>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261228-qcom-iommu-dma-for-ipa2-v2-2-863c61cce9a3@mainlining.org>
-References: <20261228-qcom-iommu-dma-for-ipa2-v2-0-863c61cce9a3@mainlining.org>
- <20261228-qcom-iommu-dma-for-ipa2-v2-2-863c61cce9a3@mainlining.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LJtH7OaM;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QkJcz0QZ
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSJpkeq3680343
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 20:32:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	p8e1lZ2FA3l+2QoPVV14F26OqLTpNfoAZrSZ+7AFkDQ=; b=LJtH7OaMHSVcvwWK
+	sN9Dyj5lc00c9sLgGcR4tC0mQfT2D/ewaN1ymanijUiOcK6BRkYicMCNQgQzy3H3
+	gIrYnu06PSOiRDUA2jaYFlRqTTWsFyt/Z438ovjLBKye35H2ztUK/bvv073/vXRL
+	REGzSjLVm+Rd8Fz/JFoC1WR4DIr1HWMcRFGYiFB/E+FA0mOnlV5q9JbWoFTS5J7C
+	PoGL9l98+4e1GbX17r+NQuEeZ9Ro81XEl+imWe14FTV1rpak4aw4KBaLqQAw61mw
+	Jtx+ALqskIWc2iYAOxLx33ajNHrIR9adgWWlNgdh80pEsTSYMua7Quzlxo/rrHPJ
+	elGBPg==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juwstr5je-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 20:32:01 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9547fb7cacbso1132523685a.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 12:32:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798489921; x=1799094721; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p8e1lZ2FA3l+2QoPVV14F26OqLTpNfoAZrSZ+7AFkDQ=;
+        b=QkJcz0QZ91Bpe/+FvgGeLDpO0xCgn6IVBDk2YJZYXPnYOF+5nL5vWP9dclFfrZ39+2
+         SRpIlR/xecwtNrS3/yQb3tsfXZ9u5p7BeFzs7DM0CKooBx7aMouT1Ew3wOWhN243rh4D
+         8/iFsK1CdGR96UOT2BNLzG7PMtMtdwCHtrtd1a9gti13ZjSKV+7GqND8YfRYsqh1hN3U
+         4DITv0xiXBH/NBKxbqVY326+lesOnsZLg9sBRNMwq5NPRgFV8cL0m9/eoWkQvSOraqWC
+         9T+kF4IdQo8piQ5xG8RV2E/Nm4Jo71tRnu6BGj0HGbXeiUEp+c+m/xX6w1nhIGIoOHPL
+         uHdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798489921; x=1799094721;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=p8e1lZ2FA3l+2QoPVV14F26OqLTpNfoAZrSZ+7AFkDQ=;
+        b=p3CjCI66m07nRV/+ypRa9snUiKwcoArpXyr8fh3NRFl2YuWa6YPQYAmjAPjc555+nI
+         gt2Cm3X/GxqgQymcsPXt/q9vJ4v6o5UYisAgZCWkCigvDNqMiNWJWDHqal3iwOHTRwqD
+         /DfZ5nmtaK6065DL53b3IXAan0XaYBbobVBg1Im98L97b48ND9IkCXm1IP0ZqKpjLsF+
+         dOS9EBRnSEHGXfRWjYY9CvQG8CEjfJx8zMcscYnDGE4sv8PQLbYM5+Q5izAylw2mQU1Z
+         LKoVt+KcSxSUonmGkcdwW0ButA/0n55XDdqFsOPOgjsxJz0nv2aWRQgEh9DZwts3mBtF
+         /UdQ==
+X-Forwarded-Encrypted: i=1; AL+hErEOqaRYXrlQgxTB55LPUpn6DhAT3rBqyxPIgV00S454z11an6TPLuEy9irxsO4wlQpkOOuObizDHWLAIylb@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmNw3VI+cdUbVheBsASWe57Hihr7rbEQuqZt881M82zaNJbdZR
+	9FAaFYi/BnufHnXKyeubTnSdSb52tY6sKur6IqwGeR69LfZBEjRKS9MJUXm22EMquqsgzgaQnlB
+	tU7+PTagb16VUfSmhOqvBdEJ9M1UG3iLc1hY6Gjrf6pXbg+qxQyYGXhXAoKpG31CKaGmo
+X-Gm-Gg: AZFdTZdNh+9xgGlInDcHn+BpaqA0NW6Uwv2cLN+jJBdkukgMl29skv/mFHR05XkjcUK
+	pjrylVLDGAe+qyDainPFD1fkJdJWJTFPKDfStklZEddNS3Et00HrFhTZlX6Mu2NXZ4j006h/eIc
+	kfe8CPr0g/EOc/KChhyn8LLNdpP/yLdLXPCK9DZn9mmHxnLCh3BhkBTU8eJQPCQ48znijjTN3Bt
+	OdVvXXEbaaBSbl6Zm/hH/6cb6xFGHch1Y3JvnN/M/vnUhfxrvPZcvcp90W9qamLPdsTEyG8trna
+	lDvrUTsGMjNSR7Ysvd9XkGsZ/HAHn2dDbxwAly8azmLrFHuTH6XIj/QGx/RMWYiDydxHVMGJXLX
+	DHNhItZmuJcHNw9VNO52Pck7keHYnR0Lypef5IAfQzd7AuwXVIOE0ulY67h/o53Alc2wLlIp/25
+	q0JnAPGY5cJddXROo631WWABWANa76PC8UWveu1CFrX/c2fWkOBb00KxdEDk/vBdAyyvJ+CviG8
+	H27zGA=
+X-Received: by 2002:a05:620a:7114:b0:957:249d:5ea7 with SMTP id af79cd13be357-957249d5fefmr3472652185a.42.1798489920794;
+        Mon, 28 Dec 2026 12:32:00 -0800 (PST)
+X-Received: by 2002:a05:620a:7114:b0:957:249d:5ea7 with SMTP id af79cd13be357-957249d5fefmr3472647185a.42.1798489920246;
+        Mon, 28 Dec 2026 12:32:00 -0800 (PST)
+Received: from tern (2a01cb0807de0d00b3e43f06996e032e.ipv6.abo.wanadoo.fr. [2a01:cb08:7de:d00:b3e4:3f06:996e:32e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm64748637f8f.56.2026.12.28.12.31.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 12:31:59 -0800 (PST)
+Date: Mon, 28 Dec 2026 21:31:57 +0100
+From: =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>
+To: Wei Deng <wei.deng@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
+        quic_chezhou@quicinc.com, cheng.jiang@oss.qualcomm.com,
+        shuai.zhang@oss.qualcomm.com, jinwang.li@oss.qualcomm.com,
+        xiuzhuo.shang@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
+        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        Rahul Samana <rahul.samana@oss.qualcomm.com>,
+        Yepuri Siddu <yepuri.siddu@oss.qualcomm.com>,
+        Vivek Sahu <vivek.sahu@oss.qualcomm.com>
+Subject: Re: [PATCH v2 2/3] power: sequencing: pcie-m2: Add QCC2072 BT PCI
+ device ID
+Message-ID: <azLHPUTReJ4E0tVj@tern>
+References: <20261223-b4-qcc2072-aux-v2-0-477c63dbf9fc@oss.qualcomm.com>
+ <20261223-b4-qcc2072-aux-v2-2-477c63dbf9fc@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,194 +134,67 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 20:06:12 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261223-b4-qcc2072-aux-v2-2-477c63dbf9fc@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA4MCBTYWx0ZWRfX+QH8OLGFeaVJ
+ t92sIuHOs6RG1MelWCHNjIcPOKsbeLLlS1mvSq+OMLnsinKRAZ3lfuuQRtOltJUWlPBKbRaz32Y
+ vHA1hf4cBJF83X13m4XCx/hkgSJphRw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA4MCBTYWx0ZWRfX17b/OfB2Qe2C
+ Pvq+ADuiJPBK0CJcUfL9N/cWnJoLk34Bf8g6DvioLTbUKvaI2SxPWjzCrjZp/aKbqM72nv5N5Is
+ CEZOAZlmi9l4YdGDbw0kVUVc2qkrC46UGzvr7f3Kjb3+Q15yYs4mvxiU31AxfMjgynJxOe+K0eR
+ qFPj3z6r3HmvqkzHPgwvYZqn52HOuWG2n/YwLWPtnPCFVSIbeY9NobQHMvTTOSWmRw+FPo3eJWz
+ B+1xMYettJgMf+t0F28rxlfJnyHmVJdaHq6uNFbNQQTp8SzSTNqcdg42m2GnjkTjTl+Vl8aIFmx
+ HsLvAeofyvRBlYhQ/Py3c1Gmr2unt/2gqbVoyEQVFvO3zOEqkz0VBMwH4S0kavuNCovGoyhv12q
+ 07ebJE1lkbaVqhjJ1apYGO+JMEdaUDalz5kozi84ezuIiN9Czu3Yr7vPwfSxIRVzUBUY1NhMY8B
+ fkZu8vZBwR9V9+3+kyA==
+X-Proofpoint-ORIG-GUID: WAcTcd50-cYeyKskJoboK2vtmJRMEXMn
+X-Proofpoint-GUID: WAcTcd50-cYeyKskJoboK2vtmJRMEXMn
+X-Authority-Analysis: v=2.4 cv=P9yvFSAu c=1 sm=1 tr=0 ts=6b32c741 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=oUbFLKuASIDPmWaIcZQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_06,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280080
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] iommu/qcom: duplicate addr declaration in
-  qcom_iommu_tlb_inv_range_nosync()
-- [High] iommu/qcom: qcom_iommu_release_device() not wired into
-  qcom_iommu_ops
-- [High] iommu/qcom: lockless ctxs[] and ctx->domain scans in
-  qcom_iommu_tlb_*()
-- [Medium] iommu/qcom: qcom_iommu_release_device() leaves ctx->domain
-  and SCTLR active
-- [Medium] iommu/qcom: O(max_asid) scan per page under IRQ-off lock in
-  tlb_*()
---
+Hi
 
-commit 6477428fca79bf3d7d45e456dc67c43316494f4a
-Author: Nickolay Goppen <setotau@mainlining.org>
+On Wed, Dec 23, 2026 at 02:11:57PM +0530, Wei Deng wrote:
+> +	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x1112),
+> +	  .driver_data = (kernel_ulong_t)"qcc2072-bt" },
 
-iommu/qcom: Group devices that share context banks
+Could this match on the subsystem ID, like the other Qualcomm entries?
 
-This commit adds per-context-bank group tracking in qcom_iommu_device_group=
-()
-so devices sharing an ASID are placed into the same IOMMU group and domain,
-and updates domain initialization and TLB invalidation to handle multiple
-devices per domain.
+QCC2072 also exists with Bluetooth over USB (0cf3:ea00 in btusb). With
+the bare device ID, such a card in a slot with the UART wired up would
+get a serdev and a qcc2072-bt auxiliary device too. That is what
+a39ac4651e3b ("power: sequencing: pcie-m2: Match WCN6855 and WCN7851
+UART BT variants by subdevice ID") fixed for WCN6855 and WCN7851.
+Sashiko raised the same point on this patch.
 
-> diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/=
-arm-smmu/qcom_iommu.c
-> index 7ecbf659c6260..63ac6e2a6bb12 100644
-> --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-> +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+One ID I can confirm as UART is Foxconn 105b:e14f, from an ASUS Zenbook
+A14 (UX3407NA):
 
-[ ... ]
+        { PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1112, PCI_VENDOR_ID_FOXCONN, 0xe14f),
+          .driver_data = (kernel_ulong_t)"qcc2072-bt" },
 
-> @@ -115,13 +123,19 @@ iommu_readq(struct qcom_iommu_ctx *ctx, unsigned re=
-g)
->  static void qcom_iommu_tlb_sync(void *cookie)
->  {
->  	struct qcom_iommu_domain *qcom_domain =3D cookie;
-> -	struct iommu_fwspec *fwspec =3D qcom_domain->fwspec;
-> -	unsigned i;
-> +	struct qcom_iommu_dev *qcom_iommu =3D qcom_domain->iommu;
-> +	unsigned int i;
-> =20
-> -	for (i =3D 0; i < fwspec->num_ids; i++) {
-> -		struct qcom_iommu_ctx *ctx =3D to_ctx(qcom_domain, fwspec->ids[i]);
-> +	if (!qcom_iommu)
-> +		return;
-> +
-> +	for (i =3D 0; i <=3D qcom_iommu->max_asid; i++) {
-> +		struct qcom_iommu_ctx *ctx =3D to_ctx(qcom_domain, i);
->  		unsigned int val, ret;
-> =20
-> +		if (!ctx || ctx->domain !=3D &qcom_domain->domain)
-> +			continue;
+Bluetooth setup over UART completes there with the earlier serdev-based
+patches. I have not tested this series yet, and I don't have a USB card
+to test the other case.
 
-[Severity: High]
-Can lockless scans of qcom_iommu->ctxs[] and ctx->domain in
-qcom_iommu_tlb_sync(), qcom_iommu_tlb_inv_context(), and
-qcom_iommu_tlb_inv_range_nosync() race with writers that only hold
-group_mutex?
+Which subsystem ID does your lemans-evk card have? And do you know which
+other QCC2072 subsystem IDs are UART variants? The ASUS Ascent QN10 also
+describes a UART on its M.2 Key E slot, but I don't know which card it
+ships with.
 
-qcom_iommu_unmap() calls ops->unmap_pages() under spin_lock_irqsave() on
-pgtbl_lock, so the TLB helpers cannot take group_mutex.  Because
-qcom_iommu_init_domain() enables translation in ARM_SMMU_CB_SCTLR before
-storing ctx->domain without pgtbl_lock or barriers, a concurrent unmap can
-miss invalidating the newly attached context bank:
-
-CPU0                              CPU1
-qcom_iommu_init_domain()          qcom_iommu_unmap()
-  lock(&group_mutex)                spin_lock_irqsave(&pgtbl_lock)
-  iommu_writel(ctx, SCTLR, reg)     ops->unmap_pages()
-                                      clear PTE
-                                      qcom_iommu_tlb_inv_range_nosync()
-                                        ctx->domain !=3D domain  <-- skipped
-                                    spin_unlock_irqrestore(&pgtbl_lock)
-  ctx->domain =3D domain              free physical page
-
-The device can then continue DMA through a stale TLB entry to a freed page.
-The same lack of synchronization allows TLB MMIO to race with
-qcom_iommu_identity_attach() disabling the context bank, or to dereference
-a ctx freed by qcom_iommu_ctx_remove().
-
-[ ... ]
-
-> @@ -149,17 +170,24 @@ static void qcom_iommu_tlb_inv_range_nosync(unsigne=
-d long iova, size_t size,
->  					    size_t granule, bool leaf, void *cookie)
->  {
->  	struct qcom_iommu_domain *qcom_domain =3D cookie;
-> -	struct iommu_fwspec *fwspec =3D qcom_domain->fwspec;
-> -	unsigned i, reg;
-> +	struct qcom_iommu_dev *qcom_iommu =3D qcom_domain->iommu;
-> +	unsigned int i, reg;
-> +
-> +	if (!qcom_iommu)
-> +		return;
-> =20
->  	reg =3D leaf ? ARM_SMMU_CB_S1_TLBIVAL : ARM_SMMU_CB_S1_TLBIVA;
-> =20
-> -	for (i =3D 0; i < fwspec->num_ids; i++) {
-> -		struct qcom_iommu_ctx *ctx =3D to_ctx(qcom_domain, fwspec->ids[i]);
-> +	for (i =3D 0; i <=3D qcom_iommu->max_asid; i++) {
-> +		struct qcom_iommu_ctx *ctx =3D to_ctx(qcom_domain, i);
-> +		unsigned long addr =3D iova;
->  		size_t s =3D size;
->  		unsigned long addr;
-
-[Severity: High]
-Is addr declared twice in the same loop block here?  Leaving the existing
-unsigned long addr; declaration in place causes a compilation error.
-
-> +
-> +		if (!ctx || ctx->domain !=3D &qcom_domain->domain)
-> +			continue;
-
-[Severity: Medium]
-Can scanning 0..qcom_iommu->max_asid on every page unmap regress unmap
-latency?
-
-On non-queued unmaps, qcom_iommu_unmap() holds pgtbl_lock with IRQs
-disabled while __arm_lpae_unmap() invokes qcom_iommu_tlb_inv_range_nosync()
-once per 4KB page.  On SoCs with sparse high ASIDs (such as msm8953, where
-max_asid is at least 24), this turns an O(attached_ctxs) loop into an
-O(max_asid) scan of mostly NULL slots and unrelated sibling contexts on
-every page.  Tracking attached context banks in a per-domain list or bitmask
-would keep TLB invalidation O(attached_ctxs).
-
-[ ... ]
-
-> +static void qcom_iommu_release_device(struct device *dev)
-> +{
-> +	struct qcom_iommu_dev *qcom_iommu =3D dev_iommu_priv_get(dev);
-> +	struct iommu_fwspec *fwspec =3D dev_iommu_fwspec_get(dev);
-> +	struct iommu_group *group =3D dev->iommu_group;
-> +	unsigned int i;
-> +
-> +	if (!qcom_iommu || !fwspec || !group)
-> +		return;
-> +
-> +	guard(mutex)(&qcom_iommu->group_mutex);
-> +	for (i =3D 0; i < fwspec->num_ids; i++) {
-> +		struct qcom_iommu_ctx *ctx =3D qcom_iommu->ctxs[fwspec->ids[i]];
-> +
-> +		if (!ctx || ctx->group !=3D group)
-> +			continue;
-> +		if (WARN_ON(ctx->group_users =3D=3D 0))
-> +			continue;
-> +		if (--ctx->group_users =3D=3D 0)
-> +			ctx->group =3D NULL;
-> +	}
-> +}
-
-[Severity: Medium]
-Does clearing ctx->group here without disabling ARM_SMMU_CB_SCTLR or
-clearing ctx->domain break later probes of devices using this context bank?
-
-If device D1 claims ASIDs {1, 2} and device D2 claims ASID {1}, both share
-one group and domain.  Releasing D1 while D2 remains in the group leaves
-group->devices non-empty, and qcom_iommu_ops has no .release_domain, so
-neither qcom_iommu_identity_attach() nor qcom_iommu_domain_free() runs.
-ctx[2] then gets ctx->group =3D NULL while ctx->domain still points to the
-surviving group's domain and translation stays enabled; when another device
-claiming ASID 2 later probes into a new group, qcom_iommu_init_domain()
-rejects it with -EINVAL.
-
-> +
->  static const struct iommu_ops qcom_iommu_ops =3D {
->  	.identity_domain =3D &qcom_iommu_identity_domain,
->  	.capable	=3D qcom_iommu_capable,
->  	.domain_alloc_paging =3D qcom_iommu_domain_alloc_paging,
->  	.probe_device	=3D qcom_iommu_probe_device,
->  	.def_domain_type =3D qcom_iommu_def_domain_type,
-> -	.device_group	=3D generic_device_group,
-> +	.device_group	=3D qcom_iommu_device_group,
->  	.of_xlate	=3D qcom_iommu_of_xlate,
-
-[Severity: High]
-Should .release_device =3D qcom_iommu_release_device be wired into
-qcom_iommu_ops?
-
-Without it, qcom_iommu_release_device() triggers an unused-function warning
-and iommu_deinit_device() never calls it.  When the last device using a
-context bank is released (or fails probing after device_group()), the
-iommu_group is freed while ctx->group still points to it, so the next probe
-claiming that ASID hits a use-after-free in iommu_group_ref_get().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qcom-iommu=
--dma-for-ipa2-v2-0-863c61cce9a3@mainlining.org?part=3D2
+Best
+- Loïc
