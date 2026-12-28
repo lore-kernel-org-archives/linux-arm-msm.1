@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798452774;
-	b=VU+XqKXt5jVKh5iopvCHMNVUdMc9FpOGCfQxXHhDkZAZiArIZA8LDIYlR6CTOZSii+jV
-	 7ykwR65cY//IICLb1a0WPMoKsqLD/yKzKfO6WElO+xwivO0nASZlakKtj8wU0Yuk4VifR
-	 etkbUUolQo3/k/7+uj0B7XVZJ83OH7Ii/e5J2qd8vyPhx712XeeESEKsvibkfjCw4q/h+
-	 L6um1HKYsLBDL7OW66FMtl9BhfHWHmTGCCa9TlDgPixNXbCI9R7h1GQ4DwRmhsMoObMAj
-	 5fmj0qD8vQe52Y1rAlDTYoG7E3yys1psMvAn+HUhZhrw2dsrEiotaTIymdYv4zqGAJg==
+	t=1798452899;
+	b=Cz9PCFTwf4DqDzRk8RU4ZnD3Dj+O8bfGt0LZ7BGULh1VsvqlM0Rhgh/yIQy5To7aGwLu
+	 i7t5iaYBtN9bglDqUU8TgjvR6m8ZXIMd5ynrPNVQpSJAh8ihpj2vj00NMFBMFPKhgtfSd
+	 cT66jqPFB6bcFBUw4Gn2HXLCR+EOj+YwBucc4GfM3RD9A3pcbQ3liCtdbj+1ATy4dN5Q9
+	 X0yC8e06PBbCi8VRtuE4NcfzMuXkbSaVVX/g0F7P4gHUZf1zxMPMCzNrZYqGL93mgBCq/
+	 0cSmvCnzSbqwsmsVVOCdXZ2mtxTFxc+z+jOBJ+gQX5N0vj+dfa45ckYR7SGhpqmVVhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452774;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=H8qIfD1lYaNNf/E3a2GSyowV8nw8mCI8nhaanf1x1Qw=;
-	b=Fd3EqwsnlLGOmXMX4JD430vIXU4l/DBqUIlJu+Js3xg/SmY0XxGOnsdVPfCJwYVtP/fg
-	 0wODdbUyFQAcCEMfQSsU2RgXKqz+9TTrMmzV7ZagH7PjBb1RbJaZm6bGXo7sXGePNYykJ
-	 FJHdnb6BEqUNRcckPcAwgF5pdKPVYA1zIrcQdLMDPqFqdB4OY616zCK5Igd8MsivTYn1d
-	 trbbprZkP0eOpN+cKXX57a3EwRhaWoG4PAnlBeZ7a9rwSj2HxDw52sJbOH1TYzBJul5CM
-	 lLt3wdIAHO0g4p0wjj5AmDsCXk4vTurHiaux/AkRJbiHD9QbiRn9+B2ILAEFzcaA5yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452899;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=huaPR3xWe71ZM0HUoM4DyizWjU8Uoe5H2mvbNUTecJw=;
+	b=X+rvMe0APRgY7/pkOKo7TH0w5bp5NaO4tWAZ5wkj5rcuzEhIf5lwxnG2coNXajn1jMUT
+	 J8Iwpxv5P7w8qER8seGziUN25v4cwYzlXb5nfRQ9OLCCOgQaH6dzdCQgNEJnQ7AOW9KdR
+	 t372j93ZmSz4m2+fFWv2QC7pVtliWh6lL6uWJSan+1nfWBKK+fWjylJTxXx6XH7w80030
+	 cSezrS7mDG5g9QdtjATkydg9XrEaPdK0RaXZd3y5zxyrQ1G320vIi7MPkeO2hf/bHbUMM
+	 JXxm6kXjK42kVTHzvux/6Omltjjp3VN1Sqp60FJxf/a9NsKegSkJIC5XJzwDZWztAsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2lkgIbe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdZ1eZZx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D58606A689
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:12:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1565F606A31F;
+	Mon, 28 Dec 2026 10:14:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A2lkgIbe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69CB11F000DE;
-	Mon, 28 Dec 2026 10:12:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdZ1eZZx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BCC61F000D9;
+	Mon, 28 Dec 2026 10:14:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798452774;
-	bh=H8qIfD1lYaNNf/E3a2GSyowV8nw8mCI8nhaanf1x1Qw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A2lkgIbelqBr4EeWnhWnNpMIUZm9DDb7bX9sESCan9BT8k9UADamdwcxI4RtjqGhT
-	 ooIH405yUXQgrUm9HQT23DZsCxmGGgVLFuslxUHfX8x+80RvuuFzsZYmlKU4gNDa3g
-	 4Sylk1qhleagJuWPxDPZ/bXTCG3/espu5s1YprENUYJfNbMLmmIOrBB+lWOLmEDaUj
-	 qaCCHchecv+N1pRXBbDRHCEKQkyw4TUYPoBMonI7tQvlr/DEWOho/AENZ4TUve9cxM
-	 ZBPhw7/mG84qFy/PvYrtEDimFfCInWE5uH40v7SBW8nfGjUXNk2EW5Kx21FCzuIzqJ
-	 tTzpwNjL8cK0A==
-Message-ID: <sashiko-outbox-290208@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] iommu/qcom: program the context banks on every
- attach
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yijie Yang" <yijie.yang@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261228-qcom-iommu-reattach-v2-1-4bd39b1de94d@oss.qualcomm.com>
-References: <20261228-qcom-iommu-reattach-v2-1-4bd39b1de94d@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798452898;
+	bh=huaPR3xWe71ZM0HUoM4DyizWjU8Uoe5H2mvbNUTecJw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GdZ1eZZxzRUAuDsKCxQe/gRFfoIzRU8NOXH+y4NqRIuONNs/TvXAC695gsCPXxTix
+	 UUn15VQboleCxVyqeQIens3K8bTh86oTYmuApd3OpKpvqLLm5b4xAbAQFVZ8//b5PL
+	 ETRZ1g55b9k42fu130JD2oH7MnPVeC6ge2jdA9wE6jYuhjWJxdxWg5OEsEQI24s1vl
+	 A5tWJmSSEjYDjmQ3ytpLczmQm7j1od4WoS/X56xAEZ0NQZwv9ylrgADE6S8w5w1r28
+	 BBs2SjgMByfoErQhOauXpmyV7QrFjNwYMdoptw5zyk7QpxjtKEsqZCcckb2anxhARG
+	 g5NhcgmNvvRgQ==
+Message-ID: <a666b830-dd34-49f7-93ab-febbdb0143bb@kernel.org>
+Date: Mon, 28 Dec 2026 11:14:49 +0100
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,108 +51,92 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 10:12:54 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V6 3/3] arm64: dts: qcom: monaco-evk: Add SDHCI support
+ for eMMC via overlay
+To: Monish Chunara <monish.chunara@oss.qualcomm.com>, andersson@kernel.org,
+ dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, mani@kernel.org
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, sarthak.garg@oss.qualcomm.com,
+ pradeep.pragallapati@oss.qualcomm.com, nitin.rawat@oss.qualcomm.com,
+ shiraz.hashim@oss.qualcomm.com,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+References: <20261105101955.3732723-1-monish.chunara@oss.qualcomm.com>
+ <20261105101955.3732723-4-monish.chunara@oss.qualcomm.com>
+ <052844e8-00d0-4d30-94e1-1ac3109e3e9f@kernel.org>
+ <ee680ae7-ea65-441e-8a10-051ef312dbdb@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
+ FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
+ /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
+ s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
+ EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
+ rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
+ DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
+ IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
+ vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
+ oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
+ sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
+ vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
+ Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
+ BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
+ 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
+ f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
+ WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
+ XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
+ IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
+ YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
+ p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
+ GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
+ YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
+ vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
+ ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
+ QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
+ +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
+ wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
+ c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
+ K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
+ n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
+ qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
+In-Reply-To: <ee680ae7-ea65-441e-8a10-051ef312dbdb@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] iommu/qcom: domain-wide TLB invalidation inside per-CB loop
-- [Medium] iommu/qcom: missing write barrier before enabling
-  ARM_SMMU_CB_SCTLR
-- [Medium] iommu/qcom: DMA bypass window widened by TLB sync in
-  qcom_iommu_init_domain()
---
+On 14/12/2026 11:00, Monish Chunara wrote:
+> 
+> 
+> On 05-12-2026 19:20, Krzysztof Kozlowski wrote:
+>> On 05/11/2026 11:19, Monish Chunara wrote:
+>>> Enable the SDHCI controller for eMMC functionality on the Monaco EVK
+>>> using a device tree overlay.
+>>
+>> But why? Why would eMMC be an overlay? Memory is soldered, attached to
+>> the board, not pluggable.
+>>
+>> This looks like pushing downstream overlay approach to upstream.
+> 
+> Agree, memory is not pluggable, but selectable on this particular EVK.
+> The board design allows enabling the sdio lines to be routed to either 
+> of them based on the DIP switch position. 
+> 
+> Hence, the selection is required at run time to enable corresponding 
+> media. Since the host controller (and hence its address space) are shared,
+> eMMC specific properties are added via a separate overlay.
 
-commit b528fcadb1051c3411603d6b183fee4b8c6dca2a
-Author: Yijie Yang <yijie.yang@oss.qualcomm.com>
+OK, if this is hardware dip-switch, then overlay seems fine.
 
-iommu/qcom: program the context banks on every attach
-
-This commit changes qcom_iommu_init_domain() to reprogram the context
-banks, invalidate the TLB, and update ctx->domain on every attach to an
-already initialized domain, while keeping page table allocation on the
-first attach only.
-
-> diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/=
-arm-smmu/qcom_iommu.c
-> index 7ecbf659c6260..e194bca6c6576 100644
-> --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-> +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-
-[ ... ]
-
-> @@ -251,6 +259,7 @@ static int qcom_iommu_init_domain(struct iommu_domain=
- *domain,
->  	domain->geometry.aperture_end =3D (1ULL << pgtbl_cfg.ias) - 1;
->  	domain->geometry.force_aperture =3D true;
-> =20
-> +program_ctx:
->  	for (i =3D 0; i < fwspec->num_ids; i++) {
->  		struct qcom_iommu_ctx *ctx =3D to_ctx(qcom_domain, fwspec->ids[i]);
-
-[ ... ]
-
-> @@ -303,20 +312,27 @@ static int qcom_iommu_init_domain(struct iommu_doma=
-in *domain,
->  		if (IS_ENABLED(CONFIG_CPU_BIG_ENDIAN))
->  			reg |=3D ARM_SMMU_SCTLR_E;
-> =20
-> -		iommu_writel(ctx, ARM_SMMU_CB_SCTLR, reg);
-> +		/* The previous domain used the same ASIDs */
-> +		qcom_iommu_tlb_inv_context(qcom_domain);
-
-[Severity: High]
-Can calling qcom_iommu_tlb_inv_context() inside the per-context-bank loop
-access later context banks before their secure configuration is restored?
-
-qcom_iommu_tlb_inv_context() loops over all fwspec->num_ids banks and
-polls ARM_SMMU_CB_TLBSTATUS for up to 5 seconds each.  On a multi-bank
-device such as the msm8916 GPU, iteration 0 accesses the second bank
-before qcom_scm_restore_sec_cfg() runs, risking an abort or timeout.
-
-This also bypasses the ctx->secured_ctx check on mixed devices, flushes
-later banks while the previous domain is still enabled on them, and scales
-as O(N^2) in invalidations and sync polls.  Invalidating and syncing only
-the current ctx inside the loop would avoid these issues.
-
-[Severity: Medium]
-Does running qcom_iommu_tlb_inv_context() before re-enabling
-ARM_SMMU_CB_SCTLR widen a DMA bypass window during domain replacement?
-
-Earlier in the loop, clearing ARM_SMMU_CB_SCTLR drops ARM_SMMU_SCTLR_M and
-puts the bank into 1:1 bypass mode.  Running the loop on re-attach while
-waiting on qcom_iommu_tlb_sync() widens this window during live switches
-like iommu_replace_group_handle(), letting DMA access arbitrary memory.
-
-> =20
-> +		/* A fault can be raised as soon as translation is on */
->  		ctx->domain =3D domain;
-> +
-> +		iommu_writel(ctx, ARM_SMMU_CB_SCTLR, reg);
-
-[Severity: Medium]
-Can qcom_iommu_fault() still observe a NULL or stale ctx->domain despite
-reordering these lines?
-
-iommu_writel() wraps writel_relaxed(), which has neither a compiler
-barrier nor a hardware write barrier on ARM/ARM64.  The MMIO write
-enabling ARM_SMMU_CB_SCTLR can become visible to the hardware before the
-store to ctx->domain is visible to another CPU handling a fault:
-
-CPU0                              CPU1
-qcom_iommu_init_domain()
-  /* reordered ahead of store */
-  writel_relaxed(reg, CB_SCTLR)
-                                  qcom_iommu_fault()
-                                    readl_relaxed(CB_FSR)
-                                    report_iommu_fault(ctx->domain, ...)
-                                      domain->cookie_type <-- NULL deref
-  ctx->domain =3D domain;
-
-qcom_iommu_fault() reads ARM_SMMU_CB_FSR via readl_relaxed() and passes
-ctx->domain without READ_ONCE() or a NULL check, so an immediate fault can
-hit a NULL pointer dereference or use-after-free.  Using WRITE_ONCE() with
-wmb() (or writel()) here and readl() with READ_ONCE() there orders this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qcom-iommu=
--reattach-v2-1-4bd39b1de94d@oss.qualcomm.com?part=3D1
+Best regards,
+Krzysztof
