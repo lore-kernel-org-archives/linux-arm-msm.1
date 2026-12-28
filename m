@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798453236;
-	b=4KUe+8JQjo4rI+3qmxpR4UvY29qGRwvi67hxll3olcZrr4JSQVqG8gqpf4EJpr3vV0OY
-	 Zy2vaOfyEmU05vxo4ihayhu7M/YUIN2XjjkihbZ1+T26bFh9/oxx+9xJqAOFxtNHuF3OH
-	 e0E0osVWCoo3RV95z4+a+sS12x6qQO8YH+7FabxE3qsj0CMPpCo6P0g5j/Z0eQr82YDBa
-	 c82Zb5FT+tDhrAQY6wQfI5zsY3y0w3Kqqs5ZpCQP0f9TcQSjidJ2usg2MIN8TYnGaA9gG
-	 CKTXQaY/EcEXZoM5waFXsG+hrhSn2ZBDoYYYH9H/ZSG/cZwfOl2ytJ/ipA09sKwQcFA==
+	t=1798453237;
+	b=GGTr3FHH7FSmdbyyXtlBl0D7aBpf0Q7A2Qx1X9QfQ2/pVOIvz56MCLfSc8/gpDaa0L8T
+	 r0MjDwuHdtRrVXE8LJZ3U13nyopWBMoF5COzc2lRSIaV0UbZdRAL7g2afG0nf/XylUpjJ
+	 hfmn0zlHXno5livTAY1SeeKL8eI1r/Opo+XFAiqYEL7q4Oed5q1Lb6nU1GXPvx8uh++A3
+	 PxviXY3waSdl971mc1/3rActbfaX5UawY/mEBoyePbAylCnyrZf4orQAyF0D8m1kG92lo
+	 ZrZp2bbxG9AK2o4+9cTPpMkRor8QEaB4svyJLAY/SmF745SDEKJcYlOtDU67Czf41RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453237;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=4ieSdwSjUNSHsWdW1Yy68bf6BSKHQSJkyQfhu2TEMUc=;
-	b=yYLpcVStLMUEji+sVETZO9a4H8NZrRbLxeOdETYdgUW7h3fU+Q7To3dKDHOycdZT05dm
-	 Fpa3L27GRhA0TT7thQoSX5+vIdqkjXWJxjjxQcoYCVWlUZGJ7OGbNj9sH104OIh5we64M
-	 BErg4bUWiHHvLjZaw47jBz7x4cIAUVNfH59UaLEEwEcZydXbh82YnrforjKnSopuOVF5m
-	 EKzJIHBWYvIAAXhiLSSH6TCGKajxGpcmcBPLOEijmJThlUnS45CnOFn0dbKyPXGr/QVVJ
-	 kXufmMHBXjpkrzbec5r0WKgGdJaPnHt3efgwhlwG61VsnzH4hSxIdgoZt7x+qaGQaVw==
+	bh=Ip2D1wU+LOWZenQk8hnNUORj6Y9Q487LVDWqha0FWiE=;
+	b=3u5qQo2mXQ8flXzxYW0xS9vH2FjbcFy+aUn7kC9QdtjXnqNcOZ3YHA78B3WpHNq4droU
+	 Mg/nEy2mrfseu8b1wIciEWHMrNR6NNSK7Cx/TdqLN4meDfM/o9W9DPYPOPmqCE573lgQw
+	 6+oBPhRY3vgGdMyMN7Z1m0ifaTnvxEm4N+S+dhajjCwW0lheBp+77pJPVdWGjbhd0zr+k
+	 dXFSx0/mLinem6PtZB0aQaSzOeuIVpUtKomUthtWstofZy9MovTSPxjttY8QbvUsuig4E
+	 dgrDYdOYpMDlNXCoGjOLwOiiyd6Gfg5d+GzonFJ67UusqilXdvGdRMDEKVzReIRjD5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HrH+EniR;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s5PTLnSd;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24665606A68F
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24665606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219FC606A684
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 10:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 219FC606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HrH+EniR
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-49d05d51553so35631455e9.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 02:20:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s5PTLnSd
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-49d05d51553so35631635e9.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 02:20:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798453234; x=1799058034; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798453235; x=1799058035; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4ieSdwSjUNSHsWdW1Yy68bf6BSKHQSJkyQfhu2TEMUc=;
-        b=HrH+EniRYp8To4+y72RNBdob7kIHh1WIqEa8GVa2YlifYPF+rs+W9oU/t/T694UgDI
-         E1LQf6rWtg5V2NVWAv7HonwEn8jdMWAljddpkqYpw0pmSzeUOmzKBHyVUPk/ktZRGvHe
-         MMJ4hB8gSD3U/yNNAdH/lPNFb5XyMQrehJO8X0KCUV4PLE05Kcn2ehi/jguA9Lg3IBBH
-         Aw0Qr00mBz9cWVvfMVFi79OTfG1WN0QbEV5L1G8q14g14tWJOdD5h34PbC+ojkISH73k
-         mV1X6/bSafBBwyJc7Dg3pbenEcwxO+E+35Hw5O4nXhrIFnw8o5EjGCJg9t6h2979F4x8
-         vVeA==
+        bh=Ip2D1wU+LOWZenQk8hnNUORj6Y9Q487LVDWqha0FWiE=;
+        b=s5PTLnSdiePD6QfJrxBHGK9wL9yHcSj42PgqIhrIjSOznSAUI0GHpUIhtgLTtY8sTS
+         2nF1F1ejHKZzS7mi+xQj3eWgF1RcN8Yxa4hlWtHwctadnWnOMzNC33iif5le7a0Bdlmw
+         b9S7fWh61RgzkjSS3fXfKWY9yNHKMn5dtRKPerCO3kS0iX+SQ8JAxjSF9Mf0qwPvqvmq
+         vwjkV/6ivT5iEQyLP3sr/TRp9YRR5waoRny4l7hZMNleZrVwsiqYbRxRYJ2bnvrSnn0S
+         FhUHLOdfUaIVdzkXjq3SGqkT+JVaomHgw++Nkflql2OQHyL1ijJRUXcU1TgMeVhELO+R
+         Legg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798453234; x=1799058034;
+        d=1e100.net; s=20260707; t=1798453235; x=1799058035;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4ieSdwSjUNSHsWdW1Yy68bf6BSKHQSJkyQfhu2TEMUc=;
-        b=KXzZcN3o7TzeQoa58GfOpS2JwzmQItWMWYnRgwZpOtQ4LaDIerd7Ip0ToE278Rbpm3
-         kiY3+4fyxupQreH6E9KRtgvO2vcCO344CuVHMzNufypaeJs/AmzrEfo+Ok/FkOc5h/gS
-         V0X3MmmlCXeUF96jC6pnti7ThCaHg2XfoT3sJvUp79zhbTsPY/H8ydivUay8kmxozwQm
-         ExtrzidJZgMjv8UlQLQ+oJWSlZlfsiZiV9Mt9UFgC6r5USLqPMBusbUrvNdy6qjbJvsh
-         6lWcfm+5MLn5GDNblutbY5AgaQqAv+CpFRzwa1STZ6nkAiah09L+IARnHHKpRBtWzkBf
-         ZyPg==
-X-Forwarded-Encrypted: i=1; AL+hErEpR4YqIHqME9q9GkGq2/QoZBKZAVQIBhlElSHv2dozmSjPh4uZBcK6i7Uebzy40ibmP5LmUjbJ1ez3CHSb@vger.kernel.org
-X-Gm-Message-State: AB4q+uEirA2MZDexblFRqGbhQ+PhLTwxy6AUtdaW2CKNhJ+4V3F8+OMX
-	gWnPAVt2NRtFrMbHOTyX3LrKFkw3DdEIjylC8c1cGYHcYe6CEV6mDUie2VifhgaPdjU=
-X-Gm-Gg: AZFdTZcc0LxGZeYS4F8lCL3wmC7adk5g7Z10uthv8jopYAOhkqwyHoQ+yyZqSnRcbUe
-	UVnDXJQ+fjnM0mzR/4VspWe8j7wp+H1op1d53dXPanhS/GXaxl6CRrALUUE3uUtnjq0i10KT+pC
-	jMkgPS4pmnrD8KCEjhVd6UZujhaKROS46s9weppR+HOTR7mLA32wiADobnMYKfIBV+9FIYQhYra
-	xFptZuEfHoBN4+GK3lOwjsAxL3lwAjgyz0738+f4k8C0aTVcDVN824PvrwNm+hs3VShYqyqb4tq
-	AVHSG8c0v6zZwkPtJ7IxeEPHr3ohPhYiQ8fuUGhpqJIwTlcnrsOKcIAtxgzC7NW012n9yLeIQSs
-	ZLYi2GZsLHK/cIWowOAAt7xfxEtvA2QDE67W9WJht/IlRVM3aq2C24Is667hjgxpoi2HmJzFHa4
-	NoFJI/ALZdIM1qT1KMEA2OTkVDhLtaf7pIVY1dFb0JDkhbTSdPBeJrzvfQKYN9RNEFPH9JK7o0I
-	r2k3p0FHtBIBrRUbrIZeyJJ28fS4SPjp7PQMvOrxwExrq3cg5/D7Fq9m/+COwQo3Ybi9BFkKylU
-	aiE1qknXzuJC7VCVJk56tXvpOfJvWMnGapb24rGmQ0wbjlDjnQ551uFgKFXw
-X-Received: by 2002:a05:600c:e41a:b0:4bd:46dd:e650 with SMTP id 5b1f17b1804b1-4bdcf85bdcdmr247831105e9.1.1798453234552;
-        Mon, 28 Dec 2026 02:20:34 -0800 (PST)
+        bh=Ip2D1wU+LOWZenQk8hnNUORj6Y9Q487LVDWqha0FWiE=;
+        b=Jw5KTzknDnPrlht5DZ0yp4oYOrKlhb7jvV3CSpIf1xrSfvQykscOfmvx00zDy3RtPF
+         YwBqWt6fRjglghJW/laMkUVPwfPRQK2vfmCIZ1+rSdzqxw3jaT1ceU1l3OrlgSbzssHx
+         mFC/VvveQ0joRDk4ZH9AnKpVhlnQ4FnOiFuVbLk0Uh9D/RONJdCYx0hkSMDCP1bCbgIN
+         NAILAOURQQaSaoP0cAB+38mXsncSR9CFOYDQWL1zs42ZotpwdL4bjn1dBMwFoIkdFG4d
+         Zq7Z22dnARIMI8Be+CX6SCsmfR65HXXkGDxP/H1X/MmXI1e4ZWl9+oyRCxmudsGBEZwd
+         7ESg==
+X-Forwarded-Encrypted: i=1; AL+hErHPqmSncqQOTnK2CKNbDffxz6UTtXewWL8PA9mnBY0TJZGIMt5tPn624CMziUKCu0VdfJVlNHCrigz7Cj+2@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWINhaJG4Xdtuo/QxpLKDYmt4/87l4FcGNSBvFkBK2zq0U+ms/
+	/uZZm6TmzI015DWq1QZvtTWfreaFPcpzV0g6mYXXWFNmceMz8U/gHsNTSN470oX1L3PhTAgb1PW
+	iT0zn0yo=
+X-Gm-Gg: AZFdTZdYGGbu6q2fT7fG9XXT9XlTgesp6UwOfr/CIE/bWEvz8fgFvpliMtC/bTUWQnf
+	vRXGQLQy9trnuRVfXp0nFTrQISJo9WC0uhntlcDnfuV3JV0IEkY4PvUI9n/3UlE/S8ERAK6JeJJ
+	Ejwd3AVvjlzH+2zIJn77FcrAq0PFcRcSeLuwsjIljbJY/VtoYV8b9jjA4OCB3YlNyYxOFYR7Lm5
+	EYra3+Ma9V3iOVsiBytg2OX+w9I2t6mZ9NXOy0VKQvvOnyc/9f3EDdepKNq0YYFcmFCNWy5J6uO
+	9X69Uv3Pohx3rgK5QqLtEAgmdcbkYwPHUVkfPzAz1yBS21D9QAJml+lBD8hM+VJQgB689Hg7dFS
+	40fBXmCcZ+KHIFF6H/Gh/0IcgAtM1sLElzpHhkJE8nxEBbnSaCfgERMUP0UpVrL+n+t81rAqV3/
+	jCyIdJ/Z0Oui0EbF12ISVwc/bbdc95IKLqVSQrti/6UbJT/Ppn8IbPZ0Tyqhb7ZumR5bX7sP+00
+	BlGNJ33h7Pq16ADRB3u0vXyu1IwucvlU/WW6UQvkmFT1WF9Z/rbIAwXoo7QvnC4F13VJI9xgsLZ
+	cO1VtZxf6uph7w3JjvwjomnH+o6DrdhSX7RYnYDRkLVS+3MpjGoRm7mTQOCv
+X-Received: by 2002:a05:600c:474e:b0:4bd:b51c:44e1 with SMTP id 5b1f17b1804b1-4bdcf8d0f7emr307269505e9.22.1798453235464;
+        Mon, 28 Dec 2026 02:20:35 -0800 (PST)
 Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm62533836f8f.53.2026.12.28.02.20.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef1efc1999sm62533836f8f.53.2026.12.28.02.20.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:20:34 -0800 (PST)
+        Mon, 28 Dec 2026 02:20:35 -0800 (PST)
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Mon, 28 Dec 2026 11:19:45 +0100
-Subject: [PATCH 8/9] dt-bindings: pinctrl: qcom,pmic-mpp: Add
- drive-strength
+Date: Mon, 28 Dec 2026 11:19:46 +0100
+Subject: [PATCH 9/9] pinctrl: qcom: spmi-mpp: Don't add the GPIO pin range
+ twice
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -94,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-spmi-mpp-fixes-v1-8-6892b3a73c69@linaro.org>
+Message-Id: <20261228-spmi-mpp-fixes-v1-9-6892b3a73c69@linaro.org>
 References: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
 In-Reply-To: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -106,30 +107,46 @@ Cc: "Ivan T. Ivanov" <iivanov@mm-sol.com>,
  linux-gpio@vger.kernel.org, devicetree@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Both the SPMI and SSBI MPP drivers use "drive-strength" to set the current
-limit of the "sink" function, but the binding rejects the property.
+For device trees with "gpio-ranges" (required by the binding nowadays), the
+gpio core already adds the pin range while registering the GPIO chip. The
+driver adds the same range again, so it shows up twice.
 
-Add it with supported hardware values: 5 mA to 40 mA in steps of 5 mA.
+Only call gpiochip_add_pin_range() if the property is missing, to stay
+compatible with older device trees. The SPMI GPIO driver does the same
+since commit 149a96047237 ("pinctrl: qcom: spmi-gpio: fix gpio-hog
+related boot issues").
 
 Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 ---
- Documentation/devicetree/bindings/pinctrl/qcom,pmic-mpp.yaml | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/pinctrl/qcom/pinctrl-spmi-mpp.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/pinctrl/qcom,pmic-mpp.yaml b/Documentation/devicetree/bindings/pinctrl/qcom,pmic-mpp.yaml
-index daf4c1c03712..c9fad3459557 100644
---- a/Documentation/devicetree/bindings/pinctrl/qcom,pmic-mpp.yaml
-+++ b/Documentation/devicetree/bindings/pinctrl/qcom,pmic-mpp.yaml
-@@ -112,6 +112,9 @@ $defs:
-       bias-disable: true
-       bias-pull-up: true
-       bias-high-impedance: true
-+      drive-strength:
-+        description: Current limit in mA of the "sink" function
-+        enum: [5, 10, 15, 20, 25, 30, 35, 40]
-       input-enable: true
-       output-high: true
-       output-low: true
+diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+index 9236026430f7..4611b95bdedf 100644
+--- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
++++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+@@ -1014,10 +1014,17 @@ static int pmic_mpp_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
+-	ret = gpiochip_add_pin_range(&state->chip, dev_name(dev), 0, 0, npins);
+-	if (ret) {
+-		dev_err(dev, "failed to add pin range\n");
+-		goto err_range;
++	/*
++	 * The gpio core adds the pin ranges described by "gpio-ranges", so only
++	 * add them here for older device trees which lack that property.
++	 */
++	if (!of_property_present(dev->of_node, "gpio-ranges")) {
++		ret = gpiochip_add_pin_range(&state->chip, dev_name(dev), 0, 0,
++					     npins);
++		if (ret) {
++			dev_err(dev, "failed to add pin range\n");
++			goto err_range;
++		}
+ 	}
+ 
+ 	return 0;
 
 -- 
 2.56.1
