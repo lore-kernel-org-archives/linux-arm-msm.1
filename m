@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798465464;
-	b=Lw6Qkjrmb6aZpH5ShnGwSpjZbrbxedM3iqulVZ22pGxERZ8/NdWzcYygoLdO+dVTSlsX
-	 /iG7OHjcEKFCLFMxb8Od6X4RzzPTmqJOWZf9eMQOGTJVWOvyFallCXnIirHFNZjzEMcdr
-	 dhhWQiYmB+GjVS4XxQcrF9ZaphETqgZzBg1JYvfnCJpFPQUkzOcGb+IsRi11ojZXZsnY5
-	 IL2QxXakJiwtCrGQpL9L8Tx55A+IDfZ1j7J9y5mCJdIRIdvumt1jZN4f+HEq3KjykgcbK
-	 2Kc4TeCgT4d0+T+TZs7gui7P+E7OQPZrXERgT1YQUQl6g4vU+1C+zKt+IdMeHGdA4LA==
+	t=1798465515;
+	b=2ogG4k5MuMJbfcPbSWOngz2rAj7JkTbrMf4RpuZYmlvCNdQZ9uLz4Yo3oyAwA7w2n13H
+	 TnSeSyWbi0Uwgyr4S2sP5xUB6+yWJsasJOdwvPbxa2VF0yRXFGkY4Gq2DkT2/aPOs/r1o
+	 FCiqb3SZAEctdOW4DO3HZUQt/qnO88kbWNgtbl4adlNskNfT3i9/KKdG0kB8EE1I/l/GQ
+	 k/KzUl0ZvV+T426XDWxJRIJOuhlzuR391pwG8VFQkJAy7bWLDy8c3kuBCOhGDhWI8gkrF
+	 sVYAyyUyp0iIbEAZV0nqUyPcQpUapIc/dH5V9uDpouALKI5yYj3mmeTa9nsmDh4pN2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798465464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798465515;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mtAH148lNj+6QuBDSlvYyVqFVDgc6UTGWCEf/i1boBY=;
-	b=l73N3DMd2zfkQTTxzvhqIHMylBnGS+EJl56JNFVti3u73Lqr8Ur6561iC/A7fxeM6I7E
-	 qaR0EqsUSQzkc5mNsxp96L4uFfPjrKUEb5CsCH1aap6Zz29WbVCXB66Yb0vR9Jh1kAkIl
-	 9XpW2NTUYU5c3hNnelHxyW/+wE9PtVmmqgR6wpIrRTNX01XHqwrrs86G3Dv0lnFIZv5l+
-	 vfmc2uheQurPKi96iwpOSkPyWoySFVO6NZFnyWhgePsSyQxEND3axTJkTmEacEaoPrlQ/
-	 sXazRwe1M7d9Dzd//VdBvCWJjgIIheZcUBhAo2n1GDToRblqjjkz4o88IG0FhJS2VsQ==
+	bh=Q1aw92S7il1pahElYsDi5QQSrMU3rKt0zvqUXE27/AQ=;
+	b=hOL2/IOcmPjJE/F3JnaopVGZrjbboubwYJ7ZZa46KxAlNvG+n1gTDvp1l8Nf8zoYydfJ
+	 g6MlzzeaTlFEhNPJds02grrtkly9pN3oU4O3nWQUyYk1uCJbG71qTHJvwCaosZBJ1k1oB
+	 dBtcCsDDrSwn7mGRlke7m3ZOSW4f+o5521pIOJT8nkPhFKCogPhMIxoKNbZGuFLTCPAz5
+	 s00JmBZc25qYVsQaeBMOk9qxdN7WBCRn+/YcAhPtM02DZWnNjWwOpeCuAknluE4FUXHeU
+	 O1bmKYhpcSOqgzOzw0Y4C3FcxwRrPzJtVv0kbQYYdJ8+oXr2nrf+TuHs5s2QxfEa1Dw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYFiaWtw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u852vtr6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2748A606A683
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2748A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4A1606A684
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 13:45:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B4A1606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mYFiaWtw
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b7d0db49c8so43361657b3.0
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:44:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798465462; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u852vtr6
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b92a98d179so27127287b3.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:45:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798465514; cv=none;
         d=google.com; s=arc-20260327;
-        b=V3JYat7IwWfr8uSuY69vk1XizTDPLuQVxmiSp4KPHA86cOTGtWHA8ivoDz/5DnFlmf
-         ZuOElcWK/dhcKVC5Hd9svIWp63F2+tGxZASbErwymYC7//vQY9Kl8+OUjOZcqcUaUWHK
-         Q0WfBnC+dnjYIsDSkiUVWx9FrGg7Q2mGdhylpN82ok5DoZwyVv1HqvGOZqJMYsGj8Agp
-         JGfK5S4w3QR9Syvxf86a3LNAX3eD7InoZwr2wBgftHkfwFThU4Xal/TI87128k7uFu9W
-         Bff7jhSy6JdtNcwoqsnEsq302h4LN06Afpd/K7ehPEKB5fpq7tXwhqHap3JnYNyWN+fl
-         b7Gg==
+        b=Rbp1UFjsjrj30+zhpWeFzcOaWFXAEZvJKUdf88ojdDHnZCI6HC1sfGeOPp/4bZLhXb
+         XIKyDed0JVIZHC1W/9913EdUjXFSAyrYBDCCQBurRbZ7pYZp1rjcOBrt2GR4BQFp2agE
+         j1g/LgkpFT3FxrK1OD3w3d0bGvXqYj6bFO2s3RJAtj2XHMft5KMoLjZiKaMhwaoFg02F
+         Q06I/NBd1DCu4m0HzIdnMY8dCcVdP6oTYJdkQOyDUe7Na7/4yc0/n70lP34FG3msBz7g
+         y6i7v9Zc/QSlEOcVd6KPDNK4Oo6fJi/A+FcAmfNXBsci67DE9Nm3xZIxptXRh4pDrt9D
+         J0AQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=mtAH148lNj+6QuBDSlvYyVqFVDgc6UTGWCEf/i1boBY=;
-        fh=G+gUpDvqtfmxEMOEGgLkb0BNpEBM0yyVGkJxbi7mJVI=;
-        b=L6Vo7foEpYFlNEUY2nqDrrfKjAF32g+6zzIJpV0hhRCfbqdOIpUsRzok4forK9SqJo
-         BdkseT8pAoj1V2PjJfzvfg09JjwRNSk5eKx+Ke4vNud1g7RRUcpG+hrWlQKdNu3ue7uX
-         rath4yRe8kq2KfKTt7DWPz416TyI4Cnlxuara/lol8NgERHawDRZTDZC/cP40eIhegHZ
-         6eHYjvyBsMnlLX8tSt/wqmqzQmTRFvV88nOFjQblUlk3X73Z+wlg928rcwlhRrbUupcg
-         KeMKF2g+N0PiGeNQcBHwGpkYhxJ7VnuZ27utL6znoPrSNIRwtRrTr9Kf9YKMrVFvnbgt
-         06bw==;
+        bh=Q1aw92S7il1pahElYsDi5QQSrMU3rKt0zvqUXE27/AQ=;
+        fh=DRqQICZmclWjne3RygkxeYDQv7pRKfG5zJPUZsMaCWA=;
+        b=clToxYwRRnk/b5ItusJr0HNWf+QmHMsxJJrr/TNS99n4trV86ZoM+ffiPrCHJjYeHC
+         5C6ElQLUxzQb6dZgxW1flHObqYAlLpyjv0SaTRiDhGByEK8TE3V/5uWm1pUIlGeU8gy+
+         UkRT+6tbbxPitN1lYJDwymF/jRCElNI3YWeP7HJ+7+yvlI1x49FGMJlou8fPZ+uOvXDG
+         lEt2tVXhP20uTmFFeB259A7juuJP33VFu7cXitJYli9dqeXYEIF8bPNif+xkLr4ScWhh
+         Tb4HuKUSYncGbi54KvqJNMkKv+/qfSHzp9hh2mveYCr+mj9MNCsAQy9jVHKPATCcuFPb
+         3zvg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798465462; x=1799070262; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798465514; x=1799070314; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=mtAH148lNj+6QuBDSlvYyVqFVDgc6UTGWCEf/i1boBY=;
-        b=mYFiaWtw8zsDQX6PKlKvet24IID+tV0Ji0OWKLdL9buP15fQ9bUSlTRP6SGG7pZW/3
-         mLHdPemwCoLPV6+jql+p0Mn3+7iOLavKz8H1Ma4jqYed8iQ3ROQLXQ37cOcomeRV1+jf
-         3Ws/1OSMIkDoSIBdPvbDROmndK0AYqE6YtBaEUBnAHj+HvRNdwp+4dyUQgh+Zf9CnGyQ
-         f5YmcnlRNcCz7uJqYiq75gUaEsDghQwEampSjo8cUzwdnKStb7glaVgAiYjJbnKhoOSW
-         50T75juZSq2XNrLex1a6X8cSvLC9Rt/gMzTaKX044+If9vplIiP+AGCNXPI+hjJZNrKk
-         cGww==
+        bh=Q1aw92S7il1pahElYsDi5QQSrMU3rKt0zvqUXE27/AQ=;
+        b=u852vtr6LO5arGzVtdmAXq22IoDdGUgiSWNQQrOfMWPQ2YfxZzoBd6OZrGfq/7UmJX
+         OakCADJzT1RECrM1lsVeTl+SzVt6ZdSarYre1x43hOeXwqwWyxoL6DE+oKceoSCFUbb4
+         uFBMFOGrPlUUx0bOiIttA9cuwPPHT2Kafh+pnQVwwbbJ1Yg0aucvNIQFdLkZXmEkHqaz
+         fHlDVLZPL0MZ4ZlYCdBjmRO8JpXH8h6aWEU2z5oaPZpkv30+BxhuvQ/Zs1OXJcsEhRQd
+         6dBXmo9OgKPYUePRXbI3VfpKvy8++jh5InCuNKZbnI7yDEYPuABdbJxbC05zui8yVMVT
+         +i1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798465462; x=1799070262;
+        d=1e100.net; s=20260707; t=1798465514; x=1799070314;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mtAH148lNj+6QuBDSlvYyVqFVDgc6UTGWCEf/i1boBY=;
-        b=lGgphHk5cE1F8znDKeJcxtTzRafn9PhLXUWnikirZ9JH4cQ/vcA4Px9hcsTPnzVYLn
-         8W3Ao9mIMxS4gbNz8IbQpp1c+0dmKLg6RVzZhE7P3rdWKq+I4Qrwbhh4Ws++rIhzvL1W
-         3Om2c+n47k33CVVce2dPAnQwcfV3NV3lijxCa4AhPAXFaKvXyeOsAntrR9kxbMGGBJwb
-         GBLO17awOGFeTfhq4MECoqECqQcBGU/3r1g2jLfZebovQLFWs2RxLUtmCeRc8CNOoXUd
-         tl4h8011UBi0425SwTxUC7x5tRiWEE2VmDsvti92r68cNqBZRbhqMivIku4EghqlMM/8
-         DhNg==
-X-Forwarded-Encrypted: i=1; AL+hErE2Yu6yVBLIA3ffMKsAqP1SadxG+ND7MX2b/WTHYKRAuNSmTwkLdwefuG4qgqaik91ZEq29x193N0YQXV5H@vger.kernel.org
-X-Gm-Message-State: AB4q+uHb8xMam2m4yVTEkngEzibtc1ElGpGHrMp1d22TQVSTjYdUnVSX
-	0/1LkaUkseND+2GQFnMjTR3M7dx/IOsgZpJbZ8A7g+1zqq33wyPjrfHTHq/v/JEsC9EjTbLieYM
-	R4/1fQYZ/QNacbQ6acJy737a6VskBIZs=
-X-Gm-Gg: AZFdTZe8deHfSdf6ueakZwBRPiDT6TxBD5mxLdRrmU6fGOHJ/erOrZ1heCS+Zh5bJK6
-	P1H1O005vk0cRP0QBzddfA/mTIS1RdYHryIyO01iGE52HMpc/Wc1Js9K7Z0R3FdT11Q/sSaNO/T
-	YhKL/yXjLnOhl4U4pDTwG0egwo96uDIyRuTteNjixdkOCi6hqvssbYz7Zel40glCLdozlLq3wqH
-	pr8BGNBtAn3r8l3sGzz8rPL7Mj5gARt7Q3tWULbTMMAD/uN27PK6kJL1HbIOTc7Yw6srbvi+GMX
-	RplfeLMUeuBM10nVysLFQlBTDHu6a4Yqqnlk9vnDpQ/pm8qy89YWUMtUWtUyr0ArXQrdKH3okN3
-	UzOAyykPcljv2Kll2w2xlgukO6xXbysreFCm81+x8Y+d6GguwoNuQ/5J8NC3jr2hsNI91VmQWys
-	BvHw4Fo6yVXng34QUzUC3CmtU7LXPOuX4OSzOPSN2QbtZRoctZQZy4phfADFM5ljxqGZH079Bz9
-	g==
-X-Received: by 2002:a05:690c:34c9:b0:8b9:3800:b664 with SMTP id
- 00721157ae682-8b93800c2fbmr34198067b3.67.1798465461942; Mon, 28 Dec 2026
- 05:44:21 -0800 (PST)
+        bh=Q1aw92S7il1pahElYsDi5QQSrMU3rKt0zvqUXE27/AQ=;
+        b=P4dApdjB4JFXvV4bZ2tCypOLXpYm4swvfbfmznqZJVft/Hkue2lGEtJSP/raN/m4yM
+         gZxSguiPKP4Q3XnNeo8JXrkOfP3Z0owwc6WMziuOGnpHJx4Fs56nhWJ0HOVbYaOKrwW8
+         804tFxJwJbpipvsOoERzwAyl3QLlbAeR6RwgPO56AiuCJn2bvRyBf4GLkcArR2rAPJtK
+         qpd2ilIMEjcWePIY6IN6xPsptk4YzoSWr1nkHlBddsPDRLIQ6l2/On0nC2enlhlin79Z
+         +2RV8aleROtmjrB8By0O/OxRYmFugY7U/rYW5oAoVL8PsHHwPtgDOMeGqDJB4zobOdHu
+         3K2Q==
+X-Forwarded-Encrypted: i=1; AL+hErHGP4j0kzuHPaIkAfa3hWY8EI2oB6Wdgi1ZW7ocf3g6MigVHmdt8JeNIVz/Q8mxF6oNG4foOXk/DR+6dzXK@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0tp/w5Du8EsPWIS7+EAdkkSqclbg3IWW1HFIEmwL0NZjYLDOX
+	n7TFgEBZTW7yTE/We9i1EWDtTC7Z6P8NBqPya7F/90JkjDl3AbdJziTwb2jHNC/MIkuom1YQfVj
+	Z/4gNukztdAVUklsoU5itFwOhqd7IFepC+874GUJ1qQ==
+X-Gm-Gg: AZFdTZdvLNr82sYgtiaEXuwOVGZZqFEIZg1m3cZIGwYyuWxrZDHReYP7c1dyEef0eYC
+	EQ2uhaQ6Ux2vejrdMtBmKCAVUCyBxD00lVL0CwkSmyrM0CSDsq8V4YIxFZczf3ROZwupuE9kdtU
+	lVtaRuCbweQQcUUgvf8yuH19S7PrMigzXvCwMXjvuQB/woeZ1+J6FRU/NBiUM3WJAHE2dv2L0K8
+	jtRxRgAXmCwBXhKZkIMu2aBKYdBnPN7bwr76m9eg7jvFvD2/MYuZZEtdfmmhDRjO4ekRD2+L+jx
+	0FKsdz2N1OFfnmdHiR6d4ncja98aTtNSye9CJ1tqz/Sfwoo3hQ05IfM9anyIqIw7TwR5Tab+1v1
+	qQwmoDfkU9i/Ae+r2Dusf+gZ4+M7zmAMrQvX4eMA67L70Xl8EWIjNSN46cLQGlX/BhHQAWtul/8
+	oxsaSBYyABThvslHv9j4tF5sc7yb2+Ccj4WJ38bo5VNVjJBQ7YcbZSchaoTSqo6VQvs+7RRL0ao
+	bE=
+X-Received: by 2002:a05:690c:f13:b0:8b9:3456:48a4 with SMTP id
+ 00721157ae682-8b934564ac6mr35823977b3.29.1798465513534; Mon, 28 Dec 2026
+ 05:45:13 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -106,166 +106,119 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261228125528.482525-1-robimarko@gmail.com> <20261228125528.482525-3-robimarko@gmail.com>
- <sashiko-outbox-290430@kernel.org>
-In-Reply-To: <sashiko-outbox-290430@kernel.org>
+References: <20261228125528.482525-1-robimarko@gmail.com> <20261228125528.482525-5-robimarko@gmail.com>
+ <sashiko-outbox-290420@kernel.org>
+In-Reply-To: <sashiko-outbox-290420@kernel.org>
 From: Robert Marko <robimarko@gmail.com>
-Date: Mon, 28 Dec 2026 14:44:09 +0100
-X-Gm-Features: Aa3M54pkhBfV-RKu0ZCuUAM2xF8nwUGL2TrGzH7WPcz-c_aAX0fj7l8hZQwL7lE
-Message-ID: <CAOX2RU6WsewzM_qFgdyri9cj9hehkTVr+Wwrp0v5wKB+Ks53PQ@mail.gmail.com>
-Subject: Re: [PATCH v5 2/7] pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
+Date: Mon, 28 Dec 2026 14:45:02 +0100
+X-Gm-Features: Aa3M54p3jlmnmEgtuANGks3uAcdoFxYpKoAhhwhckX7l4IbV-RFdQkXqibclMlc
+Message-ID: <CAOX2RU6Xu+RvHqgknnQwgoWjX=fFaG_V7b1r5j50-LXHkzi_eA@mail.gmail.com>
+Subject: Re: [PATCH v5 4/7] cpufreq: qcom: detach IPQ CPUs before CPRv4 removal
 To: sashiko-reviews@lists.linux.dev
 Cc: devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, robh@kernel.org, 
 	conor+dt@kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, 28 Dec 2026 at 14:12, <sashiko-bot@kernel.org> wrote:
+On Mon, 28 Dec 2026 at 14:06, <sashiko-bot@kernel.org> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] pmdomain: qcom: cpr_ctl_disable() does not wait for CPR4 busy
->   bit to clear
-> - [Low] pmdomain: qcom: cpr4: cpr_get_apm() reads private
->   dev.links.status field
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] cpufreq: qcom: private links.status and device_lock in
+>   qcom_cpufreq_link_cpr()
 > --
 >
-> commit 1d959d7348ae8442959273e6cec4e8a7b1731b9c
-> Author: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.=
-org>
+> commit d4929e54a970c5861d2da068c626e3953d009d18
+> Author: Robert Marko <robimarko@gmail.com>
 >
-> pmdomain: qcom: add CPRv4 power domain driver for IPQ8074
+> cpufreq: qcom: detach IPQ CPUs before CPRv4 removal
 >
-> This commit adds a Qualcomm CPRv4 power domain driver for IPQ8074 that
-> derives CPU voltage corners from SoC fuses, exposes them as genpd
-> performance states, and handles closed-loop voltage scaling and array pow=
-er
-> mux switching.
+> This commit adds a device link from the qcom-cpufreq platform device to
+> the IPQ8074 CPRv4 provider during probe so that CPU power domains are
+> detached before the CPR provider is removed.
 >
-> Link: https://lore.kernel.org/r/20240708-topic-cpr3h-v15-9-5bc8b8936489@l=
-inaro.org
->
-> > diff --git a/drivers/pmdomain/qcom/cpr4.c b/drivers/pmdomain/qcom/cpr4.=
-c
-> > new file mode 100644
-> > index 0000000000000..418090c787f91
-> > --- /dev/null
-> > +++ b/drivers/pmdomain/qcom/cpr4.c
+> > diff --git a/drivers/cpufreq/qcom-cpufreq-nvmem.c b/drivers/cpufreq/qco=
+m-cpufreq-nvmem.c
+> > index 74abb3f47081a..1b9b8c154a50d 100644
+> > --- a/drivers/cpufreq/qcom-cpufreq-nvmem.c
+> > +++ b/drivers/cpufreq/qcom-cpufreq-nvmem.c
 >
 > [ ... ]
 >
-> > +static void cpr_ctl_disable(struct cpr_thread *thread)
+> > @@ -487,6 +491,51 @@ static void qcom_cpufreq_suspend_pd_devs(struct qc=
+om_cpufreq_drv *drv, unsigned
+> >               device_set_awake_path(pd_list->pd_devs[i]);
+> >  }
+> >
+> > +/*
+> > + * The domain attachments belong to the CPUs, but this driver tears th=
+em
+> > + * down. Order its removal before the shared IPQ CPR provider disappea=
+rs.
+> > + */
+> > +static int qcom_cpufreq_link_cpr(struct device *dev, struct device_nod=
+e *cpu)
 > > +{
-> > +     cpr_irq_set(thread, 0);
-> > +     cpr_masked_write(thread, CPR4_REG_CPR_CTL,
-> > +                      CPR4_CPR_CTL_LOOP_EN_MASK, 0);
-> > +     cpr_irq_clr(thread);
-> > +}
->
-> [Severity: Medium]
-> Should cpr_ctl_disable() wait for CPR4_CPR_STATUS_BUSY_MASK in
-> CPR4_REG_CPR_STATUS to clear before clearing interrupts?
->
-> An in-flight measurement takes roughly 25-30 us to finish after LOOP_EN i=
-s
-> cleared.  When cpr_set_performance_state() switches to a corner whose
-> voltage equals drv->last_uV, cpr_set_voltage() returns immediately, so
-> cpr_corner_restore() and cpr_irq_set() run before that measurement finish=
-es.
->
-> When the old measurement completes, it latches CPR4_REG_IRQ_STATUS after
-> interrupts are unmasked, causing cpr_irq_handler() to step the new corner=
- by
-> one regulator step in the wrong direction.  Polling
-> CPR4_CPR_STATUS_BUSY_MASK before cpr_irq_clr() would prevent this.
-
-I instrumented the driver to sample CPR_STATUS, CPR_CTL, RESULT0 and
-IRQ_STATUS before disabling the loop and for approximately 100 us
-after disabling it and clearing the interrupts.
-
-Testing on Qnap 301W (IPQ8072A) across 5051 corner transitions yielded:
-
-    captures=3D5051
-    busy_before=3D0
-    busy_after=3D5051
-    late=3D0
-    late_steps=3D0
-
-The following is a representative measurement:
-
-    ns_after_clear  loop  busy  result_busy  irq_raw
-    before          1     0     0            0x5
-    938             0     1     1            0x1
-    13073           0     1     1            0x1
-    24271           0     1     1            0x1
-    35365           0     1     1            0x1
-    46459           0     1     1            0x1
-    57605           0     1     1            0x1
-    68646           0     1     1            0x1
-    79792           0     1     1            0x1
-    90834           0     1     1            0x1
-    101928          0     1     1            0x1
-    113073          0     1     1            0x1
-
-It appears that disabling the loop causes BUSY to be asserted and
-remain asserted while the loop is disabled.
-
-Interestingly, the downstream Qualcomm CPR3/CPR4 driver also explicitly
-waits for BUSY=3D1 and LOOP_EN=3D0 in its interrupt recovery path.
-
-The driver already clears IRQ status again before unmasking interrupts
-for the new corner, and I have not observed any late interrupts during
-testing.
-
-While these measurements do not rule out an in-flight measurement
-during a same-voltage corner transition, polling for BUSY=3D0 after
-disabling the loop appears incorrect on this hardware.
-
 >
 > [ ... ]
 >
 > > +     /*
-> > +      * Hold the APCS device lock until the link protects its regmap.
-> > +      * Check for an unbind already in progress, as device_is_bound()
-> > +      * stays true while the core drops the lock to unbind consumers.
+> > +      * Hold the CPR device lock until the link protects the provider.
+> > +      * device_is_bound() stays true while the core drops the lock to
+> > +      * unbind consumers, so check for an unbind already in progress.
 > > +      */
-> > +     guard(device)(&apcs->dev);
-> > +     if (apcs->dev.links.status !=3D DL_DEV_DRIVER_BOUND)
-> > +             return -EPROBE_DEFER;
+> > +     guard(device)(&cpr->dev);
+> > +     if (cpr->dev.links.status !=3D DL_DEV_DRIVER_BOUND)
+> > +             return driver_deferred_probe_check_state(dev);
+> > +
+> > +     if (!device_link_add(dev, &cpr->dev, DL_FLAG_AUTOPROBE_CONSUMER))
+> > +             return -EINVAL;
 >
 > [Severity: Low]
-> Can cpr_get_apm() avoid inspecting apcs->dev.links.status directly?
+> Should qcom_cpufreq_link_cpr() be reading cpr->dev.links.status directly
+> and taking the supplier's device lock during consumer probe?
 >
-> struct dev_links_info::status is internal driver-core state maintained un=
-der
-> device_links_write_lock() in drivers/base/core.c.  Reading it directly fr=
-om
-> a platform driver couples cpr4 to driver-core internals; this check shoul=
-d
-> go through a driver-core helper or a fw_devlink/syscon supplier interface=
-.
+> dev->links.status is private driver-core state maintained under
+> device_links_write_lock() in drivers/base/core.c.  Taking the supplier's
+> device_lock() during consumer probe and calling device_link_add() under
+> both locks couples this driver to internal driver-core locking.
+
+The CPU devices own the power domain attachments, while the
+qcom-cpufreq-nvmem platform driver is responsible for unregistering
+cpufreq-dt and detaching the CPUs.
+
+Consequently, an explicit dependency is needed to ensure that the
+CPUFreq driver is removed before the CPR provider.
+
+The supplier device lock is held across the state check and device
+link creation to prevent a concurrent unbind from starting between
+these operations.
+
+Checking device_is_bound() alone is insufficient, as it can still
+return true while the supplier is being unbound.
+
 >
+> As noted in drivers/net/pcs/pcs-xpcs-rk.c:rk_xpcs_create(), driver-core
+> discourages taking a supplier's device_lock() or reading managed link
+> state on a consumer probe path.  If atomic supplier-bound checking with
+> link creation is needed, it should use a driver-core helper or flag.
+>
+rk_xpcs_create() also accesses the supplier's links.status directly
+and explicitly documents the remaining race with concurrent unbind.
 
-I would also prefer to avoid accessing driver-core internals here.
+In this case, allowing the CPR provider to disappear while CPUFreq
+still has active power domain attachments can leave CPUFreq accessing
+freed resources.
 
-However, device_is_bound() can still return true while the supplier is
-being unbound, as the driver core temporarily releases the supplier
-device lock to unbind its consumers.
+I agree that a driver-core helper providing an atomic supplier state
+check and device link creation would be preferable.
 
-Furthermore, device_link_add() can successfully create a link to a
-supplier that is already being unbound, in which case the link is
-created in DL_STATE_SUPPLIER_UNBIND.
-
-The APCS mailbox driver owns the regmap used to control the array power
-mux, so its lifetime needs to be protected.
-
-I am not aware of an existing driver-core helper that provides the
-required guarantees. Suggestions on how to achieve this without
-accessing the internal state would be appreciated.
+Is there an existing mechanism that provides these guarantees, or
+would introducing such a helper be acceptable?
 
 Regards,
 Robert
 
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228125528.48=
-2525-1-robimarko@gmail.com?part=3D2
+2525-1-robimarko@gmail.com?part=3D4
