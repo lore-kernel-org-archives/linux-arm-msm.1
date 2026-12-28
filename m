@@ -1,113 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798436399;
-	b=LkilaeHSx298iCneIETtYIkVf2c1swIX3fcAvcrrpcQAmQdaMXSUPEIq/nfvuSTzOSlA
-	 qdtKaRKYi9/PMGtVKO/9Xzzlid4Akezu9e9LCxdsZSz5WwuZY+FL1ZX57peQrw/DKPVQD
-	 20hCyrpurKKZW7g5jvt8kuRnYn9ex29Wn8amQDbfZ01FeqNRo8t059PeyauVJmMRSHw4p
-	 O7GoMRCGSsD67lJBsYWYWvf21YpaI5xjfaHKMnVrif5K1lyo2S+Uc0R8F5dgYZMJjAZxO
-	 wHnGv+HFHN1x2vmxM7n64Qrsw8QiTn/78AZW0nwEqek8oVb7oG24vniu9jZTOPYkWFg==
+	t=1798436802;
+	b=T10m6EVxzJh5VxpXx0iAQq83EaFWguhI9tEUfKQR3cPAQYFLl9D31hBrT4/xXMdLieeH
+	 CnUg89eR1vCNjrxwApLOZZIsNULrLBHmAMzMZmU59j7hJuXIv+nBT92DXVb7AQ2S/syz4
+	 0RIz+OGgTy1hO1su422lpZFdlck5jCHjxstHqeTKQRkICYHd8VYrxtdMyoahaQtRJ2igi
+	 FjY0jRknjjbwdF8SLsFdrnVnaN50BYjc0qsJ/5/bIsVvpEleWwlCDjxlzPPLeoUHNgT03
+	 wtwEQrkE545y4FuX4bULriG0it3THQ4x3TtWP9bhk+P82M+011dzzwAwwu9wirXbunQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798436399;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iN56Crwmm6id9xJNWFAjLVTSGnnidUYtDD6hjne3D0k=;
-	b=rdTdsJuo5Km+gG7fAM9enPNqZiWN00+cIcBuitQyzW70bcXy6QT5JvTRUM8vFFfyhkSf
-	 Or4rxbnBMyNdILgbBswragu4JtkLJ0hf9dMm2qQ/oYjFk0gllOCPbhIJGWwhcPjhE/Jip
-	 3cezVLzTP9emLd+LMCJji26CB3deGFsTZfs3LDgc9/zRjRMv6H40Mmf9cf1579+KprHYP
-	 1yNx0Q8Pl0a2oyfcW4KuqakoMsb5l0SfZcwi5CyM+dASldZq6JlUc5kCvVWq8RibyMmmj
-	 CgcN+YWM3VE2P+o4w1lTLrJMmZp6k/+ypeEFqr7gOXnY+8K4Cxjv1PHaRRSxbhzxsNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436802;
+	h=DMARC-Filter:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=95cXpajll66PMVhaMWir985qs1/Ff6D4NzcIG/N1cRA=;
+	b=vNKZkVuiqOebS8Lm49wir4ourQyWah5HsSygkMDY3wJPnuXfFfhFMbvTHE+3mQm7WQxM
+	 dNOhDmNgNjn+DpYl4MKUXaZnyBZSGsuqkgQXcEJbjQVfSr6FL1Rj9lFLCVgh13cxp6j64
+	 sdAAtlvd72+vqjQ7lomWwtLdyuMkvP2kVyYMvSxPYmK8VT5snhkpO7ZOWAbE05UP9EAb1
+	 0h12ylUxVux2GQgo8Y/uRuAKxesWk/nXVtS/4J1Jb+aKzNfpUbqJcdBZZIRz7TLvdDTaj
+	 LteMlv5CWhAVCAfB4YMBEp/CeV8IpFPk5kDX4GOpD0JBuqX488wTCaSq9hqng5Tkfxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T7liyMTD;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bbG3vDLD;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717F5606A683
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 717F5606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T7liyMTD;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bbG3vDLD
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3p8JK3068965
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	iN56Crwmm6id9xJNWFAjLVTSGnnidUYtDD6hjne3D0k=; b=T7liyMTD8K/KzEIR
-	IVL42dBWjTDqOo+HZFgIrZi+arBtDUnGai/cJf0Us3nKVdypRQ5WehE0X/R0BOLP
-	wmFmiahC+yJmP9a4ev8/qSnXVoqVlB3Rxn73YZ6sHK8mXVf77jX6/ZLKrNXdEyFO
-	OxwjdUTts3/yNWXdWGXjQOycFfU8j8xIcaMHiHuzB6EeUgPZ25Gc8XMschk+H8J+
-	Nx63KVzU6q7D0bF3yCsJzwbD+Bj0Opou7MFlKkEntzCik0m1sjEukFuMcuf/e6Oz
-	ltUD+vOEOE9DUbX35Yumrg1pKLYYiFWjrLEpxufhyrfn+PGsKmresShWV0PUpkML
-	g3T9LA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4k6c4pj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 05:39:57 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b49dd1e77cso4477266a91.0
-        for <linux-arm-msm@vger.kernel.org>; Sun, 27 Dec 2026 21:39:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798436396; x=1799041196; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iN56Crwmm6id9xJNWFAjLVTSGnnidUYtDD6hjne3D0k=;
-        b=bbG3vDLDs1OletB+xIVNbNZuSD1JqAYpVyAuaYqzwsX0Bvc4tB2tNX1Ed7LST15wkB
-         Zx5GEB7ZN/QmdnrnL337faKC5fcaSaWRdUOF328ohEDEe13F7WckiZQsL7epG5nne5WO
-         Rvj3qDoVhR8TXdxduev6ofRsC/fMnTLm5ffAwTeNd5GDi3bA1y4zQbhxlphJD6nmveQd
-         GCOhpWPw3PSNSpFyxeHxHhvrsj4oRBRoSA3QTEnTOL9SFk7s3pev7G5dXdM5kBe+pTwt
-         Vyin9eeHS8PQlmftFSH+dxjJGlzgZ/OtbhMSta8CEhpC4SgUIw4GR9JnQu7tj4D+U4Xm
-         2guQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798436396; x=1799041196;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iN56Crwmm6id9xJNWFAjLVTSGnnidUYtDD6hjne3D0k=;
-        b=EBTqjoVVxsoV8kPCv9ndR4esHlp023nHQF7oPxXApKu/DUewMMjCsHwnhcaKbXTl6A
-         UH//apZ3Ndq2+oQQ7Fv+7mX59+axKCVH/Zu0KpZX0fLpibwEuRWFCADy36YCYd8c1aub
-         BPKa7L8yTCmGl7zrR3FieqBIPuOZuPvsQyGeA1aj0Pzbabmgda46dh0uLZOsz8TSLnOx
-         SVwov87fJZ+2dvWhbCxsRisgnjUSzk2JI+eI1gvdqVId2YyTAtqwRkgRPPrNg428SFiL
-         UzTthTcR9RUjdzjz2JNH+kO8VaeHKUqUXtkU6f7Zbsd8dhzX0gbRdhvX76tJNmoC0NGp
-         bYxw==
-X-Forwarded-Encrypted: i=1; AL+hErErE8V39cElULzp3YYfhr1bJjOIWcZ2P7XTEju65p5BCDrbv6cro0LxJUIeMAN9gdYNjYG9NyNTJfoSPZBd@vger.kernel.org
-X-Gm-Message-State: AB4q+uFK0zCZiMML/WvVJWzUDlKvS77mGVnHHz8Ue5+0vfnT8QuJtgIQ
-	XfKplwPrPL13s5+/Kp1T71IRuot6MQSrz+TWrpIt9gwgzsGwwqACQG09iajF5lJajgEKOYQ1WNw
-	Ny3G5vxQ2YB6pRni0ELhqRNiD6HkukhqCqR1jCobfw/mkI8J2WXFYvAlMPchIS4jMjCJn
-X-Gm-Gg: AZFdTZfGCB0nesYwtb5ZviyfzHbeJo+cg7sSwmcPXGMk+BOYLOI9XDAG5E525H3sX/T
-	uRokLmk8ojkBe466A0jcSNKiIHDjdd+0P3CmEefKmhbErIKi3UXjaVtsunsquCpDGHUOFmCbGRK
-	HFw1lZgcZeE75mPI0F3YvQ217bqjHV5kXbJ9vhwKI/waN5hvhyTTrsOTLeLISf/kldkPBCOA9mm
-	Kha4TVSICW8zU+il/pW/eSRjl/HZgHCQPNh66bKDkF+UgkdGp4ZxxQ9YJSjOHQTRNlANVJZDxmH
-	1gLEhbXJ3ReXxrkZJKqo7pPxK9ryP9/qXkauXXZ1CVPNSPceSk/MLit7qGPnwEAl9itJ6HIjMPv
-	xnIClaiFwUBtigFtiFWkRqF3YBd7iJkj9WO1dHfmFikQx+i8IKHgyPvIl9iXKe1ux5k6asbVX2/
-	JwLZyXmcLN/xzG3Lc=
-X-Received: by 2002:a17:90b:1809:b0:3bb:47bc:e88a with SMTP id 98e67ed59e1d1-3bbbb6b6092mr14747346a91.52.1798436396235;
-        Sun, 27 Dec 2026 21:39:56 -0800 (PST)
-X-Received: by 2002:a17:90b:1809:b0:3bb:47bc:e88a with SMTP id 98e67ed59e1d1-3bbbb6b6092mr14747314a91.52.1798436395560;
-        Sun, 27 Dec 2026 21:39:55 -0800 (PST)
-Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.39.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:39:55 -0800 (PST)
-From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 11:04:57 +0530
-Subject: [PATCH v5 26/26] accel/qda: Let the ADSP share a context bank
- between sessions
+	dmarc=pass header.from=krgm.moe;
+	spf=pass smtp.mailfrom=krgm.moe;
+	arc=none smtp.remote-ip=103.47.186.116
+Received: from krgm.moe (krgm.moe [103.47.186.116])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADA52606A31F;
+	Mon, 28 Dec 2026 05:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA52606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
+Received: from [10.42.0.96] (unknown [114.242.206.180])
+	by krgm.moe (Postfix) with ESMTPSA id 230BE818;
+	Mon, 28 Dec 2026 11:16:35 +0530 (IST)
+From: SignKirigami <prcups@krgm.moe>
+Subject: [PATCH 0/4] Add Qualcomm Netrani clock support
+Date: Mon, 28 Dec 2026 13:44:54 +0800
+Message-Id: <20261228-netrani-clock-v1-0-72194960bb04@krgm.moe>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,401 +45,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qda-v2-v5-26-dedb074068b7@oss.qualcomm.com>
-References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
-In-Reply-To: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
-To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Sumit Semwal <sumits@kernel.org>,
-        =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Philipp Stanner <phasta@kernel.org>
-Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
-        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
-        dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
-        krzk@kernel.org, dmitry.baryshkov@oss.qualcomm.com,
-        andersson@kernel.org, rob.clark@oss.qualcomm.com,
-        lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com,
-        sandheep@qti.qualcomm.com,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Daniel Pereira <danielmaraboo@gmail.com>,
-        Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-        Bharath Kumar <quic_bkumar@quicinc.com>,
-        Chenna Kesava Raju <quic_chennak@quicinc.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436113; l=13436;
- i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
- bh=eWdo1D3tvx2atWO8noeBAsyZidxgqtaAgZcyrBZIjSU=;
- b=qEIivd9iBzaObdb5W8spGrN9og0AbWxNOBncYZgmZskDpby78tJC8V7Sbqq0C5DAniPKmETHo
- koiGlrYOs4qCpm6BRtaVoEa7WL7+0RfXQUQMubq+llB1G6XVLjj9qq7
-X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
- pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
-X-Proofpoint-ORIG-GUID: vp7o1iN8xksMbFA7p3K5Ovn6WbjL1bBV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfXxNk43py0z56h
- eZU9iBckdVAxEiSq8rcpaU4621cWz9h7I9t6qm4TcGVHU4VrcXGuLs0PSMLtetHvrbMz3C+cH7G
- r1r1VYCKBLfOy/y9Gg9netJBpBkg85Y=
-X-Proofpoint-GUID: vp7o1iN8xksMbFA7p3K5Ovn6WbjL1bBV
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMSBTYWx0ZWRfX8H/cGzXzVamx
- eYWiBW6rmnMCBrTQ4TcKjnSbj48BdsgT8LSXSlKiKSTKf0Xk5KuS7MVg/CX7/mjW3pp7vHj8c5/
- XY93czURs+4o8ciwJYpG9BgcxIRS/zfHWU7YWH2JCpG6gn9i8twfkTwoDUY+T06szpgoNX82IaE
- 6gN3pOABcRdiZyqZ4HQ3kgEryRRBeNIc1TbMZ88JnPsCKZu8U6yjkdOyNVM981Co1eLPvWiSM5P
- cG4wsGiFBnkjsCF5HKPXQm4e4nkuZ8D8DWv/V9SmsEs4d6XliH/HS1z1DPukXmEJOrvnVITthFu
- +bO//t+1Cxft4XVcjnc5F7J2igAad5AYPVO9CvaX2NBbMIuFZWepPTS5PNH5HYSXwa6J969v7/H
- uxARnnBPdGV/Huy0zVXvWwpFoqA3QESuKPMZkDhqMDpWLNS0YC6l1cCZjU20scmXIz2c4agShA/
- rnfNQrxJ/jRAfHepGYg==
-X-Authority-Analysis: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b31f62d cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=BavCWqW9b-vOobYpsckA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 spamscore=0 adultscore=0 phishscore=0
- impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612280021
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ7CIBBA0auQWUtSBnHRqzQu6HTQaQ1tgBqTh
+ rsXdfkW/x+QOQln6NUBid+SZY0N5qKAnj4+WMvUDNjhzSCijlySj6LptdKiry446wzZYA20Zks
+ c5PP7Dfe/8z7OTOU7gVpP/bFxNnEAAAA=
+X-Change-ID: 20261222-netrani-clock-45f5351c3f31
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Dra <oss@bydra.dev>, linux-arm-msm@vger.kernel.org, 
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, SignKirigami <prcups@krgm.moe>
+X-Mailer: b4 0.15.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1236; i=prcups@krgm.moe;
+ h=from:subject:message-id; bh=qEmsFgN+h0UpzEmYWP4DDD3YG60EZCzEVI7ujtX9SUo=;
+ b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrMfdpFjzpRgvEcHPFU3XJfRnCfOovL5wopfRzV
+ GJ2C25cqdCJAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCazH3aRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmNRmQv/S0D6VVrZazGKQ2+wWwS8iNmHboeqo8K
+ m4w59CtjonXWMwCnexjw6pwdN0/UDUnUQiUhKcweSSpgPCgeBXy7RfBt4yKB3tP3yJNNF98J1K5
+ fSh39/OoQ7u+v8vc04PUi22DcsDyqgOXxiNhbcqr7AROlLuHsHr45Yx1RfNzlmDJEjmg/7w/vja
+ YQnObRzk4T1KgaAZsoHi/DaeA9D7QSyuu+paJvC8ZHvDYEUUCIBls01syGNOsGwyC/RinC/CHP7
+ 1qcOE1W2li9DFasQXKP1xewcmE0zdiCrjF9cdWob4qFc/us4OApLvQQdPGGXw7l/8Iva/LTCkVG
+ z/UyyqT9zCqp9lxmmOMSsGiytCJV+9z2SuWMVpYigvuUE94n0qwZYuY/rHJQsqY0nKvuvCvRUi+
+ 2l7Xz/PFIDBO+5ABNbLS/4iaBk6I+yj0qtLqz4t83I4azOi4X30zGUjGrrpEmPtW2s9ZLGkWpQz
+ Gl0Nm3xSmu2WfU5bGWaLwaM1VPW/YDL
+X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
+ fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
 
-A session is given a context bank of its own, so that one session cannot
-reach another's buffers through an address the DSP accepts. The ADSP
-cannot keep that promise for everyone: it has only a handful of context
-banks, and the FastRPC daemons hold a session each, so an application
-that starts afterwards finds none left and fails.
+Netrani (SM7435) needs RPMh clocks before its GCC and peripherals can
+be brought up. This series adds the Netrani RPMh binding and resource
+table, the GCC binding and the GCC driver.
 
-The DSP does not require a session to have a bank to itself, so let one
-bank serve several sessions rather than refuse them. Count the sessions
-holding a bank instead of naming the single one that owns it, and let
-the ADSP raise that limit on its last bank to five, which is the total
-the "qcom,nsessions" property the legacy driver read from the devicetree
-asked for. A bank that may be shared is only handed out once every
-exclusive bank is held, so sessions are kept apart for as long as there
-is a bank to keep them apart in.
+The RPMh resource table follows the Motorola Parrot downstream mapping,
+and tested on Motorola portov.
 
-Sessions sharing a bank share its SMMU address space, and the DSP sees
-them under the same stream ID, so they are not isolated from each other.
-That is the trade the ADSP has to make, and it is confined to it: every
-other domain, and every other bank of the ADSP, stays exclusive to one
-session. Documentation/accel/qda/qda.rst states both the guarantee and
-this exception.
-
-The limit is raised before the accel device is registered, while no
-session can hold the bank, and the rule that a bank holding buffers but
-no session is not handed out again is unchanged, so a buffer that
-outlives its session still cannot land in the address space of the next
-one.
-
-Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Signed-off-by: SignKirigami <prcups@krgm.moe>
 ---
- drivers/accel/qda/qda_cb.c             |  34 +++++++++++
- drivers/accel/qda/qda_memory_manager.c | 101 +++++++++++++++++++++++++--------
- drivers/accel/qda/qda_memory_manager.h |  24 +++++---
- 3 files changed, 126 insertions(+), 33 deletions(-)
+SignKirigami (4):
+      dt-bindings: clock: Add Qualcomm Netrani GCC
+      clk: qcom: Add the Netrani global clock controller
+      dt-bindings: clock: Add Netrani RPMh clocks
+      clk: qcom: rpmh: Add Netrani clock resources
 
-diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
-index 524e0bb5b294..4898c131ab90 100644
---- a/drivers/accel/qda/qda_cb.c
-+++ b/drivers/accel/qda/qda_cb.c
-@@ -11,6 +11,14 @@
- #include "qda_memory_manager.h"
- #include "qda_soc.h"
- 
-+/*
-+ * Sessions the shared ADSP context bank may serve at once. This is the value
-+ * the "qcom,nsessions" devicetree property carried for the legacy driver,
-+ * which is now deprecated because the count is a property of the DSP rather
-+ * than of the board.
-+ */
-+#define QDA_ADSP_SHARED_CB_SESSIONS	5
-+
- static int qda_cb_setup_device(struct qda_dev *qdev, struct device *cb_dev, u32 sid)
- {
- 	struct qda_iommu_device *iommu_dev;
-@@ -129,6 +137,30 @@ static int qda_create_cb_device(struct qda_dev *qdev, struct device_node *cb_nod
- 	return ret;
- }
- 
-+/*
-+ * The ADSP has too few context banks to give every process one, and the
-+ * FastRPC daemons hold a session each, so an application that starts
-+ * afterwards would find none left. Let its last bank serve several sessions
-+ * instead of refusing them; every other bank, and every other DSP, stays
-+ * exclusive to one session. Runs before the accel device is registered, so
-+ * no session can be holding the bank yet.
-+ */
-+static void qda_cb_share_adsp_sessions(struct qda_dev *qdev)
-+{
-+	struct qda_iommu_device *iommu_dev;
-+	struct qda_cb_dev *entry;
-+
-+	if (qdev->domain != QDA_DOMAIN_ADSP || list_empty(&qdev->cb_devs))
-+		return;
-+
-+	entry = list_last_entry(&qdev->cb_devs, struct qda_cb_dev, node);
-+	iommu_dev = dev_get_drvdata(&entry->pdev->dev);
-+	if (!iommu_dev)
-+		return;
-+
-+	qda_memory_manager_set_max_sessions(iommu_dev, QDA_ADSP_SHARED_CB_SESSIONS);
-+}
-+
- int qda_cb_populate(struct qda_dev *qdev, struct device_node *parent_node)
- {
- 	struct device_node *child;
-@@ -156,6 +188,8 @@ int qda_cb_populate(struct qda_dev *qdev, struct device_node *parent_node)
- 				 child, ret);
- 	}
- 
-+	qda_cb_share_adsp_sessions(qdev);
-+
- 	return 0;
- }
- 
-diff --git a/drivers/accel/qda/qda_memory_manager.c b/drivers/accel/qda/qda_memory_manager.c
-index c9314bba6507..efacb56308f6 100644
---- a/drivers/accel/qda/qda_memory_manager.c
-+++ b/drivers/accel/qda/qda_memory_manager.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0-only
- // Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
- 
-+#include <linux/minmax.h>
- #include <linux/slab.h>
- #include <linux/spinlock.h>
- #include <drm/drm_print.h>
-@@ -53,34 +54,63 @@ void qda_iommu_device_put_buffer(struct qda_iommu_device *iommu_dev)
- 	kref_put(&iommu_dev->ref, iommu_device_free);
- }
- 
--static struct qda_iommu_device *assign_available_device(struct qda_memory_manager *mem_mgr,
--							struct qda_session *session)
-+/*
-+ * A bank that no session holds but whose buffers have not gone is not
-+ * reusable: its address space still describes those buffers, so handing it to
-+ * another session would place them in that session's address space. A bank
-+ * that may serve several sessions is handed out again while it is already
-+ * held, which is the whole point of the extra sessions, but it too is only
-+ * taken from scratch once it is empty.
-+ */
-+static bool iommu_device_take(struct qda_iommu_device *iommu_dev)
-+{
-+	guard(spinlock_irqsave)(&iommu_dev->lock);
-+
-+	if (iommu_dev->session_count >= iommu_dev->max_sessions)
-+		return false;
-+
-+	if (!iommu_dev->session_count && iommu_dev->buffer_count)
-+		return false;
-+
-+	iommu_dev->session_count++;
-+
-+	return true;
-+}
-+
-+/* Take the first bank that is shareable or not, as @shared asks for */
-+static struct qda_iommu_device *take_device(struct qda_memory_manager *mem_mgr, bool shared)
- {
--	struct qda_iommu_device *selected_dev = NULL;
- 	int i;
- 
- 	for (i = 0; i < mem_mgr->max_devices; i++) {
- 		struct qda_iommu_device *iommu_dev = mem_mgr->devices[i];
- 
--		if (!iommu_dev)
-+		if (!iommu_dev || (iommu_dev->max_sessions > 1) != shared)
- 			continue;
- 
--		guard(spinlock_irqsave)(&iommu_dev->lock);
--		/*
--		 * A bank whose session has gone but whose buffers have not is
--		 * not reusable: its address space still describes those
--		 * buffers, so handing it to another session would place them
--		 * in that session's address space.
--		 */
--		if (!iommu_dev->assigned_session && !iommu_dev->buffer_count) {
--			iommu_dev->assigned_session = session;
--			selected_dev = iommu_dev;
--			kref_get(&selected_dev->ref);
--			break;
-+		if (iommu_device_take(iommu_dev)) {
-+			kref_get(&iommu_dev->ref);
-+			return iommu_dev;
- 		}
- 	}
- 
--	return selected_dev;
-+	return NULL;
-+}
-+
-+static struct qda_iommu_device *assign_available_device(struct qda_memory_manager *mem_mgr)
-+{
-+	struct qda_iommu_device *selected_dev;
-+
-+	/*
-+	 * Exclusive banks first: a bank that may be shared is only handed out
-+	 * once every other one is held, so sessions are kept apart for as long
-+	 * as there is a bank to keep them apart in.
-+	 */
-+	selected_dev = take_device(mem_mgr, false);
-+	if (selected_dev)
-+		return selected_dev;
-+
-+	return take_device(mem_mgr, true);
- }
- 
- /**
-@@ -88,9 +118,10 @@ static struct qda_iommu_device *assign_available_device(struct qda_memory_manage
-  * @mem_mgr: Memory manager of the device
-  * @session: Session to assign a context bank to
-  *
-- * Assigns a free context bank to @session, which then owns it exclusively
-- * until the session is released. Does nothing if the session already has
-- * one.
-+ * Assigns a context bank to @session, which holds it until the session is
-+ * released. A bank is exclusive to one session unless it has been allowed to
-+ * serve several, and such a bank is only handed out once every exclusive one
-+ * is held. Does nothing if the session already has a bank.
-  *
-  * On success the session owns a reference on the context bank and must
-  * release it with qda_memory_manager_release_device().
-@@ -107,7 +138,7 @@ int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
- 	if (session->assigned_iommu_dev)
- 		return 0;
- 
--	selected_dev = assign_available_device(mem_mgr, session);
-+	selected_dev = assign_available_device(mem_mgr);
- 	if (!selected_dev) {
- 		drm_dbg_driver(&session->qda_dev->drm_dev, "No context bank available\n");
- 		return -EBUSY;
-@@ -122,13 +153,13 @@ int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
-  * qda_memory_manager_release_device() - Release a session's context bank
-  * @iommu_dev: Device previously obtained from qda_memory_manager_assign_device()
-  *
-- * Drops the session's reference and frees the context bank up for the next
-- * session.
-+ * Drops the session's reference and frees a place on the context bank up for
-+ * the next session.
-  */
- void qda_memory_manager_release_device(struct qda_iommu_device *iommu_dev)
- {
- 	scoped_guard(spinlock_irqsave, &iommu_dev->lock)
--		iommu_dev->assigned_session = NULL;
-+		iommu_dev->session_count--;
- 
- 	kref_put(&iommu_dev->ref, iommu_device_free);
- }
-@@ -182,7 +213,8 @@ int qda_memory_manager_register_device(struct qda_memory_manager *mem_mgr,
- 
- 	spin_lock_init(&iommu_dev->lock);
- 	kref_init(&iommu_dev->ref);
--	iommu_dev->assigned_session = NULL;
-+	iommu_dev->session_count = 0;
-+	iommu_dev->max_sessions = 1;
- 
- 	guard(mutex)(&mem_mgr->assignment_lock);
- 	for (i = 0; i < mem_mgr->max_devices; i++) {
-@@ -220,6 +252,25 @@ void qda_memory_manager_unregister_device(struct qda_memory_manager *mem_mgr,
- 	kref_put(&iommu_dev->ref, iommu_device_free);
- }
- 
-+/**
-+ * qda_memory_manager_set_max_sessions() - Let a context bank serve several sessions
-+ * @iommu_dev: Context bank to raise the limit of
-+ * @max_sessions: Sessions the bank may serve at once
-+ *
-+ * Sessions sharing a context bank share its SMMU address space, so this gives
-+ * up the isolation between them; see Documentation/accel/qda/qda.rst. It
-+ * exists for DSPs with too few context banks to give every process one, where
-+ * the alternative is to refuse the session outright. Call before the accel
-+ * device is registered, while no session can hold the bank.
-+ */
-+void qda_memory_manager_set_max_sessions(struct qda_iommu_device *iommu_dev,
-+					 unsigned int max_sessions)
-+{
-+	guard(spinlock_irqsave)(&iommu_dev->lock);
-+
-+	iommu_dev->max_sessions = max(max_sessions, 1U);
-+}
-+
- /**
-  * qda_memory_manager_init() - Initialise the context bank registry
-  * @mem_mgr: Memory manager to initialise
-diff --git a/drivers/accel/qda/qda_memory_manager.h b/drivers/accel/qda/qda_memory_manager.h
-index 1e5a8a26f68e..e9154fb4a758 100644
---- a/drivers/accel/qda/qda_memory_manager.h
-+++ b/drivers/accel/qda/qda_memory_manager.h
-@@ -20,9 +20,10 @@ struct qda_soc_data;
- /**
-  * struct qda_iommu_device - A context bank available for memory allocation
-  *
-- * Wraps one compute context bank device. Each one is exclusively owned by at
-- * most one session at a time, which is what keeps the buffers of one session
-- * out of the address space of another.
-+ * Wraps one compute context bank device. A context bank serves at most
-+ * @max_sessions sessions at a time, which is one for all but the shared ADSP
-+ * bank; that is what keeps the buffers of one session out of the address
-+ * space of another.
-  *
-  * The object outlives its registration: a session keeps a reference through
-  * @ref, so the context bank can be unregistered while a session still holds
-@@ -46,18 +47,23 @@ struct qda_iommu_device {
- 	 * have to reach the device through @qdev.
- 	 */
- 	const struct qda_soc_data *soc_data;
--	/** @assigned_session: Session owning this device, or NULL if free */
--	struct qda_session *assigned_session;
-+	/** @session_count: Sessions currently holding this context bank */
-+	unsigned int session_count;
-+	/**
-+	 * @max_sessions: Sessions this context bank may serve at once. One,
-+	 * unless qda_memory_manager_set_max_sessions() has raised it.
-+	 */
-+	unsigned int max_sessions;
- 	/**
- 	 * @buffer_count: Buffers still allocated or imported from this
--	 * context bank. The bank only returns to the free pool once this
-+	 * context bank. The bank only takes a first session again once this
- 	 * drops to zero, so a buffer that outlives its session cannot be
- 	 * placed in the address space of the next owner.
- 	 */
- 	unsigned int buffer_count;
- 	/** @ref: Reference count controlling when the object is freed */
- 	struct kref ref;
--	/** @lock: Protects @assigned_session and @buffer_count */
-+	/** @lock: Protects @session_count, @max_sessions and @buffer_count */
- 	spinlock_t lock;
- };
- 
-@@ -65,7 +71,7 @@ struct qda_iommu_device {
-  * struct qda_memory_manager - Registry of the device's context banks
-  *
-  * Holds every context bank of one QDA device and hands them out to sessions,
-- * one each.
-+ * one each unless a bank has been allowed to serve several.
-  */
- struct qda_memory_manager {
- 	/** @devices: Array of registered context banks, sized to @max_devices */
-@@ -83,6 +89,8 @@ int qda_memory_manager_register_device(struct qda_memory_manager *mem_mgr,
- 				       struct qda_iommu_device *iommu_dev);
- void qda_memory_manager_unregister_device(struct qda_memory_manager *mem_mgr,
- 					  struct qda_iommu_device *iommu_dev);
-+void qda_memory_manager_set_max_sessions(struct qda_iommu_device *iommu_dev,
-+					 unsigned int max_sessions);
- 
- int qda_memory_manager_assign_device(struct qda_memory_manager *mem_mgr,
- 				     struct qda_session *session);
+ .../bindings/clock/qcom,netrani-gcc.yaml           |   85 +
+ .../devicetree/bindings/clock/qcom,rpmhcc.yaml     |    1 +
+ drivers/clk/qcom/Kconfig                           |   11 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/clk-rpmh.c                        |   22 +
+ drivers/clk/qcom/gcc-netrani.c                     | 2785 ++++++++++++++++++++
+ include/dt-bindings/clock/qcom,netrani-gcc.h       |  185 ++
+ 7 files changed, 3090 insertions(+)
+---
+base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
+change-id: 20261222-netrani-clock-45f5351c3f31
 
--- 
-2.34.1
+Best regards,
+--  
+SignKirigami <prcups@krgm.moe>
 
