@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437622;
-	b=0jKnB8AM/Vh1le+/ts4psdOzC5qE9JPMpdPjj6colv/zPk/uBG1SiSqPaLp8ej/sewKn
-	 iq+XqVZd4uEQTbnmivtNMyAO+p58EWBFhSfHrHp4DR7rR1Vj6F+sm2WbzA6gGVxjMtFyQ
-	 3N1AXNBQWyBaSp+3e6r1RMkh2tTpk2NM2U/yjs3DSHBaw9/hpTRfP3LJ+4uBZGfNnlTFK
-	 CHyERKmR3PmSr3agF+KENeuwKsNCiH+8J6SpB+jncyOdujgt9US68XUQhIoQtRXYz2sAS
-	 RcVwMwlw+2JGQLjZhCGAYFaL7ncA84fljLKrpMNhncMTRSHGvIDVVq+gXz/SEmrD4yQ==
+	t=1798437671;
+	b=kDsxXFFnJFDhoWDW2Zymc36qQ8HSydQwWc+4bsm9I38uvgc6vDOTDFCQcNg9fU9wnby8
+	 MP31hnytRNs1bFq/pTDK/IvoL8K6UNhc1tBkqlCjY1Gq1MNlSHm+EIfGZnPPkRh0I7F8z
+	 tcW6wmrWFbKv6JiwmXtTyl6qfwIuGwlsu1dfJ6rqUq879fE7IFjLzBXXFzupYPoMFjLC5
+	 m776BVW6EwCjUdzqsjek2+ujm09V5H2CNYptiKYDSE9EJDTSiVccYLY3zBiBcINaWhy2Q
+	 IglT/U6ZGoJR9GSPDcCKhCUfwL/rtgXsWCctUW9W6MNNE30qGhMyJ4BqZcHghzoQ+Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437671;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yFGqWkFPnfMECKBXE4yL+vQXkDWlBSDyRdaMjmeRTDc=;
-	b=3C36fydjSLeouXfGc6wqhbssyssRNPtRVnRRs1E3gmxdJcOwdptAuIrZYNZwaL7/mK/X
-	 io4kUO7rdk7gswm/XCihz8/2ltZzueU9q41lyGiofKEBpJYaQ8o0ZK42JyRMXRfCewEC9
-	 NHuQSkJx9QkG95p8I3CxbKDQCujxw/H7Lm6GKzJetBh08nSI/XyVbiwKobUXKx/YMH0pR
-	 dpvAPyv2W/2Z0XQjNez+nvKNbDJkvgdn94Q8NCd6M51TYKIu4nI8gs2hzMAzwgmQMZeoj
-	 PswQWgVUfwVwcbklQyb8YTTs2aqFJKHqQVDlI05PVQwWfBBVeLxn1auurjptMKXLCfg==
+	bh=5dTFoG4UwtgbVTLbfKBCNG1/PwHkfOYR2368GM9eUe8=;
+	b=pZr64bYuD+mdasi05AJGty0VV+rtHvYTU7TVCGHs3oRWziWFAp43OPmDEQ6m22z7PXQM
+	 BjdWEPUFdhT5Wseqo7StRLOvra+DtdIao085X0/k9izJcHSA9XTkeWL0qG+BtROBeah1d
+	 D4A3Eka8IOemxeDtGOnUjpaQsTIBWj33K5oKZe7FfveBXEnJyQ4F9243/15vErlt7M5t5
+	 tHwrg2yavbIib+88xc0I2l5EWWYC8/dlAahoeUIphu85/NIliCJWvIN9/Ndr/HXdDeewz
+	 Ukmo2JKsArWHzmqxjadTw0lS965EHLzKaPJckdGWCTDbsbPElkop8/bjzlImXjVpPLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhRGhNWh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwJTJ7nO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFC4606A31F;
-	Mon, 28 Dec 2026 06:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A7A606A31F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 06:01:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NhRGhNWh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22EDB1F000D9;
-	Mon, 28 Dec 2026 06:00:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZwJTJ7nO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 929A51F000DA;
+	Mon, 28 Dec 2026 06:01:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798437622;
-	bh=yFGqWkFPnfMECKBXE4yL+vQXkDWlBSDyRdaMjmeRTDc=;
+	s=k20260515; t=1798437670;
+	bh=5dTFoG4UwtgbVTLbfKBCNG1/PwHkfOYR2368GM9eUe8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NhRGhNWhOh1OqOelcZyW8ujnaY8zz+43GcUyud3AwnjGDdk9BajK9KCJRV8rahsVo
-	 vNJ4azteObbi9BeCYMEsLOAoVmVat4SB9NwgleixVKu1DYO2Q6mpm8P3ZeU8MDguFK
-	 3qgX+wftsZDXR9a9w+3/Ncb2tQFx3G6gAzvwcJJh5PqhGx9XrT63w+s8mEBfIY3p1k
-	 yTsYOm/nROe0oFuSpK6qrjIqf4JUFmIKsf42A8FeIEnzgv1um7R/2J5wKnldSz6QQZ
-	 N/D/xQ4hKsp88FUNof/gzEjFpKCR/E+WBZov7LVi+bTPiyHwH0DMVwtKkHZOG9ZcTx
-	 PProetP0MixPg==
-Message-ID: <sashiko-outbox-290030@kernel.org>
+	b=ZwJTJ7nObbT6g7boIPBcVR+Jb4U2EEp+X2J46zj4bT8UTL/yISQHrhJ5mwrV3QvIX
+	 iajqkLKu9/ufef3SCZZR439WNwMapeR368zfaF5Oo46mz3zJc83CHWF+lOoiHf3rQh
+	 /W5zsoDdMjUyjEpKDHSJHBsuaQOsGMt0DXOGiSyAu+nApyVgT+VJ9nvDsOJh7X8p6c
+	 bY586O3CGo5TsYqDT6xhcprUWJmGcfd9EcBMrdC1jk2fuwFfE77L6cFvgYNM1zxukY
+	 GXL64B5HVBALA3ze1sKTIBAGlNy2bwTfMtfPZF9vNO2DKOBXPl4bPb2Upue/zl8QtX
+	 WbGNKjFLRnQbg==
+Message-ID: <sashiko-outbox-290031@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/4] clk: qcom: Add the Netrani global clock controller
+Subject: Re: [PATCH v5 06/26] accel/qda: Add buffer allocation for the DSP
 Reply-To: sashiko-reviews@lists.linux.dev
-To: SignKirigami <prcups@krgm.moe>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261228-netrani-clock-v1-2-72194960bb04@krgm.moe>
-References: <20261228-netrani-clock-v1-0-72194960bb04@krgm.moe>
- <20261228-netrani-clock-v1-2-72194960bb04@krgm.moe>
+To: "Ekansh Gupta" <ekansh.gupta@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261228-qda-v2-v5-6-dedb074068b7@oss.qualcomm.com>
+References: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
+ <20261228-qda-v2-v5-6-dedb074068b7@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -60,326 +60,375 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 06:00:21 +0000
+Date: Mon, 28 Dec 2026 06:01:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 9 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] clk: qcom: gcc-netrani: use clk_rcg2_shared_floor_ops for SDCC
-  RCGs
-- [High] clk: qcom: CLK_IS_CRITICAL with use_rpm blocks CX power
-  collapse
-- [High] clk: qcom: gcc_pcie_0_pipe_div2_clk uses BRANCH_HALT_VOTED
-  instead of SKIP
-- [Medium] clk: qcom: gcc-netrani: omitted GCC_VIDEO_XO_CLK fails lookup
-  with -EINVAL
-- [Medium] clk: qcom: postdiv sentinel in num_post_div causes
-  divide-by-zero
-- [Medium] clk: qcom: missing suppress_bind_attrs causes NULL deref on
-  rebind
-- [Medium] clk: qcom: asymmetric QUPV3 wrap0/wrap1 offsets for s5_div
-  and qspi0
-- [Medium] clk: qcom: clkref_en clocks use BRANCH_HALT causing WARN on
-  disable
-- [Low] clk: qcom: QUPV3 wrap0/1 s1 RCGs use 120 MHz s0 table instead of
-  s1 table
+- [Critical] accel/qda: deferred DMA free/mmap uses CB device after
+  IOMMU teardown
+- [Critical] accel/qda: qda_gem_mmap_obj() lacks drm_dev_enter() unplug
+  guard
+- [High] accel/qda: qda_gem_get_sg_table() calls undeclared
+  qda_dma_get_sgtable()
+- [High] accel/qda: qda_ioctl_gem_create() lacks drm_dev_enter() unplug
+  guard
+- [Medium] accel/qda: qda_gem_dsp_addr() truncates stream ID on 32-bit
+  dma_addr_t
+- [Medium] accel/qda: qda_gem_create_object() uses shmem
+  drm_gem_object_init()
+- [Medium] accel/qda: qda_gem_mmap_obj() zeroes vm_pgoff, breaking
+  dma-buf offset mmap
+- [Medium] accel/qda: unbounded size in qda_gem_create_object() and
+  qda_dma_alloc()
+- [Medium] accel/qda: dma_set_mask() leaves coherent_dma_mask at 32 bits
+  for CDSP
+- [Low] accel/qda: commit message contradicts stream ID handling on free
+  and mmap
 --
 
-commit bc86c08f10152b71be612168050df7935c3c3709
-Author: SignKirigami <prcups@krgm.moe>
+commit e749f30ca47bacc866512819b2f41223cf229a18
+Author: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
 
-clk: qcom: Add the Netrani global clock controller
+accel/qda: Add buffer allocation for the DSP
 
-This commit adds the Global Clock Controller driver for Qualcomm Netrani,
-including its PLLs, RCGs, branch clocks, QUP DFS roots, resets, and GDSCs.
+This commit adds GEM buffer allocation and mmap offset support for the
+QDA driver using coherent DMA allocations from per-session compute
+context banks, along with DRM_IOCTL_QDA_GEM_CREATE and
+DRM_IOCTL_QDA_GEM_MMAP_OFFSET.
 
-> diff --git a/drivers/clk/qcom/gcc-netrani.c b/drivers/clk/qcom/gcc-netran=
-i.c
-> new file mode 100644
-> index 0000000000000..29d8926f0c753
-> --- /dev/null
-> +++ b/drivers/clk/qcom/gcc-netrani.c
-> @@ -0,0 +1,2785 @@
-
-[ ... ]
-
-> +static const struct clk_div_table post_div_table_gcc_gpll0_out_even[] =
-=3D {
-> +	{ 0x1, 2 },
-> +	{ }
-> +};
-> +
-> +static struct clk_alpha_pll_postdiv gcc_gpll0_out_even =3D {
-> +	.offset =3D 0x0,
-> +	.post_div_shift =3D 10,
-> +	.post_div_table =3D post_div_table_gcc_gpll0_out_even,
-> +	.num_post_div =3D ARRAY_SIZE(post_div_table_gcc_gpll0_out_even),
-
-[ ... ]
-
-> +static const struct clk_div_table post_div_table_gcc_gpll0_out_odd[] =3D=
- {
-> +	{ 0x2, 3 },
-> +	{ }
-> +};
-> +
-> +static struct clk_alpha_pll_postdiv gcc_gpll0_out_odd =3D {
-> +	.offset =3D 0x0,
-> +	.post_div_shift =3D 14,
-> +	.post_div_table =3D post_div_table_gcc_gpll0_out_odd,
-> +	.num_post_div =3D ARRAY_SIZE(post_div_table_gcc_gpll0_out_odd),
-
-[Severity: Medium]
-Can num_post_div including the trailing { } sentinel cause a divide-by-zero
-in clk_alpha_pll_postdiv_fabia_recalc_rate()?
-
-Both post_div_table_gcc_gpll0_out_even and post_div_table_gcc_gpll0_out_odd
-omit a val =3D=3D 0 entry, while clk_alpha_pll_postdiv_fabia_recalc_rate() =
-loops
-up to pll->num_post_div and overwrites div without checking for zero.  If
-PLL_USER_CTL leaves either post-divider field at 0, the loop matches the
-{ 0, 0 } sentinel and divides parent_rate by 0, triggering UBSAN and
-reporting 0 Hz on arm64.  Using ARRAY_SIZE(...) - 1 avoids matching the
-sentinel.
-
-[ ... ]
-
-> +static const struct freq_tbl ftbl_gcc_qupv3_wrap0_s1_clk_src[] =3D {
-> +	F(7372800, P_GCC_GPLL0_OUT_EVEN, 1, 384, 15625),
-> +	F(14745600, P_GCC_GPLL0_OUT_EVEN, 1, 768, 15625),
-> +	F(19200000, P_BI_TCXO, 1, 0, 0),
-> +	F(29491200, P_GCC_GPLL0_OUT_EVEN, 1, 1536, 15625),
-> +	F(32000000, P_GCC_GPLL0_OUT_EVEN, 1, 8, 75),
-> +	F(48000000, P_GCC_GPLL0_OUT_EVEN, 1, 4, 25),
-> +	F(64000000, P_GCC_GPLL0_OUT_EVEN, 1, 16, 75),
-> +	F(75000000, P_GCC_GPLL0_OUT_EVEN, 4, 0, 0),
-> +	F(80000000, P_GCC_GPLL0_OUT_EVEN, 1, 4, 15),
-> +	F(96000000, P_GCC_GPLL0_OUT_EVEN, 1, 8, 25),
-> +	F(100000000, P_GCC_GPLL0_OUT_MAIN, 6, 0, 0),
-> +	{ }
-> +};
-> +
-> +static struct clk_init_data gcc_qupv3_wrap0_s1_clk_src_init =3D {
-> +	.name =3D "gcc_qupv3_wrap0_s1_clk_src",
-> +	.parent_data =3D gcc_parent_data_0,
-> +	.num_parents =3D ARRAY_SIZE(gcc_parent_data_0),
-> +	.flags =3D CLK_SET_RATE_PARENT,
-> +	.ops =3D &clk_rcg2_shared_ops,
-> +};
-> +
-> +static struct clk_rcg2 gcc_qupv3_wrap0_s1_clk_src =3D {
-> +	.cmd_rcgr =3D 0x27148,
-> +	.mnd_width =3D 16,
-> +	.hid_width =3D 5,
-> +	.parent_map =3D gcc_parent_map_0,
-> +	.freq_tbl =3D ftbl_gcc_qupv3_wrap0_s0_clk_src,
-> +	.clkr.hw.init =3D &gcc_qupv3_wrap0_s1_clk_src_init,
-> +};
+> The DMA API must never see
+> those bits, so they are stripped again before each free and mmap.
 
 [Severity: Low]
-Should gcc_qupv3_wrap0_s1_clk_src and gcc_qupv3_wrap1_s1_clk_src use
-ftbl_gcc_qupv3_wrap0_s1_clk_src instead of ftbl_gcc_qupv3_wrap0_s0_clk_src?
+Is this sentence accurate?  qda_dma_alloc() stores the plain DMA API
+address in gem_obj->dma_addr without folding in the stream ID, and
+qda_dma_free() and qda_dma_mmap() pass it straight through without
+stripping any bits; qda_gem_dsp_addr() folds the stream ID in on demand.
+The unused qda_soc_dma_addr() helper in drivers/accel/qda/qda_soc.h looks
+like a leftover from that earlier design (commit "accel/qda: Add DMA-BUF
+import" later deletes it unused).
 
-ftbl_gcc_qupv3_wrap0_s1_clk_src is defined right above and capped at 100 MHz
-(matching register-compatible gcc-sm4450.c), whereas the s0 table allows up
-to 120 MHz.  If Netrani SE1 shares the 100 MHz limit, clk_set_rate() can
-overclock it when DFS is disabled.
+> diff --git a/drivers/accel/qda/qda_cb.c b/drivers/accel/qda/qda_cb.c
+> index ec1e891cbda82..524e0bb5b294d 100644
+> --- a/drivers/accel/qda/qda_cb.c
+> +++ b/drivers/accel/qda/qda_cb.c
+> @@ -20,12 +20,21 @@ static int qda_cb_setup_device(struct qda_dev *qdev, =
+struct device *cb_dev)
+>  	if (!iommu_dev)
+>  		return -ENOMEM;
+> =20
+> -	iommu_dev->dev =3D cb_dev;
+> +	/*
+> +	 * The context bank platform device is destroyed when the rpmsg channel
+> +	 * goes away, but buffers allocated from it can be freed later still,
+> +	 * for example when a DMA-BUF fd is closed after the device node. Hold
+> +	 * a reference so the device outlives every buffer that names it.
+> +	 */
+> +	iommu_dev->dev =3D get_device(cb_dev);
+
+[Severity: Critical]
+Does get_device(cb_dev) actually keep the context bank device usable for
+deferred DMA frees and mmaps after qda_rpmsg_remove()?
+
+get_device() only defers kfree of struct device; it does not stop
+qda_cb_unpopulate() -> of_platform_device_destroy() -> device_del() from
+running iommu_release_device() -> iommu_deinit_device(), which frees
+group->default_domain, clears dev->iommu_group, and calls
+dev_clear_dma_iommu(dev).
+
+Once dev_clear_dma_iommu() runs, dma_alloc_direct() becomes true in
+dma_free_attrs() and dma_mmap_attrs().  A surviving GEM buffer freed
+later via qda_dma_free() then enters dma_direct_free() with an SMMU IOVA
+in gem_obj->dma_addr, leaking the vmalloc pages and freeing unrelated
+physical pages, while a concurrent qda_dma_free() can dereference the
+freed default_domain.  An mmap() on an exported PRIME dma-buf fd after
+removal similarly enters dma_direct_mmap(), mapping arbitrary physical
+pages read-write into unprivileged userspace.
 
 [ ... ]
 
-> +static struct clk_rcg2 gcc_sdcc1_apps_clk_src =3D {
-> +	.cmd_rcgr =3D 0xb3010,
-> +	.mnd_width =3D 8,
-> +	.hid_width =3D 5,
-> +	.parent_map =3D gcc_parent_map_3,
-> +	.freq_tbl =3D ftbl_gcc_sdcc1_apps_clk_src,
-> +	.clkr.hw.init =3D &(const struct clk_init_data) {
-> +		.name =3D "gcc_sdcc1_apps_clk_src",
-> +		.parent_data =3D gcc_parent_data_3,
-> +		.num_parents =3D ARRAY_SIZE(gcc_parent_data_3),
-> +		.flags =3D CLK_SET_RATE_PARENT,
-> +		.ops =3D &clk_rcg2_shared_ops,
-> +	},
-> +};
+> diff --git a/drivers/accel/qda/qda_gem.c b/drivers/accel/qda/qda_gem.c
+> new file mode 100644
+> index 0000000000000..05c7ed29bfea7
+> --- /dev/null
+> +++ b/drivers/accel/qda/qda_gem.c
 
 [ ... ]
 
-> +static struct clk_rcg2 gcc_sdcc1_ice_core_clk_src =3D {
+> +static int qda_gem_mmap_obj(struct drm_gem_object *gem_obj, struct vm_ar=
+ea_struct *vma)
+> +{
+> +	struct qda_gem_obj *qda_gem_obj =3D to_qda_gem_obj(gem_obj);
+> +	int ret;
+> +
+> +	/* The fake offset only identifies the object, it does not index into i=
+t */
+> +	vma->vm_pgoff =3D 0;
+
+[Severity: Medium]
+Should this subtract drm_vma_node_start(&gem_obj->vma_node) instead of
+zeroing vma->vm_pgoff?
+
+With DRIVER_GEM enabled, DRM_IOCTL_PRIME_HANDLE_TO_FD exports buffers via
+drm_gem_prime_export().  When userspace mmaps an exported dma-buf at a
+non-zero page offset, drm_gem_prime_mmap() adds
+drm_vma_node_start(&obj->vma_node) onto the requested offset before
+calling qda_gem_mmap_obj().  Unconditionally zeroing vma->vm_pgoff
+discards that offset, so dma_mmap_coherent() silently maps page 0 instead
+of the requested range.
+
+> +
+> +	ret =3D qda_dma_mmap(qda_gem_obj, vma);
+
+[Severity: Critical]
+Should qda_gem_mmap_obj() guard qda_dma_mmap() with drm_dev_enter() and
+drm_dev_exit()?
+
+drm_gem_prime_mmap() calls qda_gem_mmap_obj() with no unplug check at all,
+and drm_gem_object_lookup_at_offset() on the accel fd only does an
+unlocked drm_dev_is_unplugged() check without entering drm_unplug_srcu:
+
+CPU0                              CPU1
+qda_rpmsg_remove()
+                                  drm_gem_mmap()
+                                    drm_gem_object_lookup_at_offset()
+                                      /* !drm_dev_is_unplugged() */
+  drm_dev_unplug()
+  qda_cb_unpopulate()
+    of_platform_device_destroy()
+      ...
+        dev_clear_dma_iommu()
+                                    qda_gem_mmap_obj()
+                                      dma_mmap_coherent()
+                                        dma_direct_mmap()
+                                          <-- maps IOVA as phys PFN
+
+On an exported PRIME dma-buf fd, this happens deterministically after
+qda_rpmsg_remove() without any race, mapping arbitrary physical memory
+read-write into unprivileged userspace.  Guarding qda_gem_mmap_obj() with
+drm_dev_enter()/drm_dev_exit() and returning -ENODEV when unplugged
+synchronizes in-flight mmaps with drm_dev_unplug().
 
 [ ... ]
 
-> +		.ops =3D &clk_rcg2_shared_ops,
-> +	},
-> +};
-
-[ ... ]
-
-> +static struct clk_rcg2 gcc_sdcc2_apps_clk_src =3D {
-
-[ ... ]
-
-> +		.ops =3D &clk_rcg2_shared_ops,
-> +	},
+> +/*
+> + * Lets another context bank map this buffer when a session imports the
+> + * dma-buf this object was exported as: see qda_gem_prime_import().
+> + */
+> +static struct sg_table *qda_gem_get_sg_table(struct drm_gem_object *gem_=
+obj)
+> +{
+> +	struct qda_gem_obj *qda_gem_obj =3D to_qda_gem_obj(gem_obj);
+> +	struct sg_table *sgt;
+> +	int ret;
+> +
+> +	if (drm_gem_is_imported(gem_obj))
+> +		return ERR_PTR(-EOPNOTSUPP);
+> +
+> +	sgt =3D kzalloc_obj(*sgt);
+> +	if (!sgt)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	ret =3D qda_dma_get_sgtable(qda_gem_obj, sgt);
+> +	if (ret) {
+> +		kfree(sgt);
+> +		return ERR_PTR(ret);
+> +	}
+> +
+> +	return sgt;
+> +}
+> +
+> +const struct drm_gem_object_funcs qda_gem_object_funcs =3D {
+> +	.free =3D qda_gem_free_object,
+> +	.mmap =3D qda_gem_mmap_obj,
+> +	.vm_ops =3D &qda_gem_vm_ops,
 > +};
 
 [Severity: High]
-Should gcc_sdcc1_apps_clk_src, gcc_sdcc1_ice_core_clk_src, and
-gcc_sdcc2_apps_clk_src use clk_rcg2_shared_floor_ops instead of
-clk_rcg2_shared_ops?
+Does this compile at this commit?  qda_dma_get_sgtable() is neither
+declared nor defined yet, which fails the build with
+-Werror=3Dimplicit-function-declaration whenever CONFIG_DRM_ACCEL_QDA is
+enabled and breaks bisectability.
 
-clk_rcg2_shared_ops rounds rates up (ceiling) and parks the RCG during prob=
-e,
-which overclocks eMMC and SD card requests above negotiated bus limits (for
-example, 52 MHz rounds up to 100 MHz and 200 MHz rounds up to 384 MHz on
-SDCC1), breaking storage initialization.  clk_rcg2_shared_floor_ops uses
-floor rounding and leaves bootloader-configured rates unparked at probe, as
-in gcc-sm4450.c.
+qda_gem_get_sg_table() is also an unused static function here because
+.get_sg_table is not wired into qda_gem_object_funcs.  Commit
+"accel/qda: Add DMA-BUF import" later adds qda_dma_get_sgtable() and
+assigns .get_sg_table, so qda_gem_get_sg_table() should move into that
+commit.
 
 [ ... ]
 
-> +static struct clk_branch gcc_camera_sleep_clk =3D {
-> +	.halt_reg =3D 0x36018,
-> +	.halt_check =3D BRANCH_HALT,
-> +	.clkr =3D {
-> +		.enable_reg =3D 0x36018,
-> +		.enable_mask =3D BIT(0),
-> +		.hw.init =3D &(const struct clk_init_data) {
-> +			.name =3D "gcc_camera_sleep_clk",
-> +			.flags =3D CLK_IS_CRITICAL,
-> +			.ops =3D &clk_branch2_ops,
-> +		},
-> +	},
-> +};
+> +struct drm_gem_object *qda_gem_create_object(struct drm_device *drm_dev,
+> +					     struct qda_memory_manager *iommu_mgr,
+> +					     u64 size, struct qda_session *session)
+> +{
+> +	struct qda_gem_obj *qda_gem_obj;
+> +	size_t aligned_size;
+> +	int ret;
+> +
+> +	/*
+> +	 * Rounding up must not wrap, and the result has to be representable
+> +	 * as the size_t the allocator takes, so that no caller is given a
+> +	 * buffer smaller than the one it asked for.
+> +	 */
+> +	if (size > SIZE_MAX - (PAGE_SIZE - 1))
+> +		return ERR_PTR(-EINVAL);
+
+[Severity: Medium]
+Can an unprivileged DRM_IOCTL_QDA_GEM_CREATE caller trigger a
+WARN_ON_ONCE() splat or OOM with an oversized size here?
+
+On IOMMU-backed context banks, __iommu_dma_alloc_noncontiguous() computes
+an unsigned int page count and calls __iommu_dma_alloc_pages() ->
+kvzalloc_objs(*pages, count) with default GFP_KERNEL before
+iommu_dma_alloc_iova() checks dev->coherent_dma_mask.  Passing 1 TiB on
+4 KiB pages overflows INT_MAX in __kvmalloc_node_noprof() and fires
+WARN_ON_ONCE(!(flags & __GFP_NOWARN)), while sizes between the 4 GiB or
+16 GiB DMA aperture and 1 TiB try to allocate pages up to OOM before IOVA
+allocation fails.
+
+Bounding size against the context bank's DMA address window here, and
+passing GFP_KERNEL | __GFP_NOWARN in qda_dma_alloc() (which also avoids
+order > MAX_PAGE_ORDER warnings on non-IOMMU banks), prevents both.
+
+[ ... ]
+
+> +	ret =3D drm_gem_object_init(drm_dev, &qda_gem_obj->base, aligned_size);
+> +	if (ret) {
+> +		kfree(qda_gem_obj);
+> +		return ERR_PTR(ret);
+> +	}
+
+[Severity: Medium]
+Should this use drm_gem_private_object_init() instead of
+drm_gem_object_init()?
+
+QDA buffers are backed solely by dma_alloc_coherent() and never use
+base.filp, so drm_gem_object_init() creates and tears down an unused
+shmem/tmpfs file on every buffer allocation and subjects DMA buffers to
+shmem limits.  If shmem_file_setup() fails inside drm_gem_object_init(),
+this error path also frees qda_gem_obj without calling
+drm_gem_private_object_fini() to clean up obj->_resv and obj->gpuva.lock.
+
+[ ... ]
+
+> diff --git a/drivers/accel/qda/qda_ioctl.c b/drivers/accel/qda/qda_ioctl.c
+> index 6ba2bbbf5fd53..3f1415177ce22 100644
+> --- a/drivers/accel/qda/qda_ioctl.c
+> +++ b/drivers/accel/qda/qda_ioctl.c
+> @@ -35,3 +37,46 @@ int qda_ioctl_query(struct drm_device *dev, void *data=
+, struct drm_file *file_pr
+>  		return -EINVAL;
+>  	}
+>  }
+> +
+> +/**
+> + * qda_ioctl_gem_create() - Allocate a buffer the DSP can access
+> + * @dev: DRM device structure
+> + * @data: User-space data (struct drm_qda_gem_create)
+> + * @file_priv: DRM file private data
+> + *
+> + * Return: 0 on success, negative error code on failure
+> + */
+> +int qda_ioctl_gem_create(struct drm_device *dev, void *data, struct drm_=
+file *file_priv)
+> +{
+> +	struct qda_dev *qdev =3D qda_dev_from_drm(dev);
+> +	struct drm_qda_gem_create *args =3D data;
+> +	struct drm_gem_object *gem_obj;
+> +
+> +	if (args->pad)
+> +		return -EINVAL;
+> +
+> +	gem_obj =3D qda_gem_create_object(dev, qdev->iommu_mgr, args->size,
+> +					file_priv->driver_priv);
 
 [Severity: High]
-Does marking gcc_camera_sleep_clk with CLK_IS_CRITICAL defeat .use_rpm =3D =
-true
-in gcc_netrani_desc?
+Can qda_ioctl_gem_create() race with qda_rpmsg_remove() and hit a
+use-after-free on qdev->iommu_mgr?
 
-Because qcom_cc_really_probe() enables runtime PM on the GCC device before
-registering clocks, __clk_core_init() prepares CLK_IS_CRITICAL clocks via
-clk_core_prepare() -> clk_pm_runtime_get().  That permanently pins
-dev->power.usage_count >=3D 1 and prevents the CX power domain from collaps=
-ing.
-Enabling 0x36018 in gcc_netrani_critical_cbcrs[] instead (as gcc-sm4450.c
-does) avoids holding a runtime PM reference.
+drm_ioctl_kernel() only performs an unlocked drm_dev_is_unplugged() check
+without entering drm_unplug_srcu, so drm_dev_unplug() does not wait for
+in-flight calls here:
+
+CPU0                              CPU1
+qda_rpmsg_remove()
+                                  drm_ioctl_kernel()
+                                    /* !drm_dev_is_unplugged() */
+                                    qda_ioctl_gem_create()
+  drm_dev_unplug()
+  qda_cb_unpopulate()
+  qda_deinit_device()
+    qda_memory_manager_exit()
+      kfree(mem_mgr->devices)
+      mutex_destroy(...)
+  /* devm frees qdev->iommu_mgr */
+                                      qda_memory_manager_alloc()
+                                        mutex_lock(&assignment_lock)
+                                          <-- use-after-free
+
+Bracketing the device and memory-manager access in drm_dev_enter() and
+drm_dev_exit() ensures drm_dev_unplug() drains active allocations before
+tearing down the context banks and qdev->iommu_mgr.
 
 [ ... ]
 
-> +static struct clk_branch gcc_eusb3_0_clkref_en =3D {
-> +	.halt_reg =3D 0x9c00c,
-> +	.halt_check =3D BRANCH_HALT,
-> +	.clkr =3D {
-> +		.enable_reg =3D 0x9c00c,
-> +		.enable_mask =3D BIT(0),
-> +		.hw.init =3D &(const struct clk_init_data) {
-> +			.name =3D "gcc_eusb3_0_clkref_en",
-> +			.ops =3D &clk_branch2_ops,
-> +		},
-> +	},
-> +};
+> diff --git a/drivers/accel/qda/qda_memory_dma.c b/drivers/accel/qda/qda_m=
+emory_dma.c
+> new file mode 100644
+> index 0000000000000..cab941e4abf98
+> --- /dev/null
+> +++ b/drivers/accel/qda/qda_memory_dma.c
+
+[ ... ]
+
+> +dma_addr_t qda_gem_dsp_addr(struct qda_gem_obj *gem_obj)
+> +{
+> +	struct qda_iommu_device *iommu_dev =3D gem_obj->iommu_dev;
+> +
+> +	/*
+> +	 * A buffer only loses its context bank in qda_dma_free(), by which
+> +	 * point nothing can still be packing it into a message.
+> +	 */
+> +	if (WARN_ON_ONCE(!iommu_dev))
+> +		return gem_obj->dma_addr;
+> +
+> +	return gem_obj->dma_addr + qda_soc_sid_offset(iommu_dev->soc_data, iomm=
+u_dev->sid);
+> +}
 
 [Severity: Medium]
-Should gcc_eusb3_0_clkref_en (along with gcc_pcie_0_clkref_en,
-gcc_ufs_0_clkref_en, gcc_ufs_pad_clkref_en, and gcc_usb3_0_clkref_en) use
-BRANCH_HALT_DELAY instead of BRANCH_HALT?
+Should qda_gem_dsp_addr() return u64 instead of dma_addr_t?
 
-These clkref_en registers have no CBCR_CLK_OFF status bit (compare
-gcc-sm4450.c at the same offsets).  With BRANCH_HALT, clk_branch_wait() ski=
-ps
-the stabilization delay on enable and spins for 200 us before emitting a
-WARN(1) on every disable.
+drivers/accel/qda/Kconfig permits 32-bit builds without
+CONFIG_ARCH_DMA_ADDR_T_64BIT, where dma_addr_t is 32 bits wide.  Because
+sid_pos is 32 or 56, narrowing the return value to dma_addr_t silently
+drops the stream ID, causing all DSP accesses on those builds to resolve
+to context bank 0.
 
 [ ... ]
 
-> +static struct clk_branch gcc_pcie_0_pipe_div2_clk =3D {
-> +	.halt_reg =3D 0x7b094,
-> +	.halt_check =3D BRANCH_HALT_VOTED,
-> +	.clkr =3D {
-> +		.enable_reg =3D 0x62010,
-> +		.enable_mask =3D BIT(26),
-> +		.hw.init =3D &(const struct clk_init_data) {
-> +			.name =3D "gcc_pcie_0_pipe_div2_clk",
-
-[Severity: High]
-Should gcc_pcie_0_pipe_div2_clk use BRANCH_HALT_SKIP instead of
-BRANCH_HALT_VOTED?
-
-This clock is derived from the external PCIe PHY pipe clock, which is not
-running yet when the PCIe controller enables it.  BRANCH_HALT_VOTED polls
-CBCR_CLK_OFF in clk_branch_wait() on enable, triggering a WARN(1) and faili=
-ng
-clk_enable() with -EBUSY (compare gcc_pcie_0_pipe_clk above and
-gcc-sm4450.c).
-
-[ ... ]
-
-> +static struct clk_regmap_div gcc_qupv3_wrap0_s5_div_clk_src =3D {
-> +	.reg =3D 0x2774c,
-
-[ ... ]
-
-> +static struct clk_branch gcc_qupv3_wrap0_qspi0_clk =3D {
-> +	.halt_reg =3D 0x27744,
-
-[ ... ]
-
-> +static struct clk_regmap_div gcc_qupv3_wrap1_s5_div_clk_src =3D {
-> +	.reg =3D 0x28744,
-
-[ ... ]
-
-> +static struct clk_branch gcc_qupv3_wrap1_qspi0_clk =3D {
-> +	.halt_reg =3D 0x28748,
+> +int qda_dma_alloc(struct qda_iommu_device *iommu_dev,
+> +		  struct qda_gem_obj *gem_obj, size_t size)
+> +{
+> +	dma_addr_t dma_addr;
+> +	void *virt;
+> +
+> +	virt =3D dma_alloc_coherent(iommu_dev->dev, size, &dma_addr, GFP_KERNEL=
+);
 
 [Severity: Medium]
-Are the register offsets for wrap0 and wrap1 s5_div_clk_src and qspi0_clk
-consistent with the hardware?
+Are coherent allocations on 34-bit Kaanapali CDSP context banks still
+clamped to 32 bits here?
 
-All other QUPV3 wrapper 0 and wrapper 1 registers follow an exact +0x1000
-stride, but here wrapper 0 places qspi0_clk at +0x744 and s5_div_clk_src at
-+0x74c, while wrapper 1 reverses them with s5_div_clk_src at +0x744 and
-qspi0_clk at +0x748.  If one wrapper has swapped offsets, s5_div_clk_src
-reads the wrong register for rate calculation and qspi0_clk polls the wrong
-halt_reg.
-
-[ ... ]
-
-> +	[GCC_USB3_PRIM_PHY_PIPE_CLK_SRC] =3D &gcc_usb3_prim_phy_pipe_clk_src.cl=
-kr,
-> +	[GCC_VIDEO_THROTTLE_CORE_CLK] =3D &gcc_video_throttle_core_clk.clkr,
-> +};
-
-[Severity: Medium]
-Does omitting GCC_VIDEO_XO_CLK (ID 139) at the end of gcc_netrani_clocks[]
-break DT lookups for that clock?
-
-Because GCC_VIDEO_THROTTLE_CORE_CLK (138) is the highest index in the array,
-ARRAY_SIZE(gcc_netrani_clocks) is 139 instead of 140.  Unlike the six lower
-omitted CBCR IDs (which return a dummy NULL clock), looking up
-GCC_VIDEO_XO_CLK hits idx >=3D max(cc->num_rclks, cc->num_clk_refs) in
-qcom_cc_clk_hw_get() and fails with -EINVAL.  Adding
-[GCC_VIDEO_XO_CLK] =3D NULL sizes the table to cover all exported IDs.
-
-[ ... ]
-
-> +static struct platform_driver gcc_netrani_driver =3D {
-> +	.probe =3D gcc_netrani_probe,
-> +	.driver =3D {
-> +		.name =3D "gcc-netrani",
-> +		.of_match_table =3D gcc_netrani_match_table,
-> +	},
-> +};
-
-[Severity: Medium]
-Can unbinding and rebinding gcc-netrani via sysfs cause a NULL pointer
-dereference in __clk_register()?
-
-The driver registers file-scope static clk_hw structs and mutable DFS
-clk_init_data structs without setting .suppress_bind_attrs =3D true.  During
-the first probe, __clk_register() clears hw->init to NULL and
-clk_rcg2_enable_dfs() mutates the DFS init structs and clears rcg->freq_tbl,
-so a subsequent rebind immediately dereferences NULL init->name.
+dma_alloc_coherent() uses dev->coherent_dma_mask (passed to
+iommu_dma_alloc_iova()), whereas qda_create_cb_device() calls
+dma_set_mask() instead of dma_set_mask_and_coherent().  Because
+platform_device_alloc() sets dev.dma_mask to &pdev->platform_dma_mask
+rather than aliasing &dev.coherent_dma_mask, dma_set_mask() leaves
+coherent_dma_mask at DMA_BIT_MASK(32), so sessions on 34-bit CDSP banks
+hit -ENOMEM once active allocations exceed 4 GiB.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-netrani-cl=
-ock-v1-0-72194960bb04@krgm.moe?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-qda-v2-v5-=
+0-dedb074068b7@oss.qualcomm.com?part=3D6
