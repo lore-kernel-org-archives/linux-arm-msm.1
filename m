@@ -1,45 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462819;
-	b=VO0Se9PgPNKVjl6REokZtyrDa9AFfQB5K+ibr2QZwv72IEEtNpzO+4HhDe8QdE6GeTyG
-	 KKKvTe+NB0AqVMmIWSbz4EoSqWkA3B3gkGvOhb8qhqagPb+nQTf+1caGf1A3ewZf9YO+n
-	 IffDtvRdoxWQVOerBojOAi3o6qwChozbZsBnFs7gAZJTMDJl+Ja6sQ+0Utuq2aCM5dRE+
-	 GSrskQsLQUyp9Pgf5YkaoZmMb+XdX4A54is28LPX2sxL2ai3l5mjF/MPPrQ2qqgwbWZB5
-	 LopOREfo3CXLcQTsSNeySgNT/Rfp9xUxXEEYmwMZpY5g1eKU9dmnijkYsZf8SPIbTKQ==
+	t=1798462815;
+	b=SbkF6OjbC2vbRxySM/SiFaUbVGMgTY/6up6T6tBIwfUyZFSCrsXwKN4SbjmRSxKm9oE3
+	 9UCMRazhGBEavR53EvMfNE3/Xvp3jimKyLU5Sbw5NuN1SMJT7RoD0hoesVXGgpshShFsc
+	 zIum7KTFsEKgILBExMHEvFrJyJMW9GIaZDfxCA/6TVE8FfQRZwQT5DkKGOK5lwNqmZCgD
+	 JA2Xog2kyMg3vCnI7TpWm99Zu4qbNPp8VPvIthtf3+rHBCaVoBE7JXMxGJ2OWZa+HyX7u
+	 HzNtVKG5Dv60zpVkKDQSUgSZOXM9FB1fuK9nV7YFzrlluKyBzndJWw3UxJr+r+AHlYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462819;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=M6FHx7s1Uy2MTYiJJpfqVzzYoR7AxEzcPs92ulNgorY=;
-	b=n19I4UM5msuHC5VIRAEPYIQFoH2Z8BXfHoClfgX1Cwo7XSpLnRAFlaC2Y5COcJcafN7D
-	 lCpg3dZO+dF1XVM5e/QUppCuy1oiQkFEacoYaaxCVkU8rxXfV5LGclzu1OJPkmFzc/ZPp
-	 DtPkwZEbJpy3F+pKHWuk3rQunPZpETuhuQFnhTXAtkmVXslbBDRaROwfXV1kzG9A4W6ds
-	 PC7iB/b9aBVKcZeE1LUhx3EUqWo960XJfRR5vQPpotthk1iGM8LGhfUMT984Ms3gNv1s0
-	 lgq7cCKYZvtwQxIWMHPtJwvcTkqqUnaK9YY519O6iDt+EBJ/1bbQJlkYU5pbR5TDjew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462815;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=vclFGFhmU84Rp44T/HEDqY1NvrchBns0V5A1ugLZ4KU=;
+	b=KEz38vEJI+x4qmvF0IDNgbRu3e5p/vIYbFctnmdk7Ixuzmgg2t5a2LJkXJhvFaz3ZS8J
+	 JatOpFrKJ3Wvqr9OYH+mo9qdSP3cIFBc35+iqeKDNeLmXRrGeaVequajI+3yLihMpi3N8
+	 EduJmIU7YoLh3DcdnCaZSsnQJUlwuUL//QYixHZT20o3U80U21Uy6kfKW2X15gvZI6fLk
+	 VH53wfro+D+TrS6fyG3uwk9/dZ5juYDtDwitoCzNVf26OObii6ikAtk5JLtC3DwOgxInj
+	 Le8JnByde4zaJbBe8ht2S7KxDkGE2DRVkC4cXuRW91gCigmQOD+iptALV+OPiYIy0Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpM0jTzt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qk0Ihwue;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0486606A682;
-	Mon, 28 Dec 2026 13:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC67606A684;
+	Mon, 28 Dec 2026 13:00:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DC67606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpM0jTzt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C9CC1F000D9;
-	Mon, 28 Dec 2026 13:00:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798462819;
-	bh=M6FHx7s1Uy2MTYiJJpfqVzzYoR7AxEzcPs92ulNgorY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PpM0jTztmrweUncLvrA2jmdloN1v0otS4MFqktwBYUz2XC5SkQCscctLt/g3tVmTl
-	 Qy1vhvp7fPq/mpM3gf4prVb0akXgekGcM9Xa/Y7imyW02xZDEdG6IHfDUO31htZlIJ
-	 AfITAjxSH2QUZwTde5Jco7cEyuGcO/uiDCf6c0tdFy4fn2f/UlOjH/TwH+/acoYEbK
-	 EFpXDOjICLSGb92isAstJCHDnbpKrJqxiCiw3KvDlbeV/fN9YlIrMkXzrKH7oMTCAX
-	 RuWcTkXv39b82SjRKfn0Ex7VVwKP7J7MATkXyAzQIMSsksuVW8IdH5NPR9KBEZ/MvD
-	 egYCsai78KWrQ==
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qk0Ihwue
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=vclFGFhmU84Rp44T/HEDqY1NvrchBns0V5A1ugLZ4KU=;
+	b=Qk0IhwuegLhGcMN6+xQnGBitlmhnq6IgxDWWISCN86iCr1+4oCgktqUjb64NE+
+	IPxY3byK2IabyTK+sDkv2SqnorJ4azmW2lhFDLA0Cm7wKN9twyjQBh0k5/VsWuq8
+	rtbgyhbWP04f2ygVyICGQYf5pOwViudpRhjyYDyUjlC2g=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3XztBXTJrY7JrTA--.64886S2;
+	Mon, 28 Dec 2026 20:59:45 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: mchehab@kernel.org
+Cc: j@metarealtyinc.ca,
+	gregkh@linuxfoundation.org,
+	hverkuil+cisco@kernel.org,
+	arpith99@gmail.com,
+	sakari.ailus@linux.intel.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/3] [RFC PATCH 0/3] media: i2c: Y700 camera sensors and VCM (RFC)
+Date: Mon, 28 Dec 2026 20:59:41 +0800
+Message-ID: <river-09-media-camera-cover-20261228@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -49,47 +66,19 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 3/3] arm64: dts: qcom: shikra: mark Type-C port as
- wakeup source
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org, 
- devicetree@vger.kernel.org, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
- Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261228-add_wakeup_support_pmic_typec-v1-3-620b971aa401@oss.qualcomm.com>
-References: <20261228-add_wakeup_support_pmic_typec-v1-0-620b971aa401@oss.qualcomm.com>
- <20261228-add_wakeup_support_pmic_typec-v1-3-620b971aa401@oss.qualcomm.com>
-Date: Mon, 28 Dec 2026 14:00:14 +0100
-Message-Id: <179846281453.103090.17697855941676714357.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3XztBXTJrY7JrTA--.64886S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUx75rUUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wLO0msyXULy6AAA3p
 
-On 2026-12-28 15:29 +0530, Rakesh Kota wrote:
-> Allow VBUS and cable attach/detach events on the Type-C port to wake
-> the system from suspend, on Shikra CQM and CQS EVK boards.
-> 
-> Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/shikra-cqm-evk.dts | 4 ++++
->  arch/arm64/boot/dts/qcom/shikra-cqs-evk.dts | 4 ++++
+This is a corrected series containing only patches authored by River Zhou.
+The earlier mixed-author series was withdrawn.
 
-DTS cannot be combined in this patchset and must be split. Don't mix
-patches from independent subsystems when you send something explicitly
-targeting only one subsystem.
-See also: Documentation/devicetree/bindings/submitting-patches.rst
+[RFC PATCH 0/3] media: i2c: Y700 camera sensors and VCM (RFC)
 
+Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+with Linux 7.3.11 and the corresponding board support.
+---
 
-Best regards,
-Krzysztof
-
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
