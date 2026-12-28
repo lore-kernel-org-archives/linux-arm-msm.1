@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439425;
-	b=Lu1nHE7L1vub3bRagkNmsJkPUlmxmfwnLkp/FRuz1gS3TmellgAkDyPU4kkpjy0/u/Rq
-	 MTqH4uI+ZtK3P6I8w0PswlYS+1nWwdPN+bqAwTywhuURyzBk42LB2mfkW1tKIZavVbmpX
-	 5tYQvJASxfkBswW+eJkKkk0w5hV2JIimRtM/IssxY77QAFpGM4RWAg0LIoHCCH9QrOqnI
-	 puAmBIAC9Kz8CraU3G+UuNy+GQ+34BTl9W5o7WfNPBBAlNWb2nxACRbJlDM/gmzoK7vL6
-	 aC4limiESVnsOWLVZSKmJpPSvcmHogJ9gud529HO35uVlJ/DcXzd/utofEYsGgk08nA==
+	t=1798439426;
+	b=mAieYSdJgyGs0pb844PpaUR0FBKC2X8EbcoYDFJ5cAuaGKrL8KVlynAESUTVRDHy+JT2
+	 ad1WfBrDVEsKTqfkr3gss2N31C2XmPhKrlo3/4/85n7zReE560jxJfKesg/1/OLzBlGHs
+	 SgHEmnSgAess2BqT3fSTyu5GDtrBKUjxowQwi0fb/aEKfI10ciNYKr1iNKunEA8JHd1FF
+	 K+gZVKZXSqWK+P+mmjW+spgBc9QbKr9aXXRyTMJtXjV3bG8plIrT0PVAktHh8a/vOWJvC
+	 ffDgNw9sgbDChXuvXgWADuSsJvuCR1Usflh53njwiis0zSYX69AnUXv/WsHUOMhJK6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439426;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=ueO1/rl1G5spYrmTfbPKGHDRjFqr5fiGV7m2Ml4D/7w=;
-	b=Tpvi01s4St+RFK4la8qZRP+rXI9FblDy412Yc3CoI5IjCezxYykyeHbQ8m2am2ioQTbc
-	 zTCkPjkrH7D1lGZ33X9SJHcdjSxLCQlbb9BmXB7bBly2ko4BxVuTzPfvoxDdgw52z1lkh
-	 3ugIdKvM0bD76VtQmrse3HVJKvDKbrFF9759sUUCnSVo2tATlemlGFX4/8+g5tyzyGUVQ
-	 xmVhzn29lbI9jn5QXvfvD0Yc6SkKoPYioDartT5m35dLL8P4Wu2psWyeXsv3bEoybIE6p
-	 93MqU3w3jDMlaCmKIRHMcqnA1trJzaLHi806UzszbrKGde64eoLQnP5I4iPe+QMExqA==
+	bh=Y93hbsjOoDN+M10I2ZHxJfYf/criJrKqpYNNTYEbcYE=;
+	b=gTAHH4ZJucwtoYF7Wg8Ajzw6p3/xtwBmkFCbhUQDBrTHGDpv9GAWKcBgjkaJbNSWzIml
+	 +eyudL2LvmiAGzblwJfDyI7MO6RRD8rh7fYRhYU0I/xnTG/kG15DNF+2pkgHSZZM54ZQh
+	 6ri2neL7/NDnNcJTR7dijILY4DnklRlNb8A8E9qgsoDFx8J8GHI23ba+7Kk05OtJ6aiVQ
+	 v7kXoopbTmCvSF5syIMNgqu+BfQpiue1xbAbzP4NmSIPwyzn9J3D/wXWMP8bcD/oIz2Ge
+	 pVJmTYmXfQVHtMEhv7Du4flCBmWczaEc/nC36dnO6zqaZ4dDnnwwM5shn36R5V03l2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N8UBIcAa;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gUEc7Csy;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21659606A31F;
-	Mon, 28 Dec 2026 06:30:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21659606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6F5606A6A4;
+	Mon, 28 Dec 2026 06:30:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B6F5606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N8UBIcAa
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gUEc7Csy
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ue
-	O1/rl1G5spYrmTfbPKGHDRjFqr5fiGV7m2Ml4D/7w=; b=N8UBIcAaj08GssEp4s
-	m+jqQctdhn13WMzjM8J1q/oj2ktSGUucgrkk5178IZawXXWy9s2P0YLYSnV5idsS
-	b+rSrgfcY/KZYeozQzwbA5BRtn8kc/7Iwx+98X+cG6ErtibMT0irGOWnTMrsSES1
-	Bh6otfFPenQvoNM1eBRwi6ec8=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Y9
+	3hbsjOoDN+M10I2ZHxJfYf/criJrKqpYNNTYEbcYE=; b=gUEc7CsyvvoCMOU2gZ
+	4DIM3yYTAIwQohHJgalL2PjxC1jCrJt998WmeWSFDBsjbdaSlB+h16aNRnzfxc3r
+	gZ2cD5cnO4hapHLN2BukUhbpKuYV01PJFNn3MurXEx9yLcTyl42mG4r/5Zn+G/nO
+	BNFInJR/ZjyVR0PKWviebeHNc=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S3;
-	Mon, 28 Dec 2026 14:28:30 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wB3ZTfCATJr+GCASA--.45200S2;
+	Mon, 28 Dec 2026 14:29:23 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,9 +67,9 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/13] drm/msm/dsi: phy 7nm: program the lane config for C-PHY and start the PLL
-Date: Mon, 28 Dec 2026 14:28:13 +0800
-Message-ID: <20261228062827.1604-1-riverzhou2000@163.com>
+Subject: [PATCH 13/13] drm/atomic-helper: hold modeset locks while resetting modes during resume
+Date: Mon, 28 Dec 2026 14:29:19 +0800
+Message-ID: <20261228062919.1678-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
@@ -83,67 +83,39 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZr18ur48XFyxXr1kKF1rJFb_yoW5GrW5pF
-	y8Ka10yr98AF9rXa97Za45Ca4rA392q3ZayFnFgF95u3Z8Z348JrWY9a93K34Yy34fKF4j
-	yrWxAFZ8uF1qyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkeOJUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7A7KzmsyAY4UqwAA3P
+X-CM-TRANSID:_____wB3ZTfCATJr+GCASA--.45200S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKrWUCF4fCrWUCF4UXr15twb_yoWDZwb_CF
+	1UXrn2gr9xC3409a1FkF4SvrySkFnrur4rG3yDKaySyrykXF13Z3s0kry8uryUXF1rtFWD
+	XanFqw13Ar17AjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUnksqJUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wPX22syAcPoLAAA37
 
-From: ShioUmiusi <i@seaslug.moe>
+drm_mode_config_reset() destroys and reallocates the CRTC/plane state.
 
-Two register writes are missing for a three-lane C-PHY link.
-
-LANE_CFG1 is hardcoded to 0x84, which is a four-lane D-PHY mapping; the
-comment above it admits the value should be calculated. In C-PHY mode the
-bootloader programs 0x04, and with 0x84 only the leftmost part of the panel
-updates. Select by cphy_mode, leaving D-PHY on the existing value. This still
-does not derive the mapping from phy->lanes, but it stops actively breaking
-the mode the rest of the function already branches on.
-
-PLL_SYSTEM_MUXES is left at whatever the bootloader programmed. For a bonded
-dual-link setup it has to be 0xc0 before the PLL comes out of shutdown, with a
-short settle delay; leaving it alone leaves the bonded PLL unconfigured.
-
-Signed-off-by: ShioUmiusi <i@seaslug.moe>
+drm_atomic_helper_resume() calls it before acquiring the modeset locks, so
+a concurrent atomic commit can observe or use state that resume is
+replacing. Move the reset inside the DRM_MODESET_LOCK_ALL_BEGIN() block to
+serialize it with atomic commits.
 ---
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/drm_atomic_helper.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-index 5d805a797..43f9182a3 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-@@ -1096,7 +1096,9 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
- 	data = DSI_7nm_PHY_CMN_CTRL_0_DIGTOP_PWRDN_B |
- 	       DSI_7nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
- 	writel(data, base + REG_DSI_7nm_PHY_CMN_CTRL_0);
-+	writel(0xc0, phy->pll_base + REG_DSI_7nm_PHY_PLL_SYSTEM_MUXES);
- 	spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
-+	ndelay(250);
+diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
+index 285aac355..d251f749e 100644
+--- a/drivers/gpu/drm/drm_atomic_helper.c
++++ b/drivers/gpu/drm/drm_atomic_helper.c
+@@ -3920,10 +3920,9 @@ int drm_atomic_helper_resume(struct drm_device *dev,
+ 	struct drm_modeset_acquire_ctx ctx;
+ 	int err;
  
- 	/* Assert PLL core reset */
- 	writel(0x00, base + REG_DSI_7nm_PHY_CMN_PLL_CNTRL);
-@@ -1110,9 +1112,17 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
- 	    (readl(base + REG_DSI_7nm_PHY_CMN_REVISION_ID0) & (0xf0)) == 0x20)
- 		writel(0x04, base + REG_DSI_7nm_PHY_CMN_CTRL_4);
+-	drm_mode_config_reset(dev);
+-
+ 	DRM_MODESET_LOCK_ALL_BEGIN(dev, ctx, 0, err);
  
--	/* Configure PHY lane swap (TODO: we need to calculate this) */
-+	/*
-+	 * Configure PHY lane swap (TODO: we need to calculate this)
-+	 *
-+	 * The 0x84 below is a four-lane D-PHY mapping. This controller runs
-+	 * three lanes in C-PHY mode, where the bootloader programs 0x04, and
-+	 * with 0x84 no data reaches the panel. Until the value is actually
-+	 * derived from phy->lanes and phy->cphy_mode, pick it by mode.
-+	 */
- 	writel(0x21, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
--	writel(0x84, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
-+	writel(phy->cphy_mode ? 0x04 : 0x84,
-+	       base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
++	drm_mode_config_reset(dev);
+ 	err = drm_atomic_helper_commit_duplicated_state(state, &ctx);
  
- 	if (phy->cphy_mode)
- 		writel(BIT(6), base + REG_DSI_7nm_PHY_CMN_GLBL_CTRL);
+ 	DRM_MODESET_LOCK_ALL_END(dev, ctx, err);
 -- 
 2.43.0
 
