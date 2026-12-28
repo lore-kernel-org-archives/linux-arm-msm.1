@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798464361;
-	b=LOAFTbwL63zOLFQ9BRrmXdhOg3KOTRxQK5QvJhn8FelGb1NYWvz2CCX5X5eziyT+N/KY
-	 +ODJO0mx7ZnlHf2rVa7fXCjpUt98hhn9hb2W6BZboMX4jJSYM21H1t+wCHT4in/LWfPz1
-	 C/4KQZkwhCFzOTpTxE4N6S8tzNCC33XOR/K12ESUE+qaVJYVtO7AtwuXkxf+GhCbRpG4O
-	 be/4iQqaQ3iOxW8vIrJ1FqxrXykdTgK7kufbxmzeZh74SrqqIiYYNh3yHpOHoi+alnkjE
-	 z1gknYgq6c7I0oaZPI3B5xgb21u1da7+QbO+rPgmx/EI/wZwn0qDyBKTQw/rf8vJoTg==
+	t=1798464501;
+	b=cQPgolUu1FNdZR5McKVWonKbV67yeWKH1mJYYfU1ILDfZ8jIXzHtpf78ZxFmY5MjygKH
+	 pm93u3cpaQnzFO7C4XD8BSAmkgUsos9MSDPtgIzQuEywfHvJAsuDzMzYCkh6EPi3Gp/Xk
+	 Y4tYqL2ovaTLsQi94+TE1SK8vMEFxV3QnxpQisea1doATEnhNP1gGDbLLxmLJtndTCAUV
+	 KlRrO2wlOkDNmouZINCwZe7NKiFj1RsmFsQW9pnFjEossqcSHqn9czA6D0q20ax+bOoHg
+	 Pd7MYMGQaHm5xxvwACVfdwcnGamVLe1I11el5LIGxxOmxz+ew/AdhEd5kGvB4H9B07g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798464361;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tH8vDOp+lyQQXbt4Sv7fUAZc1JeIBLxe/hop5ZGoxlM=;
-	b=ZEEhvmmEAe3APAQdvl09dwR8Ulh2rWuk1/oe7eysfKgw0DaQfBMpAbPjd9lnEASagcOv
-	 ajpfmarO3LZJFszX57VHlZzA8CPcprt42fmCumnfYP5+jowbtRFRjPxx0mJPlxG6ARsic
-	 SJt7scEzmj2aL/SOKSwjEZz3Vhuew3lUaCyMn50DSi5IsQ/ToQ995cFELrm+BgdZxJ9iR
-	 rt95lDg5C2FBuU6GMmL71E30VSqCT8x8k16BJXHuubS9J6pxYatObC/M0R51EQQ9RnTiS
-	 kWLDewwpqvvIeDh3/VLHpxUvv3UBLGWznGjiWZnfdy5WMoJ/43vkKoMQuZiyBQp+C2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464501;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=vECRUV8085ZTDj9tKTVGd5qZcNibnEDB/npxq13mbME=;
+	b=xnYymQUjEwKuymOj3j246djexyKJQKzBuldLzrbC2N2khnecG5GcHpp2alw0Y42NQ17Y
+	 AdQJ1W/j97w5RE72daI5ceOgM/nOgU+fb0NWKuHhT2vCxFGEg/I7pK3AbqUIES1EY4zus
+	 UwZQN2ZHCz+lqLWW9KtG6GV5QCx5HDo8Rqf3A0HXpUrIymqAWoKWPdMoX8pqpe98U7muJ
+	 cAm5QaVDWhOWwCNDpG8XA+TUP9fP8ujH7PWI6P/oMHIszvZd0f5YHSRngM3B9CdLxx8Ab
+	 B54AyTsJ6aY1dg6azNvBvWdLAoeYGHnOEbOrxZ1ccn4BZk7kPsob9SpXPVwiQz7TWjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9oTwK7j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f/eiaIF5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDD1606A31F;
-	Mon, 28 Dec 2026 13:26:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01D1606A31F;
+	Mon, 28 Dec 2026 13:28:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9oTwK7j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E662A1F000D9;
-	Mon, 28 Dec 2026 13:25:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f/eiaIF5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FABD1F000D9;
+	Mon, 28 Dec 2026 13:28:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798464361;
-	bh=tH8vDOp+lyQQXbt4Sv7fUAZc1JeIBLxe/hop5ZGoxlM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=S9oTwK7j+T63HUJ39EarA6B4quWR4l1lrS3M4p7aUD4MGcurzzf7p9v2TS1ukYmmG
-	 zlGUBpEivKmCI4wal+eKQ7Bke3vA+3V8yODKxd3+pl3l3YPw8v7VH+bHRBJzpGQ6ty
-	 VvP4JPbSHd/uL6YBUNBTPyj4DHntZXDl05Ukas7mJFUQfB7lcIOuxEjWqCZqrn13x3
-	 FyV2P3X6rGC9SUXRTGfiMyyo7CjP5b/BcRW1gEm8akJ+Lbqu29ICFqFRQJbs38SA2y
-	 2JKuH61ZLkGoqntOqRj1sRGBhqv0iZIK5fHv1DmOcp1vevmWXhX0Eh/pWNOyWkd1Uu
-	 mg+XKNMbddeWg==
-Date: Mon, 28 Dec 2026 13:25:51 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Cc: 0x200kb@gmail.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
- linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>,
- linux-arm-msm@vger.kernel.org, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for
- parsed channels
-Message-ID: <20261228132551.2b27c1f8@jic23-hlaptop>
-In-Reply-To: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
-References: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798464501;
+	bh=vECRUV8085ZTDj9tKTVGd5qZcNibnEDB/npxq13mbME=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=f/eiaIF53tBQPVIt+DYYzIjlmg85PZjPu9AVCMK7xzxOBk7rVI9UT+9mNIxgKpqsL
+	 XANUsLqCVJA25B21gqng19dH6hJVFdiU0RvW9AhLld4te4BFOKCU83FjFajGhpZwww
+	 SqhzxW2GeB0iFK+0RYTS0seb0Ird17cSTDuEoQH5lNMiIIJ+AdIy42x4bU87tqjYch
+	 OmbN6BtyJU+DM2WBC9xmAd3+IDNDrxBKgh7RdCQ0k+CWKOhxUHYjymH0WSBj4mR3PT
+	 jGgZPQFZI2wmUN7+8g/MLgckySddDchbz4WpcJCCqdriBxKOr9zk51ap1BbG63O0mS
+	 7D0wQYBEvD1+w==
+Message-ID: <sashiko-outbox-290480@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4] dt-bindings: remoteproc: qcom,ipq8074-wcss-pil:
+ convert to DT schema
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Julius Bairaktaris" <julius@bairaktaris.de>
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261228131600.pil-v4-1-julius@bairaktaris.de>
+References: <20261228131600.pil-v4-1-julius@bairaktaris.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -62,104 +60,131 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Mon, 28 Dec 2026 13:28:20 +0000
 
-On Sun, 27 Dec 2026 02:04:34 +0800
-Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dt-bindings: remoteproc: split divergent IPQ8074 and QCS404 WCSS
+  schemas
+- [Low] dt-bindings: remoteproc: add items for clocks/interrupts, trim
+  halt-regs text
+--
 
-> From: Bin Kong <0x200kb@gmail.com>
-> 
-> pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
-> ADC_ARB_USRP_RSV reference selection bits on variants without
-> broken_ratiometric (PM8018, PM8038, and PM8921), and
-> pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
-> property into local variable rsv. However, ch->amux_ip_rsv is never
-> assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
-> 0 (AMUX_RSV0) for every channel instead of the channel table default or
-> the device-tree override.
-> 
-> Initialize ch->amux_ip_rsv from hwchan->amux_ip_rsv and update it with
-> rsv when "qcom,ratiometric" is present.
-> 
-> Tested on Nokia Lumia 1020 (MSM8960 + PM8921).
-> 
-> Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Kong <0x200kb@gmail.com>
+commit cf72d55dba994eb5c2ad63a3aa905402bac28d04
+Author: Alexandru Gagniuc <mr.nuke.me@gmail.com>
 
-Given we have to touch this code anyway to fix this bug, I think we can do
-better and modernize it a bit.
+dt-bindings: remoteproc: qcom,ipq8074-wcss-pil: convert to DT schema
 
-The way we do optional properties today in IIO is
-	const char *prop_name;
+This commit converts the legacy qcom,q6v5.txt remoteproc binding for
+qcom,ipq8074-wcss-pil and qcom,qcs404-wcss-pil into a new DT schema file,
+qcom,ipq8074-wcss-pil.yaml, and removes the old text file.
 
-	...
+> diff --git a/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wc=
+ss-pil.yaml b/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcs=
+s-pil.yaml
+> new file mode 100644
+> index 0000000000000..2a48809bf0d53
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/remoteproc/qcom,ipq8074-wcss-pil.=
+yaml
 
-	prop_name = "qcom,ratiometric";
-	if (fwnode_property_present(fwnode, prop_name) {
-		ret = fwnode_property_read_u32(fwnode, propname, &rsv);
-		if (ret)
-			return ret;
+[ ... ]
 
-		ch->calibration = VADC_CALIB_RATIOMETRIC;
-		if (rsv > XOADC_RSV_MAX) {
-			dev_err(dev, "%s too large RSV value %d\n", name, rsv);
-			return -EINVAL;
-		}
-		if (rsv == AMUX_RSV3) {
-			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
-			return -EINVAL;
-		}
+> +  clocks:
+> +    maxItems: 10
+> +
+> +  clock-names:
+> +    maxItems: 10
+> +
+> +  interrupts:
+> +    maxItems: 5
+> +
+> +  interrupt-names:
+> +    items:
+> +      - const: wdog
+> +      - const: fatal
+> +      - const: ready
+> +      - const: handover
+> +      - const: stop-ack
 
-		ch->amux_ip_rsv = rsv;
-	} else {
-		ch->amux_ip_rsv = hwchan->amux_ip_rsv;
-	}
+[ ... ]
 
-As it both handles corrupted DT entries by error return rather than hiding them
-and makes it obvious we are falling back to a default.
+> +  qcom,halt-regs:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    description:
+> +      A phandle reference to a syscon representing TCSR followed by the =
+three
+> +      offsets within syscon for q6, wcss and nc halt registers.
+> +    items:
+> +      - items:
+> +          - description: phandle to TCSR syscon region
+> +          - description: offset to the Q6 halt register
+> +          - description: offset to the wcss halt register
+> +          - description: offset to the nc halt register
 
-	
-> ---
-> Base: linux-next (next-20261221)
-> 
-> Tool disclosure: an AI coding assistant assisted with investigating the
-> PM8921 XOADC miscalibration and drafting this patch; the fix was verified
-> on real PM8921 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
-> rebased onto linux-next (next-20261221).
-> ---
->  drivers/iio/adc/qcom-pm8xxx-xoadc.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> index bb86b2f3a..464f84367 100644
-> --- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> +++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> @@ -776,6 +776,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
->  	ch->label = hwchan->datasheet_name;
->  	fwnode_property_read_string(fwnode, "label", &ch->label);
->  	ch->hwchan = hwchan;
-> +	ch->amux_ip_rsv = hwchan->amux_ip_rsv;
->  	/* Everyone seems to use absolute calibration except in special cases */
->  	ch->calibration = VADC_CALIB_ABSOLUTE;
->  	/* Everyone seems to use default ("type 2") decimation */
-> @@ -791,6 +792,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
->  			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
->  			return -EINVAL;
->  		}
-> +		ch->amux_ip_rsv = rsv;
->  	}
->  
->  	/* Optional decimation, if omitted we use the default */
-> 
-> ---
-> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-> change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
-> 
-> Best regards,
-> --  
-> Bin Kong <0x200kb@gmail.com>
-> 
-> 
+[Severity: Low]
+Should clocks and interrupts list their fixed entries with per-entry
+descriptions under items instead of bare maxItems?  interrupts always has
+five fixed entries matching interrupt-names, and clocks has ten fixed
+entries on QCS404, as in sibling bindings like qcom,qcs404-cdsp-pil.yaml.
 
+In addition, the description of qcom,halt-regs restates the entry count and
+the three register offsets that are already described in its items list
+below.
+
+[ ... ]
+
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - qcom,ipq8074-wcss-pil
+> +    then:
+> +      properties:
+> +        reg:
+> +          minItems: 2
+> +        reg-names:
+> +          minItems: 2
+> +        clocks: false
+> +        clock-names: false
+> +        cx-supply: false
+
+[ ... ]
+
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - qcom,qcs404-wcss-pil
+> +    then:
+> +      properties:
+> +        reg:
+> +          maxItems: 1
+> +        reg-names:
+> +          maxItems: 1
+
+[ ... ]
+
+> +      required:
+> +        - clocks
+> +        - clock-names
+> +        - cx-supply
+
+[Severity: Low]
+Would it be cleaner to split qcom,ipq8074-wcss-pil and qcom,qcs404-wcss-pil
+into separate schema files instead of combining them under allOf?
+
+Nine properties differ between the two SoCs, with clocks, clock-names and
+cx-supply forbidden on IPQ8074 but required on QCS404.  This forces loose
+top-level bounds and two large mutually exclusive if/then blocks.
+
+Splitting into qcom,ipq8074-wcss-pil.yaml and qcom,qcs404-wcss-pil.yaml
+would match sibling bindings such as qcom,qcs404-cdsp-pil.yaml and
+qcom,msm8916-mss-pil.yaml.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228131600.pil-=
+v4-1-julius@bairaktaris.de?part=3D1
