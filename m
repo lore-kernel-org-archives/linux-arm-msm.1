@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439427;
-	b=IPmN/BwCoIio4GHMP06zhROJ/uXm+Fq6yCF7ZOvnPpfmddakYiIcf7Ke4rb1H9jl2Jbk
-	 +BB0UujYZAZROd77YpSRGhUbsMb/YW8SLX2Qp0Gz+71pSZqELUD1xBLBMt8HmXF7xWX6S
-	 Pgy6gDUnNlUOCyFwcx0k2aTU0gUuvE9/mvmAzg+I4ueJVQ0QdphS8MhT8D3ss+tSfOMbr
-	 yszmxBMojd4uFNPSCVXShyegYvQfxY/LK31x9QwQSZt9YJo9Atg3Ybk93n0EuQD60Gva2
-	 9bLkItqpg6m9E0O+I9vtoMPxE7emVX/EWxYQMDvp3eYigsO6k2kMkOJAQ29PaFljY/Q==
+	t=1798439435;
+	b=wmM1hyPEy0Ja+LR9Q5qVf3d7/zmT+ZIgk06pvlKXzDg7BZZ1AEQejbwyLUD+2Wy6eOhB
+	 zrWq3dejeiGO+vl4NOg1bdPBaATQEvJ28EPvDswYS4ZZP9R/OJJVAK1UVoP/aiZX7qhH+
+	 hAJERCPX660cWR7ObuExNFbnf0zwsuspa2g9byXEdn8N2HGhqE3WPMES0nYLtm3d535N/
+	 M8p0S1Cza/EKDQr+1ZO4U4YVT2fr2GpWM5EYDFKabZR+5HhqMmn4SExEE89j89Rf/WipK
+	 FZf0QI5joTBXv+VS/966307OwJtvY8VCsEe0V3+xNxAM+0mBtdLb4p0C3dAOXHzXanw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439435;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=KUftWlV79dMBqXnAob2g/ziC4WjxscRz3+ny3+Q2TOw=;
-	b=QOhcNWB2Oe/kSj7hUbaKQGp/pTob2vgeag2NvwVdeJnOU94pZ4D8eWZ+uu+/eVJleYeG
-	 kbmqr18QoM2oD0EiHIfyZcbsTUEbo31o462zTa2F+IRv3YfPZGPlmYVu6sEx3HKFCormZ
-	 a4othtmiCvQ7fwpUEG7XJZEyRt/gpMxlPJ1RuuUEZqjGnmoAVuZ7K51O2a2kQ+iHpw7Uv
-	 OOjeyYxOdJdOWn4TC2YauVZEi98C813dFI/VepI4X1Q75sHGYBDCr5IaLnxZLldJAd1Wg
-	 4PI1s163V8zYVI1oS18ypcTyMPaFMaz7JVGLwcgkxbCsT71+/qV67nE9fLHWD/VhbOQ==
+	bh=FqYXcbiEPLPdjk4DAch0TvTbsW35aOf1nthVSQm40C0=;
+	b=4DXmAHlcuSxRabQbfwgrE27weGmVymGoO3oJUjMT490eDU5ljkIVTBWYImGvyJAnRvK0
+	 hwVNB1E0EIVCi2mIX0qkWAykrPTUWcEDT6bl4DD1S0cD1lQt/9v4LIVEErBwaSYal4dA0
+	 ii8rsRiWxUcLMghKPWz7vuttBYCIp7j5oFEcO49wYTR7GLy3BEtzALf8ovRxWAnbyZztw
+	 oQRGLfLFi329j7Tb2QvgQRqqxBogSFjDv3jtLC4gc05mlUS53CD9WuNi9bad35Z6Xy/Rb
+	 BgyYd/PbjQWJpwywxTlcLoF6Pkt64zBx7O7LneGV3v2Q0B1lXbprxTHPutfrQfyEU7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bZGpJn1+;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GRndQyRl;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B933A60A2619;
-	Mon, 28 Dec 2026 06:30:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B933A60A2619
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0D8606A6A2;
+	Mon, 28 Dec 2026 06:30:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0D8606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bZGpJn1+
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GRndQyRl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KU
-	ftWlV79dMBqXnAob2g/ziC4WjxscRz3+ny3+Q2TOw=; b=bZGpJn1+xr91cBlNPo
-	byLwY9ZGv/sFIT29xv85J/u8DIoMhXTIs5vXdbGQmFRvetHbvT46nz92u0SJFIP4
-	S7cH4pQQXVNmGEFQGzIO2KP4mW2UL4O/HInQqhIUBjOkcEiVbquDr7s4/mN2KsbT
-	aHOyrANPrVQH4v8ArLadln8ls=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fq
+	YXcbiEPLPdjk4DAch0TvTbsW35aOf1nthVSQm40C0=; b=GRndQyRlyzYY9/qAQT
+	vf+G/Aw1nS22NVwVNjKG5NLiQZfgF9cihDQZbaVF4o8cVRbmTF9mzdLGyo5xr+Nl
+	TG8j2/juluO6VjQKTaFRuRCP6/fRij5CkKQWD60QNMii+wZWvQc17u7M6snBt6xQ
+	Yaun7mwx0YstyS4bLzZJebQW8=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S6;
-	Mon, 28 Dec 2026 14:28:33 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S10;
+	Mon, 28 Dec 2026 14:28:38 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,9 +67,9 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 4/13] drm/msm/dsi: start video mode after the panel has been initialised
-Date: Mon, 28 Dec 2026 14:28:16 +0800
-Message-ID: <20261228062827.1604-4-riverzhou2000@163.com>
+Subject: [PATCH 8/13] drm/msm/dsi: configure C-PHY mode before enabling DSI controller
+Date: Mon, 28 Dec 2026 14:28:20 +0800
+Message-ID: <20261228062827.1604-8-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
@@ -83,111 +83,49 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S6
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWF4fuF17ZF1rJr4xWF47twb_yoW5tFWxpr
-	WYg34YyrWkZFy2va9rAa1UAr15AFZagayrG3ykKw1fZw12va4UWrn7uFy3Kr90yFy8JF1Y
-	qan2yF1UurW8AFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jv5l8UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xLLz2syAZLgIgAA31
+X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S10
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ur4UAF1DKF1DCF1ftrWfAFb_yoW8GrWkpF
+	WYkr1qy390yF9ayanrG3W5C348A3ZIq3yxW34qgwnrZ3WYyw1UXFWj9as3KF98Ja97Gr4Y
+	k3Z2ya45Xa48A3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jctxDUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BbM0GsyAZYV3gAA3j
 
-From: ShioUmiusi <i@seaslug.moe>
+From: Jiekai He <i@seaslug.moe>
 
-The DSI bridge starts video mode in atomic_pre_enable(), which runs before
-drm_panel_prepare(). Panels that ask for qcom,mdss-dsi-lp11-init - and the
-Novatek NT36523 in the Lenovo Y700 does - need the data lanes to stay in
-LP-11 while they are reset and while their init sequence is clocked out in
-LP mode. Starting the video stream first puts the lanes in high speed before
-the panel is ready, and the panel never answers.
+In dsi_ctrl_enable(), REG_DSI_CPHY_MODE_CTRL is currently written after
+REG_DSI_CTRL with DSI_CTRL_ENABLE already asserted, briefly enabling the
+DSI controller in default D-PHY mode before switching to C-PHY.
 
-Move the host enable into atomic_enable(), which runs after the panel's
-prepare(). pre_enable keeps doing the power-on and PHY setup only.
+Write REG_DSI_CPHY_MODE_CTRL before enabling REG_DSI_CTRL so the
+controller comes up directly in C-PHY mode, matching the hardware
+programming sequence.
 
-Signed-off-by: ShioUmiusi <i@seaslug.moe>
+Fixes: 5ac178381d26 ("drm/msm/dsi: support CPHY mode for 7nm pll/phy")
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/dsi_manager.c | 47 +++++++++++++++++++--------
- 1 file changed, 34 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-index 199cbfb67..1e59c6b32 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
-@@ -280,8 +280,6 @@ static void dsi_mgr_bridge_pre_enable(struct drm_bridge *bridge,
- {
- 	int id = dsi_mgr_bridge_get_id(bridge);
- 	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
--	struct msm_dsi *msm_dsi1 = dsi_mgr_get_dsi(DSI_1);
--	struct mipi_dsi_host *host = msm_dsi->host;
- 	bool is_bonded_dsi = IS_BONDED_DSI();
- 	int ret;
- 
-@@ -297,26 +295,48 @@ static void dsi_mgr_bridge_pre_enable(struct drm_bridge *bridge,
- 		return;
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index 20b1295f1..aff0171b8 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -937,12 +937,12 @@ static void dsi_ctrl_enable(struct msm_dsi_host *msm_host,
+ 			lane_ctrl | DSI_LANE_CTRL_CLKLN_HS_FORCE_REQUEST);
  	}
  
-+	/*
-+	 * Video mode is deliberately not started here.
-+	 *
-+	 * pre_enable runs before drm_panel_prepare(), which is where the panel
-+	 * is reset and where its init sequence is sent. The vendor DT declares
-+	 * qcom,mdss-dsi-lp11-init and
-+	 * qcom,mdss-dsi-on-command-state = "dsi_lp_mode": the data lanes have
-+	 * to stay idle in LP-11 while that happens.
-+	 *
-+	 * There is no per-phase LP-11 hold in this driver, and the only way to
-+	 * keep the lanes out of high speed is to leave DSI_CTRL_VID_MODE_EN
-+	 * clear. Video mode is therefore started in atomic_enable(), after the
-+	 * panel is ready.
-+	 */
-+}
++	if (msm_host->cphy_mode)
++		dsi_write(msm_host, REG_DSI_CPHY_MODE_CTRL, BIT(0));
 +
-+static void dsi_mgr_bridge_enable(struct drm_bridge *bridge,
-+				  struct drm_atomic_commit *commit)
-+{
-+	int id = dsi_mgr_bridge_get_id(bridge);
-+	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(id);
-+	struct msm_dsi *msm_dsi1 = dsi_mgr_get_dsi(DSI_1);
-+	struct mipi_dsi_host *host = msm_dsi->host;
-+	bool is_bonded_dsi = IS_BONDED_DSI();
-+	int ret;
-+
-+	DBG("id=%d", id);
-+
-+	if (is_bonded_dsi && !IS_MASTER_DSI_LINK(id))
-+		return;
-+
- 	ret = msm_dsi_host_enable(host);
- 	if (ret) {
- 		pr_err("%s: enable host %d failed, %d\n", __func__, id, ret);
--		goto host_en_fail;
-+		return;
- 	}
+ 	data |= DSI_CTRL_ENABLE;
  
- 	if (is_bonded_dsi && msm_dsi1) {
- 		ret = msm_dsi_host_enable(msm_dsi1->host);
--		if (ret) {
-+		if (ret)
- 			pr_err("%s: enable host1 failed, %d\n", __func__, ret);
--			goto host1_en_fail;
--		}
- 	}
+ 	dsi_write(msm_host, REG_DSI_CTRL, data);
 -
--	return;
--
--host1_en_fail:
--	msm_dsi_host_disable(host);
--host_en_fail:
--	dsi_mgr_bridge_power_off(bridge);
+-	if (msm_host->cphy_mode)
+-		dsi_write(msm_host, REG_DSI_CPHY_MODE_CTRL, BIT(0));
  }
  
- void msm_dsi_manager_tpg_enable(void)
-@@ -452,6 +472,7 @@ static const struct drm_bridge_funcs dsi_mgr_bridge_funcs = {
- 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
- 	.attach = dsi_mgr_bridge_attach,
- 	.atomic_pre_enable = dsi_mgr_bridge_pre_enable,
-+	.atomic_enable = dsi_mgr_bridge_enable,
- 	.atomic_post_disable = dsi_mgr_bridge_post_disable,
- 	.mode_set = dsi_mgr_bridge_mode_set,
- 	.mode_valid = dsi_mgr_bridge_mode_valid,
+ static void dsi_update_dsc_timing(struct msm_dsi_host *msm_host, bool is_cmd_mode)
 -- 
 2.43.0
 
