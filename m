@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475298;
-	b=5A+Kuh4HjRlcy8BAuoiJOiWnIrFYuSkQqUvm5hkm3K1+tH7X62qVT6ee79lLlP1Vn9oz
-	 Int57KySP0oBR9xKD4oAU9cPUfap2Mwho9PC1zA7copKNVK7kruBIEJSqoqvQMBnvo9HX
-	 BSjNAIm9vYv0Fiprh99IEoULwOjXgi1ED68gbU2Pw4uwMP/KHX66/4XgYmjU6t88BXovm
-	 HGc9z/ELgIDHsKakDVG7tuERCPForiGeo1/4qYgof2kP4a+EuHVayxxZf1gakpe1c2TJB
-	 UOC3xRKfsEWZ7X7A1GBwm4LIAMo2M6TOx751iZ9kozWKKHLcS8n3TL7/qBjmFcyTh0g==
+	t=1798475306;
+	b=O16LV6BuRuP8vOQFwrWHbOBCymkg/pZ4sbuZQwIahAS+RoXfkBPm+NbX86RQTExxMP6v
+	 eN7EFjHj1FbPnsn96NpucqIAOmC4Z6ykEJ2JC11oLIo5zY4eBBPeIt8/+KT1nomn7JWp5
+	 7Os+2h0cBfbs8LIJZG6nJ+HnsfH5Slc7OBaKeAZAuWM8lxvJVQGr5ttCAKBFZTdNJSi9i
+	 tF8pq72teoAHvGAOOJTvLc+6Kmbg50L2iyelnR7LEwgnEMI7iZ7kW35kj0FaM/ZWvx3Wo
+	 Z6xkgDN4AtVpa6qNmay2bPRdBXm4QuM4IglvrtonrEWee/uVKsUDOudPNcew0kM2O+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475298;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=okaEK4PpeK6NFJeodNbqtJLbDxxy4yXR274tu3ym/l0=;
-	b=dp9Kh13ZFJ4Nig5uwQ6Y4gRgnt85uPieVqAUVdPCUty3iKF1hKJjJiCKcz67R8dvVCSF
-	 sDqNp2JjaMt5eM5qAMc93A64y7Q6TNKfeXRut8+ERrBt142v5kxX+QAaFFVN1hIFg2cy1
-	 173Oc+4lANg4y4BwowJJ+ozSvKziVB7bFj6CCaywwqbTPKUCVVMfm9ubYljEKTcZSeEyU
-	 +CaBXuz8t06EH19CjOTS0I9Pfg2Xz1FqQ3Hhf7WsU0ShNVDyClAR2z7z49ho5AG970a0o
-	 Yc9Ow+HamrBefaDVj5NeTujtAcXzlK0/4PvCho+zswFsHUcGph7epjkO+etFQM7gj1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475306;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=0FkErGSFnrIdfcmnkxRkdtBsruWzJWSQ1ZtKL+His9E=;
+	b=2nhAfmWPx8vuRRmO0WsEKURnEvBc8jX67J/HlUlZxWKNYjI4m84SgUxrIgOuI9szTYX4
+	 +YFNSsn8AmLtt/ksM2U4NEDfS3uf+ClxJTFoYkUkYJtPbpqR61PObApTaCmYtZ4NTWWxQ
+	 98w0WCIFPg1bUhYwZFbpyPy/PdrrggTQAO7l9rgbLfcntRP5rCRm2suhTUwdAwSFMdhvN
+	 T/YLIjiPezdBj9+hDQLyoTM2rbBlerustzS9rfYq2/ShMs9CSVvuxgVRRKwRo9icnV01f
+	 ZnlnT9QUqu8DCUgTKDDiIBKD8S+mmGYzILbmZvEKC4jxyY6iLl4DD7DnhoTFdrLLt4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nX5fWNRQ;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFgbo5o8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F633606A31F;
-	Mon, 28 Dec 2026 16:28:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F633606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0251D606A31F
+	for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 16:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nX5fWNRQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ok
-	aEK4PpeK6NFJeodNbqtJLbDxxy4yXR274tu3ym/l0=; b=nX5fWNRQzX7XqAzVWg
-	9Am688ls6LI9r5aZ5qJq2wEkDwrcidhZUbEbSdMvZwpb2WOWQu3d6NAeacKwIEhp
-	C311Mm72TUytwIvwtC/izXod8QHXRatUN92hSjBWbQ2TRsq9R1GQj61EkPAmrz5h
-	8qjHb8vVEWUzDKh1mpbteXHd8=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3N98PjjJrWS8KRA--.21068S2;
-	Tue, 29 Dec 2026 00:28:00 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: brgl@kernel.org
-Cc: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	jjohnson@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] Bluetooth: hci_qca: apply two pending upstream candidates
-Date: Tue, 29 Dec 2026 00:27:59 +0800
-Message-ID: <20261228162759.6710-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-v2-10-wireless-cover-20261228@163.com>
-References: <river-v2-10-wireless-cover-20261228@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UFgbo5o8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F62C1F000DA;
+	Mon, 28 Dec 2026 16:28:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798475305;
+	bh=0FkErGSFnrIdfcmnkxRkdtBsruWzJWSQ1ZtKL+His9E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=UFgbo5o8G9urd9BJLC1QuSkDHgelhvrPjBQIseA6MxFdeWF+dLoVHeAlXdfklpxJ0
+	 vydCf1x7j60qXs615APjy6V7ynTbFKOZJpMHsoSEv2TLVG80cCGWtCndkx7ToNIZ6t
+	 gZVJO3Ry1Vdei2WfGFdKtnWHE1jaiGG6gf1ebAzCLOQ5lp+91uXA3axoAVKK84Vp2U
+	 tepuQrv/jK3OUASisl8+9d5FSbbW8U0oKiNxasaaLcp/swtMLCWu8GYLhu4TmMtpCH
+	 zfuP6lpSOzSQKSA3evHWXU4LN63yU1nHK80ov2kfCnWTkk7OBq82GUoJvuQqbU4KW5
+	 6gUEoGjXWaxqQ==
+Message-ID: <sashiko-outbox-290615@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 2/2] power: supply: add the missing GAUGE_VOLTAGE
+ sysfs attribute
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "River Zhou" <riverzhou2000@163.com>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261228161731.6377-1-riverzhou2000@163.com>
+References: <river-v2-05-power-cover-20261228@163.com>
+ <20261228161731.6377-1-riverzhou2000@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,70 +61,174 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3N98PjjJrWS8KRA--.21068S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CF1kuw4fZrykZFyfJr4DXFb_yoW8ur4xpF
-	Z5Was3CF18XrWxJanIya18XFWrC3Z2q3yDCrWDW3s3Ar4YqryYkr95AFyFqFW7KFWUtrW2
-	vF1kXryrCa1UKr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joJP_UUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BAPE2syjhAG6QAA3I
+Date: Mon, 28 Dec 2026 16:28:25 +0000
 
-- Reset the in-band sleep state on power off: stop IBS work/timers and put
-  tx/rx IBS state back to asleep when the controller loses power.
-- Break endless crash and recovery loop: flush hci tx, rx_work and cancel
-  error_reset before retrying BT power on.
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [Medium] power: supply: GAUGE_VOLTAGE ABI reports mV instead of uV and
+  duplicates props
+- [Medium] power: supply: bq27xxx: unchecked read error exposed as
+  gauge_voltage
+- [Medium] power: supply: bq27xxx: zero-init CHGVOLT reg reads reg 0x00
+  on other chips
+- [Medium] power: supply: bq27xxx: unlocked cache.charge_voltage read
+  races with update
+- [Low] power: supply: missing ABI documentation for gauge_voltage sysfs
+  attribute
+- [Low] power: supply: commit message misstates GAUGE_VOLTAGE origin and
+  EINVAL effect
+- [Low] power: supply: split sysfs attr commit breaks bisect at parent
+  c55ca1b889fa1
+--
 
----
- drivers/bluetooth/hci_qca.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+commit fafb1f1d5fcca69baf00473d5405d153835b3480
+Author: River Zhou <riverzhou2000@163.com>
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index fda05b040..9225c95d8 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -2087,12 +2087,18 @@ static int qca_setup(struct hci_uart *hu)
- 		if (retries < MAX_INIT_RETRIES) {
- 			bt_dev_warn(hdev, "Retry BT power ON:%d", retries);
- 			if (hu->serdev) {
-+				if (hdev->flush)
-+					hdev->flush(hdev);
- 				qca_port_close(hu);
- 				ret = qca_port_open(hu);
- 				if (ret) {
- 					bt_dev_err(hdev, "failed to open port");
- 					return ret;
- 				}
-+				flush_work(&hdev->rx_work);
-+				if (cancel_work(&hdev->error_reset))
-+					bt_dev_warn(hdev, "Cancel hardware error 0x%2.2x recovery on retry",
-+						    hdev->hw_error_code);
- 			}
- 			retries++;
- 			goto retry;
-@@ -2261,7 +2267,22 @@ static void qca_power_off(struct hci_uart *hu)
- 	 */
- 	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
- 	set_bit(QCA_IBS_DISABLED, &qca->flags);
-+	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
-+
-+	/*
-+	 * The controller loses the IBS state with its power and comes back
-+	 * with both sides asleep, as qca_open() assumes.  Stop the IBS work
-+	 * and timers, drop what they queued and start over from there.
-+	 */
-+	cancel_work_sync(&qca->ws_awake_device);
-+	cancel_work_sync(&qca->ws_awake_rx);
-+	timer_delete_sync(&qca->wake_retrans_timer);
-+	timer_delete_sync(&qca->tx_idle_timer);
-+
-+	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
- 	qca_flush(hu);
-+	qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
-+	qca->rx_ibs_state = HCI_IBS_RX_ASLEEP;
- 	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
- 
- 	/* Non-serdev device usually is powered by external power
--- 
-2.43.0
+power: supply: add the missing GAUGE_VOLTAGE sysfs attribute
 
+This commit adds POWER_SUPPLY_ATTR(GAUGE_VOLTAGE) to power_supply_attrs[]
+in drivers/power/supply/power_supply_sysfs.c so that
+POWER_SUPPLY_PROP_GAUGE_VOLTAGE is exposed via sysfs and uevents.
+
+> The power_supply core has a GAUGE_VOLTAGE property but the sysfs
+> attribute table lacked the matching entry, so reading it returned
+> EINVAL. Add the attribute.
+
+[Severity: Low]
+Is this commit message accurate about the origin of GAUGE_VOLTAGE and the
+effect of omitting it from power_supply_attrs[]?
+
+POWER_SUPPLY_PROP_GAUGE_VOLTAGE was not a pre-existing core property; it
+was added by the preceding commit "power: supply: bq27xxx: expose the
+gauge charge voltage".  Omitting the entry from power_supply_attrs[] also
+does not cause reads to return EINVAL: power_supply_attr_is_visible()
+returns 0 when prop_name is NULL so the sysfs file is not created at all
+(ENOENT), while in-kernel power_supply_get_property() does not consult
+power_supply_attrs[].
+
+> diff --git a/drivers/power/supply/power_supply_sysfs.c b/drivers/power/su=
+pply/power_supply_sysfs.c
+> index f30a7b9ccd5e9..4599fb9991708 100644
+> --- a/drivers/power/supply/power_supply_sysfs.c
+> +++ b/drivers/power/supply/power_supply_sysfs.c
+> @@ -227,6 +227,7 @@ static struct power_supply_attr power_supply_attrs[] =
+__ro_after_init =3D {
+>  	POWER_SUPPLY_ATTR(MANUFACTURE_DAY),
+>  	POWER_SUPPLY_ATTR(INTERNAL_RESISTANCE),
+>  	POWER_SUPPLY_ATTR(STATE_OF_HEALTH),
+> +	POWER_SUPPLY_ATTR(GAUGE_VOLTAGE),
+>  	/* Properties of type `const char *' */
+>  	POWER_SUPPLY_ATTR(MODEL_NAME),
+>  	POWER_SUPPLY_ATTR(MANUFACTURER),
+
+[Severity: Medium]
+Should POWER_SUPPLY_PROP_GAUGE_VOLTAGE be promoted into permanent userspace
+sysfs and uevent ABI when it reports millivolts and duplicates existing
+charge-voltage properties?
+
+include/linux/power_supply.h requires all voltages in the power_supply
+class to be reported in microvolts (uV), as bq27xxx_battery_voltage() does
+with volt * 1000.  In bq27xxx_battery_get_property(),
+POWER_SUPPLY_PROP_GAUGE_VOLTAGE returns the raw millivolt value from
+bq27z561 register 0x30 without scaling, disagreeing with the class unit
+contract by a factor of 1000.
+
+The name gauge_voltage also omits "charge" and is easy to confuse with
+voltage_now, while other fuel-gauge drivers already expose a gauge charge
+voltage register through standard microvolt properties such as
+POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX in sbs-battery.c.
+
+[Severity: Low]
+Should this also document /sys/class/power_supply/<supply_name>/gauge_volta=
+ge
+in Documentation/ABI/testing/sysfs-class-power?
+
+Neither this commit nor commit "power: supply: bq27xxx: expose the gauge
+charge voltage" adds an ABI entry specifying the new attribute's semantics,
+access mode, and units.
+
+[Severity: Low]
+Does splitting POWER_SUPPLY_ATTR(GAUGE_VOLTAGE) into a separate commit
+break bisectability at commit "power: supply: bq27xxx: expose the gauge
+charge voltage"?
+
+At that earlier commit, power_supply_attrs[POWER_SUPPLY_PROP_GAUGE_VOLTAGE]
+has a NULL prop_name, so power_supply_init_attrs() logs a boot warning and
+hides the sysfs attribute, and add_prop_uevent() formats
+POWER_SUPPLY_(null)=3D<val> in uevents on bq27z561 devices.  If a new core
+property is needed, adding the enum value, power_supply_attrs[] entry, and
+ABI documentation together in one commit before any driver uses it avoids
+the broken intermediate state.
+
+[Severity: Medium]
+Can exposing gauge_voltage here report a raw negative errno to userspace as
+a valid voltage?
+
+bq27xxx_battery_update_unlocked() stores the direct return value of
+bq27xxx_read(di, BQ27XXX_REG_CHGVOLT, false) into cache.charge_voltage,
+and bq27xxx_battery_get_property() assigns it without checking for errors:
+
+drivers/power/supply/bq27xxx_battery.c:bq27xxx_battery_get_property() {
+	...
+	case POWER_SUPPLY_PROP_GAUGE_VOLTAGE:
+		val->intval =3D di->cache.charge_voltage;
+		break;
+	...
+}
+
+If the BQ27XXX_REG_FLAGS read succeeds while the BQ27XXX_REG_CHGVOLT read
+fails, bq27xxx_battery_get_property() returns 0 with a negative errno (such
+as -5 or -110) in val->intval, and power_supply_format_property() prints it
+verbatim as a valid reading.  Using bq27xxx_simple_value() would propagate
+bus read errors properly.
+
+[Severity: Medium]
+Does omitting BQ27XXX_REG_CHGVOLT from the other bq27xxx register tables
+cause spurious reads of register 0x00 on every other supported chip?
+
+INVALID_REG_ADDR is 0xff, and commit "power: supply: bq27xxx: expose the
+gauge charge voltage" only initializes [BQ27XXX_REG_CHGVOLT] =3D 0x30 in
+bq27z561_regs[].  In the other 18 *_regs[] tables the slot defaults to
+0x00 (BQ27XXX_REG_CTRL), so di->regs[BQ27XXX_REG_CHGVOLT] !=3D
+INVALID_REG_ADDR is true in bq27xxx_battery_update_unlocked().
+
+Every battery update on non-bq27z561 chips then issues a 16-bit bus read
+of register 0x00 and stores unrelated control register data in
+cache.charge_voltage; on bq27000/bq27010 HDQ gauges,
+bq27xxx_battery_hdq_read() runs repeated 1-wire reads of registers 0x01
+and 0x00 in a rollover loop.  Initializing [BQ27XXX_REG_CHGVOLT] =3D
+INVALID_REG_ADDR in the other register tables would prevent this.
+
+[Severity: Medium]
+Can concurrent sysfs reads of gauge_voltage race with
+bq27xxx_battery_update_unlocked() and return 0 mV on a bus error?
+
+bq27xxx_battery_get_property() unlocks di->lock after the staleness check
+and then reads di->cache.flags and di->cache.charge_voltage without
+holding di->lock, racing with the plain struct assignment di->cache =3D cac=
+he
+in bq27xxx_battery_update_unlocked():
+
+CPU0                                    CPU1
+bq27xxx_battery_get_property()
+  mutex_lock(&di->lock)
+  mutex_unlock(&di->lock)
+  di->cache.flags < 0  (false)
+                                        bq27xxx_battery_update_unlocked()
+                                          mutex_lock(&di->lock)
+                                          cache =3D {0, }
+                                          cache.flags =3D -EIO
+                                          di->cache =3D cache
+                                          mutex_unlock(&di->lock)
+  val->intval =3D di->cache.charge_voltage
+    <-- reads 0, returns 0 (success)
+
+Because cache is zero-initialized and BQ27XXX_REG_CHGVOLT is skipped when
+cache.flags < 0, this interleaving returns 0 (success) with a bogus 0
+value instead of propagating the flags error, in addition to the data race
+on di->cache.  Copying di->cache into a local snapshot while holding
+di->lock would close both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/river-v2-05-power-c=
+over-20261228@163.com?part=3D2
