@@ -1,74 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467853;
-	b=w46CHTDSSTcLzAnhVmp94mvoUlhQPpiyKxhj5M6+s+CDwYBv5KNQFoxngvRD2bh/4UeK
-	 kLVw/wq7z/l6ZUV2yF/9Fl16NwaftEosHeNtRO6An2d2ss9r90Cqug0/OzBoVzoRox7KU
-	 EpN0Z5UJpKFR78AoantyyW4AB92CLDMvo2qZxKpFLboX6Qlq8IIUn+SUdypDkZaedqU1j
-	 uoprJiklmF6yLSv9Y/GiKdrrTJ9l9DwlSaXwaxe8vFDLU649/gaemGtRrm7BzXV6W/CiN
-	 QpHdjSwg4vVLstDCPETNmGZd1Wl6r8Mk670KsIm6zVIreHMDmLMfjZkMFGfD2wnRsog==
+	t=1798468526;
+	b=175Xvf74Ml3ZjcZHtQv3edxS/AQKFKsB5MwqQIrVYPLoeq+iPABNXgoH4St52QfQ7yz9
+	 r/e1My3unKV/njdEHRZ7rayVjM/Ymqv4N90p64ghY/B/zHLdI2ZkilTHD1kbyTj4F7EWM
+	 OncqUpFmrDAeUWUY3Sqq5yHIyqni8k3r0cXmqxsaBjqcUEzkyCrUFOrbEeUFLZb7jUaPp
+	 VDUXEdjmKv4EHVlE2kLPP6+NpjErsgBwKwISCpJMZNFWhOc7KqandWYq+hRiFHuAS/Y/3
+	 HVy+3dWyPccE55PQPOCzvP+Ug6Yn41dr//Qzzr6AxBhEJ60ob8wnmR7EaAYVx1gGilA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467853;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
-	b=4tJ8rYebejfsxkR5pHlnvJY5ARjKgzo1X5HnWG7UTj71dTWTgY58AfTfH0Dun9cVag7H
-	 utBTHZSgD5Z8MWrAw43lxpSozjrMq2v/jws4Pib+V0mK0pdYkzZS1GqVfDr1uqmArqywf
-	 6YSmv3mq5WUvSYMTMjV5K2OwBxu7NR8eTF5hWZNhz9xW5rgARzDj36ilWXJPMepirXCwE
-	 SB1ERhd33hfAHzrGqRVLNIuTVRNmsbpP20XSm5/siNjm6cKQMk/NfQfeM9BK32YcbBJZz
-	 1Owctlonl6VnT6wFG+EXquNbLlKp1DvSa2MyABkKssPprBnhwmUajwSjoJwg26Oh44Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468526;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XN0T/9NjTpL/qhq9NG9PoWCshfRY42hWAkOLtjJ7Bck=;
+	b=Hz9GF26vzTxhWrmmzvVMD4cwi+nXY2jLZliBB/EgLkb18EBXaVFXpkXR1Rgx92AB9KKr
+	 QnYnzR6unMfPtNGNJ62B/+hbUhjvgSfrAMXqYJO5+TxfmHrj5x8gkVjvJu7ucT1hgCVjv
+	 6EHCPlKp27eRbtCtKNJUn5E3xNQn4rgqmaVR+suZFZXf8Em9yId7WkPkp+Fy+QGJvn3X3
+	 b2/1q8kmqBI7xAgmsKbNJVJNMgd3bgMDqlGX1nLkmRz1qisil6kn6Mwd+F+EfkuLIn1Ww
+	 ptlDQye+p6UNT13cbLjA7s/enNWZSBMU8MHOT6YjMetkezzoVjqZupNBsn2VXgThktQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbECXFo4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CC6606A31F;
-	Mon, 28 Dec 2026 14:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD2A606A68B;
+	Mon, 28 Dec 2026 14:35:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B191F000DA;
-	Mon, 28 Dec 2026 14:24:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbECXFo4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71F261F000DB;
+	Mon, 28 Dec 2026 14:35:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467853;
-	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Tpr38sEXRRD3p6hGPeJytWd/c2fmgsakGK0y3ONrIrlVBZIWPdvYIAmBf4oROrvtu
-	 tyQLeQp5UYp0BPBftNRdlEo9mSQBboCX8tAcuvi7tH5n+hXaJ2cfxFY6kFwznL6CCB
-	 k2cYT1PYf7WVF8QtuTcwZ2R+3/CEixK0OniuxU2ugOHv/0GSSdRgyUIfX0uJ1pytc4
-	 AK6R46Vj9y0WJsv1lVbiHnW9KjCE8qO6jbM5AV9AKaZy5bJgF8+HdcG3+333bMC22g
-	 drZBROU/bxwXWJbe8XMjDSbbBoka22sP8MnVHeN065OgN0bHg67H2nz/CefB2R241F
-	 ZtFe2zYuWZRLw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 907DE4279558;
-	Mon, 28 Dec 2026 14:24:06 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Jeff Johnson <jjohnson@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
- Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
- Rocky Liao <quic_rjliao@quicinc.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
- Demeter Barna <me@fromdisposition.org>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
-References: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: enable WiFi/BT on
- SM8350 HDK
-Message-Id: <179839998470.962067.16872812121410265269.b4-ty@b4>
-Date: Sun, 27 Dec 2026 19:33:04 +0000
+	s=k20260515; t=1798468525;
+	bh=XN0T/9NjTpL/qhq9NG9PoWCshfRY42hWAkOLtjJ7Bck=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YbECXFo4EsAR/h8UrgMzok+W/2mWJTEmz9jeF4f428TxOIEcOMweCOogCMTnSGwoi
+	 8R11TbwVVRiXST+YlWYUwZvzRLyRCBcYv4NscFGwEWwPAmbDSUV4zB6oTifbB2m0fM
+	 iegxGCMGkE1g6kE8k+BcZn8j1Q6mdLzhF5mpdTWmZC9emfo9ZsudBrRYDnU3J3aKiB
+	 wZmcmkx1C4r849JUHKqbGreMuxeJ6WVCPJt4nB2/mLV3RjYU97wOAn3Mrk7THONqTH
+	 5cAND6wbvOQiSC10icWKF8ZHJ+zrsHswkTTYxeVYsP3GntglmLtVAlR/lakM4/Dxr8
+	 mSl1B9dsXnUNg==
+Message-ID: <sashiko-outbox-290538@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] rpmsg: qcom_smd: Set fTAIL in our half of the
+ channel info
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Rapaille" <arapaille@atlr-engineering.com>
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261228-smd-rx-fixes-send-v1-2-fe09cb9bc14d@atlr-engineering.com>
+References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+ <20261228-smd-rx-fixes-send-v1-2-fe09cb9bc14d@atlr-engineering.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -78,53 +61,56 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1313; i=broonie@kernel.org;
- h=from:subject:message-id; bh=6xupK+cRwsGb9REbIf/E68sLBhXUURQ05/N4Qx++59A=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNChlPe6491HfwodHJjWf+sns4flWbcc/Ob9pyF1cl1
- 4Q9wsUSHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjI3SMM/3029rmWpfdzNuVk
- Wnj8fdw4U1+ER9jqV8Q01xVJPxsO/WL4H3tpRbvhxpCQntRn+zqkdobfUlvLwsw4oXpW5AN1l90
- yPAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Date: Mon, 28 Dec 2026 14:35:25 +0000
 
-On Sun, 27 Dec 2026 20:54:01 +0200, Dmitry Baryshkov wrote:
-> arm64: dts: qcom: enable WiFi/BT on SM8350 HDK
-> 
-> The SM8350 HDK has an onboard WCN6851 WiFi/BT chip, which for a long
-> time was not supported. Bring up different pieces required to enable
-> this chip.
-> 
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] rpmsg: qcom_smd: per-packet wmb() in qcom_smd_channel_advance()
+  adds IRQ cost
+--
 
-Applied to
+commit 7bd76e4e513b3be397a26ca014757153da5c797a
+Author: Alexandre Rapaille <arapaille@atlr-engineering.com>
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+rpmsg: qcom_smd: Set fTAIL in our half of the channel info
 
-Thanks!
+This commit moves setting fTAIL to the local TX channel info when
+advancing the RX tail, clears the remote's fTAIL in the interrupt
+handler, and stops clearing the local fTAIL in __qcom_smd_send().
 
-[2/5] regulator: dt-bindings: qcom,qca6390-pmu: document WCN6851
-      https://git.kernel.org/broonie/regulator/c/d217e25ae93b
+> diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
+> index 1ff6be2b34e31..e86a15e7a51c5 100644
+> --- a/drivers/rpmsg/qcom_smd.c
+> +++ b/drivers/rpmsg/qcom_smd.c
+> @@ -534,6 +534,10 @@ static void qcom_smd_channel_advance(struct qcom_smd=
+_channel *channel,
+>  	tail +=3D count;
+>  	tail &=3D (channel->fifo_size - 1);
+>  	SET_RX_CHANNEL_INFO(channel, tail, tail);
+> +
+> +	/* The remote must see the new tail once it sees fTAIL */
+> +	wmb();
+> +	SET_TX_CHANNEL_FLAG(channel, fTAIL, 1);
+>  }
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+[Severity: Low]
+Does putting wmb() and SET_TX_CHANNEL_FLAG(channel, fTAIL, 1) inside
+qcom_smd_channel_advance() add unnecessary hardirq overhead?
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+qcom_smd_channel_intr() runs in hardirq context from qcom_smd_edge_intr()
+under edge->channels_lock and channel->recv_lock.  Its drain loop calls
+qcom_smd_channel_advance() twice per received packet: once for the header
+and once via qcom_smd_channel_recv_single() for the payload.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+During RX bursts, this executes two system-wide write barriers per packet
+instead of a single update per interrupt, increasing hardirq latency.
+Setting fTAIL after the header alone is also redundant when the payload is
+consumed on the next iteration.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Tracking whether tail was advanced in the loop and issuing wmb() and
+SET_TX_CHANNEL_FLAG(channel, fTAIL, 1) once after the loop would preserve
+the ordering with a single barrier per interrupt.
 
-Thanks,
-Mark
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-smd-rx-fix=
+es-send-v1-0-fe09cb9bc14d@atlr-engineering.com?part=3D2
