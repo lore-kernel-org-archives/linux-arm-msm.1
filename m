@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524084;
-	b=A0NGzWh4wrSC6F+0yYOG4lg8Zg2StTvRQ9Yjgk09cUMHyqLF1Td5d9PVyYr3RiirW9LG
-	 BgrXfrV2SzQ49CmeJI8rjdgZmxF4S65Uo+MavHrSVBanZUkWoUdF6FWiN+A+o3pYYDoGJ
-	 MUIXtiTMdQ2urAqHe+im0VcAn/u2vyVdWW4/8WJKlAfyaKAQ08ITYxjTqQdNMstWPuA+8
-	 yXcukDEhpQnmkEbvUbpt5dkicjUWNWUVKkRkwSAw+fr4ku2U0m7amZUtmVJhdFpLtVWvo
-	 LbscVtkyDGuHe6psEeXBtH8PgzxrLR439By3pDAwOVUIx40V94+4n1+fjOTf1uI44Dg==
+	t=1798525878;
+	b=00yrOrazrWVklhJ7KqGt+10InkBgAHDNdtDJsJzWLLmVhv5LFBZaKeugWkYcBJ2G2Jdp
+	 Y0+kWrmfqpi3tAI7laBh3lY6COEWAX2HSCSLoF4EI5sPM7+2aFA1LYcTM+GkxmJ+6DrwO
+	 jiNW4LpzjUL3ACDK5DaTMhSJSF06N4037Opk6JXIFMXDtjrxrZQhmCYUM/ulwCtY2izxn
+	 gnNblbfBLpfJMOz3aCH7bssnqWZMhbYoZ8IHpt057aqzY7swVwkBDLLP88arAK7A0dtlO
+	 FqZvk3TKgCep8VeUudJvGmzuqr11kPIs9ZWltD1n4bdrVVkD7/GI9ydlLfrFWa9+RVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524084;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZfscuMilKPkFsz/iMKTrDYPoWZziKJP+/aD+SkKlD/s=;
-	b=u+00Bx1wY2oTKzZ7Na1LpvnCPDjkwO14EXlasv9C6H0WA7EI5G6SIpq9Nr/V0pKHJg6T
-	 Z9kE0peNiouoWRixuaxKmbQ9yp1LJu89D/UXR7/iJ9JgY0seSREtkRifQkStqXL99KzhP
-	 zCIoEQi6iJObHUJ/tu9PJqV/XRUuDLvw+bk2AUovbBSgw4evCyBxYbtOReib3PRvfYVX+
-	 Nr1Etr0l1PKH166UZ4voXoZdwQaqlvkwk2pxwka3SXwisIxFcRnAP/C1em+k+GWQE115U
-	 AnQW9JPVwuI0Bg2GTb1ZyBKIRrhTIwKHYSkrTRRjrn1M+KZhPyRqJf7T045378fXJwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798525878;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Th5yIdzww7GRLymwQALb95AYm0p8VxMeSiusBKZ2rho=;
+	b=bP1+0RKCxFfew+kCJSlwxOn5Tqro4fWlDrAInWNtEm4ZPL6bJtUPm94yAYLIbQCsoaXE
+	 /lD0u5hfmQsLux+l7KJai9PRp4kvVTyRrW1mesmO5VtRa4r5k68kkyDAu9N7+ynl+ORZj
+	 zS7kZvQtwrCspaVlUEvD0xVG6HVpaZJwCb+14KJC9zZj4iDSeqM0MjZCM1hOFeb7MQG0K
+	 CMlAO1Q1x0Pug5dOB3kWjsJJi+sNkgvabq5wdSqvwQIHQGwwNPoGhJOUTJK6Ew53Tcvou
+	 FYyHfZaKZb5DS/3qlfUCoXaokx9An7NrIb/SCUmBqPorOitzm/mEakOwZ97V6zq988w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QTBRLbvu;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s0tywOeF;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B25A606A684;
-	Tue, 29 Dec 2026 06:01:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B25A606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D9F2606A330
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 06:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D9F2606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QTBRLbvu
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s0tywOeF
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1c00498b978so3291147c88.0
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 22:31:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798524083; x=1830060083;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ZfscuMilKPkFsz/iMKTrDYPoWZziKJP+/aD+SkKlD/s=;
-  b=QTBRLbvubcJgDcQyRzytkaSGI1DD6whYmYVMvEQz0h2QRbJSIJkvRijU
-   F5xQ1EEhxpXyb2br040fWSWHE3ROW1K9Uav8JJG4rfMtNsCLlgulY7r6I
-   lHZuzFowfQAZOU9UkkNPXO3dfTyiHfODn/0oXxOyMRZifQDoUd+T/+JRz
-   n7lhJfto4NpRLjQu7NMttwpZ767+ba448uZcTup9UkEcj2LvZvtrp8juV
-   MNtyExJ7xNymI6ahXtDSM+WGswKhRlHLOS7LOSLF58szVo0Y1t6Vyzqt8
-   q4nqqF/Wz7545JhP+u7uAN1UYcl8eA/ktdH/WyvwDc2FMxCY1ftATAJrC
-   w==;
-X-CSE-ConnectionGUID: qoMBrQcyQmGuJAFxTmk0sQ==
-X-CSE-MsgGUID: HiBv2lR2RxmJub9aqlSSEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7392486"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7392486"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:00:52 -0800
-X-CSE-ConnectionGUID: sO9SwPBnTwSgY7gbzfgUKg==
-X-CSE-MsgGUID: 26uLEEQSSy+jMGBVpsMU5A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20263318"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 28 Dec 2026 22:00:48 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiQGL-0000000045T-3oP9;
-	Tue, 29 Dec 2026 06:00:45 +0000
-Date: Tue, 29 Dec 2026 07:00:09 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>,
+        d=linaro.org; s=google; t=1798525877; x=1799130677; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Th5yIdzww7GRLymwQALb95AYm0p8VxMeSiusBKZ2rho=;
+        b=s0tywOeFgM4Y0tgM18FRH91P/AAzaPj3yD+WJMLfLvCcCWGvj9gn26O5+3rdkWJXg/
+         7c1MMW2q+lY46SwOOPoNEWdH0l6RcJjTQ2UGhNw+FRtePKBB7WeWq54E4JDp+zNITPNv
+         46ALP0KBmEC/Yn38TiNoEO/WFY+WAX9XzpMBDoflXBpPVuOYR/8MM3T+OmCv7t00m189
+         Q/qbldCSDSgNGmfhHs1sjsJY4kY0gHlW6NT5Gb9LlzCZfdyGdNRdR7w5mh0y31uFklin
+         /1to5NfphKbqfiMuIqi5mA1FgwwQvVKpic1ysxcwacIiaPvyhOvvXQ6ckMvgV6tQgo93
+         pmRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798525877; x=1799130677;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Th5yIdzww7GRLymwQALb95AYm0p8VxMeSiusBKZ2rho=;
+        b=Bdh01UjwFbkzvp56CVaAOB1HO5Nwc3DG2hD042RROIRXLMZZwYlLnpptPcwVYfBWmI
+         JrV6MHE8sQGSR7+atXfiOttwHKYTnWdMtHXiuvF+yfZsuSO+YwdAQi1Y186HalZ9k4t3
+         OGz9IYtHsyH1fNQQCZUUEelQ2ZaJE9WoyO5fgsS8CEFhBVn3/nT0oRxlqG3fopClKyhI
+         6gWwzeajUJL2BdvEIG+tGSLLh6dKZreLciOuLQdgbvTAp2knCDT9w7s5WYfs28T6wgpk
+         D0m4xJg21wFz7wkIAYU/nFitA2Jn3Kc3V5YSz5dbwOp1z2qpWZBm1Sz2q6uYUpIAsgxZ
+         trOA==
+X-Forwarded-Encrypted: i=1; AL+hErGCU1spd9Q371qF3sE3p8V4E27lVCuYgJ1ampRviBl6eg2GKBYlL+fQfZIV8Ji3B6F9PU+haJjGZtX2WGEv@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJ0RDJ0wnCNb2+yGESsegTs8hxB+EDvZEgN1E8Dl+5BewWsjqY
+	0VAb2eNL+in8ongY6aIO9HJoMUSgM2YWfYjSfEvfeiUkeCel1itoqA8TqWLlqkwieOk=
+X-Gm-Gg: AZFdTZc/lnJKBIuBI58DvkyVqmaxQE7Bm83j9v2c/uaXzPLiqTGQp/NhXo5Cj1A/rRw
+	9B0ZvOnt1rOrvySVMI/b2MekYxSHTLN6A+fZAIURwjGC+Jrsh++I7guxPCMXsk+l0M/toyQfnyO
+	oI4Pelq6yqu9F11gu2yUVkJOIYJI9UCxhvGptkzval5Ag12zz/VAii4LCoPkmjvKwvkzBVZvwSv
+	Tr/zMPlmzcWbkjeDzsWGPTel5TXhSgrS04F8dK/0zuCG7M1tiVYK9Nr2dUYtuhk5+MpAF/dXP20
+	kqdO43h/T11XJZok2nzVaM8ypgxRZOFjTJgaSHectUnnuEEJ2wMzRtCWcASLFDMtsBQSTsdOsxg
+	CxBhynVtOpYeXFm3wbrKPauQaSjyPKiCOF2uzoAKg+16uVi4/Nl3Z8875wh8PTzqhUuOhyTZYvH
+	F+ebiLc7278dsKfWRFShlohw5gTgfYX+K4jWjLwe7pqhkRpGm8Um0Bs4Dkx8hKV1J9hQcqi7GTH
+	7n4uxwjtSyucTRm2H2e+RX4L5iFzYe1NscDTCr9PK/FGy55LV/jB1FI9vJqexi3fufxfxqztsjP
+	q5NQpkP0uTW2EaO4HspyeM9jWZvFv9BrgEGXWTXBmecPcfRMKpI=
+X-Received: by 2002:a05:7022:296:10b0:1b7:ab79:3321 with SMTP id a92af1059eb24-1c8b6996b99mr23436761c88.9.1798525877098;
+        Mon, 28 Dec 2026 22:31:17 -0800 (PST)
+Received: from localhost ([122.172.87.76])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm86193535c88.9.2026.12.28.22.31.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 22:31:16 -0800 (PST)
+Date: Tue, 29 Dec 2026 12:01:13 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: dmitry.baryshkov@oss.qualcomm.com
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Michael Turquette <mturquette@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>,
-	Imran Shaik <imran.shaik@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
-	Maulik Shah <maulik.shah@oss.qualcomm.com>,
-	Taniya Das <taniya.das@oss.qualcomm.com>,
-	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Subject: Re: [PATCH v2 07/11] clk: qcom: clk-rcg2: Add support for CRM based
- RCG ops
-Message-ID: <20261229065648.0MbMj2IK-lkp@intel.com>
-References: <20261225-cesta-sm870-dispcc-v2-7-236c24399aea@oss.qualcomm.com>
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 02/14] cpufreq: qcom-cpufreq-hw: report the applied
+ frequency on OSM platforms
+Message-ID: <azNTsR9OIGzzdR7I@vireshk-B250M-D3H>
+References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
+ <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,35 +107,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261225-cesta-sm870-dispcc-v2-7-236c24399aea@oss.qualcomm.com>
+In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-2-5ac11efbcc23@oss.qualcomm.com>
 
-Hi Jagadeesh,
+On 23-12-26, 02:18, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> On OSM platforms with an LMh interrupt, such as Qualcomm SDM845 and
+> QCM2290, cpufreq_driver->get() returns the frequency from register
+> 0x704. That register holds the LMh frequency limit rather than the
+> frequency the cluster runs at: it reads 2995.2 MHz whenever the cluster
+> is not throttled, whatever cpufreq has requested, so cpuinfo_cur_freq
+> reports a frequency the CPU never runs at.
+> 
+> Bits 23:16 of register 0x700 hold the L value OSM applies: the request,
+> capped by the active limits. On SDM845, QCM2290 and SM8150 it follows
+> the requested frequency and the LMh throttling. Report it instead. Keep
+> using the limit for the HW pressure, as it describes the capacity
+> available regardless of the current request.
+> 
+> Fixes: c72cf0cb1d77 ("cpufreq: qcom-hw: Fix the frequency returned by cpufreq_driver->get()")
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/cpufreq/qcom-cpufreq-hw.c | 26 +++++++++++++++++++++-----
+>  1 file changed, 21 insertions(+), 5 deletions(-)
 
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on 742bc5bf1c12d4ca86de3d45fc3347781332dd54]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Jagadeesh-Kona/dt-bindings-soc-qcom-Add-CESTA-Resource-Manager/20261225-215737
-base:   742bc5bf1c12d4ca86de3d45fc3347781332dd54
-patch link:    https://lore.kernel.org/r/20261225-cesta-sm870-dispcc-v2-7-236c24399aea%40oss.qualcomm.com
-patch subject: [PATCH v2 07/11] clk: qcom: clk-rcg2: Add support for CRM based RCG ops
-config: microblaze-randconfig-r2110-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229065648.0MbMj2IK-lkp@intel.com/config)
-compiler: microblaze-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229065648.0MbMj2IK-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229065648.0MbMj2IK-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   microblaze-linux-ld: drivers/clk/qcom/clk-rcg2.o: in function `clk_rcg2_vote_bw':
->> (.text+0x1af4): undefined reference to `crm_write_bw_vote'
-   microblaze-linux-ld: drivers/clk/qcom/clk-rcg2.o: in function `clk_rcg2_crm_determine_rate':
->> (.text+0x21c8): undefined reference to `crm_read_lut'
->> microblaze-linux-ld: (.text+0x21e8): undefined reference to `crm_read_lut'
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+viresh
