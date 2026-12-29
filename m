@@ -1,143 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545530;
-	b=gTrKhmGGYDHROZVdV0wgJbhc9MeEBAG11d79QPoguEqSLEMUeLAugwIVtlm+BLapiqCm
-	 Ehg0WMFW6toDVVAjYU+RCH1CSDle0/b9qiwHDx/Mfx+0s78cyPXq7mzLUtfJ/ljgBJJTl
-	 GmqOGWppmjPEwzoNwSpdNvJV/5lSpL97mYt39N3wEkIq5J/TJaR048cG7oKqetPhhqGcr
-	 uaTrB78tOcpuvgojSLTx5vPMJbdlmaukh1OG51YmbWF8i1cMJaDgz07/ln21u1mHbOO+n
-	 +OWcOVqrk9ws7Q0NxMWi/GhgZqP2+ZA9Kz8q6h/KMAQ9xGR7TEBOU6/BiRhvLdQ3hng==
+	t=1798545535;
+	b=Y1S2BjwiwqqbtIPwtwYlt4WskdpQO9nHDfq3JFELnpPHTCSf14OC3CA8Jp6I2MKHkwx2
+	 1XUNlnNFKc4ce7SJt9SIuNaeK3sXuT3nPaZSpi4zbk1hESZceVMbctGxAlWzGf+Gsa1kY
+	 osJ7DJxMxV2DFCSP59+ikxIfyH5Nvfo3x3hl611b4MMHlgwTfqGd2vpilw4xFwT34RBjF
+	 qZwao7NbuVL06rSpsxOb7EXczQego1ygMCs3z4n4UL8ocxOFdrawXfnjiFf+WVGUQnVnS
+	 P/EphNrBIejYqJkmo2ifX4gIX+2LcqKkMV5l4JvASht8E4f0bStwIhP9FCRQlAEX0Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545535;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=VouiFg1sL02MqiqDKqRyL+84S88kAkFCTv+0bp4SUEk=;
-	b=y6/+BqJoCgn24rEi9Z0wUQMwVKY0GTe+XdPV7QMoAvOnmc+2BcRo/EbNp14ctO4bbgQq
-	 NWs4e8Rr77ZHjHkjHaMgHQkg7kS4EYsN8QMMVtlcNSH1Kybq4Tm8MhSjVqzfNTF+N9+dq
-	 R516iQYc1UUoRcayjOZDznKFjetnRbmiNLebo3MhvwqzIVAnfxug1ACZBUwiC15j4f5+J
-	 veZ8/dADtl/bJhdF90ZIz2eT+cuBbclQZhFVOsy9aJH92PG10NehcwVAUddS9yryQCLaS
-	 qUCrLJRmeROqLF7UqBIZX/5dggKFrxb8nT7Cxop325oKJqVo3KyiVp0RBoIlbma9WTA==
+	bh=OXQBfGKZ8snDiJc9k+icLUCldX+xEEAkhsC4Cjp40Uc=;
+	b=pJQ3HFcpacY3Sw2LEo3NhOWx9OrDPCsIdZDdrReF/8c8FSyHbT/uYBmhCp9CjYZDn5d0
+	 Zeeds5SRfkUmJt4ehvUCBSGGCiHa0uq0i3PAi8aDyEuRhHEMK0725VVMIEesGlxDrhqVl
+	 t+xJL/Q0PXxOmfHhigGxjbzIwjugOIVd0PtF6/KVayJFxAkHavBUqI35joWv6EK/JRCv5
+	 0SDL8vWquuOL8Jj37vDV2ZYNy+e+gQUgMwLlp5rnhTYDClVa4+oEm60QtMc09L7sbzB/Q
+	 CWhHrBjOjziW1stH/6Ll//lHA8kJvSnsM5a+qH2s4h5bP2H/eiGC14+IN8WmPQP+duQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i70+w1pw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BT1l6ZIC;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fF6xp3Y8;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Um99SfYi;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C021606A330
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 11:58:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C021606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484B5606A682
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 11:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 484B5606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i70+w1pw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BT1l6ZIC
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBkXx32066358
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 11:58:48 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fF6xp3Y8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Um99SfYi
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBknDZ2697912
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 11:58:54 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=VouiFg1sL02MqiqDKqRyL+84
-	S88kAkFCTv+0bp4SUEk=; b=i70+w1pw3eyFY9HCCfl2Al65CsDtYZXPJyKDTpIy
-	lS+ABqcT+I7uPiKTxV7eQRXRSqLPEdiVSlJBo+06ZgFb1L9vHnXCaRXFRJjmKMzD
-	rAcTEy2XfOyksaliXxhzmuzuk1sRfoWHyl1L2A4FQsdhO0HkWNmpyC/gQD+5YHn6
-	AyqIkMyK5tKY3VnpbryJmaFBLEK/xikrxm5FbeH3INEPm/7+0w3CsHalq0OJ4yAf
-	Ci+TiB+gE8Y+1A2kboiBRC5FVy87x2KZ79tXIUG+OUesjvXrEOIo8/+KWsxMDsw7
-	uZjpk6bn+7AJx5DQi+4H2K9oZEVTCT4RyK7HySR6+tvCMw==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuyd2tw5-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	OXQBfGKZ8snDiJc9k+icLUCldX+xEEAkhsC4Cjp40Uc=; b=fF6xp3Y8OOm25EHM
+	BkEewtT3dNIKxVPaJcvmJ0PZpUkwiz68fDiVmFy+Z89RTjwZN89FYTfQftZa05YY
+	GNhxbRzHN126zJatc+c399C7b2zrIOU/UnIw1Evho5wb78XAzdZtb0FjOhD0lfh4
+	3i/xL1tPXEHI4bJoX2x3wiHcqrMWdfk4MUEIDsmYNDcTVeU0PQ7romJ1ZyDaCCQn
+	U15jY7+m180XuB5i/mP0jURAejoQNb/rLhyKGUT7RY/zi6TF5kCJrb4p8UTsFLA9
+	/rXCNuW3TslmlD29X4Vxn280agaeqD82Vmuq4lWMh/vjgFgdU9ZqF/HAXK/lW4+z
+	heF9Bg==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juw3sakjx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 11:58:48 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-375bac6bd21so7158084eec.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 03:58:48 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 11:58:54 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bbf18761e5so3783474a91.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 03:58:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798545528; x=1799150328; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VouiFg1sL02MqiqDKqRyL+84S88kAkFCTv+0bp4SUEk=;
-        b=BT1l6ZICDaN42j/Y58bFIMoSsp7dtdsvRi8vtTPJlEe6BLhGtYewqCXTPOtetbYX1j
-         uar6CRpUPZCA5bEg6B2QpWGfxCqukA2R/Dva1A/lHFHkl6aKSU+2bitNChqJOv1WkSyc
-         PplIvlNbrcbU+0FhriBjhgiyCvbGPr2LEXU7brV2VY4DwY9GHAqpIKDclI29u9n7MIEA
-         yQ4XdlTbPzFbFopdIkFJjvJWDXZ4Scl9vLvpbnnsfBa9zVkXAIs7f/Rn385HbrLco+Sl
-         kYvLfP6vLUw79jEXDBbLvIeabHlbwnyH4xSjF7ktbH2JF332IDe4FBp386wC/YBRc8ue
-         3VTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798545528; x=1799150328;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1798545534; x=1799150334; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VouiFg1sL02MqiqDKqRyL+84S88kAkFCTv+0bp4SUEk=;
-        b=zNU3Q3FlljllOaLNHHcx8KPprjR00teBx54DHhiMKEcU394G6WF3CRZSpGxdLIdX7v
-         V+zpWwOQnSQ/MbXh/7dPgEYwbxozr7uHm/HIhll1nGXwg0q4mJsmIEn7ffah6KnMNa11
-         eCfymcmfPYcz7jWxneDfQJs4ZYJapfPEustKY39//19gh4hP+hl7AA1ObTRJHzWG8gAb
-         iOK3k+8XCHIxEN3cCLDhqg+O7pCNCeMGKuYkmPBTMGnJ6RnfTlepIBOJPcZfCsVcYFfY
-         eKRO7E6Hywu0ELEDI0Kv8fo3G/aLr8pxudafFWqV5dm4E6NFtExmlQVlnb4nKkEgKsmy
-         sc6A==
-X-Forwarded-Encrypted: i=1; AL+hErFLXbWNGMd3mkcAzwphz4PYxPwP2TGlkLScE4yFy6JkgB8PPbwStdCmFfhH/6TWekwdPwaDqVNKpk9myIq9@vger.kernel.org
-X-Gm-Message-State: AB4q+uF20OGTsfiXqSXbRFY+laEa0C4XDLPQ17tQ5D5q5YfhPcn3/RrW
-	WYIDhpnlJxC/vYybwald07sr6Dawg/u36HnBe9emwTb60BJYN4lU5oDYntfn7r2bX1R0prK3tAs
-	DGaAfeUuX8/VV+BYQddyhrwNnfTRgdp+uZEODnHPUe8osCO0S74eDwRN49AJ45TG5dBmm
-X-Gm-Gg: AZFdTZf5QWVdnFoCPQzcMWH3RI9ZPl/nJUgCGi5c1TTpwik5wnE/QiSI2+n4Y6OCG37
-	1ftTmXnftZIUqT5USrrc9Lv1+Yks1yQY8hazWZZlshUYrEiv4WrkXTtlklz+f7VRd2uyqhzG1iU
-	Jm+8q3WGl7TgAiPZaJ3EVrY6L1Vimw41KG7r1lZ8eSAjuoghucZJubDQFNs97f3HBnh5HrMs9sw
-	tjU9anczsToqw1XXGYKLXtRP+/G4zWK3MwzECmoo26Oued90V5umEtjFWrja+wUKZAWvGSUKKFH
-	4oY++8OP+XBWuzC1ImGZ2WR1lpGEcyVVOgPMmCtjPMVNBLe3jTnieSBBzve5ZobW64SkRYqyGS/
-	QhH+ItjKO/ogjpFPMG0Ix/r4EEYTWK/0zZbW6VVfqY7AkmosHPTPRZy6mm4d+4q+jSd+z2q3/9O
-	WqI9DQgttkOPIthS4SDbVeFCBHjA==
-X-Received: by 2002:a05:693c:2202:20b0:38a:b07b:555 with SMTP id 5a478bee46e88-38ad4a4976bmr26510873eec.4.1798545527618;
-        Tue, 29 Dec 2026 03:58:47 -0800 (PST)
-X-Received: by 2002:a05:693c:2202:20b0:38a:b07b:555 with SMTP id 5a478bee46e88-38ad4a4976bmr26510844eec.4.1798545527008;
-        Tue, 29 Dec 2026 03:58:47 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm57419010eec.11.2026.12.29.03.58.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:58:46 -0800 (PST)
-Date: Tue, 29 Dec 2026 19:58:36 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH RFC net-next v2 05/11] net: pcs: Add Qualcomm XPCS
- platform driver
-Message-ID: <azOgbGneVJONmj09@QCOM-aGQu4IUr3Y>
-References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-5-8c0578d96f8a@oss.qualcomm.com>
+        bh=OXQBfGKZ8snDiJc9k+icLUCldX+xEEAkhsC4Cjp40Uc=;
+        b=Um99SfYiQGJox54RmSlIpXQKEPGjTCVgUZi5jkWG3yGYyC1uDRRXHhnQhail9PiCYO
+         lYHQ6dFjPgOvyZsfoMVGjqaLQO4ppK5/A6ilWugWHXJWIY0VL4LBIoXbQYfMunTRCWJw
+         WIYcKw9UTD6cWSlI+gk7vskR7rmv7j2zSRTrdrQcoeqVCYj21a5ZjwQXSA7X/W93sWvZ
+         zIKIxSLYha9ndS21JYOhgXJBNSGjKR6PLaeJb2lvcv3ULsAvA8CNbJM6ArQMDmw7uBt2
+         o7Ns6UMYhTNV2OCTtWn8x/yShyMr0RHGUh7TJmwDY+yfUePIX/UjZwrbGinSVBvUsZmt
+         4V4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798545534; x=1799150334;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OXQBfGKZ8snDiJc9k+icLUCldX+xEEAkhsC4Cjp40Uc=;
+        b=I5Nxuh7HqBzjYLLD6D2s4vt05l+PQVApIryNmQHCrEeMlVJ1sPueKKsG9cnITp0sao
+         GJYYlqtGtm46pdn7kZz3peAsHr324CI6BpTvsviRf/JafQCQQocSXN7RscMN547PpyyP
+         Eto3vaL0DUn48lkZjLC7CmjyHFBCApMWcWbMeBeoxBhE9GgLnMI1JmE30Xb8h3SNoR4P
+         mIcVr/41mkmkQ+XjoDerFgae2H9LjJM1U7qeDq8onL1Umq71ga0EyeVSPWsbd03BZtPX
+         rWUDsEMpCkL7OwQiagPvc3CY/P8CpM85ndhaVD03PTHwVAkdr6zDJu09Pjr9EyQXXglI
+         uhhQ==
+X-Gm-Message-State: AB4q+uFOJi1GqqVNKokBvfNuoyYK1cFno4nWnZHeVPOsetrRgLRYjNjV
+	O9ZsBsGlI7KlEo54EG4usZWyit7fSxyWULKhqI/in4+RLtaWVzhBA2EbdBFVQY00S7vnmT7nfwJ
+	EkhSumxcJH3fHStTjVVGodhUC86B+35qfiqIc+HP6w7aeXCucR80TiTjQJgO6GQayfu1X
+X-Gm-Gg: AZFdTZcWdEBwDqFzbj1MpGTU3CD+P9mz4uiPhTb3+Q8ttUeGdQuxUmkspSSt0GrQfL9
+	uX5RCXL3ZcMgHfqHhQE+L3lgKErfoDFtWVBJdFGr2KQDulKGXV0WAErj8PfFNspyGxpUnbeUpr3
+	TiBCYWneFU/8Gfb2XvLrRBZd2frcVMUT/mIhAr6AXygHyZDiwAohsGhpLM0JXFPKnF3Iukac1mB
+	//z34JQaed+8xNj9bVmQ0usMcczQaJ9HaGIw4ItBgAIjL5eDIMNLqc8Td0kznH7eiMYK/GA8zIs
+	sl7NrosTCDBjwqAb8yhqdgoKbhiIgeixZpK412vE4x30G5vYmJTC+7IXwnIFjNazK3rUQ531c43
+	5EWj7TmhfX1MB7eZ38iVk8369Jrb5yBmBLh4Pyho4wmAxmuXd25n1dkpjpa+3idpfj70N9xjpjU
+	TpF+f5As9ru3bKIA==
+X-Received: by 2002:a17:90b:2fc6:b0:3b1:bee2:223d with SMTP id 98e67ed59e1d1-3bbbb7bd990mr17894039a91.53.1798545533729;
+        Tue, 29 Dec 2026 03:58:53 -0800 (PST)
+X-Received: by 2002:a17:90b:2fc6:b0:3b1:bee2:223d with SMTP id 98e67ed59e1d1-3bbbb7bd990mr17894009a91.53.1798545533191;
+        Tue, 29 Dec 2026 03:58:53 -0800 (PST)
+Received: from [10.239.133.197] ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm26819156a91.0.2026.12.29.03.58.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 03:58:52 -0800 (PST)
+Message-ID: <6eb1e703-a7b1-44ff-8104-b26683b48f91@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 19:58:45 +0800
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -147,126 +114,108 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-5-8c0578d96f8a@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: XUXdJPRPHgIF04c2hxFAlR5NXIVSGAWn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0NyBTYWx0ZWRfX7fqEKZIL67jY
- gGRwzvtF6ZJPt9LQsshQo84UwYn+92G3dmg8mxFlpJGo47l6H9RQUncqNZ9Ic2j0fz7I4Kt9yqO
- 0gds/Ees81nYCcdq/fVFqU70Ql7fEl0=
-X-Proofpoint-GUID: XUXdJPRPHgIF04c2hxFAlR5NXIVSGAWn
-X-Authority-Analysis: v=2.4 cv=Ue7E26SN c=1 sm=1 tr=0 ts=6b33a078 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=46VV1S9gDMnkbAuyjesA:9 a=CjuIK1q_8ugA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0NyBTYWx0ZWRfX2IanPqRdq3QM
- iOpnl35hEi6N30McDUXNvaP0BJ22io2jeNPdTSA9a8Nsx/RYFaPV0c/4RjWKC18VlrGREyQUJjv
- k8yxBgnVHf+2RujkgzGfCayajSVKmnshlu+HUZ7+f0CwKUlL0FeTKws+HTNcjTbvZzGEhfuNZbB
- Di4tBjWsd7WPmi6g4IoNCwRTY9pRGgYnKSmaddgCP7XuZKkW2Q1/6ftI041QBLiFo3ScqzDz3Bt
- LSu08HRsnk8oAtEBgBr9A+LC7dpg/ytRW0oE8YUOTfI7bpu5IH4PUcs4IT9RYnGsZmXdaObrxhj
- vlLKL1Og20QMIgSOIB2DJFX9+gfCaPPoHeR5hqKO1E502d/EX0qNyxzYtLkyHUVylN60r7CgLd9
- EzIFGUia+Wt5hB81x9FHFCiDri0RbDWNxRw1TvuNYcDyzu2unRl6UBskMre2HQuDcE1ZJ57DPdq
- NdABITd5JVwkeS/DAiQ==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/14] cpufreq: qcom-cpufreq-hw: enable boost by default
+To: dmitry.baryshkov@oss.qualcomm.com,
+        "Rafael J. Wysocki"
+ <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        devicetree@vger.kernel.org,
+        Vivek Aknurwar
+ <vivek.aknurwar@oss.qualcomm.com>,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+References: <20261223-qcom-cpufreq-hw-fixes-v1-0-5ac11efbcc23@oss.qualcomm.com>
+ <20261223-qcom-cpufreq-hw-fixes-v1-5-5ac11efbcc23@oss.qualcomm.com>
+Content-Language: en-US
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+In-Reply-To: <20261223-qcom-cpufreq-hw-fixes-v1-5-5ac11efbcc23@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0NyBTYWx0ZWRfX8l/ivjE/E3ek
+ WnBf4xBJgVeZ94x1amqMYbU2O7+cxtc/TnGLCAhjYEQfDv6WUlYm87Vf7pKAdGg9ousEpn9Diqo
+ Q8JUGuocl7Ej0mo2u1ta51RJGKP6oYo=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0NyBTYWx0ZWRfX/vjCp4hWCcmx
+ VQihzti5Z4IwiOAjIJnpVZ9eaGt0H3nA8P5ABKt6jrc+GJFmMA0O5eVsEZvaCHkcOZWPm2RJCfM
+ my5lzR0A0l/G/1GKf5WlhZQEPWWHev4RtfsS0vW2ZcubSOrX/81EIrFC57lR56Cyv/wtuyrhjdc
+ DtAbu6uc6MgTR4BvXFvzbK8Vy6fc46IS/R0scxw1DMybP95ErRrMRrTq1HWK13kN0ukzmL7be6h
+ EbRomWJSA4mirtox/SpaiwcbAOSdkbwVcYHIxY0Zw7pY3vD0kwu/ceTL0m150J9OcXzTWHwz0m+
+ IRSEvlLS++0u7wydTJ2X+UgLjcv3KsREv1Fjx/f2b02uAZ868eRY9saAsyoqAp6X4xhZKXWNM8w
+ jLHzlsEzloC1ZZzfCAhwHPi1HRJp0PZqkrVAXZ6USGkVbv68SorpZ/IAmyniJhGyZEuBjm943Cv
+ kqcil1ct+9gDPX5fzKg==
+X-Authority-Analysis: v=2.4 cv=NLVAaE6g c=1 sm=1 tr=0 ts=6b33a07e cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=3SZOUasH5E6K1PHLwdYA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-GUID: 6nMcJqmLLod1w4TLXzY1cYRODIWI4Vb6
+X-Proofpoint-ORIG-GUID: 6nMcJqmLLod1w4TLXzY1cYRODIWI4Vb6
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 phishscore=0 impostorscore=0 spamscore=0
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290047
+ priorityscore=1501 lowpriorityscore=0 clxscore=1015 malwarescore=0
+ phishscore=0 impostorscore=0 bulkscore=0 adultscore=0 spamscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612290047
 
-On Tue, Dec 22, 2026 at 10:49:51PM +0530, Mohd Ayaan Anwar wrote:
-> Add support for the Qualcomm XPCS driver that accesses memory-mapped PCS
-> registers through a virtual MDIO bus. It has a very specific translation
-> mechanism to convert MDIO read/writes to the actual MMIO location.
-> Additionally, ensure that the accesses don't cross the 0x5100 size
-> aperture.
+On 12/23/2026 8:18 AM, Dmitry Baryshkov via B4 Relay wrote:
+> From: Vivek Aknurwar <vivek.aknurwar@oss.qualcomm.com>
 > 
-> The list of implemented registers in this IP is added as a comment to
-> make reviewing it easier.
+> The boost frequencies listed in the LUT stay unused unless userspace
+> enables boost. On Qualcomm SDM845 this limits CPUs 4-7 to 2649.6 MHz
+> instead of 2803.2 MHz, and on SM8450 and SM8550 it limits CPU7 to 2841.6
+> and 2956.8 MHz instead of 2995.2 and 3187.2 MHz. The hardware itself
+> enforces the conditions of these frequencies and falls back to a normal
+> frequency when they don't hold.
 > 
-> The XPCS provider owns its CSR clock and keeps the optional eee clock
-> enabled for the provider lifetime.
+> Other cpufreq drivers for hardware that manages its boost frequencies
+> this way already start with boost enabled: cppc_cpufreq enables it
+> unconditionally, while acpi-cpufreq, amd-pstate and intel_pstate enable
+> it whenever the firmware leaves turbo enabled.
 > 
-> While the IP supports additional modes such as 10GBASE-R, 5GBASE-R and
-> even SGMII, the current implementation only advertises support for
-> USXGMII. Since it supports USXGMII with CL37 AN, it sets the platform
-> flag to select it. Support for additional modes is deferred until they
-> can be tested on actual hardware.
+> Enable boost by default.
+
+AFAIK, this should depend on [1], otherwise boost can't be turned off
+once enabled by default, and on [2], otherwise schedutil still tops out
+at the highest non-boost frequency.
+
+[1] 
+https://lore.kernel.org/all/20261228105047.1053918-1-ananthu.cv@oss.qualcomm.com/
+
+[2] 
+https://lore.kernel.org/all/20261224-schedutil-boost-frequency-handling-v6-2-25e79e59ffb1@oss.qualcomm.com/
+
 > 
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+> Signed-off-by: Vivek Aknurwar <vivek.aknurwar@oss.qualcomm.com>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>   drivers/cpufreq/qcom-cpufreq-hw.c | 1 +
+>   1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
+> index 03079d213cd0..9a4781afbbc7 100644
+> --- a/drivers/cpufreq/qcom-cpufreq-hw.c
+> +++ b/drivers/cpufreq/qcom-cpufreq-hw.c
+> @@ -658,6 +658,7 @@ static struct cpufreq_driver cpufreq_qcom_hw_driver = {
+>   	.name		= "qcom-cpufreq-hw",
+>   	.ready		= qcom_cpufreq_ready,
+>   	.set_boost	= cpufreq_boost_set_sw,
+> +	.boost_enabled	= true,
+>   };
+>   
+>   static unsigned long qcom_cpufreq_hw_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
+> 
 
-Hi Ayaan,
 
-With this series applied, my Nord RRD board resets during boot in roughly
-half of the boots. There is no oops or other kernel message; the board
-just stops and XBL comes back with a reset. The point where the serial
-log stops varies from boot to boot.
-
-Setup:
- - Nord RRD (IQ10 RRD), booting at EL2 with OP-TEE, U-Boot on UFS and
-   GRUB + Debian Trixie on NVMe
- - next-20261221 + Nord patches, with v2 of this series
- - The same setup boots reliably with v1 of the series
-
-What makes the reset go away:
- - modprobe.blacklist=pcs_xpcs_qcom
- - modprobe.blacklist=dwmac_qcom_ethqos (pcs_xpcs_qcom still probes)
- - keeping the XPCS runtime-active, i.e. never gating the CSR clock:
-
---- a/drivers/net/pcs/pcs-xpcs-qcom.c
-+++ b/drivers/net/pcs/pcs-xpcs-qcom.c
-@@ -311,7 +311,7 @@
-                return ret;
-        }
-
--       pm_runtime_idle(dev);
-+       pm_runtime_get_noresume(dev);   /* debug: never gate the CSR clock */
-        return 0;
-
- err_clk:
-
-What does not help:
- - dropping the "eee" clock from the xpcs0/xpcs1 nodes
- - disabling ethernet1/xpcs1, i.e. running a single instance
- - removing dev_pm_genpd_rpm_always_on(dev, true) from probe
-
-With some debug prints added (__clk_is_enabled() on the CSR clock after
-clk_disable_unprepare() in qcom_xpcs_runtime_suspend()), a good boot
-shows:
-
-  [16.261689] 1a14000.xpcs rpm_suspend: csr_clk still ON
-  [16.262115] 1a94000.xpcs rpm_suspend: csr_clk OFF
-  [17.479797] 1a94000.xpcs rpm_resume
-  [17.480510] 1a94000.xpcs R 0x0008
-  [17.481231] 1a94000.xpcs R 0x000c
-  ...
-
-So right after pcs_xpcs_qcom probes, SE_GCC_EMAC1_CNOC_APB_CLK is really
-turned off for about 1.2 s: the XPCS drops its reference, and ethqos1 is
-not holding "pclk" at that point. ethqos probes from the initramfs at
-~1.5 s and defers, because pcs_xpcs_qcom is not in the initramfs and is
-only loaded from the rootfs later. Once both are bound, the clock's
-enable count is 2 (pclk + XPCS) and stays non-zero.
-
-My guess is that something accesses the EMAC APB space while that clock
-is gated, and that it only hits on boots where the timing lines up. I
-have not identified the access, though; the serial console does not get
-far enough on the failing boots. As far as I can see, v1 started the
-device runtime-suspended and never toggled the CSR clock before a MAC
-was using the PCS, so it would not open this window at probe time.
-
-A related point: as Sashiko noted, xpcs_create_fwnode() creates no device
-link and fw_devlink does not follow pcs-handle, so nothing orders
-qcom-xpcs against qcom-ethqos at probe or in runtime PM.
-
-Could you check whether any MAC, wrapper or SerDes path touches the EMAC
-APB space without holding pclk? Until that access is found, it would
-help if the XPCS did not turn the CSR clock off before a MAC holds it,
-e.g. by not enabling it at probe the way v1 did. I am carrying the change
-above locally for now and can test patches on RRD.
-
-Shawn
+-- 
+Thx and BRs,
+Zhongqiu Han
