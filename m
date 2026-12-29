@@ -1,79 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798549027;
-	b=0buWPPCHPv2NTWQ2VXgnyBbMY2ofxpKoceRiVeTPvD81fXYaL7Elh+Uhm6mIDV4Zvcml
-	 ypFE4668SyEaDWyZ9UlWXXv9A00BDMzYgD1jpSuufeLO0Dt5HzwWJCI/LIQ51pK9JgrK7
-	 h1fIYVeVmAH7WyK4wvBOAwZE3ZA1LYcGNC/hWMIL9aapFjELzBJPBGxTLwJXi3cly7CL6
-	 hZfS/vHaJx/ShQaKUo0+Z1hLN1Br1oJTDnhrwJbz4qlYa596UrjgG6AeSHv3yzdPzbqlw
-	 oHm/E895cnTqMmeYbx0sWky51eFarGyxhswkZQgKjV8ACwmvZ2TFT8AjfwE2hi9sLTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549027;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dPnrZ8pNEOpcv8K8jlKHHd79aGCX2/ajRWm8PPK0B0Q=;
-	b=UuI4myaEnKN0XoihlRcy4nqwqhKFSpIMFN2nh3N+sA2EoAmFPdTdN9dnkzU1u9p9epJi
-	 DjGnA+EqixdE9AYFPInaul2X4YPgl44XHcUyKfD9J1PgVm5mQHYeaQSpkYW8p4g9885nA
-	 QD0vFyv3N9/u7GNLlKxSnEM7qM4ckmZkCb1dh0oNWHXhpcbJ3e04lxGI6jUrgAeWcGla/
-	 +7QSBlfrz3OIeRWoMZ/S1/O/syxWq0Wi83k4ahcr9djttGfmvvSnadGc35cU1e+KJ5wI/
-	 yNaQxIt+E47qSslbvlQJhyd7Th8R4uPryjB2Tys4NdjJXyfyEE7zMIjrm4nrSaV07ng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzMAd7SM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5B3606A31F;
-	Tue, 29 Dec 2026 12:57:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzMAd7SM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798549027;
-	b=zmigApevAh4xBWhoH+k+i2Bl0weM2iDFvdhMVyCw3sWKxhnIBkIjO5sljUFuZdyx42UU
-	 bUOHVXZ6tcC3ZSQbLjqOJM5Uw9jKd3saR8aADkzL8NF6gWZkJeFjZR7Ss9tlaGKNNl+QP
-	 KDlM7ZQmWkz9qrlkio9t3gsceO1lsZzmaZq0MPZcxLKXQ/72pbYEZPmVKWrggTtig7F9Q
-	 8jSteqjRMevhdnMHkDlyhDXbN+kTFmLF7rC3yDGBYfCs43XUSgYq2RjyKcuURUWJ9NO2z
-	 99L/lsSnnwieeeKqJUk9PNUZbQ2sSWSx/TfSJZ7ODhzTqxHXgVW++yd2ff9FXRS6C4g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798549027;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dPnrZ8pNEOpcv8K8jlKHHd79aGCX2/ajRWm8PPK0B0Q=;
-	b=mDUKoD+kUfQoCbJUuVX7gLi93QGs2FFSRmg2edV2iXCsx7+DuwEYqKz+2UwdTddmzcwC
-	 0lkRe7GrUoTd1j9z+SOpjr6puUvuP1iK66NMrEnbqOx8+QFFE5JeRoVsMoJxhX3a72Iza
-	 D+fav3ZVL2+wyT7P67bZLubE4xNX2QU13zidXhNuAw/1ieH+25XYOQan+xMFQIRlY4vhh
-	 qaUfJhZfIzPia3YuNHKTzpY+UM8if6EE9pDnDKgbT3jr2844q669SJgVQpBvz/1SKPC/j
-	 PMDgvQwX517tuFe9kVsxCHOas+km7V9bWT4GfY8Jpl6POnlOBZaCR2AghQCfXkSmIPg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798550385;
+	b=ZZUl4jfQ2IVExjpTm6CxO9gFfZTBWVk/IJfbBbZ8MBC24HZ42Sl9TLoWk4InPIlnvoes
+	 p2o8Ojt5rGyOmAwKyMSY+zSRBj8urQe30NnaYrZS+GF7od5TzIvpee+145UG+D7tY/07O
+	 6DGIj8EqlDM5Lkp5DrxjsLwCsMY33VpjvUneKD25EpYV5ku7iV2Fu8vV8IluArV0P9PNv
+	 1WodW1zLhol2X2NzkKGDUNWV9olhtps10E768phJ9fQLzlfT2s79xjJ6fF4RKB08q2qJQ
+	 6Y499+WivoglX+H+TTgSFI2xcJ4ybgo2QCP4ZOSpIj3D1Bjdmeb2nun+zHiEHSYoy6g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798550385;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OO5YYQIaNf5mE6+KQ/xg2iKQkLgPkcib/ATJujM9KSQ=;
+	b=gFgClwg/nVqyDmjcKYI49aSWjial6JVLeAJdDPR7oFR3FqwJSRgLknJEbKgEiXw2qfcf
+	 BUUlTvB8nwpwBPCkhaeF/yWvdX57YvAB7dvA4Xl/lXmONPWCppkpVzzUrovrWSApwzHt9
+	 WkTEhBboiHcbvPIyQFau6K9js1Xr79V+LpRlsgn1H7uIWcmaOT5XUEtbSyiOXa6KQEzgX
+	 5zxuXaqZdFFp9BIKZz+w96KEnAeIG/TWhUkzZeIjtQT1Q6Qyo+DECmslzhOIAp7qy3kJH
+	 HtytC5sEwgl0a2AAzaBWSrDQ/aqtPh1HuCvexrvtG9e33pC9kdT1THwvfR9NylV7ntA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=yZNyCZ2C;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4D2301F000D9;
-	Tue, 29 Dec 2026 12:57:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549027;
-	bh=dPnrZ8pNEOpcv8K8jlKHHd79aGCX2/ajRWm8PPK0B0Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LzMAd7SMK1D1JRHy91JvZwtUOeojhao/D2Sb7O85vvfUMwQSRcx2oqmzaZ7g4ZLtw
-	 w/Ez4b8+EKSfZnwBcleZpoyy+VBO7MxllrQYG44SiIdzZ1KIeGEpAwPTptyE+xIkvM
-	 A3yEMO1CYxVf2VUlLcHvjDht4A/pWGJEn+vNHHrazuGpFkI01t1BIq/P8f187uD+Yi
-	 Kv21slelpB85zEMpu3lXz88vvNICsfxUPpQh45cgBAWCyUfUOVVtiCEomYeo0h5RS7
-	 OmmUQQfuv/WuCc4JvaMnXRSctNT1xeV8NH17LGaN8Qh1qFyzGr6LivyVT/YvsLwYTA
-	 pTImzTqcUaWPA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D0D3C5865C;
-	Tue, 29 Dec 2026 12:57:06 +0000 (UTC)
-From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
-Date: Tue, 29 Dec 2026 14:57:07 +0200
-Subject: [PATCH] misc: fastrpc: don't leave a freed buffer on fl->mmaps in
- fastrpc_req_mmap()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5847B606A690
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 13:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5847B606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=yZNyCZ2C
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5a4df40fd7so290680066b.0
+        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 05:19:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798550384; x=1799155184; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OO5YYQIaNf5mE6+KQ/xg2iKQkLgPkcib/ATJujM9KSQ=;
+        b=yZNyCZ2CzFBnLFub2xq6tgP3mWSkzKzKMzxAWEC/4vPCVAvXIxNJu8keCpeHTAvKrD
+         GhtqM7HbzzArVS4m/ZbI6/em/efStGETQ7aKJjofs/km0kdW6XzI5OcRgp55AAdnSfb2
+         GM4x3fH9pVnag6tu3bNnXVR5U30QTaNxMyxY1vfrDVlyUW1jMg1hXb1mLnNBY8EJ7png
+         vuqkhz1R9aZbHVQ646b+hR3p4lRCVaZEVwxGr++4fIbuPjRbKS7m5thKRhFpFo46/8v+
+         tdbW/JCv+y6dbAfP7CoVoAl4y/4s7oSd8hkSVNtKbf6pJjSJUV6nesE7LlMVET0aboAW
+         ne7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798550384; x=1799155184;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OO5YYQIaNf5mE6+KQ/xg2iKQkLgPkcib/ATJujM9KSQ=;
+        b=YTF51CoQhcpGt6PZSiXIBFCjMnW6hArNiQZiTDl6wd07TsWFhDJ7secTU3nP8hGCbX
+         ZvTuXwCPek0qCXDj47q/lDF+3GRG6FQWARkB8U64KCx2o8l/c1LLXNnG04QxIGyfoRq4
+         Aj9w575ftYtKLgUjlMK74UO/ZWnPDSa7jc9ISoT6MtVsZC9seCqhH59LnRiGeansMYeJ
+         CmPE5jLlamiVoatCcU1pErFFDumN5ypGjUuK92UySSjAKlnA7xaRe/syG3UAMvhRWXHp
+         CG5/Xe2dItJXVJh3Tz9q7Wh4uAJyMWzPa6uF//FHseAuWRFTQwoNoarue9Y9JyIUhRWj
+         M32g==
+X-Forwarded-Encrypted: i=1; AL+hErGZtPthkH4g3PXPOzhTnSWM9q39K3wtxJwv4DktURD6feA7x36cUKXh5sZFia+wMDskgJ9pvIGfZF4m0H/M@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0tTehjV/bl+S1wZxGRA4FI6p49uwywWiJEOc4Z1qAQmmVT26N
+	jOTe7+tdNGYUlmXU4/msMpZI9bSOX4b7xspTNuB3eHtl/8bOKDl+RX8QSvBpg2Gvxw==
+X-Gm-Gg: AZFdTZc7M9p8vUcqiQ2NINuSkNPZl5jOLtKyD9YA3GzMhI86gRk72Hl4Aq0wqRe7E9w
+	UZdSm7W8YsnIpXHa1cmL79xC+u+qqRBHKxXpknETQvASSzyU15mldNhRByH7CuR7rcCZkEG9eo2
+	5zJjr1OazYKtTfWlDo2WbfJguTOVJ5i0Hfv6wn2esiJNAIJwpYW7EF+tQOkpn0Ko1xQ5r/38d8u
+	v4lFSXeREkxjLVQ9BKbBDNSdhvQ7bhAiSjgU5AUoXnMLDqWekWy+PFlCfjBKjSFxR77DoYiUJYp
+	Xt3l17MT4aJXvkUSX6ARATX7OEr22qPZq+V1DrC7Kf9bdgw5XrAAahyIIP22ElQ/vS4bQuso5X0
+	ay7u2TQk6XtAhhEjCcLM403sPQaZlPCuOweV2Tw8wIl6038kkvs1ycP9JZHfr+yWvV1UwXzMsF+
+	e4++xTp23LuT8wp5yRgLfuz9iKS8yUxiSkdpsBvqDMsZfoPcMVolH+M0XsKtNacejtKGN/StzCa
+	DyWlDQUbigCsds3moghlSkSwTXz/PB7v8U9IUHJ7gTsYQMhnRPuaHBLI21PEueu94CRr3flP7pf
+	ZhR/bTX5yJuFacWgEyStuHXPR2vNKGYhylnwUPZXFGrc1oNFVfrJQAuezNR4o0BFDX28p0w02JB
+	EoLrrWgtgKnf3AI9Jf1kZ4lPqiNPS087Jfm91MFDtpGTTUZ1vAukEKb3GgeG9W611uR/gM2bOKW
+	+OqlOx0iB1KCs5trPrz72UFUQKJPTc0+RZJZtBHMISzt7VIw13RpzJJnTVi9T9Qmyt5hROXM7Z1
+	eVZje0l9nBCnc3F1CssU7FFfuN2/imNesPeC3kMTdW8YXk3ByJJMwwgcngYJLmCs0o+ldQ5m6SW
+	dTw28l531EuxE5pwr55PkGtpboySePpp8uzjcAkQlE6MVUnl7C0KyFGHGWwte0c=
+X-Received: by 2002:a17:907:dab:b0:c51:982e:28be with SMTP id a640c23a62f3a-c59ea815e86mr1317592166b.26.1798550383671;
+        Tue, 29 Dec 2026 05:19:43 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513d76.dip0.t-ipconnect.de. [217.81.61.118])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cbe8asm864944466b.13.2026.12.29.05.19.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 05:19:43 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: krzk@kernel.org
+Cc: andersson@kernel.org,
+	mathieu.poirier@linaro.org,
+	robh@kernel.org,
+	conor+dt@kernel.org,
+	mr.nuke.me@gmail.com,
+	linux-remoteproc@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] dt-bindings: remoteproc: qcom,ipq8074-wcss-pil: convert to DT schema
+Date: Tue, 29 Dec 2026 14:19:41 +0100
+Message-ID: <20261229131941.6787-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <a7ac1329-eacf-444c-91a4-b14db503d731@kernel.org>
+References: <20261228131600.pil-v4-1-julius@bairaktaris.de> <a7ac1329-eacf-444c-91a4-b14db503d731@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,108 +110,14 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-p-18-v1-1-563cee266da7@akamai.com>
-X-B4-Tracking: v=1; b=H4sIACKuM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyML3QJdQwtdw5TkpCQzi8RkUzMzJaDSgqLUtMwKsDHRsRB+cWlSVmp
- yCUivUm0tAG4fFcZoAAAA
-X-Change-ID: 20261228-p-18-1dcbb68ac566
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jianping Li <jianping.li@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- Arad Cohen <arcohen@akamai.com>, stable@vger.kernel.org, 
- Shahak Morag <smorag@akamai.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549026; l=2739;
- i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
- bh=6E6Uv8pLofqXhmPQJJ/qq3XYzBJTXJT9CnwetpabC4s=;
- b=AHIVPwTF1Cs7OSHyXSVVxVKfvCRJL0P0vFvvBneWKPGkB6Fm4bmYppRKtdRRGa3Q5JwdfVPul
- erpiMzbINfXCRM9J6Wdah0K6ZjF2mJ+8AWh+Weu4ry5DiZeqweNS58r
-X-Developer-Key: i=smorag@akamai.com; a=ed25519;
- pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
-X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
- auth_id=2027
-X-Original-From: Shahak Morag <smorag@akamai.com>
-Reply-To: smorag@akamai.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Shahak Morag <smorag@akamai.com>
+On Tue, 29 Dec 2026 09:55:17 +0100, Krzysztof Kozlowski wrote:
+> It was reviewed, are these above reasons to drop review?
 
-fastrpc_req_mmap() adds the new buffer to fl->mmaps before it copies the
-result back to user space. If copy_to_user() fails, the err_assign path
-calls fastrpc_req_munmap_impl(), which unmaps and frees the buffer.
+Yes. The version you reviewed asked for two register blocks and three
+resets on QCS404 as well. v4 has one block and two resets there, makes
+the resets required, rejects cx-supply on IPQ8074 and adds an example.
+I did not want to keep your tag on a schema you had not seen.
 
-Commit 6102ceb4eab8 ("misc: fastrpc: Remove buffer from list prior to
-unmap operation") moved the list_del() out of fastrpc_req_munmap_impl()
-and into fastrpc_req_munmap(), but did not update this second caller.
-Since then the error path frees the buffer while it is still on
-fl->mmaps, so a later FASTRPC_IOCTL_MUNMAP walks freed memory and
-fastrpc_user_free() frees the buffer a second time on release.
-
-Only add the buffer to fl->mmaps once copy_to_user() has succeeded, so
-no other thread can find it before it is fully set up, and do the debug
-print before that. If the unmap in the error path fails, the buffer is
-still mapped on the DSP, so put it on fl->mmaps to be freed on release,
-as fastrpc_req_munmap() does.
-
-Found with an AI-assisted code review (Claude Code).
-Compile-tested only (x86_64, COMPILE_TEST); not tested on hardware with
-a FastRPC DSP.
-
-Fixes: 6102ceb4eab8 ("misc: fastrpc: Remove buffer from list prior to unmap operation")
-Cc: stable@vger.kernel.org
-Co-developed-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Arad Cohen <arcohen@akamai.com>
-Signed-off-by: Shahak Morag <smorag@akamai.com>
----
- drivers/misc/fastrpc.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 717856b602e2..1ed841b03850 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2245,10 +2245,6 @@ static int fastrpc_req_mmap(struct fastrpc_user *fl, char __user *argp)
- 	/* let the client know the address to use */
- 	req.vaddrout = rsp_msg.vaddr;
- 
--	spin_lock(&fl->lock);
--	list_add_tail(&buf->node, &fl->mmaps);
--	spin_unlock(&fl->lock);
--
- 	if (copy_to_user((void __user *)argp, &req, sizeof(req))) {
- 		err = -EFAULT;
- 		goto err_assign;
-@@ -2257,10 +2253,19 @@ static int fastrpc_req_mmap(struct fastrpc_user *fl, char __user *argp)
- 	dev_dbg(dev, "mmap\t\tpt 0x%09lx OK [len 0x%08llx]\n",
- 		buf->raddr, buf->size);
- 
-+	spin_lock(&fl->lock);
-+	list_add_tail(&buf->node, &fl->mmaps);
-+	spin_unlock(&fl->lock);
-+
- 	return 0;
- 
- err_assign:
--	fastrpc_req_munmap_impl(fl, buf);
-+	if (fastrpc_req_munmap_impl(fl, buf)) {
-+		/* still mapped on the DSP: free it on release */
-+		spin_lock(&fl->lock);
-+		list_add_tail(&buf->node, &fl->mmaps);
-+		spin_unlock(&fl->lock);
-+	}
- 
- 	return err;
- }
-
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-p-18-1dcbb68ac566
-
-Best regards,
---  
-Shahak Morag <smorag@akamai.com>
-
-
+Julius
