@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579513;
-	b=EyRJc918BELF1EQ9C2FzjCe0wwEzTnWkX3pedUaDTs2cMp1IiLAZPmb2s5lHBi2j1Wvj
-	 WWdjSdo8ZC+4GY8d3QxL/WpSlEQDGSaoEOg+FJ1162WzMVDwloh1/saZnLgupviYiLwlN
-	 Nkis0EcKU/gEnRJXMZ/nffFM0RXVz9dfIiYerEX2OWSVbza93sZrRv10p6HZHV3kJZYS8
-	 QJdKqQgZa35ElkTLsTOmZuIqDRLthhU5CZNoJuesyaP4BrvMmECawC+upeTFoDveRjl+6
-	 UfMyDdiJcZV+fOhqsiLxmolDoE5Ms4MX5gLLotZZRzIco2R7Zz30/T1Jlw1MkIUuAqQ==
+	t=1798580591;
+	b=Z0PjYzYZcn3XKKzoGykh+hhKqiiRVWtNO8r9Yz/nFHmJindoXD+0tmyRdoultp892ygE
+	 l+KNZniHSd7iKtAbp9n3nB4lwwHO4fwafOQgUiSz8r8veOTXWOn4THq1MVd+cb3tC3E1A
+	 bVwK8f0CiShDBXzwYZwIR+qZUNobpjxd4yAnQNbCf8jLWLQvepaaRbXZz/UJebyBxpFP1
+	 RWl7uZtFjMSRgEb8i0JobYV8ymipjup+PiBIK2hWJI5BqQO1MpENYesd3BFMZk5yD7c33
+	 W9lEl7hZB/90PTHGVQ8YboAiJ+bl+QXtcM60ahYp6d3gKiQZ7MASwCxsAnHcYh//t4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579513;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hhkbgApY2D8nFievO18B4uE/dTD2xYZ+RFcs9WbfKfM=;
-	b=pieiHx6VaBO0s8lS8reCztmkfWF4qlqRes+b6gQX80FOpeVY0EnO4fzbH7a5qGnhslgz
-	 INmT+9aUzs1w4/Jk4qD1BSTKnCCsRPjw9g8ty4zIASBZJTBjHnBt4otP5Damlqh4KQiDu
-	 CiCsa4X4j4kEIvqzrpMtNwyFQwQeJHo0n+ZDGDfdikxYPxaCA2+kjzwNd7nnRm+sXtQ54
-	 q5oXBfPc6V9vf1Ipsbvp5AKS7iV2QlqE++iYyx5miLGzJwIO1IBJ2HMVcMvAXxB7936XJ
-	 cKtsbJqR4BwfKFxDxZbS/bJInstYYZMqV7VPicsXyQNFpEZ9i+YlLMzZZAito5SyVNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798580591;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=dTRzZ816lqX1Y+Ll/5FDxzXdIhVXiHBCTxWW1AjpVcs=;
+	b=adz+Ys/RGxAzuxdydWSij2OTSPlP2UfV38UMSPUCzuJN2lnyUSipda1HafaMS/9RB3vc
+	 eeriDCZlox8LKIX14LBH8Km5s8kGJ1qQbCy1h4xaBJWTJ1Q38epz0vxyR2mjDXSLsuL6V
+	 jZwKeUf4wZ57gbZuYNXmVTxfrdhBsnlQ3jHFUZrPhcrILLRAYYsQ20ps/kAipgW7+EXu1
+	 sdMk95EkoDVbuJD6fnjboxhgOQo6tGBDe0g0dwsksFmmUMJhpW5Gukiu3wCqkhydpiaCl
+	 r/hYtAvCVa6cM4+2rqpc6hwR/KbLRVDPAVrRaRfT0ZIc3fQOhbNEiEpRAB3ahgIDm7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQqvraPl;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jiIDDknf;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D24606A683
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 21:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D24606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840BE606A335;
+	Tue, 29 Dec 2026 21:43:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 840BE606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQqvraPl
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so41124885e9.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 13:25:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jiIDDknf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798579511; x=1799184311; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hhkbgApY2D8nFievO18B4uE/dTD2xYZ+RFcs9WbfKfM=;
-        b=DQqvraPlA3LSBM7Y0oPNuuh8hkZfd5pAO98LgMenDzmGm/gE7KfzikVr8zhQ4X0RcB
-         Uh8Iq6iiKeuNKm998ti6nt7L2F0SdeVjZlZm33+4rUsX1mCN0j4J5ISh9IvqZkpVT8n6
-         N17cykGCeWssWUtJGyuUl0YsEFlbW7C2lH6xpyRKEXKfZ+/M2X+d32Rf9Czjutx3rV/E
-         xYrrlMbgcO4JXcmAFkGVvwXLAbh3suiIUp+WdiS4wiFODiwsB2SPJfaY4uzMqLa/lahI
-         99fF8VjO8WZfrLERoBrIUOUetZYNaqHbKdCE70oS1TJKfDtBP9vkbbie010OxQJGoCpe
-         vfBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798579511; x=1799184311;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hhkbgApY2D8nFievO18B4uE/dTD2xYZ+RFcs9WbfKfM=;
-        b=0QKjva+rdMXmTYCw8OUQmDLIQN7pfStih7DnKrc17hJ244PqlN6uD8kPpXdJsHaunu
-         pDQLO6Fz9NzAj6ud3jx8pAUnWYNgFz2ZeLGAaqgU72c8Fu8pHMY59fTQDyXzeB0L5RXD
-         Ot6tDfLM5J5oo+9JYvgLfyqYU/RqBAxq9dxh1spHT/0wnba8zEH8xJHMGzeiqjAJveDG
-         w7BobNd0hjpkrBTjcz2soVzGxbhZ/IpUlU03VndPNiNo2qPE9pq1s/Bn2eSzB8/xC+jQ
-         wpV5wAI9RJ4nUmqPk91ShY2whAEHayUP4V12WovjvtoK4FXVb/wHNduBi9ZSGYWh0uLK
-         /NDg==
-X-Forwarded-Encrypted: i=1; AL+hErFH/IQHxeKZTrE6qnDNpQxGVsQ6GKJX14471+EfRY29PuHkio4zP93G8vvmHNg6Y1rZdKIJC34ovoXLSA2O@vger.kernel.org
-X-Gm-Message-State: AB4q+uHd/JZiDzyZhlvieXeIJGk5d1UYm2b4JQlb1en13lUGmHflf2qN
-	ezJBPNockMrlgmSmRpqf1f2EunQ4D6KHCUczmI0JQ2dBILhU9tW9lzwD
-X-Gm-Gg: AZFdTZdFMDPyN0YBmdjh5A2Nndy+5ryHH8NNrgey5fwUh67xusSzL8jbLTBfQ5AfA9P
-	54M9+XJ75IYGrf620kN3qkUmssiTxsZBl8ORxulb60D/P0mOerP5Ch9NVjCVQ98wZQHxQIArBZ4
-	+Vjjv0XG9QvR8S6Dkc+m3/i8TgmUIdWJ7k5P/jJ78Pir30wfGw2qDLHcQTSwVSUgcxp6/3LHUAo
-	UckZxKddYU+Z7kx2g8Ym+Kee/IaLD/OJZzB/sc527MfIrY/daQFehtyvpraY+6Ra/p2f4attsWQ
-	nCia9mBFT4MEd6qgrCbXVxMLzm0E1pwoluKVXrjznPQjm9/ndKe8aFGr7fjM7RE2skEmHKwlBjQ
-	iPZSQLSAwuc8QA/rpUv2XnFqaol2iK918rSE7qCbJvh4mNCO8nqKbssbJIFH7v+7KWTX0NzVmcG
-	2SXWF9xP+pO/nO646ixGW7dSRBiKEC6iQsGJbRfvlJ4IoCsQhQjaG58kZQq/ni4GqYfDmIxUcbC
-	Kqx2ACb/gOyIKO5TngY/8jmb808+evmQ9XpATO3ZgEgQXfdal++U7IXbcXcXsLtOIQvh2V+yEci
-	K3AMzoakJMe/jFJzHKtCO03Qy5MneSyHo8cl/orF4hmP8g0IQf4MWBez3cUcTQ71sOGGci362pg
-	QmPKRAXU+oOrcbqUo+DE=
-X-Received: by 2002:a05:600c:4690:b0:4bd:bae4:b9cc with SMTP id 5b1f17b1804b1-4bdcf8ab6c0mr411899145e9.13.1798579511264;
-        Tue, 29 Dec 2026 13:25:11 -0800 (PST)
-Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm810063555e9.5.2026.12.29.13.25.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 13:25:10 -0800 (PST)
-From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-To: sfsarfe@gmail.com
-Cc: srini@kernel.org,
-	broonie@kernel.org,
-	linux-sound@vger.kernel.org,
-	srinivas.kandagatla@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [REGRESSION] ASoC: qcom: q6asm-dai: playback stalls on MSM8974 after 222d04cf55bc
-Date: Tue, 29 Dec 2026 23:25:01 +0200
-Message-ID: <20261229212501.383-1-tvlad744@gmail.com>
-X-Mailer: git-send-email 2.45.1.windows.1
-In-Reply-To: <CANcvtg1-60ekRS0MgeDHxR2A_WuyP+gZBuSg1f-WaMW+w_FcRA@mail.gmail.com>
-References: <CANcvtg1-60ekRS0MgeDHxR2A_WuyP+gZBuSg1f-WaMW+w_FcRA@mail.gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798580590; x=1830116590;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=dTRzZ816lqX1Y+Ll/5FDxzXdIhVXiHBCTxWW1AjpVcs=;
+  b=jiIDDknfpnmSOMlrZjK7/Sx5JgqMoFfParUrqRGVnXxxmYQ/8QefySRA
+   d4aPRX9JbaLew2bvhOM9rCl49VnZMNXan64CTILtRz8DtdEWw3AUtIQA6
+   qbjBiOuMORQlzA8nfRAyoNzFbo41r08N2iac+B3kCUlZAj2e4P0k1rFeZ
+   lIBDDEHBKox7/pnMvh9SbzdgpXjHXjbNkaMoZRHcM/aKhht2I54lcjAYy
+   JSSemT1PGUTIqErrd9TX+HX1sur2grn9/VDBGwtLMJQE1p0VWTdT0FxrV
+   486hyIgOkfftRcp2M7OTqmuoe/PMvDPd6b9k+EXn5llHRIjtjlSCFP/C6
+   Q==;
+X-CSE-ConnectionGUID: 6DYKY5dRTTuej+gKxkAsZg==
+X-CSE-MsgGUID: CYSLkczMSIejO5ljMHejEg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7402199"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7402199"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 13:43:09 -0800
+X-CSE-ConnectionGUID: QZui+fCuT46wrtPH3p8DOQ==
+X-CSE-MsgGUID: piwkx84tSlOdIi7uNqeLzA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="20618594"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 29 Dec 2026 13:43:08 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xieyH-000000004M3-0U0r;
+	Tue, 29 Dec 2026 21:43:05 +0000
+Date: Tue, 29 Dec 2026 22:42:29 +0100
+From: kernel test robot <lkp@intel.com>
+To: Hongxing Xu <xing1989093@163.com>, loic.poulain@oss.qualcomm.com
+Cc: oe-kbuild-all@lists.linux.dev, mhi@lists.linux.dev,
+	jeff.hugo@oss.qualcomm.com, Manivannan Sadhasivam <mani@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] bus: mhi: host: pci_generic: Add ACPI reset support
+Message-ID: <20261229223819.meBrdL7c-lkp@intel.com>
+References: <20261229134953.1162-1-xing1989093@163.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,48 +83,78 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229134953.1162-1-xing1989093@163.com>
 
-Hi,
+Hi Hongxing,
 
-Thanks for the report and for testing the changes one by one. That
-commit is mine. I have no Q6ASM hardware, so it was only compile-tested,
-and I can't reproduce this here.
+kernel test robot noticed the following build warnings:
 
-> - New hardware pointer calculation only: playback stalls.
+[auto build test WARNING on v7.4]
+[also build test WARNING on linus/master next-20261229]
+[cannot apply to mani-mhi/mhi-next]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-I may have an explanation for this case. Before the commit, the position
-stopped one frame short of the queued data, so the buffer never looked
-empty after an underrun. Now it does, and userspace can recover by
-preparing the stream again. Without the queue_ptr reset, queue_ptr stays
-ahead of the new appl_ptr. Both are unsigned, so this in q6asm_dai_ack()
+url:    https://github.com/intel-lab-lkp/linux/commits/Hongxing-Xu/bus-mhi-host-pci_generic-Add-ACPI-reset-support/20261229-214953
+base:   v7.4
+patch link:    https://lore.kernel.org/r/20261229134953.1162-1-xing1989093%40163.com
+patch subject: [PATCH] bus: mhi: host: pci_generic: Add ACPI reset support
+config: x86_64-rhel-9.9-ltp (https://download.01.org/0day-ci/archive/20261229/20261229223819.meBrdL7c-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229223819.meBrdL7c-lkp@intel.com/reproduce)
 
-	avail_periods = (runtime->control->appl_ptr - prtd->queue_ptr)/runtime->period_size;
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261229223819.meBrdL7c-lkp@intel.com/
 
-underflows, and the quotient becomes a large positive int on 32-bit. The
-driver then keeps queuing writes until the SMD channel is full and
-qcom_smd returns -EAGAIN (-11 in your log). The ALSA core then restores
-the old appl_ptr, but queue_ptr is not rolled back, so the following
-writes can fail the same way.
+All warnings (new ones prefixed by >>):
 
-That does not explain what starts the stall on unmodified 7.3.11, where
-prepare resets queue_ptr. Could you please send, from that kernel:
+   drivers/bus/mhi/host/pci_generic.c: In function 'mhi_pci_acpi_reset':
+>> drivers/bus/mhi/host/pci_generic.c:1229:47: warning: passing argument 2 of 'acpi_evaluate_object' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+    1229 |         status = acpi_evaluate_object(handle, method, NULL, &buffer);
+         |                                               ^~~~~~
+   In file included from include/acpi/acpi.h:31,
+                    from include/linux/acpi.h:27,
+                    from drivers/bus/mhi/host/pci_generic.c:11:
+   include/acpi/acpixf.h:557:62: note: expected 'acpi_string' {aka 'char *'} but argument is of type 'const char *'
+     557 |                                                  acpi_string pathname,
+         |                                                  ~~~~~~~~~~~~^~~~~~~~
+   include/acpi/acpixf.h:61:9: note: in definition of macro 'ACPI_EXTERNAL_RETURN_STATUS'
+      61 |         prototype;
+         |         ^~~~~~~~~
 
-- Whether it prints the -11 error too, or only goes silent.
-- The full dmesg from the start of playback.
-- hw_params, sw_params and status from /proc/asound/card*/pcm*p/sub*/,
-  with status read a few times after the sound stops.
-- If CONFIG_SND_PCM_XRUN_DEBUG is enabled, a trace of the snd_pcm events
-  (/sys/kernel/tracing/events/snd_pcm) from the start of playback until
-  it stalls.
-- Whether plain aplay on the hw device, without a sound server, stalls
-  too.
 
-If the -11 error is there, it would also help to print appl_ptr,
-queue_ptr, avail_periods and i next to the "Error queuing playback
-buffer" message in q6asm_dai_ack().
+vim +1229 drivers/bus/mhi/host/pci_generic.c
 
-A link to your kernel source would be useful as well.
+  1216	
+  1217	static void mhi_pci_acpi_reset(struct mhi_controller *mhi_cntrl)
+  1218	{
+  1219		struct pci_dev *pdev = to_pci_dev(mhi_cntrl->cntrl_dev);
+  1220		struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
+  1221		const char *method = mhi_pci_probe_acpi_reset_method(pdev);
+  1222		acpi_handle handle = ACPI_HANDLE(&pdev->dev);
+  1223		acpi_status status;
+  1224	
+  1225		/* acpi_evaluate_object() allocates and takes ACPICA locks: unsafe here */
+  1226		if (oops_in_progress || !method)
+  1227			return;
+  1228	
+> 1229		status = acpi_evaluate_object(handle, method, NULL, &buffer);
+  1230		if (ACPI_FAILURE(status)) {
+  1231			dev_err(&pdev->dev, "failed to execute ACPI %s: %s\n", method,
+  1232				acpi_format_exception(status));
+  1233			return;
+  1234		}
+  1235	
+  1236		kfree(buffer.pointer);
+  1237	}
+  1238	#endif /* CONFIG_ACPI */
+  1239	
 
-Thanks,
-Vladyslav
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
