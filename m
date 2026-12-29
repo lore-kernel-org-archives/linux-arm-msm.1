@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534041;
-	b=NDVTZ9D8NLLYTgYIZojj2EjRpvtYFYTWCab1xrvagVmoKIRJTaTGL8M/RNwcx2Qly3Xz
-	 5nREuTGTLyo6mPKVW0OSD9O1uzFa0J2rkd8BnNMExe5BriYo9Zhd5BGAA1dyeGyMt8Vny
-	 xQwoDwkqxOfoP8LR7Lo6xDn/LSQxh81cPZqza0kgCI/eF/7O7DXv+DainO6v17bfyx1Ed
-	 CLSRLROfJzZxfWqLtuzVCoF/hHeS51Qd0OgK8bGI19ScKpNe1WIAHJbhIcCXRypTkrf83
-	 yfuN2q5VmjUM9dK2ORp6SK469LVxBdvVrP2cMmqEYcMewlfDMA4Xa+pHXnUmlQbaKcA==
+	t=1798534200;
+	b=xqtjIe+keNyig94YFsFWr/2MVDyMsBNvkit7oCfp4K17KqEQl9vkbkJlO9CewiZLICH4
+	 82Ws8wEoDLAmOrKrZkOQG3+It91SzF149kBPubXV06pbPXvzyRqHHVt6x8ATrxjpol+Xn
+	 1rpnVWS/fu+l2LETo4yCDwqGijIz2AUxP9edjhJ5cFUX7ekPBxI83Y4dQczxikZ9bvtDU
+	 kpUgNZH+g0WLAzp0wiqVuc8ySw+aNGANIpahpg6y3GNbvmlrMLu07kswjgP8VNcpwuBPA
+	 vGGzrsiQTCG5pn90JR1c0T83wn3G57+DnOwcswtn3tYdgR0IdzevaRfzLSZqEOedQwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534041;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=jrU+0zxMwxdpIcru6SEFyl3/+bAe383QEn0THZzLLwg=;
-	b=CdCQV7eKrdZGweeDyZKEO+pntXlEQfFHdDFnjleSdbToyWFpLO3XoJlYvtedcULT+TBq
-	 IWTADGxD9Ig9ltppCG2STxEAL07QOEVP9iFrhinsPaPJsSLaEzBEq9N2FlVU+IGCYPUe5
-	 GGYiwYOnip6WmeufM54A5P2K9vX4/sBtLbI+e83ImaTe+AdlUQdrgQTJ1NNT9iAWX2/kE
-	 G9AkHRpd3GRL7FqAgsqMldLhBltqxFPeqpGwwZpj8oaiYBJD2eA0oWPpkUj6bjayyXyWt
-	 dRqUUEbUBWYRW+5vIfoF0uywrvkN43vz8LOS0JnByNmnqv+CSpjCflPZQShBsD13p2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534200;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vRHaCJKVL1/QV955PykOX5GzodqOoFoH7CYhUgLgKZs=;
+	b=GDKQz1lil2/JaFMRyigplGWI8JzFLXaKku5wGqn3StxdgZA65djxAQr3Hrlr/AleIRWU
+	 cv9OzekDamez3Cp4mf7Mgebojk/tHUKjJj2976VI/H1ZudMwx5SjVUpg+ECTSz7nv80xA
+	 /FNhNgpxoQHG/T9on7pG7xsDfZNCyRLzvo7zvjHgKW8//JXQegRAlsvrLavgzIf95VkrN
+	 r2Vy/2gxrVYbDlYTPe1gItkqf/qXAh61ryZOII1NDRqrOU58RsyUu+JUTr87G4VS7mPE5
+	 NZaFDVXIzLdZ3UsD+w9Ol6iDfc8hrgwLBI+YPeia74zjK8YQBgVfqPsf0Dhdn4RCYIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=P86X3NZb;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3CnPlbf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C63606A330
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 08:47:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C63606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE386606A330;
+	Tue, 29 Dec 2026 08:49:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=P86X3NZb
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 61E0EC12D6D;
-	Tue, 29 Dec 2026 08:47:16 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D583160772;
-	Tue, 29 Dec 2026 08:47:16 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 892D911550051;
-	Tue, 29 Dec 2026 09:47:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798534035; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=jrU+0zxMwxdpIcru6SEFyl3/+bAe383QEn0THZzLLwg=;
-	b=P86X3NZbttQx69IJwlgI3BBn/uUwRlRe8L8KFFa3RyIYXSqqoa7h3VowUTaA3r5Oco+O32
-	P7oTE2S9shD9gnX1tOHpt044ELF2h+jV0aP6fYC6VdVHZNnlzCLYFEB8rCoFbQsYU7a22H
-	hFHxnohboBU7RV6pmGG340aeGKH8izFzEadRWkyDC4f/tFnELIL7ly+/aDzBhxdmSkUJZr
-	RJ2OjDbjSgKQAGEmEeqkNeoo5R4ZMRRR/i4Qf7yOvMQFDLwDjQrOC/zN6laesqu8OlUKvv
-	I14ZSb6UZkLaenc8+3J4APv2oxZj4lYDCK0r5psKtcqkaE5Zze/E0gClWnzzaQ==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3CnPlbf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F111F000DA;
+	Tue, 29 Dec 2026 08:49:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798534198;
+	bh=vRHaCJKVL1/QV955PykOX5GzodqOoFoH7CYhUgLgKZs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=e3CnPlbf4Ac8bWVdlyxeaWDSG6ygIrHk++KT4c+g0I7jZfYliJVbwPTrH4/YN7tox
+	 DTkYl3LA8madlglB3tKRsaXWAdtU3b66HZsQQ3OaGGlVA2YnlN5YY3AsnC5ElAQ//3
+	 brNmIQ72PL59jlAu39ncZgxb4Dc03gFHrY6nJ+UYHBSbSevVUZY1TgonYVJd6Y+0+T
+	 0wWbmEJqS9tI/pp8KBC0VKhC+cEwoElhW63Ew0TiNDZiLVM4wL9QutCs/a97OUcaFZ
+	 VQdi1jwDmxnMn9pVwEbZ+//Pqmcnu1m0JZM9ntn1sA1DV66E0yyjuYAT3I2Ws9pKCK
+	 Lua/O3W1LK2VQ==
+Date: Tue, 29 Dec 2026 09:49:54 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Stephan Gerhold <stephan.gerhold@linaro.org>
+Cc: Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Stephen Boyd <swboyd@chromium.org>, Rob Herring <robh@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	Bartosz Golaszewski <brgl@kernel.org>, "Ivan T. Ivanov" <iivanov@mm-sol.com>
+Subject: Re: [PATCH 8/9] dt-bindings: pinctrl: qcom,pmic-mpp: Add
+ drive-strength
+Message-ID: <20261229-legendary-cat-of-biology-cc5e7e@quoll>
+References: <20261228-spmi-mpp-fixes-v1-0-6892b3a73c69@linaro.org>
+ <20261228-spmi-mpp-fixes-v1-8-6892b3a73c69@linaro.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -58,77 +61,29 @@ List-Subscribe: <mailto:linux-arm-msm+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 29 Dec 2026 09:47:07 +0100
-Message-Id: <DNX33Q4096XE.1DZJFPGMEACH6@bootlin.com>
-Cc: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <ayushi.makhija@oss.qualcomm.com>,
- <rajeevny@qti.qualcomm.com>, "Salendarsingh Gaud" <sgaud@qti.qualcomm.com>
-To: "Arpit Saini" <arpit.saini@oss.qualcomm.com>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
- Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
- "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Xin Ji"
- <xji@analogixsemi.com>, "Heikki Krogerus" <heikki.krogerus@linux.intel.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v2] drm/bridge: anx7625: Fix register access in
- low-power mode
-X-Mailer: aerc 0.22.0
-References: <20261223-latest_tag-v2-1-e95c93d5c976@oss.qualcomm.com>
-In-Reply-To: <20261223-latest_tag-v2-1-e95c93d5c976@oss.qualcomm.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261228-spmi-mpp-fixes-v1-8-6892b3a73c69@linaro.org>
 
-Hello Arpit,
 
-On Wed Dec 23, 2026 at 11:04 AM CET, Arpit Saini wrote:
-> The INTERFACE_CHANGE_INT_MASK register was accessed outside the
-> Type-C initialization path added for minimal Type-C support.
->
-> On platforms without Type-C support, this causes the driver to access
-> the RX-P0 I2C client while the ANX7625 is in its low-power configuration.
-> The access fails during probe and results in errors such as:
->
-> [drm:i2c_access_workaround.isra.0 [anx7625]] *ERROR* fail to access i2c i=
-d=3D3f :39
-> [drm:anx7625_i2c_probe [anx7625]] *ERROR* fail to write i2c id=3D3f :43
->
-> Keep the interrupt-mask update within the low-power-mode check block.
->
-> Fixes: f81455b2d332 ("drm: bridge: anx7625: implement minimal Type-C supp=
-ort")
-> Reported-by: Salendarsingh Gaud <sgaud@qti.qualcomm.com>
-> Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-> Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
+On Mon, 28 Dec 2026 11:19:45 +0100, Stephan Gerhold wrote:
+> Both the SPMI and SSBI MPP drivers use "drive-strength" to set the current
+> limit of the "sink" function, but the binding rejects the property.
+> 
+> Add it with supported hardware values: 5 mA to 40 mA in steps of 5 mA.
+> 
+> Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 > ---
-> This is a resend of v1 with no functional change.
-> ---
-> Changes in v2:
-> - No functional change; resend of v1.
+>  Documentation/devicetree/bindings/pinctrl/qcom,pmic-mpp.yaml | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
 
-"No functional change" usually means "there are changes to the code, but
-they have no functional effect", which is misleading here because the diff
-is exactly the same.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-> - Picked up Luca's Acked-by.
+Best regards,
+Krzysztof
 
-So you v2 only differs in this. No need to send a new version just to pick
-the review trailers.
 
-However I realize there are 2 issues reported by Sashiko. Can you please
-fix them and send v3, or reply to themsaying why the patch does not need
-fixing?
 
-Thanks
 
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
