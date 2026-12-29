@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798561201;
-	b=TTXGGP0TCVdV6xH5zIOcmQDjGm8J7C9sY+s+pqyMZKCptRZQjlD4gqGC/7/4f3/mlaiK
-	 bgWs8X/snV/xxtlxGxOuWjjmkfypoPWm/PZDsB2gBvEK/oR2Vbf7lIqBvK7eA6306wYgc
-	 9j++WXVtKd2BacAb/8FOnEej7Hli479Kn94RZHZVF8uWY5r3YR0wgUG67nTBmliSGuEzo
-	 w4alIcADEfGd81VxX3JSkUqxbGttGFnEinsW6HsyC4faI90HtbXY3Inqc/Y2REFW6Itcs
-	 gvQcewij7nle2gEmTfjUAjuJ29MKPzQbASWDwiQgN7bDtFmSuusSt7FGA+IkdUoJfvg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798561356;
+	b=170Nd7RakEZ7swOkg6cFBzYoG/qD3Z7DzVnQsUMxWHv8kVijLCknSgNOy1MqAuez/kZK
+	 7hdSkcc/66ASIvdxAEOTcNqHHlnxoDPK8ak7VdfjfnDUx+e5+5nKFcRC0135eCdRi4FbD
+	 BCdKs6SMCqppjhPOH5ggpjOTwKdADbZ4sYDj/oXVVYHbGkN7hFszNyInFl69hEAP9wKkF
+	 iE5yxTY6VVs+hkKjtFzgaKP3qw1PklARV6irov20/P8vD/lUr3Y3NNjyO5WA2Tr2LMBAS
+	 D1MQdA6m/tEWFeUtxChmWZ9MZ2ZL9sX60quHzLb32VDK0ZjYLMVHwNTXFNAhTSfTlTA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561201;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561356;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CDqk/z6iVAQA/kZ2A6AAgTRuBDwynQwsTPfJmRIkplw=;
-	b=PoAiMNjBDBk/BgNbj9gB+GZfRMAK41xMyBh/AH9HYsbYB33/yk2ZqS3JDvzu4BzwRYU1
-	 IBgCMBFh3xN6hPUlLee8NgS3ITLkEVKP9innNALZCJpquFjlgBAeF6ckChFJVuAp0a+hl
-	 CRdT+giCFrY4o/1wBLwmB90yOoGI6OKN/jLUmA9jUYKzCkSU6XDIdQ05xiQi6XC47ArAx
-	 hvYKidwGnHUO4dXhph77FPuNA/Pwb4yDCZaouejRIjxwOqXMTjZ3HLzZKMCNecpOwZWGC
-	 rxOYP9/V6nG1h99xEph6kb0XYi6MHXnYuow+2XXF6h0Z21zml8MUlAWPrbOMS/lkimw==
+	bh=uYlXassIuaisxsj4+bx7m8sAPW1zgr24LsvJHGXrZ4I=;
+	b=h0RlZbvDYMNx0crbF/o4PQPkWhEkDC1D/W78hUSFNA6bdps0x/51mDdiJ5WKIzUPDFnq
+	 5va7QfHY/BbdyLLtI7f9EiBmkFqMlrEmFyfc1c7YnxaovtdowGC8VPV9eGTFFRugLyvMk
+	 BGSPUMnBB8hkuJGdNXI7bKzd0d5hzMpMo+cXokZx65eb3Q1xQVzQd0+2sM/BWg/mOv45p
+	 CtaFKCvHay7RXxik3fr5uKW81pWvneMC5Q7k5HDAKDn/lWMvg6bUtj8bGPPziciM2Mkrt
+	 uD55gi6hnNB+ZEVHSL1r3bogbt5TllvdmO5siHw38wUDFIcBFUn65BIrMZxssZJyG0w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9sLQFvZ;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUZWNbMK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A370B607C3DC;
-	Tue, 29 Dec 2026 16:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D91E606A509;
+	Tue, 29 Dec 2026 16:22:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9sLQFvZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aUZWNbMK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561200;
-	b=EWe/GVzTax4zWXNNdeD0QDjIG3pehZPzNKHHHEbNWRr228WBDBODx4M7MTvdZwx0sDGi
-	 WN3F7hKazuHi8ex0+O6fj8RnSv5vVG0Pw3CLMdqWppXMfHwMDdGp+xEiTmHNHNFme+7bY
-	 ylBtKjLxcOOxP0HiFfujS8mOlytL9l/KC9Nke0iATiH1HPhqsfsYl8+VNYXK0MnJLpbcA
-	 ruf+ioXHRAkFJrCddho90wyYchj4kqsnxlFrnxPIrA8/OL/QFLMDtupcf0Y+rHlLmH6H4
-	 s49TI4haj4UBUvmmLnh3iMWTBj0kH4dyds3y7NmL9hYZV1DS9DCphF0RlWK62QS+7pw==
+	t=1798561355;
+	b=o1+aoScpGt/y+zGR9Ull+YqpJfhpbpy8/Gnp0qcrDWhafRu4E2RX0tIMmh2Da8NiYtGs
+	 6bEW9w3GaE80TLegtPAzPIeNhbOvaKX1iAvOQOjcvkdYHvvuZ0nhglA3GIqspk492LZ55
+	 nZ5BOI6JoSWajJ1T3/k4lhrH+072S4SDx2QNY/lnz8o0Hnx0DqVqdVw5O4vNY5bT+nvI9
+	 O/azrVbswFX740nMMRmsczhuZPcFiMRPKKjk6OEkxLaVG2020SXVPgeq84mkpFR99wZGb
+	 12h4sOb39PEOpmFPKUZJn2nuidmNfiJWv/4sD0GF2StXPi8dSdjAgnhSBu5j7PwSuoA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561200;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1798561355;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CDqk/z6iVAQA/kZ2A6AAgTRuBDwynQwsTPfJmRIkplw=;
-	b=atZJxW4UnGaKYCfjLGv8DRuPKF4uCQREurSvi1GoDTr8OuYeI4IrUZbXwAYQ7ny1iI0b
-	 vN1EtCLEbublI89wIw9NyfUKQGYxlSIUEi0EMEz9gNCSV596bxDSL2ezyPnIeVJad30yi
-	 RKFltDupglLSLHcyo6PXtPQJno4f5uc3mYrVBb3tK9CAAQbh3sr5CI+ByL7u/ynE5043N
-	 EA8XebGzivByi5cHh4Bs2LLhqFXbypZSvJyjFnu6HSrKIHXWHOAcuEAJ//tVdXMgavjwK
-	 16XezZJ9J7anAPnsDXL6nNREN0FhSvmumQ0ayvQD74UZSP9exlWu6K0BYnfpP9Dgcsw==
+	bh=uYlXassIuaisxsj4+bx7m8sAPW1zgr24LsvJHGXrZ4I=;
+	b=MUTfYDBU3G7sMB7nbhcn5R1uUve6GLulzLvIlGEev81I8fgXtGsHVrhNhfj1OX3dVnwY
+	 iCHQIiWQUuhn3g//ajN9KBWSgUl/h9prsizV7RQOhGLX7wyL5dqoAR4vNM/qcR9selYw2
+	 CUNFykg/cEH3A6YcSPIp3VzsVC/QruLu3nAAqArvFfdV3yh8zmhjM7XIPHCYpxgHoXXXY
+	 JVztp4oaIoVPVqc0xcjqobEu4SVn5jXzmYlrU+Qr4bS/n9hz1wgnJ9M/4gmLg1OE+PFxX
+	 eMZf2+fzSirNsQ3rIbo0TkrIuIDI2wzRAR005W+DPIoY76u3z3DhUxfwzsQpw2TFUWw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3508B1F00AFE;
-	Tue, 29 Dec 2026 16:19:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 462081F000E7;
+	Tue, 29 Dec 2026 16:22:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561200;
-	bh=CDqk/z6iVAQA/kZ2A6AAgTRuBDwynQwsTPfJmRIkplw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l9sLQFvZYz43YD1mw9vzCLEXXrM5PzPjQNn1Nq1IAmJrrhwCJJhrFLxke2/vrEeev
-	 hO3bC4cjAaAgFMOrP0zCxG8wIL9bQlqX8mG6O+2cJ0sCPdkqgQtw2v2ytvKMnyzvE7
-	 jQRjE7ZTdOJEJg8UPTZWaH/nLKEqP3ReXEu27Dtt0Eom+DzLz8eIArbp+pLHR+MnTm
-	 wuZABmEtXDOwr0HoWvaVtlps95k/nNW4NAciFO7LQFMRw3Pr2u0+hWBxpMATLBL6KJ
-	 edq0jicHezEZGd2rTvgWWezjXp+dIgWjzxXZo+VAE0H9s/b51v63ZjSUC8L+VYZ1A6
-	 k/bpP8+s+Izow==
+	s=k20260515; t=1798561355;
+	bh=uYlXassIuaisxsj4+bx7m8sAPW1zgr24LsvJHGXrZ4I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=aUZWNbMKl9rV17c+COIgHuaI73TEFcSfB3vOsXTlu1fp2VkZXHuYoI3598IYp6USa
+	 vgw5PQZvKXwzaYulA6e7rl0+jfZYmITApnKojNjUknUdjOmyoajkJdhOoP3axdNwy3
+	 GL/4IhJGbBsgym2P82djfefN7E9URDawKEqjB69uk7syco3fEbszMLfpoTyu8iVInU
+	 SeFMxxjyMh+lSzW1sUBBd05VDDjJEXGFz5BKrpwcO00PEToBaLm5jegtR6jsS23a7V
+	 s7Wc23lH0rRP0/9mA2UJj7+PlVbv8s62mUrjaGrlQWzZ5TS/oCPVAqYRUGHRg6JWez
+	 db/1dXahA++lw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D41158822;
-	Tue, 29 Dec 2026 16:19:27 +0000 (UTC)
-From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:50 +0200
-Subject: [PATCH RFC v2 54/55] arm64: dts: qcom: msm8916: Describe PM8916
- with a single node
+	by lkml.kernel.org (Postfix) with ESMTP id C4BBF58790;
+	Tue, 29 Dec 2026 16:22:34 +0000 (UTC)
+From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH 1/2] drm/msm/dpu: convert CTM S31.32 sign-magnitude to
+ Q3.15
+Date: Wed, 30 Dec 2026 00:22:34 +0800
+Message-Id: <20261229-dpu-ctm-pcc-fix-v1-1-87a29ea6a672@gmail.com>
+In-Reply-To: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
+References: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
+X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,208 +97,89 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-54-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
- Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
- Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Sebastian Reichel <sre@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
- linux-sound@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3158;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=eZB2btFYP078V4z7mAz3mAyNafzOw9e3+VH1thVGF9E=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM916V7fTdk4CFtpNtxIErrqs8ECUQygaFs8G1
- NVDHm70lu+JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdegAKCRCLPIo+Aiko
- 1U+nB/9c4Bog+DnwcaXo0QScYKtE8RnwbY3jZ+4aQQyKuEbVtkNsm76oVioVop/ssdErsiehKpR
- WUUP7WkXJynSsB4n+Z6V6T8ztYCTYFXp5O9Yb8JJcLw6VW3O4zk4y8D0DDKOzV8o/mQgOt7PJn/
- W6C3lED3B52Fr0GmQnCKqFHABdI/fEpUymA7d7G/9HarbP6bbM3oW96yXTRer8DxJLKum3snP2x
- yhW71bnEfog1/igIeENPp6GxQq2xPTarVxKGp0aJhywZFhobMpP9BstM4TjamikT1mF8poyDSbX
- GfSPOAmxYbeybYkO4LXctXyzRPJ24Eaka/tk0wa31SPOvHo3
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Endpoint-Received: by B4 Relay for
- dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
-X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reply-To: dmitry.baryshkov@oss.qualcomm.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561353; l=2599;
+ i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=qC0aXwRN3u0HhXtr9rjZdBqYP8jYGQem0EMeQssmUwc=;
+ b=o/2GmsCgzsQMeNrteYUkZUWxVL/YpfO2mzEHag8Ezpoti+eeVNK/IelIfQ2YdrlMqi6dxsL6E
+ ZUb/GcxUHQ4B3DSKWW0nsca9vedNfKeao3dpPuZkn+EhtY97nKGHONT
+X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
+ pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
+X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
+ with auth_id=1923
+X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Reply-To: zeshimengxin71453@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+From: Jialin Yang <zeshimengxin71453@gmail.com>
 
-The devices using PM8916 have to use pm8916.dtsi, which describes the
-PMIC with two device nodes and a subnode for each function, repeating the
-register offsets and interrupts, which are fixed by the PMIC type.
+CONVERT_S3_15() stripped BIT_ULL(63) from struct drm_color_ctm entries
+without negating negative values or clamping magnitudes that exceed the
+18-bit signed Q3.15 range. Any negative off-diagonal color correction
+coefficient was therefore programmed as a positive coefficient.
 
-Add the PMIC described using the new bindings together with the regulators
-common to most of the MSM8916 devices. The audio codec and the reset key
-are disabled by default, as they depend on the board.
+Use drm_color_ctm_s31_32_to_qm_n(val, 3, 15) masked to 18 bits instead,
+so sign-magnitude S31.32 inputs are properly clamped and converted to
+two's-complement Q3.15 values.
 
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Fixes: 4259ff7ae509 ("drm/msm/dpu: add support for pcc color block in dpu driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi | 122 +++++++++++++++++++++++++++
- 1 file changed, 122 insertions(+)
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 29 ++++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi b/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
-new file mode 100644
-index 000000000000..aab16b13c5ad
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
-@@ -0,0 +1,122 @@
-+// SPDX-License-Identifier: GPL-2.0-only
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -14,6 +14,7 @@
+ 
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_blend.h>
++#include <drm/drm_color_mgmt.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_flip_work.h>
+ #include <drm/drm_framebuffer.h>
+@@ -41,8 +42,10 @@
+ /* timeout in ms waiting for frame done */
+ #define DPU_CRTC_FRAME_DONE_TIMEOUT_MS	60
+ 
+-#define	CONVERT_S3_15(val) \
+-	(((((u64)val) & ~BIT_ULL(63)) >> 17) & GENMASK_ULL(17, 0))
++static u32 dpu_crtc_convert_s3_15(u64 val)
++{
++	return drm_color_ctm_s31_32_to_qm_n(val, 3, 15) & GENMASK(17, 0);
++}
+ 
+ static struct dpu_kms *_dpu_crtc_get_kms(struct drm_crtc *crtc)
+ {
+@@ -802,17 +805,17 @@
+ 	if (!ctm)
+ 		return;
+ 
+-	cfg->r.r = CONVERT_S3_15(ctm->matrix[0]);
+-	cfg->g.r = CONVERT_S3_15(ctm->matrix[1]);
+-	cfg->b.r = CONVERT_S3_15(ctm->matrix[2]);
+-
+-	cfg->r.g = CONVERT_S3_15(ctm->matrix[3]);
+-	cfg->g.g = CONVERT_S3_15(ctm->matrix[4]);
+-	cfg->b.g = CONVERT_S3_15(ctm->matrix[5]);
+-
+-	cfg->r.b = CONVERT_S3_15(ctm->matrix[6]);
+-	cfg->g.b = CONVERT_S3_15(ctm->matrix[7]);
+-	cfg->b.b = CONVERT_S3_15(ctm->matrix[8]);
++	cfg->r.r = dpu_crtc_convert_s3_15(ctm->matrix[0]);
++	cfg->g.r = dpu_crtc_convert_s3_15(ctm->matrix[1]);
++	cfg->b.r = dpu_crtc_convert_s3_15(ctm->matrix[2]);
 +
-+#include <dt-bindings/iio/qcom,spmi-vadc.h>
-+#include <dt-bindings/input/linux-event-codes.h>
-+#include <dt-bindings/spmi/spmi.h>
++	cfg->r.g = dpu_crtc_convert_s3_15(ctm->matrix[3]);
++	cfg->g.g = dpu_crtc_convert_s3_15(ctm->matrix[4]);
++	cfg->b.g = dpu_crtc_convert_s3_15(ctm->matrix[5]);
 +
-+#include "msm8916.dtsi"
-+#include "msm8916-pm8916-regulators.dtsi"
-+
-+/ {
-+	thermal-zones {
-+		pm8916-thermal {
-+			polling-delay-passive = <100>;
-+
-+			thermal-sensors = <&pm8916>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <125000>;
-+					hysteresis = <0>;
-+					type = "hot";
-+				};
-+
-+				trip2 {
-+					temperature = <145000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&spmi_bus {
-+	pm8916: pmic@0 {
-+		compatible = "qcom,pm8916", "qcom,spmi-pmic";
-+		reg = <0x0 SPMI_USID>, <0x1 SPMI_USID>;
-+
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pm8916 0 0 8>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		#thermal-sensor-cells = <0>;
-+		io-channels = <&pm8916_vadc VADC_DIE_TEMP>;
-+		io-channel-names = "thermal";
-+
-+		mode-bootloader = <0x2>;
-+		mode-recovery = <0x1>;
-+
-+		pm8916_vadc: adc {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <1>;
-+
-+			channel@0 {
-+				reg = <VADC_USBIN>;
-+				qcom,pre-scaling = <1 10>;
-+			};
-+
-+			channel@7 {
-+				reg = <VADC_VSYS>;
-+				qcom,pre-scaling = <1 3>;
-+			};
-+
-+			channel@8 {
-+				reg = <VADC_DIE_TEMP>;
-+			};
-+
-+			channel@9 {
-+				reg = <VADC_REF_625MV>;
-+			};
-+
-+			channel@a {
-+				reg = <VADC_REF_1250MV>;
-+			};
-+
-+			channel@e {
-+				reg = <VADC_GND_REF>;
-+			};
-+
-+			channel@f {
-+				reg = <VADC_VDD_VADC>;
-+			};
-+		};
-+
-+		pm8916_codec: audio-codec {
-+			vdd-cdc-io-supply = <&pm8916_l5>;
-+			vdd-cdc-tx-rx-cx-supply = <&pm8916_l5>;
-+			vdd-micbias-supply = <&pm8916_l13>;
-+			#sound-dai-cells = <1>;
-+			status = "disabled";
-+		};
-+
-+		pm8916_pinctrl: pinctrl {
-+		};
-+
-+		pwrkey {
-+			debounce = <15625>;
-+			bias-pull-up;
-+			linux,code = <KEY_POWER>;
-+		};
-+
-+		pm8916_resin: resin {
-+			debounce = <15625>;
-+			bias-pull-up;
-+			status = "disabled";
-+		};
-+
-+		watchdog {
-+			timeout-sec = <60>;
-+		};
-+	};
-+};
-
--- 
-2.47.3
++	cfg->r.b = dpu_crtc_convert_s3_15(ctm->matrix[6]);
++	cfg->g.b = dpu_crtc_convert_s3_15(ctm->matrix[7]);
++	cfg->b.b = dpu_crtc_convert_s3_15(ctm->matrix[8]);
+ }
+ 
+ static void _dpu_crtc_get_gc_lut(struct drm_crtc_state *state,
 
 
