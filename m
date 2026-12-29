@@ -1,112 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528098;
-	b=AuN/y1Lxo/dQ+JVJWceHTcui6aiaOdwvchRErKiK2aigJ3Dvo4E50QAxQAgHS+62QH+k
-	 egLLwkuddxws4qsIPZ7bVA7qnDvKspgUce72fmwwVfrAN08PBH4dgZ4/zkU+nE1APl/D2
-	 Zk1NLjupGb1iJ5OeNXmlwnx/VxUlpMjWL3ciDuobGw0xzHiAHZwpLvrGi2jf8e3NcEHC8
-	 WltWsBS1hJ+oIludisarfqkxVc33O1UdiyiHB767ByPXAOna2y7znEpoOE7vOBtq4GuTL
-	 jPtWeAEcC0J5Egec97tYQJsbVmtMzJmKFNT5c91V1M0yjuadEaf++MG9bdQyCyHqFGw==
+	t=1798528267;
+	b=dUFgnq8woZsQmbXkFP46gCEf4iUx3P8LieRJcHWquRyUS5ZSNZy2F8oAug6yF+/nu9An
+	 fKHwjFS+cnxM1Mhoia4w8SAqnCm8hk7SvM/u0mZYftaALlbRVCFClGgzQb33Sz5A44pGw
+	 qiobQXgrzmdcDaANVdv5r+94+HPo8K/LcPMJq31HyH3rkrCksHBMb5VP1agE9KTSlIwmN
+	 ICm9niRXxfEB+FvWGXUlBEGVnE6JINUvH953RDDOp5uf8y6cxCW5F/Kr4FOLtJQtswTYS
+	 bxjQkSNKhWUEdg3d6YGQ5EvFskVyHdjSdT1FoEi2VjmLVRrTNpghPGh9O2W3C5HnZ+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528267;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:X-Google-Original-From:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=qfDSpL+FVrf1YGB/Nv+cF1o45ORqO2SCdJ/6FBUCnFE=;
-	b=A292PPMMF3WBQYZmoBvyCxzBFOkS84DAYWEn4uctTQT8VaP0gPYb/szZy9hDsUs9ofMl
-	 5MxnrK1zbTQEBoTR+RKo7hcd/FsFR6DoGWA6pXZTeE+xv4iJ13N74fzEKS0TQFD9fxRWv
-	 JdRXa5DrIisijUboHneCUmSxpIG7yqG69M3bTTkCPdk234f5xzQS7paD/K5rkPcB//U9g
-	 lUSYHR6nlWF7DrHzvRUYdP2xcdTlgoIbKzlweoRhvV3yd37ixgFs3a1XEdA71mO6f8dG9
-	 qk75EoLs/XOPBW44idPKGyhp4gM4++tvXl7XKf1vslmBTDg9t1uH8T/AIWfKn7XGjPA==
+	bh=h6MBcDY0ySVw+dFVvO27wmxyQxB0zdz+j02l0k76c0s=;
+	b=T0f6ls9gRqe4XHC3CGCiIkZG1QOlnW8tgXCmSdNRqsg1rMC8X/xFONZy0Mz8UkOtL+dB
+	 Qn26mSCDR7+wd3fqP2bc9Jeyz8665EtpyMwFbV9/rBHLZGWbO5u2GRVUGXDoyhcNgrdBY
+	 xNMDponUdnmeiqOrSWTuf+0ldrjQOrbMh+hSFmJxjm8jAFUejzbM4dQLznWw05eJz5Nqf
+	 gs9Z0yN5NU0XGt3nuUIPz0yAAVZuaCMruxOf6nA34I1qHnfpZX6igst6WyDgZd1Go+MOp
+	 Tt46lulEPExcLwOXi1EvlZRpPetP47CwhRf3R4Yga+S0aCe4Bd6FI32f9vEQBYF16UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p1g3QEyE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XHeExv0B;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pq6ox3IK;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G2ZBZPXp;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F0F606A330
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F0F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93078606A330
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:11:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93078606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p1g3QEyE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XHeExv0B
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3mFUB3220701
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:16 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pq6ox3IK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=G2ZBZPXp
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3mSqd2971531
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:11:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qfDSpL+FVrf1YGB/Nv+cF1o45ORqO2SCdJ/6FBUCnFE=; b=p1g3QEyESYd8umiI
-	DzlM2zQARgl0Vbw6eJbXCRp7tsK6IO2YE/dGnaJXq9nS1fHPryyrSzEYKrRq56CF
-	j89VeTVF9xJyxZx17nNrHb5dj3Bo0/xCWrBkIrqri+n68EeISOLUrcInI8ci2GU9
-	Gcj+9s4zBvPYnDsN1n3RmWw0OSr5GANUZ6BYkzslPZjz49Y6b1HfS4CrOkjPiCsD
-	HCMcLH+XISOps1XCHGsIB9uYmf3r8o0/w7LCAg1k1EgZpmpBdoW3mjtFnjM2tkte
-	npbcWINXdM2zBY42Fq+1h999jWxgL8L/phf2bMXkeQG3OmtszaYOKl1DOACaE51f
-	lMcfuQ==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jupgn31cn-1
+	h6MBcDY0ySVw+dFVvO27wmxyQxB0zdz+j02l0k76c0s=; b=pq6ox3IKXxJMrmeu
+	wtuuuuS5vUN2FY/a5Z9wLsUu3KPySpFbL9Z+YDBcsWrvRIVwtKNhW9dogBKxEHm6
+	8YoKf3HqWbNVsGiMNFvKW7yzn+fFtCk3ftJFTkFwdWT/al2hw37NjRueitha2sAu
+	Fsk1N8a9MpVjjzbQLL3PsiCI4v+gyqiigHPZ80RRP9aGueh6rxGjLFG7nq0jJ/Wr
+	rKWHZ8rItaQrUs8f5/bx53Ed+FlGwU5PZFxnQ5tl283Sm3AEWPgiEI97WfvuUxt8
+	SntgiVoXyfBYb4oEkHsL0zPPw1/H0jfx3WWFfq0uHMutVtpOhocvqd5ruNR7Mz/M
+	+Cg0Bg==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4justraer7-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:16 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bcaa0b4972so699655a91.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 23:08:16 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:11:05 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce4300c33eeso2965231a12.1
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 23:11:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798528095; x=1799132895; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qfDSpL+FVrf1YGB/Nv+cF1o45ORqO2SCdJ/6FBUCnFE=;
-        b=XHeExv0B4qjs8deimhylZUR5mtd8ZALd0YTHSk6FEdqjJPbpDNfGlz2V9hucQSnmcS
-         W5Vwrq4G0uWGw5ws8mc/Qr5/zD+QxkbpytVRF+eHCU8KcGhpAkSkYlX19dYiUVfsLHr+
-         W22fRiL6mwD4uqgjGQjFqAFUxWsJAelSKYiogvL1TnVGp/3Yr06czY7dNJ5u1EOYBr4V
-         yXH80i070g3MIiquFxDLBNbuuJee4ws+RSIkpxcIvf15WSiQhbeab9T+DG1TOOAR9rDP
-         BPDcuFv2vDQLnGNccYmtG3ICntTICPzrj14xT0uiRMwmdiFa6MJNqT79ub6Zqonw0s7F
-         JKgg==
+        d=oss.qualcomm.com; s=google; t=1798528264; x=1799133064; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=h6MBcDY0ySVw+dFVvO27wmxyQxB0zdz+j02l0k76c0s=;
+        b=G2ZBZPXpIwaNt59bq335HLN9UukXl0Brmq+odrqqXt+to2KoWFV829mBQlbT4Gpaq1
+         npgB7cJN/RgtsI6RuJhT/bvJctKFi7BJzNsJSWwMYBADDlnRkq1nUtB9rpTDdbrFYPTl
+         2jsqu0o9NiEODfKBXTUmQmPGHCMdiwKJDX+7maxOnAhEod/nVLYVzycC2QU+zoQLLcoe
+         OE12x7aubN+HshFummduS7gY1D/1wzCjngYymn5RNQBeR/DCYvsHXBiekrnaz5uE7h0i
+         TkpDGZq5iSpEApCmDHZcyjG2XhgJYxA1Q5HamiXubU79xaGPG4Jacd70+65tDFqRmFtb
+         lHjg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798528095; x=1799132895;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qfDSpL+FVrf1YGB/Nv+cF1o45ORqO2SCdJ/6FBUCnFE=;
-        b=vyC8n9L6rVnGtMXy7aqYyJRzpc8rlvuz1jNfrUziHUoat2mPdRs8z2ItIky2n2+H0V
-         v0zVLwk5GvFurO7ImLv76PRr060eAADtj7VvvfFP17Gt91/aV+At+W6UNwx+WM5SGfVf
-         NUlTCy8yQNvHsDln51RzoqvTR1EjonRCcvOpM8bG1TQjlSu4R2L72NrUsFK1o6pVkF3O
-         SWqEiiGqA3TSi5uUwJls+ya7eRe5Or6EyIL1mv+Dt3PID0kqRZevRNy4/WLqx0s5evV3
-         DqEnDFCzz68rsZrXKVwaNo9YpFzeRnMth/T8FUpqpP/OQ0ba6pYwbRc8/171LAo0bdKS
-         6Tzg==
-X-Forwarded-Encrypted: i=1; AL+hErE0JvQxbGse50+oBjLnau85EV70bDxYl51WraXZtWEQbKYy0Xxuz9O/qrEGLULRoPbq8hEnR4L3ExhrMxnd@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPn1my28Y/ief1WwTPcIdP7XI3h0ueL1p3lMkKrKMG4KIRJWjd
-	nLOrbhWbwdDt4F4608pj4Cm5LbN2h37mx1VpAvixC6NvVbBZO71+t67TvBCI1dA4es6sd/o1wC3
-	9S2eON56SUpMQhmKAe1qHV+uKxTFTwEWLkVKg2S5eiXXAjIP4e85bU/klh3HO4PLbregG
-X-Gm-Gg: AZFdTZelTNV++LI9Rf2W+rqVXI2ShIqyF6u3G1VRP9ZaZEaFyJpZpAXVX/Vj56v5v61
-	1KQ6SoxDSaW+miOmfHP1Pt4NjPmQWdqOreVU4cpvqpmgwSERdUS5b3xe/NRI4n7DNin5u2uXPAO
-	HRJ0dMw5za8JTR9bpg8IfzUMJTqGeE+wD84iIz7N91u4/Y9ARAgMXK9UUccICUryjHhJ6/bgR/S
-	ZtO1pKptE0fOfeN9R/g26Hq4DPwrmFDwjqGmM9f3NbepcqU/kFv2nefe5IlYF8CwXa/jFz7FQnp
-	2IHwZ/lkM1K6oyipIcKyO2FVYsT4lo4/v3NnUlVcHMTIQSz2HB8AKS6xX/393OEeYx6lPcASzSg
-	WNcC7Q1aAwtM/v3P+lgsh9qebufE5voWQWstLR1y9bSS8y9DmfBHmqCBqj0l/2lSVJJeZ4p0vIK
-	z4qiumTjYGW3yGtQ7V
-X-Received: by 2002:a17:90a:b104:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3bbbb48b5eemr12593078a91.20.1798528094964;
-        Mon, 28 Dec 2026 23:08:14 -0800 (PST)
-X-Received: by 2002:a17:90a:b104:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3bbbb48b5eemr12593060a91.20.1798528094295;
-        Mon, 28 Dec 2026 23:08:14 -0800 (PST)
-Received: from hu-kuldsing-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm26890961a91.1.2026.12.28.23.08.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 23:08:13 -0800 (PST)
-From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 12:37:24 +0530
-Subject: [PATCH RFC v2 6/6] firmware: qcom: Add TrustZone and QSEE log
- tracing
+        d=1e100.net; s=20260707; t=1798528264; x=1799133064;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=h6MBcDY0ySVw+dFVvO27wmxyQxB0zdz+j02l0k76c0s=;
+        b=fAhJ4iZWn/+XBMo79VQqT+R0f9iowIqQLlI77TWvsRaVJ5zpls7qClDJKaZ0KuDVC2
+         U9M+cXdgG+3d/rLv7jYzwnK3jK79mmeMKmwrW7QqOtzvpnUGmiwqWQXZkLgHPyV24WJt
+         fV5tHNOWDPrVWY1b6kmOBs6FM7v9pYyb5vUBrYMnDFom3C1LRII14BgvlTAFLXwcNMBQ
+         EwzToVv7A+BYkEs9SXj9dFPuj4epxQrBTE5Ecuz4U8rVv7Jk2/WBWXWZ5Wj/GD365fKu
+         LQjJ4ZH2ZJ8B2empyDllAYUHC1DDQtpD80sFQYGeld6+ssnSlPBRLvWvX7mVXgleOGyt
+         lYjQ==
+X-Gm-Message-State: AB4q+uGzgYFBQOJzm0MnJE6xeW2IStEuJHVND45tjrOYS3thaMeiKds/
+	BHigVZrxiGaJ3dininDyt48xMF+kC51BENhH17SvtGNKCXLa1ZnW5vrnI9WS6Wlkxq35Pof1yDL
+	HB8e3PQB0R/kiSw8KxnC5AtXIyVce1KL88ObI17yYv4Yy44fxsSAj0Vgw0xjW8lySs7no
+X-Gm-Gg: AZFdTZfehCXYuebC55xQg3StFqj4n6hTlhClGhZJ177HzZSmwtgED3FJ5u7+iMCYFa7
+	j2zkBxkkmBarGCu9IB4SzkmoWmNeBmx1ctBqn53Cu0msbFHhpiR2pJsp8D1bwXFz+r+ntx/ueZs
+	jUyCByS0571Qm7/ImxqeD1KF+6ZKBvfC0mBqL2ah0jxVocMIv27SnZiQ6DQSUv4e6/00RlkFYRT
+	lT1Wj5/nwWbT3HxMCf7ZSawZVrD0fLqPcg1nKeFXivVsVf5hj3p/+VJvc0jELwB7nw9ThixN1Uu
+	o5jLFK9PeijhOKdtvSqslINaCd8Z+3A9yfV8l8B8ibl04AUxId5OE2KB0+vTEux8MpXNx10IQMP
+	miEddXobuCzLXq1SQNioR/xm0E3tpz4VbFZkny9aPVT6kb5aSYUocsBQHGK45npzicmiNr3Y/xA
+	s7BMPgUlVTaybCr70JKw==
+X-Received: by 2002:a17:903:1c3:b0:2f0:3647:6224 with SMTP id d9443c01a7336-2f7721603bcmr163458345ad.61.1798528264398;
+        Mon, 28 Dec 2026 23:11:04 -0800 (PST)
+X-Received: by 2002:a17:903:1c3:b0:2f0:3647:6224 with SMTP id d9443c01a7336-2f7721603bcmr163458065ad.61.1798528263848;
+        Mon, 28 Dec 2026 23:11:03 -0800 (PST)
+Received: from [10.204.79.28] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f840ff1855sm16899105ad.51.2026.12.28.23.10.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 23:11:03 -0800 (PST)
+From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+X-Google-Original-From: Jayant Shekhar <jshekhar.shekhar@oss.qualcomm.com>
+Message-ID: <12abd3a7-6730-4407-9951-a7788b7c313b@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 12:40:58 +0530
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -116,731 +115,255 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-qcom_secure_log_rfc-v2-6-e04302779d2d@oss.qualcomm.com>
-References: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
-In-Reply-To: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX674+A8M/Ki7B
- /hc1MT2TQt2gmzC1kBvSi3SyAycBzcV8T9kbZF570bqDG9/GBeO2ynz9O23qw2/obAQ2447PTS/
- Z8nvx3GbOkDGEmLxqkaqQR8qYQvlMXrXiwDUvgjxWbioWXrIRH1iI2tsWAgceDPN1LKTCZco1SZ
- vAx50UrQHF0KDnpssFLjcz7NBsKcLI5R3gnMxHc6mNleMajzxPylWovyIjg7EpoELWyOoAAghia
- 02lTiQMIp/UhV+HsYPDC/yraxW2SK5pZL9+58cENpENZXim/Agp1u8SnF2uUZ9ZJZfP4gZgvUqi
- fUHB4zY/LHzHaie+THUBYGFBZLAnQarNi1Q1JN9i9M3YlBgAxdXV41NB6pANyhwatIYoGyhyERB
- rTZ1eE4rnckaA7MHrxNNhi5lPULUKmUHJF4f3IlAex6Yzff4vrVC4YnBKd7QT9ZedI/t8CzxdEH
- 4+svSCESt/6i8sy59/g==
-X-Proofpoint-GUID: Dunv3cOdQ11Sl0PfxpqZ6tNYh-UXRtRO
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX0ggeBbgoSur7
- ZDYIGJwxDJch/Bocd68sWO8421lgASJNDsUkYAIZJDFlNmLLN91BcN6KLptX3li11PvZIVqyEAd
- WLrX2wCstH7Lx6aXSaPMJdCGO7d7MDA=
-X-Proofpoint-ORIG-GUID: Dunv3cOdQ11Sl0PfxpqZ6tNYh-UXRtRO
-X-Authority-Analysis: v=2.4 cv=W96txhWk c=1 sm=1 tr=0 ts=6b335c60 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/msm/dpu: program the source split order for split
+ planes
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
+        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov
+ <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261228-pipe_order-v2-1-c85a42e00663@oss.qualcomm.com>
+ <73cfeb5a-b72f-4914-a475-161138898e2f@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <73cfeb5a-b72f-4914-a475-161138898e2f@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX/GJd3638Ai5L
+ ko6BpOxrc5DUI2AqEXwH+GspdQopC2hPWPoVT44N2vw+cyF7zYF+Af4TkINyjI2Pw7WwsOjMTHS
+ 2jRGHwBX+9sIf1ujuz47d082iYsxfsE=
+X-Authority-Analysis: v=2.4 cv=OojaWC/t c=1 sm=1 tr=0 ts=6b335d09 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=xoxG3CjEP3GhgmGqIIEA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=NYomURSCbr_xSf2cSqAA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-ORIG-GUID: 4qbXngRfXMPA-Ry7JgjyR08SX_VXwAsW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX1ZN+E2bS4ujx
+ gh/Rvq7Gnh0koU7zG8q9+voG230hhI7I85pXVXro2Iilddd6nPveqSDMEtlvq5/cszuQTMoz/PW
+ bazKsGcg6hK2vB2H+4t5r+YzYhc2LbQbam13VIwEWvIN0l/b2EJC2XiWviDDSKEOeA+P56EWv+5
+ U7lbs9f+Pzb0WdR6rke0+NNBS4pSMv/MCunGkHSMsjK+JlJEwIblD+cWHRS1nftJz62w0q3D9kW
+ F/YUJ+nZT8CBydL0y66QlgIG6rqsxmNiYZPxilwrUbwNy4xZ5nro2v8Qx+tKH5/pKsVcaCuM3e/
+ wFb0jt7O90ITuxYbswcjavUieJfM59dX0owW6ei1U/Jxj8nGe0Jgk6k0TIBKof+fbytQsrpDP37
+ +hNH9C+KNZK4J4oEdOmV6QI3R2YR7FSow4TKRRmLIPHMZ+0V25riGNgy0IWbc8+mSma1QBkYyeF
+ qHNKWxNPerdp0+kjYUA==
+X-Proofpoint-GUID: 4qbXngRfXMPA-Ry7JgjyR08SX_VXwAsW
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_01,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0 suspectscore=0
- clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
+ suspectscore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
+ malwarescore=0 priorityscore=1501 impostorscore=0 bulkscore=0 clxscore=1015
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290028
 
-Qualcomm secure firmware maintains diagnostic logs for TrustZone and
-QSEE applications. These logs are useful for investigating secure
-firmware failures, but are not directly available through standard Linux
-tracing infrastructure.
 
-Add a driver to collect plaintext TrustZone and QSEE logs and expose
-them through a trace event.
-
-TrustZone logs are read from a firmware-owned diagnostic buffer whose
-address is published through IMEM. QSEE logs use a separate
-HLOS-allocated buffer registered with secure firmware through SCM.
-
-The driver periodically collects available log data, handles ring buffer
-wraparound and overwrites, and preserves partial records across
-collection intervals. Complete log lines are emitted through a shared
-trace event with their source identified as TZ or QSEE.
-
-Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
----
- MAINTAINERS                             |   8 +
- drivers/firmware/qcom/Kconfig           |  12 +
- drivers/firmware/qcom/Makefile          |   2 +
- drivers/firmware/qcom/qcom_secure_log.c | 559 ++++++++++++++++++++++++++++++++
- drivers/firmware/qcom/qcom_secure_log.h |  33 ++
- 5 files changed, 614 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 89e33ec33fda..71e17e0de993 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23725,6 +23725,14 @@ F:	Documentation/networking/device_drivers/cellular/qualcomm/rmnet.rst
- F:	drivers/net/ethernet/qualcomm/rmnet/
- F:	include/linux/if_rmnet.h
- 
-+QUALCOMM SECURE LOG DRIVER
-+M:	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-+L:	linux-arm-msm@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/firmware/qcom,tz-log.yaml
-+F:	drivers/firmware/qcom/qcom_secure_log.c
-+F:	drivers/firmware/qcom/qcom_secure_log.h
-+
- QUALCOMM SPMI CONTROLLER (PMIC ARBITER) DRIVER
- M:	Abel Vesa <abelvesa@kernel.org>
- L:	linux-arm-msm@vger.kernel.org
-diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
-index 54b9abfb6aad..76a5c029eedf 100644
---- a/drivers/firmware/qcom/Kconfig
-+++ b/drivers/firmware/qcom/Kconfig
-@@ -42,6 +42,18 @@ config QCOM_TZMEM_MODE_SHMBRIDGE
- 	  With this selected, all buffers passed to the TrustZone must be allocated
- 	  using the TZMem allocator or else the TrustZone will refuse to use them.
- 
-+config QCOM_SECURE_LOG
-+	tristate "Qualcomm Secure log tracing"
-+	depends on (ARCH_QCOM || COMPILE_TEST) && OF && TRACING
-+	depends on QCOM_SCM
-+	help
-+	  Collect plaintext logs to help diagnose Qualcomm TrustZone firmware
-+	  errors and, where supported, QSEE secure application failures.
-+
-+	  Enable the qcom_secure_log:qcom_log trace event to capture the logs.
-+	  In trace output, each message begins with "TZ:" for TrustZone
-+	  diagnostics or "QSEE:" for secure application logs.
-+
- config QCOM_QSEECOM
- 	bool "Qualcomm QSEECOM interface driver"
- 	depends on QCOM_SCM=y
-diff --git a/drivers/firmware/qcom/Makefile b/drivers/firmware/qcom/Makefile
-index 74c655856b0c..4616411a7597 100644
---- a/drivers/firmware/qcom/Makefile
-+++ b/drivers/firmware/qcom/Makefile
-@@ -10,3 +10,5 @@ obj-$(CONFIG_QCOM_QSEECOM)	+= qcom_qseecom.o
- obj-$(CONFIG_QCOM_QSEECOM_UEFISECAPP) += qcom_qseecom_uefisecapp.o
- obj-$(CONFIG_QCOM_PAS)		+= qcom_pas.o
- obj-$(CONFIG_QCOM_PAS_TEE)	+= qcom_pas_tee.o
-+obj-$(CONFIG_QCOM_SECURE_LOG) += qcom_secure_log.o
-+CFLAGS_qcom_secure_log.o := -I$(src)
-diff --git a/drivers/firmware/qcom/qcom_secure_log.c b/drivers/firmware/qcom/qcom_secure_log.c
-new file mode 100644
-index 000000000000..efb58c23a6a3
---- /dev/null
-+++ b/drivers/firmware/qcom/qcom_secure_log.c
-@@ -0,0 +1,559 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/firmware/qcom/qcom_scm.h>
-+#include <linux/firmware/qcom/qcom_tzmem.h>
-+#include <linux/io.h>
-+#include <linux/io-64-nonatomic-lo-hi.h>
-+#include <linux/jiffies.h>
-+#include <linux/limits.h>
-+#include <linux/list.h>
-+#include <linux/mm.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/overflow.h>
-+#include <linux/platform_device.h>
-+#include <linux/sizes.h>
-+#include <linux/slab.h>
-+#include <linux/workqueue.h>
-+
-+static int qcom_log_trace_enable(void);
-+static void qcom_log_trace_disable(void);
-+
-+#define CREATE_TRACE_POINTS
-+#include "qcom_secure_log.h"
-+
-+#define QCOM_LOG_POLL_MS	50
-+/* Leave room for tracing headers on the smallest supported page size. */
-+#define QCOM_LOG_MAX_LINE_LEN	SZ_2K
-+#define QCOM_QSEE_LOG_SIZE	SZ_32K
-+#define QCOM_QSEE_LOG_SIZE_V2	SZ_128K
-+
-+#define QCOM_SCM_FEAT_DIAG_ID		0x06
-+#define QCOM_SCM_SECURE_LOG_ENCRYPTED	BIT(0)
-+#define QCOM_SCM_SECURE_LOG_PLAIN_TEXT	BIT(1)
-+
-+/* Prefix of the diagnostic header; offsets are relative to its start. */
-+struct qcom_tz_diag_header {
-+	__le32 magic;
-+	__le32 version;
-+	__le32 cpu_count;
-+	__le32 vmid_off;
-+	__le32 boot_off;
-+	__le32 reset_off;
-+	__le32 interrupt_off;
-+	__le32 ring_off;
-+	__le32 ring_len;
-+};
-+
-+struct qcom_log_position_legacy {
-+	__le16 wrap;
-+	__le16 offset;
-+};
-+
-+struct qcom_log_position {
-+	__le32 wrap;
-+	__le32 offset;
-+};
-+
-+/* Native-width cursor; legacy values are widened when reading the producer. */
-+struct qcom_log_cursor {
-+	u32 wrap;
-+	u32 offset;
-+};
-+
-+enum qcom_log_source {
-+	QCOM_LOG_TZ,
-+	QCOM_LOG_QSEE,
-+};
-+
-+struct qcom_log_ring {
-+	enum qcom_log_source source;
-+	struct device *dev;
-+	struct list_head node;
-+	struct delayed_work work;
-+	u32 ring_len;
-+	struct qcom_log_cursor consumer;
-+	char *line;
-+	size_t line_len;
-+	bool discard_line;
-+	bool enlarged;
-+};
-+
-+struct qcom_tz_log {
-+	struct qcom_log_ring ring;
-+	void __iomem *base;
-+	u32 ring_off;
-+};
-+
-+struct qcom_qsee_log {
-+	struct qcom_log_ring ring;
-+	void *buf;
-+};
-+
-+struct qcom_secure_log {
-+	struct qcom_tz_log tz;
-+	struct qcom_qsee_log *qsee;
-+};
-+
-+static LIST_HEAD(qcom_secure_logs);
-+static DEFINE_MUTEX(qcom_secure_logs_lock);
-+static bool qcom_log_trace_active;
-+static struct device *qcom_qsee_log_dev;
-+
-+static int qcom_log_trace_enable(void)
-+{
-+	struct qcom_log_ring *log;
-+
-+	mutex_lock(&qcom_secure_logs_lock);
-+	WRITE_ONCE(qcom_log_trace_active, true);
-+	list_for_each_entry(log, &qcom_secure_logs, node)
-+		if (enable_delayed_work(&log->work))
-+			schedule_delayed_work(&log->work, 0);
-+	mutex_unlock(&qcom_secure_logs_lock);
-+	return 0;
-+}
-+
-+static void qcom_log_trace_disable(void)
-+{
-+	struct qcom_log_ring *log;
-+
-+	mutex_lock(&qcom_secure_logs_lock);
-+	WRITE_ONCE(qcom_log_trace_active, false);
-+	list_for_each_entry(log, &qcom_secure_logs, node)
-+		disable_delayed_work_sync(&log->work);
-+	mutex_unlock(&qcom_secure_logs_lock);
-+}
-+
-+static int qcom_secure_log_get_layout(struct device *dev, bool *enlarged)
-+{
-+	u64 version;
-+	u32 major, minor;
-+	int ret;
-+
-+	ret = qcom_scm_get_feat_version(QCOM_SCM_FEAT_DIAG_ID, &version);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Cannot query TZ diagnostic feature version\n");
-+
-+	major = FIELD_GET(GENMASK_ULL(31, 22), version);
-+	minor = FIELD_GET(GENMASK_ULL(21, 12), version);
-+	/* Diagnostic feature versions 9.2, 9.3 and 9.4 use 32-bit positions. */
-+	*enlarged = major == 9 && (minor == 2 || minor == 3 || minor == 4);
-+	return 0;
-+}
-+
-+static size_t qcom_log_position_size(const struct qcom_log_ring *log)
-+{
-+	return log->enlarged ? sizeof(struct qcom_log_position) :
-+			       sizeof(struct qcom_log_position_legacy);
-+}
-+
-+static bool qcom_log_read_position(struct qcom_log_ring *log,
-+				   struct qcom_log_cursor *pos)
-+{
-+	union {
-+		struct qcom_log_position_legacy legacy;
-+		struct qcom_log_position wide;
-+	} state;
-+
-+	if (log->source == QCOM_LOG_TZ) {
-+		const struct qcom_tz_log *tz = container_of(log, struct qcom_tz_log, ring);
-+		size_t size = qcom_log_position_size(log);
-+
-+		memcpy_fromio(&state, tz->base + tz->ring_off - size, size);
-+	} else {
-+		const struct qcom_qsee_log *qsee = container_of(log, struct qcom_qsee_log, ring);
-+
-+		if (log->enlarged) {
-+			const struct qcom_log_position *producer = qsee->buf;
-+
-+			state.wide.wrap = READ_ONCE(producer->wrap);
-+			state.wide.offset = READ_ONCE(producer->offset);
-+		} else {
-+			const struct qcom_log_position_legacy *producer = qsee->buf;
-+
-+			state.legacy.wrap = READ_ONCE(producer->wrap);
-+			state.legacy.offset = READ_ONCE(producer->offset);
-+		}
-+	}
-+
-+	if (log->enlarged) {
-+		pos->wrap = le32_to_cpu(state.wide.wrap);
-+		pos->offset = le32_to_cpu(state.wide.offset);
-+	} else {
-+		pos->wrap = le16_to_cpu(state.legacy.wrap);
-+		pos->offset = le16_to_cpu(state.legacy.offset);
-+	}
-+
-+	/* Read ring data only after sampling the producer. */
-+	rmb();
-+	return pos->offset < log->ring_len;
-+}
-+
-+static void qcom_log_emit_char(struct qcom_log_ring *log, char c)
-+{
-+	if (c == '\n') {
-+		if (!log->discard_line && log->line_len) {
-+			log->line[log->line_len] = '\0';
-+			trace_qcom_log(log->source == QCOM_LOG_QSEE ? "QSEE" : "TZ", log->line);
-+		}
-+		log->line_len = 0;
-+		log->discard_line = false;
-+	} else if (c && c != '\r' && !log->discard_line) {
-+		if (log->line_len == QCOM_LOG_MAX_LINE_LEN) {
-+			log->line_len = 0;
-+			log->discard_line = true;
-+			dev_warn_ratelimited(log->dev, "Discarding overlong %s log line\n",
-+					     log->source == QCOM_LOG_QSEE ? "QSEE" : "TZ");
-+		} else {
-+			log->line[log->line_len++] = c;
-+		}
-+	}
-+}
-+
-+static void qcom_log_copy(struct qcom_log_ring *log, void *dst, u32 offset, u32 len)
-+{
-+	if (log->source == QCOM_LOG_QSEE) {
-+		struct qcom_qsee_log *qsee = container_of(log, struct qcom_qsee_log, ring);
-+
-+		memcpy(dst, qsee->buf + qcom_log_position_size(log) + offset, len);
-+	} else {
-+		struct qcom_tz_log *tz = container_of(log, struct qcom_tz_log, ring);
-+
-+		memcpy_fromio(dst, tz->base + tz->ring_off + offset, len);
-+	}
-+}
-+
-+static u64 qcom_log_position_distance(const struct qcom_log_ring *log,
-+				      const struct qcom_log_cursor *newer,
-+				      const struct qcom_log_cursor *older)
-+{
-+	u32 wrap_mask = log->enlarged ? U32_MAX : U16_MAX;
-+	u32 wraps = (newer->wrap - older->wrap) & wrap_mask;
-+
-+	return (u64)wraps * log->ring_len + newer->offset - older->offset;
-+}
-+
-+/* Copy unread data and retain bytes not overtaken by the sampled producer. */
-+static void qcom_log_read_log(struct qcom_log_ring *log,
-+			      const struct qcom_log_cursor *producer)
-+{
-+	struct qcom_log_cursor *consumer = &log->consumer;
-+	struct qcom_log_cursor after;
-+	const char *source = log->source == QCOM_LOG_QSEE ? "QSEE" : "TZ";
-+	u64 available, advanced;
-+	u32 start = consumer->offset, count, first, i, skipped = 0;
-+	bool overwritten;
-+	char *data;
-+
-+	if (producer->wrap == consumer->wrap && producer->offset < start)
-+		return;
-+	available = qcom_log_position_distance(log, producer, consumer);
-+	overwritten = available > log->ring_len;
-+	count = min_t(u64, available, log->ring_len);
-+	if (overwritten) {
-+		start = producer->offset;
-+		dev_warn_ratelimited(log->dev, "%s ring overrun; discarding incomplete records\n",
-+				     source);
-+	}
-+	if (!count)
-+		return;
-+
-+	data = kvmalloc(count, GFP_KERNEL);
-+	if (!data)
-+		return;
-+	first = min(count, log->ring_len - start);
-+	qcom_log_copy(log, data, start, first);
-+	if (count > first)
-+		qcom_log_copy(log, data + first, 0, count - first);
-+	/* Finish the copy before re-reading producer metadata. */
-+	rmb();
-+	/* Keep only the suffix not overtaken by intervening firmware writes. */
-+	if (!qcom_log_read_position(log, &after) ||
-+	    (after.wrap == producer->wrap && after.offset < producer->offset))
-+		goto out;
-+	advanced = qcom_log_position_distance(log, &after, producer);
-+	if (advanced > log->ring_len - count) {
-+		skipped = min_t(u64, count, advanced - (log->ring_len - count));
-+		if (!overwritten)
-+			dev_warn_ratelimited(log->dev,
-+					     "%s ring overrun; discarding incomplete records\n",
-+					     source);
-+		overwritten = true;
-+		if (skipped == count)
-+			goto out;
-+	}
-+
-+	if (overwritten) {
-+		log->line_len = 0;
-+		log->discard_line = true;
-+	}
-+
-+	for (i = skipped; i < count; i++)
-+		qcom_log_emit_char(log, data[i]);
-+	*consumer = *producer;
-+out:
-+	kvfree(data);
-+}
-+
-+static void qcom_log_collect(struct work_struct *work)
-+{
-+	struct qcom_log_ring *log = container_of(to_delayed_work(work),
-+						 struct qcom_log_ring, work);
-+	struct qcom_log_cursor producer;
-+
-+	if (!READ_ONCE(qcom_log_trace_active))
-+		return;
-+	if (!trace_qcom_log_enabled())
-+		goto out;
-+	if (!qcom_log_read_position(log, &producer))
-+		goto out;
-+
-+	qcom_log_read_log(log, &producer);
-+out:
-+	/* Trace-disable prevents the worker from rearming. */
-+	if (READ_ONCE(qcom_log_trace_active))
-+		schedule_delayed_work(&log->work, msecs_to_jiffies(QCOM_LOG_POLL_MS));
-+}
-+
-+/*
-+ * Accept only a successful full-status query with plaintext enabled and
-+ * encryption disabled. Query errors do not permit logging.
-+ * If full status is unsupported, the legacy query only diagnoses encryption;
-+ * it cannot establish plaintext access, even when encryption is disabled.
-+ */
-+static int qcom_secure_log_query_status(struct device *dev)
-+{
-+	u64 encrypted;
-+	u32 status;
-+	int ret;
-+
-+	ret = qcom_scm_query_secure_log_status(&status);
-+	if (!ret) {
-+		if (!(status & QCOM_SCM_SECURE_LOG_PLAIN_TEXT) ||
-+		    status & QCOM_SCM_SECURE_LOG_ENCRYPTED)
-+			return dev_err_probe(dev, -EOPNOTSUPP,
-+					     "Only unencrypted secure logs are supported\n");
-+		return 0;
-+	}
-+	if (ret != -EOPNOTSUPP)
-+		return dev_err_probe(dev, ret, "Cannot query secure log status\n");
-+
-+	ret = qcom_scm_query_encrypted_log_feature(&encrypted);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Cannot query secure log encryption\n");
-+	/* The legacy query cannot confirm plaintext buffer access. */
-+	return dev_err_probe(dev, -EOPNOTSUPP,
-+			     encrypted ? "Encrypted secure logs are unsupported\n" :
-+			     "Legacy log query cannot verify plaintext buffer access\n");
-+}
-+
-+static int qcom_secure_log_tz_init(struct platform_device *pdev, struct qcom_tz_log *tz,
-+				   bool enlarged)
-+{
-+	struct qcom_log_ring *log = &tz->ring;
-+	struct device *dev = &pdev->dev;
-+	phys_addr_t phys, end;
-+	struct resource *res;
-+	void __iomem *slot;
-+	u32 diag_size;
-+	u64 addr;
-+	int ret;
-+
-+	ret = of_property_read_u32(dev->of_node, "qcom,tz-log-size", &diag_size);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Cannot read qcom,tz-log-size\n");
-+
-+	log->dev = dev;
-+	log->enlarged = enlarged;
-+	if (diag_size < sizeof(struct qcom_tz_diag_header) + qcom_log_position_size(log) + 2)
-+		return dev_err_probe(dev, -EINVAL, "TZ diagnostic buffer is too small\n");
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res || resource_size(res) != sizeof(u64) ||
-+	    !IS_ALIGNED(res->start, sizeof(u64)))
-+		return -EINVAL;
-+	/* IMEM is shared with the parent SRAM driver. */
-+	slot = devm_ioremap(dev, res->start, sizeof(u64));
-+	if (!slot)
-+		return -ENOMEM;
-+	addr = readq(slot);
-+	phys = addr;
-+	if (!phys || phys != addr || !IS_ALIGNED(phys, sizeof(u32)) ||
-+	    check_add_overflow(phys, (phys_addr_t)diag_size - 1, &end))
-+		return -EINVAL;
-+
-+	tz->base = devm_ioremap(dev, phys, diag_size);
-+	if (!tz->base)
-+		return -ENOMEM;
-+	tz->ring_off = readl(tz->base + offsetof(struct qcom_tz_diag_header, ring_off));
-+	log->ring_len = readl(tz->base + offsetof(struct qcom_tz_diag_header, ring_len));
-+	if (tz->ring_off < sizeof(struct qcom_tz_diag_header) + qcom_log_position_size(log) ||
-+	    log->ring_len < 2 ||
-+	    range_overflows_t(size_t, tz->ring_off, log->ring_len, diag_size))
-+		return dev_err_probe(dev, -EINVAL, "Invalid TZ diagnostic ring bounds\n");
-+	log->line = devm_kmalloc(dev, QCOM_LOG_MAX_LINE_LEN + 1, GFP_KERNEL);
-+	if (!log->line)
-+		return -ENOMEM;
-+	return 0;
-+}
-+
-+static int qcom_secure_log_qsee_init(struct device *dev, struct qcom_secure_log *log,
-+				     bool enlarged)
-+{
-+	size_t size = enlarged ? QCOM_QSEE_LOG_SIZE_V2 : QCOM_QSEE_LOG_SIZE;
-+	size_t alloc_size = PAGE_ALIGN(size);
-+	struct qcom_qsee_log *qsee;
-+	dma_addr_t dma;
-+	u64 bridge = 0;
-+	int ret;
-+
-+	/* The supported TZ log devices use identity DMA ranges. */
-+	if (device_iommu_mapped(dev))
-+		return -EOPNOTSUPP;
-+
-+	guard(mutex)(&qcom_secure_logs_lock);
-+	if (qcom_qsee_log_dev)
-+		return -EBUSY;
-+
-+	qsee = devm_kzalloc(dev, sizeof(*qsee), GFP_KERNEL);
-+	if (!qsee)
-+		return -ENOMEM;
-+	qsee->ring.line = devm_kmalloc(dev, QCOM_LOG_MAX_LINE_LEN + 1, GFP_KERNEL);
-+	if (!qsee->ring.line) {
-+		ret = -ENOMEM;
-+		goto free_qsee;
-+	}
-+
-+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
-+	if (ret)
-+		goto free_line;
-+	qsee->buf = dma_alloc_coherent(dev, alloc_size, &dma, GFP_KERNEL);
-+	if (!qsee->buf) {
-+		ret = -ENOMEM;
-+		goto free_line;
-+	}
-+
-+	if (!dma || !IS_ALIGNED(dma, PAGE_SIZE) || dma > U32_MAX - (alloc_size - 1)) {
-+		ret = -ERANGE;
-+		goto free_buf;
-+	}
-+
-+	memset(qsee->buf, 0, alloc_size);
-+	dma_wmb();
-+	ret = qcom_tzmem_shm_bridge_create(dma, alloc_size, &bridge);
-+	if (ret)
-+		goto free_buf;
-+	if (!try_module_get(THIS_MODULE)) {
-+		ret = -ENODEV;
-+		goto delete_bridge;
-+	}
-+	ret = qcom_scm_register_qsee_log_buf(dma, size);
-+	if (ret) {
-+		module_put(THIS_MODULE);
-+		goto delete_bridge;
-+	}
-+
-+	/* Keep the buffer, bridge and references while firmware may access it. */
-+	qcom_qsee_log_dev = get_device(dev);
-+	qsee->ring.dev = dev;
-+	qsee->ring.enlarged = enlarged;
-+	qsee->ring.source = QCOM_LOG_QSEE;
-+	qsee->ring.ring_len = size - qcom_log_position_size(&qsee->ring);
-+	log->qsee = qsee;
-+
-+	return 0;
-+
-+delete_bridge:
-+	qcom_tzmem_shm_bridge_delete(bridge);
-+free_buf:
-+	dma_free_coherent(dev, alloc_size, qsee->buf, dma);
-+free_line:
-+	devm_kfree(dev, qsee->ring.line);
-+free_qsee:
-+	devm_kfree(dev, qsee);
-+	return ret;
-+}
-+
-+static void qcom_log_add(struct qcom_log_ring *log)
-+{
-+	INIT_DELAYED_WORK(&log->work, qcom_log_collect);
-+	list_add_tail(&log->node, &qcom_secure_logs);
-+	if (qcom_log_trace_active)
-+		schedule_delayed_work(&log->work, 0);
-+	else
-+		disable_delayed_work(&log->work);
-+}
-+
-+static int qcom_secure_log_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct qcom_secure_log *log;
-+	bool enlarged;
-+	int ret;
-+
-+	if (!qcom_scm_is_available())
-+		return dev_err_probe(dev, -EPROBE_DEFER, "SCM is not ready\n");
-+	log = devm_kzalloc(dev, sizeof(*log), GFP_KERNEL);
-+	if (!log)
-+		return -ENOMEM;
-+	ret = qcom_secure_log_query_status(dev);
-+	if (ret)
-+		return ret;
-+	ret = qcom_secure_log_get_layout(dev, &enlarged);
-+	if (ret)
-+		return ret;
-+	ret = qcom_secure_log_tz_init(pdev, &log->tz, enlarged);
-+	if (ret)
-+		return ret;
-+
-+	ret = qcom_secure_log_qsee_init(dev, log, enlarged);
-+	if (ret && ret != -EOPNOTSUPP)
-+		dev_warn(dev, "QSEE log registration unavailable: %d\n", ret);
-+
-+	platform_set_drvdata(pdev, log);
-+	mutex_lock(&qcom_secure_logs_lock);
-+	qcom_log_add(&log->tz.ring);
-+	if (log->qsee)
-+		qcom_log_add(&log->qsee->ring);
-+	mutex_unlock(&qcom_secure_logs_lock);
-+	return 0;
-+}
-+
-+static void qcom_secure_log_remove(struct platform_device *pdev)
-+{
-+	struct qcom_secure_log *log = platform_get_drvdata(pdev);
-+
-+	mutex_lock(&qcom_secure_logs_lock);
-+	list_del(&log->tz.ring.node);
-+	disable_delayed_work_sync(&log->tz.ring.work);
-+	if (log->qsee) {
-+		list_del(&log->qsee->ring.node);
-+		disable_delayed_work_sync(&log->qsee->ring.work);
-+	}
-+	mutex_unlock(&qcom_secure_logs_lock);
-+}
-+
-+static const struct of_device_id qcom_secure_log_of_match[] = {
-+	{ .compatible = "qcom,tz-log" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, qcom_secure_log_of_match);
-+
-+static struct platform_driver qcom_secure_log_driver = {
-+	.probe = qcom_secure_log_probe,
-+	.remove = qcom_secure_log_remove,
-+	.driver = {
-+		.name = "qcom_secure_log",
-+		.of_match_table = qcom_secure_log_of_match,
-+	},
-+};
-+module_platform_driver(qcom_secure_log_driver);
-+
-+MODULE_DESCRIPTION("Qualcomm Secure log tracing");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/firmware/qcom/qcom_secure_log.h b/drivers/firmware/qcom/qcom_secure_log.h
-new file mode 100644
-index 000000000000..1eca1f20fd15
---- /dev/null
-+++ b/drivers/firmware/qcom/qcom_secure_log.h
-@@ -0,0 +1,33 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM qcom_secure_log
-+
-+#if !defined(_QCOM_SECURE_LOG_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _QCOM_SECURE_LOG_TRACE_H
-+
-+#include <linux/tracepoint.h>
-+
-+TRACE_EVENT_FN(qcom_log,
-+	TP_PROTO(const char *source, const char *line),
-+	TP_ARGS(source, line),
-+	TP_STRUCT__entry(
-+		__string(source, source)
-+		__string(line, line)
-+	),
-+	TP_fast_assign(
-+		__assign_str(source);
-+		__assign_str(line);
-+	),
-+	TP_printk("%s: %s", __get_str(source), __get_str(line)),
-+	qcom_log_trace_enable,
-+	qcom_log_trace_disable
-+);
-+
-+#endif
-+
-+#undef TRACE_INCLUDE_PATH
-+#define TRACE_INCLUDE_PATH .
-+#undef TRACE_INCLUDE_FILE
-+#define TRACE_INCLUDE_FILE qcom_secure_log
-+
-+#include <trace/define_trace.h>
-
--- 
-2.34.1
-
+On 29-12-2026 12:36, Jayant Shekhar wrote:
+>
+> On 28-12-2026 14:44, Mahadevan P wrote:
+>> Program SRC_SPLIT_ORDER during mixer setup using the pipe index. Set
+>> it for the right source at an odd index and clear it for left and
+>> unsplit sources at even indices.
+>>
+>> Add the SSPP operation for both the DPU 5.0 through 12.x register
+>> layout and the DPU 13.x REC0/REC1 banks.
+>>
+>> Fixes: 8c62a31607f6 ("drm/msm/dpu: allow using two SSPP blocks for a 
+>> single plane")
+>> Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+>> ---
+>> Changes in v2:
+>> - Drop the pre-DPU-5 SSPP priority patch, which has already been 
+>> applied.
+>> - Use the odd pipe index to identify the right source instead of 
+>> comparing destination
+>>    rectangles. (Dmitry)
+>> - Squash the SSPP operation, mixer programming, and DPU 13.x support 
+>> into one fix. (Dmitry)
+>> - Link to v1: 
+>> https://lore.kernel.org/r/20261010-pipe_order-v1-0-9d8bd29fd78a@oss.qualcomm.com
+>> ---
+>>   drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c        |  6 +++++
+>>   drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c     | 35 
+>> +++++++++++++++++++++++++
+>>   drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h     | 11 ++++++++
+>>   drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c | 14 ++++++++++
+>>   4 files changed, 66 insertions(+)
+>
+>
+> Reviewed-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+>
+>
+>> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c 
+>> b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+>> index b6ef9746c2fb..3d35b6938d95 100644
+>> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+>> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+>> @@ -443,10 +443,13 @@ static void _dpu_crtc_blend_setup_mixer(struct 
+>> drm_crtc *crtc,
+>>       struct drm_plane_state *state;
+>>       struct dpu_crtc_state *cstate = to_dpu_crtc_state(crtc->state);
+>>       struct dpu_plane_state *pstate = NULL;
+>> +    struct dpu_sw_pipe *pipe;
+>>       const struct msm_format *format;
+>>       struct dpu_hw_ctl *ctl = mixer->lm_ctl;
+>>       u32 lm_idx, stage, i, pipe_idx, head_pipe_in_stage, lms_in_pair;
+>>       bool bg_alpha_enable = false;
+>> +    bool src_split = test_bit(DPU_MIXER_SOURCESPLIT,
+>> +                  &mixer->hw_lm->cap->features);
+>>       DECLARE_BITMAP(active_fetch, SSPP_MAX);
+>>       DECLARE_BITMAP(active_pipes, SSPP_MAX);
+>>   @@ -475,6 +478,9 @@ static void _dpu_crtc_blend_setup_mixer(struct 
+>> drm_crtc *crtc,
+>>                   pipe_idx = i + head_pipe_in_stage;
+>>                   if (!pstate->pipe[pipe_idx].sspp)
+>>                       continue;
+>> +                pipe = &pstate->pipe[pipe_idx];
+>> +                if (src_split && pipe->sspp->ops.setup_src_split_order)
+>> + pipe->sspp->ops.setup_src_split_order(pipe, pipe_idx & 1);
+>>                   lms_in_pair = min(cstate->num_mixers - (stage * 
+>> PIPES_PER_STAGE),
+>>                             PIPES_PER_STAGE);
+>> set_bit(pstate->pipe[pipe_idx].sspp->idx, active_fetch);
+>> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c 
+>> b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c
+>> index b5e50fc1916f..f6ec883f9066 100644
+>> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c
+>> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c
+>> @@ -84,6 +84,7 @@
+>>   #define MDSS_MDP_OP_IGC_EN                 BIT(16)
+>>   #define MDSS_MDP_OP_FLIP_UD                BIT(14)
+>>   #define MDSS_MDP_OP_FLIP_LR                BIT(13)
+>> +#define MDSS_MDP_OP_SRC_SPLIT_ORDER        BIT(4)
+>>   #define MDSS_MDP_OP_BWC_EN                 BIT(0)
+>>   #define MDSS_MDP_OP_PE_OVERRIDE            BIT(31)
+>>   #define MDSS_MDP_OP_BWC_LOSSLESS           (0 << 1)
+>> @@ -260,6 +261,38 @@ static void dpu_hw_sspp_setup_format(struct 
+>> dpu_sw_pipe *pipe,
+>>                    ubwc_ctrl_off, ubwc_error_off);
+>>   }
+>>   +void dpu_hw_setup_src_split_order_impl(struct dpu_hw_sspp *ctx,
+>> +                       u32 op_mode_off, bool right)
+>> +{
+>> +    u32 opmode;
+>> +
+>> +    opmode = DPU_REG_READ(&ctx->hw, op_mode_off);
+>> +    if (right)
+>> +        opmode |= MDSS_MDP_OP_SRC_SPLIT_ORDER;
+>> +    else
+>> +        opmode &= ~MDSS_MDP_OP_SRC_SPLIT_ORDER;
+>> +
+>> +    DPU_REG_WRITE(&ctx->hw, op_mode_off, opmode);
+>> +}
+>> +
+>> +static void dpu_hw_sspp_setup_src_split_order(struct dpu_sw_pipe *pipe,
+>> +                          bool right)
+>> +{
+>> +    struct dpu_hw_sspp *ctx = pipe->sspp;
+>> +    u32 op_mode_off;
+>> +
+>> +    if (!ctx)
+>> +        return;
+>> +
+>> +    if (pipe->multirect_index == DPU_SSPP_RECT_SOLO ||
+>> +        pipe->multirect_index == DPU_SSPP_RECT_0)
+>> +        op_mode_off = SSPP_SRC_OP_MODE;
+>> +    else
+>> +        op_mode_off = SSPP_SRC_OP_MODE_REC1;
+>> +
+>> +    dpu_hw_setup_src_split_order_impl(ctx, op_mode_off, right);
+>> +}
+>> +
+>>   void dpu_hw_setup_format_impl(struct dpu_sw_pipe *pipe, const 
+>> struct msm_format *fmt,
+>>                     u32 flags, struct dpu_hw_sspp *ctx, u32 op_mode_off,
+>>                     u32 unpack_pat_off, u32 format_off, u32 
+>> ubwc_ctrl_off,
+>> @@ -636,6 +669,8 @@ static void _setup_layer_ops(struct dpu_hw_sspp *c,
+>>       c->ops.setup_sourceaddress = dpu_hw_sspp_setup_sourceaddress;
+>>       c->ops.setup_solidfill = dpu_hw_sspp_setup_solidfill;
+>>       c->ops.setup_pe = dpu_hw_sspp_setup_pe_config;
+>> +    if (mdss_rev->core_major_ver >= 5)
+>> +        c->ops.setup_src_split_order = 
+>> dpu_hw_sspp_setup_src_split_order;
+>>         if (test_bit(DPU_SSPP_QOS, &features)) {
+>>           c->ops.setup_qos_lut = dpu_hw_sspp_setup_qos_lut;
+>> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h 
+>> b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h
+>> index 69d68cc916b2..9b9ea2e00a00 100644
+>> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h
+>> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h
+>> @@ -236,6 +236,14 @@ struct dpu_hw_sspp_ops {
+>>         void (*setup_multirect)(struct dpu_sw_pipe *pipe);
+>>   +    /**
+>> +     * @setup_src_split_order: program the position of the pipe within
+>> +     *                         a source split pair
+>> +     * @pipe: Pointer to pipe context
+>> +     * @right: true if the pipe fetches the right half of the pair
+>> +     */
+>> +    void (*setup_src_split_order)(struct dpu_sw_pipe *pipe, bool 
+>> right);
+>> +
+>>       /**
+>>        * @setup_sharpening: setup sharpening
+>>        * @ctx: Pointer to pipe context
+>> @@ -349,6 +357,9 @@ void dpu_hw_setup_multirect_impl(struct 
+>> dpu_sw_pipe *pipe,
+>>                    struct dpu_hw_sspp *ctx,
+>>                    u32 op_mode_off);
+>>   +void dpu_hw_setup_src_split_order_impl(struct dpu_hw_sspp *ctx,
+>> +                       u32 op_mode_off, bool right);
+>> +
+>>   void dpu_hw_setup_format_impl(struct dpu_sw_pipe *pipe, const 
+>> struct msm_format *fmt,
+>>                     u32 flags, struct dpu_hw_sspp *ctx,
+>>                     u32 op_mode_off, u32 unpack_pat_off, u32 format_off,
+>> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c 
+>> b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c
+>> index f8f96ad971d7..bdf1201d8134 100644
+>> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c
+>> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c
+>> @@ -149,6 +149,19 @@ static void dpu_hw_sspp_setup_format_v13(struct 
+>> dpu_sw_pipe *pipe,
+>>                    unpack_pat_off, format_off, ubwc_ctrl_off, 
+>> ubwc_err_off);
+>>   }
+>>   +static void dpu_hw_sspp_setup_src_split_order_v13(struct 
+>> dpu_sw_pipe *pipe,
+>> +                          bool right)
+>> +{
+>> +    struct dpu_hw_sspp *ctx = pipe->sspp;
+>> +    u32 offset;
+>> +
+>> +    if (!ctx)
+>> +        return;
+>> +
+>> +    offset = dpu_hw_sspp_calculate_rect_off(pipe->multirect_index, 
+>> ctx);
+>> +    dpu_hw_setup_src_split_order_impl(ctx, offset + 
+>> SSPP_REC_SRC_OP_MODE, right);
+>> +}
+>> +
+>>   static void dpu_hw_sspp_setup_pe_config_v13(struct dpu_hw_sspp *ctx,
+>>                           struct dpu_hw_pixel_ext *pe_ext)
+>>   {
+>> @@ -299,6 +312,7 @@ void dpu_hw_sspp_init_v13(struct dpu_hw_sspp *c,
+>>       c->ops.setup_sourceaddress = dpu_hw_sspp_setup_sourceaddress_v13;
+>>       c->ops.setup_solidfill = dpu_hw_sspp_setup_solidfill_v13;
+>>       c->ops.setup_pe = dpu_hw_sspp_setup_pe_config_v13;
+>> +    c->ops.setup_src_split_order = 
+>> dpu_hw_sspp_setup_src_split_order_v13;
+>>         if (test_bit(DPU_SSPP_QOS, &features)) {
+>>           c->ops.setup_qos_lut = dpu_hw_sspp_setup_qos_lut_v13;
+>>
+>> ---
+>> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+>> change-id: 20261009-pipe_order-87a83717ac4c
+>>
+>> Best regards,
