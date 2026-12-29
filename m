@@ -1,57 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545554;
-	b=V/wSR2QnJdaOlY9Qcr2DaajaRLPNx5UyqAYtXZR5UGYNaxumfGOLV/H4S/8t4jZQDa5U
-	 42pRCwxOt02Q2c8x4PAnUGwFyH9Lu7rUKvEVLBUg++OA6JjjwRldDKALlbtchDeiBAzen
-	 I9nzl1g+wZijMaSBI6ZCodpvk+1MTMrIEKq8klvdHCiqjSEG+/vOmlpsd7bVlK7zFL8/J
-	 DCJAsUwx+aX1V/HkULnpf+vbgfzM0+V7zWpGhK8QvC0hfMQuH2G7aamTbHa6fHqrspEnY
-	 2fmVlf4bspeP+ZvMR5tQKCnkKePcOBX+gbiePwtPZMEyZkh8rBlfzSGB82ScAahCl0A==
+	t=1798546051;
+	b=1j+MdTc6oxE6NQdRYRD2gxxINTPL1P1rlMOuf9ZDmv0BSgTZRhd2wY659KYWcpjEJuQr
+	 PY104QgPOitJ2d2zOr5xuYYHx9N40UacAio8QoqHux1WBzqJEX70eSr8ymLnPRhg3CzGW
+	 yE5GT4DGZe+qlO6/RrwgPXRrngGsHynCQG8grHPdvsXYoT7ka/enRhhCnuaoOz2ibwNcr
+	 /m+cYWdbnHLRrJrlIC9NkPtjK7DufB5pEvgHoBd1lOOnFFH+7PDq5ZmrsUg0RoqPu7APg
+	 AxMZMy1SNjVl/VoxCiZIdWMe/akoX7aiVOZshgy2kyCtFyI8+C6t7zNgGlHHxUfYA4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545554;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZtkvDBPhICJoxn5BgBbBU82DJ2EAGPAnfhy9ZO67E+Q=;
-	b=Eu707a18dliDBY1cuLVIpEP9ZuIVwFhCdXYLaf39t3q3HfmeWqZ2sYopbCLJNqfp7r/0
-	 B5VeORncgp6fl0Swwe5vFyoO3DcBfiRW4fIhVGxMzc2vtzJSAVNTWlF+ZRIKnITePAopH
-	 +JN+Us2SajBI7CixMLlKiDVIoLqUJzG0n12KnZ+dfkeARxbf6Q1iHk2yboiA7pcel9JVp
-	 2YRoJ1rm/jgCVePA10zBHkaVlTBKfUvObcKkh6nk9BlGbNms6nuv3ruvufML2fYZ1CHlX
-	 YTjO98oiFLCSKV9gRsvPkmxPE7neLYUnf0YTTjThbqQ98/eHUSdwW4Rfg4xuMZ40ckw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546051;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=+jGx5VVgUjev80xV9ArLZXenRhp0mPeaWIttFJBlqts=;
+	b=Yil0WVnDbofShI4G+j/tPD6DljSKGq5g/mySCQsGrvqT6XBHI5bCRuViNeDkn52fQxfy
+	 USBNZDcIh7IWXjKKzGfbjSRR+RsC51/SN2NsFm9ignhIpfo4n1yeglAeIcm73Ztw7CuNB
+	 Li0c8yZvIfb8I7dNFrEkYVx/I7rjnCsja6eBNuW/iuzlXC/2Tx3vM4v8ZY9wBMw48GdLo
+	 nnFYoGKgqLU2pkvaOuXJtWrD4vFctCX/yRnqc+cPSgC/sB354qv73bOf+fkZuC+ngH8kK
+	 uvSSUPTeWE+inprRgQveTC+Kv/lbmuQe5kAi3tpua9PHTm/EjJuKTBbM7+dGNPc7DJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6ZuU1Ct;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=joZWF+EJ;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45238606A31F
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 11:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 348EA606A335
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 12:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 348EA606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j6ZuU1Ct
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED6661F000DA;
-	Tue, 29 Dec 2026 11:59:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798545554;
-	bh=ZtkvDBPhICJoxn5BgBbBU82DJ2EAGPAnfhy9ZO67E+Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j6ZuU1Ct4hdqN3ywTnf+7de5YEOx6PomcO3Bi/o3LsCy8igA998Qv6rES6c7AIOED
-	 iyYFDBq0T7Bmig4GsznQKcGHtW5LAImChlW14jxXuKKZxlZIMs5VQf6gfkq/62FHOi
-	 Orj+g+3gNt8lbFHklDEEnkvZ5WapXXZxaBMEOqBmjBWpIAywa/wht/PaP235D7altf
-	 pKSK+UCpJ6sDCVBiqtth9J7c/xWO/6rqka5mURmt3rn1FIUrPxh+5ZW1TNw8i9mANJ
-	 nFuDqlWW66niaa9IdypxYejf2hddeFp/u1nRajquQFMqTrxoiRWkXYTvVi0LjlqiBj
-	 ozcUuCSLuo/fA==
-Message-ID: <sashiko-outbox-291474@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] soc: qcom: qmi: Don't decode beyond the end of a
- message
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Philipp Weber" <kernel@phwe.de>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261229114547.322819-3-kernel@phwe.de>
-References: <20261229114547.322819-1-kernel@phwe.de>
- <20261229114547.322819-3-kernel@phwe.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=joZWF+EJ
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38d387cb0a3so2446313eec.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 04:07:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798546050; x=1799150850; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+jGx5VVgUjev80xV9ArLZXenRhp0mPeaWIttFJBlqts=;
+        b=joZWF+EJE+gSE2bbEpRc7h2BAYMCVQrehHkJUFk0nEtt+Q3uUWIisadniMt3MtFol5
+         nxAi6WIUyLAhc6H28ubxr/wXiROb+T1RxOYFn56P4mrZlljeV8lnCtvxzaNX0TPQGJM6
+         LvTjsnYx9E6EunYReuQ9hBbooWXvi6oAHawwMheO6mlZs2iABjS3I9Ji/BN/7KyeNJJ8
+         DXnfkz/HFsCdUB+a5/fpsxCbahU/iq5OIvOWNW7bMSv9m/fnR1MUrcjqUKyNLHFP1YOJ
+         nNi/8Oa+RfTwdlQE+fKqzs9ftiGHT7OwNiB/drfjJ1RgHAM2/LP4Y1/iZPtqLfAcgwbz
+         DHOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798546050; x=1799150850;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+jGx5VVgUjev80xV9ArLZXenRhp0mPeaWIttFJBlqts=;
+        b=cP0Yyi+606QQfSWG2IfXXabGn35l6rtYMqXB9R9oPlb8l5hLdY1mXAT6J3t866SdGW
+         +1D20fle5ZkX28OyAi8vW0D/jaJESzzuN9FbhJS8P/IQbfZbBzjigDMvSR4zdUVCo0pH
+         SzRyJM3xipkhs8qmf/5ng7JYaEOvIRpn7u9i5DgevaIEF6yKLVm65fH/E3xhIHKoK1I8
+         kjPNGtQMhzA5UBhX4/8zMGcp2YQbHwFc7Ij0Uq0FObvY/2D1tz+mGWA+zxWI8j9ekcbK
+         YPb1b8qkyG12QmFjp6uZqIMOYnwRNSbCUJtDwUp78tzTWMWQyMBJrWlAto4DHWl7d9qm
+         RJ8w==
+X-Forwarded-Encrypted: i=1; AL+hErEaEHHyxlBVntTGUKTGLNXSTH504+dppj5LoWASxBPSUZhZ5FtFsu+MnyJ6qNB+esA4poyADI3ThjQIsfh6@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmz2WJBAISgCyGO6G4P4uEfDgyQXOgWvkQoIZ50mZK9TnkHkpo
+	ky0PvCcefBzww3JJIgnxpdT5VuLbsibuw7htUiuBpV++GHyNK0lRFPaw
+X-Gm-Gg: AZFdTZe8LnuIg9t/KXPgctL1XDcKT+59JrURBf6T4FfK02E1OAbqbI1EBH/IwMCfqkS
+	TgqxRu/0KrquIhiPQuvX3INyYQWNtIiJN+vUadFX4UARX3VdMnHXqy+cIl9BRLzVzJlDtGMO7yr
+	w5BYMa/QspXQApsk1oypvqZptbZkOSavp0pVwLSEwg1oTY6tiuu5aw5tInbfuHplYnKifgaleXW
+	01qxVTM/z8/h6omy7eaohFzJ8/3CgUbpdwXryMWT4F0J5Yj4iO/M3D3e8TXHdZ6jaxy2kcEEChu
+	NobLsu/55kJyeJXhf31N+ijuYYhTaHbwTfKM8iBjrRULM2Pt8wgFs/23Jm5xFMIn7UKV3ve980H
+	wTm5kG1yymDJi+GP4jNQA1IJp9gRPoQDnOfZy4b3zE/lNT8dVse953Anp4dr1CL9QiBJ5p43FrB
+	Y9Hq8YzQMWDYwJh00n7LRSrz8tUSkB6/tyHckQJ3apvsI6CvgHzM91JtPwkATHPEPO4wTHUlUjs
+	W/S153DcL6MUjZ0xECCmvqyzdnHW6R8eGdS5s3Qu0JFGJPR8rJbUz3u3ZtwoV2ibb9cAEpnFkOp
+	km0tqx8U+RLXDCKHqy243VcNFxObIkLhm7mSNgO73rcugoH6q7xbYQILorQopymMPZpA1c69TZ/
+	3onqFZ/SRRn3nefdwcApiMxn1by9oahxaupuL9TeY604wbGyhgal0TafYGyN/5BsMUZxkw1/Lgd
+	zw/CCdp1BVVC0Wsqz6wpnUJ8QUQY0DMwR7a9mYdMaD+KRdv4RvKmSGUEwckWbHRUS53rSMHEC8A
+	ER4qMQg0/g1hLdkPr1g6z3UbAlhVe8z//dk75i8N5LoUDIhu97vx3oWdJw1aES/BkkMpxttykpu
+	xEYTyqvZmsZ1HEnRRQ==
+X-Received: by 2002:a05:693c:a78d:10b0:386:6685:1492 with SMTP id 5a478bee46e88-38ad4b009d1mr25241973eec.12.1798546050240;
+        Tue, 29 Dec 2026 04:07:30 -0800 (PST)
+Received: from apollo.localdomain ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm62599126eec.28.2026.12.29.04.07.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:07:29 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v9 8/8] arm64: dts: qcom: monaco-arduino-monza: Add QCA2066 M.2 WiFi/BT support
+Date: Tue, 29 Dec 2026 04:07:27 -0800
+Message-ID: <20261229120727.1510528-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261123-monza-wireless-v9-8-450d7d764aea@oss.qualcomm.com>
+References: <20261123-monza-wireless-v9-0-450d7d764aea@oss.qualcomm.com> <20261123-monza-wireless-v9-8-450d7d764aea@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,96 +119,19 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 11:59:13 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] soc: qcom: qmi: unratelimited pr_err() in qmi_decode()
-  enables log flooding
-- [Low] soc: qcom: qmi: misleading err_short log in
-  qmi_decode_string_elem()
---
+On Mon, Nov 23, 2026, Loic Poulain wrote:
+> Add support for the QCA2066 (QCNFA765) WiFi/Bluetooth module on the
+> Arduino VENTUNO Q board.
 
-commit 6c1df56896b6005ec812ba55d7125de18a02a040
-Author: Philipp Weber <kernel@phwe.de>
+I tested this patch on an Arduino VENTUNO Q with qcom-next-7.4-rc4-20261213.
 
-soc: qcom: qmi: Don't decode beyond the end of a message
+Without it the Wi-Fi card does not show up on the PCIe bus. With it
+ath11k_pci probes, wlan0 comes up and a scan finds networks. Bluetooth
+still works as well, hci0 is set up after the firmware download.
 
-This commit adds bounds checks in qmi_decode() and
-qmi_decode_string_elem() so TLV headers, array and string lengths, and
-element payloads are validated against the remaining message length.
+I only applied 8/8. The hci_qca patches (1, 2, 4, 5 and 6) do not apply to
+that tree, so they are not covered by this test.
 
-> diff --git a/drivers/soc/qcom/qmi_encdec.c b/drivers/soc/qcom/qmi_encdec.c
-> index 28ce6f130b6ac..109196bcab784 100644
-> --- a/drivers/soc/qcom/qmi_encdec.c
-> +++ b/drivers/soc/qcom/qmi_encdec.c
-> @@ -630,6 +630,8 @@ static int qmi_decode_string_elem(const struct qmi_el=
-em_info *ei_array,
->  	} else {
->  		string_len_sz =3D temp_ei->elem_len <=3D U8_MAX ?
->  				sizeof(u8) : sizeof(u16);
-> +		if (string_len_sz > tlv_len)
-> +			goto err_short;
->  		if (string_len_sz =3D=3D sizeof(u8)) {
->  			rc =3D qmi_decode_basic_elem(&val8, buf_src,
->  						   1, string_len_sz);
-> @@ -650,10 +652,8 @@ static int qmi_decode_string_elem(const struct qmi_e=
-lem_info *ei_array,
->  		pr_err("%s: String len %d >=3D Max Len %d\n",
->  		       __func__, string_len, temp_ei->elem_len);
->  		return -ETOOSMALL;
-> -	} else if (string_len > tlv_len) {
-> -		pr_err("%s: String len %d > Input Buffer Len %d\n",
-> -		       __func__, string_len, tlv_len);
-> -		return -EFAULT;
-> +	} else if (string_len > tlv_len - string_len_sz) {
-> +		goto err_short;
->  	}
-> =20
->  	rc =3D qmi_decode_basic_elem(buf_dst, buf_src + decoded_bytes,
-> @@ -664,6 +664,11 @@ static int qmi_decode_string_elem(const struct qmi_e=
-lem_info *ei_array,
->  	decoded_bytes +=3D rc;
-> =20
->  	return decoded_bytes;
-> +
-> +err_short:
-> +	pr_err("%s: String len %d > Input Buffer Len %d\n",
-> +	       __func__, string_len, tlv_len);
-> +	return -EFAULT;
->  }
-
-[Severity: Low]
-Will err_short log contradictory lengths on both paths?
-
-When string_len_sz > tlv_len jumps to err_short, string_len is still 0,
-printing e.g. "String len 0 > Input Buffer Len 1".
-
-When string_len > tlv_len - string_len_sz fails for a nested string,
-logging raw tlv_len instead of tlv_len - string_len_sz can also print a
-false inequality such as "String len 4 > Input Buffer Len 5".
-
-[ ... ]
-
-> @@ -828,6 +845,10 @@ static int qmi_decode(const struct qmi_elem_info *ei=
-_array, void *out_c_struct,
->  	}
-> =20
->  	return decoded_bytes;
-> +
-> +err_short:
-> +	pr_err("%s: Element ends after the message\n", __func__);
-> +	return -EFAULT;
->  }
-
-[Severity: Medium]
-Can an unprivileged user flood the kernel log through this pr_err()?
-
-A local process can send repeated truncated AF_QIPCRTR messages to a
-kernel QMI handle via qmi_invoke_handler() -> qmi_decode_message(),
-hitting err_short here and in qmi_decode_string_elem() on every packet.
-Using pr_err_ratelimited() would prevent log flooding.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229114547.3228=
-19-1-kernel@phwe.de?part=3D2
+Tested-by: Khem Raj <khem.raj@oss.qualcomm.com>
