@@ -1,57 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798539971;
-	b=lDwFeo/pP1tscN4KYbZeh4xMA5jBmHIr7Eil4rLLB/Ths86sLSaCiDJ8uzleAl5u7GO7
-	 wZWPCcy8FKiJoWbWScv72kyAMJI6sdGHu6NcMoXmUaTQg/5dGONlsnwzJZx92bs7vk8cf
-	 WaXZOJ8f477gI95HSTbMjBDySGNZTTzj22iMYRDBouw8KkTBtcr3wYQVIz1mkTY3SzLfK
-	 6oCGHlJ8N6FH0FS2FIm4/c5QQLRRyqcD7+xu33vZYZRgLZsViGzXVPbq971eVesuHVbuF
-	 ctdg0K93YkFFxkj+VReOpL6lzL8dm512zGhXrc9oTLTY5Id2yvFPrsxUfHXg5UkMvdA==
+	t=1798539997;
+	b=rYp7vZmhO78JRFoom3wpTTNFuteKumTcRMpXIfy1OQS0qb9xtmIXvL4+Py1kfK6HqSjn
+	 i0jUz5nzEW0nmM5tg/36/MU9VD8VZ5NcwNNt7RlRC9czDFG32LyF/sKm3NwAaRifPpPU2
+	 MbyV2iHa53FhjrRxTTlue7MC/lmtJQN9cwHlsXrB3tAqP16+j+XqDjNFaqHFGQUFo01R2
+	 1yl+tGCngZ+nIX5Ftrl4dcd1FGixHzJazsAq2uh1eH2lkOuAwTVP2cFYCeSKykGd6hfK7
+	 VC6VwEHhUOJUYorznGiQILPj9NXAGVfHytOH9CQr0VC1HJmFCwYIaDtq61WFfWu7olQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539971;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=WZvt1lvpi613TRing3rU1LpFnOGsdwjlpVL0M+UQW7U=;
-	b=1D28WHC1U+MO0uV9oDshR+ceSk2/tfn1jEVguMKJaYFKstC7Di6omHcbY8mSr2DbvhJU
-	 dEt8FftowLtMcnxzkFbUAlYUBnlmhxpLQGeJx0DW/cNB2+6KbgaThYPQYSl1LttX5urBm
-	 glcapK23byymSCG/Bmv8jBtdcCL556foXLK0SHWGvbtUvxLYF2JFPKzYenDRInlwwrVXi
-	 bjWtJxPFjoS1qrNdMoh1yXG8uoJ6ydzhNVm6ToRi7cBnoQO0sG6H9FdZjsk+OPKZ5dAbO
-	 +DqsQus4GdKryuqw+8KMlGEtPx/OlCxeLV/57Myke9gE9qVIZv0Kl0jZ7G4v+Hm3ljA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539997;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=Og5MRiF0f6qh5ljjZprbJScIIykbivzdwRBeOkcIu+U=;
+	b=vAqCeyEwPioek2VWgeK2L3bgTLdq9S6WO8N2h+AwDUAFdg0Ibz6njS4oQdzcK6EX2Sxo
+	 dUgEXJytt//Xqb17xFgLsy9mrQhXXhSXUKizl2J5eB3vxKs+F/drsI3HDKdraVmSuAfYU
+	 1TUSr2QQp5iwr29kvdWJdElYWBiJ9vLWHr4itI5sM1dzUibQLNihMrkIcfm9ST1RlmWs9
+	 BRFKYnm2DG9CZbpu9Bb65yUG93igwI282jpYlGZ+Z7LGYLeIAZaeFS3IJbJHbTYxKCKnW
+	 KsaK+RITbyiZj4mByg8mep+uPd9Z2vM8pX0IVPpd5U+K4YlUFTeaTM/3VD30zxAXedw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jweCwh1K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fqwqf.xyz;
+	spf=pass smtp.mailfrom=send.fqwqf.xyz;
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=BB6Lw8JX;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=g+ihVibI;
+	arc=none smtp.remote-ip=23.251.234.51
+Received: from e234-51.smtp-out.ap-northeast-1.amazonses.com (e234-51.smtp-out.ap-northeast-1.amazonses.com [23.251.234.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B17606A31F;
-	Tue, 29 Dec 2026 10:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A31606A686;
+	Tue, 29 Dec 2026 10:26:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A31606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jweCwh1K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F092D1F000DC;
-	Tue, 29 Dec 2026 10:26:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798539971;
-	bh=WZvt1lvpi613TRing3rU1LpFnOGsdwjlpVL0M+UQW7U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jweCwh1K0cdkhE/dTZh3N+hZ4m9DZCnVQC3kXkJ6gotqjst/kU008XHSjZpSEgq8L
-	 b4boLV4OesOuTg2UHapy78EgIGAx8hSIe6/SY2+RokTxE0sr9N46mknAP7EbmtN2eB
-	 Z2+osCWxdlJTPXagPtcvILN1b5uWq9tmopMqldP1V4C9e0eMJbSFuhrs+sRov9LW+S
-	 Z9teoVfJQFS8eQ99LfAUz9pzyigNA9RMWXeRhFke/4n5cN1QrT4J0Qv4R6+Vr6dRjC
-	 2BXWOkpwyj1+YzoN8V8O8i5AYZeoIwN9oc6hJ9gkwHvVb3Uva8YisWoXvK8F8VbrDK
-	 dHhyjx6JDYZuQ==
-Message-ID: <sashiko-outbox-291348@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] usb: typec: qcom-pmic-typec: support waking
- system from USB events
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rakesh Kota" <rakesh.kota@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261229-add_wakeup_support_pmic_typec-v2-2-12278a46ea38@oss.qualcomm.com>
-References: <20261229-add_wakeup_support_pmic_typec-v2-0-12278a46ea38@oss.qualcomm.com>
- <20261229-add_wakeup_support_pmic_typec-v2-2-12278a46ea38@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=BB6Lw8JX;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=g+ihVibI
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=fqwqf.xyz; t=1798539996;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=utxG5ildrx97CQmPpSGDTQD/PrpDgkvZWHd0mPWjsjw=;
+	b=BB6Lw8JX+Uja6oYekboUdCR673rnY+NPLMM8zjE3H2dxbAlSx8kodZ14HHRDmTei
+	JYGhRGWAjbYMu2Xx5c3rp1nFwYxajPeU5WGHUZ9KK4loj6d3ekFWTLvHJDk3KvIjCPQ
+	R2BX4xovaT+Pj1G1XcYN8As/E3vS9P/igwskHico=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798539996;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=utxG5ildrx97CQmPpSGDTQD/PrpDgkvZWHd0mPWjsjw=;
+	b=g+ihVibIQ4ddMCwIIIN0QeCDRSyUdkjk+1vTG4HDrRYIA1IMracYvN41qIHzFau+
+	7iVKJR5/PERq3qYZ2PwBkRit8snDnvCmF3L2NwJIwMzMoeuUrrC9P2Lfg/RMgWb5VO/
+	VF9ZMJDfkK3fmC78Puj3fWcxI3KmW4G2341vzul0=
+X-Mailer: git-send-email 2.53.0
+From: Jizhou Tong <fqwqf@fqwqf.xyz>
+To: lee@kernel.org, pavel@kernel.org
+Cc: griffin@kroah.com, linux-leds@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, andersson@kernel.org, 
+	abelvesa@kernel.org, fenglin.wu@oss.qualcomm.com, 
+	ukleinek@kernel.org, linux-pwm@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org
+Subject: [RFC PATCH] leds: rgb: qcom-lpg: Keep glitch removal on for active
+ high-res PWMs
+Message-ID: <010601a2c1566d76-b22f768c-0750-4a5a-a57f-6ac1cca2bd57-000000@ap-northeast-1.amazonses.com>
 Content-Transfer-Encoding: quoted-printable
+Date: Tue, 29 Dec 2026 10:26:36 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,164 +71,69 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 10:26:10 +0000
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2026.12.29-23.251.234.51
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [Medium] usb: typec: qcom-pmic-typec: leak wakeup source on probe
-  error and remove
-- [Medium] usb: typec: qcom-pmic-typec: unchecked enable_irq_wake()
-  errors in suspend
-- [Medium] usb: typec: qcom-pmic-typec: enable_irq_wake() on unhandled
-  port IRQs
-- [Medium] usb: typec: qcom-pmic-typec: suspend omits cc_debounce_dwork
-  flush
-- [Low] usb: typec: qcom-pmic-typec: port suspend/resume callbacks
-  should be static
---
+The backlight on a Surface Laptop 7 occasionally flashes brighter
+when dimming. The duty values written to the PMK8550 decrease as
+expected, but lpg_apply() clears LPG_ENABLE_GLITCH_REMOVAL after
+each sync, even while the output is running.
 
-commit 842690c31a3bd685a201b9acb4484a8edd5350ed
-Author: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
+Leave glitch removal enabled =
+between updates on high-resolution
+PWM channels. Clear it when disabling =
+the output and retain the
+existing sequence for LED channels and other PWM =
+subtypes.
 
-usb: typec: qcom-pmic-typec: support waking system from USB events
+Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
+---
+Is it safe to leave this bit set while a high-resolution PWM is
+running, including across changes of period? I would appreciate
+confirmation of the PMK8550 semantics and the scope of this change.
 
-This commit adds suspend and resume callbacks to the Qualcomm PMIC Type-C
-driver to mark the Type-C port IRQs as wakeup sources when the
-"wakeup-source" devicetree property is present.
+On a 13.8-inch Surface Laptop 7, I saw a flash during a trace of 55
+brightness updates. All SPMI writes succeeded. The driver started
+clearing bit 5 about 9-18 us after the sync write completed. I do
+not have a waveform capture tying a particular write to the flash.
 
-[ ... ]
+Changing only this bit's lifetime appeared to help. I have since
+tested with a corrected DT period and smoother brightness steps in
+GNOME as well, so I cannot attribute the final result to this change
+alone.
 
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers=
-/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> index d433fc3e7e563..599ad1a945ba4 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> @@ -701,6 +701,34 @@ static void qcom_pmic_typec_port_stop(struct pmic_ty=
-pec *tcpm)
->  	disable_delayed_work_sync(&pmic_typec_port->cc_debounce_dwork);
->  }
-> =20
-> +int qcom_pmic_typec_port_suspend(struct pmic_typec *tcpm)
-> +{
-> +	struct pmic_typec_port *pmic_typec_port =3D tcpm->pmic_typec_port;
-> +	int i;
-> +
-> +	if (!device_may_wakeup(pmic_typec_port->dev))
-> +		return 0;
-> +
-> +	for (i =3D 0; i < pmic_typec_port->nr_irqs; i++)
-> +		enable_irq_wake(pmic_typec_port->irq_data[i].irq);
+I built leds-qcom-lpg.o with W=3D1 and checked the register sequence
+with a mock regmap, including disable and re-enable, conventional
+PWM channels and LED-owned channels.
 
-[Severity: Medium]
-Should this loop only call enable_irq_wake() on the IRQs that
-pmic_typec_port_isr() actually handles?
+I used OpenAI Codex to analyse the =
+trace, prepare this experiment
+and commit message, and run the build and =
+software tests.
 
-pm8150b_port_res registers 7 port IRQs, but pmic_typec_port_isr() only acts
-on PMIC_TYPEC_VBUS_IRQ, PMIC_TYPEC_CC_STATE_IRQ, and
-PMIC_TYPEC_ATTACH_DETACH_IRQ, ignoring vpd-detect, vconn-oc,
-legacy-cable-detect, and try-snk-src-detect.
+ drivers/leds/rgb/leds-qcom-lpg.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Because pmic_arb_irqchip sets IRQCHIP_MASK_ON_SUSPEND, marking those 4
-unhandled IRQs as wakeup sources keeps them unmasked during suspend and
-allows spurious s2idle wakeups that the ISR discards.
+diff --git =
+a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
+index 24ffe079f2..88cc2ffa9a 100644
+--- a/drivers/leds/rgb/leds-qcom-lpg.c
++++ b/drivers/leds/rgb/leds-qcom-lpg.c
+@@ -796,7 +796,10 @@ static void =
+lpg_apply(struct lpg_channel *chan)
+ 		lpg_sdam_apply_lut_control(chan);
+ 	else
+ 		lpg_apply_lut_control(chan);
+-	lpg_enable_glitch(chan);
++
++	/* Keep glitch removal active between high-resolution PWM updates. */
++	if (!chan->enabled || chan->in_use || chan->subtype !=3D =
+LPG_SUBTYPE_HI_RES_PWM)
++		lpg_enable_glitch(chan);
+ }
+=20
+ static void lpg_brightness_set(struct lpg_led *led, struct led_classdev =
+*cdev,
 
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does qcom_pmic_typec_port_suspend() need to flush cc_debounce_dwork before
-entering suspend?
-
-qcom_pmic_set_cc_debounce() sets debouncing_cc to true and schedules
-cc_debounce_dwork for 2 ms in jiffies.  If suspend starts while that work is
-still pending, jiffies stop advancing during sleep, and a cable attach or
-detach wakeup IRQ replayed by resume_device_irqs() can run
-pmic_typec_port_isr() before the timer expires.
-
-Because pmic_typec_port_isr() checks !pmic_typec_port->debouncing_cc, it
-silently drops the notification and leaves the newly attached device
-undetected.
-
-> +
-> +int qcom_pmic_typec_port_resume(struct pmic_typec *tcpm)
-> +{
-> +	struct pmic_typec_port *pmic_typec_port =3D tcpm->pmic_typec_port;
-> +	int i;
-> +
-> +	if (!device_may_wakeup(pmic_typec_port->dev))
-> +		return 0;
-> +
-> +	for (i =3D 0; i < pmic_typec_port->nr_irqs; i++)
-> +		disable_irq_wake(pmic_typec_port->irq_data[i].irq);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-What happens if enable_irq_wake() fails for one of the IRQs during suspend?
-
-qcom_pmic_typec_port_suspend() ignores the return value, skips rolling back
-earlier IRQs, and returns 0.  A failed enable_irq_wake() leaves
-desc->wake_depth at 0 in irq_set_irq_wake(), so qcom_pmic_typec_port_resume=
-()
-later calls disable_irq_wake() on that IRQ and hits
-WARN(1, "Unbalanced IRQ %d wake disable\n", irq).
-
-Checking enable_irq_wake(), unwinding earlier IRQs with disable_irq_wake(),
-and returning the error avoids this.
-
-[ ... ]
-
-> @@ -781,6 +809,10 @@ int qcom_pmic_typec_port_probe(struct platform_devic=
-e *pdev,
-> =20
->  	tcpm->port_start =3D qcom_pmic_typec_port_start;
->  	tcpm->port_stop =3D qcom_pmic_typec_port_stop;
-> +	tcpm->port_suspend =3D qcom_pmic_typec_port_suspend;
-> +	tcpm->port_resume =3D qcom_pmic_typec_port_resume;
-> +
-> +	device_init_wakeup(dev, of_property_read_bool(dev->of_node, "wakeup-sou=
-rce"));
-
-[Severity: Medium]
-Does this leak the wakeup_source when qcom_pmic_typec_probe() fails after
-qcom_pmic_typec_port_probe() or when the driver is removed?
-
-device_init_wakeup() is not devres-managed, and neither the later error and
-deferral paths in qcom_pmic_typec_probe() (such as
-qcom_pmic_typec_pdphy_probe() or tcpm_register_port()) nor
-qcom_pmic_typec_remove() call device_init_wakeup(dev, false).
-
-On deferred re-probe or rebind, the leftover dev->power.wakeup stays attach=
-ed
-to the platform device and causes device_wakeup_attach() to fail with
--EEXIST.  Using devm_device_init_wakeup(dev) gated on the property (and
-checking its return value), or clearing it on probe error and remove, avoids
-the leak.
-
-> diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.h b/drivers=
-/usb/typec/tcpm/qcom/qcom_pmic_typec_port.h
-> index 2ca83a46cf3b5..3bcceae3b674f 100644
-> --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.h
-> +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.h
-> @@ -32,4 +32,7 @@ int qcom_pmic_typec_port_probe(struct platform_device *=
-pdev,
->  			       struct regmap *regmap,
->  			       u32 base);
-> =20
-> +int qcom_pmic_typec_port_suspend(struct pmic_typec *tcpm);
-> +int qcom_pmic_typec_port_resume(struct pmic_typec *tcpm);
-
-[Severity: Low]
-Can qcom_pmic_typec_port_suspend() and qcom_pmic_typec_port_resume() be
-static in qcom_pmic_typec_port.c and dropped from this header?
-
-Both functions are only assigned to tcpm->port_suspend and tcpm->port_resume
-in qcom_pmic_typec_port_probe() and called through those pointers in
-qcom_pmic_typec.c, matching the static qcom_pmic_typec_port_start() and
-qcom_pmic_typec_port_stop() callbacks.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-add_wakeup=
-_support_pmic_typec-v2-0-12278a46ea38@oss.qualcomm.com?part=3D2
+base-commit: 811324a0480318c72c662f66b2f895998ded4be7
