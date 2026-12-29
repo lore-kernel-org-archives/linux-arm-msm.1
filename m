@@ -1,112 +1,111 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559408;
-	b=ALzenWyId8/qQn394QtjL2TeyzqQx2vRqyA47W0+gz6d0Jx7mlGbZo73ruCwUlcyOHqf
-	 WHUcDO6pZXMruNfhVB0G7Wa3wTCnXA3SSnT9FPfDayPPSK2gN5W0+28/giEnDqGRH0nDF
-	 38RliRr76MWVvn/k++rhZBNiJfuL5rFeoY+MRyQJYWczBjLJpr51+FqY4UQt1LH0A4hCa
-	 zCiLQ+ZK2/04X2ZuYAeLUCFuyspY+rATv8Utc3zZOeFpa0W5KG1KwqBTUQia8RxnzVzq2
-	 dtncE+hGAqDsu6Af3a6Q/iJxYataj/mrrVDLuASE8VPOx+DRWZWpWHviRyvaP/DgOzA==
+	t=1798559413;
+	b=gBWvHl8KwjjhYE3/kGav0wzHLhj7QuAMwzLWGN/xnczCzOqdoOkeW2U2XugKNZRUguvt
+	 BdAbmdt6GXcoF2OJGQw6FBzcB20lXX+pZme+BPftAkQgLaDbKfLOtVfWxo0UjwOmqpIXx
+	 9kb2ClfbBfYrgmrtzoiaIuJzuo32cxvn58Kk/zP7neTFKFoCN5AgzENvsao69e8juUT4s
+	 76dff8IftU7FH+ZbOWzJzLFEkTQ9Y4RkAXCpoC6PVzwffGHpjhlz+ij8x8imCR4B2YMhU
+	 DmFEG9qQIoucIy+3ac/1FK/2af/kWOl/VnPCiKHx81WBqKrUK6In6bqXzFFFZnkyPgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559413;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=pJB0FiFaBj3uhpP9eDy0c83DnYcxUYBWfToI2Yq4sYg=;
-	b=ibpr+IIaAg4+6yKw50oivTbC7rv1gJyAdnwXvqs05xRZoW9zhYsUVwIl6tVgQkwY0rej
-	 hiRKA+Ymx0WaghXWdCaa2mHcE57vsVlHRwnf2gUoy5CzBu7HieSz1ld7Heii95l9tTfVE
-	 mDQmhO9rPgmiS6FLGe94BugnlIpwhyIzUK1ZodwLscYsZ8bORvhDTjA4m9cu5m9HoapWj
-	 O5+FuGnseEDzjoyhYNiKzqKCXlRyJpf5268+8y9Y4ltkiZJgjjN5RXr7qErkyinBFolqm
-	 C0CO7LmPazGtsoPhbuAZZEG+YHy9MK9TYgKegNU24fiCBEXCLmgY6ElbuOFSzzmbttA==
+	bh=CtcqpTyJby1HtZPK5yKzvjGVEfE7UNlL/LYuE/aPjIA=;
+	b=xuXeN3LrfpZbhESsqedmsL7HO/CO3SIA6880kMVs1AYRteoWcjksRJr1nIV7vJeibiY6
+	 Yy7qGaf8q7IlFiadGPes7vC5zrVd42GpC1pVMgrXmxk8EWoxKkJdDaxOt9iA6eypPWuox
+	 l478jtdwTN22lDh8DOi1lQDXYcbFSnlyhC0IEYXwe95qT3dscqrbySz9o62shqvoOg8Wv
+	 Va62mywBDMnQISYcV9F1vYBAqMYLwipLMx9HCNP/TSvKid3910agKZXL8MrwJSN8hSy2C
+	 7ZpgbVhVu2oCNkQ0unnhBuTs3uqWDooNycXa5j4C+UfYaOJ4/VW3P/Rp8VTagPGQvww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OnchOCKW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TM6nNFxJ;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SuaXKcod;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CH1ZT7t7;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59CF606A689
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 15:50:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D59CF606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083FC606A335
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 15:50:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 083FC606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OnchOCKW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TM6nNFxJ
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTFVOgW3691614
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 15:50:05 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SuaXKcod;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CH1ZT7t7
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTFV41Y2047430
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 15:50:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	pJB0FiFaBj3uhpP9eDy0c83DnYcxUYBWfToI2Yq4sYg=; b=OnchOCKWuEQvLCWK
-	5Edu2/yiOhCukfffHF7m60THPxb+GCJ2z4nbwEmBf4DD2TgNgCsYHPVR3cwEuzQ/
-	teIJkm9kTwn5+GLILSLwO+HDs664miTVABa+GvZAUNq91FGLiz+Yf1OPMj2y9T7q
-	sSdGAEW9+kkXcKRSdnUZgvCTWVZVlBp4RM1f0AA/vwnQnapt0oa4GaW1CtL+1vwz
-	RUkRUxgohgrRipnuif47U9nuR3LOsJbUwbHrRJvWZrxSJdJKEYRYgtFllgCxr1K+
-	g2o6XcU2LtBqAfEr7UxZ993SRd0y74qARVy4iczLd0i5jAk6yJiEntjPNOjUXl9G
-	v3bsxQ==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuu7kfvv-1
+	CtcqpTyJby1HtZPK5yKzvjGVEfE7UNlL/LYuE/aPjIA=; b=SuaXKcod1Aye6i73
+	SQcIknWGZVU0gktPPqQxMaQTLlEzv5YxcLhj/Py6zrdSbZKMtt7ES96kapZrZHJY
+	L39ckVxcW5knx9tqDAQG3SoZHBGcFyM4Pl2yl7HyCtBbC7O7sLBXPGPbjITEr3W1
+	X69eykUzaJeAhmGtlwrhFtT39StSMgiSWUhBljll2NVwVKqQAHr/7LsRYeizRhsU
+	XMjm2baYGM3JOflp2uNB2HbCxP3Qe6nGwX5vy8A5ycbOQ744bRD8Ne77lHooHGxY
+	MPShEhgirsdro+JUxYK/EITWGuXXWjNutuAmxf4zMdE37vnt4z6ITXsTb1ejdzLy
+	aT6WlA==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juwstu9ph-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 15:50:05 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bcb14c6035so891393a91.0
-        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:50:05 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 15:50:11 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bcaa0b4972so1027192a91.2
+        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:50:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798559405; x=1799164205; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798559410; x=1799164210; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pJB0FiFaBj3uhpP9eDy0c83DnYcxUYBWfToI2Yq4sYg=;
-        b=TM6nNFxJ1ju1phTcQJgsNSjg2EPvCwBYXaNzqhluEbLJTgE2y9tjhAzI/Z27vdBY6q
-         tomu/GmH9S6AKYOwDQMEsM2ZXUUiLw8caXpRTzU9DtEDABO4l22saKH7ULt7XniMm7h8
-         g6xAPKFtZXtcnSIzgNfB1Iy0tI+zNxe/cDrvjGFhfgI9T6BscAqZaO67UuXBdSRBSamp
-         Y0+00pib1sy8yGLetLoUKEBpiJAc+n/OKxJGjS7thZfboZNiO0xTBmyzEE4FW90HbzCB
-         5VGGSqo7KJYmy8wAM9LDNO1vkZwMTrg6t4E9Edo2TB/GKoVD9mSAiK5Pe2SLNp8SyDXy
-         VZJA==
+        bh=CtcqpTyJby1HtZPK5yKzvjGVEfE7UNlL/LYuE/aPjIA=;
+        b=CH1ZT7t7P6i9HCWSfD3xFtovdu+Y9yC6VRIVAn/6/cxwP1FzJnGheLKs7nov+T7ue6
+         JxxaeQQFXPTriBiH7IiPl3VfGT/aF1ZAYmP18bJ+JiD3K3ac0YFaRCv/nkvQ63MJhSj4
+         byegUoRwkTg73Dv4nd3jxzIzWAjXw+ZvkTMMh3LlX7XEIFmDcFWuzWagIFvKLKjBfe7x
+         QbJquUeWp5qfJcXn3ob2jwpSjI8FwFz1cB8uukLsdMCKxBVmdbhwhNDYiXxpdTyoTy6o
+         3K+zuffIL1+JdTgC3DJQ+4ZSDQIN/rfV6WoHee3Qp1NAtPxXLoIl8RgHZRK1qtSXligH
+         5k6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559405; x=1799164205;
+        d=1e100.net; s=20260707; t=1798559410; x=1799164210;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pJB0FiFaBj3uhpP9eDy0c83DnYcxUYBWfToI2Yq4sYg=;
-        b=hfxUf26EmDjPshAEkYTGdOYj5BbSCKx36j/XVicFei/v34Ht9ORpEaQfYiG1K/7bMl
-         KXKghsr7uBIUugGAmiWxktaiDHUjkKoxe/ZDWM6GGX2wgXXzzZ9fzFNw4ydh38pxJWhD
-         9yAltIBw8wo5FBSrHBxFWJb1F9/r1sYfk2IYjofmwCqeuRrmbf4QV170yIp59ThHHZGO
-         5C8Ns1Zk6vq19GIsuIS7+6B2MtN+rW6NWArt4l0Wt6EL9yGUJkad5wge0JhztPndnXE5
-         MJjmsJjxypQoePri+ViQuNxjI36cVY2L0bQbOBMj2JwHplolDNgeOh9I/wtQoy7SwoUw
-         YpAQ==
-X-Gm-Message-State: AB4q+uG2yN3D/acrkFMncISMHJp7i55C05NiM6+0Op2We6LB4WP8zpJ9
-	vQc60z8Uwd2KO5nV8XnVAgqpyUYyedHdyBl9QBJwDSoqChP0HSwnxL29u+xrnJrrhDAULyCH7Z8
-	+a/sKZPORbTL2lr2JSz//x3+TbHR5akCtNO16fcLoEE/6S0cQVu6g0WYei0NNUGZKr1Oe6fbBqC
-	Pi
-X-Gm-Gg: AZFdTZepuiMGiKYE4DDgkOBU4RGPgWG1hZzs/gxr+HC9vTZCcMclAMyo+DUOMVgfvwe
-	i93vKpcf5uQwugdzx7G6ggOUJOiCeV4O7y1lG1V2ci+t8l02gsQfJP1sqTe4lYaecMLgUmnIzra
-	qT17tlb3tyY1pMe0fAyIpR8aCz+UAwxrIv7ehNOoCkUOF5gIKUteUhoYzB64SZYzVw+t8YgUPDh
-	70pGURiAoNFGzWVmTuoVgVGHsJU4JYb5jpfK66yo6KYFfUR9Mvf99IMfWaK9no+3CVDFSHpFjg+
-	2IjSS17rpDyk/xSzsnju97Zu2fu3aQ7asZ0ffVHoiLpCX2Y3Vto4QzXWrTqVzwCO1COTRRqA8bg
-	AShMocIKbaJ0AIJNTi4mirA+IrZ6D8g7jRMGwA2vBLTc+7ipOqJ8Be/hC3h/YRdmOJ7VX0nHxqF
-	7jbWXPMxyiTA==
-X-Received: by 2002:a17:90b:1c09:b0:3bb:af05:8b5a with SMTP id 98e67ed59e1d1-3bbbb7cceaemr18896849a91.37.1798559404692;
-        Tue, 29 Dec 2026 07:50:04 -0800 (PST)
-X-Received: by 2002:a17:90b:1c09:b0:3bb:af05:8b5a with SMTP id 98e67ed59e1d1-3bbbb7cceaemr18896823a91.37.1798559404004;
-        Tue, 29 Dec 2026 07:50:04 -0800 (PST)
+        bh=CtcqpTyJby1HtZPK5yKzvjGVEfE7UNlL/LYuE/aPjIA=;
+        b=XPbNE2RUpw/4CMU9Pe6Y7XKTY8OZBgPupX6BQqsA5lzYovDa5JaP6Ph1yBUNXZ94LV
+         xMri9O67t9TjiAqTMQ7fc4avIEZ9BDR+XEPB1XMbQPXxCxigE5/wXBwX4UDedmTAw5EG
+         brOagur+2fQBu0cZcy7L37CINo4E8/N12/HNpbkOkubQyHHokuBKTNILM0rMPtQ1pnjU
+         5Ch5PXt3Tv1RCEzHc2EI0MJrHoL8L6RUeN0sMEAnCPOa9ehy0tIQzilEYm5r+uaGDyo5
+         Dgqg5jafGuRMaXDavvlGB6dzUrfNimMYlAT8VuLoeaoLtAeQyxO99FaWtI0NnagPjJV7
+         qGAg==
+X-Gm-Message-State: AB4q+uH2ew/PXNov3mMvrlZDwlb5ZNiMvKr7HQ9i4ALLOXCjDjOmuyYO
+	myTaH+//URkXfu5chqcj7MFiuKT48owYWRpYNDpEHkipAC+hJc2klnxjY3I/O+VEE6KJfcpv1s9
+	lXFJlCWvwCwWeVOj/Z30IHuCISoL/ZbkDClTKY4aQ1+xX+3awchBMYCuOz2vV0FW48vIfwEjH5s
+	9R
+X-Gm-Gg: AZFdTZeeXOT4T9WgKWq4/ON5AU2YYrQvp0iqwKlxjgENQzwohjLIxlAXoGC96ByeqB/
+	rh3VZdUQEHfPGWHPqdaU+jtiVYMnjasb0dqtnJjkq8J7d2nDD7AHJzcIQRj8BAon4Gi0cWY9UJE
+	Rt6+w4UmOqtIdC7vhV2GfOzLUj3i3/4z5eQm90xyupldAZ+Eo0QcWo4z54m6Hvb8bfsSAmWj/mN
+	sC1LO/9dBeUR+x6nhiHClpxYpFwNbXXrXL/bldviexFDxYkQWWX4KEGobaz+Gta67PhW8t9Bqd8
+	aCOhN7+dk0fkHFH5E8aIOpT9odB4QATWcwTC6jcHHijwIV2g7YG+rHjmdMNvGVNJnD8WrO41K+q
+	vPsq4fCfOB7YroxkT8Q4eVqsBKqZO8SCt06MUU3/4GShhfKcFDekjKfLYKsh2krdRe3sNKc3ryH
+	gPUpmcYEtpaQ==
+X-Received: by 2002:a17:90b:4ad0:b0:3bb:734d:912f with SMTP id 98e67ed59e1d1-3bbbb48b4b1mr18532732a91.15.1798559410238;
+        Tue, 29 Dec 2026 07:50:10 -0800 (PST)
+X-Received: by 2002:a17:90b:4ad0:b0:3bb:734d:912f with SMTP id 98e67ed59e1d1-3bbbb48b4b1mr18532682a91.15.1798559409580;
+        Tue, 29 Dec 2026 07:50:09 -0800 (PST)
 Received: from hu-mahap-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm49368658a91.17.2026.12.29.07.49.59
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm49368658a91.17.2026.12.29.07.50.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:50:03 -0800 (PST)
+        Tue, 29 Dec 2026 07:50:09 -0800 (PST)
 From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 21:19:24 +0530
-Subject: [PATCH v5 5/6] drm/msm/dpu: filter writeback modes using writeback
- maxlinewidth
+Date: Tue, 29 Dec 2026 21:19:25 +0530
+Subject: [PATCH v5 6/6] drm/msm/dpu: remove max_mixer_width from catalog
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-lm_fixes_final-v5-5-a8f2cdba78cd@oss.qualcomm.com>
+Message-Id: <20261229-lm_fixes_final-v5-6-a8f2cdba78cd@oss.qualcomm.com>
 References: <20261229-lm_fixes_final-v5-0-a8f2cdba78cd@oss.qualcomm.com>
 In-Reply-To: <20261229-lm_fixes_final-v5-0-a8f2cdba78cd@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -135,77 +134,518 @@ Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
         Jessica Zhang <jesszhan0024@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559372; l=1672;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559372; l=21845;
  i=mahadevan.p@oss.qualcomm.com; s=20250923; h=from:subject:message-id;
- bh=zvEVmvSDJ9JGtMbzEHfewfgahKSa3TTN53UwJNkaaCs=;
- b=d07DKrzKlEMGgjhzXpDQaUlTs6BT/0FUAarS1MF6W4oUTswoGbURWNIoQuBAstlNAf+kX/SbH
- vaH9Y/KmL8SAPA8/3D/JIk5IRT6nluGUFjVAPJr5MJo4MslTtLueYVz
+ bh=i3HeuoE8oW4gGVK5YQwe+kvSv/fO39iHmtC1glaZu14=;
+ b=aiLyFLgPah+lwekEwrcgESLQvIbk/9XGeHC4j/cE0h69q4ibpYujoedMuc9fa7tqqaJvs5JKg
+ bvzA/VLi3vYDu//OzgKhT5IiAPtYxe4eOB+w7axTVEF4+BRqu3wRJxH
 X-Developer-Key: i=mahadevan.p@oss.qualcomm.com; a=ed25519;
  pk=wed9wuAek0VbCYfkANx7ujIG4VY0XfCYrffFKPN2p0Y=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfX6FHZmdrHmkw7
- /jscphDKcjtptBi0RuLiZVyC4FNxo9i7HW7uj0ZazWd7bqTu0rODOOcHdoJmYEZp5CNFeaXXDj4
- 3OPYT5QUZdyQB+fr96Pu3vFr5KONApY=
-X-Authority-Analysis: v=2.4 cv=QqfLTlyd c=1 sm=1 tr=0 ts=6b33d6ad cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfX07wnPPnREPrk
+ Bw5SOwmRJ0h/Ef3sOswR7q0LDOoIIlIT5mRdddl8eOn1XSNIwrgeotdVmxM1ZnZgE6fLSc6865U
+ MqNURcCUDfVrZ/vm/tLxRG61Wh+q0LY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfX4vhWgCP4b/fw
+ xyKiFsMIS+wMc5Y6LcgaU/2q9/2SOBO/5rCZNK9BSy4GOOiEKxREZ2LFURtRzxojXS9t73eTOEL
+ AKpziXPCsw6UffCuqHT+Nk5Tkt1NE0cn6m3UYfqlGseRaGBFuWaK+WluMK9seHIGWLddCUlKyuP
+ DCLZVAtWjy+Ayg10B+d+b4psXlN4HvYOCgL2jA27KkDqHyeJ2ODBRLkzDz5ilT/UubZTjBtRlK+
+ 1rf3X0p5GFvAX5naPKXnIz8vMKFLune84ZX/xUhIqEhOeKQEksQ0u0bl6CP7NZmAO1CdiDgxy2Y
+ YVa2GD6PiSJpSPtEsp3NqylaFfB2C5olinpp8HpHw9B7wxpJsMkad/66fh7iVf0MYlKIXwh2fdB
+ 9V5b38afb7e2L119jnMXGPACB7krzfPuIN4KOcaWB0uy34bJvIiIx78l0pVXQdUzsKoz5f7sX+h
+ AMF/6Fawbu/fpBrcJ2w==
+X-Proofpoint-ORIG-GUID: 6_OB4LWSKvhGeKMn7KoEihFA9vJsIknJ
+X-Proofpoint-GUID: 6_OB4LWSKvhGeKMn7KoEihFA9vJsIknJ
+X-Authority-Analysis: v=2.4 cv=P9yvFSAu c=1 sm=1 tr=0 ts=6b33d6b3 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=K26iOwrG_T4ePdtMxkgA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: VHBUsBgEZod3O34PFYuV0soH_CPK9JNR
-X-Proofpoint-GUID: VHBUsBgEZod3O34PFYuV0soH_CPK9JNR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfX5NNeWoepy/8C
- kXr2bB6VHWN0fpBkn8zD2w/QhTx3j3Pg5iOVF6QpbHoXcL+nO2wVo+VJTVPeHDKCfr8kbBFkSV3
- 0VxlVq9XSSSS1WgvqMagoWQQmQHc0zitJjpaFTN8jrOIgeT8Nu195vcluVX4P+SBb/+aqhSlc3E
- aQnmQftIK50u02krh6q9tKuYXBdbD2GHOJqrbcuo8iBCg09+JuZ/rZBiLQb37V2sqKUg+W2GMdO
- 4Q0R01senaJ6MPNpYdhmcMqT6hs78O6hKSXWhhXjtgNRv8fifwi30wuBexm5riif1op4JDXx7fd
- VSqI4COvCCKf5HkH/HEdFsY5JW5eqpCUpOahP8cVmZfgGrdca7LO629qsKA0VcFTQ7zdCMkmExp
- rdBv5oHoF9Kk5ekGrn0BFSEE6u3tA8Jd2HQwdOkUqu+p/FnkuFETXyIb0+tL/r7FCu6EDAKp1rL
- 6I9lxQU2TjJhOqjESQA==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=2ozZqoYnKbjh-iqN_wcA:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_03,2026-12-29_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 clxscore=1015 phishscore=0
- priorityscore=1501 bulkscore=0 impostorscore=0 suspectscore=0 spamscore=0
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290062
 
 From: Jessica Zhang <jesszhan0024@gmail.com>
 
-Maximum width of the writeback mode is limited by the hardware buffer in
-the WB block rather than by the LM properties (LM doesn't have an actual
-buffer). Use the actual hardware limit (the writeback maxlinewidth) to
-filter modes.
+Remove the now-unused max_mixer_width field from the HW catalog. It
+doesn't represent an actual hardware constraint.
 
 Signed-off-by: Jessica Zhang <jessica.zhang@oss.qualcomm.com>
 Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-[DB: fixed commit message]
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+[MP: rebased on msm-next; also drop the field from the milos,
+ eliza and kaanapali catalogs added since v3]
 Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h    | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h    | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h    | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h   | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h   | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h   | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h    | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h    | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h    | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h    | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h   | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h    | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h     | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h   | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h   | 1 -
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h             | 2 --
+ 35 files changed, 36 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c
-index 44797c9443ac..25f8e47bc9d9 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c
-@@ -15,14 +15,7 @@ static int dpu_wb_conn_get_modes(struct drm_connector *connector)
- 	struct msm_drm_private *priv = dev->dev_private;
- 	struct dpu_kms *dpu_kms = to_dpu_kms(priv->kms);
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h
+index 2eef5f69832f..b7ec821c8f52 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h
+@@ -8,7 +8,6 @@
+ #define _DPU_10_0_SM8650_H
  
--	/*
--	 * We should ideally be limiting the modes only to the maxlinewidth but
--	 * on some chipsets this will allow even 4k modes to be added which will
--	 * fail the per SSPP bandwidth checks. So, till we have dual-SSPP support
--	 * and source split support added lets limit the modes based on max_mixer_width
--	 * as 4K modes can then be supported.
--	 */
--	return drm_add_modes_noedid(connector, dpu_kms->catalog->caps->max_mixer_width,
-+	return drm_add_modes_noedid(connector, dpu_kms->catalog->wb->maxlinewidth,
- 			dev->mode_config.max_height);
- }
+ static const struct dpu_caps sm8650_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h
+index 1aa8aea4e352..760936b71c71 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h
+@@ -9,7 +9,6 @@
+ #define _DPU_10_2_MILOS_H
  
+ static const struct dpu_caps milos_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x7,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h
+index 3889eb8a5428..c01caa1e1889 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h
+@@ -9,7 +9,6 @@
+ #define _DPU_12_0_SM8750_H
+ 
+ static const struct dpu_caps sm8750_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h
+index 280df25e0a40..5b00693ce7d8 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h
+@@ -7,7 +7,6 @@
+ #define _DPU_12_2_GLYMUR_H
+ 
+ static const struct dpu_caps glymur_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h
+index b93d32888972..46f534ada638 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h
+@@ -4,7 +4,6 @@
+ #define _DPU_12_4_ELIZA_H
+ 
+ static const struct dpu_caps eliza_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h
+index 85f455a9f29c..1fb53cd9ac15 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h
+@@ -7,7 +7,6 @@
+ #define _DPU_13_0_KAANAPALI_H
+ 
+ static const struct dpu_caps kaanapali_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h
+index 4ff7b397f808..c9ec48b135c1 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h
+@@ -7,7 +7,6 @@
+ #define _DPU_1_14_MSM8937_H
+ 
+ static const struct dpu_caps msm8937_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x4,
+ 	.max_linewidth = DEFAULT_DPU_LINE_WIDTH,
+ 	.pixel_ram_size = 40 * 1024,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h
+index 1518c3d39ce8..af664c7accb5 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h
+@@ -7,7 +7,6 @@
+ #define _DPU_1_14_MSM8917_H
+ 
+ static const struct dpu_caps msm8917_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x4,
+ 	.max_linewidth = DEFAULT_DPU_LINE_WIDTH,
+ 	.pixel_ram_size = 16 * 1024,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h
+index 859a97e8c07e..bc8a108e5674 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h
+@@ -7,7 +7,6 @@
+ #define _DPU_1_16_MSM8953_H
+ 
+ static const struct dpu_caps msm8953_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x4,
+ 	.max_linewidth = DEFAULT_DPU_LINE_WIDTH,
+ 	.pixel_ram_size = 40 * 1024,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h
+index 67910a2f6880..e9770a3a453f 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h
+@@ -9,7 +9,6 @@
+ #define _DPU_1_7_MSM8996_H
+ 
+ static const struct dpu_caps msm8996_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x7,
+ 	.has_src_split = true,
+ 	.max_linewidth = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h
+index 67c1463d3bd6..6fd2f202f7b3 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h
+@@ -8,7 +8,6 @@
+ #define _DPU_3_0_MSM8998_H
+ 
+ static const struct dpu_caps msm8998_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x7,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h
+index 84344029819f..80de77b6cbc7 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h
+@@ -7,7 +7,6 @@
+ #define _DPU_3_2_SDM660_H
+ 
+ static const struct dpu_caps sdm660_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x7,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h
+index ef5777aee587..bb889d56ea25 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h
+@@ -7,7 +7,6 @@
+ #define _DPU_3_3_SDM630_H
+ 
+ static const struct dpu_caps sdm630_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x7,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h
+index b608d2bb6d48..0e47fc3e9779 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h
+@@ -8,7 +8,6 @@
+ #define _DPU_4_0_SDM845_H
+ 
+ static const struct dpu_caps sdm845_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h
+index 9729a65d3e3a..f0a7d6174002 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h
+@@ -8,7 +8,6 @@
+ #define _DPU_5_0_SM8150_H
+ 
+ static const struct dpu_caps sm8150_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h
+index fb18de029e80..2d70802c7c3c 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h
+@@ -8,7 +8,6 @@
+ #define _DPU_5_1_SC8180X_H
+ 
+ static const struct dpu_caps sc8180x_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h
+index 92a614686cb6..7d8a83282f80 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h
+@@ -8,7 +8,6 @@
+ #define _DPU_5_2_SM7150_H
+ 
+ static const struct dpu_caps sm7150_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h
+index 87488d3ed95f..6dac4b8019b7 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h
+@@ -7,7 +7,6 @@
+ #define _DPU_5_3_SM6150_H
+ 
+ static const struct dpu_caps sm6150_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x9,
+ 	.has_dim_layer = true,
+ 	.has_idle_pc = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h
+index 64be51e30159..5280a496277a 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h
+@@ -9,7 +9,6 @@
+ #define _DPU_5_4_SM6125_H
+ 
+ static const struct dpu_caps sm6125_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x6,
+ 	.has_dim_layer = true,
+ 	.has_idle_pc = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
+index 0e311d54ef18..87c88190e6d3 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
+@@ -8,7 +8,6 @@
+ #define _DPU_6_0_SM8250_H
+ 
+ static const struct dpu_caps sm8250_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h
+index dfa442c438b1..7179b69c006b 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h
+@@ -11,7 +11,6 @@
+ #define _DPU_6_1_SM7250_H
+ 
+ static const struct dpu_caps sm7250_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x9,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h
+index d6f7ee24ca93..4109875e1cc2 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h
+@@ -8,7 +8,6 @@
+ #define _DPU_6_2_SC7180_H
+ 
+ static const struct dpu_caps sc7180_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x9,
+ 	.has_dim_layer = true,
+ 	.has_idle_pc = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h
+index 20a2e9ff5cc9..7da39cb0866e 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h
+@@ -8,7 +8,6 @@
+ #define _DPU_6_3_SM6115_H
+ 
+ static const struct dpu_caps sm6115_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x4,
+ 	.has_dim_layer = true,
+ 	.has_idle_pc = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h
+index dd891703e35f..5bad15f4242b 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h
+@@ -9,7 +9,6 @@
+ #define _DPU_6_4_SM6350_H
+ 
+ static const struct dpu_caps sm6350_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x7,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h
+index 7ae7530aa3b0..dae242521f99 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h
+@@ -8,7 +8,6 @@
+ #define _DPU_6_5_QCM2290_H
+ 
+ static const struct dpu_caps qcm2290_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x4,
+ 	.has_dim_layer = true,
+ 	.has_idle_pc = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h
+index fc7ceac859be..8a0315028f88 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h
+@@ -9,7 +9,6 @@
+ #define _DPU_6_9_SM6375_H
+ 
+ static const struct dpu_caps sm6375_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x4,
+ 	.has_dim_layer = true,
+ 	.has_idle_pc = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h
+index d06c14f05faf..1fd795b5dae4 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h
+@@ -8,7 +8,6 @@
+ #define _DPU_7_0_SM8350_H
+ 
+ static const struct dpu_caps sm8350_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h
+index 99b8a890fddc..bdad3fea65e2 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h
+@@ -8,7 +8,6 @@
+ #define _DPU_7_2_SC7280_H
+ 
+ static const struct dpu_caps sc7280_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0x7,
+ 	.has_dim_layer = true,
+ 	.has_idle_pc = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h
+index 0ba907711d36..96f8f1763a17 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h
+@@ -8,7 +8,6 @@
+ #define _DPU_8_0_SC8280XP_H
+ 
+ static const struct dpu_caps sc8280xp_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 11,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h
+index 170a709f987c..f62d5bb5be48 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h
+@@ -8,7 +8,6 @@
+ #define _DPU_8_1_SM8450_H
+ 
+ static const struct dpu_caps sm8450_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h
+index 9cc5e22e1228..dcb27b6fe475 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h
+@@ -7,7 +7,6 @@
+ #define _DPU_8_4_SA8775P_H
+ 
+ static const struct dpu_caps sa8775p_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h
+index b3d0f221807b..d37f64866d8e 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h
+@@ -8,7 +8,6 @@
+ #define _DPU_9_0_SM8550_H
+ 
+ static const struct dpu_caps sm8550_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h
+index 7effe7120a56..e041cab8505c 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h
+@@ -8,7 +8,6 @@
+ #define _DPU_9_1_SAR2130P_H
+ 
+ static const struct dpu_caps sar2130p_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h
+index 7b3febf8742d..a6eae4ebc55b 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h
+@@ -7,7 +7,6 @@
+ #define _DPU_9_2_X1E80100_H
+ 
+ static const struct dpu_caps x1e80100_dpu_caps = {
+-	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
+ 	.max_mixer_blendstages = 0xb,
+ 	.has_src_split = true,
+ 	.has_dim_layer = true,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
+index 7cd09f743861..1b9dc2f261d5 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
+@@ -273,7 +273,6 @@ struct dpu_rotation_cfg {
+ 
+ /**
+  * struct dpu_caps - define DPU capabilities
+- * @max_mixer_width    max layer mixer line width support.
+  * @max_mixer_blendstages max layer mixer blend stages or
+  *                       supported z order
+  * @has_src_split      source split feature status
+@@ -286,7 +285,6 @@ struct dpu_rotation_cfg {
+  * @max_vdeci_exp      max vertical decimation supported (max is 2^value)
+  */
+ struct dpu_caps {
+-	u32 max_mixer_width;
+ 	u32 max_mixer_blendstages;
+ 	bool has_src_split;
+ 	bool has_dim_layer;
 
 -- 
 2.34.1
