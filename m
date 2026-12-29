@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528089;
-	b=0Osy4hGoV3YLowKcL4bra9YNb/WD4V9bbTaiRdT1xb8tEVNBEEXgWwfIKQ81qDhga9vG
-	 TRfulDqRnI7jULA+uho+79ugZ03g0kVuLkur3P2nxscrNdp5vCSFNdhaUQ8ljUewwQO4p
-	 1VsFYCHsoRbOEeZVI7lFNtK8qt5jp6GvnyslGBM8XNYV70KEEMgEpCs08CZEjDzXbpBSY
-	 XVxciObwETY606c9JwDOShrvQ9LU4/vvj/4uHcDz+/1uInltz+Ly0W9Zmb7HamG+y+gSD
-	 j/AJed7824ztHfwTp+aVpsvhBn1BVFbayscltAboBzR2UhBy1tyUIJHVDRUhVotsU/Q==
+	t=1798528093;
+	b=NjcQrAiWFqKmjz3nVwC/fpSJbQzpSjlRfLSuQ7wLChnKu4FAeFVESxGuxRJeMqAMROm3
+	 a0bxfsvYqW5IyhZttOeU9uwq6OXjRkqKdS4n5nRMRkN6cQWfU665tQFV0hd3ckvxfg16v
+	 aYEh50/zEzV171zPJ5N3AU41nxfoRPvu/gn4ae9Ukj8qC/u7xMIo3LkBn4QOWH4VqrO99
+	 1WkjtApRHpWkyqGPkEsLTFUAE02ggcUWDIGzuHf1NZTaPG7/4egp+3OhMUljDFdBVTTWf
+	 oUgYTYGH9o5H4qz1QtiqAe8yqcXeROKcTiRpMtIVgOY9+TmU2iaIfPASwWcbZek2jww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528093;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ze2RCvqGFzMpcoDbPZgtUDKcVv/bJm2qmlVP+zpC7eA=;
-	b=vzjwHd7ANu9W1MJBECCJ1hJYdCuv/TK4oUWJcIActW8IMujag7/p1qZOkSghpEzo6qwr
-	 U29H9eDaovTkLrNl7CQFste53JJWFx+YjyJug0H1364blCjQE7AWlSqPzKpjvsHYyHVEZ
-	 suGoX9ucDEv97aUqAf/LWoWS5VRdLdfWpm/MvlIUtnOkKhMy1plPhtvP+BNtsP9uQ69Vq
-	 Ubm+2pm+IPdT/csZxTMMMW36UTz/BED6jMqbiPdbz/ns7FCcLpQoDgue7qAeIlF/jvWNb
-	 j+jJaHZQ/Ja/r+NiCg65E8JawPszmfpZVXunSt+EPy3xKJMS9o///Yy3Cmfqf/+QDSg==
+	bh=OcG1/0C4V1Fm1gYIxGhXY6yMD1/vw2Ro0f9GEoYjBcc=;
+	b=a2zTJ5V0UcA2tN9o5N4zwbPB1bDFZBPFLPXIcmwGy12BViFEFQOPAyh5pBfnyn/23U1A
+	 VJqkuLYmosdLxsgfGGMCtqnXVrqudtLOkTgME7LdjD0lUKE8Q4x1SRxXZiXw4Zp5wgLMQ
+	 Zx2R2IWQbf1waV+InZdjBSTou432j6pFiCkQJ3vHShfwPjP5MGVNm1jJkdfWI6+hhttHR
+	 bXOw10LHPduJO0SFkbZbrGSv1W5R5F1lbSEgjp5QpozW7k/twXg24Tr1N2gt0TF1TWGws
+	 WGL+AaycTIuua1rpifUctmvIf8hHFDNmuk/06veYYO4zHiDxymKa8YAoi97p3Ou01bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TR9h2Y5f;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UBjYf8of;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lpdgK5qs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="D549R1/Z";
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0836606A330
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0836606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42F7E606A31F
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42F7E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TR9h2Y5f;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UBjYf8of
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3mDvn501815
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:08 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lpdgK5qs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D549R1/Z
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3mpB92149725
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:12 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ze2RCvqGFzMpcoDbPZgtUDKcVv/bJm2qmlVP+zpC7eA=; b=TR9h2Y5fiStmsmI6
-	rG+0lEw+vAc+oBlfHDKqDX4u3HPvDYiYF5guR2INf3+x3HDRjR42IKJbKd+KaB6+
-	mMNLS260IGtbgZaa5qpJNECN5sxbQTdYU3vnZCJVxsOLcz2GEPzxscMdmCLB6N1N
-	fEyCII8SN43GXmBlHoPthn7c/jsAX7PSC16UhTuDZSl89GIWygz4rZ2TZmlkVu/u
-	OB+t+sW+rmW+UnssizzW1Dxj6hHp2oYReN0oCVNjO2DEVWuH54PNKXs/Zmw0+X3u
-	3kq+kL7BZVCfIfDsJktHgUL7OYajgx3JfKSSjfCQ2Fw/RGA2SRIbaB01SiqHHSpR
-	FXIR0g==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juwstspr2-1
+	OcG1/0C4V1Fm1gYIxGhXY6yMD1/vw2Ro0f9GEoYjBcc=; b=lpdgK5qsQFvp6iI2
+	xTgsf1QwvmKsRAB1Wy4xHLQLybaN6jHqEF5ldUMqctkq00XC9YiDmTuCNFNYm7to
+	4PgJOL9gk70QxyJ2xDUy/baQomL44FQzC1sZrhafLp4uTOXaiNYe87kc8zLGYWSE
+	Hhb66fPEs8MwVHB3M6+igxXUebQLTHZbSJ9TZDTDdkyhXqv5xJRHesAbq/gAM9jX
+	JRCqrzcpXgHeOCgnpMxTcG59cMNVb++zHsv2fPUFfTSky8n2krBFPUB6n3inmMXW
+	kihv43o7QQCmcW9Szzhxsc9w9yv6EkXG3hLxhyWzW3QS6/z1hbVvWU1MyGZpZiqN
+	2w7nOA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuu7hys2-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:07 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bc1569e8fbso3496916a91.2
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 23:08:07 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:11 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso5665942a91.3
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 23:08:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798528087; x=1799132887; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798528091; x=1799132891; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ze2RCvqGFzMpcoDbPZgtUDKcVv/bJm2qmlVP+zpC7eA=;
-        b=UBjYf8ofuCmJrWfD0iM0bSqKWKh/enyZXpVTfCPUi/KanraIMnJnN+roEs5bahQLMM
-         miY/ceUYce2mS5YLFMwy0uazHZ7I88Oo27Snnepjo3usZ+lr11gGK4zeO3AuNxad7t7J
-         JrPONPRMqnIjnii41k8S1amGgz9EOHC7Yfk0SwHJ6fUP7jqtTiGxnv4XiE3xPFfHI9/7
-         YeLA4ls80FU5pvcs2taNB+dIwefjwMKLNtlad+1DFn6X28UK27ZS03MzEHtlC3NSb3sf
-         BaXe+Q5I+k01KPh/fugWDeERwKsh69lNHcLfQp+F4XWAT15jVNPxtAB8Ndgn62hp7ypc
-         pvag==
+        bh=OcG1/0C4V1Fm1gYIxGhXY6yMD1/vw2Ro0f9GEoYjBcc=;
+        b=D549R1/ZAUd3CAg3ajNSdJKsYymoyC+oZbk0oxen5mDPB9QmLsAnBU15RMfWY25YnM
+         e2uNBwIUNpdHUmikyneSz2kUvg0nsc6AAcxd6yjS8P5e8JoNu/Abj6tQuZiA32feqHyF
+         yTKaADbFJelhYYATGl1CjrWQ8VvkqKT7QK7NzTO88HyWpNFZ4RrbJeWOCDZ3GXXazfFs
+         kRkd1TKI/BES3vVGaXx/gcBraEj2UICi9TKtVr1/qNMvsrLFLgGD66tvzRJ9FqlWxnxS
+         wOlV6F00MdMkQniMZ7VuWqv1vBrC0URep1oyzvo9chGTzomGRhgkCdG7NZPeyZ4PIqvj
+         wrEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798528087; x=1799132887;
+        d=1e100.net; s=20260707; t=1798528091; x=1799132891;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ze2RCvqGFzMpcoDbPZgtUDKcVv/bJm2qmlVP+zpC7eA=;
-        b=phxsGiYhEWOndnHeWkKsD+2ldkkYe6giu6gMhMA5Edq5waZDI9+RMcZ3b2B8nq9kLy
-         ShdyXPGxcOx1jzl61+51apYCmpm30ac76elPsWnIsWJomscCX7lgKSNEN8ZpcfVy9wma
-         LaFyKIc1k6y4Fz6LqIugr3wc0waMZ9gWyS0ehBXIkm529Wm3a8RD7Olwb3xMKTRH5dld
-         LawKL+Zi/6wVfEUO4K6d5xu69Xk1UTK3OVIi4+Hu31uiEhuiZ5lFgciqvrPOzxxQa6Pa
-         6Ydc/pcVJq0w0zVGkMEG+UzsMbmB7sm84/9qoYU0bYBui/fk1BpXtJS+UxplezMM5Dpq
-         Pgcg==
-X-Forwarded-Encrypted: i=1; AL+hErEm+FzYoT2hw3axGE0nP2PTCjUH4Qx0jBl4SVLuwQOtrIy3+Q2FejQEL+oRj95Zm2CRQZeOsmbiyy+Nk+WB@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5CCMKWuUQvGic1lfY61HXQecCFa/dcjbLMdewzaZUGh4LWeTW
-	9u740wViSIv3nt2nvOaVmwOfyflEwN67tp8owRsVlBgg8U1PhX1ltBBbbbQqew4p5AAen2qIJEx
-	8uZKP+1wPSTyo9wTKMndU2wPeX4BhGxCyYq88E1ZXRLbwPCP/LgM1p607GMgro+1QC4SQ
-X-Gm-Gg: AZFdTZeQhsH23ivmgpQMpjOX/ZFeJGlnboq9/cvk/v46tqtYdDhDAjmF5eqhQjtmi40
-	8LK7edQVIL/T+LiSacmDfFa5DEsASQC2e3iqZoxKKHNU4JrZfZvWgy2qkIRQW/BueYwfXcAAwpe
-	SzLj0ikXENMdSDrG1pL43zi+yt4WnvcLJtiE+RpOVGh5zLP7OZZCjUni+1LOtgVl4w89XuETCTg
-	26jEjcbRHkw5xlEaDRUw0GIg9ytR8cnyUesXyZpxwYzd0y6xaDMUVDI1LZQxo1ZK5CdQqZxqypU
-	BSYM5/rnDQfIv7DK4HlFn+OLGv0I3yyr5e7JYZe1v/KjvLnKduEiLxR8xE0DPUHzgL7cfoiUbT5
-	4iZwY8b8TzzPVMIberM6Y+VvVXpVCRpYuftArkLcpWkpWTZ5Uv3PQ4HuBkZ2WsGtIkE/N1GO1g1
-	EsPYuYwGb0KV/DRD/R
-X-Received: by 2002:a17:90b:2f4b:b0:3bb:a7c5:97eb with SMTP id 98e67ed59e1d1-3bbbb488ed1mr15685764a91.11.1798528086829;
-        Mon, 28 Dec 2026 23:08:06 -0800 (PST)
-X-Received: by 2002:a17:90b:2f4b:b0:3bb:a7c5:97eb with SMTP id 98e67ed59e1d1-3bbbb488ed1mr15685739a91.11.1798528086320;
-        Mon, 28 Dec 2026 23:08:06 -0800 (PST)
+        bh=OcG1/0C4V1Fm1gYIxGhXY6yMD1/vw2Ro0f9GEoYjBcc=;
+        b=LAoDwwjhL0ZWX4xy4iGkwi2FdRc61O88s1t0lFC0BPCzeCRSr80jx/6i/nUST2yfXR
+         z1H+TDYHY6fyYS2XCuVKhhLSeWcMiyLfCmGuVjZk2sHP/3z0YL2wP/6MvqQvk2mDNL9d
+         2fxjOPOeVFEyN/aFn7Sal+eqh9GsGMjwrUu0V3LsNPT0sKI58hoGnU2QgmWoc44+wOQE
+         CrVo/c2axuOCjKR/p74InnrLiUvfYYEYeM0Dz4H1JBymQ/cMLPmKHgAulvthAqjM9m0P
+         NcdInvIA7SEghWsiHQ8QLOWJfyUs8VO42UW/GveAl7ePad5FzaCTGxygTHv0GZXWf358
+         pNeQ==
+X-Forwarded-Encrypted: i=1; AL+hErExXt1vqsKhiyHwLF1HIh16HRDo7hi5R5atZioa08OLJLHeP6y8ua9VKQOBgWkJvWdjkSHnIbRplGBQaZXc@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfgq5tN4sQ3tghq2mIkmtRCSKL+FW0YQ6iTDsAabYIKXtYHP4+
+	K+Q0EQuwCQ6KvNbTE3NeIMH8laz+MRnXT9u/2jT0PKMQjCWhK3SpB1FU446bF2yd2mdbWbpYZ2p
+	VTBWPLTqhor4KihLHylhJOFZR1bmG2a08I/oBKd82u42OixuGF+dAR/uLo+mDMbvmp/SA
+X-Gm-Gg: AZFdTZc4uIF6RhHMCftcV9GxygJdPCXi5YvZ8W0aJt4LCKfFhVqjvbh20mPM/XF8ikY
+	j223RJTWhm6LyPy8AaNpoPt/HQwQMt9Pvx8GziMUL+4T6aC/3CdLGAx/lPhE1UrQ/o1IBSeJJG2
+	29WJw/os3/EmK8NDs4FO4VFrphmHZ2OjdfFLXr+dxKI3aohSw9Elsrw8cEi+kwMDO/hPGifNl5/
+	tCB4TIQ9o395+9OTGEZ/d2WStWy+qf0JBINATWiqtMWjhXxf2MKjDuQGa0JPBnaedLCoA/pCjzY
+	H/zecIJXn68paik5OZR2b3hDwzpelrOb3ucwXMVPP/9QeGcUrcVYwSNBUkS8zPMhWvIbYRv5FLB
+	1JM9L7qaKZclCN6dYF4B1hi5y4X4qEiE4aQ90lTmQU+xct3xUbgYHKlEa2szmWxujbmBDSUI/J7
+	gt741xMOPB/tBUs430
+X-Received: by 2002:a17:90b:35c3:b0:3bb:6e70:cd4c with SMTP id 98e67ed59e1d1-3bbbb7dc1f9mr18859018a91.59.1798528090838;
+        Mon, 28 Dec 2026 23:08:10 -0800 (PST)
+X-Received: by 2002:a17:90b:35c3:b0:3bb:6e70:cd4c with SMTP id 98e67ed59e1d1-3bbbb7dc1f9mr18859003a91.59.1798528090185;
+        Mon, 28 Dec 2026 23:08:10 -0800 (PST)
 Received: from hu-kuldsing-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm26890961a91.1.2026.12.28.23.08.02
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm26890961a91.1.2026.12.28.23.08.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 23:08:05 -0800 (PST)
+        Mon, 28 Dec 2026 23:08:09 -0800 (PST)
 From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 12:37:22 +0530
-Subject: [PATCH RFC v2 4/6] arm64: dts: qcom: sm8750: Add TrustZone
- diagnostic log
+Date: Tue, 29 Dec 2026 12:37:23 +0530
+Subject: [PATCH RFC v2 5/6] firmware: qcom_scm: Add secure logging SCM
+ interfaces
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-qcom_secure_log_rfc-v2-4-e04302779d2d@oss.qualcomm.com>
+Message-Id: <20261229-qcom_secure_log_rfc-v2-5-e04302779d2d@oss.qualcomm.com>
 References: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
 In-Reply-To: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -130,71 +130,216 @@ Cc: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX6ObChAOykS5f
- 4yIgK2bSHE+hIZw0iXJru4DxX3J19+2oeLAqD0lqpHR33X223jS/SJ6+sgknBnaTCbqYwTA+D1L
- XL6DfdazuntpZfg4AygVDQn9XD37IZg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX0BZy+Lj6pADL
- Uqwp8N3O2A0N+ikK4qncoC3LuGHFPnUCCbDToUhXJtWCPXbVeX0Gu9XNyPT+Ltc+5Y6JwMGxzBx
- m/x4X05253WGEObO0iaggfI3/FUViFeyjmE7orgfn1n+73kQjx7fE4Ik60G28NQy22Kd3o8M8J1
- AZQexslzaCiwjN57ns/lpItwwM4qs3WL4nDMeUNUV886YKBNf1HYU68mZbfGsD04OLo8CiJ7aw6
- OjVJV7Ft7QPwqRk4MYvpD5DR15RjFmNimb0DZFvoNJjalgDMP+NGjvM6oof3ud1gelzZrv6h0eb
- kBcTwx3mgOSqjrSFy+91cikMo0mVJA/iQFFS9u6UOZeQu3LJd+mRpt5EIM0qwphQ0aIB5GoWLGu
- JzRtOKnkJK3gFFRwpw2CRC7Jb7IYc5kRP5fGxnm5mQ8zKwV3rO0IB+P1f3ezBHR+Rh4wOZjpoY1
- sYjbRSqpwV/i/jHXNSw==
-X-Proofpoint-ORIG-GUID: mbPz5OAzkWlVA19hTi3_jFgke_LcJubB
-X-Proofpoint-GUID: mbPz5OAzkWlVA19hTi3_jFgke_LcJubB
-X-Authority-Analysis: v=2.4 cv=P9yvFSAu c=1 sm=1 tr=0 ts=6b335c57 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX2Bdb8UkH6+BD
+ uSK3zX8rYugiISMKCxQkBEx/sCxliHqWeHNclFDIr6na5ZFP57vJP9jcqnpb3lB7jEWnv7PVut1
+ eCO7ilQHkQbTApL6QBfj2rAoxBuDQQA=
+X-Authority-Analysis: v=2.4 cv=QqfLTlyd c=1 sm=1 tr=0 ts=6b335c5c cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=rlOcZcq0cjlgI_RYL5UA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=nBqeVsBJI7n5EufMXv4A:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-ORIG-GUID: R_nzYq0Dxl57MtR4SBWCTREeWyaMBMvi
+X-Proofpoint-GUID: R_nzYq0Dxl57MtR4SBWCTREeWyaMBMvi
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfXzf5INTzekY1G
+ IkahYjadomGQmLm8Rddry5WaE8/pYnGsyZEiMpc4IKLPbl5I6PAaX9ffT/hJ1Vpn5w6hdGiGZae
+ uKMFr5fVURA4FINuyyfVfQU/hn49XjZAaLiVM0j9Hd93AXjUddVvIi1YZRtj4L7NK2h1aOCIf16
+ peYmgJh0cILrAzxL5cNdNENi58pmo0b8tZhfoTBAFofDv8hvqQqW2Q2DZwxDXe5dP94uS09Q/WI
+ OV4RVFOsTlawrC7sTFwdtLk56kmJi24ufRy30CJtFZ/Sechm6xlw3aygDbtx/uiZ+gCeKzF+w49
+ KLXHw4ad93ALcoyhQlsdRVvVrzbgd6n/Ld4/siUq4Zz/xqdlctnIOkJfj5Itd56PDeEiDqsR94q
+ ZvgQ10TpPm7hNhYPe5UUx/99LRxxnGt8NyX85LpIEndZ37gfidid/yh9a63bdC7T2Iy0sT/jWI9
+ 4mVys2HcDd6rmbct9hA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_01,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015
- bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0 suspectscore=0
+ lowpriorityscore=0 adultscore=0 malwarescore=0 clxscore=1015 phishscore=0
+ priorityscore=1501 bulkscore=0 impostorscore=0 suspectscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290028
 
-Describe the IMEM location containing the TrustZone diagnostic buffer
-address on SM8750.
+Qualcomm secure firmware provides SCM interfaces to query the
+availability and configuration of secure diagnostic logging, as well as
+register a shared buffer for QSEE logs.
 
-The firmware-owned diagnostic buffer is 12 KiB and its address is
-published at IMEM offset 0x720.
+Add helpers to query the diagnostic feature version, encryption status
+and plaintext log availability. Also provide an interface to register an
+HLOS-allocated QSEE log buffer with secure firmware.
+
+These interfaces allow secure log consumers to determine whether
+plaintext logs are accessible and establish the shared buffer required
+for QSEE logging.
 
 Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/sm8750.dtsi | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/firmware/qcom/qcom_scm.c       | 109 +++++++++++++++++++++++++++++++++
+ drivers/firmware/qcom/qcom_scm.h       |   6 ++
+ include/linux/firmware/qcom/qcom_scm.h |   6 ++
+ 3 files changed, 121 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-index 798936179cbf..d467a50d0940 100644
---- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
-@@ -5777,6 +5777,21 @@ tpdm_swao_out: endpoint {
- 			};
- 		};
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index ee2d801892b0..242dce5775dc 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -410,6 +410,38 @@ static bool __qcom_scm_is_call_available(struct device *dev, u32 svc_id,
+ 	return ret ? false : !!res.result[0];
+ }
  
-+		sram@14680000 {
-+			compatible = "qcom,sm8750-imem", "syscon", "simple-mfd";
-+			reg = <0x0 0x14680000 0x0 0x1000>;
-+			ranges = <0x0 0x0 0x14680000 0x1000>;
++/**
++ * qcom_scm_get_feat_version() - Query a secure firmware feature version
++ * @feature_id: Firmware feature identifier
++ * @version: Destination for the firmware's encoded feature version
++ *
++ * The returned value is feature data, not a firmware status code. Its
++ * interpretation depends on the feature being queried. The destination
++ * is updated only when the SCM call succeeds.
++ *
++ * Return: 0 on success, -EINVAL for a NULL destination, -ENODEV if SCM
++ * is not initialized, or a negative error from the SCM call.
++ */
++int qcom_scm_get_feat_version(u32 feature_id, u64 *version)
++{
++	struct qcom_scm_desc desc = {
++		.svc = QCOM_SCM_SVC_INFO,
++		.cmd = QCOM_SCM_INFO_GET_FEAT_VERSION_CMD,
++		.owner = ARM_SMCCC_OWNER_SIP,
++		.arginfo = QCOM_SCM_ARGS(1, QCOM_SCM_VAL),
++		.args[0] = feature_id,
++	};
++	struct qcom_scm_res res = {};
++	int ret;
 +
-+			#address-cells = <1>;
-+			#size-cells = <1>;
++	ret = qcom_scm_call(__scm->dev, &desc, &res);
++	if (!ret)
++		*version = res.result[0];
 +
-+			tz-log@720 {
-+				compatible = "qcom,tz-log";
-+				reg = <0x720 0x8>;
-+				qcom,tz-log-size = <0x3000>;
-+			};
-+		};
++	return ret;
++}
++EXPORT_SYMBOL_GPL(qcom_scm_get_feat_version);
 +
- 		apps_smmu: iommu@15000000 {
- 			compatible = "qcom,sm8750-smmu-500", "qcom,smmu-500", "arm,mmu-500";
- 			reg = <0x0 0x15000000 0x0 0x100000>;
+ static int qcom_scm_set_boot_addr(void *entry, const u8 *cpu_bits)
+ {
+ 	int cpu;
+@@ -1128,6 +1160,83 @@ bool qcom_scm_restore_sec_cfg_available(void)
+ }
+ EXPORT_SYMBOL_GPL(qcom_scm_restore_sec_cfg_available);
+ 
++/**
++ * qcom_scm_query_encrypted_log_feature() - Query secure log encryption state
++ * @enabled: Destination for the firmware's log encryption state
++ *
++ * This legacy query does not report plaintext availability or QSEE buffer
++ * access requirements. A zero result does not establish HLOS log access.
++ *
++ * Return: 0 on success or a negative errno. The output is unchanged on error.
++ */
++int qcom_scm_query_encrypted_log_feature(u64 *enabled)
++{
++	struct qcom_scm_desc desc = {
++		.svc = QCOM_SCM_SVC_QSEELOG,
++		.cmd = QCOM_SCM_QUERY_ENCR_LOG_FEAT_ID,
++		.owner = ARM_SMCCC_OWNER_TRUSTED_OS,
++	};
++	struct qcom_scm_res res = {};
++	int ret;
++
++	ret = qcom_scm_call(__scm->dev, &desc, &res);
++	if (!ret)
++		*enabled = res.result[0];
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(qcom_scm_query_encrypted_log_feature);
++
++/**
++ * qcom_scm_query_secure_log_status() - Query TZ and QSEE log access policy
++ * @status: Destination for encryption, plaintext and HLOS-unmapping flags
++ *
++ * Return: 0 on success or a negative errno. The output is unchanged on error.
++ */
++int qcom_scm_query_secure_log_status(u32 *status)
++{
++	struct qcom_scm_desc desc = {
++		.svc = QCOM_SCM_SVC_QSEELOG,
++		.cmd = QCOM_SCM_QUERY_SECURE_LOG_STATUS,
++		.owner = ARM_SMCCC_OWNER_TRUSTED_OS,
++	};
++	struct qcom_scm_res res = {};
++	int ret;
++
++	ret = qcom_scm_call(__scm->dev, &desc, &res);
++	if (!ret)
++		*status = res.result[0];
++
++	return ret;
++}
++EXPORT_SYMBOL_GPL(qcom_scm_query_secure_log_status);
++
++/**
++ * qcom_scm_register_qsee_log_buf() - Register an HLOS-owned QSEE log buffer
++ * @buf: Physical address of the buffer
++ * @len: Buffer size in bytes
++ *
++ * Return: 0 on success, a negative errno on call or validation failure, or
++ * a nonzero firmware status if registration is rejected.
++ */
++int qcom_scm_register_qsee_log_buf(phys_addr_t buf, size_t len)
++{
++	struct qcom_scm_desc desc = {
++		.svc = QCOM_SCM_SVC_QSEELOG,
++		.cmd = QCOM_SCM_QSEELOG_REGISTER,
++		.owner = ARM_SMCCC_OWNER_TRUSTED_OS,
++		.args[0] = buf,
++		.args[1] = len,
++		.arginfo = QCOM_SCM_ARGS(2, QCOM_SCM_RW, QCOM_SCM_VAL),
++	};
++	struct qcom_scm_res res = {};
++	int ret;
++
++	ret = qcom_scm_call(__scm->dev, &desc, &res);
++	return ret ?: (int)res.result[0];
++}
++EXPORT_SYMBOL_GPL(qcom_scm_register_qsee_log_buf);
++
+ int qcom_scm_restore_sec_cfg(u32 device_id, u32 spare)
+ {
+ 	struct qcom_scm_desc desc = {
+diff --git a/drivers/firmware/qcom/qcom_scm.h b/drivers/firmware/qcom/qcom_scm.h
+index 06d750814d09..ce77abd5e281 100644
+--- a/drivers/firmware/qcom/qcom_scm.h
++++ b/drivers/firmware/qcom/qcom_scm.h
+@@ -114,8 +114,14 @@ int qcom_scm_shm_bridge_enable(struct device *scm_dev);
+ #define QCOM_SCM_IO_READ		0x01
+ #define QCOM_SCM_IO_WRITE		0x02
+ 
++#define QCOM_SCM_SVC_QSEELOG		0x01
++#define QCOM_SCM_QSEELOG_REGISTER		0x06
++#define QCOM_SCM_QUERY_ENCR_LOG_FEAT_ID	0x0b
++#define QCOM_SCM_QUERY_SECURE_LOG_STATUS	0x0f
++
+ #define QCOM_SCM_SVC_INFO		0x06
+ #define QCOM_SCM_INFO_IS_CALL_AVAIL	0x01
++#define QCOM_SCM_INFO_GET_FEAT_VERSION_CMD	0x03
+ 
+ #define QCOM_SCM_SVC_MP				0x0c
+ #define QCOM_SCM_MP_RESTORE_SEC_CFG		0x02
+diff --git a/include/linux/firmware/qcom/qcom_scm.h b/include/linux/firmware/qcom/qcom_scm.h
+index 48e627079e97..f33dfb58a641 100644
+--- a/include/linux/firmware/qcom/qcom_scm.h
++++ b/include/linux/firmware/qcom/qcom_scm.h
+@@ -61,6 +61,12 @@ enum qcom_scm_ice_cipher {
+ 
+ bool qcom_scm_is_available(void);
+ 
++int qcom_scm_query_encrypted_log_feature(u64 *enabled);
++int qcom_scm_query_secure_log_status(u32 *status);
++int qcom_scm_register_qsee_log_buf(phys_addr_t buf, size_t len);
++
++int qcom_scm_get_feat_version(u32 feature_id, u64 *version);
++
+ int qcom_scm_set_cold_boot_addr(void *entry);
+ int qcom_scm_set_warm_boot_addr(void *entry);
+ void qcom_scm_cpu_power_down(u32 flags);
 
 -- 
 2.34.1
