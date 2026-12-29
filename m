@@ -1,93 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561356;
-	b=kHOfKxAOJHOWjSG57BOEmNPW7Zd5N7u7WEQZvfZLYU4jx+0fjIgRyhzRsdqZWj87j5Pl
-	 L0DMMb3FjTXMiT+rMn0LYzJRZyFXRH1Fe3pXS7C2QRwKO34OsXoe4Twh8xKDV9+0JFE4/
-	 P2eAGMDjRiyNUvpEDB+DPVVLdjfqeT29ZmTknB7N5p9n5rur1SuVf6eeiCY8BUms2GOxE
-	 QydCK54rBeKTfABg/vU2M1//3Fqa/bbz1uh2O9N9qR73TzIyFhXCSQFzcnYQJhnFU2AcP
-	 e1F5qpyh4020OdN0TgVAzZnbdL/K53cRd2NC1gHJy0+WZX3YEe+/gWxuLPxbaks88Lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561356;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mUrwlASlN429eAi4ZGcUxVyrXvupp7/Nwuo8ZYUiroU=;
-	b=n4ZARmplxfglpkPuI86aUeng4VSJcrgnpIpxOywdyTIdBrPOmphIPf45I4tJi5rf25/w
-	 229zyKn8hH6NBEX/QYnyMiA3mt1P9T4JiHOIS7NRy95RnUsCKW6MnFlLhgJtoUK7giNiA
-	 1UxJCR326fQybywzPc7Qnhw1DEgtwPufZr4OrALw4QngcANS4DQ9uEtji96+4WntqL5Tj
-	 4mKY4hhMNDbJnCeuIqY7IqLSzm3JANMmdvW1ar14k+Ak1XTSJOlq30tAHZnjA8o3A/Ty0
-	 3UABeIMeMXxYivomOGbSak53WAKGxNz4HSEOt4Tnyo798eVEXrVPvOA7Nxa2BU1fX3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOhk2irs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798561547;
+	b=zc/58DucOg3P+BV8gcN6mnC3+0mqJfxhWbADNEGU/S8CQvuuXW/a6lCKyb3zDEjdq7qJ
+	 jy4iQ+UAKkiC6GV5UBbzKdn+0LqlsAhJZRfXArABymad6u+Ab0E/GAg9EUlSktoklRe//
+	 7NPx4NH/WZspcKPCfOfe+d/KoRFKE3TWU3X9Ns6nzpc/gnATLILf4GE8Vdc7D9gEDIoqw
+	 WvESiseWtGXPBr3ldGri7UFiTbjyw2UZO/EzhsB06vi/bCJMTBB2FagX6EW3wDS8Ouh1q
+	 WmWhyKoCTkXCrttKaWMY4WeFaQakZ53cjESEfysXQWULuR1AlrTsVHJDtokFe/FeMIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561547;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=tr1Er6o7Kt/jsZdSWiyEOvnK1WDEemYUcAUNMZVMGK0=;
+	b=2V3SUPcd6uIr0Q4LoB9x1DJ1BnKpOOMYtp2cQ0NYOnE73LAivcmKTgaaTExU3i8xsyP4
+	 WkjzU46E/rHDpdIsEnnPSmoiuhiqewFum/V672sn+3Jb7fw225czKPITMRPwT07Y7DyB0
+	 43yW1uuW8ZMjiYWOwv626bClVcHNrNst/gMZiUa0SqLTmE2OKjOjKFpiSJ95RzIca4xQk
+	 7xvjg1DMZChYEkAbgwY3YTVZPrbfj1FYBkjTM7bk3kIwZLaSAr1WObMWpjk8mMPcm7+l3
+	 twNYZspsx52e2iZ6SGezXwEpFlebnyqpg7wriF2hDul8wiF7mOaBGV/Ua3aiMxXdoeQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXvvqFih;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44795606A50A;
-	Tue, 29 Dec 2026 16:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6EED606A31F
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 16:25:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOhk2irs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561356;
-	b=TKCBgy40R2EsB8YMs0ZVQils1wpCInyZrFIEjaMR4igRS6XSNxIGcx6wIBNuEJBpvftQ
-	 c+CuJm8n7Oy9C3y/e7Czz8TnKCYPfcKiPiKlVYvlof/2VzD+6onVhmOK9LLpY05h2q8e1
-	 YWU6daeuvVtzFL4L21IZsIkeg1VugxyWIzjoI7K1KXNYk0pbeMW0lhsY0xMkF3cHXGvSn
-	 tNYzChWMcXdmcJXBG1tP01HSLBgxTtqxLnXQNb0pu+n9h3b1BVxOus4MPgms0g2ukFG25
-	 IeLsZVgNn/zC3TaBwFbLgHr8YpeYJfWsEKC/+hqM1xGPtZjeLzS7jmwleGTgTyMdIrQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561356;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mUrwlASlN429eAi4ZGcUxVyrXvupp7/Nwuo8ZYUiroU=;
-	b=jxuwD5VywJJvT/lfqahXQL2ftTJjemRLL0xsjps2bR6s1ZOwNR2JA+l+c87IvI6ewh9d
-	 DoK8j1H795IHWi4yuOQmnR+Xw8zn4nbxaYOVbhsWIQNd5GVbPRnil2q/2f4WnbA3SfSUd
-	 W0ULd+RWlEjrWXDuRbfcI9Y+ompor3WTiRpDW8qkeKane/ODhLEyjNqs12Wvj5mygkROL
-	 lNHHKiz59aWC63QKjzzWzA/0y3j0GuG9oBUz49QWz/P2DVTQDpdyqjKQjKAY7bxNmqNHO
-	 1jL02zQwNo2jbsEYNGUcId31n+pYJh3+OH118/07OwU+dAZL1S2cKuLGK7reoTEgEaA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 878421F00AEB;
-	Tue, 29 Dec 2026 16:22:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QXvvqFih
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620241F000D9;
+	Tue, 29 Dec 2026 16:25:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561356;
-	bh=mUrwlASlN429eAi4ZGcUxVyrXvupp7/Nwuo8ZYUiroU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=cOhk2irsCD7kK1Gemge9qtWRM8GeJtxRIEpOrQxu//V0dm8SKRuEEmqkpBriaXJ/0
-	 9gufiUb8CejNtiyKKfobXvzNm5gyjuZGzT3ZE7ML2JNfkSYnlSarqVRFW66WrK/4Oq
-	 3xajIC5mJKMjhoD0Avytq3Ryz6RRSHPbA1SxXBQuO74IghKzJz442OfGANxzt8cKIu
-	 C7LeXHlS4JOKrqfWQmBeAh6loUb1FhSp55DMSsZ6/+3ISlpUDFpPknNRXf0YTkThRa
-	 QPZrqVHMRun2GITgIRue4iwcmIF38aWOHbXP4u9Uf1ioaIr8jkFikDp3rMrIdsHKwh
-	 Cxvo0dD4A6RoQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 12AE35878C;
-	Tue, 29 Dec 2026 16:22:35 +0000 (UTC)
-From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH 2/2] drm/msm/dpu: fix transposed PCC matrix in
- _dpu_crtc_get_pcc_coeff()
-Date: Wed, 30 Dec 2026 00:22:35 +0800
-Message-Id: <20261229-dpu-ctm-pcc-fix-v1-2-87a29ea6a672@gmail.com>
-In-Reply-To: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
-References: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
-X-Mailer: b4 0.16.0
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798561546;
+	bh=tr1Er6o7Kt/jsZdSWiyEOvnK1WDEemYUcAUNMZVMGK0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QXvvqFihdiwO7jgcED8MOTkvoUPFJAtePgg+w36OKQ/JAigx5+g5f7UTv0FJ3q2ez
+	 IiEcFeN7/JsCBuWH0ymGdH0u/+J2YOnW6DZzXLP9dgqsUcl7UZUKXQ9hAvS1lqWaYA
+	 VFM7hN5sc0JqWQ+qDOulUVaqZ03tVubJxRbhHIP/ARK330qkZLhAQv1PpRINs23pv5
+	 RXZ5/VsTq11MC0+wZEAX4+kOZbMkSoagbpNd8/aj+g5hXCxAD1+Nd+ig5w4B410QyY
+	 HG68Av5nqpY63RZ6hRGwm+cQQcDm0Rg4k9DBAHjG6fOU+Qucy7a6uIlK+Fty5DeXH3
+	 X3eywg5XVCAIQ==
+Message-ID: <sashiko-outbox-291766@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 02/10] drm/bridge-connector: attach the DP
+ subconnector property
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261229-drm-msm-bridge-connectors-v2-2-24c961ad07cc@oss.qualcomm.com>
+References: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
+ <20261229-drm-msm-bridge-connectors-v2-2-24c961ad07cc@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -97,64 +61,97 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561353; l=1841;
- i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=KRdSLK0ImmA4opnxqVHwPffPROGuccKj9MR7gN7s2iM=;
- b=Rj4t2dr2LjDkK6VCujATm0m6j75CnIiaGjQGgPKjrn9Sq999zjit+fF1DT0yZpHYJLF/WF2r3
- G49qqOSDF6bAgCaby2aYhxNMbxWi6NlSceq4+jL0WhEjOJUH8dmT+Ib
-X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
- pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
-X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
- with auth_id=1923
-X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
-Reply-To: zeshimengxin71453@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 16:25:45 +0000
 
-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] drm/msm/dp: NULL deref in drm_object_property_set_value() on
+  non-DP bridges
+- [Medium] drm/bridge-connector: Acer Aspire 1 loses DP subconnector due
+  to USB type
+--
 
-dpu_setup_dspp_pcc() writes cfg->r.{r,g,b} to PCC_RED_{R,G,B}_OFF,
-cfg->g.{r,g,b} to PCC_GREEN_{R,G,B}_OFF, and cfg->b.{r,g,b} to
-PCC_BLUE_{R,G,B}_OFF, so struct dpu_hw_pcc_cfg is row-major by output
-channel.
+commit 14b9bdc6528704d99b5ba926cf5e484c7cc9b264
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-_dpu_crtc_get_pcc_coeff() previously assigned the row-major DRM CTM
-array into columns (cfg->g.r = matrix[1], cfg->b.r = matrix[2], and so
-on), programming the transposed matrix into hardware. Assign each row
-of ctm->matrix to the matching output channel row in cfg.
+drm/bridge-connector: attach the DP subconnector property
 
-Fixes: 4259ff7ae509 ("drm/msm/dpu: add support for pcc color block in dpu driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
----
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+This commit attaches the DP subconnector property in
+drm_bridge_connector_init() when connector_type is
+DRM_MODE_CONNECTOR_DisplayPort, and removes the open-coded attachment from
+msm_dp_drm_connector_init().
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -806,15 +806,15 @@
- 		return;
- 
- 	cfg->r.r = dpu_crtc_convert_s3_15(ctm->matrix[0]);
--	cfg->g.r = dpu_crtc_convert_s3_15(ctm->matrix[1]);
--	cfg->b.r = dpu_crtc_convert_s3_15(ctm->matrix[2]);
--
--	cfg->r.g = dpu_crtc_convert_s3_15(ctm->matrix[3]);
-+	cfg->r.g = dpu_crtc_convert_s3_15(ctm->matrix[1]);
-+	cfg->r.b = dpu_crtc_convert_s3_15(ctm->matrix[2]);
-+
-+	cfg->g.r = dpu_crtc_convert_s3_15(ctm->matrix[3]);
- 	cfg->g.g = dpu_crtc_convert_s3_15(ctm->matrix[4]);
--	cfg->b.g = dpu_crtc_convert_s3_15(ctm->matrix[5]);
--
--	cfg->r.b = dpu_crtc_convert_s3_15(ctm->matrix[6]);
--	cfg->g.b = dpu_crtc_convert_s3_15(ctm->matrix[7]);
-+	cfg->g.b = dpu_crtc_convert_s3_15(ctm->matrix[5]);
-+
-+	cfg->b.r = dpu_crtc_convert_s3_15(ctm->matrix[6]);
-+	cfg->b.g = dpu_crtc_convert_s3_15(ctm->matrix[7]);
- 	cfg->b.b = dpu_crtc_convert_s3_15(ctm->matrix[8]);
- }
- 
+> diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu=
+/drm/display/drm_bridge_connector.c
+> index a30938ec1a3e7..e2f7f7733e968 100644
+> --- a/drivers/gpu/drm/display/drm_bridge_connector.c
+> +++ b/drivers/gpu/drm/display/drm_bridge_connector.c
+> @@ -1148,6 +1148,10 @@ struct drm_connector *drm_bridge_connector_init(st=
+ruct drm_device *drm,
+>  	    IS_ENABLED(CONFIG_DRM_DISPLAY_HDCP_HELPER))
+>  		drm_connector_attach_content_protection_property(connector, true);
+> =20
+> +	/* The DP subconnector property applies to DisplayPort only. */
+> +	if (connector_type =3D=3D DRM_MODE_CONNECTOR_DisplayPort)
+> +		drm_connector_attach_dp_subconnector_property(connector);
 
+[Severity: Medium]
+Does checking connector_type =3D=3D DRM_MODE_CONNECTOR_DisplayPort drop the
+DP subconnector property on Acer Aspire 1?
 
+In sc7180-acer-aspire1.dts, mdss_dp terminates in the acer,aspire1-ec
+bridge, where aspire_ec_probe() still sets ec->bridge.type to
+DRM_MODE_CONNECTOR_USB.  Its USB-C DisplayPort output therefore loses
+the previously exposed subconnector property through the series.
+
+Updating drivers/platform/arm64/acer-aspire1-ec.c to report
+DRM_MODE_CONNECTOR_DisplayPort before relying on connector_type would
+avoid this regression.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/dp/dp_drm.c b/drivers/gpu/drm/msm/dp/dp_=
+drm.c
+> index 1e2ba6db8f167..fdbfb026e0ca2 100644
+> --- a/drivers/gpu/drm/msm/dp/dp_drm.c
+> +++ b/drivers/gpu/drm/msm/dp/dp_drm.c
+> @@ -379,14 +379,5 @@ int msm_dp_bridge_init(struct msm_dp *msm_dp_display=
+, struct drm_device *dev,
+>  struct drm_connector *msm_dp_drm_connector_init(struct msm_dp *msm_dp_di=
+splay,
+>  					    struct drm_encoder *encoder)
+>  {
+> -	struct drm_connector *connector =3D NULL;
+> -
+> -	connector =3D drm_bridge_connector_init(msm_dp_display->drm_dev, encode=
+r);
+> -	if (IS_ERR(connector))
+> -		return connector;
+> -
+> -	if (!msm_dp_display->is_edp)
+> -		drm_connector_attach_dp_subconnector_property(connector);
+> -
+> -	return connector;
+> +	return drm_bridge_connector_init(msm_dp_display->drm_dev, encoder);
+>  }
+
+[Severity: High]
+Can removing drm_connector_attach_dp_subconnector_property() here cause
+a NULL pointer dereference on non-DisplayPort bridges?
+
+On single-DP boards whose mdss_dp ends in a non-DisplayPort bridge (such
+as sc7180-ecs-liva-qc710.dts with its algoltek,ag6311 HDMI bridge),
+mode_config.dp_subconnector_property is now never created.
+
+However, msm_dp_display_process_hpd_high() and msm_dp_hpd_unplug_handle()
+in drivers/gpu/drm/msm/dp/dp_display.c still call
+drm_dp_set_subconnector_property() on every non-eDP output, passing the
+NULL property to drm_object_property_set_value() which dereferences it.
+
+This is fixed later in the series by commit "drm/msm/dp: guard
+subconnector setup on the connector type", so ordering that patch before
+this one would avoid breaking git bisect.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-drm-msm-br=
+idge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com?part=3D2
