@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585002;
-	b=K9x3XMb/ZaHeo1Thqnd7tulTzZ9kgKM92JmfCu2BayGAlB7ksie+HYPph81txDmZ9NCC
-	 ud6M/0J3oLLFyhnH8Y+zkK215jvwfX/6+8JEJAvOaILcXKt8b2QdN1f92P3UAlZf0P7Fq
-	 VgyRsUzvF7EzOJwUYv4BCxE/9vQFW+yItoGgxI5LZCX4N269UrsZH9Qv/yBZZC9oKBc4A
-	 5eIOLeklYa9/Pfwig8FiVxbP1o8pIuhFKuwl7jW2sgwCSvdBr186zfX7C6JUwBOImGU3a
-	 pdcSFeRs7eIYlhMRzrkJxMYBihNMW0S6itEsH0zN9/m1Rr623zXuwHm+EaGwIIYn9/A==
+	t=1798585042;
+	b=2BnjrXDEDdgUm92WeoOF+Y9hKhbSbos8tvzqioN5n+TD9+XH0TcllZktXHyyi72SZn0u
+	 XcMrGiS1csXetMkYrZJa7qN56BBN0K6STLNa3lrcPg7F36HXY8kGGDV2bkkWVs2Dix5jt
+	 p5n+lKT9zmdqXNozrZ2q5UvsQjJw5Cae8YoS8M5Mi7LHzObPHRExkUSRKJTtdTMxv+em1
+	 Keqov90/i1KjFfD9IGayiRdpsZr9QkKIGLEBTaOaJPtZFLWIn1t+3VMng+7Ic5CdPlzqv
+	 w2JAZ+glodhmP7dhHL0IcEBB1rplL/TJs4Up0SvC713fd2AmUoR7M+BQlwf2r1RLXsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585002;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
-	b=V1auMPaaACxpaT3v8Z7Hfm3zT0Ss81lu5V1F5I6maW/1yc9hFjIVlxiP1RUe/HFZvKbO
-	 VO0ipZBLDCvs+8HB7Vq4HEgVRD4S+ruzjb7Pfbwfi9OpYxn4aGFpW+XCJHIMmJ3kUkR7o
-	 N/5GBst+/hYtIjrnyVJ1fxczBLdmZ/syt1+20hUpRw0i14dBjsIRjkeKiZydSIpT76TKj
-	 eQrqjotXWdYynYPKgdu8yn193ObBqqDUefkGdths3YxhkQtrhiJrZIzqOY555rhKD7PNo
-	 fRW72xO6YFgypsmWrMhf35WxzEHXYFsImZgAsPWECZBsqlD+NpU27A5pnVi4cQs7aCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585042;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kjRT3Kesl+6jufHC/2E+jpqgQG+s4r17br4g6+l8oqI=;
+	b=lE8fQRFS/xRiCACHZN0CnaEQC/ixVuB4og/EDpyb3SBQu+iz9Aes6zVlkmylrlVg4vFQ
+	 C3289souBSIjUGaCVe84LSIyYN/bI2K/M9uw4edZ2PpPGnL6RSFvvGiaRg48GtGFuS4Di
+	 Vfq+El8xsZdLD7ApqAv/12CDJYxkkT1rUBl2tBjX5OV9ZxD21sw2ovmcPG5k3QgRGLf0e
+	 a2yui0rqvKaJKSz4MkfoYCcZIYffgUImz3xUj9M+e+eOtsRNvyRx1ztz4o+mRONhvxEpP
+	 IdDVnZF65hEPPsukQHCVemstEwDG3LQdic4LPwQf10E59vzgzXxqQ/6qAk9wHVNDclA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQO4Hvq5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A213A606A683
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 22:56:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A213A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6DC606A31F;
+	Tue, 29 Dec 2026 22:57:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94caa6bc4d1so899243685a.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 14:56:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798585001; x=1799189801; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
-        b=LtV9fCQAzDLp8ellDSL3w7bBW/tMUgEUnIn4KbQQxCu52s3ptde2fumSdwVLqERzHJ
-         f88H3fYlVVpD2YuZ4zMv2gmDc1wfamQ4KD4fzvRhe2QKSFMP1a5HXlXy+kS/YCD+cmm2
-         QlI/5ugafqoSvTHK7IfzvvDgicQiFyuAYy7ZfYYephbEOND+7pcpAbcBrDUhwNopXHnM
-         spqe521Zz1N9UN5kV23cZNW5QCOsusne9GqU9wpiIN7p7z0sw+80Ip0q16LV1T4UVUOp
-         bopfjIwj2auQiAQmfsqdXubLyRdghb4PWTP/3iUWaCdAGrWQh5vG4EC2TQ+fKRk7cds4
-         Fqlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798585001; x=1799189801;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
-        b=Z/mdKBCHSI2ohPw1K9NaTc+iud7RKtaKP+3LU7cFKUKM30eAa3jlVie6s5zOC9Dzba
-         S+ZkT2keNZghFLGPqVZKcMmMuubl8u3SRwlD8+abf6k8AbFQZGR3ZhJUjp48sqCQVXgk
-         bhJ/Xqx2in24d9gZGcIpklBaxD3tuozTceDVXkfEc0XMcGj8sPqxxmtJzgE7z7XZQ9s/
-         49DsDy5WN64IPwnmymaniBACrAl3E58/D+lZZAMAU8TRTCdNf/3bPf6HdTeFPyn1AkYU
-         OjsN5D1+nbT9/ORDioocXDxPIc6M+PtkVLi8NbaxowidKHNVqBgp6797KfXQIowUAlyC
-         kQ9g==
-X-Forwarded-Encrypted: i=1; AL+hErEhllE7UNvXrVqR5tX3saMSMA8J8fms8ULVNvvB4ke/j6XfG2CvSRP5TpuMuvblRfviCmswqMERGmfJP+Q1@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgY+Haznwyp8Y2mPKPU4da9CfYGXS/OHKlodu7+Z7Hyg67qEXR
-	9qQ9aJ/RZeG8ccm8NQ/Mxo+EczqHewIxrhQxeNybieR9EVMUt4h4cfk=
-X-Gm-Gg: AZFdTZegRzPZ+C0Ip90uT8B2QypO0s+fHARpEjhTd3xezYXR+Y9/hRg2P+qgZoJIana
-	d/XrZgP+drVT9hRU5orcOC4a61iciNPJGoLybKwvEsyoFPjgU0LQ1R7FJpi/2rZK3Q5fH4bHQCM
-	bvRuH5ylrlNHzsEOAyz4/sNs8HsEoOdks3uQIpYf3F8jMh95mYWcSNYg7ovTMK/7VnGfPupddhY
-	iGPvauBXXx6DjPC3LGIkiXC9hnFRWnWpPwlyU3YmAL/eMdCRkmq/Ye6/ta5LwFytiOmXM1Gs0DP
-	l8sxOrbdOnCn/Ka95I6OpFzZ3I6xStOG8LB+DEz8ceZ8Kgfb94qU1czfA/avI0R6GFvDXLhEpa2
-	4P3Qg9mExwOQF71Stk+7f9mVrcpVn3TrD/rUdhOyZDyOH1pQMcxrf4EG+VTHoX4+sJ1kxxLeplr
-	TbTtGDgk6MmyXieY7GHzrIE9mjBqNDX28BtnpPLPXp8/1TY0T6hh3OP/f5+kLr/BlWVUd7S6pR4
-	aMHhkwSp+2srTac1aaxA9nzDXsgUcz1Wn2CoTNHEtr4TUHCx+tuD1aB63YZfXknMyijpUPji5x/
-	f5O49rIA5tjeqgzF4BZbsKtl6CtPYl/bGaKYHe7OLRo8z20qRuln9P2iFDVW5OOcMYFZwkTs4rr
-	HYkkvwWVLhTK/Rayy+2A=
-X-Received: by 2002:a05:620a:c41:b0:94d:4dcf:4e71 with SMTP id af79cd13be357-9562926311fmr3963125185a.2.1798585000544;
-        Tue, 29 Dec 2026 14:56:40 -0800 (PST)
-Received: from earl.dab-ling.ts.net ([2601:46:900:b332:15c3:6348:9e4c:d2b6])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfafaadbsm2485024785a.30.2026.12.29.14.56.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:56:39 -0800 (PST)
-From: Burke Cates <burke.cates@gmail.com>
-To: andersson@kernel.org,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] arm64: dts: qcom: glymur-asus-zenbook-a16: Protect the OOB QUP clocks
-Date: Tue, 29 Dec 2026 17:55:24 -0500
-Message-ID: <20261229225524.52753-1-burke.cates@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQO4Hvq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F317A1F000DA;
+	Tue, 29 Dec 2026 22:57:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798585042;
+	bh=kjRT3Kesl+6jufHC/2E+jpqgQG+s4r17br4g6+l8oqI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UQO4Hvq57AxL/EXFllug3ifL8F/gSmff1bXRTcyUwiBsOi4JuTj39wSx+pl1WrZQu
+	 jqeJcQ16bSVAkEmGO7CwcjTo+/SjW1UuaLabFVovVIjDo+U5h6kOSM0zvmpJq3zl6H
+	 /KyZCrnE33NMlDMwI2p/OOume0ZqukcSmAFT4A9sdCGowDS0DlSZejxfxrzatLTHZr
+	 HNuA4nc1s8DrCrZ/tSYGn0tV79PLumVbMMkmiE9MFFly78AWxOYUtcRgx9ffSyCADY
+	 XK2lqtcGJ9jpKXwTSNNP62sjqqlKWr59W8mtjyGxOcCAu6RF4zpnNO1JmZsTv7wXOc
+	 W5b6sQ7Uc3CYg==
+Date: Tue, 29 Dec 2026 16:57:20 -0600
+From: Rob Herring <robh@kernel.org>
+To: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	krishna.kurapati@oss.qualcomm.com, peter.chen@oss.qualcomm.com,
+	krzysztof.kozlowski@oss.qualcomm.com, conor+dt@kernel.org,
+	krzk+dt@kernel.org, p.zabel@pengutronix.de,
+	wesley.cheng@oss.qualcomm.com,
+	Sriram Dash <sriram.dash@oss.qualcomm.com>
+Subject: Re: [PATCH v7 2/6] dt-bindings: usb: Add qcom,sa8255p-dwc3 for
+ firmware-managed resources
+Message-ID: <20261229225720.GA3951628-robh@kernel.org>
+References: <20261228135115.2721732-1-faisal.hassan@oss.qualcomm.com>
+ <20261228135115.2721732-3-faisal.hassan@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,70 +64,134 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228135115.2721732-3-faisal.hassan@oss.qualcomm.com>
 
-TrustZone needs GCC_QUPV3_OOB_M_AHB_CLK and GCC_QUPV3_OOB_S0_CLK to write
-non-volatile EFI variables. The firmware leaves both running, but nothing
-in the device tree uses them, so clk_disable_unused() gates them during
-boot. After that, every non-volatile SetVariable call through uefisecapp
-stalls for about 3.4 seconds and fails with EFI_DEVICE_ERROR, which
-efivarfs reports as -EIO.
+On Mon, Dec 28, 2026 at 07:21:11PM +0530, Faisal Hassan wrote:
+> On Qualcomm automotive SoC sa8255p, platform resources like clocks,
+> interconnects, resets, regulators and GDSC are abstracted and managed
+> collectively by firmware.
+> 
+> Add a new binding file for firmware-managed USB controllers where
+> access to these resources is exposed as two power domains:
+> - Power domain: Controls power supply (GDSC) to the USB controller
+> - Bus domain: Controls clocks and interconnects for data transfer
+> 
+> Controllers with a SuperSpeed PHY have a USB3 PHY and the ss_phy_irq
+> interrupt, and high-speed only controllers have neither, so both shapes
+> are described. High-speed only controllers also select the UTMI clock
+> as the PIPE clock. The resets are optional, as firmware resets the
+> controller when its power domain is cycled.
+> 
+> The binding makes power-domains and power-domain-names properties mandatory
+> for firmware-managed platforms. Clocks and interconnects are managed by
+> firmware through these power domains and are therefore not described.
+> 
+> Co-developed-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
+> Signed-off-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
+> Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+> ---
+>  .../bindings/usb/qcom,sa8255p-dwc3.yaml       | 187 ++++++++++++++++++
+>  1 file changed, 187 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
+> new file mode 100644
+> index 000000000000..7a622a97ae6f
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
+> @@ -0,0 +1,187 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/qcom,sa8255p-dwc3.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm SA8255P USB3 Controller with Firmware-Managed Resources
+> +
+> +maintainers:
+> +  - Wesley Cheng <wesley.cheng@oss.qualcomm.com>
+> +  - Faisal Hassan <faisal.hassan@oss.qualcomm.com>
+> +
+> +description:
 
-List the two clocks in protected-clocks, so that Linux doesn't register
-them and leaves them running. Writes then take about 0.6 seconds and the
-variables persist across a reboot.
+If you have paragraphs, you need '>' modifier.
 
-The firmware TPM needs the same two clocks.
+> +  USB controller on Qualcomm SA8255P automotive SoC where platform resources
+> +  such as clocks, interconnects, resets, regulators and the GDSC are
+> +  abstracted and managed collectively by firmware through SCMI (System
+> +  Control and Management Interface).
+> +
+> +  Access to these firmware-managed resources is exposed as two power
+> +  domains, one gating the power supply (GDSC) to the controller, and one
+> +  gating the clocks and interconnects used for data transfer.
+> +  Both are SCMI power domains that are only switched on and off, and
+> +  neither carries performance levels.
+> +
+> +  Controllers with a SuperSpeed PHY have a USB3 PHY and the ss_phy_irq
+> +  interrupt. High-speed only controllers have neither.
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,sa8255p-dwc3
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    minItems: 5
+> +    maxItems: 6
+> +
+> +  interrupt-names:
+> +    minItems: 5
+> +    items:
+> +      - const: dwc_usb3
+> +      - const: pwr_event
+> +      - const: hs_phy_irq
+> +      - const: dp_hs_phy_irq
+> +      - const: dm_hs_phy_irq
+> +      - const: ss_phy_irq
+> +
+> +  power-domains:
+> +    items:
+> +      - description: Power supply (GDSC) of the controller
+> +      - description: Clocks and interconnects used for data transfer
+> +
+> +  power-domain-names:
+> +    items:
+> +      - const: power
+> +      - const: bus
+> +
+> +  resets:
+> +    description:
+> +      Controller reset. Optional, as firmware resets the controller when
+> +      its power domain is cycled and may not expose the reset to Linux.
+> +    maxItems: 1
+> +
+> +  iommus:
+> +    maxItems: 1
+> +
+> +  phys:
+> +    minItems: 1
+> +    maxItems: 2
+> +
+> +  phy-names:
+> +    minItems: 1
+> +    items:
+> +      - const: usb2-phy
+> +      - const: usb3-phy
+> +
+> +  dma-coherent: true
+> +
+> +  qcom,select-utmi-as-pipe-clk:
+> +    description:
+> +      If present, disable USB3 pipe_clk requirement.
+> +      Used when dwc3 operates without SSPHY and only
+> +      HS/FS/LS modes are supported.
 
-Fixes: e8fbbca94db7 ("arm64: dts: qcom: glymur: Add Asus Zenbook A16 (UX3607OA)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Burke Cates <burke.cates@gmail.com>
----
+Wrap lines at 80 char.
 
-Notes:
-    Tested on the A16 (BIOS 314) on mainline a79543c10b20 with no patches
-    except this one. Same kernel image, with and without the property:
-     - without (1 boot): 3 of 3 non-volatile writes fail with -EIO after 3.4 s
-     - with (2 boots): 6 of 6 writes work and read back, in about 0.6 s
-    
-    Tested earlier on 7.4-rc3 with out-of-tree Glymur patches and BIOS 312:
-    the same result, and a variable was read back after a reboot. With an
-    out-of-tree TPM driver, the firmware TPM's first command fails and the TPM
-    stays in failure mode in 5 of 5 boots without the two clocks.
-    
-    Another A16 owner reports the same EFI write failure, fixed by TPM patches
-    that include this change:
-    https://github.com/FixItFoundry/zenbook-a16-linux/pull/45
-    
-    I don't know what TrustZone has on this serial engine. The other Glymur
-    boards reserve the same "OOB UART" pins, so they may need this too, but I
-    can only test the A16. Would you rather have it in glymur.dtsi?
-    
-    The cause was found and this patch drafted with an AI coding assistant
-    (Claude Code), including the tests, which ran on my laptop.
+Can't you just check if there is a usb3-phy entry?
 
- .../boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts      | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-index 39d6706276b2..c65e80144522 100644
---- a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-+++ b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
-@@ -500,6 +500,12 @@ vreg_s8f0: smps8 {
- 	};
- };
- 
-+&gcc {
-+	/* Used by TrustZone, e.g. to write EFI variables */
-+	protected-clocks = <GCC_QUPV3_OOB_M_AHB_CLK>,
-+			   <GCC_QUPV3_OOB_S0_CLK>;
-+};
-+
- &gpu {
- 	status = "okay";
- };
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.56.1
-
+Rob
