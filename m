@@ -1,109 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566279;
-	b=Mj7zyUWWbz+rW3lfzwbqCT+GatP8JWabr8kzp5Tg4xkwIiM0OofhBkko0Plp3vz8p4PP
-	 0F2uf1eryr4Pl5mQAJAXMvy861olnoc0/0mLp3qjVUVU6TFsba0NRi+w/GnZy4JWmZn7x
-	 atj8IX1cDVAl9sJ92L4PFydfi7P/SrwMrSCrTEXay/b+0G5TRuxla4CF5FbnkTirMp4LM
-	 H2WQBzKgACKTUDI3wuAYYp2Cl7vfQKdMS0MMt4lP2s+lRDOOfT/ziaq/jcSGemEwOLYh+
-	 ocMx4v2gTN3UnWv7cPdPV/gdoUtP5I/+iJYjyJNeQy9rP7/MUk0mcFqHwzQj5hBXTxg==
+	t=1798566282;
+	b=3NyMd/OWBLm3XsF0VOnhwTTuSxD5fOOKlpFQHnRmOmoRLDdE3ThS6Wu9TdNx0EdX9VT7
+	 g/dEEPFisfIRfHvtncnGLlRkJJTt/MKfzIAkDwinxaVA9OVtrTE97UgDkE3BvRkjRbGSb
+	 RwKn4Mw1dtdjOkAwGqJvGxw6uSK6YN1n8RWkcnXsyoVsmbu8fR+QoODPi05xy2gWdDCmO
+	 CMhMJGRodfLFW/1FxiTyCazZ1GutlF4qd2Csqa714RsbIgJzKl38FHJE/aVDUdfeis8V6
+	 +MkR+tQZmzuqtoxoRWc9cToXAVDNJgJIc1AZlu/2S/JKkfEdDiHK4NV6etkWbifGANw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566282;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=cey5pM9oW1qdsiUmmA4JCs2CO9meHRBmaTxVQmETXVg=;
-	b=GVB6Ak/CjMLUJb0u2b0KM/k9OCqBZTMnc84YPXpWihAZITMLgIrXE/xjN7srjLn6WIva
-	 oCSTUPxgeXiJmSkwnHr5ob+A+h5fzhxtHXVNH+uLj1TvwDmHwDZPw8J9eKlfndbp2b22H
-	 e/IZPq/wvlc612aqimKuA3cVGJQJFQ1Cf5trkgZYtrZaKwfUf2c3G1lqixMfW09yFjdPV
-	 QX6t3mmcFfqrzDSV1fHNasODVmRV9sAY9msw/hbpOSuBDE9ozXPHGa8Fkp0i4m4L68rfN
-	 0rl+Bo8F6A8ETA88by+SVk7zR8aW0OebQjGZuX1uIFlhDxTavPesxBgBrJ1N9bmBHeQ==
+	bh=mSPc1mIWDchEsz0Ua3xrhSxxuDiXlsPkEq7bsBua6v0=;
+	b=FdEW4IWtRbZ059KqUwIhziv8B1Ar1JEeNLHRA2To2czEsMb5o5XZgjlzVDFcIlISfFGV
+	 FDScVfql6/cE1dDC6g53sZDUlaFV0hs676LJ8Rx8cvDVv8AbO2l26vkSe4S6/PAQXLI2t
+	 3AR0T4OLpi3Cukh6erutq/2gaYdMAz2HU9aPRcSEHgjgU7SM3jAairZfSfIDV3qElQSpS
+	 SIusLx14fOqr3mNc6e9M/l/KXzAmqN3lpn4qzq1a5zpJxReXbdc0lftxx82/t7rcX/FZJ
+	 NazdK1/tgv/XWXNFe3D8afw5CLHniCzO7gUZ/9SyoAgmx1Jad8iq+CPHACM8Y4+TAjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m+jsSdaz;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="hF/LWvME";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ApYIn1L2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XA7gdM9H;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A60B606A683
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 17:44:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A60B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99124606A68A
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 17:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99124606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m+jsSdaz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hF/LWvME
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ApYIn1L2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XA7gdM9H
 Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTGBT3P2136013
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 17:44:37 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTGBQqM2135698
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 17:44:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=cey5pM9oW1qdsiUmmA4JCs
-	2CO9meHRBmaTxVQmETXVg=; b=m+jsSdazIPIvbnhfwQPT+VNoUfbwiAsd0VQu5G
-	lewdpZyk6imMWzeTr6VM3uIHc82jcLPSpnCm3/+/3illZ9r67mZ+bPQ3uAEE8D/h
-	aki2tT9pWSgq8MR+SV7+bDoyxcBa1yx6A/NEwNhXeXyVKi2UBVmGR+nfJ6kazf4s
-	gnHQuotmJyccghLJ48fzrw7SnfQpIt71HMYi6OVgbrgteB+8nBrlObOE+FbItW0R
-	DyhROPk0OQnASlqdfSLItKzaq6ydPREr7MSJt5ikVpNGZs28Sx7abfjrMKHzBQK4
-	jlQzZOo2xMpbHlXcTD8pxc7ywPfEkvkzQ3i1tTyECEmILOcg==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juwstuned-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	mSPc1mIWDchEsz0Ua3xrhSxxuDiXlsPkEq7bsBua6v0=; b=ApYIn1L2D/dCuSpT
+	dkZLKDQ13Zrlvp+FPfmuqJlmtjSq3Mycie+uYS41Vb3PmyZa8ZifouCMUsnc11YE
+	Fr3adu6MbSO6MfufAvm5+PO+seqeQgwYGG4d+P5LNO/84aH8UEL/IpdEFqbrGktg
+	B31od9t0QM57pVH6JUv1+1RcKzrFSUnP0JhiR/Kh+mujS0AfBhAIdmzQ0eEGzMoS
+	gx30zCxOUCh0OPRS7HrlbscefSBA9S6VPvRWKIc4s+YfdQe2nM08yGZve434xMr1
+	tQmX1spaJYXB2MzJXoHsuOoqPt3zOigvQpBf/gLsbN0INb4I/5rmYok2Jx95Rjjl
+	Ht/Kxw==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juwstunej-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 17:44:37 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9308eafb465so365854185a.2
-        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 09:44:37 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 17:44:40 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9541f7a9888so857575185a.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 09:44:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798566276; x=1799171076; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=cey5pM9oW1qdsiUmmA4JCs2CO9meHRBmaTxVQmETXVg=;
-        b=hF/LWvMEb6AYXkyIGhuRRsoikxBEpW/k9yXQcD4zCvkmPH5WZeMCExj1ihap1ElmPe
-         fqoY/2rModS14Gwx/2dR5MVHwQkPhEcCtoVOF1flQ4gF8xdbxQH9TwnSrsH+nRbRvHA/
-         y+ZFPYoHwhbmgtbSQJbIEz6A4WdybRCVNduP5DuSjotSGIcCA4hESIjyuAi18T5lXs0I
-         bIyMrOsBGdsyuTsbHDVjRqJY5CtPjIP8xPZ+phOST6VtpwEU/Nl2SPEV++QZ+xa47F8q
-         XFVhsvUjfGRsUtxap/++SDJR3416iRHdNqDpBohfIlxTJ3H2NvQeN4EL2Ku3tMjtEKcN
-         Qwuw==
+        d=oss.qualcomm.com; s=google; t=1798566280; x=1799171080; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mSPc1mIWDchEsz0Ua3xrhSxxuDiXlsPkEq7bsBua6v0=;
+        b=XA7gdM9HVlfzxVcQe14UntDRZNm1MMeJJNyyU5Dx1RT9uLlxSAHP8bIa1UVx/4HWn3
+         YJfE0FUdNQVHUjypQLbBgsmp8DySyw8EkKdrT28r1KxVAqGEwmK5zwb/K4g7jQvJwObm
+         uguH5ZJrVIwBJM2Gb7xSlCYvMKyOmx+IDOxj71ij1+SMNiGs89QUy+5JWwwoVyCWifES
+         Jyx7MHHUAJGEE6b1dWcx2780JfKWIGZfOe+6KOVeJr5TeIQMYrx7GWjzrYgJmgwZpB0B
+         co6eaB8slVauQlRhFbRrGskdFvWfUFEllq/8M4L+7wM80H+brrS4QeVQ2ZPVot+dPOCw
+         38Xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798566276; x=1799171076;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cey5pM9oW1qdsiUmmA4JCs2CO9meHRBmaTxVQmETXVg=;
-        b=03bVwAg7wO15kfAJQuHg7JRzOuz9S1h+n7zi8m8InVrIxTHnRzH79J71bdRLBIOoIG
-         XxD1ox/yHyM3NzBMqUWFuQRziOt42NyOkTx/0TvZmJokIvdLCfNszsKoXcDH9u/s6cXx
-         ZScs7x56jfcNxMyIflZo8l0uDUE0Dv0dUpHlpJSz1IA1iIHAy3HotbmbZ7cIDAPElQRk
-         VH5LY6nLdd/pvF3JPtePcgSsiyCdFCekEQ+MGL4THGYhHuj/RPXo1G5EQY2px/d8jHe5
-         f853dBtDkUWJS28T1t8bnh4ILtm3/5RnjtRyyd4ZkZIWWL81pHGOFoRtvfs97+Wpk9hD
-         B45A==
-X-Gm-Message-State: AB4q+uGQ/poAgEajenA4c23Eoy3RHPNwoS5OkSW0EKIe3xZZ4SJuEngZ
-	XYjhtPADaoPmjz8FaDerZQuNjY4i/m5N1rIh7apUF9WKwSnvJnE5beEXv29aXsHR90Bw8W5TFjZ
-	tVUhFWkjJBaFsNap1nRRY6klOgNfZyqARsW9HL3YJbXldrL+CngZlkoUNPSd/108zbrlZ
-X-Gm-Gg: AZFdTZd966N1rgOaJSJNrM33opleNBpo1yMNumo9ZqtkV3LaU1+wtYy061CISIiLIlf
-	rBDuFVLHp4QBIHOOJwFaxcb2Y/kQCT1tGKCWL8McrHKfXAG/lkmamSHH5f7b4+DUvkETq9Jxh8E
-	DDZ1f98cr7oMglklosHKsr+bxyp/63Sw50VilkNkYAlmNppmIvUnnwmom2Qe4nxgUbda0SHmStO
-	3b3nLJcvBYUsAtYHIv/2ggiumz7JHGUW+F3Qvb8oPYbow2O/Fq/qH3s/yJwFQYpUM9D41FUgUQu
-	aN6EIUx0+Ev90WT/PsB4X0JFjRKm+Y5AfgMoPbJiY0o4d610YhqdN5FyWr0SD1QvmR6RvGekLDX
-	WMs/wBw0YsCyYuFcOkjqT7HbfPiMiL7e5B6TLm9GWNfUi4TnKAbRyEcAdqEPlquq99eUenWRLCt
-	ofkMKRNj1yd3ipLuMvK532lO+1oOTrjWaHw+trkwdBie588aZJ3xYmQ1xWx4c4x5WVA+gUODJa
-X-Received: by 2002:a05:620a:31c8:b0:952:6d94:d8bd with SMTP id af79cd13be357-95629264354mr3622410885a.3.1798566276470;
-        Tue, 29 Dec 2026 09:44:36 -0800 (PST)
-X-Received: by 2002:a05:620a:31c8:b0:952:6d94:d8bd with SMTP id af79cd13be357-95629264354mr3622407185a.3.1798566275904;
-        Tue, 29 Dec 2026 09:44:35 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798566280; x=1799171080;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mSPc1mIWDchEsz0Ua3xrhSxxuDiXlsPkEq7bsBua6v0=;
+        b=zCXNaLXo7tCAtmg5xApANfg72qlgnIFhDu86vd7Y6eCza1boLUdavpSXwGaU5LphFI
+         Z2S8BEFuVz9FcumIJa8gUtPr4phBarTgz3NroZ9urNtm0JOmk6T9/Kc9LhwAwoc0VuA0
+         kWqYNhOjfXbMTZwQthDOMYbqwwwsXuHP2ILF+0YFOaghGLZkymodi9CD+JxxqiemleAt
+         bKtxSuCMlJJ/9dQYBBCYjZRlbmLChu+POlTU95MA02oHqT0TMU+mCaCvsVuHPUbSSmNm
+         +8TobaQwOgzW/YPrA2TnNXHzFmA8B6k+/U48qTMmi5X4sXWiQ/edFGClBtAY5Iy9XbgR
+         2l0g==
+X-Gm-Message-State: AB4q+uHDBnrWOCa8vcKdPBis32mFUgU7tW9L42rVNmDOmNItn+0pVosP
+	BYT2zY8H4Msd1vxhZ1VKjblkXhumKPDWNTapBQj+4a8Cz7flS1tDrLEoqL2DeXZNlh1aDBvaTtk
+	HHaOwTd7kwD4BnF7f0hgiJc09IiNaMoJZL+Q/9yD5YRD0QmEi+mYpcYO98fL5oVIKx210
+X-Gm-Gg: AZFdTZeIOv8EFpCThg5pP4pPPiUFRxFT4HVrwvQ4jKelw02IZSO1FVz3fq+mR0doLFG
+	CZeXY/Ke0qTSwKvqzLre5Z/031tz2SdEif4leBydDvynsDo9JUTPmLqcFyG04F9KU667OCtw66w
+	PPzvtYuRV6aUYfx6yvx9m4f4NPtv0q6Qo3EFrKPKN+92NaE4qPbi0UcZuvVfTMx7LYwqEYb7Mn3
+	C34S7TWkXSVIrkZAMPMBV6ot09hZEOsVKSPgy134XpVicYPNzoNEuXDRXqewF2Ta0ZNV4uKyV/L
+	gYnNXfVp/gKJ96RJm44JjGgEuORxFoknm4DoGEeOmUCxXXsVKfA+H2AY88iAyQO8BhEZ5JpR3o+
+	AeDOyoP2In5Zy5mXKdFd5Kn1Bjy3Krkfx03DIStL4e5Tdw7WXchjDOA14JfkX2j/I8j/tR/OofJ
+	l0HegwQzjtAi1gDtqkvhwAoFt5Bw+2LjL6Eh6Kg36vKlXYPnGp1QJXygs3d21CSy5IczaZBtn9
+X-Received: by 2002:a05:620a:c44:b0:94b:735:c063 with SMTP id af79cd13be357-9562d278e95mr4196378185a.26.1798566279587;
+        Tue, 29 Dec 2026 09:44:39 -0800 (PST)
+X-Received: by 2002:a05:620a:c44:b0:94b:735:c063 with SMTP id af79cd13be357-9562d278e95mr4196374785a.26.1798566279018;
+        Tue, 29 Dec 2026 09:44:39 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c755fac11dsm177544e87.34.2026.12.29.09.44.34
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c755fac11dsm177544e87.34.2026.12.29.09.44.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:44:34 -0800 (PST)
+        Tue, 29 Dec 2026 09:44:36 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: [PATCH v3 0/6] interconnect: qcom: implement support for MSM8998
-Date: Tue, 29 Dec 2026 19:44:16 +0200
-Message-Id: <20261229-msm8998-icc-v3-0-2a9e88f2cf4c@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 19:44:17 +0200
+Subject: [PATCH v3 1/6] dt-bindings: interconnect: add Qualcomm MSM8998 NoC
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -115,12 +116,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAHDxM2sC/23PTW7DIBAF4KtYrEvEgPmZrHqPKgsYk4aqjhOwr
- VRR7l6IF1WlbJCe9Phm5s5KzCkWtu/uLMc1lTSda1BvHaOTP39GnoaamRTSgADkYxkdouOJiDs
- hcPDaKRCa1R+XHI/p9tQ+DlsuS/iKNDeiNU6pzFP+eY5bofVeyytwwUkOXqHqgyH3PpWyuy7+m
- 6Zx3NWHtQGr/CMk2P+ErEQAsChtHwZDL4jHtmSO16VePm+bs+BL5K2U5n1nj8EKiMYZ8lKhpgB
- ofG+VAdsjam0HEbWhij1+AS3AaiROAQAA
-X-Change-ID: 20261019-msm8998-icc-8009da583105
+Message-Id: <20261229-msm8998-icc-v3-1-2a9e88f2cf4c@oss.qualcomm.com>
+References: <20261229-msm8998-icc-v3-0-2a9e88f2cf4c@oss.qualcomm.com>
+In-Reply-To: <20261229-msm8998-icc-v3-0-2a9e88f2cf4c@oss.qualcomm.com>
 To: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
         Conor Dooley <conor+dt@kernel.org>,
@@ -130,41 +128,40 @@ To: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
         Abel Vesa <abelvesa@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Vladimir Kanishchev <grenudi@gmail.com>,
         Konrad Dybcio <konradybcio@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2823;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9619;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=DYBdSjRXR/4nCEJzh7ELdOWDsuXLiBbi7zbLs4L9nXA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM/F0Hcmv8L+mtPFVv3ogMQetkiLXEqnazbZVa
- w3NGl0xqgmJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPxdAAKCRCLPIo+Aiko
- 1cleCACd0nHRy/vzGWKfkYJC9tk3hRwUS4aHgrAwq0Fvd8lRMfZZkdOWfBzhGa4Z3l4JUrxw0jf
- gB0KH0axBVwfUCXxxHtXYtuK08VXwh4/REm4skrAUyFWujLcOU/kefLItmQZcgM/3IfNu8ikZcO
- Rw26uXrHCn7nsUrbhXrc/sqltMpPcYkBZ7gz/kNFjYuE5kHnK1btZqZBEE/N19SN3/ExEiiQ6xu
- Zydkl0tUu4yWQNWKGCFU7ckR/lf91UqslJygKrIgV1zciIBJeGfAfTqZa4zhhDTU8ZSrHwv9hXe
- HxKGtp+CUmzoRZBJkctc8lWamsw3j1KUn0LWaKosaCNZQyKW
+ bh=KHcHo8A3s+gD4GC4EI0HWCTgmO97efWPREPKyilyOwQ=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM/F7Cxqt6R14bIn3bj354iAVIaEXdHDGdudh8
+ /Im04h4Ni6JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPxewAKCRCLPIo+Aiko
+ 1aXLB/kB2OPaoXj1TybvptLgWAEIGgSrC2+lgwnrUSI0/5t3XplaqsS/qaXSgR9RD42AuhdzO7V
+ ZysHz4ANdOWBunXJXX3XNEtXgqA/Mrg8Yu/xay7JGQ2hR1j9audzB1rI/8knXJcQjzDZ4dbIFz/
+ hWKVF6uhegIWuI0b9+Ud63kMxL9O7L+bRoG6nN3xljqWMxCz0s6v6w2h5/mlvsQMYHuSnOIwB5x
+ nOhurrOiW32ZTsRzt4UA2bWXdxOuZuPxj2LDx40CpOQ2/s2UJMuu/3r7BVY8JGvvNeChw3XvIWe
+ ZwGeMvwqcLuNhuYy1RlkBmO9t7DMwQgi6eRug6mKJGYONvUJ
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3MCBTYWx0ZWRfX75ILlqsVMBci
- a5BJmlFxbNetCWdp57UepRoh/GXMeu7W1GLdHfM4Ii6aCDN+o0IqyYWlyOHc3osvTZjSn2zB7ji
- 6aUfOtZ75XocJhYQ5/b65EzBaKqc6WY=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3MCBTYWx0ZWRfX/tjdK7BjNbK8
- CpKGOPJNmHtO3IWufVlT1PH25VGGp/qy+NKOyjrAcXkYqk5PpM3N5dw45qXbU6egRoYuhRIHanh
- SJ/r+tZucfblUQUBRvwZaLH5Z65iaPp/nc3ZXb70EQxE4uH4H/A2SEVHZgGvVRjx5Qcl+h+BWlI
- 3l/LhEI8SCfeA46pHO5O7NRtK+RLON3YLlfl+5hZrr/fObrSJS2k/WO5BkdSbj+GGsl7zTFFnA6
- W/Gw8vSRhBZBkSWZISr0bjOW2oF13fh6KqEp5VjtPt8uVJrtCs0vfNHTp84SbR134YTR+QKzKOq
- X6AL5YVaLT64SHRLYRRxFKhiVgXSN91eAxHtF0j2WDqDeHz7tsxh1HNYBzcKnDT4afedIhw/cp2
- PXcO8tqH3wDBdSjSzZ+rRj+9H7SvIPWtAcFUpRjRMapFqKnNdKlqA1w685CKd+s7Wt0cMxYaP04
- eZFbhwce+onsySU0Oeg==
-X-Proofpoint-ORIG-GUID: hfF1MihY0B376qZb7SQdlR-rudzeioVU
-X-Proofpoint-GUID: hfF1MihY0B376qZb7SQdlR-rudzeioVU
-X-Authority-Analysis: v=2.4 cv=P9yvFSAu c=1 sm=1 tr=0 ts=6b33f185 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3MCBTYWx0ZWRfX7vSqYmlzdAHB
+ Bo2vvHrb0CxQZYvGFOainMABhkDHT259PgsbVuSENcszxj1Mm8I+5rAE0vIEVRzT1fmvZ5CV6zl
+ RrcyY0JSipGj2mD7gla8aIwKWfoIPM0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3MCBTYWx0ZWRfX8BN6knGAjqV4
+ 1kOeq7iG3HO9iqx45NeBsi8Ad/csWD3bKQ9FxC0b3vYHZaXFNrJAcESMZhh51LBfaGe9Z8bIvYE
+ jsoCOdCqXsk6yi7iJanM03XBBEyRPd46isJpcF3k8ySRwpl+qfveRrsNQ3KN4FVi+lGGluIUd6V
+ Xdmmcm+FHIOKA1L1WVe6IkCA2zcDQ3gIkG9qqZXYRVIskOrXIdrC4G1eMmp3IAVRoiQ8b6uakAg
+ Hd68AZdzzgGOsk0mOZiQ8eqSh37xc/X+7ugb04BbCF0QFscFQTL1KCU8rQfBxsAXzF1Cmm6H6dQ
+ q6XgQdL6xxakRIuUizZG8O2U6RFUhHHwLNATUIfhAYOWchy0Q//ka1jAp1CiN865WpOAAPMMOcO
+ TvIiSvbf6OxOofqhNark5oSqvp63fg0M8SNsHZ0LI9uVvH0j77xhSoWPjII5mXijATPH0BhIZ/1
+ KdXhc1XshRKgTWyQqng==
+X-Proofpoint-ORIG-GUID: AKzXYFR9CUEJcJ5qKNmwW5enDyZJ7fgO
+X-Proofpoint-GUID: AKzXYFR9CUEJcJ5qKNmwW5enDyZJ7fgO
+X-Authority-Analysis: v=2.4 cv=P9yvFSAu c=1 sm=1 tr=0 ts=6b33f188 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=bC-a23v3AAAA:8
- a=EUspDBNiAAAA:8 a=Jv-6QjQgvjO2qsgLzGoA:9 a=QEXdDO2ut3YA:10
- a=PEH46H7Ffwr30OY-TuGO:22 a=FO4_E8m0qiDe52t0p3_H:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=gEfo2CItAAAA:8
+ a=KKAkSRfTAAAA:8 a=EUspDBNiAAAA:8 a=tVI0ZWmoAAAA:8 a=VwQbUJbxAAAA:8
+ a=kNsqxtqH27HXRJ2h9KoA:9 a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
+ a=sptkURWiP4Gy88Gu7hUp:22 a=cvBusfyB2V15izCimMoJ:22 a=-BPWgnxRz2uhmvdm1NTO:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_04,2026-12-29_02,2025-10-01_01
@@ -174,66 +171,364 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290070
 
-Add bindings, driver and DT bits necessary to enable bus scaling on
-Qualcomm MSM8998.
+The MSM8998 interconnect provider driver has no device tree schema, so
+the provider nodes it binds to can neither be described nor validated.
 
+Document the eight MSM8998 NoC devices.  Unlike the older RPM
+interconnect bindings, the bus clocks of these providers are RPM
+resources handled by the driver itself, so the device tree lists only
+the interface clocks.  The MMSS AHB NoC is the exception: its bus clock
+comes from the MMCC.  It also has no register range of its own: it
+shares the register space of the MMSS NoC, so it is described as a
+child of the latter.
+
+Co-developed-by: Konrad Dybcio <konrad.dybcio@linaro.org>
+Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-Changes in v3:
-- Bindings: described the MMSS AHB NoC inline in the child node, required
-  reg, dropped the Tested-by (Krzysztof, Sashiko)
-- Driver: limited max_register to the mapped regions, corrected the
-  crypto bus width (Konrad, Sashiko)
-- Driver: constified nodes and descriptors, dropped unused node IDs
-  (Sashiko)
-- Squashed the DTS patches, dropped the Reviewed-by given to a part of
-  the result (Konrad)
-- Added the interconnects for the BLSP I2C and SPI controllers (Konrad)
-- Added the CPU BWMON, so that the CPUs vote for DDR (Sashiko)
-- Rebased on next-20261229
-- Link to v2: https://patch.msgid.link/20261217-msm8998-icc-v2-0-b1179274bd6c@oss.qualcomm.com
+ .../bindings/interconnect/qcom,msm8998.yaml        | 193 +++++++++++++++++++++
+ include/dt-bindings/interconnect/qcom,msm8998.h    | 133 ++++++++++++++
+ 2 files changed, 326 insertions(+)
 
-Changes in v2:
-- Described the MMSS AHB NoC child at the top level, named it
-  "interconnect", forbade reg on it (Krzysztof, Sashiko)
-- Required clocks for the clocked NoCs (Sashiko)
-- Used plain of_platform_populate() / of_platform_depopulate() (Sashiko)
-- Made qos_offset signed in qcom_icc_desc too (Sashiko)
-- Added GPU OPP bandwidth and an SDHC2 OPP table with CX levels,
-  dropped the SDHC2 config path (Sashiko)
-- Switched the paths to the RPM tags, made CPU config paths active-only
-- Added the vendor BIMC/MNoC and MDP bandwidth coefficients
-- Rebased on next-20261216, dropped the smd-rpm and duplicate vote
-  patches, both superseded upstream
-- Added the CPU route to PCIe through BIMC and the PCIe paths (Konrad)
-- Link to v1: https://patch.msgid.link/20261019-msm8998-icc-v1-0-c2da3934b6c8@oss.qualcomm.com
+diff --git a/Documentation/devicetree/bindings/interconnect/qcom,msm8998.yaml b/Documentation/devicetree/bindings/interconnect/qcom,msm8998.yaml
+new file mode 100644
+index 000000000000..3e3a947f27ee
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interconnect/qcom,msm8998.yaml
+@@ -0,0 +1,193 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interconnect/qcom,msm8998.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm MSM8998 Network-On-Chip interconnect
++
++maintainers:
++  - AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
++  - Konrad Dybcio <konradybcio@kernel.org>
++
++description: |
++  The Qualcomm MSM8998 interconnect providers support adjusting the
++  bandwidth requirements between the various NoC fabrics.
++
++properties:
++  compatible:
++    enum:
++      - qcom,msm8998-a1noc
++      - qcom,msm8998-a2noc
++      - qcom,msm8998-bimc
++      - qcom,msm8998-cnoc
++      - qcom,msm8998-gnoc
++      - qcom,msm8998-mnoc
++      - qcom,msm8998-snoc
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    minItems: 1
++    maxItems: 4
++
++  clock-names:
++    minItems: 1
++    maxItems: 4
++
++  interconnect:
++    type: object
++    description:
++      The MMSS AHB NoC shares its register space with the MMSS NoC, so it is
++      described as a child of the latter.
++
++    $ref: qcom,rpm-common.yaml#
++
++    properties:
++      compatible:
++        const: qcom,msm8998-mnoc-ahb
++
++      clocks:
++        items:
++          - description: MMSS AHB Clock
++
++      clock-names:
++        const: bus
++
++    required:
++      - compatible
++      - clocks
++      - clock-names
++
++    unevaluatedProperties: false
++
++required:
++  - compatible
++  - reg
++
++allOf:
++  - $ref: qcom,rpm-common.yaml#
++  - if:
++      properties:
++        compatible:
++          const: qcom,msm8998-a1noc
++
++    then:
++      properties:
++        clocks:
++          items:
++            - description: Aggregate1 NoC UFS AXI Clock
++            - description: UFS AXI Clock
++            - description: Aggregate1 NoC USB3 AXI Clock
++            - description: BLSP2 AHB Clock
++
++        clock-names:
++          items:
++            - const: aggre1_ufs_axi
++            - const: ufs_axi
++            - const: usb_axi
++            - const: blsp2_ahb
++
++  - if:
++      properties:
++        compatible:
++          const: qcom,msm8998-a2noc
++
++    then:
++      properties:
++        clocks:
++          items:
++            - description: SDCC2 AHB Clock
++            - description: SDCC4 AHB Clock
++            - description: BLSP1 AHB Clock
++            - description: IPA Clock
++
++        clock-names:
++          items:
++            - const: sdcc2_ahb
++            - const: sdcc4_ahb
++            - const: blsp1_ahb
++            - const: ipa
++
++  - if:
++      properties:
++        compatible:
++          enum:
++            - qcom,msm8998-cnoc
++            - qcom,msm8998-snoc
++
++    then:
++      properties:
++        clocks:
++          items:
++            - description: CPU-NoC High-performance Bus Clock
++
++        clock-names:
++          const: iface
++
++  - if:
++      properties:
++        compatible:
++          const: qcom,msm8998-mnoc
++
++    then:
++      properties:
++        clocks:
++          items:
++            - description: CPU-NoC High-performance Bus Clock
++            - description: MMSS NoC AXI Clock
++
++        clock-names:
++          items:
++            - const: iface
++            - const: mnoc_bus
++
++    else:
++      properties:
++        interconnect: false
++
++  - if:
++      properties:
++        compatible:
++          enum:
++            - qcom,msm8998-bimc
++            - qcom,msm8998-gnoc
++
++    then:
++      properties:
++        clocks: false
++        clock-names: false
++
++    else:
++      required:
++        - clocks
++        - clock-names
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/qcom,gcc-msm8998.h>
++    #include <dt-bindings/clock/qcom,mmcc-msm8998.h>
++
++    interconnect@1008300 {
++        compatible = "qcom,msm8998-bimc";
++        reg = <0x01008300 0x77d00>;
++        #interconnect-cells = <2>;
++    };
++
++    interconnect@1740000 {
++        compatible = "qcom,msm8998-mnoc";
++        reg = <0x01740000 0x10000>;
++        clocks = <&mmcc MNOC_AHB_CLK>, <&mmcc MNOC_MAXI_CLK>;
++        clock-names = "iface", "mnoc_bus";
++        #interconnect-cells = <2>;
++
++        interconnect {
++            compatible = "qcom,msm8998-mnoc-ahb";
++            clocks = <&mmcc AHB_CLK_SRC>;
++            clock-names = "bus";
++            #interconnect-cells = <2>;
++        };
++    };
+diff --git a/include/dt-bindings/interconnect/qcom,msm8998.h b/include/dt-bindings/interconnect/qcom,msm8998.h
+new file mode 100644
+index 000000000000..3eb571e65554
+--- /dev/null
++++ b/include/dt-bindings/interconnect/qcom,msm8998.h
+@@ -0,0 +1,133 @@
++/* SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause */
++/*
++ * Copyright (c) 2020, Konrad Dybcio <konrad.dybcio@somainline.org>
++ * Copyright (c) 2022, Linaro Limited
++ */
++
++#ifndef __DT_BINDINGS_INTERCONNECT_QCOM_MSM8998_H
++#define __DT_BINDINGS_INTERCONNECT_QCOM_MSM8998_H
++
++/* A1NOC */
++#define MASTER_PCIE_0			0
++#define MASTER_USB3			1
++#define MASTER_UFS			2
++#define MASTER_BLSP_2			3
++#define SLAVE_A1NOC_SNOC		4
++
++/* A2NOC */
++#define MASTER_IPA			0
++#define MASTER_CNOC_A2NOC		1
++#define MASTER_SDCC_2			2
++#define MASTER_SDCC_4			3
++#define MASTER_TSIF			4
++#define MASTER_BLSP_1			5
++#define MASTER_CRVIRT_A2NOC		6
++#define MASTER_CRYPTO_C0		7
++#define SLAVE_A2NOC_SNOC		8
++#define SLAVE_CRVIRT_A2NOC		9
++
++/* BIMC */
++#define MASTER_GNOC_BIMC		0
++#define MASTER_OXILI			1
++#define MASTER_MNOC_BIMC		2
++#define MASTER_SNOC_BIMC		3
++#define SLAVE_EBI			4
++#define SLAVE_HMSS_L3			5
++#define SLAVE_BIMC_SNOC_0		6
++#define SLAVE_BIMC_SNOC_1		7
++
++/* CNOC */
++#define MASTER_SNOC_CNOC		0
++#define MASTER_QDSS_DAP			1
++#define SLAVE_CNOC_A2NOC		2
++#define SLAVE_SSC_CFG			3
++#define SLAVE_MPM			4
++#define SLAVE_PMIC_ARB			5
++#define SLAVE_TLMM_NORTH		6
++#define SLAVE_PIMEM_CFG			7
++#define SLAVE_IMEM_CFG			8
++#define SLAVE_MESSAGE_RAM		9
++#define SLAVE_SKL			10
++#define SLAVE_BIMC_CFG			11
++#define SLAVE_PRNG			12
++#define SLAVE_A2NOC_CFG			13
++#define SLAVE_IPA			14
++#define SLAVE_TCSR			15
++#define SLAVE_SNOC_CFG			16
++#define SLAVE_CLK_CTL			17
++#define SLAVE_GLM			18
++#define SLAVE_SPDM			19
++#define SLAVE_GPUSS_CFG			20
++#define SLAVE_CNOC_MNOC_CFG		21
++#define SLAVE_QM_CFG			22
++#define SLAVE_MSS_CFG			23
++#define SLAVE_UFS_CFG			24
++#define SLAVE_TLMM_WEST			25
++#define SLAVE_A1NOC_CFG			26
++#define SLAVE_AHB2PHY			27
++#define SLAVE_BLSP_2			28
++#define SLAVE_PDM			29
++#define SLAVE_USB3_0			30
++#define SLAVE_A1NOC_SMMU_CFG		31
++#define SLAVE_BLSP_1			32
++#define SLAVE_SDCC_2			33
++#define SLAVE_SDCC_4			34
++#define SLAVE_TSIF			35
++#define SLAVE_QDSS_CFG			36
++#define SLAVE_TLMM_EAST			37
++#define SLAVE_CNOC_MNOC_MMSS_CFG	38
++#define SLAVE_SRVC_CNOC			39
++
++/* GNOC */
++#define MASTER_APSS_PROC		0
++#define SLAVE_GNOC_BIMC			1
++
++/* MNOC */
++#define MASTER_CNOC_MNOC_CFG		0
++#define MASTER_CPP			1
++#define MASTER_JPEG			2
++#define MASTER_MDP_P0			3
++#define MASTER_MDP_P1			4
++#define MASTER_ROTATOR			5
++#define MASTER_VENUS			6
++#define MASTER_VFE			7
++#define MASTER_VENUS_VMEM		8
++#define SLAVE_MNOC_BIMC			9
++#define SLAVE_VMEM			10
++#define SLAVE_SRVC_MNOC			11
++
++/* MNOC_AHB */
++#define MASTER_CNOC_MNOC_MMSS_CFG	0
++#define SLAVE_CAMERA_CFG		1
++#define SLAVE_CAMERA_THROTTLE_CFG	2
++#define SLAVE_MISC_CFG			3
++#define SLAVE_VENUS_THROTTLE_CFG	4
++#define SLAVE_VENUS_CFG			5
++#define SLAVE_VMEM_CFG			6
++#define SLAVE_MMSS_CLK_XPU_CFG		7
++#define SLAVE_MMSS_CLK_CFG		8
++#define SLAVE_DISPLAY_CFG		9
++#define SLAVE_DISPLAY_THROTTLE_CFG	10
++#define SLAVE_SMMU_CFG			11
++
++/* SNOC */
++#define MASTER_HMSS			0
++#define MASTER_QDSS_BAM			1
++#define MASTER_SNOC_CFG			2
++#define MASTER_BIMC_SNOC_0		3
++#define MASTER_BIMC_SNOC_1		4
++#define MASTER_A1NOC_SNOC		5
++#define MASTER_A2NOC_SNOC		6
++#define MASTER_QDSS_ETR			7
++#define SLAVE_HMSS			8
++#define SLAVE_LPASS			9
++#define SLAVE_WLAN			10
++#define SLAVE_SNOC_BIMC			11
++#define SLAVE_SNOC_CNOC			12
++#define SLAVE_IMEM			13
++#define SLAVE_PIMEM			14
++#define SLAVE_QDSS_STM			15
++#define SLAVE_PCIE_0			16
++#define SLAVE_SRVC_SNOC			17
++
++#endif
 
----
-Dmitry Baryshkov (3):
-      dt-bindings: interconnect: add Qualcomm MSM8998 NoC
-      arm64: dts: qcom: msm8998: add interconnects
-      arm64: dts: qcom: msm8998: add the CPU BWMON
-
-Konrad Dybcio (3):
-      interconnect: qcom: icc-rpm: depopulate SMD RPM child NoCs
-      interconnect: qcom: icc-rpm: Allow negative QoS offset
-      interconnect: qcom: add MSM8998 interconnect provider
-
- .../bindings/interconnect/qcom,msm8998.yaml        |  193 ++
- arch/arm64/boot/dts/qcom/msm8998.dtsi              |  290 +++
- drivers/interconnect/qcom/Kconfig                  |   13 +
- drivers/interconnect/qcom/Makefile                 |    2 +
- drivers/interconnect/qcom/icc-rpm.c                |    6 +-
- drivers/interconnect/qcom/icc-rpm.h                |    4 +-
- drivers/interconnect/qcom/msm8998.c                | 1974 ++++++++++++++++++++
- include/dt-bindings/interconnect/qcom,msm8998.h    |  133 ++
- 8 files changed, 2611 insertions(+), 4 deletions(-)
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20261019-msm8998-icc-8009da583105
-
-Best regards,
---  
-With best wishes
-Dmitry
+-- 
+2.47.3
 
