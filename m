@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544532;
-	b=FIi2F3HPtNCqnePsnbcrgC/7rS8xIzzxRhnVGKuIzYgCdHARLKVJ3psvRPJbYX8SwFXm
-	 tmfuuI2N9rTTCIX2Nx1AydJNLJCkrL4LEtpWoeBM8By/1jbaGq3qFwGPi3ibKOVvXue1z
-	 +UCfjYk04nV+KZ/OuguFdco8ATGEBEYkPYo7o6bMrfq4J7hE3c0S0F4GjXucXsXBjSOWZ
-	 TN/OyIe4nbg7wAodW8k/4T7cKFSQj3aZx/VUAC2Zx9U0Sij5gPiyOHApRmzMsKIQyF3x8
-	 2Au78oO9zq/ikomIwtupkVgjFoQh/4/rZ2oZn7AcWzzMPsJm9x3gWGThwEwxQ3rSjCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544532;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
-	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=L+I2AS0tpiKo2fqVj/h7CdudPr3x3xlqporYuy6Ukds=;
-	b=dskCYmOdwSf3AWgoQz2GR3x5zkLt/30F6Z4vy1h8gSGk5YLHG5ANTi5lr/pfxcsdsT1l
-	 Am5T2A1dHi0EwK2viv15LPQdKE1QYtSGyIzX3oMwpgIUESTkXDNpJcF2R+zXyALd2y/XK
-	 s4fgGN9zTp51+yE9Li9AMzyS6Plett9sw31ri94Zzl2cw67aiK0Q/d6hUIrHwOrRSdR+r
-	 yv3aDRpx9ezd/7sLoRXug6TZgj3Eb4kiRJRBc6QGIRGSM4irKgLtxyAYkNq8gjGVdDStX
-	 H/r3+VUDWsYBCmtLfbedYpcmi+bNaDTjT2+pjVwR6K1cF4kLVHFUBhbb0ZNJpbQD8VA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=PKYDfSgH;
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798544672;
+	b=0Je8KrdtVsD7mlsISwXt54e9QZEKDmE2k1+GrSBaKa9RsgZlm0mZmIt2PROcLKI3PcNO
+	 LYlv0BF3YSqzgslTfcUCnT75lsG9ru3jKOQ1mnrAFokWfskSK977OOjMtouXuQYpTK5pG
+	 yu2speFqI7Cr2O7x3nIGaS46jEKcwYeNfD7YC5wOA0RuSWw8BCOGrPXYR03U6s6xxIy1F
+	 1dCxmTierzg7RKzLkFw0yMXgYDvNttGwsjXT1rx6MySPtNCcA4xLlMp3w7LYpPr9szD5X
+	 k6druEPejOSexcdroTHDnqggxPO6XTv3vpDw74aRITOFEKbVCyYgirUpuf5vBnSPa/g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544672;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=1Br6dAuJxzvx9RLecYteLg5rzwKW0toFO8bCygcWqvU=;
+	b=BVhqa3JY8LsPnl/L+nQAqSZUS1H3AfU3rMbu0gZ9dgP2ddERMOvrqkLERcV0Rrl7Y8OB
+	 O1RpvfDoU57dFo07MqcowKAZNPmCCQtbQ5BvuzVT/EagkpPi8/6f4t3zjiAK74ZSlmUqP
+	 fhRbikyQN+psfh7GO9YLEcUHI8qE46tU3NogcreED/tbHJPqFXx6doqCGqND5iB4SPt73
+	 bMpUMV+jNpa/I/gIB8qhI+zXa4CLeZrp8b+CwEo4TO9iCZpu+Yttj3UXp01h1R+TPa646
+	 kJNOWcjQzHfs7vQizob22s0sX2uqv3NG4YwqT2r3C/oTeXrseQWT641uVq+94/hpKgg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCepaXtY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8D3606A682;
+	Tue, 29 Dec 2026 11:44:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCepaXtY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798544672;
+	b=I35EwKp6NFWQLBRPGVb2PRz1ZLURoNsE909MnPggMweg3uUaxKTdEp8dILJh1CVOERon
+	 gyjDolAFFgU7+hzD+SuCKgnAFp5j8htfkwk0Hut8TjKPthtLDOCEY21JW4JTpiabz8j38
+	 iomBuruZbyX0aszPrTkBlSsms266ghIWpnXToy7l5OI9HSsAPF8KbISV4vth1VvEhjEaj
+	 w4QO8ZiTwElvshtWlFRUL97LYymS+Yq5xl9hfN/n9TOVinttC1fRdcFBQBDUJv2yeg9PL
+	 AKgKa4lf6pupH0T7h2jX+9mSvdd00DdyUrWGS0Kl3PHbAY38vw9t0FKuh/syU3acz7g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798544672;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1Br6dAuJxzvx9RLecYteLg5rzwKW0toFO8bCygcWqvU=;
+	b=hx3gGYJsvWGsJW09jNlZynu/Vf5mNCUz6y9+rWzutcEuAICIL3t9YRI41m1lVnxNAJGm
+	 wMVmlRjuWaDTfPKUz03XiV5jLYpy527E9rzdjT94ZXf+S86nbi++FkZ9UvZi3QpmHnl+u
+	 GlU7/1wMRUZLWCQ+4mN0e4+9ZBrytqrHQknK6f6Q3c0XGLGaeRqAEVGxfakQ8j41GHP34
+	 BuufyrFbRGSvwbfNXp4r0x9vGbnmQ78zWdMaUzLGrdeuExqZE7YdZFXcdYXHICDhRCDi+
+	 uO3Qt9cA5I+T3OCNvHpN9OSuEgTuId7x+S/pt5VT0CKyiNATYbNjO4Siq/WAJN4vAHA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E4F606A31F;
-	Tue, 29 Dec 2026 11:42:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E4F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=PKYDfSgH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798544514; bh=LWNzfUX5Pl3gqp89+U7T6rsAq6TFcMNHeHJdMAGA1L0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PKYDfSgH2HaOd5cR+WfmvxILbJqeGX+bDiUzZW73gssCemXBluS1Iu/512pDtvfh/
-	 xyZI6yPP9i4Tt2MVxXjbEggteBCAuHreF8o3/PgIURh/PV5dfMy9+rnLldpRPw3cih
-	 wLC1iiwmnJ1ziTExvZDTdy5i+W6bR7uq0kzSi6sv5rcoIAZYXv4EPuGMMFvBu406Jf
-	 0OTow84CeVUVon6bh7B4bXAcA7zCkUeKj4tWlBcVpOQY0zFTGybi099a8SKaQs8056
-	 VR8otI+gEEeezo5lCynjkcvg0COvXAEZbyFFVwfcgftG8K1yttPTz7QgNQ8QN08HEm
-	 Czo4cSg98sh2Q==
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzBBT6rNRz3spY;
-	Tue, 29 Dec 2026 12:41:53 +0100 (CET)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzBBS3w0kz4Dp6;
-	Tue, 29 Dec 2026 12:41:52 +0100 (CET)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzBBQ0d8Sz8sfV;
-	Tue, 29 Dec 2026 12:41:49 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id 91ABA80AD6;
-	Tue, 29 Dec 2026 12:17:14 +0100 (CET)
-Authentication-Results: mxe95c;
-	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] net: qrtr: don't flow control messages to the control
- port
-Date: Tue, 29 Dec 2026 12:16:48 +0100
-Message-ID: <20261229111650.320871-1-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179785880640.3147.8365705346873875690@kernel.org>
-References: <20261217123439.2226605-1-hyeonjunhong330@gmail.com>
- <179785880640.3147.8365705346873875690@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 575151F000DA;
+	Tue, 29 Dec 2026 11:44:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798544672;
+	bh=1Br6dAuJxzvx9RLecYteLg5rzwKW0toFO8bCygcWqvU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VCepaXtYCpazfiFCd6ThqBwn99e3mUfkNBqNtOY62uNyZXtdxhNAkednJQgq1Fvzl
+	 0RnkQLncXwflLzEF5rpiQIjuSF09Rt/xmYpQVaJBWeyH0xy85/oUr2PO7Q8N2J4bwf
+	 u59c1HH9YSnqXhFeGbwyWef44PVPDtrVgzxN5BcKQbS4wzP6hMFtGaBb1JSe4qK7KK
+	 381et0IvWd862owWTj4HLf+HwzAQeTjV6KDOQv3gjvCL6CF50aYAUM97H3rC9qLpuH
+	 baj4vYwtAVxhX8Jdpd1GY8ky1OQgniVNKYWX/ARNZxCS5zEtLnQAD3Dos7m1+5/JZu
+	 SvD4uirITFHWQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A618E58627;
+	Tue, 29 Dec 2026 11:44:30 +0000 (UTC)
+From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
+Subject: [PATCH 00/12] clk: Fix unchecked divider_get_val() errors
+Date: Tue, 29 Dec 2026 19:44:24 +0800
+Message-Id: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,63 +83,111 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179854303491.2478542.16566762665211498873@mxe95c.netcup.net>
-X-Rspamd-Queue-Id: 91ABA80AD6
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Action: no action
-X-NC-CID: DZxO03r+9nSK5Tai9c6YT/jkTI0h1hWBwKGl1eox5A==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQqDMBAF0KvIrB3QoWraq0gXkvwkg2JLUkJBv
+ LvB5du8gzKSItOrOSihaNbPXtG3Ddm47AGsrpqkk7EXebLdVnZa1CFxwI/LsrGNsGtmP03GPCC
+ D6TzV4Jvg9X/n8/s8L3eQ2lVsAAAA
+X-Change-ID: 20261229-clk-divider-get-val-checks-f77884e2580f
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Biju Das <biju.das.jz@bp.renesas.com>, 
+ Zhangfei Gao <zhangfei.gao@linaro.org>, 
+ Haojian Zhuang <haojian.zhuang@linaro.org>, 
+ Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, 
+ Bintian Wang <bintian.wang@huawei.com>, 
+ Michael Turquette <mturquette@linaro.org>, 
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+ Vladimir Zapolskiy <vz@mleia.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
+ Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+ Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Chunyan Zhang <zhang.lyra@gmail.com>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Archit Taneja <architt@codeaurora.org>
+Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-actions@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-renesas-soc@vger.kernel.org, Inochi Amaoto <inochiama@outlook.com>, 
+ sophgo@lists.linux.dev, Chen Wang <unicorn_wang@outlook.com>, 
+ Stephen Boyd <sboyd@codeaurora.org>, linux-sunxi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, Jian Hu <jian.hu@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=2412;
+ i=jian.hu@amlogic.com; s=20261225; h=from:subject:message-id;
+ bh=TXFVI3lDucqQCJLzygRNpFTjduk8ifh5CkFQh9Rt+5A=;
+ b=rFbpd3c7uDvaty7tXxr5vf89Khr97im1vPU4Jc5BmUm8EZRh862qM5OXkSSsUr6Fj4ze0CrRF
+ lDJzt0+SIhnBExwHk6pXxLkwtug8WNlHYxk+GKKBQYOXi8MPcGDmkLb
+X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
+ pk=s0vLpX6fGNATP1IjsnrN0QwjwQX4WKz+dLjyhwULRvU=
+X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20261225 with
+ auth_id=1994
+X-Original-From: Jian Hu <jian.hu@amlogic.com>
+Reply-To: jian.hu@amlogic.com
 
-Hi Hyeonjun,
+divider_get_val() returns -EINVAL when the requested rate cannot be
+represented by the divider table or flags. Several clock drivers store
+that return value in an unsigned variable and program it into the
+divider register without checking for an error. An invalid rate then
+corrupts the divider field instead of making set_rate() fail.
 
-I have two unposted patches for the same bug, and my tests cover both points
-of the review.
+Fix the remaining unchecked callers in drivers/clk and in the MSM DSI
+PHY driver by storing the divider_get_val() result in a signed
+variable, returning the error before touching the register, and casting
+the value to unsigned when shifting it into the register field.
 
-On Mon, 21 Dec 2026 13:13:26 +0000, netdev-bot+sashiko@kernel.org wrote:
-> So before this patch, flow control for direct unicast to a neighbour's
-> control port appears to have worked. Senders were throttled at
-> QRTR_TX_FLOW_HIGH and woken by RESUME_TX.
+The callers are split by driver so each fix can go through the
+corresponding subsystem maintainer.
 
-This is right for 32-bit systems, but not for 64-bit systems. qrtr_tx_wait()
-has dest_port as an int, so QRTR_PORT_CTRL (0xfffffffe) is sign-extended
-here:
+Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+---
+Jian Hu (12):
+      clk: actions: Handle divider_get_val() errors
+      clk: versaclock3: Handle divider_get_val() errors
+      clk: hisilicon: clkdivider-hi6220: Handle divider_get_val() errors
+      clk: nuvoton: ma35d1-divider: Handle divider_get_val() errors
+      clk: lpc32xx: Handle divider_get_val() errors
+      clk: renesas: rzg2l: Handle divider_get_val() errors
+      clk: sophgo: cv18xx-ip: Handle divider_get_val() errors
+      clk: sophgo: sg2042-clkgen: Handle divider_get_val() errors
+      clk: sophgo: sg2044: Handle divider_get_val() errors
+      clk: sprd: Handle divider_get_val() errors
+      clk: sunxi-ng: Handle divider_get_val() errors
+      drm/msm/dsi: Handle divider_get_val() errors
 
-	unsigned long key = (u64)dest_node << 32 | dest_port;
+ drivers/clk/actions/owl-divider.c          |  6 ++++--
+ drivers/clk/clk-versaclock3.c              |  6 ++++--
+ drivers/clk/hisilicon/clkdivider-hi6220.c  |  4 +++-
+ drivers/clk/nuvoton/clk-ma35d1-divider.c   |  4 +++-
+ drivers/clk/nxp/clk-lpc32xx.c              |  6 ++++--
+ drivers/clk/renesas/rzg2l-cpg.c            |  4 +++-
+ drivers/clk/sophgo/clk-cv18xx-ip.c         | 12 +++++++++---
+ drivers/clk/sophgo/clk-sg2042-clkgen.c     |  7 +++++--
+ drivers/clk/sophgo/clk-sg2044.c            |  4 +++-
+ drivers/clk/sprd/div.c                     |  6 ++++--
+ drivers/clk/sunxi-ng/ccu_div.c             |  6 ++++--
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c |  6 ++++--
+ 12 files changed, 50 insertions(+), 21 deletions(-)
+---
+base-commit: 65cf6d500df204cd5bb487773b26c9221d73a247
+change-id: 20261229-clk-divider-get-val-checks-f77884e2580f
 
-The upper half of the key is always 0xffffffff then. qrtr_tx_resume() has
-the port as a u32 and builds the key with the node, so it doesn't find the
-flow. On an unpatched x86-64 kernel, the 11th packet to {7, QRTR_PORT_CTRL}
-blocks, although the remote answers the confirm_rx with a RESUME_TX. Your
-patch takes nothing away there. On 32-bit systems the key is only the port,
-and the flow is found.
+Best regards,
+-- 
+Jian Hu <jian.hu@amlogic.com>
 
-> Should QRTR_PORT_CTRL_LEGACY (0xffff) also be covered here?
 
-I think so. With your patch, the 11th packet to {7, 0xffff} still blocks
-when the remote answers like qrtr_send_resume_tx(). It only affects senders
-to this port, since a unicast doesn't hold qrtr_node_lock while it waits.
-
-My patches keep the flow control for the control port:
-
-  1/2  qrtr_bcast_enqueue() drops qrtr_node_lock while it sends to a node.
-  2/2  The key is calculated in one place, which uses node->nid and
-       QRTR_PORT_CTRL for both control ports.
-
-They are larger than yours (31 lines added, 4 removed). If the control port
-doesn't need flow control, your patch with an additional check for 0xffff is
-enough to fix the stall. Murali Krishna also asked if userspace still needs
-to send to a remote control port at all [1]. I haven't seen an answer yet.
-
-Jakub asked for a new version. If you want to send a v2, I'm happy to test
-it. If you prefer, I can post my patches instead.
-
-Mani, does the control port need flow control?
-
-All of this was tested in QEMU with a remote node that is simulated on
-/dev/qrtr-tun, not with a modem.
-
-[1] https://lore.kernel.org/all/20261206130812.245186-1-muralikrishna2444b@gmail.com/
-
-Thanks,
-Philipp
