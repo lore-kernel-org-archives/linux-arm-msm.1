@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798567456;
-	b=o20ejGeC7S8Wqw5BUXp8nKhIwrEOupQKVA2IarZryzyzY37AsdQ819eRZqvL8mHpM4j7
-	 ykx0rz/vz/xrEYOvslLU6s0ydmMUB9g3dj2gr7vJvVecc+0Fx/og0igBC/3arDgZaLBO9
-	 O1euVPNLJTr44eAJsvC1T0rr/2kmIdrcy8F4nnluW1O5OCI9Bf00Jy5kq3KuraDavKPHy
-	 xiHzfaJ1jR2NiDcsBVq4BtkpYUSWQHVCSUs2RmoFzPnnZ3CIh7Oz61EUAHef3ijjERcZx
-	 mbWdnbx9Fd/caLIlEzQZMMSLCISiRdGTuRRd0mRTy46y/rOXTv++BVwCQQx2y7GldMQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567456;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vgciJ/IP//kXIGm7t3k/cOOjtZBNFgXLGB2riCaL7Hw=;
-	b=Nu2qSd8ljQq4mgBJMkl1yZ9+4YKDE7xjOKFqywNyqRyd29HqBwVVSAABcSYE/uU7LgyF
-	 S2IiTyMuEB3so6pznVrdTDzyYO5yeiLG6RewceuP60ZILkseTCI93avNnY+PKP83U1lZg
-	 qehqQ9YHxSF5555dr2viXHlrYMFU3+/G/P+vLPWN3e275c6/l7p38abcVW/idcsbECA3L
-	 hlyBtLKDxti8sNVvoTNuIRQ2w+oPeA5qDZjwT+F3ovCc8ULMXarHx6QnqTgwP0Wm/Jd5i
-	 rOlkN7ds3GxuIHP+1vmfDgNY91swYmNcx/0BJOm771WB/WXwPYYkbXGDuVWZT13rIvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NcKMsx2/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798568213;
+	b=ENoOPVzigqwYwsjc4MKUNXWELkgNtZWKppG2pX45/PiPOMQeWl7Br9RaGrCSD3WQZpA+
+	 Fv8UHieacue0djEpTcByFQq6T7XI5FbF7e03Bnp/mxH7RVHWX4Xk/cxFFbga+GEsWeH2B
+	 4sHZ22553X1SjdiF3IHazs1fWX9nfhkB6RD9Zjf2J2M3MLrrvHZmV2d6CzoSA5DU/9CMh
+	 ONcdHpl2N2KGTyPX0mAU0YsXW9i64JHABFsvw2gKg/iGNt74dgpU9MTPI2dB9rxUeXa8g
+	 laY8NhCyEI2DX/vH1AyO3YX9FXUG47Z5qg7CopnSxBHN3Yqwap+gBrv9iOKzWqnOl5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798568213;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=q67N36/xdXXtzHVPj84OLDCIQocCcx8yOEPlwEO95V8=;
+	b=FeRw0BNVBwvZ1j21cfkWgAfYTqNlh3VD0jAJNkO7J/+KjK4MDlwjsQg8ibcm25PI+d1m
+	 w0ZwBXly8p2CIb/64BRZoeREAdRofO/ZFKTQSx/W03Q9/Zj10eLGZpfWvzA6iOqYCQv1M
+	 pjZnqWpzYKADnxPWfMOx8fBFAUv9vtppzw04myw54ldDx6Hh8COZ9EWGE6AbZsROuafhG
+	 viHqPUV73mdmtBGIiZQ7NPD1TQMps6BvkWPmkFV4dfaP8qExZlvfoLU8y0vyKsPPygPRB
+	 1YzPoTS7s2tOKfp3D1DCajA3hx+2Y9PXafADFIkl1Ky4YLmf46Ou0E42ye3j52y4trg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naqa19hU;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F03E606A31F;
-	Tue, 29 Dec 2026 18:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD23606A31F;
+	Tue, 29 Dec 2026 18:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcKMsx2/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798567456;
-	b=qa7XO2jMROfxWIbXdNMXmwBeBLbYyYvrNf+ErafsNKl5eqsYUX3Dg8uWRRnYjutea5Yt
-	 qOiqw7kyzteRwbGquUl5cii22WRE6Lf1bNnsf4TE3/+ikfFgPIUxsdUJI1P+0N8bE4iBG
-	 ijM+BHzLiJ/Nyd0Zo4cK1SW75vOuxLvTmKffFzf+yCDIKjS0EjhBR15SG2yUStUA+wIZp
-	 LRiZ4bhRETkR9+0LA/WJVAk7nGKuqz6Xw9kiCzcYriW4xw628mWbAff8eXqDKnCejgr86
-	 9THIhY77FJkdN2IspzuZORq/t8EhkgbkbsQGXpZfubVXlpGgWB7tzvaR1ZMjTz2zk2w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798567456;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vgciJ/IP//kXIGm7t3k/cOOjtZBNFgXLGB2riCaL7Hw=;
-	b=m93T7wKnSdJ61s81R03YPx1mN9XN8Y1Y8Ku+C0fZZuZpm2bDMIkfqRv3+JWLEQwXFoPz
-	 v17wP28wi4UL5ZtkIBoizWdWQoSVPcTrl+cIzIfa37/+37sTRgzXGrOYP3Au/s1HSdz1w
-	 X6XV/KCUsGzg9Zx5kvWMVx1sWKPHZk7DWxmhUufv2RRvqtYW5HUt+lD3tN9x4po10Yfy5
-	 WxsSG2/hanIpH+HeDKQzQpWUYWbntdUA5JduV0yNSjvrblwxC/rt4nmACUHEmgSOQyOME
-	 DLA9UCAecMBhH3G+SDQKVBgrA3nFJqDpCOmU6VTC7GJjm/HRhSxkn6SuDKeRa8y2z0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D3B91F008B0;
-	Tue, 29 Dec 2026 18:04:15 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naqa19hU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D0E1F000DA;
+	Tue, 29 Dec 2026 18:16:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567456;
-	bh=vgciJ/IP//kXIGm7t3k/cOOjtZBNFgXLGB2riCaL7Hw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=NcKMsx2/+XxyKMqQahJnqzB+nTJtXpo+V1DDZoHE4pKJup2TfyVnqDsRaqSAi/2N5
-	 UfMnFLCopAjs8u/IKiMYugKrF9OJMWMzBhWdeeR5gsP1u7nJfO2ZsCXtn5hngcSn2W
-	 ey6Gd0tBJXx8iY+8BI0Qyf4BLkdvl+Pf4pdCjn0FmQLwMa6TqYbsZe5bWLbe1jH9iF
-	 pePjgNB+AoTgxkTo8vpc6Jzrko4ZLJ7v0D8982S2+54/cmLnHxGdTSgOEJ0LPFAEJz
-	 SPl49qsREg+yCeF1d4TLkh6grCNi7eebNV6ePLlrKNJxJxgQdcXev9HTq7+HbFERZn
-	 Ah7bZUvSWvsWw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0EA33587FF;
-	Tue, 29 Dec 2026 18:04:15 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 12:04:15 -0600
-Subject: [PATCH RFC net-next] net: ipa: Halt the channels of the modem when
- it stops
+	s=k20260515; t=1798568212;
+	bh=q67N36/xdXXtzHVPj84OLDCIQocCcx8yOEPlwEO95V8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=naqa19hUt+P7MRmSkHL8EODRFsF0+aNiUfPGzAc0gfrKzuFLUUCR706NAsOWpz25y
+	 15wp3CPHWIqO6p6i7dfkrAOLZ1LQNeRa70NKahDSG6xcPwQz5pL0eQXDdBHAuWE0JR
+	 AOMlGT8VgrcDCWXcTUXsA8HdZChzvDRsyLlMccOi6rSsSdpWHRx93dUM3piCDmCKHs
+	 AnDBcdng6dg4pcXJCD0n49TEavzqEZEYxgizoyYUu12pXAHbz4HNVfGhj+vF0rMNHk
+	 j28TpxhnJxlfZltOVkdPM8NzsrzEn7Zg+oWK0vMzS+cm7T/INjDbahEhbEOlPaPWkP
+	 /uNdJbsF7Zkuw==
+Message-ID: <sashiko-outbox-291938@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 2/2] remoteproc: qcom: pas: Hand the extra memory
+ over at each start
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Christopher Griffin" <christophergriffin05@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org
+In-Reply-To: <20261229-pas-memory-each-start-v1-2-80d492c08c83@gmail.com>
+References: <20261229-pas-memory-each-start-v1-0-80d492c08c83@gmail.com>
+ <20261229-pas-memory-each-start-v1-2-80d492c08c83@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,193 +61,189 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-ipa-modem-halt-v1-1-e9ce647e61c6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAB72M2sC/yWMQQrCMBREr1L+2g8mmIJuBQ/gtriIzcR+sWlJ0
- lIovbupLt8w762UEAWJLtVKEbMkGUIBdaio7Wx4gcUVJn3UtdL6zDJa7geHnjv7yWyUMfXJWeX
- hqUhjhJflF2zofrvuW0DmgCXT439I0/ONNu9Z2rYvAF9KIYMAAAA=
-X-Change-ID: 20261229-ipa-modem-halt-515564da1fef
-To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798567454; l=6374;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=GsercoEv4E4QsEW6c7tsttomo9pBlqBGGGFiem4bsjE=;
- b=MltvgBu7flKgrB7pF8vFIsvhV/covW+m8YKp9d9RRaCgzOmQ6/2xbHhbykmTv0AAvP54MG3XC
- OeMSGcK4o2zC3iGbDsy9f9g05hzxYwX5Su66ds0SRTpbTcHp1ExMGg9
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 18:16:52 +0000
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] remoteproc: qcom: pas: qcom_pas_stop() masks shutdown error and
+  skips unassign
+- [Medium] remoteproc: qcom: pas: qcom_pas_stop() unassign error causes
+  double teardown
+- [Medium] remoteproc: qcom: pas: unlocked unassign in qcom_pas_remove()
+  races start/stop
+- [Medium] remoteproc: qcom: pas: qcom_pas_start() misses memory
+  unassign on error/timeout
+- [Low] remoteproc: qcom: pas: missing Fixes trailer for commit
+  c63c0a7cab91
+--
 
-When the modem stops or crashes, the driver resets the tables and the
-memory of the modem, but leaves its GSI channels as they are. Only on
-IPA v4.2, where the AP allocates the channels for the modem, are they
-halted, and only when the driver is torn down.
+commit 66ea22a96d6dc1aff7981023bc1fb290f39b8ed0
+Author: Christopher Griffin <christophergriffin05@gmail.com>
 
-The vendor driver halts all channels of the modem at each stop, from IPA
-v4.0 on. On older versions it halts only those that carry data from the
-IPA to the modem.
+> remoteproc: qcom: pas: Hand the extra memory over at each start
+>
+> Some modems need extra memory regions that are assigned to their VMID.
+> They are assigned once, when the driver probes, and come back to Linux
+> only when it is removed. A stop and a start in between leave them with
+> the modem.
+>
+> On an SDX72 (the SDX75 family, three regions) the second start of the
+> modem in one boot reset the whole system. The secure world had accepted
+> and released the modem, and the reset came while the driver waited for
+> its ready interrupt. The vendor driver takes the regions back after each
+> shutdown and assigns them again first thing at each start, and restarts
+> the modem on the same device.
+>
+> Do the same: take regions that are not shared with Linux back at a stop,
+> if both the modem and its device tree image are shut down, and assign
+> them in qcom_pas_start(). The assignment in probe stays, so the first
+> start is as before. If a region does not come back, let the stop fail:
+> the modem must then not be started again.
+>
+> Recovery from a crash uses the same stop and start.
+>
+> Shared regions, as those of the CDSP, stay assigned all the time.
+>
+> Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 
-Do the same as the last step before the modem is shut off. On an SDX72
-(IPA v6.0) five of its ten channels were still running at this point.
+[Severity: Low]
+This fixes a system reset on modem restart caused by the probe-only memory
+assignment lifecycle.  Should this include:
 
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-net-next is closed at the moment. This is an RFC and not meant to be
-applied yet.
+  Fixes: c63c0a7cab91 ("remoteproc: qcom_q6v5_pas: add support for assignin=
+g memory to firmware")
 
-It is an RFC because the change was not tested alone, and not in this
-form. All tests were on one device, an Inseego FX4200 (SDX72, of the SDX75
-family), with 6.18.68 started from RAM by the vendor kernel and with
-test-only changes, among them the support for its IPA v6.0, which is not
-upstream:
+> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom=
+_q6v5_pas.c
+> index 4196b93d4f7a8..628e70b737771 100644
+> --- a/drivers/remoteproc/qcom_q6v5_pas.c
+> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
 
- - Without the change: the second start of the modem in one boot reset the
-   whole system, in 2 of 2 tries.
- - With this change and the one in the remoteproc driver named below: no
-   reset in 2 of 2 tries, but only one of them says something about it.
-   In the first, the secure world refused the image of the modem with
-   -EINVAL at the second start, so the modem did not get to the point where
-   the reset came before. The cause is not known.
-   In the second, the second start worked: the modem registered, carried a
-   small data session, ran for 60 s and stopped cleanly.
+[ ... ]
 
-The other change is "remoteproc: qcom: pas: Hand the extra memory over at
-each start", sent to linux-remoteproc as an RFC as well. Which of the two
-is needed is not known, they were only tested together. The two do not
-depend on each other to apply or to build.
+> @@ -387,6 +402,13 @@ static int qcom_pas_start(struct rproc *rproc)
+>  	if (ret)
+>  		return ret;
+> =20
+> +	/* Shared regions stay assigned from probe to remove */
+> +	if (!pas->region_assign_shared) {
+> +		ret =3D qcom_pas_assign_memory_region(pas);
+> +		if (ret)
+> +			goto disable_irqs;
+> +	}
+> +
+>  	ret =3D qcom_pas_pds_enable(pas, pas->proxy_pds, pas->proxy_pd_count);
+>  	if (ret < 0)
+>  		goto disable_irqs;
 
-The tested code is the same change made in 6.18, except that it waited 1 to
-2 ms between the tries of a halt command; this version does not. This
-version is compile tested only, for arm64 with W=1.
+[Severity: Medium]
+Does qcom_pas_start() need to reclaim the extra memory regions on its error
+paths?
 
-Not tested: a crash of the modem, and any other version of the IPA. This
-patch does change what happens on those: from IPA v4.0 on all channels of
-the modem are halted when it stops, before that only the ones towards the
-modem.
+When qcom_q6v5_wait_for_start() times out, qcom_pas_start() shuts the modem
+down via qcom_pas_shutdown() and unwinds without calling
+qcom_pas_unassign_memory_region().  Because rproc_start() does not invoke
+ops->stop() when start fails, the next start skips every region in
+qcom_pas_assign_memory_region() and boots the modem after a shutdown with
+stale VMID ownership, reproducing the system reset.
 
-As far as I found it on 2026-12-29, "firmware: qcom: pas" (v4) touches only
-ipa_main.c of this driver, and this patch does not change that file.
+Earlier failures in qcom_pas_start(), including a partial failure in
+qcom_pas_assign_memory_region(), likewise leave regions assigned to the
+modem while rproc->state stays RPROC_OFFLINE.  Unwinding with
+qcom_pas_unassign_memory_region() (after confirming both PAS and DTB
+shutdown succeeded on the timeout path) would keep ownership consistent.
 
-This work was written with Claude, an AI coding assistant, from the
-analysis to the text.
----
- drivers/net/ipa/gsi.c          |  2 +-
- drivers/net/ipa/gsi.h          |  9 +++++++++
- drivers/net/ipa/ipa_endpoint.c | 18 ++++++++++++++++++
- drivers/net/ipa/ipa_endpoint.h |  2 ++
- drivers/net/ipa/ipa_modem.c    |  6 ++++++
- 5 files changed, 36 insertions(+), 1 deletion(-)
+[ ... ]
 
-diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
-index 624649484..6d4852695 100644
---- a/drivers/net/ipa/gsi.c
-+++ b/drivers/net/ipa/gsi.c
-@@ -1822,7 +1822,7 @@ static int gsi_modem_channel_alloc(struct gsi *gsi, u32 channel_id)
- 				   GSI_GENERIC_ALLOCATE_CHANNEL, 0);
- }
- 
--static void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
-+void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
- {
- 	u32 retries = GSI_CHANNEL_MODEM_HALT_RETRIES;
- 	int ret;
-diff --git a/drivers/net/ipa/gsi.h b/drivers/net/ipa/gsi.h
-index 9d8e05d95..7b902a12d 100644
---- a/drivers/net/ipa/gsi.h
-+++ b/drivers/net/ipa/gsi.h
-@@ -198,6 +198,15 @@ int gsi_channel_start(struct gsi *gsi, u32 channel_id);
-  */
- int gsi_channel_stop(struct gsi *gsi, u32 channel_id);
- 
-+/**
-+ * gsi_modem_channel_halt() - Halt a GSI channel of the modem
-+ * @gsi:	GSI pointer returned by gsi_setup()
-+ * @channel_id:	Modem channel to halt
-+ *
-+ * A channel that is not running is left as it is, without an error.
-+ */
-+void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id);
-+
- /**
-  * gsi_modem_channel_flow_control() - Set channel flow control state (IPA v4.2+)
-  * @gsi:	GSI pointer returned by gsi_setup()
-diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoint.c
-index 0bd9b9fbb..5ec12f637 100644
---- a/drivers/net/ipa/ipa_endpoint.c
-+++ b/drivers/net/ipa/ipa_endpoint.c
-@@ -596,6 +596,24 @@ void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable)
- 	}
- }
- 
-+/* Halt the GSI channels of all modem endpoints; only RX before IPA v4.0 */
-+void ipa_endpoint_modem_halt_all(struct ipa *ipa)
-+{
-+	u32 endpoint_id = 0;
-+
-+	while (endpoint_id < ipa->endpoint_count) {
-+		struct ipa_endpoint *endpoint = &ipa->endpoint[endpoint_id++];
-+
-+		if (endpoint->ee_id != GSI_EE_MODEM)
-+			continue;
-+
-+		if (endpoint->toward_ipa && ipa->version < IPA_VERSION_4_0)
-+			continue;
-+
-+		gsi_modem_channel_halt(&ipa->gsi, endpoint->channel_id);
-+	}
-+}
-+
- /* Reset all modem endpoints to use the default exception endpoint */
- int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa)
- {
-diff --git a/drivers/net/ipa/ipa_endpoint.h b/drivers/net/ipa/ipa_endpoint.h
-index e7d8ae6c6..c2aca9a0e 100644
---- a/drivers/net/ipa/ipa_endpoint.h
-+++ b/drivers/net/ipa/ipa_endpoint.h
-@@ -173,6 +173,8 @@ void ipa_endpoint_modem_hol_block_clear_all(struct ipa *ipa);
- 
- void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable);
- 
-+void ipa_endpoint_modem_halt_all(struct ipa *ipa);
-+
- int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa);
- 
- int ipa_endpoint_skb_tx(struct ipa_endpoint *endpoint, struct sk_buff *skb);
-diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
-index d84c1dbd3..ff4544329 100644
---- a/drivers/net/ipa/ipa_modem.c
-+++ b/drivers/net/ipa/ipa_modem.c
-@@ -444,6 +444,12 @@ static void ipa_modem_crashed(struct ipa *ipa)
- 	if (ret)
- 		dev_err(dev, "error %d zeroing modem memory regions\n", ret);
- 
-+	/* Flow control is off again.  Drop what the IPA still has for the
-+	 * modem, then halt the modem's channels, before it is shut off.
-+	 */
-+	ipa_endpoint_modem_hol_block_clear_all(ipa);
-+	ipa_endpoint_modem_halt_all(ipa);
-+
- out_power_put:
- 	(void)pm_runtime_put_autosuspend(dev);
- }
+> @@ -533,6 +557,8 @@ static int qcom_pas_stop(struct rproc *rproc)
+> =20
+>  	qcom_pas_unmap_carveout(rproc, pas->mem_phys, pas->mem_size);
+> =20
+> +	stopped =3D !ret;
+> +
+>  	handover =3D qcom_q6v5_unprepare(&pas->q6v5);
+>  	if (handover)
+>  		qcom_pas_handover(&pas->q6v5);
+> @@ -540,6 +566,16 @@ static int qcom_pas_stop(struct rproc *rproc)
+>  	if (pas->smem_host_id)
+>  		ret =3D qcom_smem_bust_hwspin_lock_by_host(pas->smem_host_id);
+> =20
+> +	/*
+> +	 * Take the memory back only from a remote processor that is off. It is
+> +	 * handed over again at the next start.
+> +	 */
+> +	if (stopped) {
+> +		err =3D qcom_pas_unassign_memory_region(pas);
+> +		if (err)
+> +			ret =3D err;
+> +	}
+> +
+>  	return ret;
+>  }
 
----
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
-change-id: 20261229-ipa-modem-halt-515564da1fef
+[Severity: High]
+Can qcom_pas_stop() mask a shutdown failure and return 0 while skipping
+memory unassignment?
 
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
+All three non-shared MPSS descriptors (sm8550_mpss_resource,
+sm8650_mpss_resource, and sm8750_mpss_resource) set smem_host_id =3D 1.  Wh=
+en
+qcom_pas_shutdown() fails, stopped is false,
+qcom_smem_bust_hwspin_lock_by_host() overwrites ret with 0, and
+qcom_pas_unassign_memory_region() is skipped.
 
+rproc_stop() then marks rproc->state as RPROC_OFFLINE, so
+rproc_boot_recovery() proceeds to coredump and rproc_start() against a
+modem that never stopped and still owns the extra regions.  Preserving the
+shutdown error in ret across qcom_smem_bust_hwspin_lock_by_host() avoids
+returning success when the regions were not reclaimed.
 
+[Severity: Medium]
+Can returning an error from qcom_pas_unassign_memory_region() here cause
+double teardown and resource leaks?
+
+By this point qcom_pas_stop() has already unmapped the carveouts and run
+qcom_q6v5_unprepare() and qcom_pas_handover().  When ops->stop() fails,
+__rproc_shutdown() restores rproc->power and leaves rproc->state running or
+crashed.
+
+A subsequent stop retry or driver removal then re-enters qcom_pas_stop(),
+repeating iommu_unmap() and calling qcom_pas_handover() a second time
+(qcom_q6v5_unprepare() never sets handover_issued), causing unbalanced
+regulator, clock, and power domain disables.
+
+During rproc_del(), the early return from __rproc_shutdown() also skips
+rproc_resource_cleanup(), rproc_disable_iommu(), and
+kfree(rproc->cached_table); since rproc_del() ignores the error and
+rproc_type_release() does not free them, those resources are leaked.
+
+[Severity: Medium]
+Can qcom_pas_remove() race with qcom_pas_start() or qcom_pas_stop() on
+pas->region_assign_owners[]?
+
+qcom_pas_start() and qcom_pas_stop() now update the region_assign arrays
+under rproc->lock, while qcom_pas_remove() calls
+qcom_pas_unassign_memory_region() without holding rproc->lock.  Because
+rproc_del() ignores errors from __rproc_shutdown() and cdev_del() does not
+drain open /dev/remoteprocX file descriptors:
+
+CPU0                                  CPU1
+qcom_pas_remove()
+  rproc_del()
+    __rproc_shutdown() -> error
+    cdev_del()
+                                      rproc_cdev_write("stop")
+                                        mutex_lock(&rproc->lock)
+                                        qcom_pas_stop()
+  qcom_pas_unassign_memory_region()
+    qcom_scm_assign_mem()               qcom_pas_unassign_memory_region()
+                                          qcom_scm_assign_mem()
+                                            <-- data race
+
+Both contexts then issue concurrent qcom_scm_assign_mem() calls for the
+same region and corrupt pas->region_assign_owners[].  The same race can
+happen if __rproc_shutdown() returns -EINTR on mutex_lock_interruptible().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-pas-memory=
+-each-start-v1-0-80d492c08c83@gmail.com?part=3D2
