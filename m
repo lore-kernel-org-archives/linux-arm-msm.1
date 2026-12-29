@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798561174;
-	b=iObUvYU9Vl7xVRYdXZk5gAijap1i7T6Cc93mWYNr4t1uybl5k5vIf+p2SBZo9BztQ9LD
-	 8nJBnIE7tBUuj2+pEwJYRtpgdsnwKfqUqz1R+omjxHOTbOcE2THPP4WDJ80cHtaEs4rju
-	 DAJWetBxNNVp1O7VUSnL83ZEvyMMITSToAK+3yseuQmIs1H2vej1T9jhgLlTGezGaEd81
-	 rjoDo8JgGs6W93MUvRvw1eJOLKY8HsUiUbLkl72ActB6IKa9oOkoY4A5Q4UgFKv3oXphQ
-	 ONacBYaEwT5fRoIwUWqP7KjK0GRY97VmAfLIUzndt1xX/J/9mwtDmdBCIgZFUMQe8IA==
+	t=1798561165;
+	b=M4UpypRPfGoOH9+Zc/Fazw9jHPLO+QzhMEkiMRuTvToKCdKO/xbufPJD0VYS/cyn2bhS
+	 bIeVcO/WS23xr5DGt2/FnNz/8MRMf7hHcdEgsn89kcb15hp9nki03IkhwnOpjoDOLFrMN
+	 v0snjBeV6u5wqb0uBXPTsWYa6rvSVNqF548xfaUvX+UWgXguJ5DTTaOs+Y3sIWedsZIUP
+	 wl2AKXPZKWFiecNAm6PbbQbVd1n9O+xiMnv4KQFrzGXVNjtQePUzfKzat2Zq8nRd/+ui9
+	 f/VBEXIQ5o8yU+Dex7l8GHRWVxBzdUhlcTqivu9R3jiMVZK/2o0qk6WgdBHqPvcYqKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561165;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=so6hLkpKbax/oVVIyVHFyGwoJQ9rScXTtTJjb7zhe+4=;
-	b=RKoCj+SPPNF/z3pgOh4iD4hdsnp5qG5rgJAEvVAowvmLDV1pSCx3GaEfPEIgkPWcG/PL
-	 CZ3aBHQUoF65Hslob7lsXYZxRQGgNSkJpYchDTVsTx1A9hMNi3g3IuiJwTWp172kld5jh
-	 zJs3Ys1Hx20+wZ6pml94+MB6Bwj67M8iNBrlt1+8w28Zyz8SgMsgIHhV729j9qf8p1sip
-	 cP1/j0cqZxV/K9rc0wyAYAaN/G8HRoniBbOCwUu43SreqnrARAooENa9MB8HM3SH7Vy/S
-	 4ZDy9kE0bHTreWnXIOSex5N9guycdJOygFuf5OCzZ6EsklSWpY0frS7kyUMxVScAYzg==
+	bh=UxJNc8ZwfLfAMEGsj+YZnGCiFt2390sBwBsKgKeRXBI=;
+	b=nbHC10PdcuPW12trfi679+W2mXtKAMNLTt7EgbIAfdVEdZOdA/vPOaNMQ0W8Nb7h0Z4v
+	 QUK0ITcuDStyvlG1i78cHGCP48eB8uld+ne7zcRE7Ag3hKB7hhaBgZj36YFD9OHetnFt4
+	 bdfgorjLH0h2WVxjZoxYX6Qk3Pm3R0Kc1zNnqchayDhIulHaLae42WZ5DHnxHGDrfSmXn
+	 egZPZh13hIeug9kW+eZpPBevJSD/5OFCl3zbjMBKEu4lz3IFC0c1DTkUUVgr/JGkBrXGZ
+	 CZc6b/EpGfP72Es6c5PEGXFAMSMgcvGqkz8DTeLioAiaoZZXqhWpc+gfjz4NzaJZX3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRx1BOQo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CD5uGnk1;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE91260A5BCC;
-	Tue, 29 Dec 2026 16:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE2E606A690;
+	Tue, 29 Dec 2026 16:19:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRx1BOQo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CD5uGnk1
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561174;
-	b=M7aassfjqoRUNxwkz0lqnm64p3jAhMCZoFCkZMw51W4soFl7X9tCFjVgZbJIfyu9joEl
-	 Rmkhv7RkdMWvl557LpP2GkzC1cRsl759xSaCedjXmqZYGk3PHBsc5kilEI8nAlwxW8w1X
-	 Um4uBI+gJ3xT2nXTbCY8FcZRDwHDqleeAnXcRg8gnsn5poP69EVzUFWZ+/tavr3Ib2GLo
-	 TXpliBIzG0rHDuyCc5i+nLD02fEL6c85FSwI+smYCFmHJzU3gR7Qxj56HUXLNoYna/K5O
-	 POBTEFPfRh8O4RdUwKI7GkZlEsbs2c6eDV5v3lsy39Q3E51CU2B4HcOr/VA6p2XGrIg==
+	t=1798561165;
+	b=GG099/IloopZBKOubX1BJPkmds/6EeXiu7DjgNkvnsrpC+CcmKpOioensp0ZM6PyZkEG
+	 xcBhzaL2MZPUGQNH/4nwM260TwmkFEFs4bzmLY7Naep0ZNIUqpIioRegntzPyU/jkHYkc
+	 qqDTD9YihXLrEfRZv+NOStLE4pMgr+Nbod5B6DhvE7Z1RASVegMQdS2lx6/AbzjYh0FKI
+	 blkzb2iP1vMQPtuOwbr7ocFerKHJ3O3gPbUfBw/ZeBTYi7dLE/FVdMwz8DlmKaW1QHaaY
+	 DwlrBvZqV6N8k2PU3gZKIPc+ayd0teHK/ga1beSZvUupM4uhhTuAgsO0OGFjnAfZECg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561174;
+	c=relaxed/relaxed; t=1798561165;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=so6hLkpKbax/oVVIyVHFyGwoJQ9rScXTtTJjb7zhe+4=;
-	b=cW2VssKMstsWEckLtekjKuTx9707hVWsqQ1KwJBy+m/NVHWSst07ZUreNQ8utCtaKYU/
-	 /6auMMSOgdCdAl2CY7F4zKc8sCpunxtEEOyraR2X9uTC1t415PTPfC/GdYpzcscYJXHGz
-	 nYOI6f89YQMYcAZ3nSssydbTN9Szje11Y3/v+ACiXb4bxiq0PfiBEMvLfHU5/LwwrO8ry
-	 RsKUbT5wASzE/wP+hySsw0B0CwmHgja0jUiW6zC/5YQcKoyK+L24YqsQKJJz/feaQENyI
-	 eMYMk6i6JtrO85mlvQuogwfcoBf5hBJ5YjMJAsiUF2DvEbEiT5r16EvuqisoTQeu84Q==
+	bh=UxJNc8ZwfLfAMEGsj+YZnGCiFt2390sBwBsKgKeRXBI=;
+	b=BckLoihApe80ee/vKg8E/sdiQG1b7OQBRQThw04kJvu07seguiEFlxZpdOigck0V5KZT
+	 oFYA4BaypVnV5vVImMH+Qp2pfrmM9uOmfjhs6MZxbT1/M7gnhnC4h9G4UggImzH0mivRF
+	 TI1WNwYpPlvCIqC1rhkQEdlr6Xe60vZxwcNJzGKMw4Dosa1HMAFp/teFyPriKRtIgTrTc
+	 XGOB6z8JUzPduZj3wYUyL050PKHd4bCiqMAwe4YlGAGQ4SLfnAT3bKL+mljS40vPbDl5s
+	 nMOmzezOAiP2xeM/eY++aWdp7L7KGktJkNuMPigIUTWwNSPF3U1Ero1MbmJgo6+wspg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5108E1F02837;
-	Tue, 29 Dec 2026 16:19:28 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A9A1A1F0154F;
+	Tue, 29 Dec 2026 16:19:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561174;
-	bh=so6hLkpKbax/oVVIyVHFyGwoJQ9rScXTtTJjb7zhe+4=;
+	s=k20260515; t=1798561165;
+	bh=UxJNc8ZwfLfAMEGsj+YZnGCiFt2390sBwBsKgKeRXBI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nRx1BOQoJfJL4hOIGFr1XyfaedZjnTyAIo7O4a1KNznvfOUqstE8/Ce+dzRvfoVkP
-	 QRn900qqOJ0n3+caNpntm95kVRHLEX3YD26Euuq8RdijHl/CvGZlmA6/7YetcmXwLl
-	 Kz8VOwTQvDjPFKiIxJMS+SiZjR631lYHTXEEmipF5i841afjBoAFFe7jx7UJ6ywxE+
-	 D58gwbDr3ugLLDXR1Ux9e2jYQihz3lD8ZIvYDULuWuSoNlRCfMv2ZTEK+zAE6d6Vyt
-	 ZAURmt+o2CuuZyJ7/IMSMdPCmt92VaP0rJk/27StrJKQqHfwWgMF331YpDTpaB8Zit
-	 jkEzloTM3PPFg==
+	b=CD5uGnk1dpHs5uq2JMxMOUE0mY9ht++KkzjIswbw56eynKaqCE2O8HMvJ4df3o2gK
+	 54Uyh5J+IjrM7JoqPC1MHdBKTB0Mbc8WsOgTTQtd4Ui+VpfmMsdwUXbSnjSN75FoLu
+	 Jwmrg2FOE5u8vunUDfcBI/b6GffMcABR5esJ8ZuwU6znGqgbTWukswo/giEo/gazGq
+	 o+UQ2qMK865koBUkWdDLmsz/DVJTiawAO0A83NA8/tpqAmN/Wmt6BQFin/Y0wQOvm9
+	 1gJujbFw5orA6nybxfg3k5K6+Mmlsupw6zZoA4KP5RqyD+R6MOACepREVwxnkCso9T
+	 RJ6eCyNxHJy1A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F1AB65879F;
-	Tue, 29 Dec 2026 16:19:17 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id F1D8A58785;
+	Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:16 +0200
-Subject: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel from
- its specifier
+Date: Tue, 29 Dec 2026 18:17:09 +0200
+Subject: [PATCH RFC v2 13/55] soc: qcom: spmi-pmic: Add a helper to get the
+ base of a function
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-13-93df25316059@oss.qualcomm.com>
 References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6394;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2127;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=B8vVd76CxF/4fP+CgO8B4ZmUX4hJ7Ty78FFsiG7WCJQ=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM906f5YYuyay4qam2hZz1VbdN59JsQ8syFbqi
- HaDXb0dy7mJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdOgAKCRCLPIo+Aiko
- 1SGPB/0a/MSVx/6fPxGo/WRUQQbz3QRQezX6rJcNlRboEgpQhSmXh1lgVtjJarqfoPqkm8Za3XJ
- 3AkBBHBu4MRqOnqtdVAmHN9pxdk/HWZ3Q1pyhUGxHykZtkxDPFD76yt5wO7vQB2XmBX0fbk5wX0
- 7hxEP8ASGFZOlghkgbQPR0QAGyIuwz6seZ/y/Z9be14rXkasJ6RQMi81/AoCcPpfk2FibhF1GE5
- utR40dM6tILTKEfVJGsv6kJ93HE9GkBI5n3ThUiZ0UpwC4Sn0kNqdq1qHHIuPecuAnsKECfLQmB
- eoSgwQ4/Sh5XgecOUM7shDqYlBN1XwwTAn8wjXucjEA+LlA/
+ bh=jVSguLv0JrzjMLtxhVS+se0xgincqLTwpuAYmY8SQls=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90weWTliUELuiZ1R31zRglLPIzd1Tm/0+/HL
+ PpeSPRTSviJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdMAAKCRCLPIo+Aiko
+ 1bqXB/9QV0nD358//ipakpXJVuvQylyGFMTxhCNXf5Skq/+lgWKoVJN3MlspQ3TOMiTtNFJqGRy
+ PY42RUAmkAox/cufyY8t5CMFprFSjAg1Guhp2z/kac8dPX8fgIn2/89vb4+9juvTpt7h+9Tdfc/
+ ZTjjyLdlmdo8B47/KUFCRvF/gZHquLPv+UHLgmKHmdgqzpw/g5y+F3le2xLs+wmptxJzs3cnYCt
+ v0fkSSZdiNdOEKp8wNZEpxGT0q/sD0uGQtJGl6YPW5Nj1HsmjaxQRAUoWOdDgxsmukTGe8NZWhg
+ sh2EuqWx0iyP4yazhSRCcmA5H43DtUmPW6Mqn2w4zDpG9cIZ
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,189 +142,68 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Consumers can get a channel only from their io-channels property. Some of
-them refer to the channels in another way: a thermal monitor of a PMIC
-ADC can be described by the node of the ADC, with each monitored channel
-being one of its channel subnodes. Such a consumer has the node of the
-provider and the channel number, but no io-channels property to look
-them up in.
+Drivers for the functions of the SPMI PMICs get the register base from
+the device node of the function. If the PMIC driver instantiates the
+function on its own, the device either has a node with just the board
+configuration or shares the node with the PMIC. In the latter case the
+reg property is the bus address of the PMIC rather than the address of
+the function.
 
-Split the lookup of the provider and the translation of the specifier out
-of __fwnode_iio_channel_get() and export it, along with a resource managed
-variant, to get the channel described by a specifier.
+Add a helper which gets the base from the resources of the platform
+device, if there are any, and falls back to the device node otherwise.
+It depends neither on the bus used by the PMIC nor on the driver which
+created the device.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/iio/inkern.c         | 78 ++++++++++++++++++++++++++++++++++----------
- include/linux/iio/consumer.h | 30 +++++++++++++++++
- 2 files changed, 91 insertions(+), 17 deletions(-)
+ include/soc/qcom/qcom-spmi-pmic.h | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/drivers/iio/inkern.c b/drivers/iio/inkern.c
-index 565beff763a8..5f584b4e7065 100644
---- a/drivers/iio/inkern.c
-+++ b/drivers/iio/inkern.c
-@@ -141,26 +141,17 @@ static int __fwnode_iio_simple_xlate(struct iio_dev *indio_dev,
- 	return iiospec->args[0];
- }
+diff --git a/include/soc/qcom/qcom-spmi-pmic.h b/include/soc/qcom/qcom-spmi-pmic.h
+index 997fa18d70fe..29dc46ccb5de 100644
+--- a/include/soc/qcom/qcom-spmi-pmic.h
++++ b/include/soc/qcom/qcom-spmi-pmic.h
+@@ -7,6 +7,9 @@
+ #define __QCOM_SPMI_PMIC_H__
  
--static int __fwnode_iio_channel_get(struct iio_channel *channel,
--				    struct fwnode_handle *fwnode, int index)
-+static int __fwnode_iio_channel_get_by_args(struct iio_channel *channel,
-+					    const struct fwnode_reference_args *iiospec)
- {
- 	struct iio_dev_opaque *iio_dev_opaque;
--	struct fwnode_reference_args iiospec;
- 	struct device *idev;
- 	struct iio_dev *indio_dev;
--	int err;
--
--	err = fwnode_property_get_reference_args(fwnode, "io-channels",
--						 "#io-channel-cells", 0,
--						 index, &iiospec);
--	if (err)
--		return err;
-+	int index;
+ #include <linux/device.h>
++#include <linux/ioport.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
  
--	idev = bus_find_device_by_fwnode(&iio_bus_type, iiospec.fwnode);
--	if (!idev) {
--		fwnode_handle_put(iiospec.fwnode);
-+	idev = bus_find_device_by_fwnode(&iio_bus_type, iiospec->fwnode);
-+	if (!idev)
- 		return -EPROBE_DEFER;
--	}
+ #define COMMON_SUBTYPE		0x00
+ #define PM8941_SUBTYPE		0x01
+@@ -85,4 +88,30 @@ struct qcom_spmi_pmic {
  
- 	indio_dev = dev_to_iio_dev(idev);
- 	channel->indio_dev = indio_dev;
-@@ -169,11 +160,10 @@ static int __fwnode_iio_channel_get(struct iio_channel *channel,
- 		if (!indio_dev->info)
- 			index = -EPROBE_DEFER;
- 		else if (indio_dev->info->fwnode_xlate)
--			index = indio_dev->info->fwnode_xlate(indio_dev, &iiospec);
-+			index = indio_dev->info->fwnode_xlate(indio_dev, iiospec);
- 		else
--			index = __fwnode_iio_simple_xlate(indio_dev, &iiospec);
-+			index = __fwnode_iio_simple_xlate(indio_dev, iiospec);
- 	}
--	fwnode_handle_put(iiospec.fwnode);
- 	if (index < 0)
- 		goto err_put;
- 	channel->channel = &indio_dev->channels[index];
-@@ -185,6 +175,41 @@ static int __fwnode_iio_channel_get(struct iio_channel *channel,
- 	return index;
- }
- 
-+static int __fwnode_iio_channel_get(struct iio_channel *channel,
-+				    struct fwnode_handle *fwnode, int index)
-+{
-+	struct fwnode_reference_args iiospec;
-+	int err;
-+
-+	err = fwnode_property_get_reference_args(fwnode, "io-channels",
-+						 "#io-channel-cells", 0,
-+						 index, &iiospec);
-+	if (err)
-+		return err;
-+
-+	err = __fwnode_iio_channel_get_by_args(channel, &iiospec);
-+	fwnode_handle_put(iiospec.fwnode);
-+
-+	return err;
-+}
-+
-+struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
-+{
-+	int err;
-+
-+	struct iio_channel *channel __free(kfree) =
-+		kzalloc_obj(*channel);
-+	if (!channel)
-+		return ERR_PTR(-ENOMEM);
-+
-+	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
-+	if (err)
-+		return ERR_PTR(err);
-+
-+	return_ptr(channel);
-+}
-+EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
-+
- static struct iio_channel *fwnode_iio_channel_get(struct fwnode_handle *fwnode,
- 						  int index)
- {
-@@ -445,6 +470,25 @@ struct iio_channel *devm_fwnode_iio_channel_get_by_name(struct device *dev,
- }
- EXPORT_SYMBOL_NS_GPL(devm_fwnode_iio_channel_get_by_name, "IIO_CONSUMER");
- 
-+struct iio_channel *
-+devm_fwnode_iio_channel_get_by_args(struct device *dev,
-+				    const struct fwnode_reference_args *iiospec)
-+{
-+	struct iio_channel *channel;
-+	int ret;
-+
-+	channel = fwnode_iio_channel_get_by_args(iiospec);
-+	if (IS_ERR(channel))
-+		return channel;
-+
-+	ret = devm_add_action_or_reset(dev, devm_iio_channel_free, channel);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	return channel;
-+}
-+EXPORT_SYMBOL_NS_GPL(devm_fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
-+
- struct iio_channel *iio_channel_get_all(struct device *dev)
- {
- 	const char *name;
-diff --git a/include/linux/iio/consumer.h b/include/linux/iio/consumer.h
-index b9593d24950c..cfb1e34261b4 100644
---- a/include/linux/iio/consumer.h
-+++ b/include/linux/iio/consumer.h
-@@ -14,6 +14,7 @@ struct iio_dev;
- struct iio_chan_spec;
- struct device;
- struct fwnode_handle;
-+struct fwnode_reference_args;
- 
- /**
-  * struct iio_channel - everything needed for a consumer to use a channel
-@@ -127,6 +128,35 @@ struct iio_channel *devm_fwnode_iio_channel_get_by_name(struct device *dev,
- 							struct fwnode_handle *fwnode,
- 							const char *consumer_channel);
+ const struct qcom_spmi_pmic *qcom_pmic_get(struct device *dev);
  
 +/**
-+ * fwnode_iio_channel_get_by_args() - get the channel of a provider
-+ * @iiospec:		Provider firmware node and channel specifier
++ * qcom_pmic_get_base() - Get base address of the PMIC function
++ * @pdev: the PMIC function device
++ * @index: index of the register block
++ * @base: returned base address
 + *
-+ * Gets the channel described by @iiospec, for consumers which identify the
-+ * channel otherwise than by an io-channels property. The caller keeps its
-+ * reference to the firmware node of the provider.
-+ *
-+ * Returns a pointer to negative errno if it is not able to get the iio channel
-+ * otherwise returns valid pointer for iio channel.
++ * Return: 0 on success or a negative error code.
 + */
-+struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec);
++static inline int qcom_pmic_get_base(struct platform_device *pdev, unsigned int index,
++				     u32 *base)
++{
++	struct resource *res;
 +
-+/**
-+ * devm_fwnode_iio_channel_get_by_args() - Resource managed version of
-+ *					   fwnode_iio_channel_get_by_args().
-+ * @dev:		Pointer to consumer device.
-+ * @iiospec:		Provider firmware node and channel specifier
-+ *
-+ * Returns a pointer to negative errno if it is not able to get the iio channel
-+ * otherwise returns valid pointer for iio channel.
-+ *
-+ * The allocated iio channel is automatically released when the device is
-+ * unbound.
-+ */
-+struct iio_channel *
-+devm_fwnode_iio_channel_get_by_args(struct device *dev,
-+				    const struct fwnode_reference_args *iiospec);
++	res = platform_get_resource(pdev, IORESOURCE_REG, index);
++	if (res) {
++		*base = res->start;
++		return 0;
++	}
 +
- struct iio_cb_buffer;
- /**
-  * iio_channel_get_all_cb() - register callback for triggered capture
++	/* The reg property is the bus address of the PMIC in such a case */
++	if (dev_of_node_reused(&pdev->dev))
++		return -ENXIO;
++
++	return of_property_read_u32_index(pdev->dev.of_node, "reg", index, base);
++}
++
+ #endif /* __QCOM_SPMI_PMIC_H__ */
 
 -- 
 2.47.3
