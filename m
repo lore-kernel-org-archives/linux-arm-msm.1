@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798512258;
-	b=IcdkJZrnbInTtgB7Dw2EWK1rxPKnyYf/8lB9zXIidFtqK+mFaPP6mvrwUKVuTdCo/NP/
-	 p+7IE7F/TJ+TyIny2OSmWo1QAkSWoxCDQP249+rgJ3RWMxbPgQYpFG9PMeQAPRfGYKgOT
-	 XvPPvwyPquiGn3AsiSFC44p5s/ivargEWyYsFG4l+LAqghRq9rHypPvOqLsL5OzTzVCxn
-	 CKMkhoysZa14sVzq6MCkGyuWbMU/bIwXYXf3Mup77JxdJvX7f3Np8bE+i/U1vXnJ4VweJ
-	 RHJjZfrkarxZV9Bt9XABAzXTFVps6ROiaegIwuNVcPUCnuwLUN7os5TklZE2PHVKsqg==
+	t=1798514964;
+	b=ubhFUuieoK9MQZ22sDOWDitvBfk23wRpJDXo8NUAML1N0udEXVt2ZSrNeIduCo2Km1PW
+	 W+xldKENFIaCRu701D8qsrnYVszPrAWwZXG1x5S67eE1yC+jHvMKBM3gXvZLMMJ+CK2oR
+	 yiZhDsFw0KaPVw2HXjZwG9vvDkrjlc/BIDCJ2JF+NP4C9cpCY2Or2E1D40jmTQJnJhcmu
+	 di2YiTIVhwETMHzBoRTJypOBbEhhFhnJ99gWEnbc/6c/6i1zuN0A9Skjqa5ZOr2YSJl6m
+	 ZAAZKr+zi6BPC3MtjDelZDI+zUgOHDSJEOaGRS+O2bFjRrlRsZ1XxINu0fYD6Mmngyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798512258;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=u/KiJXiNlXd/iTnnyFi3jFceiurpgG5LMdqSeY0V3qg=;
-	b=cUC1CNTlMQFp92UXTWU2ZMgLjp7bvLGhU4TltPZYbSGFckcEQXXo4JS4uLmdFRQv1HhE
-	 owKztj26Ndh0oYW8DQyyb+XsICZduLaGZV0frzUp48rJjnahZFBzWgl+naTusOgdPT6t2
-	 zaAf9SSWmkEyTzmi6vJwiNVS5ytcmqTrUNkbMbbTnv81xaW9bzFlXc2UMzvP8gKCSsh1a
-	 SZSwa6K/VNHf/hM8RjrCrzogU54uIN4vff7janLwJFCxbkd7rauW6NOroPkKtQ/RKBKPL
-	 C8VusyCdjzS9bmcOhg7KC+ids6X6a3DqEtV30E9D+ambuIeSUKp+9HA1kFqUsJ/diYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514964;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=uhCT6bmYxrgqz9c8alXMfef7C2gvJAexBk/ZiYHzR+Q=;
+	b=z/k2K5Dg98hUCqbhnS27GCYZbYoj4ybMF47sUMlwfKnp4sJTWPATJW1Jh9HYrN1nuVZK
+	 mLb3EvAjnUbP3pLXAT7fkgzCbDLVlkNxg5mLsKS6Nhm4ph/z4MhyDtjE2km1nkg9Nza7b
+	 k+YY4Hdrujiy6pIq2BrQ1f8LywIWAqWsPCkQg87OVCUiwLuSNcPA4UVn+aD01C9e+XSBc
+	 vnC4j8MkLuCIbT8JdczaTFnbuo6701VuArzW7ujty6sX45afpuSsuhmeGoF507RIDLOfA
+	 nbtBA+rSdUIL4OevTU89uWq4T/Al9cmgkePdUZbBiDUZrDoGENrDV/cq3Ig66RP5dYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnEhjcC4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E131B606A31F;
-	Tue, 29 Dec 2026 02:44:17 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VXZMsgdJ;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66CC8606A31F;
+	Tue, 29 Dec 2026 03:29:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66CC8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnEhjcC4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA1D91F000DC;
-	Tue, 29 Dec 2026 02:44:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798512257;
-	bh=u/KiJXiNlXd/iTnnyFi3jFceiurpgG5LMdqSeY0V3qg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NnEhjcC4zSRGzbGo68M2UxJyKxsZyHc/g4wyxZWjM5bjGJZ4UvtXckiWuFchIch3K
-	 GH1GwiKZjTR/WWzgg/6avk1dRGEODYFc1xBFUeQsEg9TeBcfYmGqLcGHvYBi+bVlre
-	 QTnT1QwP2LerUnH/4b8f/QVdINp2EEdZ6tz+vhhBJ049TW2dHn8TdhPSmM3BLuM3lG
-	 X9bQtmgr2a5ipaiR/jOFGOumOjieNuvfX7g0gMcbYm03uN83dph3aE9Ui/vV2pXUSa
-	 P5dTWHsFZHy7LAv39U62vv6s6JySGb1Z52MP702RMLIjYpiiYoeR/70QAd8i7UBv97
-	 J9/5acTTlOujQ==
-Subject:
- Re: [PATCH net v2] net: phy: aquantia: read AQR113C abilities from the PMA
-From: netdev-bot+sashiko@kernel.org
-To: shengchao.guo@oss.qualcomm.com
-Cc: kuba@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, hongmei.xu@oss.qualcomm.com, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 02:44:16 +0000
-Message-ID: <179851225643.2435140.18089726308780788365@kernel.org>
-In-Reply-To: <20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com>
-References: <20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VXZMsgdJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=uhCT6bmYxr
+	gqz9c8alXMfef7C2gvJAexBk/ZiYHzR+Q=; b=VXZMsgdJ26sSFJm6PUzLidgM7l
+	/mMs+N76T+rGKmbNkGwEhN+xy7mFdtHoZdWUyJimdYC+xDtRaYTvs7u03QoZ23ni
+	xRYpXEfzim+mKdLR+qD1M+U6GtKJhoI/GG+5ze2ni6TtnQWrdBuFw5QCs3WWonMl
+	ns31W7DKT1eaFaLDk=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.181.160])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCH_TEFKTNr7c2oAQ--.132S2;
+	Tue, 29 Dec 2026 11:29:09 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh.Nguyen@synopsys.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	balbi@kernel.org,
+	heikki.krogerus@linux.intel.com
+Subject: [PATCH v19 0/3] usb: roles: support two connectors sharing one HS data bus
+Date: Tue, 29 Dec 2026 11:29:05 +0800
+Message-ID: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,117 +65,66 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCH_TEFKTNr7c2oAQ--.132S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ur18uw4rWryDCF17Kry8Zrb_yoW8AF1kpa
+	yFyrZxJrWktrZxGw4xC3W8CryrGFWkGrsrKF9Fqw15Z3yfu3yDZFWktryUXrWUAry2kryj
+	vFyUWrWxCFy7u3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY
+	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
+	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
+	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
+	nxnUUI43ZEXa7IU56yI5UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sxn6iBKwAssz
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On an SM8750 board, GPIO 29 selects which of two Type-C connectors
+uses the DWC3 D+/D- pair. The mux driver gives each connector a role
+switch but forwards only the selected connector's role to DWC3.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+The NCM gadget enumerated at high speed on both ports. During three
+port changes in device mode, kprobes showed no gadget reinitialization
+or DWC3 soft reset. In host mode, the same flash drive enumerated at
+SuperSpeed on port 0 and high speed on port 1.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Qianhui Xu (3):
+  dt-bindings: usb: add USB HS connector mux
+  usb: roles: look up role switches attached to a graph port
+  usb: roles: add USB High Speed connector multiplexer driver
 
-New issues:
-- [Medium] aqr113c_get_features()
-  (drivers/net/phy/aquantia/aquantia_main.c:1137-1147) returns the…
+ .../devicetree/bindings/usb/usb-hs-mux.yaml        | 141 ++++++++
+ MAINTAINERS                                        |   7 +
+ drivers/usb/roles/Kconfig                          |   9 +
+ drivers/usb/roles/Makefile                         |   1 +
+ drivers/usb/roles/class.c                          |  37 ++
+ drivers/usb/roles/usb-hs-mux.c                     | 371 +++++++++++++++++++++
+ 6 files changed, 566 insertions(+)
+
+base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+
+---
+Changes in v19:
+- Replace usb-controller with a graph port. Use the connector port's
+  reg as the mux state, as in video-mux, instead of an endpoint
+  mux-state or a separate mux-states property (Rob Herring).
+- Share one port schema and use usb-drd.yaml for usb-role-switch on
+  the mux node (Rob Herring).
+- Fall back to connection lookup if the port has no registered switch.
+- Read the controller role at probe. Abort probe if the initial mux
+  selection fails.
+- Fix rollback, cleanup and fwnode leaks, reject disabled controllers
+  and select MULTIPLEXER (Sashiko).
+- Link: https://lore.kernel.org/linux-usb/20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn/
+
+An AI coding assistant helped draft the patches and this cover letter.
 
 --
+2.53.0
 
-net: phy: aquantia: read AQR113C abilities from the PMA
-
-This commit replaces the fixed list of AQR113C link modes with the abilities
-read through genphy_c45_pma_read_abilities(). It also sets the PMA/PMD and AN
-bits in mmds_present so the read works when the PHY was found via Clause 22,
-and keeps the TP port bit from the old list.
-
-> diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/aquantia/aquantia_main.c
-> index 312bae4927a8f..a3c57350d0d7f 100644
-> --- a/drivers/net/phy/aquantia/aquantia_main.c
-> +++ b/drivers/net/phy/aquantia/aquantia_main.c
-> @@ -1136,20 +1136,14 @@ static int aqr111_get_features(struct phy_device *phydev)
->  
->  static int aqr113c_get_features(struct phy_device *phydev)
->  {
-> -	/* AQR113C does not correctly report 10G in PMA extended abilities.
-> -	 * Build on aqr111_get_features() for 5G/2.5G and add 10G explicitly.
-> +	/* The PHY can be found via Clause 22, in which case MDIO_DEVS1/2
-> +	 * haven't been read. Set the MMDs needed to read the abilities.
->  	 */
-> -	int ret;
-> -
-> -	ret = aqr111_get_features(phydev);
-> -	if (ret)
-> -		return ret;
-> +	phydev->c45_ids.mmds_present |= MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
->  
-> -	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
-> -			 phydev->supported);
-> +	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
->  
-> -	genphy_c45_read_eee_abilities(phydev);
-> -	return 0;
-> +	return genphy_c45_pma_read_abilities(phydev);
-
-[Severity: Medium]
-Can returning the unfiltered PMA abilities from aqr113c_get_features() in
-drivers/net/phy/aquantia/aquantia_main.c add backplane link modes to this
-twisted pair PHY?
-
-The commit message says:
-
-    1.11 = 0x41fc and 1.21 = 0x0003, i.e. 10M, 100M, 1G, 2.5G, 5G and
-    10G.
-
-If the register reads as quoted, 0x41fc also has these bits set:
-
-    MDIO_PMA_EXTABLE_10GBKX4	0x0008
-    MDIO_PMA_EXTABLE_10GBKR	0x0010
-    MDIO_PMA_EXTABLE_1000BKX	0x0040
-
-The generic helper in drivers/net/phy/phy-c45.c maps each of them to a link
-mode:
-
-phy_probe()
-  aqr113c_get_features()
-    genphy_c45_pma_read_abilities()
-      genphy_c45_pma_read_ext_abilities()
-
-	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKX4_Full_BIT,
-			 phydev->supported,
-			 val & MDIO_PMA_EXTABLE_10GBKX4);
-	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKR_Full_BIT,
-			 phydev->supported,
-			 val & MDIO_PMA_EXTABLE_10GBKR);
-	...
-	linkmode_mod_bit(ETHTOOL_LINK_MODE_1000baseKX_Full_BIT,
-			 phydev->supported,
-			 val & MDIO_PMA_EXTABLE_1000BKX);
-
-Nothing clears them afterwards, so they end up in phydev->supported, and
-phy_probe() then copies them to phydev->advertising. The old fixed list had
-none of these modes.
-
-Neither aqr_config_aneg() nor genphy_c45_an_config_aneg() has a way to
-advertise them, as both only program BASE-T modes.
-
-If userspace asks to advertise only one of the backplane modes, the
-intersection with phydev->supported in phy_ethtool_ksettings_set() is not
-empty, so the request is accepted. Would that clear the BASE-T speed
-advertisements without programming the requested mode, and possibly leave the
-link down?
-
-Should the three backplane bits be cleared after the PMA read, or the new
-modes be described and justified in the commit message?
-
-The old list also provided ETHTOOL_LINK_MODE_MII_BIT through
-phy_gbit_features. Only TP is kept here, and the commit message doesn't
-mention MII being dropped. Is that intended?
-
->  }
->  
->  static int aqr_gen4_config_init(struct phy_device *phydev)
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225023230.1236116-1-shengchao.guo%40oss.qualcomm.com
