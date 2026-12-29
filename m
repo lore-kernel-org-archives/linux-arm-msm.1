@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528093;
-	b=NjcQrAiWFqKmjz3nVwC/fpSJbQzpSjlRfLSuQ7wLChnKu4FAeFVESxGuxRJeMqAMROm3
-	 a0bxfsvYqW5IyhZttOeU9uwq6OXjRkqKdS4n5nRMRkN6cQWfU665tQFV0hd3ckvxfg16v
-	 aYEh50/zEzV171zPJ5N3AU41nxfoRPvu/gn4ae9Ukj8qC/u7xMIo3LkBn4QOWH4VqrO99
-	 1WkjtApRHpWkyqGPkEsLTFUAE02ggcUWDIGzuHf1NZTaPG7/4egp+3OhMUljDFdBVTTWf
-	 oUgYTYGH9o5H4qz1QtiqAe8yqcXeROKcTiRpMtIVgOY9+TmU2iaIfPASwWcbZek2jww==
+	t=1798528098;
+	b=AuN/y1Lxo/dQ+JVJWceHTcui6aiaOdwvchRErKiK2aigJ3Dvo4E50QAxQAgHS+62QH+k
+	 egLLwkuddxws4qsIPZ7bVA7qnDvKspgUce72fmwwVfrAN08PBH4dgZ4/zkU+nE1APl/D2
+	 Zk1NLjupGb1iJ5OeNXmlwnx/VxUlpMjWL3ciDuobGw0xzHiAHZwpLvrGi2jf8e3NcEHC8
+	 WltWsBS1hJ+oIludisarfqkxVc33O1UdiyiHB767ByPXAOna2y7znEpoOE7vOBtq4GuTL
+	 jPtWeAEcC0J5Egec97tYQJsbVmtMzJmKFNT5c91V1M0yjuadEaf++MG9bdQyCyHqFGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528098;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=OcG1/0C4V1Fm1gYIxGhXY6yMD1/vw2Ro0f9GEoYjBcc=;
-	b=a2zTJ5V0UcA2tN9o5N4zwbPB1bDFZBPFLPXIcmwGy12BViFEFQOPAyh5pBfnyn/23U1A
-	 VJqkuLYmosdLxsgfGGMCtqnXVrqudtLOkTgME7LdjD0lUKE8Q4x1SRxXZiXw4Zp5wgLMQ
-	 Zx2R2IWQbf1waV+InZdjBSTou432j6pFiCkQJ3vHShfwPjP5MGVNm1jJkdfWI6+hhttHR
-	 bXOw10LHPduJO0SFkbZbrGSv1W5R5F1lbSEgjp5QpozW7k/twXg24Tr1N2gt0TF1TWGws
-	 WGL+AaycTIuua1rpifUctmvIf8hHFDNmuk/06veYYO4zHiDxymKa8YAoi97p3Ou01bA==
+	bh=qfDSpL+FVrf1YGB/Nv+cF1o45ORqO2SCdJ/6FBUCnFE=;
+	b=A292PPMMF3WBQYZmoBvyCxzBFOkS84DAYWEn4uctTQT8VaP0gPYb/szZy9hDsUs9ofMl
+	 5MxnrK1zbTQEBoTR+RKo7hcd/FsFR6DoGWA6pXZTeE+xv4iJ13N74fzEKS0TQFD9fxRWv
+	 JdRXa5DrIisijUboHneCUmSxpIG7yqG69M3bTTkCPdk234f5xzQS7paD/K5rkPcB//U9g
+	 lUSYHR6nlWF7DrHzvRUYdP2xcdTlgoIbKzlweoRhvV3yd37ixgFs3a1XEdA71mO6f8dG9
+	 qk75EoLs/XOPBW44idPKGyhp4gM4++tvXl7XKf1vslmBTDg9t1uH8T/AIWfKn7XGjPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lpdgK5qs;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="D549R1/Z";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p1g3QEyE;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XHeExv0B;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42F7E606A31F
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42F7E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78F0F606A330
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78F0F606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lpdgK5qs;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=D549R1/Z
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3mpB92149725
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:12 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p1g3QEyE;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XHeExv0B
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3mFUB3220701
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	OcG1/0C4V1Fm1gYIxGhXY6yMD1/vw2Ro0f9GEoYjBcc=; b=lpdgK5qsQFvp6iI2
-	xTgsf1QwvmKsRAB1Wy4xHLQLybaN6jHqEF5ldUMqctkq00XC9YiDmTuCNFNYm7to
-	4PgJOL9gk70QxyJ2xDUy/baQomL44FQzC1sZrhafLp4uTOXaiNYe87kc8zLGYWSE
-	Hhb66fPEs8MwVHB3M6+igxXUebQLTHZbSJ9TZDTDdkyhXqv5xJRHesAbq/gAM9jX
-	JRCqrzcpXgHeOCgnpMxTcG59cMNVb++zHsv2fPUFfTSky8n2krBFPUB6n3inmMXW
-	kihv43o7QQCmcW9Szzhxsc9w9yv6EkXG3hLxhyWzW3QS6/z1hbVvWU1MyGZpZiqN
-	2w7nOA==
+	qfDSpL+FVrf1YGB/Nv+cF1o45ORqO2SCdJ/6FBUCnFE=; b=p1g3QEyESYd8umiI
+	DzlM2zQARgl0Vbw6eJbXCRp7tsK6IO2YE/dGnaJXq9nS1fHPryyrSzEYKrRq56CF
+	j89VeTVF9xJyxZx17nNrHb5dj3Bo0/xCWrBkIrqri+n68EeISOLUrcInI8ci2GU9
+	Gcj+9s4zBvPYnDsN1n3RmWw0OSr5GANUZ6BYkzslPZjz49Y6b1HfS4CrOkjPiCsD
+	HCMcLH+XISOps1XCHGsIB9uYmf3r8o0/w7LCAg1k1EgZpmpBdoW3mjtFnjM2tkte
+	npbcWINXdM2zBY42Fq+1h999jWxgL8L/phf2bMXkeQG3OmtszaYOKl1DOACaE51f
+	lMcfuQ==
 Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuu7hys2-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jupgn31cn-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:11 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso5665942a91.3
-        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 23:08:11 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 07:08:16 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bcaa0b4972so699655a91.2
+        for <linux-arm-msm@vger.kernel.org>; Mon, 28 Dec 2026 23:08:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798528091; x=1799132891; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798528095; x=1799132895; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OcG1/0C4V1Fm1gYIxGhXY6yMD1/vw2Ro0f9GEoYjBcc=;
-        b=D549R1/ZAUd3CAg3ajNSdJKsYymoyC+oZbk0oxen5mDPB9QmLsAnBU15RMfWY25YnM
-         e2uNBwIUNpdHUmikyneSz2kUvg0nsc6AAcxd6yjS8P5e8JoNu/Abj6tQuZiA32feqHyF
-         yTKaADbFJelhYYATGl1CjrWQ8VvkqKT7QK7NzTO88HyWpNFZ4RrbJeWOCDZ3GXXazfFs
-         kRkd1TKI/BES3vVGaXx/gcBraEj2UICi9TKtVr1/qNMvsrLFLgGD66tvzRJ9FqlWxnxS
-         wOlV6F00MdMkQniMZ7VuWqv1vBrC0URep1oyzvo9chGTzomGRhgkCdG7NZPeyZ4PIqvj
-         wrEg==
+        bh=qfDSpL+FVrf1YGB/Nv+cF1o45ORqO2SCdJ/6FBUCnFE=;
+        b=XHeExv0B4qjs8deimhylZUR5mtd8ZALd0YTHSk6FEdqjJPbpDNfGlz2V9hucQSnmcS
+         W5Vwrq4G0uWGw5ws8mc/Qr5/zD+QxkbpytVRF+eHCU8KcGhpAkSkYlX19dYiUVfsLHr+
+         W22fRiL6mwD4uqgjGQjFqAFUxWsJAelSKYiogvL1TnVGp/3Yr06czY7dNJ5u1EOYBr4V
+         yXH80i070g3MIiquFxDLBNbuuJee4ws+RSIkpxcIvf15WSiQhbeab9T+DG1TOOAR9rDP
+         BPDcuFv2vDQLnGNccYmtG3ICntTICPzrj14xT0uiRMwmdiFa6MJNqT79ub6Zqonw0s7F
+         JKgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798528091; x=1799132891;
+        d=1e100.net; s=20260707; t=1798528095; x=1799132895;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OcG1/0C4V1Fm1gYIxGhXY6yMD1/vw2Ro0f9GEoYjBcc=;
-        b=LAoDwwjhL0ZWX4xy4iGkwi2FdRc61O88s1t0lFC0BPCzeCRSr80jx/6i/nUST2yfXR
-         z1H+TDYHY6fyYS2XCuVKhhLSeWcMiyLfCmGuVjZk2sHP/3z0YL2wP/6MvqQvk2mDNL9d
-         2fxjOPOeVFEyN/aFn7Sal+eqh9GsGMjwrUu0V3LsNPT0sKI58hoGnU2QgmWoc44+wOQE
-         CrVo/c2axuOCjKR/p74InnrLiUvfYYEYeM0Dz4H1JBymQ/cMLPmKHgAulvthAqjM9m0P
-         NcdInvIA7SEghWsiHQ8QLOWJfyUs8VO42UW/GveAl7ePad5FzaCTGxygTHv0GZXWf358
-         pNeQ==
-X-Forwarded-Encrypted: i=1; AL+hErExXt1vqsKhiyHwLF1HIh16HRDo7hi5R5atZioa08OLJLHeP6y8ua9VKQOBgWkJvWdjkSHnIbRplGBQaZXc@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfgq5tN4sQ3tghq2mIkmtRCSKL+FW0YQ6iTDsAabYIKXtYHP4+
-	K+Q0EQuwCQ6KvNbTE3NeIMH8laz+MRnXT9u/2jT0PKMQjCWhK3SpB1FU446bF2yd2mdbWbpYZ2p
-	VTBWPLTqhor4KihLHylhJOFZR1bmG2a08I/oBKd82u42OixuGF+dAR/uLo+mDMbvmp/SA
-X-Gm-Gg: AZFdTZc4uIF6RhHMCftcV9GxygJdPCXi5YvZ8W0aJt4LCKfFhVqjvbh20mPM/XF8ikY
-	j223RJTWhm6LyPy8AaNpoPt/HQwQMt9Pvx8GziMUL+4T6aC/3CdLGAx/lPhE1UrQ/o1IBSeJJG2
-	29WJw/os3/EmK8NDs4FO4VFrphmHZ2OjdfFLXr+dxKI3aohSw9Elsrw8cEi+kwMDO/hPGifNl5/
-	tCB4TIQ9o395+9OTGEZ/d2WStWy+qf0JBINATWiqtMWjhXxf2MKjDuQGa0JPBnaedLCoA/pCjzY
-	H/zecIJXn68paik5OZR2b3hDwzpelrOb3ucwXMVPP/9QeGcUrcVYwSNBUkS8zPMhWvIbYRv5FLB
-	1JM9L7qaKZclCN6dYF4B1hi5y4X4qEiE4aQ90lTmQU+xct3xUbgYHKlEa2szmWxujbmBDSUI/J7
-	gt741xMOPB/tBUs430
-X-Received: by 2002:a17:90b:35c3:b0:3bb:6e70:cd4c with SMTP id 98e67ed59e1d1-3bbbb7dc1f9mr18859018a91.59.1798528090838;
-        Mon, 28 Dec 2026 23:08:10 -0800 (PST)
-X-Received: by 2002:a17:90b:35c3:b0:3bb:6e70:cd4c with SMTP id 98e67ed59e1d1-3bbbb7dc1f9mr18859003a91.59.1798528090185;
-        Mon, 28 Dec 2026 23:08:10 -0800 (PST)
+        bh=qfDSpL+FVrf1YGB/Nv+cF1o45ORqO2SCdJ/6FBUCnFE=;
+        b=vyC8n9L6rVnGtMXy7aqYyJRzpc8rlvuz1jNfrUziHUoat2mPdRs8z2ItIky2n2+H0V
+         v0zVLwk5GvFurO7ImLv76PRr060eAADtj7VvvfFP17Gt91/aV+At+W6UNwx+WM5SGfVf
+         NUlTCy8yQNvHsDln51RzoqvTR1EjonRCcvOpM8bG1TQjlSu4R2L72NrUsFK1o6pVkF3O
+         SWqEiiGqA3TSi5uUwJls+ya7eRe5Or6EyIL1mv+Dt3PID0kqRZevRNy4/WLqx0s5evV3
+         DqEnDFCzz68rsZrXKVwaNo9YpFzeRnMth/T8FUpqpP/OQ0ba6pYwbRc8/171LAo0bdKS
+         6Tzg==
+X-Forwarded-Encrypted: i=1; AL+hErE0JvQxbGse50+oBjLnau85EV70bDxYl51WraXZtWEQbKYy0Xxuz9O/qrEGLULRoPbq8hEnR4L3ExhrMxnd@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPn1my28Y/ief1WwTPcIdP7XI3h0ueL1p3lMkKrKMG4KIRJWjd
+	nLOrbhWbwdDt4F4608pj4Cm5LbN2h37mx1VpAvixC6NvVbBZO71+t67TvBCI1dA4es6sd/o1wC3
+	9S2eON56SUpMQhmKAe1qHV+uKxTFTwEWLkVKg2S5eiXXAjIP4e85bU/klh3HO4PLbregG
+X-Gm-Gg: AZFdTZelTNV++LI9Rf2W+rqVXI2ShIqyF6u3G1VRP9ZaZEaFyJpZpAXVX/Vj56v5v61
+	1KQ6SoxDSaW+miOmfHP1Pt4NjPmQWdqOreVU4cpvqpmgwSERdUS5b3xe/NRI4n7DNin5u2uXPAO
+	HRJ0dMw5za8JTR9bpg8IfzUMJTqGeE+wD84iIz7N91u4/Y9ARAgMXK9UUccICUryjHhJ6/bgR/S
+	ZtO1pKptE0fOfeN9R/g26Hq4DPwrmFDwjqGmM9f3NbepcqU/kFv2nefe5IlYF8CwXa/jFz7FQnp
+	2IHwZ/lkM1K6oyipIcKyO2FVYsT4lo4/v3NnUlVcHMTIQSz2HB8AKS6xX/393OEeYx6lPcASzSg
+	WNcC7Q1aAwtM/v3P+lgsh9qebufE5voWQWstLR1y9bSS8y9DmfBHmqCBqj0l/2lSVJJeZ4p0vIK
+	z4qiumTjYGW3yGtQ7V
+X-Received: by 2002:a17:90a:b104:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3bbbb48b5eemr12593078a91.20.1798528094964;
+        Mon, 28 Dec 2026 23:08:14 -0800 (PST)
+X-Received: by 2002:a17:90a:b104:b0:3b1:7329:a127 with SMTP id 98e67ed59e1d1-3bbbb48b5eemr12593060a91.20.1798528094295;
+        Mon, 28 Dec 2026 23:08:14 -0800 (PST)
 Received: from hu-kuldsing-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm26890961a91.1.2026.12.28.23.08.06
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm26890961a91.1.2026.12.28.23.08.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 23:08:09 -0800 (PST)
+        Mon, 28 Dec 2026 23:08:13 -0800 (PST)
 From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 12:37:23 +0530
-Subject: [PATCH RFC v2 5/6] firmware: qcom_scm: Add secure logging SCM
- interfaces
+Date: Tue, 29 Dec 2026 12:37:24 +0530
+Subject: [PATCH RFC v2 6/6] firmware: qcom: Add TrustZone and QSEE log
+ tracing
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-qcom_secure_log_rfc-v2-5-e04302779d2d@oss.qualcomm.com>
+Message-Id: <20261229-qcom_secure_log_rfc-v2-6-e04302779d2d@oss.qualcomm.com>
 References: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
 In-Reply-To: <20261229-qcom_secure_log_rfc-v2-0-e04302779d2d@oss.qualcomm.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -130,216 +130,716 @@ Cc: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX2Bdb8UkH6+BD
- uSK3zX8rYugiISMKCxQkBEx/sCxliHqWeHNclFDIr6na5ZFP57vJP9jcqnpb3lB7jEWnv7PVut1
- eCO7ilQHkQbTApL6QBfj2rAoxBuDQQA=
-X-Authority-Analysis: v=2.4 cv=QqfLTlyd c=1 sm=1 tr=0 ts=6b335c5c cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX674+A8M/Ki7B
+ /hc1MT2TQt2gmzC1kBvSi3SyAycBzcV8T9kbZF570bqDG9/GBeO2ynz9O23qw2/obAQ2447PTS/
+ Z8nvx3GbOkDGEmLxqkaqQR8qYQvlMXrXiwDUvgjxWbioWXrIRH1iI2tsWAgceDPN1LKTCZco1SZ
+ vAx50UrQHF0KDnpssFLjcz7NBsKcLI5R3gnMxHc6mNleMajzxPylWovyIjg7EpoELWyOoAAghia
+ 02lTiQMIp/UhV+HsYPDC/yraxW2SK5pZL9+58cENpENZXim/Agp1u8SnF2uUZ9ZJZfP4gZgvUqi
+ fUHB4zY/LHzHaie+THUBYGFBZLAnQarNi1Q1JN9i9M3YlBgAxdXV41NB6pANyhwatIYoGyhyERB
+ rTZ1eE4rnckaA7MHrxNNhi5lPULUKmUHJF4f3IlAex6Yzff4vrVC4YnBKd7QT9ZedI/t8CzxdEH
+ 4+svSCESt/6i8sy59/g==
+X-Proofpoint-GUID: Dunv3cOdQ11Sl0PfxpqZ6tNYh-UXRtRO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfX0ggeBbgoSur7
+ ZDYIGJwxDJch/Bocd68sWO8421lgASJNDsUkYAIZJDFlNmLLN91BcN6KLptX3li11PvZIVqyEAd
+ WLrX2wCstH7Lx6aXSaPMJdCGO7d7MDA=
+X-Proofpoint-ORIG-GUID: Dunv3cOdQ11Sl0PfxpqZ6tNYh-UXRtRO
+X-Authority-Analysis: v=2.4 cv=W96txhWk c=1 sm=1 tr=0 ts=6b335c60 cx=c_pps
  a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=nBqeVsBJI7n5EufMXv4A:9 a=QEXdDO2ut3YA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=xoxG3CjEP3GhgmGqIIEA:9 a=QEXdDO2ut3YA:10
  a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: R_nzYq0Dxl57MtR4SBWCTREeWyaMBMvi
-X-Proofpoint-GUID: R_nzYq0Dxl57MtR4SBWCTREeWyaMBMvi
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyOCBTYWx0ZWRfXzf5INTzekY1G
- IkahYjadomGQmLm8Rddry5WaE8/pYnGsyZEiMpc4IKLPbl5I6PAaX9ffT/hJ1Vpn5w6hdGiGZae
- uKMFr5fVURA4FINuyyfVfQU/hn49XjZAaLiVM0j9Hd93AXjUddVvIi1YZRtj4L7NK2h1aOCIf16
- peYmgJh0cILrAzxL5cNdNENi58pmo0b8tZhfoTBAFofDv8hvqQqW2Q2DZwxDXe5dP94uS09Q/WI
- OV4RVFOsTlawrC7sTFwdtLk56kmJi24ufRy30CJtFZ/Sechm6xlw3aygDbtx/uiZ+gCeKzF+w49
- KLXHw4ad93ALcoyhQlsdRVvVrzbgd6n/Ld4/siUq4Zz/xqdlctnIOkJfj5Itd56PDeEiDqsR94q
- ZvgQ10TpPm7hNhYPe5UUx/99LRxxnGt8NyX85LpIEndZ37gfidid/yh9a63bdC7T2Iy0sT/jWI9
- 4mVys2HcDd6rmbct9hA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_01,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 malwarescore=0 clxscore=1015 phishscore=0
- priorityscore=1501 bulkscore=0 impostorscore=0 suspectscore=0 spamscore=0
+ adultscore=0 lowpriorityscore=0 bulkscore=0 spamscore=0 suspectscore=0
+ clxscore=1015 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290028
 
-Qualcomm secure firmware provides SCM interfaces to query the
-availability and configuration of secure diagnostic logging, as well as
-register a shared buffer for QSEE logs.
+Qualcomm secure firmware maintains diagnostic logs for TrustZone and
+QSEE applications. These logs are useful for investigating secure
+firmware failures, but are not directly available through standard Linux
+tracing infrastructure.
 
-Add helpers to query the diagnostic feature version, encryption status
-and plaintext log availability. Also provide an interface to register an
-HLOS-allocated QSEE log buffer with secure firmware.
+Add a driver to collect plaintext TrustZone and QSEE logs and expose
+them through a trace event.
 
-These interfaces allow secure log consumers to determine whether
-plaintext logs are accessible and establish the shared buffer required
-for QSEE logging.
+TrustZone logs are read from a firmware-owned diagnostic buffer whose
+address is published through IMEM. QSEE logs use a separate
+HLOS-allocated buffer registered with secure firmware through SCM.
+
+The driver periodically collects available log data, handles ring buffer
+wraparound and overwrites, and preserves partial records across
+collection intervals. Complete log lines are emitted through a shared
+trace event with their source identified as TZ or QSEE.
 
 Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 ---
- drivers/firmware/qcom/qcom_scm.c       | 109 +++++++++++++++++++++++++++++++++
- drivers/firmware/qcom/qcom_scm.h       |   6 ++
- include/linux/firmware/qcom/qcom_scm.h |   6 ++
- 3 files changed, 121 insertions(+)
+ MAINTAINERS                             |   8 +
+ drivers/firmware/qcom/Kconfig           |  12 +
+ drivers/firmware/qcom/Makefile          |   2 +
+ drivers/firmware/qcom/qcom_secure_log.c | 559 ++++++++++++++++++++++++++++++++
+ drivers/firmware/qcom/qcom_secure_log.h |  33 ++
+ 5 files changed, 614 insertions(+)
 
-diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
-index ee2d801892b0..242dce5775dc 100644
---- a/drivers/firmware/qcom/qcom_scm.c
-+++ b/drivers/firmware/qcom/qcom_scm.c
-@@ -410,6 +410,38 @@ static bool __qcom_scm_is_call_available(struct device *dev, u32 svc_id,
- 	return ret ? false : !!res.result[0];
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 89e33ec33fda..71e17e0de993 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23725,6 +23725,14 @@ F:	Documentation/networking/device_drivers/cellular/qualcomm/rmnet.rst
+ F:	drivers/net/ethernet/qualcomm/rmnet/
+ F:	include/linux/if_rmnet.h
  
-+/**
-+ * qcom_scm_get_feat_version() - Query a secure firmware feature version
-+ * @feature_id: Firmware feature identifier
-+ * @version: Destination for the firmware's encoded feature version
-+ *
-+ * The returned value is feature data, not a firmware status code. Its
-+ * interpretation depends on the feature being queried. The destination
-+ * is updated only when the SCM call succeeds.
-+ *
-+ * Return: 0 on success, -EINVAL for a NULL destination, -ENODEV if SCM
-+ * is not initialized, or a negative error from the SCM call.
++QUALCOMM SECURE LOG DRIVER
++M:	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
++L:	linux-arm-msm@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/firmware/qcom,tz-log.yaml
++F:	drivers/firmware/qcom/qcom_secure_log.c
++F:	drivers/firmware/qcom/qcom_secure_log.h
++
+ QUALCOMM SPMI CONTROLLER (PMIC ARBITER) DRIVER
+ M:	Abel Vesa <abelvesa@kernel.org>
+ L:	linux-arm-msm@vger.kernel.org
+diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
+index 54b9abfb6aad..76a5c029eedf 100644
+--- a/drivers/firmware/qcom/Kconfig
++++ b/drivers/firmware/qcom/Kconfig
+@@ -42,6 +42,18 @@ config QCOM_TZMEM_MODE_SHMBRIDGE
+ 	  With this selected, all buffers passed to the TrustZone must be allocated
+ 	  using the TZMem allocator or else the TrustZone will refuse to use them.
+ 
++config QCOM_SECURE_LOG
++	tristate "Qualcomm Secure log tracing"
++	depends on (ARCH_QCOM || COMPILE_TEST) && OF && TRACING
++	depends on QCOM_SCM
++	help
++	  Collect plaintext logs to help diagnose Qualcomm TrustZone firmware
++	  errors and, where supported, QSEE secure application failures.
++
++	  Enable the qcom_secure_log:qcom_log trace event to capture the logs.
++	  In trace output, each message begins with "TZ:" for TrustZone
++	  diagnostics or "QSEE:" for secure application logs.
++
+ config QCOM_QSEECOM
+ 	bool "Qualcomm QSEECOM interface driver"
+ 	depends on QCOM_SCM=y
+diff --git a/drivers/firmware/qcom/Makefile b/drivers/firmware/qcom/Makefile
+index 74c655856b0c..4616411a7597 100644
+--- a/drivers/firmware/qcom/Makefile
++++ b/drivers/firmware/qcom/Makefile
+@@ -10,3 +10,5 @@ obj-$(CONFIG_QCOM_QSEECOM)	+= qcom_qseecom.o
+ obj-$(CONFIG_QCOM_QSEECOM_UEFISECAPP) += qcom_qseecom_uefisecapp.o
+ obj-$(CONFIG_QCOM_PAS)		+= qcom_pas.o
+ obj-$(CONFIG_QCOM_PAS_TEE)	+= qcom_pas_tee.o
++obj-$(CONFIG_QCOM_SECURE_LOG) += qcom_secure_log.o
++CFLAGS_qcom_secure_log.o := -I$(src)
+diff --git a/drivers/firmware/qcom/qcom_secure_log.c b/drivers/firmware/qcom/qcom_secure_log.c
+new file mode 100644
+index 000000000000..efb58c23a6a3
+--- /dev/null
++++ b/drivers/firmware/qcom/qcom_secure_log.c
+@@ -0,0 +1,559 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
 + */
-+int qcom_scm_get_feat_version(u32 feature_id, u64 *version)
++
++#include <linux/bitfield.h>
++#include <linux/dma-mapping.h>
++#include <linux/firmware/qcom/qcom_scm.h>
++#include <linux/firmware/qcom/qcom_tzmem.h>
++#include <linux/io.h>
++#include <linux/io-64-nonatomic-lo-hi.h>
++#include <linux/jiffies.h>
++#include <linux/limits.h>
++#include <linux/list.h>
++#include <linux/mm.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/overflow.h>
++#include <linux/platform_device.h>
++#include <linux/sizes.h>
++#include <linux/slab.h>
++#include <linux/workqueue.h>
++
++static int qcom_log_trace_enable(void);
++static void qcom_log_trace_disable(void);
++
++#define CREATE_TRACE_POINTS
++#include "qcom_secure_log.h"
++
++#define QCOM_LOG_POLL_MS	50
++/* Leave room for tracing headers on the smallest supported page size. */
++#define QCOM_LOG_MAX_LINE_LEN	SZ_2K
++#define QCOM_QSEE_LOG_SIZE	SZ_32K
++#define QCOM_QSEE_LOG_SIZE_V2	SZ_128K
++
++#define QCOM_SCM_FEAT_DIAG_ID		0x06
++#define QCOM_SCM_SECURE_LOG_ENCRYPTED	BIT(0)
++#define QCOM_SCM_SECURE_LOG_PLAIN_TEXT	BIT(1)
++
++/* Prefix of the diagnostic header; offsets are relative to its start. */
++struct qcom_tz_diag_header {
++	__le32 magic;
++	__le32 version;
++	__le32 cpu_count;
++	__le32 vmid_off;
++	__le32 boot_off;
++	__le32 reset_off;
++	__le32 interrupt_off;
++	__le32 ring_off;
++	__le32 ring_len;
++};
++
++struct qcom_log_position_legacy {
++	__le16 wrap;
++	__le16 offset;
++};
++
++struct qcom_log_position {
++	__le32 wrap;
++	__le32 offset;
++};
++
++/* Native-width cursor; legacy values are widened when reading the producer. */
++struct qcom_log_cursor {
++	u32 wrap;
++	u32 offset;
++};
++
++enum qcom_log_source {
++	QCOM_LOG_TZ,
++	QCOM_LOG_QSEE,
++};
++
++struct qcom_log_ring {
++	enum qcom_log_source source;
++	struct device *dev;
++	struct list_head node;
++	struct delayed_work work;
++	u32 ring_len;
++	struct qcom_log_cursor consumer;
++	char *line;
++	size_t line_len;
++	bool discard_line;
++	bool enlarged;
++};
++
++struct qcom_tz_log {
++	struct qcom_log_ring ring;
++	void __iomem *base;
++	u32 ring_off;
++};
++
++struct qcom_qsee_log {
++	struct qcom_log_ring ring;
++	void *buf;
++};
++
++struct qcom_secure_log {
++	struct qcom_tz_log tz;
++	struct qcom_qsee_log *qsee;
++};
++
++static LIST_HEAD(qcom_secure_logs);
++static DEFINE_MUTEX(qcom_secure_logs_lock);
++static bool qcom_log_trace_active;
++static struct device *qcom_qsee_log_dev;
++
++static int qcom_log_trace_enable(void)
 +{
-+	struct qcom_scm_desc desc = {
-+		.svc = QCOM_SCM_SVC_INFO,
-+		.cmd = QCOM_SCM_INFO_GET_FEAT_VERSION_CMD,
-+		.owner = ARM_SMCCC_OWNER_SIP,
-+		.arginfo = QCOM_SCM_ARGS(1, QCOM_SCM_VAL),
-+		.args[0] = feature_id,
-+	};
-+	struct qcom_scm_res res = {};
++	struct qcom_log_ring *log;
++
++	mutex_lock(&qcom_secure_logs_lock);
++	WRITE_ONCE(qcom_log_trace_active, true);
++	list_for_each_entry(log, &qcom_secure_logs, node)
++		if (enable_delayed_work(&log->work))
++			schedule_delayed_work(&log->work, 0);
++	mutex_unlock(&qcom_secure_logs_lock);
++	return 0;
++}
++
++static void qcom_log_trace_disable(void)
++{
++	struct qcom_log_ring *log;
++
++	mutex_lock(&qcom_secure_logs_lock);
++	WRITE_ONCE(qcom_log_trace_active, false);
++	list_for_each_entry(log, &qcom_secure_logs, node)
++		disable_delayed_work_sync(&log->work);
++	mutex_unlock(&qcom_secure_logs_lock);
++}
++
++static int qcom_secure_log_get_layout(struct device *dev, bool *enlarged)
++{
++	u64 version;
++	u32 major, minor;
 +	int ret;
 +
-+	ret = qcom_scm_call(__scm->dev, &desc, &res);
-+	if (!ret)
-+		*version = res.result[0];
++	ret = qcom_scm_get_feat_version(QCOM_SCM_FEAT_DIAG_ID, &version);
++	if (ret)
++		return dev_err_probe(dev, ret, "Cannot query TZ diagnostic feature version\n");
 +
++	major = FIELD_GET(GENMASK_ULL(31, 22), version);
++	minor = FIELD_GET(GENMASK_ULL(21, 12), version);
++	/* Diagnostic feature versions 9.2, 9.3 and 9.4 use 32-bit positions. */
++	*enlarged = major == 9 && (minor == 2 || minor == 3 || minor == 4);
++	return 0;
++}
++
++static size_t qcom_log_position_size(const struct qcom_log_ring *log)
++{
++	return log->enlarged ? sizeof(struct qcom_log_position) :
++			       sizeof(struct qcom_log_position_legacy);
++}
++
++static bool qcom_log_read_position(struct qcom_log_ring *log,
++				   struct qcom_log_cursor *pos)
++{
++	union {
++		struct qcom_log_position_legacy legacy;
++		struct qcom_log_position wide;
++	} state;
++
++	if (log->source == QCOM_LOG_TZ) {
++		const struct qcom_tz_log *tz = container_of(log, struct qcom_tz_log, ring);
++		size_t size = qcom_log_position_size(log);
++
++		memcpy_fromio(&state, tz->base + tz->ring_off - size, size);
++	} else {
++		const struct qcom_qsee_log *qsee = container_of(log, struct qcom_qsee_log, ring);
++
++		if (log->enlarged) {
++			const struct qcom_log_position *producer = qsee->buf;
++
++			state.wide.wrap = READ_ONCE(producer->wrap);
++			state.wide.offset = READ_ONCE(producer->offset);
++		} else {
++			const struct qcom_log_position_legacy *producer = qsee->buf;
++
++			state.legacy.wrap = READ_ONCE(producer->wrap);
++			state.legacy.offset = READ_ONCE(producer->offset);
++		}
++	}
++
++	if (log->enlarged) {
++		pos->wrap = le32_to_cpu(state.wide.wrap);
++		pos->offset = le32_to_cpu(state.wide.offset);
++	} else {
++		pos->wrap = le16_to_cpu(state.legacy.wrap);
++		pos->offset = le16_to_cpu(state.legacy.offset);
++	}
++
++	/* Read ring data only after sampling the producer. */
++	rmb();
++	return pos->offset < log->ring_len;
++}
++
++static void qcom_log_emit_char(struct qcom_log_ring *log, char c)
++{
++	if (c == '\n') {
++		if (!log->discard_line && log->line_len) {
++			log->line[log->line_len] = '\0';
++			trace_qcom_log(log->source == QCOM_LOG_QSEE ? "QSEE" : "TZ", log->line);
++		}
++		log->line_len = 0;
++		log->discard_line = false;
++	} else if (c && c != '\r' && !log->discard_line) {
++		if (log->line_len == QCOM_LOG_MAX_LINE_LEN) {
++			log->line_len = 0;
++			log->discard_line = true;
++			dev_warn_ratelimited(log->dev, "Discarding overlong %s log line\n",
++					     log->source == QCOM_LOG_QSEE ? "QSEE" : "TZ");
++		} else {
++			log->line[log->line_len++] = c;
++		}
++	}
++}
++
++static void qcom_log_copy(struct qcom_log_ring *log, void *dst, u32 offset, u32 len)
++{
++	if (log->source == QCOM_LOG_QSEE) {
++		struct qcom_qsee_log *qsee = container_of(log, struct qcom_qsee_log, ring);
++
++		memcpy(dst, qsee->buf + qcom_log_position_size(log) + offset, len);
++	} else {
++		struct qcom_tz_log *tz = container_of(log, struct qcom_tz_log, ring);
++
++		memcpy_fromio(dst, tz->base + tz->ring_off + offset, len);
++	}
++}
++
++static u64 qcom_log_position_distance(const struct qcom_log_ring *log,
++				      const struct qcom_log_cursor *newer,
++				      const struct qcom_log_cursor *older)
++{
++	u32 wrap_mask = log->enlarged ? U32_MAX : U16_MAX;
++	u32 wraps = (newer->wrap - older->wrap) & wrap_mask;
++
++	return (u64)wraps * log->ring_len + newer->offset - older->offset;
++}
++
++/* Copy unread data and retain bytes not overtaken by the sampled producer. */
++static void qcom_log_read_log(struct qcom_log_ring *log,
++			      const struct qcom_log_cursor *producer)
++{
++	struct qcom_log_cursor *consumer = &log->consumer;
++	struct qcom_log_cursor after;
++	const char *source = log->source == QCOM_LOG_QSEE ? "QSEE" : "TZ";
++	u64 available, advanced;
++	u32 start = consumer->offset, count, first, i, skipped = 0;
++	bool overwritten;
++	char *data;
++
++	if (producer->wrap == consumer->wrap && producer->offset < start)
++		return;
++	available = qcom_log_position_distance(log, producer, consumer);
++	overwritten = available > log->ring_len;
++	count = min_t(u64, available, log->ring_len);
++	if (overwritten) {
++		start = producer->offset;
++		dev_warn_ratelimited(log->dev, "%s ring overrun; discarding incomplete records\n",
++				     source);
++	}
++	if (!count)
++		return;
++
++	data = kvmalloc(count, GFP_KERNEL);
++	if (!data)
++		return;
++	first = min(count, log->ring_len - start);
++	qcom_log_copy(log, data, start, first);
++	if (count > first)
++		qcom_log_copy(log, data + first, 0, count - first);
++	/* Finish the copy before re-reading producer metadata. */
++	rmb();
++	/* Keep only the suffix not overtaken by intervening firmware writes. */
++	if (!qcom_log_read_position(log, &after) ||
++	    (after.wrap == producer->wrap && after.offset < producer->offset))
++		goto out;
++	advanced = qcom_log_position_distance(log, &after, producer);
++	if (advanced > log->ring_len - count) {
++		skipped = min_t(u64, count, advanced - (log->ring_len - count));
++		if (!overwritten)
++			dev_warn_ratelimited(log->dev,
++					     "%s ring overrun; discarding incomplete records\n",
++					     source);
++		overwritten = true;
++		if (skipped == count)
++			goto out;
++	}
++
++	if (overwritten) {
++		log->line_len = 0;
++		log->discard_line = true;
++	}
++
++	for (i = skipped; i < count; i++)
++		qcom_log_emit_char(log, data[i]);
++	*consumer = *producer;
++out:
++	kvfree(data);
++}
++
++static void qcom_log_collect(struct work_struct *work)
++{
++	struct qcom_log_ring *log = container_of(to_delayed_work(work),
++						 struct qcom_log_ring, work);
++	struct qcom_log_cursor producer;
++
++	if (!READ_ONCE(qcom_log_trace_active))
++		return;
++	if (!trace_qcom_log_enabled())
++		goto out;
++	if (!qcom_log_read_position(log, &producer))
++		goto out;
++
++	qcom_log_read_log(log, &producer);
++out:
++	/* Trace-disable prevents the worker from rearming. */
++	if (READ_ONCE(qcom_log_trace_active))
++		schedule_delayed_work(&log->work, msecs_to_jiffies(QCOM_LOG_POLL_MS));
++}
++
++/*
++ * Accept only a successful full-status query with plaintext enabled and
++ * encryption disabled. Query errors do not permit logging.
++ * If full status is unsupported, the legacy query only diagnoses encryption;
++ * it cannot establish plaintext access, even when encryption is disabled.
++ */
++static int qcom_secure_log_query_status(struct device *dev)
++{
++	u64 encrypted;
++	u32 status;
++	int ret;
++
++	ret = qcom_scm_query_secure_log_status(&status);
++	if (!ret) {
++		if (!(status & QCOM_SCM_SECURE_LOG_PLAIN_TEXT) ||
++		    status & QCOM_SCM_SECURE_LOG_ENCRYPTED)
++			return dev_err_probe(dev, -EOPNOTSUPP,
++					     "Only unencrypted secure logs are supported\n");
++		return 0;
++	}
++	if (ret != -EOPNOTSUPP)
++		return dev_err_probe(dev, ret, "Cannot query secure log status\n");
++
++	ret = qcom_scm_query_encrypted_log_feature(&encrypted);
++	if (ret)
++		return dev_err_probe(dev, ret, "Cannot query secure log encryption\n");
++	/* The legacy query cannot confirm plaintext buffer access. */
++	return dev_err_probe(dev, -EOPNOTSUPP,
++			     encrypted ? "Encrypted secure logs are unsupported\n" :
++			     "Legacy log query cannot verify plaintext buffer access\n");
++}
++
++static int qcom_secure_log_tz_init(struct platform_device *pdev, struct qcom_tz_log *tz,
++				   bool enlarged)
++{
++	struct qcom_log_ring *log = &tz->ring;
++	struct device *dev = &pdev->dev;
++	phys_addr_t phys, end;
++	struct resource *res;
++	void __iomem *slot;
++	u32 diag_size;
++	u64 addr;
++	int ret;
++
++	ret = of_property_read_u32(dev->of_node, "qcom,tz-log-size", &diag_size);
++	if (ret)
++		return dev_err_probe(dev, ret, "Cannot read qcom,tz-log-size\n");
++
++	log->dev = dev;
++	log->enlarged = enlarged;
++	if (diag_size < sizeof(struct qcom_tz_diag_header) + qcom_log_position_size(log) + 2)
++		return dev_err_probe(dev, -EINVAL, "TZ diagnostic buffer is too small\n");
++
++	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
++	if (!res || resource_size(res) != sizeof(u64) ||
++	    !IS_ALIGNED(res->start, sizeof(u64)))
++		return -EINVAL;
++	/* IMEM is shared with the parent SRAM driver. */
++	slot = devm_ioremap(dev, res->start, sizeof(u64));
++	if (!slot)
++		return -ENOMEM;
++	addr = readq(slot);
++	phys = addr;
++	if (!phys || phys != addr || !IS_ALIGNED(phys, sizeof(u32)) ||
++	    check_add_overflow(phys, (phys_addr_t)diag_size - 1, &end))
++		return -EINVAL;
++
++	tz->base = devm_ioremap(dev, phys, diag_size);
++	if (!tz->base)
++		return -ENOMEM;
++	tz->ring_off = readl(tz->base + offsetof(struct qcom_tz_diag_header, ring_off));
++	log->ring_len = readl(tz->base + offsetof(struct qcom_tz_diag_header, ring_len));
++	if (tz->ring_off < sizeof(struct qcom_tz_diag_header) + qcom_log_position_size(log) ||
++	    log->ring_len < 2 ||
++	    range_overflows_t(size_t, tz->ring_off, log->ring_len, diag_size))
++		return dev_err_probe(dev, -EINVAL, "Invalid TZ diagnostic ring bounds\n");
++	log->line = devm_kmalloc(dev, QCOM_LOG_MAX_LINE_LEN + 1, GFP_KERNEL);
++	if (!log->line)
++		return -ENOMEM;
++	return 0;
++}
++
++static int qcom_secure_log_qsee_init(struct device *dev, struct qcom_secure_log *log,
++				     bool enlarged)
++{
++	size_t size = enlarged ? QCOM_QSEE_LOG_SIZE_V2 : QCOM_QSEE_LOG_SIZE;
++	size_t alloc_size = PAGE_ALIGN(size);
++	struct qcom_qsee_log *qsee;
++	dma_addr_t dma;
++	u64 bridge = 0;
++	int ret;
++
++	/* The supported TZ log devices use identity DMA ranges. */
++	if (device_iommu_mapped(dev))
++		return -EOPNOTSUPP;
++
++	guard(mutex)(&qcom_secure_logs_lock);
++	if (qcom_qsee_log_dev)
++		return -EBUSY;
++
++	qsee = devm_kzalloc(dev, sizeof(*qsee), GFP_KERNEL);
++	if (!qsee)
++		return -ENOMEM;
++	qsee->ring.line = devm_kmalloc(dev, QCOM_LOG_MAX_LINE_LEN + 1, GFP_KERNEL);
++	if (!qsee->ring.line) {
++		ret = -ENOMEM;
++		goto free_qsee;
++	}
++
++	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(32));
++	if (ret)
++		goto free_line;
++	qsee->buf = dma_alloc_coherent(dev, alloc_size, &dma, GFP_KERNEL);
++	if (!qsee->buf) {
++		ret = -ENOMEM;
++		goto free_line;
++	}
++
++	if (!dma || !IS_ALIGNED(dma, PAGE_SIZE) || dma > U32_MAX - (alloc_size - 1)) {
++		ret = -ERANGE;
++		goto free_buf;
++	}
++
++	memset(qsee->buf, 0, alloc_size);
++	dma_wmb();
++	ret = qcom_tzmem_shm_bridge_create(dma, alloc_size, &bridge);
++	if (ret)
++		goto free_buf;
++	if (!try_module_get(THIS_MODULE)) {
++		ret = -ENODEV;
++		goto delete_bridge;
++	}
++	ret = qcom_scm_register_qsee_log_buf(dma, size);
++	if (ret) {
++		module_put(THIS_MODULE);
++		goto delete_bridge;
++	}
++
++	/* Keep the buffer, bridge and references while firmware may access it. */
++	qcom_qsee_log_dev = get_device(dev);
++	qsee->ring.dev = dev;
++	qsee->ring.enlarged = enlarged;
++	qsee->ring.source = QCOM_LOG_QSEE;
++	qsee->ring.ring_len = size - qcom_log_position_size(&qsee->ring);
++	log->qsee = qsee;
++
++	return 0;
++
++delete_bridge:
++	qcom_tzmem_shm_bridge_delete(bridge);
++free_buf:
++	dma_free_coherent(dev, alloc_size, qsee->buf, dma);
++free_line:
++	devm_kfree(dev, qsee->ring.line);
++free_qsee:
++	devm_kfree(dev, qsee);
 +	return ret;
 +}
-+EXPORT_SYMBOL_GPL(qcom_scm_get_feat_version);
 +
- static int qcom_scm_set_boot_addr(void *entry, const u8 *cpu_bits)
- {
- 	int cpu;
-@@ -1128,6 +1160,83 @@ bool qcom_scm_restore_sec_cfg_available(void)
- }
- EXPORT_SYMBOL_GPL(qcom_scm_restore_sec_cfg_available);
- 
-+/**
-+ * qcom_scm_query_encrypted_log_feature() - Query secure log encryption state
-+ * @enabled: Destination for the firmware's log encryption state
-+ *
-+ * This legacy query does not report plaintext availability or QSEE buffer
-+ * access requirements. A zero result does not establish HLOS log access.
-+ *
-+ * Return: 0 on success or a negative errno. The output is unchanged on error.
-+ */
-+int qcom_scm_query_encrypted_log_feature(u64 *enabled)
++static void qcom_log_add(struct qcom_log_ring *log)
 +{
-+	struct qcom_scm_desc desc = {
-+		.svc = QCOM_SCM_SVC_QSEELOG,
-+		.cmd = QCOM_SCM_QUERY_ENCR_LOG_FEAT_ID,
-+		.owner = ARM_SMCCC_OWNER_TRUSTED_OS,
-+	};
-+	struct qcom_scm_res res = {};
++	INIT_DELAYED_WORK(&log->work, qcom_log_collect);
++	list_add_tail(&log->node, &qcom_secure_logs);
++	if (qcom_log_trace_active)
++		schedule_delayed_work(&log->work, 0);
++	else
++		disable_delayed_work(&log->work);
++}
++
++static int qcom_secure_log_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct qcom_secure_log *log;
++	bool enlarged;
 +	int ret;
 +
-+	ret = qcom_scm_call(__scm->dev, &desc, &res);
-+	if (!ret)
-+		*enabled = res.result[0];
++	if (!qcom_scm_is_available())
++		return dev_err_probe(dev, -EPROBE_DEFER, "SCM is not ready\n");
++	log = devm_kzalloc(dev, sizeof(*log), GFP_KERNEL);
++	if (!log)
++		return -ENOMEM;
++	ret = qcom_secure_log_query_status(dev);
++	if (ret)
++		return ret;
++	ret = qcom_secure_log_get_layout(dev, &enlarged);
++	if (ret)
++		return ret;
++	ret = qcom_secure_log_tz_init(pdev, &log->tz, enlarged);
++	if (ret)
++		return ret;
 +
-+	return ret;
++	ret = qcom_secure_log_qsee_init(dev, log, enlarged);
++	if (ret && ret != -EOPNOTSUPP)
++		dev_warn(dev, "QSEE log registration unavailable: %d\n", ret);
++
++	platform_set_drvdata(pdev, log);
++	mutex_lock(&qcom_secure_logs_lock);
++	qcom_log_add(&log->tz.ring);
++	if (log->qsee)
++		qcom_log_add(&log->qsee->ring);
++	mutex_unlock(&qcom_secure_logs_lock);
++	return 0;
 +}
-+EXPORT_SYMBOL_GPL(qcom_scm_query_encrypted_log_feature);
 +
-+/**
-+ * qcom_scm_query_secure_log_status() - Query TZ and QSEE log access policy
-+ * @status: Destination for encryption, plaintext and HLOS-unmapping flags
-+ *
-+ * Return: 0 on success or a negative errno. The output is unchanged on error.
-+ */
-+int qcom_scm_query_secure_log_status(u32 *status)
++static void qcom_secure_log_remove(struct platform_device *pdev)
 +{
-+	struct qcom_scm_desc desc = {
-+		.svc = QCOM_SCM_SVC_QSEELOG,
-+		.cmd = QCOM_SCM_QUERY_SECURE_LOG_STATUS,
-+		.owner = ARM_SMCCC_OWNER_TRUSTED_OS,
-+	};
-+	struct qcom_scm_res res = {};
-+	int ret;
++	struct qcom_secure_log *log = platform_get_drvdata(pdev);
 +
-+	ret = qcom_scm_call(__scm->dev, &desc, &res);
-+	if (!ret)
-+		*status = res.result[0];
-+
-+	return ret;
++	mutex_lock(&qcom_secure_logs_lock);
++	list_del(&log->tz.ring.node);
++	disable_delayed_work_sync(&log->tz.ring.work);
++	if (log->qsee) {
++		list_del(&log->qsee->ring.node);
++		disable_delayed_work_sync(&log->qsee->ring.work);
++	}
++	mutex_unlock(&qcom_secure_logs_lock);
 +}
-+EXPORT_SYMBOL_GPL(qcom_scm_query_secure_log_status);
 +
-+/**
-+ * qcom_scm_register_qsee_log_buf() - Register an HLOS-owned QSEE log buffer
-+ * @buf: Physical address of the buffer
-+ * @len: Buffer size in bytes
-+ *
-+ * Return: 0 on success, a negative errno on call or validation failure, or
-+ * a nonzero firmware status if registration is rejected.
-+ */
-+int qcom_scm_register_qsee_log_buf(phys_addr_t buf, size_t len)
-+{
-+	struct qcom_scm_desc desc = {
-+		.svc = QCOM_SCM_SVC_QSEELOG,
-+		.cmd = QCOM_SCM_QSEELOG_REGISTER,
-+		.owner = ARM_SMCCC_OWNER_TRUSTED_OS,
-+		.args[0] = buf,
-+		.args[1] = len,
-+		.arginfo = QCOM_SCM_ARGS(2, QCOM_SCM_RW, QCOM_SCM_VAL),
-+	};
-+	struct qcom_scm_res res = {};
-+	int ret;
++static const struct of_device_id qcom_secure_log_of_match[] = {
++	{ .compatible = "qcom,tz-log" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, qcom_secure_log_of_match);
 +
-+	ret = qcom_scm_call(__scm->dev, &desc, &res);
-+	return ret ?: (int)res.result[0];
-+}
-+EXPORT_SYMBOL_GPL(qcom_scm_register_qsee_log_buf);
++static struct platform_driver qcom_secure_log_driver = {
++	.probe = qcom_secure_log_probe,
++	.remove = qcom_secure_log_remove,
++	.driver = {
++		.name = "qcom_secure_log",
++		.of_match_table = qcom_secure_log_of_match,
++	},
++};
++module_platform_driver(qcom_secure_log_driver);
 +
- int qcom_scm_restore_sec_cfg(u32 device_id, u32 spare)
- {
- 	struct qcom_scm_desc desc = {
-diff --git a/drivers/firmware/qcom/qcom_scm.h b/drivers/firmware/qcom/qcom_scm.h
-index 06d750814d09..ce77abd5e281 100644
---- a/drivers/firmware/qcom/qcom_scm.h
-+++ b/drivers/firmware/qcom/qcom_scm.h
-@@ -114,8 +114,14 @@ int qcom_scm_shm_bridge_enable(struct device *scm_dev);
- #define QCOM_SCM_IO_READ		0x01
- #define QCOM_SCM_IO_WRITE		0x02
- 
-+#define QCOM_SCM_SVC_QSEELOG		0x01
-+#define QCOM_SCM_QSEELOG_REGISTER		0x06
-+#define QCOM_SCM_QUERY_ENCR_LOG_FEAT_ID	0x0b
-+#define QCOM_SCM_QUERY_SECURE_LOG_STATUS	0x0f
++MODULE_DESCRIPTION("Qualcomm Secure log tracing");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/firmware/qcom/qcom_secure_log.h b/drivers/firmware/qcom/qcom_secure_log.h
+new file mode 100644
+index 000000000000..1eca1f20fd15
+--- /dev/null
++++ b/drivers/firmware/qcom/qcom_secure_log.h
+@@ -0,0 +1,33 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM qcom_secure_log
 +
- #define QCOM_SCM_SVC_INFO		0x06
- #define QCOM_SCM_INFO_IS_CALL_AVAIL	0x01
-+#define QCOM_SCM_INFO_GET_FEAT_VERSION_CMD	0x03
- 
- #define QCOM_SCM_SVC_MP				0x0c
- #define QCOM_SCM_MP_RESTORE_SEC_CFG		0x02
-diff --git a/include/linux/firmware/qcom/qcom_scm.h b/include/linux/firmware/qcom/qcom_scm.h
-index 48e627079e97..f33dfb58a641 100644
---- a/include/linux/firmware/qcom/qcom_scm.h
-+++ b/include/linux/firmware/qcom/qcom_scm.h
-@@ -61,6 +61,12 @@ enum qcom_scm_ice_cipher {
- 
- bool qcom_scm_is_available(void);
- 
-+int qcom_scm_query_encrypted_log_feature(u64 *enabled);
-+int qcom_scm_query_secure_log_status(u32 *status);
-+int qcom_scm_register_qsee_log_buf(phys_addr_t buf, size_t len);
++#if !defined(_QCOM_SECURE_LOG_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _QCOM_SECURE_LOG_TRACE_H
 +
-+int qcom_scm_get_feat_version(u32 feature_id, u64 *version);
++#include <linux/tracepoint.h>
 +
- int qcom_scm_set_cold_boot_addr(void *entry);
- int qcom_scm_set_warm_boot_addr(void *entry);
- void qcom_scm_cpu_power_down(u32 flags);
++TRACE_EVENT_FN(qcom_log,
++	TP_PROTO(const char *source, const char *line),
++	TP_ARGS(source, line),
++	TP_STRUCT__entry(
++		__string(source, source)
++		__string(line, line)
++	),
++	TP_fast_assign(
++		__assign_str(source);
++		__assign_str(line);
++	),
++	TP_printk("%s: %s", __get_str(source), __get_str(line)),
++	qcom_log_trace_enable,
++	qcom_log_trace_disable
++);
++
++#endif
++
++#undef TRACE_INCLUDE_PATH
++#define TRACE_INCLUDE_PATH .
++#undef TRACE_INCLUDE_FILE
++#define TRACE_INCLUDE_FILE qcom_secure_log
++
++#include <trace/define_trace.h>
 
 -- 
 2.34.1
