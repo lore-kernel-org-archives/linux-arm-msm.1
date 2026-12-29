@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551154;
-	b=ztxKFSuo0ksmXDl6Wv2rxvBRVGeqB5RJAltw3yq43/0xmWr0fZcn1kv6aMGXd409lyap
-	 HugkvlCsl+n1qhb4ML7Nlh9I4wCzYGfuCn+58CfZf/IKoP4vm3OhPFA744zdsDrtp4LIO
-	 hQ331XkkXFKRd+z/nU4RlKojxbRw9D7DflS/wcm/IkvJwqcJO1dNWOvcgfno765dkkszZ
-	 HU7Ei7IWqEz2sdJ/zqivy1Qbs8kxhavKrqof7u8xYkucKfOh3gaff+hdhtF74QoUxWskD
-	 8oFCP8uXaSolfHWpXdxQNiCXJNJvG6UawZ/2i6fwFTpfU27GGXrjxCnM9rGAlxzdnKg==
+	t=1798552169;
+	b=w8CspIIPhj4RI6gc1DOx5hxOOzj59RdGB6bCGq7T3O+ojpLNcKwN1Vu/Om98uBKvsi8y
+	 VJ/FK0U/ONxVmXsyqQQHRUkDksqAsk3bQ9taRZ/WfIcq8MceydDsEHOefDcZtxCUkKFQJ
+	 02eZJBlHJD1R77l4+mBT/+DFum/RSiDdFdYpl5epabwKjKAoxEPZpLf3F4ZzNFyl+KfDS
+	 cmg5bRs+TK8WGDknTKcPcrjp3OViEi9Y+yLMDE1ybq+x9JQsBJPa1Fo06VeTExAEW0W4P
+	 LRfXY6Bv2af5HcLeAuRxkF6vBqmh0IG/qZuR811lZV46Pw93xHJxmwZdY103SEZKI6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552169;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RvvarX4wBQlsQfKgUbqAPeG/J12QAdE6XqesYxv60Uc=;
-	b=U/qAmQlXD5A4VqVyrH3wjUYV9/TAskIup9b4hnRmR4Zr+Auk9gKWiRKZ4L2TtWno3EPT
-	 D3b3aWX7SHrRa7uoOZGYldJs8RO1gWXCGq+8YG1tDCfyTbCHKuZ3tU9YDKrwCExD5nXUW
-	 iC1hIXMZWC4W0Hw4/AGHn5ix4ow+Aqjjn3YKZGLXUzIljKOcl3YGLYAC9/GjNMSEOfn5A
-	 PVbNuj/oX3YqktU4nJJTf27sU77UpiYZ1qvuyCzijOZOP522nysZDwXLWonc+4cHJ3Xc1
-	 I3n3NgswyVfm7NmQyvoH+JkPwCi1vTIWd4RZAyh659x3kXfq7zx6K/MhiLtI71dvhnQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3N8HcqnaEqHY0lGszJRUvgPfLEjqM7mjjQqPmtvBf6I=;
+	b=y6IrT64Zk5WzyQwEiP7/U9Mvi8KRnmWTmCCVNJYwphiv3WDfBjmIAXSRaKdwrl/Xq4Y3
+	 F5ZLx4E4f26QmUBl/6Ar5FzzyrIMtcGG/gBUXJXDDXZuiH2rAeOLQF3zS51uZXJi0flvT
+	 M8STk9tQ11moPAU8RMxicjT30QbYMQ5uc7AO205g+/1NDPd7CmB/VO2D0SrSM4lcDBfwu
+	 cExpuaYY34bdJF0A4QjIA2NSjW5SsAsun/FFubwDzm8AKhM9EP3umpPKZ/700PV1WtDZQ
+	 vtgaIv0cvrMJ9p0GGPUGZzjNrpI64vkDUEIJw7bOloPol+LZp8liQ/osxS2KREntYLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exQWznQx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Iht7K/T+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC554606A31F;
-	Tue, 29 Dec 2026 13:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCEC0606A31F;
+	Tue, 29 Dec 2026 13:49:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exQWznQx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6617D1F000D9;
-	Tue, 29 Dec 2026 13:32:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iht7K/T+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126F31F000D9;
+	Tue, 29 Dec 2026 13:49:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798551154;
-	bh=RvvarX4wBQlsQfKgUbqAPeG/J12QAdE6XqesYxv60Uc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=exQWznQxYRqx2yWbDP49OWRpUpL9cuwNpp7pqxsbdNN0D+bAjL7p63ACfIoPwIX+G
-	 +rLJzGDf9/xdBhPATRYgV0ZyuOfXyapYTe2lInqmPgDN2429/9wPrOjwRE9/b7eEw0
-	 lDsOy0U+MAZDETyt8T0l+updOj4ZX1QKMBiCOPpPi7i1LcVdySgalEdRbydt+t1SjS
-	 eL+saC5oKUydmMv/k0h669me9faDzv4qeGxytGZjubY59fUJRcUIYSK44okhxTvA4Z
-	 1WE+sNTgijNHBmFmMIwEt3x67GtsMlU0d/kSyqJDlE+RMzgREmBN71i+GMObe91c0o
-	 niz0zKZVF+3Wg==
-Date: Tue, 29 Dec 2026 13:32:25 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Cc: 0x200kb@gmail.com, Andy Shevchenko <andy@kernel.org>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, David Lechner
- <dlechner@baylibre.com>, linux-arm-msm@vger.kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: Re: [PATCH v2] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for
- parsed channels
-Message-ID: <20261229133225.5e402e74@jic23-hlaptop>
-In-Reply-To: <20261228-lumia-02-xoadc-rsv-v2-1-52a1544a7177@gmail.com>
-References: <20261228-lumia-02-xoadc-rsv-v2-1-52a1544a7177@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798552169;
+	bh=3N8HcqnaEqHY0lGszJRUvgPfLEjqM7mjjQqPmtvBf6I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Iht7K/T+i3OaMi3Ytq5dR0u8aMZA+eKE9u4vTslLISD0qIeYfjIN70gPL9+5Oe1lv
+	 OFQI0QLgnI1d5HZxk3i/i6YjiXXkuGX7ouvZHE8BWCA4Wg9/Hjvq9DmvEtO3FHah5K
+	 dNhNZyLh8BDG3j/yZjaklBsSZMAb0S3BMKO1bYLqoau4jOUKZn9hK0fK0c3+Xlt0qr
+	 JXK1b+a1ogC+zCizQRKbpkOWc7tLK+KjM2l1a+o/e4b/L+swTuJ1g9b1vVncsSuvfZ
+	 kftGXpmWhmQBlhgOuZ4L1QV7uv6qEz97hu3mA3XxxkOmnKAJJG7T9Jzy3qeMgfSef5
+	 rjZ2CP4GyaaPg==
+Date: Tue, 29 Dec 2026 07:49:27 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-usb@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-arm-msm@vger.kernel.org,
+	Wesley Cheng <quic_wcheng@quicinc.com>, devicetree@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: usb: qcom,dwc3: Document legacy extcon
+Message-ID: <179855216731.1849034.8829050572837386537.robh@kernel.org>
+References: <20261228-db820c-extcon-v1-1-6eefed91c2d3@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,97 +59,29 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228-db820c-extcon-v1-1-6eefed91c2d3@oss.qualcomm.com>
 
-On Mon, 28 Dec 2026 23:55:58 +0800
-Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org> wrote:
 
-> From: Bin Kong <0x200kb@gmail.com>
+On Mon, 28 Dec 2026 12:03:52 -0600, Bjorn Andersson wrote:
+> dt-validate rejects `extcon` in the Qualcomm DWC3 wrapper nodes on a
+> variety of Qualcomm MSM8996-based boards, including the DragonBoard
+> 820c. The legacy glue driver uses the glue's connector's USB and
+> USB-HOST cable states to update the QSCRATCH VBUS override, so removing
+> the phandles or relying on the child's extcon would alter runtime
+> behavior.
 > 
-> pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
-> ADC_ARB_USRP_RSV reference selection bits on variants without
-> broken_ratiometric (PM8018, PM8038, and PM8921), and
-> pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
-> property into local variable rsv. However, ch->amux_ip_rsv is never
-> assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
-> 0 (AMUX_RSV0) for every channel instead of the channel table default or
-> the device-tree override.
+> Longer term these nodes should be migrated to "qcom,snps-dwc3", but
+> backwards compatibility would need to be maintained (at least for some
+> time). Describe the existing one- or two-phandle property in the legacy
+> wrapper binding and mark it deprecated.
 > 
-> Check for "qcom,ratiometric" with fwnode_property_present(), propagate
-> any property read error, and assign ch->amux_ip_rsv to the validated
-> override or fall back to hwchan->amux_ip_rsv when absent.
-> 
-> Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Kong <0x200kb@gmail.com>
-+CC Konrad and Dmitry who have both reviewed patches to this driver recently.
-
-Seems fine to me, but good to get an additional sanity check if possible.
-
-Jonathan
-
+> Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 > ---
-> Base: linux-next (next-20261221)
+>  Documentation/devicetree/bindings/usb/qcom,dwc3.yaml | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
 > 
-> Tool disclosure: an AI coding assistant assisted with investigating the
-> PM8921 XOADC miscalibration and drafting this patch. The v1 fix was
-> verified on Nokia Lumia 1020 (MSM8960 + PM8921) running Linux 6.12.
-> This v2 was compile-tested for ARM.
-> ---
-> Changes in v2:
-> - Check for "qcom,ratiometric" with fwnode_property_present(), propagate
->   read errors, and assign the default in the else branch (Jonathan
->   Cameron).
-> - Link to v1: https://patch.msgid.link/20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com
-> ---
->  drivers/iio/adc/qcom-pm8xxx-xoadc.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> index bb86b2f3a..482f4651b 100644
-> --- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> +++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
-> @@ -742,6 +742,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
->  	const char *name = fwnode_get_name(fwnode);
->  	const struct xoadc_channel *hwchan;
->  	u32 pre_scale_mux, amux_channel, reg[2];
-> +	const char *prop_name;
->  	u32 rsv, dec;
->  	int ret;
->  	int chid;
-> @@ -781,7 +782,12 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
->  	/* Everyone seems to use default ("type 2") decimation */
->  	ch->decimation = VADC_DEF_DECIMATION;
->  
-> -	if (!fwnode_property_read_u32(fwnode, "qcom,ratiometric", &rsv)) {
-> +	prop_name = "qcom,ratiometric";
-> +	if (fwnode_property_present(fwnode, prop_name)) {
-> +		ret = fwnode_property_read_u32(fwnode, prop_name, &rsv);
-> +		if (ret)
-> +			return ret;
-> +
->  		ch->calibration = VADC_CALIB_RATIOMETRIC;
->  		if (rsv > XOADC_RSV_MAX) {
->  			dev_err(dev, "%s too large RSV value %d\n", name, rsv);
-> @@ -791,6 +797,9 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
->  			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
->  			return -EINVAL;
->  		}
-> +		ch->amux_ip_rsv = rsv;
-> +	} else {
-> +		ch->amux_ip_rsv = hwchan->amux_ip_rsv;
->  	}
->  
->  	/* Optional decimation, if omitted we use the default */
-> 
-> ---
-> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-> change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
-> 
-> Best regards,
-> --  
-> Bin Kong <0x200kb@gmail.com>
-> 
-> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
