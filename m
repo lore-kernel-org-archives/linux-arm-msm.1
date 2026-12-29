@@ -1,86 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798552486;
-	b=xEYNI4fahwlEb52NPtDVu47GnDTv4oYz0LzKg7/AkPU2x6PULfqhZyeLGLdOs9b/LxwG
-	 FKk4qT7yzbzMXSOk4iig3OiyAoUXUPgwrm3yKA2pnheSL9Rd/ey4umegcDNbSKVYsFAZ5
-	 qEsSJ9ye7GIrRzxErhr14BRBm/rT+UaruY7LvdC7Lzpg3BEAFrs6T4e34Pj3wn5BlezjC
-	 SkpOjP6gdPHt//pb9A8whxKTFII17P6QeBN2k6rQ7pIOnvDGnM7soUsBT0oPHN0pbRxx4
-	 oxmFzQtjXAO8g2qZs8p9412cLVd0xL7OqPhv4/MazmPTAWCql7j24tt+NEHS5GDrW8Q==
+	t=1798552650;
+	b=RqONEYvi6z68BPre7jDPbNHpM3mJSIsEDoqJk8WUyh/Oq828euatZArqN5gvmKtmI6IJ
+	 gcu67NqX0aNH8hMGt3/QWMi74IE5zXiCq9ICe1JYwN//tqIU+a06mDoe1gJCgLTEbuFFu
+	 D7Z4U+C3+C8HTJoTUj4F256qzSDU75BrLSobieiv0h4IUe/Gzms0ze/1m/4z2xe8gpho+
+	 SBpT7jWAbdFqVHFO2T0OG0sD+ysEc/g61FX/jGwP5+o+lRFLJPnJADrwXunQSTYujKsgx
+	 TUV8x4wTGLOAq87OrHvNOXRPIi0MP7/FkxY+wX2EBv+3TiaZ/LB1sOZReNOMDW67a9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798552486;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
-	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=1S1HiE/+PedJ1oeygyL727cT95btRSKhWBjs0nctQ6E=;
-	b=gJLLAC6Ze9fVovgzSKinAZIsSDPN4iwzbNmibFIo49pfabNImQKjcT/5QY4ipU1CX0dw
-	 v2udWRWYTM2HGhV1rFo7M7BAcm2CMuINa0A9PZ68CoKIzdlY+Z87ezOt7Bxn+KTc7o+SE
-	 SK1oE1v5IFNlbUM+4PxmShlJAxtmj9bJgMwbUtl2MS7AbiBFwozWlK3FBBIcK0uyNsXlp
-	 Lh16cOoPUEWe6/nL0jCnsCBFSYrTfMBMMYLCztRWUTf49uHbhyOzyNIwPXorwREtjHoU4
-	 pHb52eloxupTgVTzk3YKMLu11WYnr+dmbEYoRz6WquegtdQyugjNyO/HjX4KzVKTPyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552650;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1JL4L1rc6DVmhl33mUnMlqFiXe7e/numHfl/HA68u0A=;
+	b=31vAz9XjNzEvB4MhzEAzVqGDI912r2c5byTfiAlTJrtqMMU555mOAMaE03B1Jji+JkGO
+	 2XkkeFo9hZfrunKCusJVnQtTV42tqwX1PAruKu5YbfeoWdlldHGhFwNrxntRREZrp4SU9
+	 YmGbH3G/5X+uGAeYEiYIbq8WzVimrdPmTj7Ysu+Ago/0+2WW+K8UcIr2oDwZO+0JcAqvL
+	 cGtUDnOyyeq6WKbPUcbfbprL62NnR/jfjW2pRWcbrfpkVgKLMKLi0JodyVSJrNYfv3vNh
+	 tZxl3TRrmQI6w/6HA/eAcNxfbxPQ+K+etKC4dkEy1hzahJmrLQ5zK3Cr2RjDoczOkfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=Qg+KgoCC;
-	arc=none smtp.remote-ip=46.38.247.119
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V3DbNJG5;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DEE6606A31F;
-	Tue, 29 Dec 2026 13:54:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DEE6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B436606A31F
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 13:57:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B436606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=Qg+KgoCC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798552483; bh=kPov9DL5IXeWCZOSh0B7ybkKIBedl35HeSAPVG3cMqc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Qg+KgoCCtSXcfmoUvbJs6uoJmOlOyWVDAQ46dsgDHJmncsjv1rqcJIJrbvTaQR2ff
-	 bs1IoPyov10tprwLHuNtYjq9Xt8cyo4qo8+lHEyETiSQlV1Xr8s78li+aDwflGXGNd
-	 WLALJ/K64nu8X+8bRbQ+29BA0glPqWnaX7vBrIZYp8z3ShsThGQ6W13fkxYxKiGmnc
-	 1FLypRn+SVT5fCKB/CaR70zTG3026F7+s98HMCIuXfkhFYn2e9lQfJiOkwJBgLLaqM
-	 15ZC5RUjlTHf6F8QkqPT62C46qRbWNl/R1J20ZJyHz1cV3zuGKBsH51fWFGQS5hEtR
-	 Sua+mJ7btT2RQ==
-Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jzF7l1FvCz8QxN;
-	Tue, 29 Dec 2026 14:54:43 +0100 (CET)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jzF603Drgz4xN8;
-	Tue, 29 Dec 2026 14:53:12 +0100 (CET)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzF601pbNz8sZS;
-	Tue, 29 Dec 2026 14:53:11 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id 39CBD8008F;
-	Tue, 29 Dec 2026 14:53:10 +0100 (CET)
-Authentication-Results: mxe95c;
-	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Manivannan Sadhasivam <mani@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Courtney Cavin <courtney.cavin@sonymobile.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Murali Krishna <muralikrishna2444b@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: qrtr: Don't let remote nodes change local services
-Date: Tue, 29 Dec 2026 14:53:01 +0100
-Message-ID: <20261229135304.454244-1-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V3DbNJG5
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso43057975ad.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 05:57:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798552649; x=1799157449; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1JL4L1rc6DVmhl33mUnMlqFiXe7e/numHfl/HA68u0A=;
+        b=V3DbNJG53VZnpm8TkoYsMnZLSSjKM+gGLf1OgWN2NH+NVfzc8y1Tqh+sIqOtgCeZDY
+         LJLxElv3jA1h76nwDG6VjibjEWSV3iUHF1+Hk5bgxmK1B9vfUs3ob5XASLTkIk1nv9hB
+         XVLNSyQfne2x8Td44hzcTj6x3InX3OXe/h+dEmoAjrr5D9LVL2ArnKvnDfhLwORReRrN
+         PW+Hu+K3yws+oeFLKFxI5YidmQoSDYTdXAd1beU1RvfMw5ZvQbvsf+4L1lBCXz/wRudK
+         +MqKne9WQDQOxL5LAQGA5Qa7yf8n6hu4w0q2BQklQqbLrmZe/3ifw/U61de0VVHsRhSv
+         mYWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798552649; x=1799157449;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1JL4L1rc6DVmhl33mUnMlqFiXe7e/numHfl/HA68u0A=;
+        b=u9DKEBIby7mWYCkW9DigxmBLvLspEV8JSPG1+p2Vn29611DHdZKu76vDDvSGbMbuCu
+         LVA83Fs0ngxEau3nVgVoszIIMf2Y8j/so+VowbPNrXq+deT85J4t6I/rO7lvlK6cWwKV
+         WfsCSYrdPzCmku0rphpBzEbXh6eZJHeKA3zUTJ8WwT4EPh+EqSl0STXwEnlt+hwQS8Ia
+         vT90QtbezTVMw2E/0+KerOaMmfr0Uec/YbPTxbsWpQd45uMhpokjtvV09NS25J8p7XWI
+         3AFWl25C96Cl1zHYL7pdfYpzsUhlJrM6n7xh6mGz6zwWe6a5GkXh0XNOPMYEOlWmdTrR
+         EVOA==
+X-Gm-Message-State: AB4q+uHmxZFfCBTTMcGAVh/zcgbDMZN0wqCmBz/h0bOywCVqieWffUzZ
+	G6HOdqbCKTAJrKaeTii8f3Y6EBy47zhRGyR+/MO/jNauB53Q4E369dZ1TClAzdwSa9g=
+X-Gm-Gg: AZFdTZcvX8naqnjZe5hR8DfkIPsY4KgsTljJnvdqLUsvEXlPrmzw50uru+wgqCYeqKQ
+	l5w67NFroNuYke32lfG6trFcvxnv/HIm5Lo/jn5wZGd5YweCkQwI4dU9opXFw4lLa5WLKtcOzfJ
+	HX32jGSww+KLsbAkJrVSGRNhKVWy5XiR6l2uaDNCMKhIuPvTU51OvjsBhK0Xs66+XOTFNru6yjb
+	Zl2wG2hnJ48IC+ryWuLI23cDm0+6kPr3JxdtSN8v6vbh2XWkeui2V+ZsuURnRnGkNpQqj+pfK6J
+	rZL4FeGoFZ8lXnMzuhWLtBCv0g2yF/NZkdrNuowEHa4xO2/e44DdJ+7bqNbb0n1AqeNTsUTm1jj
+	hUIkR3N4H8C3F7cRUTJISYInKBvRZeH9w1GHY6F2HOhfuhOTSbNVCNqZoxgyJZICO/z6iFebkBh
+	mmMrlWNQwt8DWuLOkh3gxRHFarZCgO8GuU11JblyS2PejWIlmYEPRQiamEjVwTdvjcx0EgF1pdT
+	6zRmCmH9zZsLmlECXdJri/YUKsOi4hBKJv1mC/CHSUgm9zqD1ksX5nAuTSTOovvcw7+/ia8HAWk
+	KcgRZufrjL0XABH/yeMhztwKSHXuauglbC57CvxQjrukIrx+Noj8b9yIWGX6zzJ2sEIx1JE+pYd
+	dd4IP7QA=
+X-Received: by 2002:a17:903:ac7:b0:2f5:7bd4:c728 with SMTP id d9443c01a7336-2f772387711mr176811235ad.61.1798552649330;
+        Tue, 29 Dec 2026 05:57:29 -0800 (PST)
+Received: from localhost.localdomain ([175.159.215.58])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7ee188cafsm74754695ad.23.2026.12.29.05.57.27
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 05:57:28 -0800 (PST)
+From: Ginger Li <ginger.jzllee@gmail.com>
+To: srini@kernel.org,
+	ekansh.gupta@oss.qualcomm.com
+Cc: linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org
+Subject: [PATCH] misc: fastrpc: Protect cctx->rpdev with a rwsem to avoid races
+Date: Tue, 29 Dec 2026 21:57:24 +0800
+Message-ID: <20261229135724.24220-1-ginger.jzllee@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,102 +95,94 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179855239059.3660770.8509901947850902918@mxe95c.netcup.net>
-X-Rspamd-Queue-Id: 39CBD8008F
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Action: no action
-X-NC-CID: LDumG6OBgjQt20l9VKirCTwv0wssr8auIEIpU4sE6g==
 
-A remote node can act as the local node in two ways. It can use the ID of
-the local node as the source of a packet, or it can send NEW_SERVER and
-DEL_SERVER with this ID in the payload. The name service then adds a
-service to the local node, or removes the service of a local process, and
-announces this to all other nodes.
+fastrpc_internal_invoke() checks cctx->rpdev without a lock and sends 
+the message if the non-null check passes. However, the removal side
+can concurrently clear the cctx->rpdev field:
 
-qrtr_endpoint_post() has never checked the source. For the payload, the
-name service had a check, but commit 87f547c108e4 ("net: qrtr: Allow
-forwarded services") removed it, since a node can forward the services of
-other nodes. This is not needed for the local node, which announces its
-services itself.
+  CPU0 						   	CPU1
+  fastrpc_internal_invoke()    	fastrpc_rpmsg_remove()
+  if (!fl->cctx->rpdev)			    spin_lock_irqsave(&cctx->lock);
+  	return -EPIPE;
+                                    cctx->rpdev = NULL
+									spin_unlock_irqrestore(&cctx->lock);
 
-Drop packets from remote nodes with the local node as the source. A remote
-node can't use this ID anyway, since qrtr_sendmsg() delivers everything
-that is sent to it locally. Reject NEW_SERVER and DEL_SERVER for the local
-node if they come from a remote node. This check is in the name service,
-since it takes the command from the payload, and the type in the header can
-be a different one.
+  fastrpc_invoke_send()
+    rpmsg_send(cctx->rpdev->ept)    -> NULL pointer dereference
 
-This was found while reviewing how QRTR handles BYE commands. It was
-reproduced in QEMU with remote nodes that are simulated on /dev/qrtr-tun,
-without changes to the QRTR code. With the fix, a remote node can't add or
-remove a service of the local node anymore. Its own services and the ones
-that it forwards work as before. Not tested on hardware. The kernel
-selftests don't cover QRTR.
+This can happen whenever the DSP stops or restarts during an ioctl. Even
+if rpdev is still set, the rpmsg core destroys the endpoint as soon as the
+remove callback returns.
 
-Fixes: bdabad3e363d ("net: Add Qualcomm IPC router")
-Fixes: 87f547c108e4 ("net: qrtr: Allow forwarded services")
-Cc: stable@vger.kernel.org
-Signed-off-by: Philipp Weber <kernel@phwe.de>
+This patches adds an small rwsem to protect the concurrent access to 
+cctx->rpdev. The cctx->lock is not used to protect the read side in
+fastrpc_internal_invoke() because rpmsg_send() may sleep.
+
+Found by an experimental static analyzer for concurrency bugs. The patch
+is manually written, with partial textual assistance from Claude. The 
+bug was examined through source-code inspection.
+
+Fixes: 2e369878bd43 ("misc: fastrpc: Don't reference rpmsg_device after remove")
+Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
 ---
-Murali Krishna described this problem on the list and offered to fix it [1].
-Murali, if you have already started on this, please let me know.
+ drivers/misc/fastrpc.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-A remote node can still use the ID of another remote node. This patch
-doesn't change that.
-
-With the series that assigns unique node IDs to MHI endpoints [2], an
-endpoint can have the same ID as the local node. The check of the source
-then has to move behind the translation of the ID. Until then, such an
-endpoint can't be used anyway.
-
-[1] https://lore.kernel.org/netdev/20261206130812.245186-1-muralikrishna2444b@gmail.com/
-[2] https://lore.kernel.org/netdev/20261216-qrtr-multi-ep-v7-1-b7634376bfe6@oss.qualcomm.com/
-
- net/qrtr/af_qrtr.c |    4 ++++
- net/qrtr/ns.c      |    6 ++++++
- 2 files changed, 10 insertions(+)
-
-diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
-index 45cb8e8c36ca..7bc9049b57f9 100644
---- a/net/qrtr/af_qrtr.c
-+++ b/net/qrtr/af_qrtr.c
-@@ -531,6 +531,10 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
- 	    cb->type != QRTR_TYPE_RESUME_TX)
- 		goto err;
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -17,6 +17,7 @@
+ #include <linux/sort.h>
+ #include <linux/of_platform.h>
+ #include <linux/rpmsg.h>
++#include <linux/rwsem.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+ #include <linux/firmware/qcom/qcom_scm.h>
+@@ -304,6 +305,8 @@ struct fastrpc_channel_ctx {
+ 	int sesscount;
+ 	int vmcount;
+ 	struct qcom_scm_vmperm vmperms[FASTRPC_MAX_VMIDS];
++	/* held for reading and clearing the rpdev field. */
++	struct rw_semaphore rpdev_sem;
+ 	struct rpmsg_device *rpdev;
+ 	struct fastrpc_session_ctx session[FASTRPC_MAX_SESSIONS];
+ 	spinlock_t lock;
+@@ -1276,7 +1279,12 @@ static int fastrpc_invoke_send(struct fastrpc_session_ctx *sctx,
+ 	msg->size = roundup(ctx->msg_sz, PAGE_SIZE);
+ 	fastrpc_context_get(ctx);
  
-+	/* Only local sockets can use the ID of the local node */
-+	if (cb->src_node == qrtr_local_nid)
-+		goto err;
-+
- 	skb_put_data(skb, data + hdrlen, size);
+-	ret = rpmsg_send(cctx->rpdev->ept, (void *)msg, sizeof(*msg));
++	down_read(&cctx->rpdev_sem);
++	if (cctx->rpdev)
++		ret = rpmsg_send(cctx->rpdev->ept, (void *)msg, sizeof(*msg));
++	else
++		ret = -EPIPE;
++	up_read(&cctx->rpdev_sem);
  
- 	qrtr_node_assign(node, cb->src_node);
-diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
-index 61310933fa1d..d925bb37f9d1 100644
---- a/net/qrtr/ns.c
-+++ b/net/qrtr/ns.c
-@@ -484,6 +484,9 @@ static int ctrl_cmd_new_server(struct sockaddr_qrtr *from,
- 	if (from->sq_node == qrtr_ns.local_node) {
- 		node_id = from->sq_node;
- 		port = from->sq_port;
-+	} else if (node_id == qrtr_ns.local_node) {
-+		/* Remote nodes can't change the servers of the local node */
-+		return -EINVAL;
- 	}
+ 	if (ret)
+ 		fastrpc_context_put(ctx);
+@@ -2634,6 +2642,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 	INIT_LIST_HEAD(&data->users);
+ 	INIT_LIST_HEAD(&data->invoke_interrupted_mmaps);
+ 	spin_lock_init(&data->lock);
++	init_rwsem(&data->rpdev_sem);
+ 	idr_init(&data->ctx_idr);
+ 	data->domain_id = domain_id;
+ 	data->rpdev = rpdev;
+@@ -2676,11 +2685,13 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
+ 	unsigned long flags;
  
- 	srv = server_add(service, instance, node_id, port);
-@@ -521,6 +524,9 @@ static int ctrl_cmd_del_server(struct sockaddr_qrtr *from,
- 	if (from->sq_node == qrtr_ns.local_node) {
- 		node_id = from->sq_node;
- 		port = from->sq_port;
-+	} else if (node_id == qrtr_ns.local_node) {
-+		/* Remote nodes can't change the servers of the local node */
-+		return -EINVAL;
- 	}
+ 	/* No invocations past this point */
++	down_write(&cctx->rpdev_sem);
+ 	spin_lock_irqsave(&cctx->lock, flags);
+ 	cctx->rpdev = NULL;
+ 	list_for_each_entry(user, &cctx->users, user)
+ 		fastrpc_notify_users(user);
+ 	spin_unlock_irqrestore(&cctx->lock, flags);
++	up_write(&cctx->rpdev_sem);
  
- 	/* Local servers may only unregister themselves */
-
-base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+ 	if (cctx->fdevice)
+ 		misc_deregister(&cctx->fdevice->miscdev);
 -- 
-2.53.0
-
+2.46.0
