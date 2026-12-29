@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571149;
-	b=S9JpFAwHdm3MEBBiyGf1PnCla0v0K33x5Xncx/CJSt1ByapjSTeEM6jtlB7EWsmy5ZLg
-	 n6eg+FSKakloy7UKXse4OilOJmrSLh1fBokNO4V9d56qyhLqfJxqNWJF6ZNoe8NwtjdeH
-	 ipc/lYgY2dTyQQe2Rjhsz8U1MOoVv1EoF5/xmNCyfCMqFUiCjMUYqewsjgymCT3EOyg4l
-	 OZLpop8JcqxYqlq0ZFYj7JDj+ruvI4X+Hh0Uvzn35sys6jjGGF4K9CZkOUYdq+mfGsykD
-	 Q1R3CKVsWOAOBrXjxCQPtntANlvQ32l05xSn217NaqQvoSslXzIp2w4dwkOkMSj+CaQ==
+	t=1798572202;
+	b=HB1dMKcfxxIWH3jrjPwzvv3VetBcZSqLlM/V9+Q7OhR8GuMePioHkYEahiQUXIcOML+Q
+	 joAIvBRRSYy92O2TS7ad1WjZNSJSiA1swFK/HQEcmetfsXocwxe4/teLCLxEqJmu+s+Ep
+	 d1tXtOzXdF/eqWGE6SpK+U/NbGRYUpH6j2UVPlN35MpVssQmQLFZXJ976fV1QWjI7XeEv
+	 SVbmgZbj1I0/8uzO8VFIDXa0zbStnoctYVHHinV0kvqBZ0mxFn/PbmeG58G1Gn+ST70K7
+	 NvWm9abiez1xSEzE+YIJW1pn7DDP5T0svjz1QDaPk+8HlQhuwZ3txgPXBi+1diwLwCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798572202;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=R1SRhtGtB0QFU2EQZZbftHJl3QeUxFemiW16NEZVeJE=;
-	b=f0srj91xDWUR1He9tibxd66OgFddW5zQP7iBnkjnAE54VDo8mmAlMj2Hb1Y+XMKeABDl
-	 zabNm5b0zak9uDGaPGv2QbZ0pwo+ZEl78rhKfzjRcUQsAHQ8ha9eeKLgZLQ1cziCETcxo
-	 /2Ypa7pYY4rkZnBSTnGw2MZ2but1wxLLmdSuruwwqmU6ADUtQlhMdHOIJxGu9WfJvyrp/
-	 lOxb3S5dCoWVj0NQyaNYc8f5WzYLF/yHiMqsQLO4tiY0jmEnXUhikIOQbwu5szvpsiqQp
-	 0/cmJOAym52/9mzMioDL8W1a40/rEMFdAKUy2aA0LuZfsmd2b2c17aTsJ3HcCNpfHGQ==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=wO+Vx/Ag9bwna9M91zWIGAtBOalJbus5KSrcLhYSj38=;
+	b=tV9jqS/PbJR8OB+iWhC2j6/PjdTPJczLPwOIiTYz2fa34ngsaUTzroPuNaEwXcoLZLw2
+	 FBbXb/PewD2m/tcb0auZYSAlnNdoe1GQUucCxriy0Rs5U5/NXTGNaL4GpXGRpega/ItB0
+	 tAQaDHe5cjlVu1IpRt63FtDZgOASxQY3sTT4+jWEg8+GyL/c1luCsV2LTlNBlf4zJm0N3
+	 Wm7KEBnbPtN4/e2NQR/2QozW0pBx/pd0rRxorUtaHnIAD9t1t47mZFs7acDj/H0EvOg1d
+	 jrKcwczWmeyzEXBb9jh68LcrUZynz3Z6zvwXitwxlP0yDIAOAQxjnDybm5E3ydfqSmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXf8yePi;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b6XM1b1o;
+	arc=none smtp.remote-ip=209.85.160.46
+Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA678606A682
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 19:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA678606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E24E6606A682
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 19:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E24E6606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXf8yePi
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so42826165e9.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 11:05:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b6XM1b1o
+Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-4932b13c4ccso4018215fac.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 11:23:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798571147; x=1799175947; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R1SRhtGtB0QFU2EQZZbftHJl3QeUxFemiW16NEZVeJE=;
-        b=TXf8yePiFDAM4ffCYQwIkkWZta0ovq862VxMv2DhwRArLjYzWWV1kJokVOG8xwwpOb
-         ZRQotHCRIyGYQV+DIFqIopzphJuMjkc73YvN3ncPNPvcKCg1MjIyGFqre1QMRpYoSygx
-         j8BchNVLHP26f+ckRkiwh3reMqTIjtwxrrjB/hyk4fJTj0mpQsLHbiDwrWxP5cPvqnxG
-         nBiQ3e2p/Tn2npg/BhFYT43kqxX0FGUGKlsR5qBQsDwYHpZmB5G+v4detNgHn3sg9+b+
-         W2lathgrhgwRg1GiacRrJ7whf9nFqHaV3Qkg8udeLu4e9ZdK5znG513XqHQYr3YeYZd6
-         NNaQ==
+        d=gmail.com; s=20260707; t=1798572201; x=1799177001; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wO+Vx/Ag9bwna9M91zWIGAtBOalJbus5KSrcLhYSj38=;
+        b=b6XM1b1oCYV9QuN3mTPoYkalrJeS0M88L/xEku3y9g7lvB9WTH7RVh1pnVjo5c3Nwz
+         g+q+qv/HGjzPvAQ6Sbp04COY6POgxxtQSacuRnyQWrOmqWXsQpFXO2mWHAxxY3aJQuF/
+         w/BKGW+P04UgehzksghIrOD9QONjL/zklQBZ77HQgwtos8Se1CzE0r8L9gd18xSwn04N
+         cNe0fy+lnGseofZ/8Y5B7PWc8SWan1/EHfRLda1KONZ7p9TUEllthLV608kXX1W2YKCg
+         bS3Z3a6ZPTYwndB5obuodOh7bzxSatCNQx5iGQqOuCgQ7I4hKiAr921scyshHXfQsOLi
+         Hshg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571147; x=1799175947;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R1SRhtGtB0QFU2EQZZbftHJl3QeUxFemiW16NEZVeJE=;
-        b=lh2mTf0C5XFxHQsfLLAOXRWWc9XfUHZKD0xtgivEdjrmuy88+n73ZNMc52vHzkDc2Q
-         Yla1RmEyhgG2KaFQjRFq+qbXRUiqz7aQq6nuzhMpeuu+3xgCTVPGnnDza6aJ9BPkKHa9
-         X9n79m27bPFB+pk3dOy0/+PGH5giMJSBNe1ooG+fZq4U2QDeIVnfWykU1x7whGnCaAwb
-         gIrI8fSVHERPi5ul8tR7cQGeyeb7vaiYaiabROZzdVQMpOu1NfpV7c1dVZyHOO6JtYVJ
-         ZatVNAm0olspZO7TzgMfkUaA9jG9dl/sKZvrPRebo+xn9dRv9oj5mfrNJmk0g+Aibmp3
-         4H9Q==
-X-Gm-Message-State: AB4q+uGMitORPuzSm5wm3qeKtZzI9PzerZyCAJJxK1n+Y5wULWZQ8W6D
-	LO5KL1yCTy6CX2EcLbo6JaRzr1VgY3Aqbaq0ZVyk/FiC563CEiMYG4bh
-X-Gm-Gg: AZFdTZcXdBrXFK1EmjCEv6TT0KV1mT45Co8Qt0W/vRxow9WroLzG0wx9nn0cy07DZv3
-	w15+HvA+MJjlzmJ8kB4XaPecpKBcJ2p0JckVi5OFlDvKk6BUQAaHLD4BkhO01M7BT0wSEr30DdB
-	cjjRRWBtxx5JFMmCtjxeGhCjJaV/8TKUZ6ounsOVE5lbEOb6zCo8466W2Q96lJ74R7JdYXxxbrq
-	rHVuQeRR6/dIwEv+0cWoy3CRRdfXNNAFCxvQOuz7lSTljjx5r1nCtSe4k6tddVkgnpbQMTzlm5X
-	qTVdnuAXafX7oVrCwcN5lRGddrualSlASIarIZ66DkSu/EmS6z+FLuG4IBnoq4wYZTcfDRGAaKl
-	5sW6EoF8VAOkZixY15SWZ7z0j4qzNOIeID3UWfOJxgjS8L05Xsp/5HqO1u1qbcprHng83qSjgt3
-	1wcvReJA3k6NJZ6IU5C6tLaglsgqdkZTXu0GpW+7fgjpEpvwc81WkD3h1foR6t7gd/XaFYzzG1l
-	O6u/qTHc+7UawBNrm2UmixZ6PKANxMMbwHK38w2pnDny3HeywXAJfvzjMDliE7pQROLBdATK2+8
-	lPbPjoxamVSBmbLY50p42jON4dyXcBONP8kZawVsHnMjrHf7EpML1sHSOgMBoylE9k3PZy4w/Uj
-	IT2P6XHI1S6v/Jg==
-X-Received: by 2002:a05:600c:3b8b:b0:4bc:39e5:cdd1 with SMTP id 5b1f17b1804b1-4bdcf8913cdmr360799655e9.5.1798571147021;
-        Tue, 29 Dec 2026 11:05:47 -0800 (PST)
-Received: from roman (089144216011.atnat0025.highway.a1.net. [89.144.216.11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a588sm34644071f8f.5.2026.12.29.11.05.46
+        d=1e100.net; s=20260707; t=1798572201; x=1799177001;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wO+Vx/Ag9bwna9M91zWIGAtBOalJbus5KSrcLhYSj38=;
+        b=Y9dMEb74r+vn/07Tsv/Tg37GE6K22MKYluWPKdsipotLU34AF2NiH06x6ALRPjGOy6
+         roMSY3PdumNUzV12hJF5SHoJYJwbYEbjhqfMe+BhptpM7csGxgACkBd+58zIEFkZvFCM
+         dph1UUfRa0ATq6mSAI04b/QZ8Qj2BRBqS9sl6LLk5gMVN1tHig1T43lzz4+me0PLoW77
+         MllrwDFBEWn9Wq419eFar7ns/D7RhByLQCCpZTw+I0QC4eEIoKT8dklun269PoStzExe
+         m8y5rLxjk0mw2WrLLJV0wuHA92pMX1L271lgAuOo93m5b359zUS9YIP6LnWQUVzftCgt
+         M/YQ==
+X-Gm-Message-State: AB4q+uFso9JR5YJvqM840jHswsp9Wk6Wi2xAmwA9H9P4TrPTAtuGqY7x
+	V+UwhZGkvJ3imS+YXKP+SX6clyfW6px0f8T/7StQ8/JeKVooZoAPsl+2
+X-Gm-Gg: AZFdTZeRLtLKgcYoObEeavmCn2mAIVm843nMHmWBjSjodxZ4Kal0yCvzMCcE5TroZHH
+	cZvl+U8ws3r8Yg2anZFEaLwymX2DrNdY1GV7INaYxo2jeUracpV1ZlvspK8ZshUvgIjUvyrc+Mb
+	eBXaDLi2eUJYM2Rw5z2nOP89y+tueD+ol5mpm9ABjDZgU3Lu313KtYzPPOWF/W15IkijpCyCrMk
+	YPg3AzrKLKo72B/v5K1lkuxvHMLEkCpHq0cXUCAJBCFWX/666zMIF4pT/mBp9GEspTTc8rA+RRA
+	APi8qf3JA05Xx867MO1cWpFGcNQSERzdBbBhoRzhvpxP+hDUS9ku8c0zNOYqTeLAZob43Wd2v5Z
+	XTtZH6cVAn32MRyJzR2s0bTsJgwS3NXuYMcjBFy+LcFR2UStUozV4hLlcoriHiVoUj20AUCOtQY
+	iFD/2IiVzTkQ50qjzIXIOTeFXyp3CwU5T4ow5citsOiSh6IW8amVbWOaqsXNX/KMrwGehq+mVHb
+	c16WTLaUFZNP8iMhCVJ/mpQ9ZX57Vkv+HozZIU1bzCp96fdz5Q/0fes6YmCuuQCZyUbjnyjFz5J
+	CGMqvqjtimKln4GGZMlD7IvJdSQ6iQjKckgtDtjyAs6CTeCB2K3GRIw7b+PtDczOHmR8lAZJdb4
+	45yyZXwcgmYZtaIjCTIeXxybNcgAlVGuA9gcpx6/i
+X-Received: by 2002:a05:6870:16e4:b0:519:ec90:f3b7 with SMTP id 586e51a60fabf-51a7a5619e3mr19859246fac.57.1798572200557;
+        Tue, 29 Dec 2026 11:23:20 -0800 (PST)
+Received: from d1e46e331e6e.manatee-basking.ts.net ([199.85.80.190])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5210143ff85sm15767283fac.17.2026.12.29.11.23.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:05:46 -0800 (PST)
-From: Roman Stingler <roman.stingler@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	linux-sound@vger.kernel.org
+        Tue, 29 Dec 2026 11:23:20 -0800 (PST)
+From: James Reilly <jreilly1821@gmail.com>
+To: andersson@kernel.org
 Cc: linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Roman Stingler <roman.stingler@gmail.com>,
-	Volodymyr Patuta <fiplox@users.noreply.github.com>
-Subject: [PATCH v3] ASoC: codecs: lpass-rx-macro: apply compander switch to live path
-Date: Tue, 29 Dec 2026 20:05:20 +0100
-Message-ID: <20261229190520.45686-1-roman.stingler@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261223170757.89261-1-roman.stingler@gmail.com>
-References: <20261220191437.165424-1-roman.stingler@gmail.com> <sashiko-outbox-280641@kernel.org> <20261223170757.89261-1-roman.stingler@gmail.com>
+	abelvesa@kernel.org,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	linux-clk@vger.kernel.org,
+	bryan.odonoghue@linaro.org,
+	wenmeng.liu@oss.qualcomm.com,
+	James Reilly <jreilly1821@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] clk: qcom: camcc-sc8280xp: Park camnoc_axi_clk_src when disabled
+Date: Tue, 29 Dec 2026 19:23:18 +0000
+Message-ID: <20261229192318.19-1-jreilly1821@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,156 +104,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RX_COMP1 Switch / RX_COMP2 Switch only stored rx->comp_enabled[].
-The hardware compander is programmed in rx_macro_config_compander()
-on DAPM PRE_PMU/POST_PMD, so toggling either switch on an already
-powered HPH path had no effect until the next power cycle.
+camcc_camnoc_axi_clk_src uses clk_rcg2_ops, so it keeps its source
+selected while it is disabled. Since commit e7b59e1d06fb ("media: qcom:
+camss: Add support for VFE 690") the VFE code also scales "camnoc_axi"
+on SC8280XP, which moves the RCG from XO to a PLL.
 
-Make the switch take effect on a powered path: when the requested
-value differs and main_clk_users[comp] > 0, program the live
-compander under the DAPM mutex (the lock under which
-rx_macro_enable_interp_clk() maintains main_clk_users[]), reusing
-the existing DAPM sequences:
-- enable: load coefficients, then config_compander(PRE_PMU)
-  (clock on, soft reset, COMP_EN=1)
-- disable: new rx_macro_compander_disable() helper extracted from
-  the POST_PMD path (halt, COMP_EN=0, clock off, halt released)
+On a ThinkPad X13s running 7.3.11 the camera then works only once per
+boot. CFG_RCGR (0xc174) reads 0x207, a PLL0 output, after the camera is
+closed, and every later attempt to open it fails:
 
-When the path is down the flag is still only recorded, as before.
+  titan_top_gdsc status stuck at 'off'
+  qcom-camss ac5a000.camss: Failed to power up pipeline: -110
 
-Validate the requested value is 0 or 1 before using it, since
-CONFIG_SND_CTL_INPUT_VALIDATION can be disabled and raw userspace
-long values would otherwise reach the live enable/disable path.
-An out-of-range value like 2 would reload coefficients and pulse
-soft reset without halting; 1L << 32 on 64-bit would truncate to
-0 and disable the live compander. Return -EINVAL for those.
+Use clk_rcg2_shared_ops to park the RCG on XO when it is disabled. The
+register then reads 0 and the camera can be opened repeatedly.
 
-Return 1 when the switch value changes and 0 when it is unchanged,
-so the ALSA control put callback reports the change and mixer
-clients receive the update notification.
+Since commit b3c9799138d8 ("media: qcom: camss: share VFE clock sources
+by the highest rate") the VFE lowers the clock before powering off, which
+hides the problem in current mainline. v7.4 and older do not have that
+commit.
 
-This also lets userspace disable the companders as a workaround
-for a latch seen on the ASUS Zenbook A16 (UX3607OA, WCD9378):
-under fast level swings one HPH channel goes quiet and the other
-loud until the path powers down. With the companders genuinely
-disabled (COMP_EN=0) the output stays balanced.
+The problem was found by bisection, and this patch was written, with an
+AI assistant (OpenCode with Claude Sonnet 5.6).
 
-Tested on Zenbook A16 with a pumped-tone reproducer (rapid
-amplitude swings at constant volume): companders on latches,
-toggling off on the live stream stays balanced, toggling back
-on latches again. Also confirmed on a second unit with the patch
-built into the kernel.
-
-Tested-by: Volodymyr Patuta <fiplox@users.noreply.github.com>
-Signed-off-by: Roman Stingler <roman.stingler@gmail.com>
+Fixes: ff93872a9c61 ("clk: qcom: camcc-sc8280xp: Add sc8280xp CAMCC")
+Fixes: e7b59e1d06fb ("media: qcom: camss: Add support for VFE 690")
+Cc: stable@vger.kernel.org # v6.18+
+Signed-off-by: James Reilly <jreilly1821@gmail.com>
 ---
-Changes in v3:
-- Return 1 when the switch value changes and 0 when unchanged, as the ALSA
-  control put callback requires, so mixer clients see the live update.
-- Link to v2: https://lore.kernel.org/linux-sound/20261223170757.89261-1-roman.stingler@gmail.com/
-- Link to Sashiko review of v1: https://lore.kernel.org/linux-sound/sashiko-outbox-280641@kernel.org/
-- Link to omarchy-pkgs PR #6212: https://github.com/omacom/omarchy-pkgs/pull/6212
+ drivers/clk/qcom/camcc-sc8280xp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Changes in v2:
-- Validate ucontrol->value.integer.value[0] is 0 or 1 before using it and
-  return -EINVAL otherwise, so raw userspace values cannot drive the live
-  enable/disable path when CONFIG_SND_CTL_INPUT_VALIDATION is disabled.
-  Noted by sashiko-bot in review of v1.
-- Move multi-line comment openers to their own lines for checkpatch.
-- Link to v1: https://lore.kernel.org/linux-sound/20261220191437.165424-1-roman.stingler@gmail.com/
----
-diff --git a/sound/soc/codecs/lpass-rx-macro.c b/sound/soc/codecs/lpass-rx-macro.c
---- a/sound/soc/codecs/lpass-rx-macro.c
-+++ b/sound/soc/codecs/lpass-rx-macro.c
-@@ -2165,6 +2165,19 @@
- 	return 0;
- }
+diff --git a/drivers/clk/qcom/camcc-sc8280xp.c b/drivers/clk/qcom/camcc-sc8280xp.c
+index e260b2983e4d..f3aa7a6b13ed 100644
+--- a/drivers/clk/qcom/camcc-sc8280xp.c
++++ b/drivers/clk/qcom/camcc-sc8280xp.c
+@@ -664,7 +664,7 @@ static struct clk_rcg2 camcc_camnoc_axi_clk_src = {
+ 		.name = "camcc_camnoc_axi_clk_src",
+ 		.parent_data = camcc_parent_data_2,
+ 		.num_parents = ARRAY_SIZE(camcc_parent_data_2),
+-		.ops = &clk_rcg2_ops,
++		.ops = &clk_rcg2_shared_ops,
+ 	},
+ };
  
-+static void rx_macro_compander_disable(struct snd_soc_component *component,
-+				       struct rx_macro *rx, int comp)
-+{
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_HALT_MASK, 0x1);
-+	snd_soc_component_write_field(component, CDC_RX_RXn_RX_PATH_CFG0(rx, comp),
-+				      CDC_RX_RXn_COMP_EN_MASK, 0x0);
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_CLK_EN_MASK, 0x0);
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_HALT_MASK, 0x0);
-+}
-+
- static int rx_macro_config_compander(struct snd_soc_component *component,
- 				struct rx_macro *rx,
- 				int comp, int event)
-@@ -2207,16 +2220,8 @@
- 					      CDC_RX_RXn_COMP_EN_MASK, 0x1);
- 	}
- 
--	if (SND_SOC_DAPM_EVENT_OFF(event)) {
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_HALT_MASK, 0x1);
--		snd_soc_component_write_field(component, CDC_RX_RXn_RX_PATH_CFG0(rx, comp),
--					      CDC_RX_RXn_COMP_EN_MASK, 0x0);
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_CLK_EN_MASK, 0x0);
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_HALT_MASK, 0x0);
--	}
-+	if (SND_SOC_DAPM_EVENT_OFF(event))
-+		rx_macro_compander_disable(component, rx, comp);
- 
- 	return 0;
- }
-@@ -2443,14 +2448,48 @@
- }
- 
- static int rx_macro_set_compander(struct snd_kcontrol *kcontrol,
--			       struct snd_ctl_elem_value *ucontrol)
-+				  struct snd_ctl_elem_value *ucontrol)
- {
- 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	int comp = ((struct soc_mixer_control *)  kcontrol->private_value)->shift;
--	int value = ucontrol->value.integer.value[0];
-+	long value = ucontrol->value.integer.value[0];
- 	struct rx_macro *rx = snd_soc_component_get_drvdata(component);
-+	int ret = 0;
- 
--	rx->comp_enabled[comp] = value;
-+	if (value < 0 || value > 1)
-+		return -EINVAL;
-+
-+	/*
-+	 * rx_macro_enable_interp_clk() maintains main_clk_users[] under the
-+	 * DAPM mutex, so take it to keep the live update consistent with
-+	 * power changes.
-+	 */
-+	snd_soc_dapm_mutex_lock(dapm);
-+
-+	if (rx->comp_enabled[comp] != value) {
-+		rx->comp_enabled[comp] = value;
-+
-+		/*
-+		 * The path may already be powered: apply the change to the live
-+		 * compander instead of only recording the flag for the next
-+		 * power-up.
-+		 */
-+		if (rx->main_clk_users[comp] > 0) {
-+			if (value) {
-+				rx_macro_load_compander_coeff(component, rx, comp,
-+							      SND_SOC_DAPM_PRE_PMU);
-+				rx_macro_config_compander(component, rx, comp,
-+							  SND_SOC_DAPM_PRE_PMU);
-+			} else {
-+				rx_macro_compander_disable(component, rx, comp);
-+			}
-+		}
-+
-+		ret = 1;
-+	}
-+
-+	snd_soc_dapm_mutex_unlock(dapm);
- 
--	return 0;
-+	return ret;
- }
+
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+-- 
+2.56.1
+
