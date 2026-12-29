@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798560897;
-	b=hW9HyieXkaiJgjDYcJZjMPg+aiKAaStSSzBzttCX24QdiuZve4cM71RKyQmh1woKINu1
-	 UwS9vEgsVjcuTfwYolBLZcKz4Xh6wARtNv8jb+92+f7R/GovR2DWN0l6hY3q273sLAhT1
-	 H3ZnE5TWE+u4BU2YCOCUWe9CIcBKSkAcvYQ20t2bMCXGX62kVxQH3iQyDo2znLTd6MBDt
-	 ja88QuW07w9lLSxe5WgExkQPL/Ex/VUYqBAtlccbs6iGeyPyN2Ii8JzW03mO2tko47rkd
-	 nCzcRYBuQjSDALWJvAJmENDIi0Icg1Vk14qAKhmjY69DOkquMagedKEGS96LS5mJmpw==
+	t=1798560896;
+	b=lJeU5HTv27y/OQbA4AE2tV9pnwODJcDGJ2GXQLbIsXIwFxI/VHuYd4m5nyc4h1M9VW7U
+	 /UqLSdGFpvuEPlb9FGLogViIFTJLMn9iK0EROkYLPfhRY8KbcOO24wFdr9nV42y+rR33l
+	 lV6wVYNPmvNqDF+6LMC6lvidra8RgKHWkcQQcpUybXodna+Y07/I/+ZEISa/h3uuWyXkU
+	 aU0JLMfWnmugrPDeZpP5bAHv4QBrGLLQmDnziC6tDIc1jWJiG1ihBlBDsNy5AEcNJd4x0
+	 YKILotK+QpawmGy03IELFieELrEEroesA8vqlekyAPHdtFfjkE/oTYwzfJ2pqq6cJ6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798560897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798560896;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5xyLaq3YIAq2NkYAMnQ+hyRAqU7OGQUD0gFN2ES0IlQ=;
-	b=bBxOYfLOJEI3+uUuCIXSun3z6xpn+c7eIS6sX7a13gHSsoLbBLrwWt8mqXg+ucQcDOnx
-	 15jOBTo88feH90AaA2oplr2iGobA7ztvhg3X+AeRqMZB2BWIPyOEkb8xm9Gy9sNiMmZuT
-	 +VbhVJGYqDCnTvHKMGiJurHzQKO769gOz7LlvnX6snz4wWWp8XnZLxV28bItq6XX71IF7
-	 m2CWf+8EFRyikZ7IBrl/COk3PLV2cuob39ficyGz0scQMf79fTTlFzepoeURYw4zKs9fF
-	 QoNEpRxCLoiLy3797ZT2DuHh+r5/S3CbNexkWDFk7uMv1/G2N/4v7dU1rvk6lnozM9w==
+	bh=rNCLkPZgVDciaqon7sa9ofsWtxcWo+I5ZQPlW1XOcXE=;
+	b=I75AuwYqcN9Azl/9sgI/P4wNvzuU66uMGZQgRnuURRcPKer2MWGtUYOVwv/JV0zPK2cP
+	 AzVV9CeqYZa2dJ8jOs2CvMom0u67x1P2tmGV3Qn3xjtKvz9OEvvLkprtnmMrc0kGbKpBT
+	 aAShjTQb9w24UVR/15KhYVwYrORJqOwam5A6XNa14c4rA0GaLQTF5905oUl/upuR+lYgH
+	 keXZcA1h5mqBLTVdUO3xPo7ZmNkpW5P11JAOxJM1J8Xdw+smLHrrA2Vx2p95723ZKQiYc
+	 LqS2rxpMXhbsG5sX5bOLusc8gN/YnMMlAuM8F0e+UrEYNIR7Tv2zV3R2yqGgwkvzmMQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAwpiMn9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNmtfeir;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C36606A6BD;
-	Tue, 29 Dec 2026 16:14:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80085606A6AA;
+	Tue, 29 Dec 2026 16:14:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAwpiMn9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNmtfeir
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798560897;
-	b=L7xPMhkXCu4R4IC/hruhbZC+PEek0TSUeDsnEtJT2eMz3OlS59TXRpR2EAHFCnosrIrC
-	 a0H8cBZ+mMYV7IAICVp0xfWLl78GGPX0f/6O+xYZQ92W/9eY4eXT2Dzbc8upb/Zz+lRRU
-	 TMHGJ/bIU/dYUTUZOHmu/0D9uRFzam2uU690PAmwwtNDJG6N8TJcHd76om461r8hn5Yi5
-	 9ldeqvx8Hzgh23VDiFZAw6yKPrWGQvfdwzW1VpHwSvK6sx37isAE8eYZBzpY1+gjTAaSM
-	 K9VQK4DpQT/oYX3jPaP3M7zLbBofRaW4/7wGjdJ4xocYEFxLpReFoz2IUKMbyfWIlQQ==
+	t=1798560896;
+	b=Xynrl64+EkDG/CCaXa6bza27u9dUuFal0TJ0ivHg3VUU/OeC5YEryNhn+175C+LcU4Dd
+	 fIOpeQuTUI4CxAM7FL6KoEd7FxpnXR7RKXYcUStl+jFjNWvl//BNmnDUP/87aHXiz7plk
+	 TJWoHYzyQx0x/amg3M8McW4Zz7///StKOCMI7LJab6tPdIahj++rB2LE8dWSmMrSDKfpq
+	 QdHNjUFnPe0JPU1wIUViim6f8HQiExDZ3lCp4WmF2EikjhUHhhG1mDHFys0Qvcz+SECnu
+	 YSD7fFc4GzYiE7vWBcSeOaYqlaT+8ndmtKxAZePg00tl7R43szN8ExnbwTepCmo+A9g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798560897;
+	c=relaxed/relaxed; t=1798560896;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5xyLaq3YIAq2NkYAMnQ+hyRAqU7OGQUD0gFN2ES0IlQ=;
-	b=3bJ7GrALVgUXslaIy2uGXryUQFkmN2U47W/JazUUQEJdWqu+ZRbot6MqKhHUpDopc7YP
-	 le8nZAqEUZD0+wmxHMSSxuHHse3OBJlRZs3+JIQd8Fn3P8Bt6dv7XQgHnhdW3MXSlYr3j
-	 3xfeb8xkhBWC/pSLK8BODd3Xf43/ulMUmzbVSx9Ri7Uj+V/0YL+nmuKY+GbtgTJly3e26
-	 /NLA0fVgfenwGXgwqyHZQwuIuK2czuHGmYKSTNgywrKHNfo8BUviY3hsuVm8uMh2MAxm2
-	 0J7A8mT9VvptrymBe1Y209gn+rbqA70YmelHbWAl15FbsW2BJU0ckx4BbIJZIPJAJ/g==
+	bh=rNCLkPZgVDciaqon7sa9ofsWtxcWo+I5ZQPlW1XOcXE=;
+	b=o/U0S1+G2lpnOx7Z8wLJhcatlpo4Thk+dnMuRt5AhMbUaJxjy8bbZnhEmPgMrjgGMBIU
+	 V+wiYTFQIujoG5NzcI9YvfnvL+HZXtIY+ZO54XMIzS5L8nzHEoxmZ5QY1lJHxoOruV5bg
+	 3qcEZSRMMFTrwfAToSYGznH5NkkvG9wTz0dHCj3sqW0G9jBa2vDHCmjgINVS+wvXyx12U
+	 ZkvS6wdc9c0Ut4fvzCOdrltqLoF91ZTNiYR25ZZKy6xyHnjeFem52Xe4OZXt3ydYdY22g
+	 RcZ1WNKra1MEbU8oqHJeG3OJa+u361e01q6Eg5YCbNOtfBRvUTsGUXz6CvwyMEpyWlA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 37CB01F008B4;
-	Tue, 29 Dec 2026 16:14:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id ED9E61F000DC;
+	Tue, 29 Dec 2026 16:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798560897;
-	bh=5xyLaq3YIAq2NkYAMnQ+hyRAqU7OGQUD0gFN2ES0IlQ=;
+	s=k20260515; t=1798560896;
+	bh=rNCLkPZgVDciaqon7sa9ofsWtxcWo+I5ZQPlW1XOcXE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dAwpiMn9FEgOpIphpeCMr3eMJCFKzUaG2TZO2c6m+IcXQf44x4VvpBulS5qKiejLf
-	 3tjiIv9cUg9hOWDFTUPtZx8OFosCk0PRePxQokXbk3PJcxXVar16sxfn+q67NQ4eWn
-	 1kzGaL/G6V9VwcwHL55zHLzFqgGYMEfSA7ivNe+/cfA/6eMmL7r73MgYYnfWEGxX9I
-	 GaXmE7+xUyiGkiLmTVwAqhjKjjGsWVuik+NPZBQziM04bQbhi7G8s+CI8y2BFQI0ad
-	 yoVWi53zk3mYu5db+JU5nIyVOcSgdrl3opjqC8Z4/bR1obnN3Q0taN+gKwHBjQkWg+
-	 EVYOLwA9LLc9g==
+	b=TNmtfeirY5A9Ji86eOhqPN9/iTMzl/tfZA+5pR96BlFgMyXDQt2eRdJbBGC2uRYHX
+	 wVq0dXn+Rfkny5vB9sG6n4ThTaO3pIRdmkyQDtqgNQDKkn8HEV0UFnA2PFqJveJpU8
+	 AGowRtaeGa5YWNEMgHS1pVJX0ttRbO5t/R4nrPO3Xs2yvyh293QBb5jBW2660mPE95
+	 0myiad6swqupOIF5dvh6ZnOlENog89GJyo5oqrYKbyAaosdevRkHxccFiN28zjIdZc
+	 l9mMyoKeSJ60hIjGEvrtt07iP9m9hC0n07MQFa8YD+n2nAinu5r7Atr1AoJri/KtQZ
+	 EQgfKg8ubCMNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B7ED75874F;
+	by lkml.kernel.org (Postfix) with ESMTP id 751455874C;
 	Tue, 29 Dec 2026 16:14:54 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:14:34 +0200
-Subject: [PATCH v2 09/10] drm/msm/dp: stop storing the connector in struct
- msm_dp
+Date: Tue, 29 Dec 2026 18:14:33 +0200
+Subject: [PATCH v2 08/10] drm/msm/dp: guard subconnector setup on the
+ connector type
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-drm-msm-bridge-connectors-v2-9-24c961ad07cc@oss.qualcomm.com>
+Message-Id: <20261229-drm-msm-bridge-connectors-v2-8-24c961ad07cc@oss.qualcomm.com>
 References: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
 In-Reply-To: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -118,16 +118,16 @@ Cc: Phong LE <ple@baylibre.com>, Francesco Dolcini <francesco@dolcini.it>,
  linux-arm-kernel@lists.infradead.org, platform-driver-x86@vger.kernel.org, 
  linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=18274;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1699;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=K7irWmLJflMCTt0SJrCn4jpSHxDRSA7oyT+4N9zoySc=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM9x49Cs0guwXwNMEYEAbxewdEbrM6/k2noCms
- DKcmBMuVnCJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPceAAKCRCLPIo+Aiko
- 1f7UB/4gFCcGF8aSVws2XkwHJInpdlSKFUYvWvEqJBOHxIyk9b+vu5k8M+4UDqfv54bMqFTDTxP
- wepW5a5Bg4rc9yC/DAgjSr1IRwRq6DudFN7lVL6Jg5zqUT4U/8m3wJTZR7qZpJY8hwIXnrD0ERs
- 3Ih4AH6pgemABFXnPtlNDx79MZZrx+W/D+DPdTTvsYDALvlg662B0e7x+R+Y6H2S5oe+AjKoe9l
- TIi/zW+eSzVXOTu8JBnQgx6FqUXw21uq/OtglnX052vGM9O2viEcSilki85AvqGsXVH5xqyb+i8
- aVLx3zZdWhNb3NWJK4Edusx3On9oXJAVY9Fp694wb220DW0K
+ bh=ydb96K5qOAKm/iocJNfv90rcoaifQzqLHthQ0F6qmfY=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM9x380L2owKVD5gu3UZQ/PPH/6IfdP+NKVpdY
+ wTMI1r/EdaJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPcdwAKCRCLPIo+Aiko
+ 1dN/CACQhBZ6E+7QR8FCbxGVFp+ks5QDBtHVLLWOnfVZgLrGvlj57/r6V54tWTW4kFpNbXj3ni1
+ sIcx1LSzvGdRZX+i4VmhEZNuoLmiuo955j6a9YwlaCW13WC8D2WnTVrhLzcNztBoYFkB1OP6H+/
+ FocxearcNSvIgQMUZBRI0o2Eznjcw+yBbRuAR8f7+2efASoiN8GHJPR6WyLxVhUy3vZ0yr6zvKm
+ bA9VNpcN+6Nu5KS6Xlf+wXaO49Bvij689EOETMh4f0xPmYe28NVpXg1fryYTsGtlCXietl0rvmu
+ sfd3AxtfG03QE9AXvJBvhE+rlWK37DXvFycjcGZLgCfiSEP7
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -138,443 +138,43 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-struct msm_dp cached the drm_connector so that the asynchronous HPD
-handlers, the YUV-420 query and debugfs could reach it. Keeping this
-pointer means any common code that creates the connector has to hand it
-back to the DP sub-block, and it couples the sub-block to a connector it
-does not own.
+The DP subconnector property is only attached to DisplayPort connectors,
+but the msm DP code updates it on every non-eDP output. Besides eDP,
+the DP controller can also drive an HDMI output through a DP-to-HDMI
+bridge. Such a sink is not eDP either, so the code updates a property
+its connector doesn't have.
 
-Every consumer can instead obtain the connector from a context that
-already has it:
-
- - the HPD handler chain (plug/unplug/irq -> process_hpd_high,
-   handle_plugged_change) is entered from the bridge .hpd_notify
-   callback, which is passed the connector, and for eDP from the
-   set_mode and post_disable helpers, which can derive it from the
-   atomic state; thread it through;
-
- - the audio plug notification in msm_dp_display_enable_helper() and
-   msm_dp_display_atomic_post_disable_helper() gets the connector as an
-   argument; msm_dp_display_atomic_enable() and
-   msm_dp_display_atomic_post_disable() look it up in the atomic state,
-   the latter now being passed the state for that;
-
- - .needs_periph_flush is evaluated at flush time, after
-   msm_dp_display_set_mode() has cached the result in
-   msm_dp_mode.out_fmt_is_yuv_420, so read the cached flag rather than
-   the live connector;
-
- - debugfs only needs a connector to report status, so look it up from
-   the sub-block's encoder.
-
-The helpers take the connector rather than the atomic state: the HPD
-paths have no atomic state at all, and the MST stream code, which calls
-the same helpers for each stream, has its own per-stream connector.
-
-With that, drop the stored connector.
+Key the DP subconnector updates off the connector type
+(DRM_MODE_CONNECTOR_DisplayPort) instead, matching the condition under
+which the property gets attached.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-Note for the DP MST series (v10): it still uses msm_dp->connector for
-the conn_base_id of drm_dp_mst_topology_mgr_init() and in
-msm_dp_mst_atomic_check(). Both can look the bridge connector up from
-the DP encoder, as debugfs does here; with the connectors created from
-common code, the MST manager has to be registered after they exist.
----
- drivers/gpu/drm/msm/dp/dp_display.c | 120 ++++++++++++++++++++++++------------
- drivers/gpu/drm/msm/dp/dp_display.h |  10 +--
- drivers/gpu/drm/msm/dp/dp_drm.c     |   2 +-
- 3 files changed, 88 insertions(+), 44 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_display.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index d81f1f847f41..fd16356912dc 100644
+index a24c8effb6ee..d81f1f847f41 100644
 --- a/drivers/gpu/drm/msm/dp/dp_display.c
 +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -269,9 +269,9 @@ static int msm_dp_display_lttpr_init(struct msm_dp_display_private *dp, u8 *dpcd
- 	return lttpr_count;
- }
+@@ -299,7 +299,7 @@ static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
  
--static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp)
-+static int msm_dp_display_process_hpd_high(struct msm_dp_display_private *dp,
-+					   struct drm_connector *connector)
- {
--	struct drm_connector *connector = dp->msm_dp_display.connector;
- 	const struct drm_display_info *info = &connector->display_info;
- 	int rc = 0;
- 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
-@@ -407,7 +407,8 @@ static int msm_dp_display_handle_irq_hpd(struct msm_dp_display_private *dp)
- 	return 0;
- }
+ 	msm_dp_link_process_request(dp->link);
  
--static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
-+static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp,
-+				  struct drm_connector *connector)
- {
- 	int ret;
- 	struct platform_device *pdev = dp->msm_dp_display.pdev;
-@@ -431,7 +432,7 @@ static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
- 
- 	msm_dp_display_host_phy_init(dp);
- 
--	ret = msm_dp_display_process_hpd_high(dp);
-+	ret = msm_dp_display_process_hpd_high(dp, connector);
- 
- 	drm_dbg_dp(dp->drm_dev, "After, type=%d sink_count=%d\n",
- 			dp->msm_dp_display.connector_type,
-@@ -443,7 +444,7 @@ static int msm_dp_hpd_plug_handle(struct msm_dp_display_private *dp)
- };
- 
- static void msm_dp_display_handle_plugged_change(struct msm_dp *msm_dp_display,
--		bool plugged)
-+		struct drm_connector *connector, bool plugged)
- {
- 	struct msm_dp_display_private *dp;
- 
-@@ -452,11 +453,11 @@ static void msm_dp_display_handle_plugged_change(struct msm_dp *msm_dp_display,
- 
- 	/* notify audio subsystem only if sink supports audio */
- 	if (dp->audio_supported)
--		drm_connector_hdmi_audio_plugged_notify(msm_dp_display->connector,
--							plugged);
-+		drm_connector_hdmi_audio_plugged_notify(connector, plugged);
- }
- 
--static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
-+static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp,
-+				    struct drm_connector *connector)
- {
- 	struct platform_device *pdev = dp->msm_dp_display.pdev;
- 
-@@ -488,7 +489,7 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 
- 	/* Don't forget modes for eDP */
- 	if (!dp->msm_dp_display.is_edp)
--		drm_edid_connector_update(dp->msm_dp_display.connector, NULL);
-+		drm_edid_connector_update(connector, NULL);
- 
- 	/* triggered by irq_hdp with sink_count = 0 */
- 	if (dp->link->sink_count == 0)
-@@ -498,14 +499,14 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
+-	if (!dp->msm_dp_display.is_edp)
++	if (connector->connector_type == DRM_MODE_CONNECTOR_DisplayPort)
+ 		drm_dp_set_subconnector_property(connector,
+ 						 connector_status_connected,
+ 						 dp->panel->dpcd,
+@@ -498,7 +498,7 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
  	 * We don't need separate work for disconnect as
  	 * connect/attention interrupts are disabled
  	 */
--	if (dp->msm_dp_display.connector->connector_type == DRM_MODE_CONNECTOR_DisplayPort)
--		drm_dp_set_subconnector_property(dp->msm_dp_display.connector,
-+	if (connector->connector_type == DRM_MODE_CONNECTOR_DisplayPort)
-+		drm_dp_set_subconnector_property(connector,
+-	if (!dp->msm_dp_display.is_edp)
++	if (dp->msm_dp_display.connector->connector_type == DRM_MODE_CONNECTOR_DisplayPort)
+ 		drm_dp_set_subconnector_property(dp->msm_dp_display.connector,
  						 connector_status_disconnected,
  						 dp->panel->dpcd,
- 						 dp->panel->downstream_ports);
- 
- 	/* signal the disconnect event early to ensure proper teardown */
--	msm_dp_display_handle_plugged_change(&dp->msm_dp_display, false);
-+	msm_dp_display_handle_plugged_change(&dp->msm_dp_display, connector, false);
- 
- 	drm_dbg_dp(dp->drm_dev, "After, type=%d, sink_count=%d\n",
- 			dp->msm_dp_display.connector_type,
-@@ -519,7 +520,8 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 	return 0;
- }
- 
--static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
-+static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp,
-+				 struct drm_connector *connector)
- {
- 	u32 sink_request;
- 	int rc = 0;
-@@ -537,7 +539,7 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
- 		sink_request = dp->link->sink_request;
- 		drm_dbg_dp(dp->drm_dev, "sink_request=%d\n", sink_request);
- 		if (sink_request & DS_PORT_STATUS_CHANGED)
--			rc = msm_dp_display_process_hpd_high(dp);
-+			rc = msm_dp_display_process_hpd_high(dp, connector);
- 		else
- 			rc = msm_dp_display_handle_irq_hpd(dp);
- 	}
-@@ -715,7 +717,8 @@ static int msm_dp_display_enable(struct msm_dp_display_private *dp,
- 	return 0;
- }
- 
--static int msm_dp_display_post_enable(struct msm_dp *msm_dp_display)
-+static int msm_dp_display_post_enable(struct msm_dp *msm_dp_display,
-+				      struct drm_connector *connector)
- {
- 	struct msm_dp_display_private *dp;
- 	u32 rate;
-@@ -730,7 +733,7 @@ static int msm_dp_display_post_enable(struct msm_dp *msm_dp_display)
- 	}
- 
- 	/* signal the connect event late to synchronize video and display */
--	msm_dp_display_handle_plugged_change(msm_dp_display, true);
-+	msm_dp_display_handle_plugged_change(msm_dp_display, connector, true);
- 
- 	if (msm_dp_display->psr_supported)
- 		msm_dp_ctrl_config_psr(dp->ctrl, dp->panel);
-@@ -738,14 +741,15 @@ static int msm_dp_display_post_enable(struct msm_dp *msm_dp_display)
- 	return 0;
- }
- 
--static void msm_dp_display_audio_notify_disable(struct msm_dp_display_private *dp)
-+static void msm_dp_display_audio_notify_disable(struct msm_dp_display_private *dp,
-+						struct drm_connector *connector)
- {
- 	struct msm_dp *msm_dp_display = &dp->msm_dp_display;
- 
- 	/* wait only if audio was enabled */
- 	if (msm_dp_display->audio_enabled) {
- 		/* signal the disconnect event */
--		msm_dp_display_handle_plugged_change(msm_dp_display, false);
-+		msm_dp_display_handle_plugged_change(msm_dp_display, connector, false);
- 		if (!wait_for_completion_timeout(&dp->audio_comp,
- 				HZ * 5))
- 			DRM_ERROR("audio comp timeout\n");
-@@ -1448,7 +1452,10 @@ void __exit msm_dp_unregister(void)
- bool msm_dp_needs_periph_flush(const struct msm_dp *msm_dp_display,
- 			       const struct drm_display_mode *mode)
- {
--	return drm_mode_is_420_only(&msm_dp_display->connector->display_info, mode);
-+	struct msm_dp_display_private *dp = container_of(msm_dp_display,
-+			struct msm_dp_display_private, msm_dp_display);
-+
-+	return dp->panel->msm_dp_mode.out_fmt_is_yuv_420;
- }
- 
- bool msm_dp_wide_bus_available(const struct msm_dp *msm_dp_display)
-@@ -1463,6 +1470,25 @@ bool msm_dp_wide_bus_available(const struct msm_dp *msm_dp_display)
- 	return dp->wide_bus_supported;
- }
- 
-+static struct drm_connector *
-+msm_dp_display_get_connector(struct msm_dp *msm_dp_display)
-+{
-+	struct drm_encoder *encoder = msm_dp_display->bridge->encoder;
-+	struct drm_connector_list_iter conn_iter;
-+	struct drm_connector *connector, *found = NULL;
-+
-+	drm_connector_list_iter_begin(msm_dp_display->drm_dev, &conn_iter);
-+	drm_for_each_connector_iter(connector, &conn_iter) {
-+		if (drm_connector_has_possible_encoder(connector, encoder)) {
-+			found = connector;
-+			break;
-+		}
-+	}
-+	drm_connector_list_iter_end(&conn_iter);
-+
-+	return found;
-+}
-+
- void msm_dp_display_debugfs_init(struct msm_dp *msm_dp_display, struct dentry *root, bool is_edp)
- {
- 	struct msm_dp_display_private *dp;
-@@ -1472,7 +1498,9 @@ void msm_dp_display_debugfs_init(struct msm_dp *msm_dp_display, struct dentry *r
- 	dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
- 	dev = &dp->msm_dp_display.pdev->dev;
- 
--	rc = msm_dp_debug_init(dev, dp->panel, dp->link, dp->msm_dp_display.connector, root, is_edp);
-+	rc = msm_dp_debug_init(dev, dp->panel, dp->link,
-+			       msm_dp_display_get_connector(msm_dp_display),
-+			       root, is_edp);
- 	if (rc)
- 		DRM_ERROR("failed to initialize debug, rc = %d\n", rc);
- }
-@@ -1480,6 +1508,7 @@ void msm_dp_display_debugfs_init(struct msm_dp *msm_dp_display, struct dentry *r
- int msm_dp_modeset_init(struct msm_dp *msm_dp_display, struct drm_device *dev,
- 			struct drm_encoder *encoder)
- {
-+	struct drm_connector *connector;
- 	int ret;
- 
- 	msm_dp_display->drm_dev = dev;
-@@ -1491,12 +1520,11 @@ int msm_dp_modeset_init(struct msm_dp *msm_dp_display, struct drm_device *dev,
- 		return ret;
- 	}
- 
--	msm_dp_display->connector = msm_dp_drm_connector_init(msm_dp_display, encoder);
--	if (IS_ERR(msm_dp_display->connector)) {
--		ret = PTR_ERR(msm_dp_display->connector);
-+	connector = msm_dp_drm_connector_init(msm_dp_display, encoder);
-+	if (IS_ERR(connector)) {
-+		ret = PTR_ERR(connector);
- 		DRM_DEV_ERROR(dev->dev,
- 			"failed to create dp connector: %d\n", ret);
--		msm_dp_display->connector = NULL;
- 		return ret;
- 	}
- 
-@@ -1515,6 +1543,8 @@ int msm_dp_display_set_mode_helper(struct msm_dp *msm_dp_display,
- 
- 	dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
- 
-+	connector = drm_atomic_get_new_connector_for_encoder(state, drm_encoder);
-+
- 	/*
- 	 * eDP has no HPD-driven plug event; the sink is brought up here
- 	 * instead. The downstream panel bridge has powered the panel by now,
-@@ -1523,13 +1553,12 @@ int msm_dp_display_set_mode_helper(struct msm_dp *msm_dp_display,
- 	 * link can carry).
- 	 */
- 	if (msm_dp_display->is_edp)
--		msm_dp_hpd_plug_handle(dp);
-+		msm_dp_hpd_plug_handle(dp, connector);
- 
- 	crtc = drm_atomic_get_new_crtc_for_encoder(state, drm_encoder);
- 	if (!crtc)
- 		return 0;
- 	crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
--	connector = drm_atomic_get_new_connector_for_encoder(state, drm_encoder);
- 
- 	return msm_dp_display_set_mode(msm_dp_display, &crtc_state->adjusted_mode,
- 				       msm_dp_panel, connector);
-@@ -1557,7 +1586,8 @@ void msm_dp_display_atomic_pre_enable(struct msm_dp *msm_dp_display,
- 
- void msm_dp_display_enable_helper(struct msm_dp *msm_dp_display,
- 				  struct msm_dp_panel *msm_dp_panel,
--				  const struct msm_dp_mst_slot_info *slots)
-+				  const struct msm_dp_mst_slot_info *slots,
-+				  struct drm_connector *connector)
- {
- 	int rc = 0;
- 	struct msm_dp_display_private *dp;
-@@ -1569,7 +1599,7 @@ void msm_dp_display_enable_helper(struct msm_dp *msm_dp_display,
- 		if (rc)
- 			DRM_ERROR("DP display enable failed, rc=%d\n", rc);
- 
--		rc = msm_dp_display_post_enable(msm_dp_display);
-+		rc = msm_dp_display_post_enable(msm_dp_display, connector);
- 		if (rc) {
- 			DRM_ERROR("DP display post enable failed, rc=%d\n", rc);
- 			msm_dp_display_disable(dp, msm_dp_panel);
-@@ -1584,9 +1614,14 @@ void msm_dp_display_atomic_enable(struct msm_dp *msm_dp_display,
- {
- 	struct msm_dp_display_private *dp;
- 
-+	struct drm_connector *connector;
-+
- 	dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
- 
--	msm_dp_display_enable_helper(msm_dp_display, dp->panel, NULL);
-+	connector = drm_atomic_get_new_connector_for_encoder(state,
-+							     msm_dp_display->bridge->encoder);
-+
-+	msm_dp_display_enable_helper(msm_dp_display, dp->panel, NULL, connector);
- }
- 
- void msm_dp_display_disable_helper(struct msm_dp *msm_dp_display,
-@@ -1659,29 +1694,36 @@ void msm_dp_display_unprepare(struct msm_dp *msm_dp_display)
- 	msm_dp_display->link_ready = false;
- }
- 
--void msm_dp_display_atomic_post_disable_helper(struct msm_dp *dp, struct msm_dp_panel *msm_dp_panel)
-+void msm_dp_display_atomic_post_disable_helper(struct msm_dp *dp,
-+					       struct msm_dp_panel *msm_dp_panel,
-+					       struct drm_connector *connector)
- {
- 	struct msm_dp_display_private *msm_dp_display;
- 
- 	msm_dp_display = container_of(dp, struct msm_dp_display_private, msm_dp_display);
- 
- 	if (dp->is_edp)
--		msm_dp_hpd_unplug_handle(msm_dp_display);
-+		msm_dp_hpd_unplug_handle(msm_dp_display, connector);
- 
--	msm_dp_display_audio_notify_disable(msm_dp_display);
-+	msm_dp_display_audio_notify_disable(msm_dp_display, connector);
- 
- 	msm_dp_display_disable(msm_dp_display, msm_dp_panel);
- 
- 	drm_dbg_dp(dp->drm_dev, "type=%d Done\n", dp->connector_type);
- }
- 
--void msm_dp_display_atomic_post_disable(struct msm_dp *msm_dp_display)
-+void msm_dp_display_atomic_post_disable(struct msm_dp *msm_dp_display,
-+					struct drm_atomic_commit *state)
- {
- 	struct msm_dp_display_private *dp;
-+	struct drm_connector *connector;
- 
- 	dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
- 
--	msm_dp_display_atomic_post_disable_helper(msm_dp_display, dp->panel);
-+	connector = drm_atomic_get_old_connector_for_encoder(state,
-+							     msm_dp_display->bridge->encoder);
-+
-+	msm_dp_display_atomic_post_disable_helper(msm_dp_display, dp->panel, connector);
- 
- 	msm_dp_display_unprepare(msm_dp_display);
- }
-@@ -1744,15 +1786,15 @@ void msm_dp_bridge_hpd_notify(struct drm_bridge *bridge,
- 
- 	if (status == connector_status_connected) {
- 		if (hpd_link_status == ISR_HPD_REPLUG_COUNT) {
--			msm_dp_hpd_unplug_handle(dp);
--			msm_dp_hpd_plug_handle(dp);
-+			msm_dp_hpd_unplug_handle(dp, connector);
-+			msm_dp_hpd_plug_handle(dp, connector);
- 		} else if (hpd_link_status == ISR_IRQ_HPD_PULSE_COUNT) {
--			msm_dp_irq_hpd_handle(dp);
-+			msm_dp_irq_hpd_handle(dp, connector);
- 		} else {
--			msm_dp_hpd_plug_handle(dp);
-+			msm_dp_hpd_plug_handle(dp, connector);
- 		}
- 	} else {
--		msm_dp_hpd_unplug_handle(dp);
-+		msm_dp_hpd_unplug_handle(dp, connector);
- 	}
- 
- 	pm_runtime_put_sync(&msm_dp_display->pdev->dev);
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.h b/drivers/gpu/drm/msm/dp/dp_display.h
-index c0b24d989368..cdb719ff06ab 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.h
-+++ b/drivers/gpu/drm/msm/dp/dp_display.h
-@@ -14,7 +14,6 @@
- struct msm_dp {
- 	struct drm_device *drm_dev;
- 	struct platform_device *pdev;
--	struct drm_connector *connector;
- 	struct drm_bridge *next_bridge;
- 	struct drm_bridge *bridge;
- 	bool audio_enabled;
-@@ -34,7 +33,8 @@ void msm_dp_display_signal_audio_start(struct msm_dp *msm_dp_display);
- void msm_dp_display_signal_audio_complete(struct msm_dp *msm_dp_display);
- void msm_dp_display_set_psr(struct msm_dp *dp, bool enter);
- void msm_dp_display_debugfs_init(struct msm_dp *msm_dp_display, struct dentry *dentry, bool is_edp);
--void msm_dp_display_atomic_post_disable(struct msm_dp *dp_display);
-+void msm_dp_display_atomic_post_disable(struct msm_dp *dp_display,
-+					struct drm_atomic_commit *state);
- void msm_dp_display_atomic_disable(struct msm_dp *dp_display);
- void msm_dp_display_atomic_pre_enable(struct msm_dp *dp_display,
- 				      struct drm_atomic_commit *state);
-@@ -45,12 +45,14 @@ enum drm_mode_status msm_dp_display_mode_valid(struct msm_dp *dp,
- 					       const struct drm_display_mode *mode);
- void msm_dp_display_enable_helper(struct msm_dp *msm_dp_display,
- 				  struct msm_dp_panel *msm_dp_panel,
--				  const struct msm_dp_mst_slot_info *slots);
-+				  const struct msm_dp_mst_slot_info *slots,
-+				  struct drm_connector *connector);
- void msm_dp_display_disable_helper(struct msm_dp *msm_dp_display,
- 				   struct msm_dp_panel *msm_dp_panel,
- 				   const struct msm_dp_mst_slot_info *slots);
- void msm_dp_display_atomic_post_disable_helper(struct msm_dp *msm_dp_display,
--					       struct msm_dp_panel *msm_dp_panel);
-+					       struct msm_dp_panel *msm_dp_panel,
-+					       struct drm_connector *connector);
- int msm_dp_display_set_mode_helper(struct msm_dp *msm_dp_display,
- 				   struct drm_atomic_commit *state,
- 				   struct drm_encoder *drm_encoder,
-diff --git a/drivers/gpu/drm/msm/dp/dp_drm.c b/drivers/gpu/drm/msm/dp/dp_drm.c
-index 7c9f7687f8c6..6b30af5c7450 100644
---- a/drivers/gpu/drm/msm/dp/dp_drm.c
-+++ b/drivers/gpu/drm/msm/dp/dp_drm.c
-@@ -80,7 +80,7 @@ static void msm_dp_bridge_atomic_post_disable(struct drm_bridge *drm_bridge,
- 	struct msm_dp_bridge *dp_bridge = to_dp_bridge(drm_bridge);
- 	struct msm_dp *dp = dp_bridge->msm_dp_display;
- 
--	msm_dp_display_atomic_post_disable(dp);
-+	msm_dp_display_atomic_post_disable(dp, state);
- }
- 
- static enum drm_mode_status msm_dp_bridge_mode_valid(struct drm_bridge *drm_bridge,
 
 -- 
 2.47.3
