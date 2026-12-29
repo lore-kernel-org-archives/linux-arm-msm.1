@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798580591;
-	b=Z0PjYzYZcn3XKKzoGykh+hhKqiiRVWtNO8r9Yz/nFHmJindoXD+0tmyRdoultp892ygE
-	 l+KNZniHSd7iKtAbp9n3nB4lwwHO4fwafOQgUiSz8r8veOTXWOn4THq1MVd+cb3tC3E1A
-	 bVwK8f0CiShDBXzwYZwIR+qZUNobpjxd4yAnQNbCf8jLWLQvepaaRbXZz/UJebyBxpFP1
-	 RWl7uZtFjMSRgEb8i0JobYV8ymipjup+PiBIK2hWJI5BqQO1MpENYesd3BFMZk5yD7c33
-	 W9lEl7hZB/90PTHGVQ8YboAiJ+bl+QXtcM60ahYp6d3gKiQZ7MASwCxsAnHcYh//t4w==
+	t=1798585002;
+	b=K9x3XMb/ZaHeo1Thqnd7tulTzZ9kgKM92JmfCu2BayGAlB7ksie+HYPph81txDmZ9NCC
+	 ud6M/0J3oLLFyhnH8Y+zkK215jvwfX/6+8JEJAvOaILcXKt8b2QdN1f92P3UAlZf0P7Fq
+	 VgyRsUzvF7EzOJwUYv4BCxE/9vQFW+yItoGgxI5LZCX4N269UrsZH9Qv/yBZZC9oKBc4A
+	 5eIOLeklYa9/Pfwig8FiVxbP1o8pIuhFKuwl7jW2sgwCSvdBr186zfX7C6JUwBOImGU3a
+	 pdcSFeRs7eIYlhMRzrkJxMYBihNMW0S6itEsH0zN9/m1Rr623zXuwHm+EaGwIIYn9/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798580591;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dTRzZ816lqX1Y+Ll/5FDxzXdIhVXiHBCTxWW1AjpVcs=;
-	b=adz+Ys/RGxAzuxdydWSij2OTSPlP2UfV38UMSPUCzuJN2lnyUSipda1HafaMS/9RB3vc
-	 eeriDCZlox8LKIX14LBH8Km5s8kGJ1qQbCy1h4xaBJWTJ1Q38epz0vxyR2mjDXSLsuL6V
-	 jZwKeUf4wZ57gbZuYNXmVTxfrdhBsnlQ3jHFUZrPhcrILLRAYYsQ20ps/kAipgW7+EXu1
-	 sdMk95EkoDVbuJD6fnjboxhgOQo6tGBDe0g0dwsksFmmUMJhpW5Gukiu3wCqkhydpiaCl
-	 r/hYtAvCVa6cM4+2rqpc6hwR/KbLRVDPAVrRaRfT0ZIc3fQOhbNEiEpRAB3ahgIDm7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
+	b=V1auMPaaACxpaT3v8Z7Hfm3zT0Ss81lu5V1F5I6maW/1yc9hFjIVlxiP1RUe/HFZvKbO
+	 VO0ipZBLDCvs+8HB7Vq4HEgVRD4S+ruzjb7Pfbwfi9OpYxn4aGFpW+XCJHIMmJ3kUkR7o
+	 N/5GBst+/hYtIjrnyVJ1fxczBLdmZ/syt1+20hUpRw0i14dBjsIRjkeKiZydSIpT76TKj
+	 eQrqjotXWdYynYPKgdu8yn193ObBqqDUefkGdths3YxhkQtrhiJrZIzqOY555rhKD7PNo
+	 fRW72xO6YFgypsmWrMhf35WxzEHXYFsImZgAsPWECZBsqlD+NpU27A5pnVi4cQs7aCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jiIDDknf;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840BE606A335;
-	Tue, 29 Dec 2026 21:43:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 840BE606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A213A606A683
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 22:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A213A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jiIDDknf
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LtV9fCQA
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94caa6bc4d1so899243685a.1
+        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 14:56:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798580590; x=1830116590;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=dTRzZ816lqX1Y+Ll/5FDxzXdIhVXiHBCTxWW1AjpVcs=;
-  b=jiIDDknfpnmSOMlrZjK7/Sx5JgqMoFfParUrqRGVnXxxmYQ/8QefySRA
-   d4aPRX9JbaLew2bvhOM9rCl49VnZMNXan64CTILtRz8DtdEWw3AUtIQA6
-   qbjBiOuMORQlzA8nfRAyoNzFbo41r08N2iac+B3kCUlZAj2e4P0k1rFeZ
-   lIBDDEHBKox7/pnMvh9SbzdgpXjHXjbNkaMoZRHcM/aKhht2I54lcjAYy
-   JSSemT1PGUTIqErrd9TX+HX1sur2grn9/VDBGwtLMJQE1p0VWTdT0FxrV
-   486hyIgOkfftRcp2M7OTqmuoe/PMvDPd6b9k+EXn5llHRIjtjlSCFP/C6
-   Q==;
-X-CSE-ConnectionGUID: 6DYKY5dRTTuej+gKxkAsZg==
-X-CSE-MsgGUID: CYSLkczMSIejO5ljMHejEg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7402199"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7402199"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 13:43:09 -0800
-X-CSE-ConnectionGUID: QZui+fCuT46wrtPH3p8DOQ==
-X-CSE-MsgGUID: piwkx84tSlOdIi7uNqeLzA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20618594"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa002.jf.intel.com with ESMTP; 29 Dec 2026 13:43:08 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xieyH-000000004M3-0U0r;
-	Tue, 29 Dec 2026 21:43:05 +0000
-Date: Tue, 29 Dec 2026 22:42:29 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongxing Xu <xing1989093@163.com>, loic.poulain@oss.qualcomm.com
-Cc: oe-kbuild-all@lists.linux.dev, mhi@lists.linux.dev,
-	jeff.hugo@oss.qualcomm.com, Manivannan Sadhasivam <mani@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] bus: mhi: host: pci_generic: Add ACPI reset support
-Message-ID: <20261229223819.meBrdL7c-lkp@intel.com>
-References: <20261229134953.1162-1-xing1989093@163.com>
+        d=gmail.com; s=20260707; t=1798585001; x=1799189801; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
+        b=LtV9fCQAzDLp8ellDSL3w7bBW/tMUgEUnIn4KbQQxCu52s3ptde2fumSdwVLqERzHJ
+         f88H3fYlVVpD2YuZ4zMv2gmDc1wfamQ4KD4fzvRhe2QKSFMP1a5HXlXy+kS/YCD+cmm2
+         QlI/5ugafqoSvTHK7IfzvvDgicQiFyuAYy7ZfYYephbEOND+7pcpAbcBrDUhwNopXHnM
+         spqe521Zz1N9UN5kV23cZNW5QCOsusne9GqU9wpiIN7p7z0sw+80Ip0q16LV1T4UVUOp
+         bopfjIwj2auQiAQmfsqdXubLyRdghb4PWTP/3iUWaCdAGrWQh5vG4EC2TQ+fKRk7cds4
+         Fqlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798585001; x=1799189801;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nv8SV8e79cyBbEEKQHjRVwd4zj661fkKC/EEfbc9NJE=;
+        b=Z/mdKBCHSI2ohPw1K9NaTc+iud7RKtaKP+3LU7cFKUKM30eAa3jlVie6s5zOC9Dzba
+         S+ZkT2keNZghFLGPqVZKcMmMuubl8u3SRwlD8+abf6k8AbFQZGR3ZhJUjp48sqCQVXgk
+         bhJ/Xqx2in24d9gZGcIpklBaxD3tuozTceDVXkfEc0XMcGj8sPqxxmtJzgE7z7XZQ9s/
+         49DsDy5WN64IPwnmymaniBACrAl3E58/D+lZZAMAU8TRTCdNf/3bPf6HdTeFPyn1AkYU
+         OjsN5D1+nbT9/ORDioocXDxPIc6M+PtkVLi8NbaxowidKHNVqBgp6797KfXQIowUAlyC
+         kQ9g==
+X-Forwarded-Encrypted: i=1; AL+hErEhllE7UNvXrVqR5tX3saMSMA8J8fms8ULVNvvB4ke/j6XfG2CvSRP5TpuMuvblRfviCmswqMERGmfJP+Q1@vger.kernel.org
+X-Gm-Message-State: AB4q+uFgY+Haznwyp8Y2mPKPU4da9CfYGXS/OHKlodu7+Z7Hyg67qEXR
+	9qQ9aJ/RZeG8ccm8NQ/Mxo+EczqHewIxrhQxeNybieR9EVMUt4h4cfk=
+X-Gm-Gg: AZFdTZegRzPZ+C0Ip90uT8B2QypO0s+fHARpEjhTd3xezYXR+Y9/hRg2P+qgZoJIana
+	d/XrZgP+drVT9hRU5orcOC4a61iciNPJGoLybKwvEsyoFPjgU0LQ1R7FJpi/2rZK3Q5fH4bHQCM
+	bvRuH5ylrlNHzsEOAyz4/sNs8HsEoOdks3uQIpYf3F8jMh95mYWcSNYg7ovTMK/7VnGfPupddhY
+	iGPvauBXXx6DjPC3LGIkiXC9hnFRWnWpPwlyU3YmAL/eMdCRkmq/Ye6/ta5LwFytiOmXM1Gs0DP
+	l8sxOrbdOnCn/Ka95I6OpFzZ3I6xStOG8LB+DEz8ceZ8Kgfb94qU1czfA/avI0R6GFvDXLhEpa2
+	4P3Qg9mExwOQF71Stk+7f9mVrcpVn3TrD/rUdhOyZDyOH1pQMcxrf4EG+VTHoX4+sJ1kxxLeplr
+	TbTtGDgk6MmyXieY7GHzrIE9mjBqNDX28BtnpPLPXp8/1TY0T6hh3OP/f5+kLr/BlWVUd7S6pR4
+	aMHhkwSp+2srTac1aaxA9nzDXsgUcz1Wn2CoTNHEtr4TUHCx+tuD1aB63YZfXknMyijpUPji5x/
+	f5O49rIA5tjeqgzF4BZbsKtl6CtPYl/bGaKYHe7OLRo8z20qRuln9P2iFDVW5OOcMYFZwkTs4rr
+	HYkkvwWVLhTK/Rayy+2A=
+X-Received: by 2002:a05:620a:c41:b0:94d:4dcf:4e71 with SMTP id af79cd13be357-9562926311fmr3963125185a.2.1798585000544;
+        Tue, 29 Dec 2026 14:56:40 -0800 (PST)
+Received: from earl.dab-ling.ts.net ([2601:46:900:b332:15c3:6348:9e4c:d2b6])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dfafaadbsm2485024785a.30.2026.12.29.14.56.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 14:56:39 -0800 (PST)
+From: Burke Cates <burke.cates@gmail.com>
+To: andersson@kernel.org,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] arm64: dts: qcom: glymur-asus-zenbook-a16: Protect the OOB QUP clocks
+Date: Tue, 29 Dec 2026 17:55:24 -0500
+Message-ID: <20261229225524.52753-1-burke.cates@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,78 +103,70 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229134953.1162-1-xing1989093@163.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Hongxing,
+TrustZone needs GCC_QUPV3_OOB_M_AHB_CLK and GCC_QUPV3_OOB_S0_CLK to write
+non-volatile EFI variables. The firmware leaves both running, but nothing
+in the device tree uses them, so clk_disable_unused() gates them during
+boot. After that, every non-volatile SetVariable call through uefisecapp
+stalls for about 3.4 seconds and fails with EFI_DEVICE_ERROR, which
+efivarfs reports as -EIO.
 
-kernel test robot noticed the following build warnings:
+List the two clocks in protected-clocks, so that Linux doesn't register
+them and leaves them running. Writes then take about 0.6 seconds and the
+variables persist across a reboot.
 
-[auto build test WARNING on v7.4]
-[also build test WARNING on linus/master next-20261229]
-[cannot apply to mani-mhi/mhi-next]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+The firmware TPM needs the same two clocks.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongxing-Xu/bus-mhi-host-pci_generic-Add-ACPI-reset-support/20261229-214953
-base:   v7.4
-patch link:    https://lore.kernel.org/r/20261229134953.1162-1-xing1989093%40163.com
-patch subject: [PATCH] bus: mhi: host: pci_generic: Add ACPI reset support
-config: x86_64-rhel-9.9-ltp (https://download.01.org/0day-ci/archive/20261229/20261229223819.meBrdL7c-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229223819.meBrdL7c-lkp@intel.com/reproduce)
+Fixes: e8fbbca94db7 ("arm64: dts: qcom: glymur: Add Asus Zenbook A16 (UX3607OA)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Burke Cates <burke.cates@gmail.com>
+---
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229223819.meBrdL7c-lkp@intel.com/
+Notes:
+    Tested on the A16 (BIOS 314) on mainline a79543c10b20 with no patches
+    except this one. Same kernel image, with and without the property:
+     - without (1 boot): 3 of 3 non-volatile writes fail with -EIO after 3.4 s
+     - with (2 boots): 6 of 6 writes work and read back, in about 0.6 s
+    
+    Tested earlier on 7.4-rc3 with out-of-tree Glymur patches and BIOS 312:
+    the same result, and a variable was read back after a reboot. With an
+    out-of-tree TPM driver, the firmware TPM's first command fails and the TPM
+    stays in failure mode in 5 of 5 boots without the two clocks.
+    
+    Another A16 owner reports the same EFI write failure, fixed by TPM patches
+    that include this change:
+    https://github.com/FixItFoundry/zenbook-a16-linux/pull/45
+    
+    I don't know what TrustZone has on this serial engine. The other Glymur
+    boards reserve the same "OOB UART" pins, so they may need this too, but I
+    can only test the A16. Would you rather have it in glymur.dtsi?
+    
+    The cause was found and this patch drafted with an AI coding assistant
+    (Claude Code), including the tests, which ran on my laptop.
 
-All warnings (new ones prefixed by >>):
+ .../boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts      | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-   drivers/bus/mhi/host/pci_generic.c: In function 'mhi_pci_acpi_reset':
->> drivers/bus/mhi/host/pci_generic.c:1229:47: warning: passing argument 2 of 'acpi_evaluate_object' discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
-    1229 |         status = acpi_evaluate_object(handle, method, NULL, &buffer);
-         |                                               ^~~~~~
-   In file included from include/acpi/acpi.h:31,
-                    from include/linux/acpi.h:27,
-                    from drivers/bus/mhi/host/pci_generic.c:11:
-   include/acpi/acpixf.h:557:62: note: expected 'acpi_string' {aka 'char *'} but argument is of type 'const char *'
-     557 |                                                  acpi_string pathname,
-         |                                                  ~~~~~~~~~~~~^~~~~~~~
-   include/acpi/acpixf.h:61:9: note: in definition of macro 'ACPI_EXTERNAL_RETURN_STATUS'
-      61 |         prototype;
-         |         ^~~~~~~~~
+diff --git a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
+index 39d6706276b2..c65e80144522 100644
+--- a/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
++++ b/arch/arm64/boot/dts/qcom/glymur-asus-zenbook-a16-ux3607oa.dts
+@@ -500,6 +500,12 @@ vreg_s8f0: smps8 {
+ 	};
+ };
+ 
++&gcc {
++	/* Used by TrustZone, e.g. to write EFI variables */
++	protected-clocks = <GCC_QUPV3_OOB_M_AHB_CLK>,
++			   <GCC_QUPV3_OOB_S0_CLK>;
++};
++
+ &gpu {
+ 	status = "okay";
+ };
 
-
-vim +1229 drivers/bus/mhi/host/pci_generic.c
-
-  1216	
-  1217	static void mhi_pci_acpi_reset(struct mhi_controller *mhi_cntrl)
-  1218	{
-  1219		struct pci_dev *pdev = to_pci_dev(mhi_cntrl->cntrl_dev);
-  1220		struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
-  1221		const char *method = mhi_pci_probe_acpi_reset_method(pdev);
-  1222		acpi_handle handle = ACPI_HANDLE(&pdev->dev);
-  1223		acpi_status status;
-  1224	
-  1225		/* acpi_evaluate_object() allocates and takes ACPICA locks: unsafe here */
-  1226		if (oops_in_progress || !method)
-  1227			return;
-  1228	
-> 1229		status = acpi_evaluate_object(handle, method, NULL, &buffer);
-  1230		if (ACPI_FAILURE(status)) {
-  1231			dev_err(&pdev->dev, "failed to execute ACPI %s: %s\n", method,
-  1232				acpi_format_exception(status));
-  1233			return;
-  1234		}
-  1235	
-  1236		kfree(buffer.pointer);
-  1237	}
-  1238	#endif /* CONFIG_ACPI */
-  1239	
-
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
