@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559942;
-	b=pWrauc+QgH7irw4kPPmuxmutlnW0cTXAHrsLX3ae+AAtV0RauRU1rE5QVvi3ExeWOx8B
-	 HSUSq1YwaVD95WtoJD8J6JVe/EOaeFpzIBETpHkdaYP5xXYtnBtT5iILi5dMEG279T/Vh
-	 7KMDd2cM44JsbW6hKo1rEzAqssWVr5xlRFVNsWYOMjcozwzq2E2TJUrgIQC3dqDIrLxHg
-	 OtVlsbPi95CyDnCUiPeZNBnnr62BoSzSK8fXfp+N7TK+Y2U2Q446W5Sj+qVwDTHLC4aIm
-	 nfGDoWyAxEYiTH6VgNRlVIb1iLeIcdKVvTPW2rrAScz9sotyxEH+rDQagmIttl6nykg==
+	t=1798559993;
+	b=YBU3wiuedsIUju1jz0eSx3g56jCdiTOqx//STLs8N2siCy9KJyxR+hk5KHzRQ7DlL9DZ
+	 J/gvv7Qml33mwl1Qq5G+RvWXFOwAaZQhr38Dxfpr838zW9FYevIS2/F+hEA69cEtSR3jG
+	 M/1LLWlB+YNEnZguyAviIF1hT52Y66JzMHarYoNg/67nS/dwmNSF310+ADXvKyJIoYPS0
+	 C5YCRkO9jRFzHFTq6SFk2rB+Bn3Yxa84vABZmieOp6sM/cYbWfr2mqdFyDi4ES73BYsex
+	 ZC4gqtRFyWL0CbeeQ7OMH0ydNrR7flKx740rl8HYYvf31MX3C4stlOsWuansyuTqmsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559993;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=21Svw6BVEb3hVyxWpubdqclM7hSCu864A/TAAKsn9Hk=;
-	b=ABOIuOScR7G74ew3aehQxqnCd1cBUZCpC75IDG/5gLGv7l9PWaua1qiExG3z5X2VHyTJ
-	 d2Mu6PLjMO91ah7ineyx9cJTSuO6ueskXJDo7WeMnFHxQWJjnDrE1qKJJmj8+Kbwx4hgJ
-	 Q35SsvZZm2kvTEgBNGgqV/Q7bsTAfBmjxDqzfFqGhMiiAQ2wLc4t/1Y/0L5NKFFeWZ5xa
-	 TLxpi/2SDxPJL9XuNrAMFOetFP3xRaz6TRDJ+8VIDLDQ6oqrPQkq6qdsuKqBefU09sB2V
-	 K94qOtY57llKYhyHin4K5VfLlTtJb2SyndNFnlR11/SqMRklSkDYt3XAtyT2ZEgtBtg==
+	bh=mgm236aa2H1ZOVg4Y+pBR5fblpHjwy+dR4z8tU92RAY=;
+	b=QV1EZNifWeM9Yjk3Jgt2JmbvwzEF8buchkpO4Ju29pV2Kb3gJNItqXyabCG4h/spPWj7
+	 uROYP+k90Iu3fUZxQy0nHuFzsPjUKurRtxaAUnfWUFsaxWIBhV4+lbJoKVG/MKbKdO/Nq
+	 Sj4cjqtWOsMVIezchygpHoZUPp4mPKzemhWB+Av0+dnVtx63ldtiBhCjofocwQPDaEj2d
+	 KwRnutyf8UmVQju0YV15Rey2p0Aapv695QFfKWhbE0G7qdPv9xxKjAhlMOx3HK+eKPIJE
+	 8R8tiTwiCBfkdtszQBlWtHau3cvQ3WQ8fZROqlWHljjJcI04/diisYe5Ci3hWFgg4qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A1Gndi/4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTE5bZTd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50829606A31F
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 15:59:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F25606A31F
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 15:59:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A1Gndi/4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745A71F000D9;
-	Tue, 29 Dec 2026 15:59:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTE5bZTd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7195E1F000D9;
+	Tue, 29 Dec 2026 15:59:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798559941;
-	bh=21Svw6BVEb3hVyxWpubdqclM7hSCu864A/TAAKsn9Hk=;
+	s=k20260515; t=1798559992;
+	bh=mgm236aa2H1ZOVg4Y+pBR5fblpHjwy+dR4z8tU92RAY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=A1Gndi/4KKY5driInF6ok8IWlhJGKSioh0DZDW4TmutDWsFIym45QwgLWtcKPEWlJ
-	 9FJWsKYpJbXfmXczduTTLyH3v/oqzU3OKgQr0as5il8GBbh40zQGhBhZvcVrMj3YQN
-	 t+R5i8AX2a/5B9cVEDl5huGOqpXBCyzLrAT+njnknTeZ+EEZDBPygmJm4cyeRXMbou
-	 Q6/DvdmI1jvcmwEVOBsMAi7UeZW8Ud/GzZcw0Yr2yZ67UR73KNCQgcQyd3qJT4Nnad
-	 UBr4A8e7unng0jzWNIaceHsUZmQ8eAW8rZT2fK1AzTPGQIUaTbTUOCeL56wi8T0Ua0
-	 HrU4AD6mUivug==
-Message-ID: <sashiko-outbox-291751@kernel.org>
+	b=jTE5bZTdvJWuSxSsGW7pDNNKyf6PNracCDk2Rda0nM/zDMBjAy6MiFLIqcqwPyNIM
+	 YaCZBMoewfEoklZk4vhTuHDUJuy8+6Ld7GLY9M+XMlMG6WlR7X7jUDsQO7BhU/UPiM
+	 pC+Cpb/5qK4znTVY1jCBAY0NPzu8PGudOzMJ3VBpC16WeNuGl370JGHNZv0+leocAX
+	 SWwWOfFohe3hkMfLEYFnQ+dcHngd+L55EcVdKVrf9+hHKDIKx1A2lPuihEC28qBD8P
+	 okdDsTkOta2n/E6MkIheFStGmJ3v2AqE4pbnuydw6I6r0iNe05Ha/3o5QLputVstul
+	 78ikSBAnJR9jQ==
+Message-ID: <sashiko-outbox-291752@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 2/6] drm/msm/dpu: do not assume a merged datapath
- when validating mode clock
+Subject: Re: [PATCH v5 5/6] drm/msm/dpu: filter writeback modes using
+ writeback maxlinewidth
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mahadevan P" <mahadevan.p@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-lm_fixes_final-v5-2-a8f2cdba78cd@oss.qualcomm.com>
+In-Reply-To: <20261229-lm_fixes_final-v5-5-a8f2cdba78cd@oss.qualcomm.com>
 References: <20261229-lm_fixes_final-v5-0-a8f2cdba78cd@oss.qualcomm.com>
- <20261229-lm_fixes_final-v5-2-a8f2cdba78cd@oss.qualcomm.com>
+ <20261229-lm_fixes_final-v5-5-a8f2cdba78cd@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,100 +61,61 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 15:59:00 +0000
+Date: Tue, 29 Dec 2026 15:59:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/msm/dpu: circular no-op clock check in
-  dpu_crtc_mode_valid()
-- [Low] drm/msm/dpu: TOCTOU double-read of max_core_clk_rate in
-  dpu_crtc_mode_valid()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/msm/dpu: hardcode catalog->wb[0] in dpu_wb_conn_get_modes()
 --
 
-commit 7fd1d87a5f5e9a7ae3948c8e76bba7051d883805
-Author: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+commit 3456a498f5c64c03dcd4f3a145fac8bc68c87709
+Author: Jessica Zhang <jesszhan0024@gmail.com>
 
-drm/msm/dpu: do not assume a merged datapath when validating mode clock
+drm/msm/dpu: filter writeback modes using writeback maxlinewidth
 
-This commit changes dpu_crtc_mode_valid() to divide adjusted_mode_clk by
-dpu_crtc_num_lm_for_mode() instead of halving it whenever the hardware
-supports 3d_merge.
+This commit changes dpu_wb_conn_get_modes() to filter writeback modes
+using the writeback block's maxlinewidth instead of max_mixer_width.
 
-> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/m=
-sm/disp/dpu1/dpu_crtc.c
-> index 241e0e5f10435..361d296da8b02 100644
-> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-
-[ ... ]
-
-> @@ -1657,8 +1658,8 @@ static enum drm_mode_status dpu_crtc_mode_valid(str=
-uct drm_crtc *crtc,
->  	adjusted_mode_clk =3D dpu_core_perf_adjusted_mode_clk(mode->clock,
->  							    dpu_kms->perf.perf_cfg);
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c b/drivers/gpu/=
+drm/msm/disp/dpu1/dpu_writeback.c
+> index 44797c9443ac0..25f8e47bc9d99 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c
+> @@ -15,14 +15,7 @@ static int dpu_wb_conn_get_modes(struct drm_connector =
+*connector)
+>  	struct msm_drm_private *priv =3D dev->dev_private;
+>  	struct dpu_kms *dpu_kms =3D to_dpu_kms(priv->kms);
 > =20
-> -	if (dpu_kms->catalog->caps->has_3d_merge)
-> -		adjusted_mode_clk /=3D 2;
-> +	adjusted_mode_clk =3D div_u64(adjusted_mode_clk,
-> +				    dpu_crtc_num_lm_for_mode(dpu_kms, mode));
-> =20
->  	/*
->  	 * The given mode, adjusted for the perf clock factor, should not exceed
-
-[Severity: Medium]
-Does dividing by dpu_crtc_num_lm_for_mode() actually change which modes
-dpu_crtc_mode_valid() accepts?
-
-In commit "drm/msm/dpu: split modes a single layer mixer cannot clock",
-dpu_crtc_num_lm_for_mode() already returns 2 on has_3d_merge hardware
-whenever a narrow mode exceeds max_core_clk_rate:
-
-drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c:dpu_crtc_num_lm_for_mode() {
-	...
-	mode_clk =3D dpu_core_perf_adjusted_mode_clk(mode->clock,
-						   dpu_kms->perf.perf_cfg);
-	if (mode_clk * 1000 > dpu_kms->perf.max_core_clk_rate)
-		return 2;
-	...
-}
-
-Because of that check, narrow modes whose adjusted clock exceeds
-max_core_clk_rate still get divided by 2 and pass up to twice
-max_core_clk_rate, while modes that fit within max_core_clk_rate pass
-either way.  The net result is identical to the old has_3d_merge halving,
-except dpu_core_perf_adjusted_mode_clk() now runs twice and does a 64-bit
-div_u64().
-
-The commit message also contradicts that behavior by claiming narrow modes
-are held to one mixer, and overstates that dpu_crtc_num_lm_for_mode()
-reports the mixer count really used, since dpu_crtc_get_topology() only
-calls it when has_3d_merge is set and topology.num_dsc is 0.
+> -	/*
+> -	 * We should ideally be limiting the modes only to the maxlinewidth but
+> -	 * on some chipsets this will allow even 4k modes to be added which will
+> -	 * fail the per SSPP bandwidth checks. So, till we have dual-SSPP suppo=
+rt
+> -	 * and source split support added lets limit the modes based on max_mix=
+er_width
+> -	 * as 4K modes can then be supported.
+> -	 */
+> -	return drm_add_modes_noedid(connector, dpu_kms->catalog->caps->max_mixe=
+r_width,
+> +	return drm_add_modes_noedid(connector, dpu_kms->catalog->wb->maxlinewid=
+th,
+>  			dev->mode_config.max_height);
+>  }
 
 [Severity: Low]
-Can calling dpu_crtc_num_lm_for_mode() here introduce a TOCTOU race on
-dpu_kms->perf.max_core_clk_rate?
+Should dpu_wb_conn_get_modes() use to_dpu_wb_conn(connector)->maxlinewidth
+instead of dpu_kms->catalog->wb->maxlinewidth?
 
-dpu_core_perf_debugfs_init() exposes max_core_clk_rate as a writable
-debugfs u64 whose setter (debugfs_u64_set()) writes without locking.  With
-has_3d_merge enabled and a 300 MHz narrow mode:
+dpu_kms->catalog->wb->maxlinewidth hardcodes catalog->wb[0], while
+dpu_writeback_init() already stores the connector's resolved writeback
+block limit in dpu_wb_conn->maxlinewidth (as used in
+dpu_wb_conn_atomic_check()).
 
-CPU0                                   CPU1
-dpu_crtc_mode_valid()
-  dpu_crtc_num_lm_for_mode()
-    reads max_core_clk_rate (400 MHz)
-    300 MHz <=3D 400 MHz -> returns 1
-                                       debugfs_u64_set()
-                                         max_core_clk_rate =3D 200 MHz
-  adjusted_mode_clk /=3D 1 (300 MHz)
-  reads max_core_clk_rate (200 MHz)
-  200 MHz < 300 MHz
-    -> MODE_CLOCK_HIGH  <-- spurious rejection
-
-The mode is valid at both 400 MHz (one mixer) and 200 MHz (two mixers),
-yet dpu_crtc_mode_valid() rejects it.  The unlocked 64-bit loads and store
-are also a data race and can tear on 32-bit ARM.  Sampling
-max_core_clk_rate once avoids the TOCTOU mismatch.
+If a catalog lists another writeback block before WB_2 or defines multiple
+writeback blocks with different limits, mode filtering and atomic check
+will disagree.  Using dpu_wb_conn->maxlinewidth also drops the priv and
+dpu_kms lookups.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-lm_fixes_f=
-inal-v5-0-a8f2cdba78cd@oss.qualcomm.com?part=3D2
+inal-v5-0-a8f2cdba78cd@oss.qualcomm.com?part=3D5
