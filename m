@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562020;
-	b=X/weZeh+XvqA9BS57d2gURQwoxJehGNJ3RgrezzCFFzTNBFB4/EKMcLbmGgivZvQhAdq
-	 /XvGGm7EaAiji8qf8Xpmg4+pS5Ig7W5klL4SvRzUht4wSY5wd3VHknW8xo/kb3UZpimLI
-	 PqRzutlWT+T86znT6CcSjiSuofk3s1pEF0in9U4dl5e/bOJcqzjhX+jdCKVcp5Nd9xDld
-	 EtzIt79WrN4lbjHHbYhjN8eaPgNJ0npVQp3Uut3oPeIHcOcN5SBphEa1TWP3xg8+JQOeS
-	 QoEWeNJkVRJ1eFxdCZSeNQz0nt9GeK87jUQVgplF/hJP99nJJnCazFPHeCQ70onfdKA==
+	t=1798562027;
+	b=yzmJRwvw6uxOW2baiA7fsjNTMEEcrNyeu9KKQhYvD8yGx/rGTa0sfWTc63zgGTTXD+go
+	 hbrt+yHekoTO+HT73UhPqlKjH/EjWeXtuzOhZJgaT0zZCgel01wiSw+41yiDocWS6JtJ/
+	 PXn3FVE/1hkrmeSG+wyYF1QXf1KfOwzkEDnVYpxsdctjuXln9Vmpzbmi82KsH40UFG8eG
+	 CaRk+Nab2R79kLZ/gKEE8z40OcJ0GxAXkNPp5g6PibS14/CMw49tWvY+2k95vvrlXakLI
+	 MEEa5BpcJTT8+3YINp+j+Hb8X5Qozf8CtUFWrMoWiGxUQEJTohy0kuzU3+BEruIwMXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562027;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=EV2TGhqKEDMsAebOVMPyLBw+w+Ez+8xwS/icdPlYqDI=;
-	b=3RtZa/cRxxGyRwEVEPG4JdRC93YZurN1MrSyXgfjv0a+Rek4z3DNJ/R5XjOqi2eU6asj
-	 6OMm5YFEIP8jzOuVQczEMpjJsQPIGX9ooGR+mlvs/jpaBg82UI4G8sBSFTZBTXM7cjyEh
-	 +OS5SgGz284+a9BzidKAyG/SyZYM+x291g9GDzA4RmqC89Lj+0biQhL6HRklLyI62CTRP
-	 f6n17bnAyuUvPBGtpek4RDrq0c88aUS/glwDUX/YyZpTIDYafvkXlNVRizmYOgExVTKZl
-	 YX8LXmyz7coqB2Y0DiilDzZ8a8RQcUu/IyrK1NbTYTz6kg6kupUe+Lc57Zr4xA2L0DQ==
+	bh=Ga0dSC8x1Cuiw8/7WcRW53Z6hevHMiGQ9uRkOkBi2hc=;
+	b=BUBl07n3DW6oEDxP7kaazwAmpz72lz7hisUHiYseE8b8dLDoEsAOA5y1iSfc9MNKvY4z
+	 84XNlJtm4uDo3fOEs4bQlw/Nlhyiaij6uyiSq45ej9vtvMzBQiemhhgunMMataekYgTJS
+	 3nx/wSMRppxnhlfuVClzTPpoq1NwRjPkpMF0Lz5NRIE7at9YnFrJhOWNTXlYUcFG4YjHy
+	 cgSauld9DPYFJRnEUvJ8VUoAu6EjsnvOQPIAlyu4a7snmiYHz8gHJzGOXZmIZ3A0lMT6t
+	 4znA9tPKiPmV5UY/RpSoY9TvrVR7Ac4QbFhVpVMX4exLS1t8jq+3PmPD78uyaRUAA3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGz28a11;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx3fZsX4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8AF2606A682;
-	Tue, 29 Dec 2026 16:33:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6B3606A335
+	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 16:33:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGz28a11
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 107DD1F000DD;
-	Tue, 29 Dec 2026 16:33:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx3fZsX4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249DB1F000D9;
+	Tue, 29 Dec 2026 16:33:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798562020;
-	bh=EV2TGhqKEDMsAebOVMPyLBw+w+Ez+8xwS/icdPlYqDI=;
+	s=k20260515; t=1798562027;
+	bh=Ga0dSC8x1Cuiw8/7WcRW53Z6hevHMiGQ9uRkOkBi2hc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nGz28a11YX9jR5rOfbTXJEd637ftQR88tKp2IG35ppu/iFOQYg4GKMTEN3GBKpQlB
-	 twojlqpqC4/6p3jj55HzpZKqrC1vrfePmYvzJzEsEBxXnGxGZCQODaF/UbyVM0T+m6
-	 n+q1me3A+uJ/g8oouuv1yijoVi4bUGQ3C9o4imDINF3yOAckWce8WXbhehC7HggQJt
-	 1ZNxGDA/UPC/FR6mHew+aDyhnnaYO4ODwIXLFvFAhQH91jvUa+3JzvvHLPlEg1fTV0
-	 ja8UInk3j8En7x4q4UwHND4BfsbiYTzOu/ytGWxfB+dqG4HWAT4eeXZIuguL+prPkm
-	 /ReWDJ6l5l41g==
-Message-ID: <sashiko-outbox-291797@kernel.org>
+	b=Cx3fZsX4wZkGB1GtctXg1Os4KMGXVQr8rMZ19LFYObLTY/4p8eypMjHfy1j+5i8Js
+	 4sCktpR42h7FJZJJoXkjK+6zBFR/W66JMRcNn2bmpO/J3u3pTti7ELfe8YTLjWlaTL
+	 XFz56ai4DuaQhlwA3tQs9QD3s5T5cF7erlFDcotbr4nYWrG8pZL55VaYq4Aljm6BG8
+	 XS00QNKk/mIm1wEpP4sjgqePXDDuxDa7f1+doR/hMj79M7z4dZE88FhXcj3LS05/DN
+	 YHDdqL/ucve4WSY9bik60X+mNYFYveZU60xqwWtLOCZBkCLBOP2VyETWmR6O8qTJbG
+	 Cz5DdhBaQUDnQ==
+Message-ID: <sashiko-outbox-291799@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v2 14/55] nvmem: core: Add a way to get the device
- and the offset of a cell
+Subject: Re: [PATCH v2 04/10] drm/msm: create the display connectors from
+ common code
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-14-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
- <20261229-b4-spmi-pmic-flat-v2-14-93df25316059@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261229-drm-msm-bridge-connectors-v2-4-24c961ad07cc@oss.qualcomm.com>
+References: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
+ <20261229-drm-msm-bridge-connectors-v2-4-24c961ad07cc@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -62,98 +61,90 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:33:39 +0000
+Date: Tue, 29 Dec 2026 16:33:46 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] nvmem: nvmem_cell_device() skips raw_len, stride, and
-  word_size checks
-- [Medium] nvmem: nvmem_cell_device() exposes read_only bypass via
-  nvmem_device_write()
+- [Low] drm/msm: commit message cites removed ->hw_init() instead of
+  kms_init()
+- [Low] drm/msm: msm_kms_init_connectors() passes NULL encoder for
+  unhandled MDP4 DSI1
 --
 
-commit 6911992f655c487d70dafdc8392ee8e0cbf964c6
+commit 7b19b78c4c9b5e625c147baefaea050553307d9b
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-nvmem: core: Add a way to get the device and the offset of a cell
+drm/msm: create the display connectors from common code
 
-This commit adds nvmem_cell_device() so NVMEM cell consumers can obtain
-the underlying nvmem_device along with the cell's offset and size for
-partial reads and writes via nvmem_device_read() and nvmem_device_write().
+This commit moves the msm_dsi_modeset_init(), msm_dp_modeset_init(), and
+msm_hdmi_modeset_init() calls out of the mdp4, mdp5, and dpu1 backends
+into a common msm_kms_init_connectors() helper in msm_kms.c, having each
+backend record its created encoders in struct msm_kms.
 
-> diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-> index 0da4c509ad40d..373fbb0078b97 100644
-> --- a/drivers/nvmem/core.c
-> +++ b/drivers/nvmem/core.c
-> @@ -2283,6 +2283,37 @@ size_t nvmem_dev_size(struct nvmem_device *nvmem)
+> the msm_*_modeset_init() dispatch into a common msm_kms_init_connectors()
+> called from msm_drm_kms_init() after the backend's ->hw_init(), where the
+
+[Severity: Low]
+Should this say ->kms_init() instead of ->hw_init()?  struct msm_kms_funcs
+has no ->hw_init() callback, and msm_drm_kms_init() calls priv->kms_init()
+right before msm_kms_init_connectors(), matching the comment above
+msm_kms_init_connectors().
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
+> index 9fa770db7a480..58898f23a0005 100644
+> --- a/drivers/gpu/drm/msm/msm_kms.c
+> +++ b/drivers/gpu/drm/msm/msm_kms.c
+> @@ -262,6 +262,57 @@ void msm_drm_kms_uninit(struct device *dev)
+>  		kms->funcs->destroy(kms);
 >  }
->  EXPORT_SYMBOL_GPL(nvmem_dev_size);
 > =20
-> +/**
-> + * nvmem_cell_device() - Get the nvmem device and the location of a give=
-n cell.
-> + *
-> + * @cell: nvmem cell.
-> + * @offset: returned offset of the cell in the nvmem device.
-> + * @bytes: returned size of the cell.
-> + *
-> + * The device can be used with nvmem_device_read() and nvmem_device_writ=
-e() to
-> + * access a part of the cell. The caller has to keep these accesses with=
-in the
-> + * cell. The device is valid until the cell is put.
-
-[Severity: Medium]
-Does directing cell consumers to nvmem_device_write() bypass
-nvmem->read_only enforcement?
-
-Unlike __nvmem_cell_entry_write(), nvmem_device_write() calls
-nvmem_reg_write() without checking nvmem->read_only.  Providers such as
-at24 unconditionally populate reg_write and rely on the core to block
-writes when DT read-only, wp-gpios, or sysfs force_ro is active.
-
-Calling nvmem_device_write() -> nvmem_access_chunk() on such a device
-deasserts wp_gpio and writes to a read-only NVMEM.  Checking
-nvmem->read_only in nvmem_device_write() would preserve the read-only
-guarantee.
-
-> + *
-> + * Only cells consisting of whole bytes and not processed by the provide=
-r can
-> + * be accessed in this way.
-> + *
-> + * Return: nvmem device containing the cell or an ERR_PTR() on error.
+> +/*
+> + * Set up the bridges and connectors for the display sub-blocks, using t=
+he
+> + * encoders the backend created in ->kms_init().
 > + */
-> +struct nvmem_device *nvmem_cell_device(struct nvmem_cell *cell, unsigned=
- int *offset,
-> +				       size_t *bytes)
+> +static int msm_kms_init_connectors(struct drm_device *ddev)
 > +{
-> +	struct nvmem_cell_entry *entry =3D cell->entry;
+> +	struct msm_drm_private *priv =3D ddev->dev_private;
+> +	struct msm_kms *kms =3D priv->kms;
+> +	int i, ret;
 > +
-> +	if (entry->bit_offset || entry->nbits || entry->read_post_process)
-> +		return ERR_PTR(-EINVAL);
+> +	/*
+> +	 * The second link of a bonded DSI pair shares the first link's encoder
+> +	 * and creates no connector of its own; msm_dsi_modeset_init() handles
+> +	 * that internally, so it needs no special-casing here.
+> +	 */
+> +	for (i =3D 0; i < ARRAY_SIZE(kms->dsi); i++) {
+> +		if (!kms->dsi[i])
+> +			continue;
 > +
-> +	*offset =3D entry->offset;
-> +	*bytes =3D entry->bytes;
-> +
-> +	return entry->nvmem;
-> +}
+> +		ret =3D msm_dsi_modeset_init(kms->dsi[i], ddev, kms->dsi_encoder[i]);
+> +		if (ret) {
+> +			DRM_DEV_ERROR(ddev->dev,
+> +				      "modeset_init failed for dsi[%d]: %d\n", i, ret);
+> +			return ret;
+> +		}
+> +	}
 
-[Severity: Medium]
-Should nvmem_cell_device() also reject cells with entry->raw_len !=3D
-entry->bytes or providers where nvmem->stride !=3D 1 or
-nvmem->word_size !=3D 1?
+[Severity: Low]
+Can this pass a NULL encoder to msm_dsi_modeset_init() for a non-bonded
+DSI1 controller on MDP4?
 
-nvmem_device_read() and nvmem_device_write() pass offset and bytes to
-the provider without enforcing stride or word_size, and consumers cannot
-query those fields from the opaque nvmem_device.  When word_size > 1,
-raw_len is aligned up while bytes is not, so even *bytes is unaligned.
+On APQ8064, qcom-apq8064.dtsi defines dsi1 and apq8064_dsi_cfg maps it to
+DSI ID 1, so a board DT enabling dsi1 populates kms->dsi[1], while
+mdp4_modeset_init_intf() only handles dsi_id =3D 0 and leaves
+kms->dsi_encoder[1] as NULL.
 
-Providers that rely on core alignment checks break on sub-word lengths:
-lpc18xx_eeprom_read() loops while (bytes) subtracting 4, so any
-non-multiple-of-4 length underflows size_t bytes into an unbounded
-out-of-bounds access.
+Previously MDP4 ignored kms->dsi[1], whereas now msm_dsi_modeset_init() ->
+msm_dsi_manager_connector_init() -> drm_bridge_attach() returns -EINVAL
+and aborts msm_drm_kms_init(), breaking working outputs as well.
+
+If _dpu_kms_initialize_dsi() also recorded priv->kms->dsi_encoder[other] =3D
+encoder for bonded pairs, this loop could skip entries with a NULL
+encoder.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
-ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D14
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-drm-msm-br=
+idge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com?part=3D4
