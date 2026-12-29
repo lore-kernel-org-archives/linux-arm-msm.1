@@ -1,57 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798568213;
-	b=ENoOPVzigqwYwsjc4MKUNXWELkgNtZWKppG2pX45/PiPOMQeWl7Br9RaGrCSD3WQZpA+
-	 Fv8UHieacue0djEpTcByFQq6T7XI5FbF7e03Bnp/mxH7RVHWX4Xk/cxFFbga+GEsWeH2B
-	 4sHZ22553X1SjdiF3IHazs1fWX9nfhkB6RD9Zjf2J2M3MLrrvHZmV2d6CzoSA5DU/9CMh
-	 ONcdHpl2N2KGTyPX0mAU0YsXW9i64JHABFsvw2gKg/iGNt74dgpU9MTPI2dB9rxUeXa8g
-	 laY8NhCyEI2DX/vH1AyO3YX9FXUG47Z5qg7CopnSxBHN3Yqwap+gBrv9iOKzWqnOl5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798568213;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=q67N36/xdXXtzHVPj84OLDCIQocCcx8yOEPlwEO95V8=;
-	b=FeRw0BNVBwvZ1j21cfkWgAfYTqNlh3VD0jAJNkO7J/+KjK4MDlwjsQg8ibcm25PI+d1m
-	 w0ZwBXly8p2CIb/64BRZoeREAdRofO/ZFKTQSx/W03Q9/Zj10eLGZpfWvzA6iOqYCQv1M
-	 pjZnqWpzYKADnxPWfMOx8fBFAUv9vtppzw04myw54ldDx6Hh8COZ9EWGE6AbZsROuafhG
-	 viHqPUV73mdmtBGIiZQ7NPD1TQMps6BvkWPmkFV4dfaP8qExZlvfoLU8y0vyKsPPygPRB
-	 1YzPoTS7s2tOKfp3D1DCajA3hx+2Y9PXafADFIkl1Ky4YLmf46Ou0E42ye3j52y4trg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naqa19hU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798568815;
+	b=G/hQVtPkixMD3yHJt+CI9QaLBz9DmigKBAypMV5Niza/sAeEdfUA+iwQWHPH3NTxKwzR
+	 JBbL2MaBJUp7CinUJW8WHQ0lUTkCyUohPxs2nmKIGMLXKP8xyds5GCtD+OadfzfQScVt9
+	 nM0c+ImoShX4rrVkZ4z7lmDkG3fUwD+4comiCs4ykIZR2JLq0Dkiw6HIGkGcdty6KvZqo
+	 mv5gjKBhuQEKYScXbruqad2cZkHHCo/oZq7ExNWTUfHR/eqZSD2I0I/TzEzyV96CeW82h
+	 MdC1japXOYL50D4nOVQwHn0jBoChjLC7/0lrwyL6hAJ9xt4+UMqmkM6JgPg4T2malLA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798568815;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Reason;
+	bh=xenJKXf9g9dNhlUQUmF3dSEVWL3cTUvcsCbnFyn5NpY=;
+	b=yGnMiHXecdldPKhFedKc2p6tI3USX+kKOPBW33awjlrLC7RdaAs0uLkmTHUWWn4997G9
+	 wv9ls09CFyzvzQPH9fb7zHgkdma2durwGChFcxSEWV5kS2/rPxuC8en59n9wXqF0USZ9I
+	 Nj7adWvEPYPN9n2zQxAqlcmn9y3bVgENWFcr8tsnog4TgUQXgBodBHAXR0yr5AnLoSeEB
+	 mmqqoE2iS8jyCy5tFKe2u1faRrnN3Hh57q7oi0rnUplzJMByV1yiCrpN8MHrUrsVFql1S
+	 aIkPtYd0Uyx4rI4FdYmfGXH5MAmaYTOYTEDJZxDOlYZJwSjEhIwFAQCwrpzHPChn1Fw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=opensource.cirrus.com;
+	spf=pass smtp.mailfrom=opensource.cirrus.com;
+	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=JQoJ+VIU;
+	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=PBd0JXyt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.149.25
+Received: from mx0b-001ae601.pphosted.com (mx0a-001ae601.pphosted.com [67.231.149.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD23606A31F;
-	Tue, 29 Dec 2026 18:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E82D606A31F;
+	Tue, 29 Dec 2026 18:26:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E82D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naqa19hU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71D0E1F000DA;
-	Tue, 29 Dec 2026 18:16:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798568212;
-	bh=q67N36/xdXXtzHVPj84OLDCIQocCcx8yOEPlwEO95V8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=naqa19hUt+P7MRmSkHL8EODRFsF0+aNiUfPGzAc0gfrKzuFLUUCR706NAsOWpz25y
-	 15wp3CPHWIqO6p6i7dfkrAOLZ1LQNeRa70NKahDSG6xcPwQz5pL0eQXDdBHAuWE0JR
-	 AOMlGT8VgrcDCWXcTUXsA8HdZChzvDRsyLlMccOi6rSsSdpWHRx93dUM3piCDmCKHs
-	 AnDBcdng6dg4pcXJCD0n49TEavzqEZEYxgizoyYUu12pXAHbz4HNVfGhj+vF0rMNHk
-	 j28TpxhnJxlfZltOVkdPM8NzsrzEn7Zg+oWK0vMzS+cm7T/INjDbahEhbEOlPaPWkP
-	 /uNdJbsF7Zkuw==
-Message-ID: <sashiko-outbox-291938@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC 2/2] remoteproc: qcom: pas: Hand the extra memory
- over at each start
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christopher Griffin" <christophergriffin05@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org
-In-Reply-To: <20261229-pas-memory-each-start-v1-2-80d492c08c83@gmail.com>
-References: <20261229-pas-memory-each-start-v1-0-80d492c08c83@gmail.com>
- <20261229-pas-memory-each-start-v1-2-80d492c08c83@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=JQoJ+VIU;
+	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=PBd0JXyt
+Received: from pps.filterd (m0077473.ppops.net [127.0.0.1])
+	by mx0a-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTHN4UO1830087;
+	Tue, 29 Dec 2026 12:26:26 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	PODMain02222019; bh=xenJKXf9g9dNhlUQUmF3dSEVWL3cTUvcsCbnFyn5NpY=; b=
+	JQoJ+VIUmpZTB368M9jOTthB2ct4KB8iOKS2UHCfGYDBUQsVngHcpQuKJa2YCLgl
+	KnDzYsnoGT3tMcItL4s1dhNnp5dETYXHZPsfeGEOgw/+YE8IUl8kJFLt4OB3EeJF
+	yRxrVT23yx7P9LUXGiO67TypPFZ5wRw4CjGDj/Zpk36hMFqtpbUFy2qETbd3QwAW
+	yCSAr0oBCP2dDXNvfWphPj5iUhqZ/H2CIyMx239k+5Zx1VnSfSLxciKG1PZWApX/
+	Rx3ayNH688TNAccOx9jTx5kAt3iVBkwGUGuQtxB0IysJfdRlB0CThVf9WyIFOOoG
+	LKL2owHK4w3btAKR1cEkBw==
+Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11021094.outbound.protection.outlook.com [40.93.194.94])
+	by mx0a-001ae601.pphosted.com (PPS) with ESMTPS id 4jtbvfbtg1-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 29 Dec 2026 12:26:26 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GAMfdB/8BFEDazfvAKegxq8E+otvn4trVz0rfJmwUU3iRo+29BXfDQPOFrLb4q1f0ULDdH71zXHCzc/sz4EPB8KIqqQwc3T9nb9spatCOpNhNk935X5s07tEJ5Bhxd6dsNFKqpo3gqhAyop03jduE11Ogoz+BwRNJ3ZFgkZOr6rFw6NFreCYI3cq0IfPCs/73BnTfWKDRtkvjsJTVSNpvQ2bxTFFhqpeG6pvLATXn0SpQuxU/dqvePDiDdP7tTldEfSZOD0ul21fu8wytBJvJYpNk+RsvzSdn0KRnJUKi9zL7WwoFEhzvvI2D1ZT4+IDVl444nWdFiuhUCPjDH2BQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xenJKXf9g9dNhlUQUmF3dSEVWL3cTUvcsCbnFyn5NpY=;
+ b=XOXo7qsqPOs1ZzAzBH1GAGGWGbNkECWXBoA8rpfHfDBL8Kwi/fLzLGPgKZ4qy11+XrBqVS7DxUCas7N/yE+gQb+DQW9Y+wfUOTSBbPt3J1dj1xsTwDs8399FB8XCw71Kouc8qwRoNY1VWErI4ow8fRFcIrL7aquTlsDZo3Tood+VpIHyiLyh+OwSqltjTF/OOhRMdAjUdOBRREXY99orG4LVFnmlxaAfa5oUK+/3KH2ImiPpymfjF42xI5P19KhU3RM5vlH6IvokBGN1OlIFtVAfA84ZdTruLTyJXE1HNDzQiNB8/rOzkqyn72In+tnWhy7cNeFkx9v63K64fyBsFQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 84.19.233.75) smtp.rcpttodomain=163.com
+ smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
+ action=oreject header.from=opensource.cirrus.com; dkim=none (message not
+ signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xenJKXf9g9dNhlUQUmF3dSEVWL3cTUvcsCbnFyn5NpY=;
+ b=PBd0JXytribg01oFnGhKKCsz46fJ1xeItDatEHlIMjKFpm51qDaIngn7FiEKmvhSifgaXDM9mBh0NZbSoef+5cPeFP1O/cBE3dmdoVpSqq9iCmffuD07JqHTk/eKfoL0Vu1InUXPbu5ICA5+ZFJ8F00wSEo96/Y7At4u0TsDh6U=
+Received: from BL1PR13CA0211.namprd13.prod.outlook.com (2603:10b6:208:2bf::6)
+ by CHBPR19MB599600.namprd19.prod.outlook.com (2603:10b6:610:401::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Tue, 29 Dec
+ 2026 18:26:20 +0000
+Received: from IA0PEPF00000039.namprd03.prod.outlook.com
+ (2603:10b6:208:2bf:cafe::35) by BL1PR13CA0211.outlook.office365.com
+ (2603:10b6:208:2bf::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.6 via Frontend Transport; Tue, 29
+ Dec 2026 18:26:20 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
+ IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
+ not signed) header.d=none;dmarc=fail action=oreject
+ header.from=opensource.cirrus.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
+Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
+ IA0PEPF00000039.mail.protection.outlook.com (10.167.249.70) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7
+ via Frontend Transport; Tue, 29 Dec 2026 18:26:20 +0000
+Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
+	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 2F502406541;
+	Tue, 29 Dec 2026 18:26:19 +0000 (UTC)
+Received: from [141.131.156.75] (unknown [141.131.156.75])
+	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 5A2AF820273;
+	Tue, 29 Dec 2026 18:26:17 +0000 (UTC)
+Message-ID: <bc7ea74a-1a0f-4d49-b21f-bbc18ac3ba61@opensource.cirrus.com>
+Date: Tue, 29 Dec 2026 12:25:49 -0600
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,189 +124,96 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 18:16:52 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/4] ASoC: cs35l45: fix boot remap, SYNC and hibernate
+ handling
+To: River Zhou <riverzhou2000@163.com>, vkoul@kernel.org,
+        Ricardo Rivera-Matos <rriveram@opensource.cirrus.com>
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+        srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+        linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+        linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+References: <river-v2-03-audio-cover-20261228@163.com>
+ <20261228161417.2804-1-riverzhou2000@163.com>
+Content-Language: en-US
+From: "Rhodes, David" <drhodes@opensource.cirrus.com>
+In-Reply-To: <20261228161417.2804-1-riverzhou2000@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000039:EE_|CHBPR19MB599600:EE_
+X-MS-Office365-Filtering-Correlation-Id: 10a71121-d145-4948-c2b9-08df65d93c39
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|261223233116899003|376014|7416014|61400799027|36860700016|23010399003|11063799006|4143699003|56012099006|18002099003|22082099003|16102099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|10067099003|4076005;
+X-Microsoft-Antispam-Message-Info:
+	y+yUDH7VO4U0TEecAaBurAm16ad47i5ccZ1+IjYsQWKXhUmu7kfi+hT4fLCL4FDAISNWWxXv7IjLZg3Gg2RuojNNgMi5GgWOQ/lPQ0f9c0dGCmvca9PpoufLUEutQMcECAREoomv++Yd0RxPtagRn8UOBFR35z1tGpQWhLNkNFB5RhmJapB6qiHoUD47/Hu2Q7hjbGBg0KNW7jeHB0HKCl7QtXHX2PtdQQrz3EdFcnpDP9WWenfJnm8UKpuP3aTxN1i+aB1pcgzsHcrYneIKMBJb3kj2WOFnutX/yIc9kSb06Atm4N9VASHjXoVsIyE2PvWLw9xCzmS9bt8/IBwh9AStHfY3yYA9DBALdMcLd0+8KsuWMfEMCM35F6npkvReAbvfb5WDpSmzqZ5o9OwiKhvzlBpSkMuIHzMNBlkYlpIOjFEBJO84K3Yb4xJQkv+G3mg+AI4PqbKl+6Ftf07IYlnuBjdNgeStau4Q74RfwODup7xnaeN6rhj1/ajGZHscA2IJeGTMeiZbu7eiaSkfpmUEzBV5jJFxdSXiaGHyIpat8DrTFIOTPBmM7DZxWWrjwQh+WzbTUWxrOUyRmOuPnftsUtQTo0BGKH1VFrAoA/ppRgiRq8EN8d1UudIB8y0pczovief3a/1yXsGrwDle1DH7xM5wlp2XCpWIWB6M09D52GGlWDZaXACH/IW1V++t6RjeKTiphggZEsZmz4fM5e5geH0iznchF5vstek4z+L1BLArqiTX/g/LYcbZ0Qnr
+X-Forefront-Antispam-Report:
+	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(261223233116899003)(376014)(7416014)(61400799027)(36860700016)(23010399003)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(16102099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(10067099003)(4076005);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	cLEDyyzb1SQUhdXwkWqnapjfafq2L9bU9+AfzX58W1pr4M3uFITzpAFm5e+jWC3aWY5LEcN1h5eIpFTmbWzPAL4rpFJuHfdZKSxiIUzBoFyL1NJSqkygeh/lg6W9hpo1vfXB1X66QSCN5jxVbDgMkEgYvOzXh7QJtuX9FQ6kvGTpLB6ShN9vI67B87CVjaCGkXtxBqLJ1ktf8S6VOS+z7aTGRsdirKH9bjpz5pCPwge3Q0eugk8IouJvimOmyQ1LaFLvikSSxGR7oNRDeeXBE0yuQDwdq1oDKJex1LKkG9SpAgeLdfD3nSeF+aEqeHtPjEj794GqySPOIWJ5zLwIWUIqyQ3rdHvbyvvP2pBs956nQBAwwpuvEW2iMAWA/lBwY0hVt5otRcu9RJttArFWpqIlmJza+as+skabobK8FEvf17SFUzNAmoWeZ+LrRYZc
+X-Exchange-RoutingPolicyChecked:
+	BemCck8IR1+hjt4ULiIWfJKTG0l+St2ouxLH66ULZMSyxMrNWwpsZw58n0xmftGUIjBlGd2jA32bQl8160JAwH7XOXz9HDuml+HgTCVH7cXB+X29CXo/3k4xbhcrPy+jLS5gvvnetP6v/Rx7olASYdhRD6GtJeuLjEcAagko12ji1gDZgh/317ccLhwjnDBUYahMc+kIVwWkaeY3V/dOtlkIXkGxPQ004GrcJbraf7v0ibmSPq3jHlsfZSV1AbPzwQsA+pC/IpGHSmw0Z/FwwOjJwOjg7849RvpNh139gdvIBrPGzUlTPrvdbxsG4jGdv9DJzn1XaSd1/mOhDHC2vw==
+X-OriginatorOrg: opensource.cirrus.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 18:26:20.0558
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 10a71121-d145-4948-c2b9-08df65d93c39
+X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-IA0PEPF00000039.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR19MB599600
+X-Authority-Analysis: v=2.4 cv=Y6VtIReN c=1 sm=1 tr=0 ts=6b33fb52 cx=c_pps
+ a=IKYxX5W+XLRgvfagleVcPw==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=Dj2-6B8FqX4mGL0U3gbX:22
+ a=IkRgf0cQTDYgCGIFq-8A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: FPVhbVSbibUUk7DgXcM50ZfMxUIXiQzK
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3MyBTYWx0ZWRfX2YbNstOawAG3
+ vWofbvfVrNxsZiSCsMKwV76ObQeTtgNtTvfiebNlEy1YI7LUFq0u8lbnPwcetfI0WfnwqVfdU9m
+ ZJMNANCgu0yREsofmzAOzpaxB94Tgr22v3YvsFYIZYoHPS8gCb/pZfV20KdRU9M+pMJgtTYaRUf
+ tTBSGQpoLfQJnLdJ4jehB0IkOUqPXYxdQgU11WgvxbcGFQ4CmCr/lhy/tDBkxTTZ7ps1Cjw4rD/
+ ZyoIFs38DvOphsncSvEU9qRZXzg19RQw4G2r0Gj7M/8InctROvkSiwHFzbxfFoaWUEncZcVfmOp
+ 6fwRX8rmb/tqAKPesECS3eTeqQgZcLKNF4HnXDTm4WevcbrZlN9+d+44D6/mJ5DW+Wc77b6ubOe
+ wy+k/hfAp52ILrTYE19GKeaUSlQhcKH0G/mHT85aY4dx/rxlhl9Vs2VB2PsvKnhYz84lGCnhZ9T
+ KP2DOeiSQyFffJGF3WA==
+X-Proofpoint-ORIG-GUID: FPVhbVSbibUUk7DgXcM50ZfMxUIXiQzK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3MyBTYWx0ZWRfXw96Bpg0DBmBu
+ BlvzU9amM2MWWHrTPz+K9/XmUjhuNxyTO1u9Qa54R3UBqlGJ/e+5WlZ8UOhvX0+5JLQ76HT+hax
+ mRqiK+gniVY+wAHdBVRnfvaDUlPwt+E=
+X-Proofpoint-Spam-Reason: safe
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] remoteproc: qcom: pas: qcom_pas_stop() masks shutdown error and
-  skips unassign
-- [Medium] remoteproc: qcom: pas: qcom_pas_stop() unassign error causes
-  double teardown
-- [Medium] remoteproc: qcom: pas: unlocked unassign in qcom_pas_remove()
-  races start/stop
-- [Medium] remoteproc: qcom: pas: qcom_pas_start() misses memory
-  unassign on error/timeout
-- [Low] remoteproc: qcom: pas: missing Fixes trailer for commit
-  c63c0a7cab91
---
+On 12/28/26 10:14 AM, River Zhou wrote:
+> - flush the wm_adsp download work before the core reset and follow the
+>    vendor sequence (core soft reset, then CCM with PM_REMAP set) so the
+>    core starts the firmware instead of the ROM
 
-commit 66ea22a96d6dc1aff7981023bc1fb290f39b8ed0
-Author: Christopher Griffin <christophergriffin05@gmail.com>
+We have some concerns about how the firmware download changes would 
+affect other boards and would like to understand what behavior you are 
+trying to correct with this patch.
 
-> remoteproc: qcom: pas: Hand the extra memory over at each start
->
-> Some modems need extra memory regions that are assigned to their VMID.
-> They are assigned once, when the driver probes, and come back to Linux
-> only when it is removed. A stop and a start in between leave them with
-> the modem.
->
-> On an SDX72 (the SDX75 family, three regions) the second start of the
-> modem in one boot reset the whole system. The secure world had accepted
-> and released the modem, and the reset came while the driver waited for
-> its ready interrupt. The vendor driver takes the regions back after each
-> shutdown and assigns them again first thing at each start, and restarts
-> the modem on the same device.
->
-> Do the same: take regions that are not shared with Linux back at a stop,
-> if both the modem and its device tree image are shut down, and assign
-> them in qcom_pas_start(). The assignment in probe stays, so the first
-> start is as before. If a region does not come back, let the stop fail:
-> the modem must then not be started again.
->
-> Recovery from a crash uses the same stop and start.
->
-> Shared regions, as those of the CDSP, stay assigned all the time.
->
-> Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+> - add the SYNC Enable switch used by the stock HAL (amp-to-amp SYNC)
 
-[Severity: Low]
-This fixes a system reset on modem restart caused by the probe-only memory
-assignment lifecycle.  Should this include:
+SYNC is managed by "cs35l45_sync_controls" now, with a slight different 
+in name for the enable control. Is it possible to change the HAL?
 
-  Fixes: c63c0a7cab91 ("remoteproc: qcom_q6v5_pas: add support for assignin=
-g memory to firmware")
+> - add the optional "cirrus,firmware-uid" property so the two Y700
+>    amplifiers (spk1/spk2) pick their own firmware
 
-> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom=
-_q6v5_pas.c
-> index 4196b93d4f7a8..628e70b737771 100644
-> --- a/drivers/remoteproc/qcom_q6v5_pas.c
-> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
+OK with this change but prefer to see it without the comments 
+referencing Y700. Appears to mirror a change in one of the out-of-tree 
+drivers. Ricardo would like to send a patch separately.
 
-[ ... ]
+> - skip the wm_adsp hibernate path unless the board allows it
 
-> @@ -387,6 +402,13 @@ static int qcom_pas_start(struct rproc *rproc)
->  	if (ret)
->  		return ret;
-> =20
-> +	/* Shared regions stay assigned from probe to remove */
-> +	if (!pas->region_assign_shared) {
-> +		ret =3D qcom_pas_assign_memory_region(pas);
-> +		if (ret)
-> +			goto disable_irqs;
-> +	}
-> +
->  	ret =3D qcom_pas_pds_enable(pas, pas->proxy_pds, pas->proxy_pd_count);
->  	if (ret < 0)
->  		goto disable_irqs;
+Again we are concerned about how this implementation will affect other 
+boards. Would like to know more about the behavior you are fixing here.
 
-[Severity: Medium]
-Does qcom_pas_start() need to reclaim the extra memory regions on its error
-paths?
-
-When qcom_q6v5_wait_for_start() times out, qcom_pas_start() shuts the modem
-down via qcom_pas_shutdown() and unwinds without calling
-qcom_pas_unassign_memory_region().  Because rproc_start() does not invoke
-ops->stop() when start fails, the next start skips every region in
-qcom_pas_assign_memory_region() and boots the modem after a shutdown with
-stale VMID ownership, reproducing the system reset.
-
-Earlier failures in qcom_pas_start(), including a partial failure in
-qcom_pas_assign_memory_region(), likewise leave regions assigned to the
-modem while rproc->state stays RPROC_OFFLINE.  Unwinding with
-qcom_pas_unassign_memory_region() (after confirming both PAS and DTB
-shutdown succeeded on the timeout path) would keep ownership consistent.
-
-[ ... ]
-
-> @@ -533,6 +557,8 @@ static int qcom_pas_stop(struct rproc *rproc)
-> =20
->  	qcom_pas_unmap_carveout(rproc, pas->mem_phys, pas->mem_size);
-> =20
-> +	stopped =3D !ret;
-> +
->  	handover =3D qcom_q6v5_unprepare(&pas->q6v5);
->  	if (handover)
->  		qcom_pas_handover(&pas->q6v5);
-> @@ -540,6 +566,16 @@ static int qcom_pas_stop(struct rproc *rproc)
->  	if (pas->smem_host_id)
->  		ret =3D qcom_smem_bust_hwspin_lock_by_host(pas->smem_host_id);
-> =20
-> +	/*
-> +	 * Take the memory back only from a remote processor that is off. It is
-> +	 * handed over again at the next start.
-> +	 */
-> +	if (stopped) {
-> +		err =3D qcom_pas_unassign_memory_region(pas);
-> +		if (err)
-> +			ret =3D err;
-> +	}
-> +
->  	return ret;
->  }
-
-[Severity: High]
-Can qcom_pas_stop() mask a shutdown failure and return 0 while skipping
-memory unassignment?
-
-All three non-shared MPSS descriptors (sm8550_mpss_resource,
-sm8650_mpss_resource, and sm8750_mpss_resource) set smem_host_id =3D 1.  Wh=
-en
-qcom_pas_shutdown() fails, stopped is false,
-qcom_smem_bust_hwspin_lock_by_host() overwrites ret with 0, and
-qcom_pas_unassign_memory_region() is skipped.
-
-rproc_stop() then marks rproc->state as RPROC_OFFLINE, so
-rproc_boot_recovery() proceeds to coredump and rproc_start() against a
-modem that never stopped and still owns the extra regions.  Preserving the
-shutdown error in ret across qcom_smem_bust_hwspin_lock_by_host() avoids
-returning success when the regions were not reclaimed.
-
-[Severity: Medium]
-Can returning an error from qcom_pas_unassign_memory_region() here cause
-double teardown and resource leaks?
-
-By this point qcom_pas_stop() has already unmapped the carveouts and run
-qcom_q6v5_unprepare() and qcom_pas_handover().  When ops->stop() fails,
-__rproc_shutdown() restores rproc->power and leaves rproc->state running or
-crashed.
-
-A subsequent stop retry or driver removal then re-enters qcom_pas_stop(),
-repeating iommu_unmap() and calling qcom_pas_handover() a second time
-(qcom_q6v5_unprepare() never sets handover_issued), causing unbalanced
-regulator, clock, and power domain disables.
-
-During rproc_del(), the early return from __rproc_shutdown() also skips
-rproc_resource_cleanup(), rproc_disable_iommu(), and
-kfree(rproc->cached_table); since rproc_del() ignores the error and
-rproc_type_release() does not free them, those resources are leaked.
-
-[Severity: Medium]
-Can qcom_pas_remove() race with qcom_pas_start() or qcom_pas_stop() on
-pas->region_assign_owners[]?
-
-qcom_pas_start() and qcom_pas_stop() now update the region_assign arrays
-under rproc->lock, while qcom_pas_remove() calls
-qcom_pas_unassign_memory_region() without holding rproc->lock.  Because
-rproc_del() ignores errors from __rproc_shutdown() and cdev_del() does not
-drain open /dev/remoteprocX file descriptors:
-
-CPU0                                  CPU1
-qcom_pas_remove()
-  rproc_del()
-    __rproc_shutdown() -> error
-    cdev_del()
-                                      rproc_cdev_write("stop")
-                                        mutex_lock(&rproc->lock)
-                                        qcom_pas_stop()
-  qcom_pas_unassign_memory_region()
-    qcom_scm_assign_mem()               qcom_pas_unassign_memory_region()
-                                          qcom_scm_assign_mem()
-                                            <-- data race
-
-Both contexts then issue concurrent qcom_scm_assign_mem() calls for the
-same region and corrupt pas->region_assign_owners[].  The same race can
-happen if __rproc_shutdown() returns -EINTR on mutex_lock_interruptible().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-pas-memory=
--each-start-v1-0-80d492c08c83@gmail.com?part=3D2
+Thanks,
+David
