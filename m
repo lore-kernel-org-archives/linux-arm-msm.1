@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561674;
-	b=Vwbsc3oE48PrtGn+dNgZlE5LFhVTjwlpmGJq4kYrxRXjgsMRVn4S0ZMxM0b5afTf3Zg/
-	 3T1fJrdwhPtONPemmKmzEsUDcCktu8A+Oud35AsHtU1KWgdblpobS4RcYY7NMzslRvl/s
-	 366AAhyAR0JESVKQXso84w9Iwt2zr3JFntmmqo+M637UA1J1Q6uDyopeYd1vtD/zUjAB1
-	 mNTU+0+M7TYICbRz60QBpNHLooI3ldFOWYEdQn5VHLNLPf2sYCWHElmwfjopNf7iOF+sB
-	 eX3QnbtxUsq7wrHZe0Wqxn07EduGMUoSCqV9NUXo+0OwREVcopOWrzsLhJX7ndjd1Kw==
+	t=1798561720;
+	b=nhOyCAqBjxrrLxbsi8BDNVB00qVd2bDr+9+Xv/zPKQDUg+iTxVX3SgISFJPHHTl4FQyW
+	 lKZhRVRQKovnwzLp23MG+umVZTNwiRxjJ0Hq0cp1YKClYsDYqnHn4yHw/6MR25GU6wAgc
+	 fngGqmk1FzJ4b1bXBoVtZukH33qrj+ciRRjoYygBNbz43+Kv0AaXZQcmXY86+MmFoafes
+	 GGGbMDt0Ves32Ir4UyHGsJLbbuNCgyDtJ8m7LZCdU8nft36XShREzMi0KlExrxk1Vr+UL
+	 G/JydSgVMxw/GmPVpQ//ECohPx1ObJk2dZvIy78GELgBDrf9Rm44qjSa+0hJom12NCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561720;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cJ0rpGaZvImIJifFHpkWNUgj49CeXrNgpyiCYVI9kpw=;
-	b=tM1jYFzpccMG8X/BtGb6BVRmKVX28NlySCj6vZDf1EUNqnkHRvmqN1yEH2lG8Q9FVqik
-	 U2Bmzb14M6w09L0X5EHv43jBgCtfMGbreB347aFxFKFcDAqobzLuYSyReX+bMbqRzxFEI
-	 gNIU6lYA/nZG1hQoZydtHOpTrjZm3K5fZQUbUMxSY2wFvcbU48z7m7r/76xjYPbflV333
-	 PwmrSBZB5D+AURvBtrAdL1nIfvdkgCcRsmqI5EeFMcXEyFOtCVr1Ms2irM+UhD9GjSz8l
-	 l17sZsapUpN5SJiOoEwiUTbpzcXNIPYDiLAgEvOK2aiUyuNvp+7By1OdCoumvnG0xyA==
+	bh=9YxdV+04DmYLs+txY+TxY9mtu08ovVfUUEN+9+36iPE=;
+	b=4wymBAMIn6ks8uu2aKCPcLBpR6R6EzA6S66y+u0TCx/VqF2Lk78cGeVgDx4Oz5h3Srpj
+	 0NYvp85mO4FbBhH4hlw0A3egGrR1UDiGx98HCQ1wcCX2A9+DmENHb748qBNKFXO6M5GUm
+	 8zEv+OJAaNRX3SmM5eynS4ZNEJ6plWf9g/0D2iYZsYqrvx/KoOCxU9uFRSyqxAWpe85sA
+	 8sMlOVo4Dbt6O4OgtWVzgVBCO7KWghULNQAxrmJdVUmpHfeP6Ya41/5Xw/oNqp/XPkF0x
+	 /HNrlvOt/rQAray8CIeXbOnwAFeaFgkMgL85mQC3Wx7Yb4SAgjlaS6ymRH8nS5Dz0RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlZwdxLQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf2cZmeh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D41E606A31F
-	for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 16:27:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9C1606A335;
+	Tue, 29 Dec 2026 16:28:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlZwdxLQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB35A1F000DA;
-	Tue, 29 Dec 2026 16:27:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zf2cZmeh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827E11F000D9;
+	Tue, 29 Dec 2026 16:28:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561674;
-	bh=cJ0rpGaZvImIJifFHpkWNUgj49CeXrNgpyiCYVI9kpw=;
+	s=k20260515; t=1798561720;
+	bh=9YxdV+04DmYLs+txY+TxY9mtu08ovVfUUEN+9+36iPE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MlZwdxLQ+LM/HLb/zn/a9gdVqm+sAjRA/dSTPg3RrE5cY6Cs+iWoEu+wwnG1Qp6h7
-	 ZX4xsv/wKHsC79Ia9jFQOnPQBnxRDZiikz4mCLcW90Z6Kti/jR35LMjI+1CfToaPIX
-	 UfLl/SQ+oq36LRYGjCH8SibYr+L3eRAYjGbaWO6Ub3lPLc4WLvqalUvfZET8/VTIaA
-	 xtx2YG6IJ064kyvVa/eJnAGMjIFHk8iP0ey16S3wO3INE8BJuMYht6TjWEQ62t2cCo
-	 xaiV3wYGPHZAe9vtFeNfKM/KxUyzTf7AIz0zYq6Ss/0HADrWI/zMf8aYAVYDAZmvsl
-	 fFte053AF6ugw==
-Message-ID: <sashiko-outbox-291773@kernel.org>
+	b=Zf2cZmehtv2LROtS959i2dCWJ+n7Ht7onPZzIJhc5TSVJtW61DBWKBBXd81ANj8Hh
+	 YYnSyblqFW1uKeAXfo4EyoRrJhp3v1t5cPwMYKoqkMbBJSpBF+Z92cbP70Q0OnQEvf
+	 9JDbEIxO7fCk5tJVmfHcXorYqBDOlHFj/oiXvZ33VR/uodl3KoAdbJzBEdmtoDXRpG
+	 vPPHXmRlEM19yghHEi+wTA805YYKJE26cSAtisMNP7AtBvKqcsotdzigUhuqwiS4OG
+	 b+jw826nP/K89P4SVJZOso0NdMEsHV1VW44Ogtw7BxYe9WdrjMHXRKOVKrTkuNCp1H
+	 xo87FbRo+KD7Q==
+Message-ID: <sashiko-outbox-291775@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 01/10] drm/bridge: pass the connector to the HPD
- enable and disable callbacks
+Subject: Re: [PATCH RFC v2 02/55] pinctrl: qcom: spmi-mpp: Use the USID of
+ the PMIC for the interrupts
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261229-drm-msm-bridge-connectors-v2-1-24c961ad07cc@oss.qualcomm.com>
-References: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
- <20261229-drm-msm-bridge-connectors-v2-1-24c961ad07cc@oss.qualcomm.com>
+Cc: devicetree@vger.kernel.org, linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, linux-gpio@vger.kernel.org, linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, linux-sound@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, dmitry.torokhov@gmail.com, lee@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-2-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+ <20261229-b4-spmi-pmic-flat-v2-2-93df25316059@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,62 +62,50 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 16:27:53 +0000
+Date: Tue, 29 Dec 2026 16:28:39 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/bridge: uninitialized drm_connector passed to
-  drm_bridge_hpd_enable()
+- [Medium] pinctrl: qcom: unchecked to_spmi_device() cast in
+  pmic_mpp_probe()
 --
 
-commit 8fbd1a6787b4aaa17f597afe0cd1ab81772e08cb
+commit e8abc0baf2f037d4297b32551670f3d5bba2baca
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-drm/bridge: pass the connector to the HPD enable and disable callbacks
+pinctrl: qcom: spmi-mpp: Use the USID of the PMIC for the interrupts
 
-This commit adds a struct drm_connector parameter to drm_bridge_hpd_enable(=
-),
-drm_bridge_hpd_disable(), and the corresponding drm_bridge_funcs callbacks,
-updating all callers and bridge drivers.
+This commit saves the parent SPMI device's USID during pmic_mpp_probe() and
+replaces gpiochip_populate_parent_fwspec_fourcell() with a custom helper th=
+at
+passes it as the first cell of the parent IRQ fwspec.
+
+> diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qc=
+om/pinctrl-spmi-mpp.c
+> index 1d1130d38c211..e27f107839bae 100644
+> --- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+> +++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
 
 [ ... ]
 
-> diff --git a/drivers/gpu/drm/bridge/chrontel-ch7033.c b/drivers/gpu/drm/b=
-ridge/chrontel-ch7033.c
-> index 3d48b42c38a06..de8b1675a2991 100644
-> --- a/drivers/gpu/drm/bridge/chrontel-ch7033.c
-> +++ b/drivers/gpu/drm/bridge/chrontel-ch7033.c
-> @@ -290,8 +290,8 @@ static int ch7033_bridge_attach(struct drm_bridge *br=
-idge,
->  	}
+> @@ -881,6 +902,7 @@ static int pmic_mpp_probe(struct platform_device *pde=
+v)
 > =20
->  	if (priv->bridge.next_bridge->ops & DRM_BRIDGE_OP_HPD) {
-> -		drm_bridge_hpd_enable(priv->bridge.next_bridge, ch7033_hpd_event,
-> -				      priv);
-> +		drm_bridge_hpd_enable(priv->bridge.next_bridge, &priv->connector,
-> +				      ch7033_hpd_event, priv);
->  	}
-> =20
->  	drm_connector_helper_add(connector,
+>  	state->dev =3D &pdev->dev;
+>  	state->map =3D dev_get_regmap(dev->parent, NULL);
+> +	state->usid =3D to_spmi_device(dev->parent)->usid;
 
 [Severity: Medium]
-Is priv->connector passed to drm_bridge_hpd_enable() before it has been
-initialized?
+Can to_spmi_device(dev->parent)->usid read out of bounds here?
 
-ch7033_bridge_attach() calls drm_bridge_hpd_enable() before
-drm_connector_init_with_ddc().  Because drm_bridge_hpd_enable()
-synchronously invokes bridge->funcs->hpd_enable(), the downstream bridge
-gets a zero-initialized connector with NULL dev and uninitialized mutexes.
+pmic_mpp_driver is a platform_driver rather than an spmi_driver, and
+to_spmi_device() is an unchecked container_of() cast.  If bound to a
+top-level DT platform device via driver_override, dev->parent is the static
+platform_bus struct device, so ->usid reads out of bounds past platform_bus.
 
-Any downstream .hpd_enable() callback that dereferences connector->dev or
-locks connector->mutex will hit a NULL pointer dereference or lockdep
-error.
-
-The same ordering occurs in lt8912_bridge_connector_init()
-(drivers/gpu/drm/bridge/lontium-lt8912b.c) and tfp410_attach()
-(drivers/gpu/drm/bridge/ti-tfp410.c).  Moving drm_bridge_hpd_enable()
-after connector init and attach would pass an initialized connector.
+Consider using spmi_get_parent_spmi_device(dev), which validates the parent
+device type before casting, and returning -ENODEV when it returns NULL.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-drm-msm-br=
-idge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-b4-spmi-pm=
+ic-flat-v2-0-93df25316059@oss.qualcomm.com?part=3D2
