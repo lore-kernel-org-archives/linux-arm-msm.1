@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798561356;
-	b=f9hIlLu74/BU2sRT7UbS5TYvGTP9WK//qAOV3d3Al5gggDMBrv/xIIS4BEManq6ma/pE
-	 htbUGBzn3OePR+mYjdorDZHk0088aE3MHjWKeBXya6TXfrG9FhRs4ytaYS0OewCJelEQ5
-	 WdkrFm39FLHf2uww+xprD4jp0/KbnQst7erxvY7ZIgEq5WBGIeUR5HIDvVGzDU4vfNSen
-	 d8hyaa6RRkS/PEeH4gsVm55TdSJT6grlbkuVaEZCT8W2+u4Er22c1jNB7oWhPby946AtV
-	 bxBUiuNCNXrAwfZCUtuxLNYFL8Jdzo4Ke3D+famJByDTOcV78CY4qka+J4zMdgU5eOA==
+	b=kHOfKxAOJHOWjSG57BOEmNPW7Zd5N7u7WEQZvfZLYU4jx+0fjIgRyhzRsdqZWj87j5Pl
+	 L0DMMb3FjTXMiT+rMn0LYzJRZyFXRH1Fe3pXS7C2QRwKO34OsXoe4Twh8xKDV9+0JFE4/
+	 P2eAGMDjRiyNUvpEDB+DPVVLdjfqeT29ZmTknB7N5p9n5rur1SuVf6eeiCY8BUms2GOxE
+	 QydCK54rBeKTfABg/vU2M1//3Fqa/bbz1uh2O9N9qR73TzIyFhXCSQFzcnYQJhnFU2AcP
+	 e1F5qpyh4020OdN0TgVAzZnbdL/K53cRd2NC1gHJy0+WZX3YEe+/gWxuLPxbaks88Lg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798561356;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=7i8fwV46hPRgfeTFp7eK+o9kiaZOGgm9Xlmx7KKee5s=;
-	b=0XeWxheE2KueimffyyjTFxlM0C3/S2INlQePFUxQB+PcgT4eCzW/gI3wXKobgDmE9KLv
-	 TZtEYkQa//O0bVE8Db+VJUDb8XvbNc3TZXvpwZNJ+IOGSVInqm6aOWiT56fiFqJtJ+oIg
-	 Xo7NAmrnfxE2nVoXWnNLBcL8WGVf8UFfVVOyTxwNf4lt8rir5n+uXlEV6i+b4cP3JJ1b4
-	 q3v3QTPJGDvJzlLStOrKXHUc/Hf6s16XvOcNmT++q+xKlhM+3WH0LRX6vwWUn1dt7l2ZI
-	 qlZHaY0+qKQEy7xYx8qe3LMye6Yu0F1OU3OAkMIjooLKfg/K5Rcjivp57iJpHINLKdQ==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mUrwlASlN429eAi4ZGcUxVyrXvupp7/Nwuo8ZYUiroU=;
+	b=n4ZARmplxfglpkPuI86aUeng4VSJcrgnpIpxOywdyTIdBrPOmphIPf45I4tJi5rf25/w
+	 229zyKn8hH6NBEX/QYnyMiA3mt1P9T4JiHOIS7NRy95RnUsCKW6MnFlLhgJtoUK7giNiA
+	 1UxJCR326fQybywzPc7Qnhw1DEgtwPufZr4OrALw4QngcANS4DQ9uEtji96+4WntqL5Tj
+	 4mKY4hhMNDbJnCeuIqY7IqLSzm3JANMmdvW1ar14k+Ak1XTSJOlq30tAHZnjA8o3A/Ty0
+	 3UABeIMeMXxYivomOGbSak53WAKGxNz4HSEOt4Tnyo798eVEXrVPvOA7Nxa2BU1fX3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNgr8V5w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOhk2irs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 097CE606A505;
-	Tue, 29 Dec 2026 16:22:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44795606A50A;
+	Tue, 29 Dec 2026 16:22:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNgr8V5w
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOhk2irs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561355;
-	b=u7ew8cc504CwA8M0VaLoei6CRiDf3KWviq1yZ0v/Fv9+h/njSevawc0Ind/z2VwdG/x9
-	 fA1rcNLGBai94RJo7eyLgj/vwh6YbqotlWcpmFXesNZcAebB7C5Dwjo+WCXNsPbFlfE/S
-	 Ia//fvybzPDI6qCWyZF5qWfQFlcIxo+HqQBQYue9i4S3zSNXq936bOZnEF9r0veBW+SlY
-	 yTSaqhGGTrveEiaycT4sN0dOs39BajP2XgAnE3NPLc2fnLnrZrq+F/Q/HBrcHozlMjTjN
-	 lidmncSroV4LPkG7K7yKmLP8VXZv+KKwaK/kawHvG64jGb9dWxvqEWADrmHrc5eUCqA==
+	t=1798561356;
+	b=TKCBgy40R2EsB8YMs0ZVQils1wpCInyZrFIEjaMR4igRS6XSNxIGcx6wIBNuEJBpvftQ
+	 c+CuJm8n7Oy9C3y/e7Czz8TnKCYPfcKiPiKlVYvlof/2VzD+6onVhmOK9LLpY05h2q8e1
+	 YWU6daeuvVtzFL4L21IZsIkeg1VugxyWIzjoI7K1KXNYk0pbeMW0lhsY0xMkF3cHXGvSn
+	 tNYzChWMcXdmcJXBG1tP01HSLBgxTtqxLnXQNb0pu+n9h3b1BVxOus4MPgms0g2ukFG25
+	 IeLsZVgNn/zC3TaBwFbLgHr8YpeYJfWsEKC/+hqM1xGPtZjeLzS7jmwleGTgTyMdIrQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561355;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:
+	c=relaxed/relaxed; t=1798561356;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=7i8fwV46hPRgfeTFp7eK+o9kiaZOGgm9Xlmx7KKee5s=;
-	b=LWxF9HoaJTwCJMAiz7ecYSRjS/BC4wd8D+VcvhVcCkNYTcWG1YltkeNQg8dM0WWJZAyC
-	 aCgdIdAiWqjdtytZjsVxD0Ug3XySYBcFSOr3LkL28RAiRFMz6FBgkPHbYTkbh0XRj4Qxb
-	 ZRlBK9IVNXoFJ5iH8FETqwuLrsUZ5wn9cvTEtO2i9ElK+rRCaC2vLl7aBvvrczqUTaG2X
-	 0eRqagkDPv5f4q4si0yntcv5YzzFwljrUQ5Qol7qtkeYAr30iMPeTZycpxsSqu+8cdKAG
-	 6GWViN47M7kWtbyQA++UioEHGKx2QO7DvHpxzn41KZBr5t5q/qt3hMg2toAgeKjjFPg==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mUrwlASlN429eAi4ZGcUxVyrXvupp7/Nwuo8ZYUiroU=;
+	b=jxuwD5VywJJvT/lfqahXQL2ftTJjemRLL0xsjps2bR6s1ZOwNR2JA+l+c87IvI6ewh9d
+	 DoK8j1H795IHWi4yuOQmnR+Xw8zn4nbxaYOVbhsWIQNd5GVbPRnil2q/2f4WnbA3SfSUd
+	 W0ULd+RWlEjrWXDuRbfcI9Y+ompor3WTiRpDW8qkeKane/ODhLEyjNqs12Wvj5mygkROL
+	 lNHHKiz59aWC63QKjzzWzA/0y3j0GuG9oBUz49QWz/P2DVTQDpdyqjKQjKAY7bxNmqNHO
+	 1jL02zQwNo2jbsEYNGUcId31n+pYJh3+OH118/07OwU+dAZL1S2cKuLGK7reoTEgEaA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 148A51F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 878421F00AEB;
 	Tue, 29 Dec 2026 16:22:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561355;
-	bh=7i8fwV46hPRgfeTFp7eK+o9kiaZOGgm9Xlmx7KKee5s=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=aNgr8V5wt/j1YAhWd5RLer2czJqysy+xZW1KKlCfa1JZiuVgUcOQrXgwPCOlffAs9
-	 g2BRPy2J4072LIiq0Jlf6YNoEKG5dAswQwGRXOZRCEIFHWtDEPFFxlNGS0ajasd480
-	 EU2XNSbm9SUebuETeCI0X8xBL2oOaYbv3UAcs2soHRHgmPPLVR/HnzseU1BLDt+4+2
-	 k8eZz/5cAzZ7YG0w8Gd4xav8JYzDtRhmOZ0MvL2BBnsp0MhkDm3kEQ/TZE5gAbUiIC
-	 nfBmo1kFVCxQHNX/z+pcRiDrj2u/DQITp+5RqblinBS5G5Jd2gGALBhNjugWy3hktj
-	 3nvcLKfgOj+Ew==
+	s=k20260515; t=1798561356;
+	bh=mUrwlASlN429eAi4ZGcUxVyrXvupp7/Nwuo8ZYUiroU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=cOhk2irsCD7kK1Gemge9qtWRM8GeJtxRIEpOrQxu//V0dm8SKRuEEmqkpBriaXJ/0
+	 9gufiUb8CejNtiyKKfobXvzNm5gyjuZGzT3ZE7ML2JNfkSYnlSarqVRFW66WrK/4Oq
+	 3xajIC5mJKMjhoD0Avytq3Ryz6RRSHPbA1SxXBQuO74IghKzJz442OfGANxzt8cKIu
+	 C7LeXHlS4JOKrqfWQmBeAh6loUb1FhSp55DMSsZ6/+3ISlpUDFpPknNRXf0YTkThRa
+	 QPZrqVHMRun2GITgIRue4iwcmIF38aWOHbXP4u9Uf1ioaIr8jkFikDp3rMrIdsHKwh
+	 Cxvo0dD4A6RoQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 77CE95873D;
-	Tue, 29 Dec 2026 16:22:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 12AE35878C;
+	Tue, 29 Dec 2026 16:22:35 +0000 (UTC)
 From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
  Dmitry Baryshkov <lumag@kernel.org>, 
@@ -79,14 +79,15 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
 Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
  freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Jialin Yang <zeshimengxin71453@gmail.com>
-Subject: [PATCH 0/2] drm/msm/dpu: fix CTM S31.32 conversion and PCC
- transpose
-Date: Wed, 30 Dec 2026 00:22:33 +0800
-Message-Id: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
+ Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH 2/2] drm/msm/dpu: fix transposed PCC matrix in
+ _dpu_crtc_get_pcc_coeff()
+Date: Wed, 30 Dec 2026 00:22:35 +0800
+Message-Id: <20261229-dpu-ctm-pcc-fix-v1-2-87a29ea6a672@gmail.com>
+In-Reply-To: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
+References: <20261229-dpu-ctm-pcc-fix-v1-0-87a29ea6a672@gmail.com>
 X-Mailer: b4 0.16.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -96,39 +97,64 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561353; l=1057;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798561353; l=1841;
  i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=QjS3JekafcuyWMtqpXoFzIq3nn4GQ0Wm+SomjGuI1v4=;
- b=3reHpxAUEeS3IBpxCyu5QFiVVtTqi2CQA7B9BVUhHb3WFAuzTJ2Zw2vDTfKn7cMhNdBP2giET
- dp1nyGNqxSkCS1ybB2lD2RjyMhBohy/3T4QsU7u9EjhgI04Sq/M2962
+ bh=KRdSLK0ImmA4opnxqVHwPffPROGuccKj9MR7gN7s2iM=;
+ b=Rj4t2dr2LjDkK6VCujATm0m6j75CnIiaGjQGgPKjrn9Sq999zjit+fF1DT0yZpHYJLF/WF2r3
+ G49qqOSDF6bAgCaby2aYhxNMbxWi6NlSceq4+jL0WhEjOJUH8dmT+Ib
 X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
  pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
 X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
  with auth_id=1923
 X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
 Reply-To: zeshimengxin71453@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This two-patch series fixes two independent bugs in DPU CRTC CTM-to-PCC
-programming in _dpu_crtc_get_pcc_coeff():
+From: Jialin Yang <zeshimengxin71453@gmail.com>
 
-1. CONVERT_S3_15() masked off BIT_ULL(63) without negating negative
-   struct drm_color_ctm entries, turning negative off-diagonal color
-   matrix coefficients positive. Replace it with a helper calling
-   drm_color_ctm_s31_32_to_qm_n(val, 3, 15).
+dpu_setup_dspp_pcc() writes cfg->r.{r,g,b} to PCC_RED_{R,G,B}_OFF,
+cfg->g.{r,g,b} to PCC_GREEN_{R,G,B}_OFF, and cfg->b.{r,g,b} to
+PCC_BLUE_{R,G,B}_OFF, so struct dpu_hw_pcc_cfg is row-major by output
+channel.
 
-2. _dpu_crtc_get_pcc_coeff() populated struct dpu_hw_pcc_cfg transposed
-   relative to dpu_setup_dspp_pcc() (which maps cfg->r.{r,g,b} to the
-   red output row registers PCC_RED_{R,G,B}_OFF).
+_dpu_crtc_get_pcc_coeff() previously assigned the row-major DRM CTM
+array into columns (cfg->g.r = matrix[1], cfg->b.r = matrix[2], and so
+on), programming the transposed matrix into hardware. Assign each row
+of ctm->matrix to the matching output channel row in cfg.
 
-Both bugs were encountered on Xiaomi Mi Pad 5 Pro (SM8250) when applying
-a 3x3 color matrix with negative off-diagonal coefficients, and hardware
-testing with both fixes restored accurate output colors.
+Fixes: 4259ff7ae509 ("drm/msm/dpu: add support for pcc color block in dpu driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Jialin Yang (2):
-  drm/msm/dpu: convert CTM S31.32 sign-magnitude to Q3.15
-  drm/msm/dpu: fix transposed PCC matrix in _dpu_crtc_get_pcc_coeff()
-
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 29 ++++++++++++++++-------------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -806,15 +806,15 @@
+ 		return;
+ 
+ 	cfg->r.r = dpu_crtc_convert_s3_15(ctm->matrix[0]);
+-	cfg->g.r = dpu_crtc_convert_s3_15(ctm->matrix[1]);
+-	cfg->b.r = dpu_crtc_convert_s3_15(ctm->matrix[2]);
+-
+-	cfg->r.g = dpu_crtc_convert_s3_15(ctm->matrix[3]);
++	cfg->r.g = dpu_crtc_convert_s3_15(ctm->matrix[1]);
++	cfg->r.b = dpu_crtc_convert_s3_15(ctm->matrix[2]);
++
++	cfg->g.r = dpu_crtc_convert_s3_15(ctm->matrix[3]);
+ 	cfg->g.g = dpu_crtc_convert_s3_15(ctm->matrix[4]);
+-	cfg->b.g = dpu_crtc_convert_s3_15(ctm->matrix[5]);
+-
+-	cfg->r.b = dpu_crtc_convert_s3_15(ctm->matrix[6]);
+-	cfg->g.b = dpu_crtc_convert_s3_15(ctm->matrix[7]);
++	cfg->g.b = dpu_crtc_convert_s3_15(ctm->matrix[5]);
++
++	cfg->b.r = dpu_crtc_convert_s3_15(ctm->matrix[6]);
++	cfg->b.g = dpu_crtc_convert_s3_15(ctm->matrix[7]);
+ 	cfg->b.b = dpu_crtc_convert_s3_15(ctm->matrix[8]);
+ }
+ 
 
 
