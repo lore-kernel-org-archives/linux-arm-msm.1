@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798572728;
-	b=hw3sla7TvhpIltiQY21uAEaPoX0Tq5qPm4cCA2+lpoE3rDT/WrhI5rgyW+656nVyEFNJ
-	 pORNe0p7Bv8atBb3XjJbE+cOrC1AY6C2nIqkEfZUdTrhMyLy+BAW+VG5mv0mKtqFkFpVf
-	 91pliuduZ5psgbTDsWjWFklNnIxgPJ6y8VfnFuHQNC522MbX+zEPnMjtFWUgMbcgy8+N7
-	 mmDaxFSLuyrBEgnkjFGjS/O5LuRp9bQ6SBurL7t60/v4jUmu+s48Q5UokBv8vSSyOJBug
-	 +BBGRmiWgoivOH58igP2CDxuIgIA/fjwkCUim1v8kH2SgUDuR6EUjgevkiiZSkBJppQ==
+	t=1798572943;
+	b=0ek7YQGQSDqMLYPhn80wgD6z3FBZucpIWBroTQuO4sRYcC6zKMUsqJIZhHkWUCbvh0Fi
+	 hdkHBRdcD0sxM6JKBnsIcC4isIBtOI0vN8GvTLk/aJl1a5A9xrJo9c5xOh0ZY0yVrEN2W
+	 8NvUArs6FO+2HHfvfCEq/ALaQGblZiyDOA3to03AMu9W8p3JMkRx/+7XTdf/WASRjMVXb
+	 dEh7tz9RaHIhrxNDGPjrbiBCsrwlAIOoyjCsbGEauseRtIs6+h0r3M2fkxj8oP3d1uVw5
+	 MEf/olE3JKABxPuelpLoZg1ySyqjboAGNdpmsBXcs2203Jcp/kn/UZkwoCKyD0edATA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798572728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798572943;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=vucgBn93xsqNkjWJgtZ3A9gr+Shoa6DgQdA0QQ76yTs=;
-	b=bsO839VIBn4iB/5sMsKl0H+Cbu9gDVctENrLbO1HuxjxS+Am45wqJndgnmPnaxuMYDdE
-	 gDZmfHF1tGErmMyi3SxOgPAmomuCsNFNmWS6Duca/Wf+QZv+evlF1qNlxu8V1Tobjkhll
-	 V355svNs4r0nrMVYeIsyABTCuqv45il3MrRer3CHTYaKqyaCXhijL1dqVMdIae9cGIDJk
-	 qiQLGQ0dgSycG+TPQNtiDwTGy7Cx8ZEej99q/4rzzFxntSmBpQHMQmkLi1RDp4hZyp+wa
-	 weABj9QP9Sj541YlYsK2XPcjNgnsRr/eV5YSxyJoZreSRtcrBSLPbvTC1utFp9IfM6g==
+	bh=gpfyELLinaUIh8e0ZkUZZVhk9quoIWkAKR6ayAKuB8M=;
+	b=fZnlMGBlpvaGDlRPHw9jiKZzsAQcAm/CxExKGRwCopQNDEv9ClLd6HCzbRrkzqLampbM
+	 XcWvB2j/7zQRN66sZh3WdAnFVZzSNZQ49DaNcw7xHp4K3ofavI9Z6Lixz0Z96TN/72UYR
+	 x/SvYItUCrprL6BKGntBHmVQpMmsIyJf4SgEAdfnDHbE3VO7atwqXMDPBEw2Mb4usdSOT
+	 sX7wa4C0sQqlLb4UGIq+i8iYUWpdDm+paJHm5FNRLzakFO/IdA1RnoZ8wFjUfwZ0StrJl
+	 e51KRWAZVWQEQlPrl8vCuCNRZ2sUk6zkshykGnh4dMrIoQSmPwxfM2qW/DA4Tjb8z8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVXfXJVb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JU7ekn5G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8442E606A31F;
-	Tue, 29 Dec 2026 19:32:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF11C606A31F;
+	Tue, 29 Dec 2026 19:35:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVXfXJVb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 459F81F000D9;
-	Tue, 29 Dec 2026 19:32:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JU7ekn5G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A3CA1F000DA;
+	Tue, 29 Dec 2026 19:35:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798572728;
-	bh=vucgBn93xsqNkjWJgtZ3A9gr+Shoa6DgQdA0QQ76yTs=;
+	s=k20260515; t=1798572943;
+	bh=gpfyELLinaUIh8e0ZkUZZVhk9quoIWkAKR6ayAKuB8M=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hVXfXJVbsyuuV59+yawiIUwulphdoOXE7M+X1dR/Q7+WlmIWjgstzMPRotQX4P6W2
-	 aEiN1FpIKD1BcSRrYHYuieWh4uLsyq/9Ks88AxDgg5KCo04FuZAeylT8Hp4aXfvvXy
-	 O1i34U7sewiKPUMNavJEvwHqJOJPs9u3kAugvv1CxO7y5oX2SwHvJMOpdZogeDoLtd
-	 svH6S4DeXKt0E38Ha7cfLRE+OJ4WlZpSmgO5LxC9NSkFpHr19tp+ULPpvI0JH1xOek
-	 FZMDqE6fpmsSh9cbxk9NfiQZ2GajKEJET0DjGMUgwmV8mrd4kpCG5neqflWCh2oegM
-	 Ojr4bPpF5O8Fg==
-Message-ID: <sashiko-outbox-292013@kernel.org>
+	b=JU7ekn5GfVkMvxhuID16+EhGVkA5KkBlT6Rk2Jhjehm5FTch9TFTPi+gGRbqJUife
+	 dQ+hZqMwjk8FLJMkk4Accpq0YGA2WB3dKmWwZDqe2iNAwPEPVUyHJdYAPAQge7mOvM
+	 hdSQcwejzOFmMsFkN6aLHdvqt3Qb29vp9NEZ82WOJrPluZAiGDL7A7o8gDVRo1qurO
+	 ULsuU3U+v6fQXEFT5uQIi7fAXcDg80MTTVuw7ga6gNPvNbh/MXx0N8qm0Mhd6dJ+GH
+	 NGVxfu2F/9ngwzZpb1qeKOu1R7ese6d7QxXlGcBOE+CwDG8oAUQoY78Y7n+rtFDEn3
+	 FEpD2Vc5/7QdA==
+Message-ID: <sashiko-outbox-292016@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clk: qcom: camcc-sc8280xp: Park camnoc_axi_clk_src when
- disabled
+Subject: Re: [PATCH 2/2] arm64: dts: qcom: sc8280xp: Require nominal level
+ for CAMSS
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Reilly" <jreilly1821@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org
-In-Reply-To: <20261229192318.19-1-jreilly1821@gmail.com>
-References: <20261229192318.19-1-jreilly1821@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261229192320.30-3-jreilly1821@gmail.com>
+References: <20261229192320.30-1-jreilly1821@gmail.com>
+ <20261229192320.30-3-jreilly1821@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -60,59 +61,75 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 19:32:07 +0000
+Date: Tue, 29 Dec 2026 19:35:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] clk: qcom: inaccurate second Fixes trailer citing camss commit
-  e7b59e1d06fb
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] arm64: dts: qcom: sc8280xp: static CAMSS required-opps pins
+  MMCX at NOMINAL
+- [Medium] arm64: dts: qcom: sc8280xp: static NOMINAL OPP undervolts
+  higher VFE clocks
 --
 
-commit dd94ae7ca83650a54603105a476facd63f6c2cfa
+commit 0e0be2f50ccc3afaed6ec39a0e266dc72599fce9
 Author: James Reilly <jreilly1821@gmail.com>
 
-> clk: qcom: camcc-sc8280xp: Park camnoc_axi_clk_src when disabled
->
-> camcc_camnoc_axi_clk_src uses clk_rcg2_ops, so it keeps its source
-> selected while it is disabled. Since commit e7b59e1d06fb ("media: qcom:
-> camss: Add support for VFE 690") the VFE code also scales "camnoc_axi"
-> on SC8280XP, which moves the RCG from XO to a PLL.
->
-> On a ThinkPad X13s running 7.3.11 the camera then works only once per
-> boot. CFG_RCGR (0xc174) reads 0x207, a PLL0 output, after the camera is
-> closed, and every later attempt to open it fails:
->
->   titan_top_gdsc status stuck at 'off'
->   qcom-camss ac5a000.camss: Failed to power up pipeline: -110
->
-> Use clk_rcg2_shared_ops to park the RCG on XO when it is disabled. The
-> register then reads 0 and the camera can be opened repeatedly.
->
-> Since commit b3c9799138d8 ("media: qcom: camss: share VFE clock sources
-> by the highest rate") the VFE lowers the clock before powering off, which
-> hides the problem in current mainline. v7.4 and older do not have that
-> commit.
->
-> The problem was found by bisection, and this patch was written, with an
-> AI assistant (OpenCode with Claude Sonnet 5.6).
->
-> Fixes: ff93872a9c61 ("clk: qcom: camcc-sc8280xp: Add sc8280xp CAMCC")
-> Fixes: e7b59e1d06fb ("media: qcom: camss: Add support for VFE 690")
-> Cc: stable@vger.kernel.org # v6.18+
-> Signed-off-by: James Reilly <jreilly1821@gmail.com>
+arm64: dts: qcom: sc8280xp: Require nominal level for CAMSS
 
-[Severity: Low]
-Should the second Fixes tag be dropped?
+This commit adds a required-opps property requesting rpmhpd_opp_nom for
+each of the five power domains in the sc8280xp camss node.
 
-Commit e7b59e1d06fb ("media: qcom: camss: Add support for VFE 690") only
-touches drivers/media/platform/qcom/camss/ to scale camnoc_axi, exposing
-the missing RCG parking rather than introducing it.
+> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi b/arch/arm64/boot/dts=
+/qcom/sc8280xp.dtsi
+> index 6b5d4a065c5f5..83f0cf0c90527 100644
+> --- a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
+> @@ -4583,6 +4583,11 @@ camss: camss@ac5a000 {
+>  					     "ife2",
+>  					     "ife3",
+>  					     "top";
+> +			required-opps =3D <&rpmhpd_opp_nom>,
+> +					<&rpmhpd_opp_nom>,
+> +					<&rpmhpd_opp_nom>,
+> +					<&rpmhpd_opp_nom>,
+> +					<&rpmhpd_opp_nom>;
 
-The bug in camcc-sc8280xp.c was introduced by ff93872a9c61 ("clk: qcom:
-camcc-sc8280xp: Add sc8280xp CAMCC").  The camss commit is already
-mentioned in the commit body, and the Cc: stable tag already specifies
-the target range.
+[Severity: High]
+Does adding static required-opps on all five camss power domains pin the
+shared SC8280XP_MMCX rail at nominal whenever it is enabled, even when
+the camera is idle or never opened?
+
+During camss_probe(), msm_vfe_subdev_init() attaches ife0 through ife3 via
+genpd_dev_pm_attach_by_id().  Because __genpd_dev_pm_attach() applies
+required-opps before pm_runtime_enable(), pm_runtime_suspended() is false
+and the nominal vote is propagated immediately to SC8280XP_MMCX.
+
+Those virtual devices are never runtime-cycled during probe, and
+_genpd_reeval_performance_state() retains votes from powered-off child
+domains.  On a single-camera system like the ThinkPad X13s, unused vfe
+domains hold that nominal vote for the entire uptime of the machine.
+
+Because mdss0_mdp shares SC8280XP_MMCX and normally scales down to lower
+corners while the display is active, this prevents SC8280XP_MMCX from
+scaling below nominal during all screen-on time.
+
+[Severity: Medium]
+Can a flat rpmhpd_opp_nom also undervolt SC8280XP_MMCX when camss runs at
+its higher vfe clock tiers?
+
+vfe_res_sc8280xp defines vfe clocks at 558, 637, and 760 MHz and vfe_lite
+clocks at 600 MHz.  vfe_set_clock_rates() selects higher tiers for
+higher-bandwidth sensors, or jumps to the highest tier when a sensor does
+not report V4L2_CID_PIXEL_RATE.
+
+Even the 400 MHz floor already requires nominal, and sibling SC8280XP_MMCX
+tables (mdss0_mdp_opp_table and iris_opp_table) require rpmhpd_opp_turbo
+or rpmhpd_opp_turbo_l1 above 444-500 MHz.  Running higher vfe rates at
+nominal risks the same pipeline power-up failures or hard resets.
+
+Should this use frequency-based opp scaling instead of a static nominal
+vote?
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229192318.19-1=
--jreilly1821@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229192320.30-1=
+-jreilly1821@gmail.com?part=3D2
