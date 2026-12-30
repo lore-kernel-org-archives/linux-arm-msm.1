@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619015;
-	b=QPVYK0nOPQJIpulvLgN6BQBV+AMW8RVhD85kbcJUBh0CsVPRdJsMaf6RUF3Zsg6IcZs8
-	 0dtplbHIjLoByHU+37XHo+oUkWn7OtEPI7VDK40zNAghgGi2P7OiqqButj7LMOMF0tnas
-	 s2Z+6/7L94OwCLwwnE+9OPTN47yaEiZ1hlpO9qM+CF5owQa7j837YRPrAaca5xVkXT6c7
-	 Vg8JMAd90NZqfo05QhgV6JA/bTTUh6IsiKbJfhR0VwYmefiyYyzx10dAmaDa6qwx8rZ8k
-	 BcGqwMA6/YhcSK9C9+rAKL1wIyG6b3D9WHFQEbXxARuZNlHzpW6BVYNyAZv1zr1yPAQ==
+	t=1798619146;
+	b=Er1qi2yNVO1KTsdfE69BTc92RYisicIpcbsaOgr8ERkJ9XLgxvu6eHK8CtN4w0rc932V
+	 WyLB01uhp/ze7j4ecHiVxp3yP6l/qOtw/G4A0s50xhv1bCjPkBIawFb+ZgZPnnc09NOy/
+	 YlLE23nHOm9k9oRkLDM+p69ckc0Dx5U0uSonagAKH+l99DG718yJnlzrXp6yq9bHU5oyI
+	 lBgBY6nNnPI+Z9BRzz30HhBNlZ89gPIMBzD5igxYKOQXg+wPvwLb3Avo2oPQutf5aBuph
+	 Rvf8vunmorkX/2spuM8rcUdpyCBVz2HE5wFVUAHgFFuBwYgQTsbqAMevXgP4HaEHwmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619146;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2R8ZBQ1RtNjUbiwmcp6oIgo9BQ3yBAXKjtchHyxG07c=;
-	b=wcqgng9xgxoNQ8TZHCuZohjpMF7DPlIU1nUrZNpTD1fn/a6Gr95AAxWBgpt4tBD/ZI3v
-	 T/4QLVeYSSwRYb2Hy/ymnlREM/xJI0vXSx9LX1rBDQpRufvRazNlMaov4uYj7zPuMJdA7
-	 /s493DjLjDYAVaSMjMjzkK0OJB9KUGY3/283FYSLUWCbxjiHNgDtJWNE0HFc6wKo7oAD1
-	 1fUhftlBkP2ssdIYSEWF+j+KpkKTfV4IHBhDTDkaGcxQJ/fmSGuE2f4mPthp4oXfZmRVp
-	 C9s7pVCDOO6AugF/8MHyuUzGq/1UWyk53DacyZEyyicaPSOzZ24+XtWhCP+dENGOQtg==
+	bh=Cm2Orc1RW10qnBO1593u7YCvq/yAC4yMu+fQYO9CdHU=;
+	b=e2n1tqpgMACN0Obdbml30UVl7deqR87BEw7tEW6Cbi5iNfBlJHB13VtPtzMG/2A2AP8t
+	 nN+wsetmFciDPguKA4anNSj8xIQk+aoS/GJQdmtKikq5CdmhnAgD0y6S3Z+kky7mAe7Ln
+	 8NfeEc9Z2UekDgGSsK32E6HBRn6bd57BHqt/mwtlEJil1fKrylVyBMeqwitbxMb5y6NTW
+	 r9H7g0Tzznk7ISINPE61hb5PrXL2l+y+9bxO1YcTzteH/XMK4HEJqpPI4HOwjtx6shlHT
+	 VpqCaX88Da/k01CgTXgembqJeOrhRVaPiYXTUtF4X6g2FGQ6AjMU0LIY/atACoeuBYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FY+XBHBv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M8fe/sP9";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802A0606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F60A606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:25:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FY+XBHBv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261241F000DA;
-	Wed, 30 Dec 2026 08:23:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8fe/sP9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C54C1F000DA;
+	Wed, 30 Dec 2026 08:25:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619015;
-	bh=2R8ZBQ1RtNjUbiwmcp6oIgo9BQ3yBAXKjtchHyxG07c=;
+	s=k20260515; t=1798619146;
+	bh=Cm2Orc1RW10qnBO1593u7YCvq/yAC4yMu+fQYO9CdHU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FY+XBHBvMzMq7jLLnjQ2osqELcX7GdT0paHTfLkJZ8IfS6r8v2ENBoRwS200oN6C6
-	 0BwTfmNGbqLktf1hCUidt+b049pqOi8wo4mgry7BdWBv8wnz4z5l5q+Q03dYt4pvEC
-	 DVCkSSDZzSljGPs+45igWqs+JU+KL1il0V3L0CHNyfDgHnTm5LftlNgd6nij0RUTG6
-	 dI5xupzpfJh3r0VqwPJ2BgVZBvJuBHcOnV6xPn0xleigbIPVsD84t9lFvEepsB5Il0
-	 EJZWQi6+KUFkKuOm+ShRyzP7oENiAgR0XuNdQohR3wZMhn1SP6oHDg5xhb/s85C6rM
-	 P6jKuRtUvgFkQ==
-Message-ID: <sashiko-outbox-292476@kernel.org>
+	b=M8fe/sP9UzMuS7HoEgPyjXZj6X0YVttxig6HiMSgcXiimSRIgRbvevM39EO8YNxdX
+	 wMUbqzZSRKr1njZA4TRWjkRZjHot36sx/6+jeVqfcA70voQxcszIZ34YZC9eamRWFU
+	 WAf9u1XqrsDwUsHLlIWT0w3zCJB0dc3WhuuZBoSZ1clpnMW6Gdx0cDX9fi0mYzW4zB
+	 pYxfvyews2eY4t0722e9UV6VI8OcaJX/KfwVBIT/NN82Z+/9aSEFH5UzSqs5xC+Fjv
+	 m8n2+1ho2aWBX7H4flDNn5tsCP2DFRcVgrjiyLKIK7ggEX46LyxGqPwKAGqta+laky
+	 /ZD+plXUxplJg==
+Message-ID: <sashiko-outbox-292477@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] media: iris: add VA-API and 10-bit decode
- support for SM8250 HFI Gen1
+Subject: Re: [PATCH v4 1/2] media: iris: fix SM8250 HFI Gen1 decode EOS and
+ drain handling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "River Zhou" <riverzhou2000@163.com>
 Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <179861829223.16808.995041389682383205@163.com>
+In-Reply-To: <179861828972.16808.2520638837629133446@163.com>
 References: <179861828923.16808.2897437674128774030@163.com>
- <179861829223.16808.995041389682383205@163.com>
+ <179861828972.16808.2520638837629133446@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,290 +61,194 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:23:34 +0000
+Date: Wed, 30 Dec 2026 08:25:45 +0000
 
 Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] media: iris: iris_hfi_gen1_packet_session_set_property()
-  ignores P010 stride
-- [Medium] media: iris: Gen1 10-bit decode mishandles V4L2_PIX_FMT_QC10C
-- [Medium] media: iris: Gen1 accepts 10-bit streams on 8-bit-only AR50LT
-- [Medium] media: iris: data race and TOCTOU on DISPLAY_DELAY_ENABLE
-- [Medium] media: iris: 64-buffer capture queue mismatches 32-buffer
-  driver limits
-- [Low] media: iris: u32 overflow in Gen1 P010 stride and buffer size
+- [High] media: iris: SM8250 drain workaround matches SM8350/SC8280XP
+  and newer fw
+- [High] media: iris: separate drain EOS falsely matches queued capture
+  buffer 0
+- [Medium] media: iris: iris_hfi_gen1_session_etb_done() misses NULL EOS
+  responses
+- [Medium] media: iris: duplicate drain EOS re-triggers flush and
+  reinit_completion()
+- [Medium] media: iris: separate drain EOS fails in
+  IRIS_INST_INPUT_STREAMING state
+- [Low] media: iris: missing Fixes trailers for drain regression commits
 --
 
-commit 303f820c8702ea819da913876538543beb9760d3
+commit 5e2961f7f81aaddaee3532f33c98023e0fe11d1b
 Author: River Zhou <riverzhou2000@163.com>
 
-media: iris: add VA-API and 10-bit decode support for SM8250 HFI Gen1
+> media: iris: fix SM8250 HFI Gen1 decode EOS and drain handling
+>
+> The SM8250 Venus firmware used by the Lenovo Legion Y700 needs a NULL EOS
+> input address for H.264/HEVC decode. It can also report the drain EOS
+> separately from an actual capture buffer, and emit a duplicate zero-length
+> capture completion after the last buffer. Without these fixes the decoder
+> moves the session to ERROR on the first drain or on the extra completion.
+>
+> Use a NULL packet_buffer for the SM8250 HFI Gen1 decoder EOS (except for
+> VP9, which uses the normal address), and accept the separate drain EOS and
+> the duplicate zero-length completion while the drain is pending. This kee=
+ps
+> the session alive until the queued capture buffers are returned.
+>
+> Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+> 7.3.11 and the corresponding board support.
+>
+> Signed-off-by: River Zhou <riverzhou2000@163.com>
 
-This commit adds DISPLAY_DELAY and DISPLAY_DELAY_ENABLE capabilities, the
-HFI output-order property, a 64-buffer decoder capture queue, and 10-bit
-P010/TP10 decode support for SM8250 HFI Gen1.
+[Severity: Low]
+This fixes two decoder drain regressions in iris HFI Gen1.  Should it
+include:
 
-[ ... ]
+  Fixes: dec073dd8452 ("media: iris: Send dummy buffer address for all code=
+cs during drain")
+  Fixes: 8172f57746d6 ("media: iris: Fix missing LAST flag handling during =
+drain")
 
 > diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/d=
 rivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-> index 06c8fea3f25b9..cb1acddee3351 100644
+> index 47e9147a9b6d3..06c8fea3f25b9 100644
 > --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
 > +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
 
 [ ... ]
 
-> @@ -839,21 +843,24 @@ static int iris_hfi_gen1_set_raw_format(struct iris=
-_inst *inst, u32 plane)
->  		pixelformat =3D inst->fmt_dst->fmt.pix_mp.pixelformat;
->  		if (iris_split_mode_enabled(inst)) {
->  			fmt.buffer_type =3D HFI_BUFFER_OUTPUT;
-> -			fmt.format =3D HFI_COLOR_FORMAT_NV12_UBWC;
-> +			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_P010 ?
-> +				HFI_COLOR_FORMAT_TP10_UBWC : HFI_COLOR_FORMAT_NV12_UBWC;
+> @@ -460,6 +462,10 @@ static int iris_hfi_gen1_session_drain(struct iris_i=
+nst *inst, u32 plane)
+>  		ip_pkt.shdr.session_id =3D inst->session_id;
+>  		ip_pkt.flags =3D HFI_BUFFERFLAG_EOS;
+>  		ip_pkt.packet_buffer =3D 0xdeadb000;
+> +		if (inst->codec !=3D V4L2_PIX_FMT_VP9 &&
+> +		    of_device_is_compatible(inst->core->dev->of_node,
+> +					    "qcom,sm8250-venus"))
+> +			ip_pkt.packet_buffer =3D 0;
 > =20
->  			ret =3D hfi_gen1_set_property(inst, ptype, &fmt, sizeof(fmt));
->  			if (ret)
->  				return ret;
-> =20
->  			fmt.buffer_type =3D HFI_BUFFER_OUTPUT2;
-> -			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_NV12 ?
-> -				HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC;
-> +			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_P010 ? HFI_COLOR_FORMA=
-T_P010 :
-> +				(pixelformat =3D=3D V4L2_PIX_FMT_NV12 ?
-> +				 HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC);
-> =20
->  			ret =3D hfi_gen1_set_property(inst, ptype, &fmt, sizeof(fmt));
->  		} else {
->  			fmt.buffer_type =3D HFI_BUFFER_OUTPUT;
-> -			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_NV12 ?
-> -				HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC;
-> +			fmt.format =3D pixelformat =3D=3D V4L2_PIX_FMT_P010 ? HFI_COLOR_FORMA=
-T_P010 :
-> +				(pixelformat =3D=3D V4L2_PIX_FMT_NV12 ?
-> +				 HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC);
-> =20
->  			ret =3D hfi_gen1_set_property(inst, ptype, &fmt, sizeof(fmt));
->  		}
-
-[Severity: Medium]
-Does this break V4L2_PIX_FMT_QC10C capture decoding on UBWC-capable Gen1
-platforms?
-
-SM8250 and SC7280 advertise V4L2_PIX_FMT_QC10C via iris_vdec_formats_cap[]
-and allocate 10-bit QC10C buffers in iris_get_buffer_size(), but this check
-only handles V4L2_PIX_FMT_P010.  Selecting V4L2_PIX_FMT_QC10C therefore
-programs 8-bit HFI_COLOR_FORMAT_NV12_UBWC for both DPB and capture buffers
-instead of HFI_COLOR_FORMAT_TP10_UBWC.
-
-In addition, iris_hfi_gen1_set_format_constraints() only returns early for
-V4L2_PIX_FMT_QC08C and sends linear plane constraints for QC10C.  Similarly,
-iris_hfi_gen1_read_changed_params() overwrites QC10C with P010 on 10-bit
-sequence changes, and fails to revert QC10C on 8-bit sequence changes.
-
-> @@ -878,12 +885,14 @@ static int iris_hfi_gen1_set_format_constraints(str=
-uct iris_inst *inst, u32 plan
-> =20
->  	pconstraint.buffer_type =3D HFI_BUFFER_OUTPUT2;
->  	pconstraint.num_planes =3D 2;
-> -	pconstraint.plane_format[0].stride_multiples =3D 128;
-> +	pconstraint.plane_format[0].stride_multiples =3D
-> +		inst->fmt_dst->fmt.pix_mp.pixelformat =3D=3D V4L2_PIX_FMT_P010 ? 256 :=
- 128;
->  	pconstraint.plane_format[0].max_stride =3D 8192;
->  	pconstraint.plane_format[0].min_plane_buffer_height_multiple =3D 32;
->  	pconstraint.plane_format[0].buffer_alignment =3D 256;
-> =20
-> -	pconstraint.plane_format[1].stride_multiples =3D 128;
-> +	pconstraint.plane_format[1].stride_multiples =3D
-> +		inst->fmt_dst->fmt.pix_mp.pixelformat =3D=3D V4L2_PIX_FMT_P010 ? 256 :=
- 128;
->  	pconstraint.plane_format[1].max_stride =3D 8192;
->  	pconstraint.plane_format[1].min_plane_buffer_height_multiple =3D 16;
->  	pconstraint.plane_format[1].buffer_alignment =3D 256;
+>  		return iris_hfi_queue_cmd_write(inst->core, &ip_pkt, ip_pkt.shdr.hdr.s=
+ize);
+>  	}
 
 [Severity: High]
-Are these 256-byte P010 stride multiples silently dropped before reaching
-firmware?
+Does gating on of_device_is_compatible(..., "qcom,sm8250-venus") also apply
+this NULL EOS quirk (and the FTB-done suppression below) to SM8350, SC8280X=
+P,
+and SM8250 systems running newer firmware?
 
-hfi_gen1_set_property() serializes the packet in
-iris_hfi_gen1_packet_session_set_property(), which ignores pdata and
-hardcodes stride_multiples to 128 for both planes:
+In arch/arm64/boot/dts/qcom/sm8350.dtsi and sc8280xp.dtsi, qcom,sm8250-venus
+is the fallback compatible for qcom,sm8350-iris and qcom,sc8280xp-iris.
 
-drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c:iris_hfi_gen1_pack=
-et_session_set_property() {
-	...
-	case HFI_PROPERTY_PARAM_UNCOMPRESSED_PLANE_ACTUAL_CONSTRAINTS_INFO: {
-		struct hfi_uncompressed_plane_actual_constraints_info *info =3D prop_data;
+As shown in drivers/media/platform/qcom/venus/vdec.c from commit 47f867cb1b=
+63
+("media: venus: fix EOS handling in decoder stop command"), only SM8250
+firmware <=3D 1.0.87 requires a NULL EOS address, while newer firmware expe=
+cts
+a non-NULL address, so this breaks decoder drain on those platforms.
 
-		info->buffer_type =3D HFI_BUFFER_OUTPUT2;
-		info->num_planes =3D 2;
-		info->plane_format[0].stride_multiples =3D 128;
-		...
-		if (info->num_planes > 1) {
-			info->plane_format[1].stride_multiples =3D 128;
-	...
-}
-
-Firmware therefore still uses 128-byte row strides while
-iris_hfi_gen1_read_changed_params() reports ALIGN(event.width * 2, 256)
-bytesperline, corrupting decoded P010 frames on widths whose 128-byte and
-256-byte aligned strides differ (such as 1600 pixels).  Copying the
-constraints from pdata in iris_hfi_gen1_packet_session_set_property() would
-fix this.
-
-Also, max_stride is set to 8192 here while platform_inst_cap_vpu2 allows
-max_frame_width =3D 8192, which is insufficient for P010 streams wider than
-4096 pixels.
-
-> @@ -1132,6 +1141,15 @@ static int iris_hfi_gen1_session_set_config_params=
-(struct iris_inst *inst, u32 p
->  		}
->  	}
-> =20
-> +	if (inst->domain =3D=3D DECODER && V4L2_TYPE_IS_OUTPUT(plane) &&
-> +	    (inst->fw_caps[DISPLAY_DELAY_ENABLE].flags & CAP_FLAG_CLIENT_SET)) {
-> +		u32 order =3D inst->fw_caps[DISPLAY_DELAY_ENABLE].value ?
-> +			    HFI_OUTPUT_ORDER_DECODE : HFI_OUTPUT_ORDER_DISPLAY;
-> +
-> +		return hfi_gen1_set_property(inst, HFI_PROPERTY_PARAM_VDEC_OUTPUT_ORDE=
-R,
-> +					    &order, sizeof(order));
-> +	}
-> +
->  	return 0;
->  }
+Since iris_hfi_gen1_sys_get_prop_image_version() already queries the firmwa=
+re
+version at init, parsing and storing it would allow gating this quirk to the
+affected SM8250 firmware revisions.
 
 [Severity: Medium]
-Can reading fw_caps[DISPLAY_DELAY_ENABLE] here race with a concurrent
-VIDIOC_S_CTRL?
+What happens in iris_hfi_gen1_session_etb_done() if firmware returns an EBD
+completion for this NULL-addressed EOS packet?
 
-iris_register_video_device() leaves vdev->lock NULL, so iris_op_s_ctrl()
-runs under only inst->ctrl_handler.lock while
-iris_hfi_gen1_session_set_config_params() holds inst->ctx_q_lock and
-inst->lock.  Because vb2_core_streamon() runs vb2_start_streaming() before
-setting q->streaming =3D 1, vb2_is_streaming(q) remains false in
-iris_op_s_ctrl() during streamon:
+iris_hfi_gen1_session_etb_done() only skips pkt->packet_buffer =3D=3D 0xdea=
+db000
+and then matches queued output buffers solely by buf->index =3D=3D pkt->inp=
+ut_tag
+without checking buf->device_addr.
 
-CPU0 (VIDIOC_STREAMON)             CPU1 (VIDIOC_S_CTRL)
-vb2_core_streamon()
-  vb2_start_streaming()
-    ...
-    iris_hfi_gen1_session_set_config_params()
-                                   iris_op_s_ctrl()
-                                     vb2_is_streaming(q) -> false
-                                     cap[id].flags |=3D CAP_FLAG_CLIENT_SET
-      reads flags (set)
-      reads value (stale 0)  <-- data race, sends HFI_OUTPUT_ORDER_DISPLAY
-                                     cap[id].value =3D 1
-  q->streaming =3D 1
-
-In the other ordering, CPU0 misses CAP_FLAG_CLIENT_SET and skips
-HFI_PROPERTY_PARAM_VDEC_OUTPUT_ORDER while VIDIOC_S_CTRL still returns 0
-instead of -EINVAL.
-
-[ ... ]
+Because ip_pkt.input_tag is 0, an EBD response with packet_buffer =3D=3D 0 =
+(for
+example on newer firmware or an error EBD path) either prematurely completes
+queued output buffer 0 while firmware still owns its DMA mapping or moves t=
+he
+session to IRIS_INST_ERROR if buffer 0 is not queued.
 
 > diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/=
 drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> index 8026f9b2a3568..c253fa6ab2118 100644
+> index ffa98139f0eb8..8026f9b2a3568 100644
 > --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
 > +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> @@ -108,9 +108,21 @@ static void iris_hfi_gen1_read_changed_params(struct=
- iris_inst *inst,
->  	pixmp_ip->width =3D event.width;
->  	pixmp_ip->height =3D event.height;
-> =20
-> +	/* Gen1 reports 10-bit as 2 per component, unlike Gen2's 10. */
-> +	if (event.bit_depth =3D=3D 0x20002) {
-> +		inst->fw_caps[BIT_DEPTH].value =3D BIT_DEPTH_10;
-> +		pixmp_op->pixelformat =3D V4L2_PIX_FMT_P010;
-> +	} else if (!event.bit_depth) {
-> +		inst->fw_caps[BIT_DEPTH].value =3D BIT_DEPTH_8;
-> +		if (pixmp_op->pixelformat =3D=3D V4L2_PIX_FMT_P010)
-> +			pixmp_op->pixelformat =3D V4L2_PIX_FMT_NV12;
-> +	}
-> +
->  	pixmp_op->width =3D ALIGN(event.width, 128);
->  	pixmp_op->height =3D ALIGN(event.height, 32);
-> -	pixmp_op->plane_fmt[0].bytesperline =3D ALIGN(event.width, 128);
-> +	pixmp_op->plane_fmt[0].bytesperline =3D
-> +		pixmp_op->pixelformat =3D=3D V4L2_PIX_FMT_P010 ?
-> +		ALIGN(event.width * 2, 256) : ALIGN(event.width, 128);
->  	pixmp_op->plane_fmt[0].sizeimage =3D iris_get_buffer_size(inst, BUF_OUT=
-PUT);
-
-[Severity: Low]
-Can ALIGN(event.width * 2, 256) and iris_yuv_buffer_size_p010() overflow
-32-bit unsigned arithmetic if firmware reports out-of-range dimensions?
-
-event.width and event.height are copied directly from
-HFI_PROPERTY_PARAM_FRAME_SIZE without bounds checks, so extreme values (such
-as event.width >=3D 0x7fffff80) wrap bytesperline or sizeimage to a small
-number that persists into iris_vb2_buf_prepare() when resuming decode via
-V4L2_DEC_CMD_START.
-
-> @@ -167,7 +179,9 @@ static void iris_hfi_gen1_read_changed_params(struct =
-iris_inst *inst,
->  	dst_q =3D v4l2_m2m_get_dst_vq(inst->m2m_ctx);
->  	dst_q->min_reqbufs_allocation =3D inst->buffers[BUF_OUTPUT].min_count;
-> =20
-> -	if (event.bit_depth || !event.pic_struct) {
-> +	if ((event.bit_depth &&
-> +	     !(event.bit_depth =3D=3D 0x20002 && pixmp_op->pixelformat =3D=3D V=
-4L2_PIX_FMT_P010)) ||
-> +	    !event.pic_struct) {
->  		dev_err(core->dev, "unsupported content, bit depth: %x, pic_struct =3D=
- %x\n",
->  			event.bit_depth, event.pic_struct);
->  		iris_inst_change_state(inst, IRIS_INST_ERROR);
-
-[Severity: Medium]
-Does this regression accept 10-bit streams on 8-bit-only Gen1 hardware such
-as QCM2290/AR50LT?
-
-Earlier in iris_hfi_gen1_read_changed_params(), event.bit_depth =3D=3D 0x20=
-002
-unconditionally sets pixmp_op->pixelformat =3D V4L2_PIX_FMT_P010 without
-checking platform 10-bit support, making the pixelformat check here always
-true for 0x20002.  On QCM2290/AR50LT, which shares the Gen1 handlers but
-supports neither 10-bit decode nor UBWC, 10-bit bitstreams will no longer
-transition to IRIS_INST_ERROR and will instead program
-HFI_COLOR_FORMAT_TP10_UBWC and HFI_COLOR_FORMAT_P010.
 
 [ ... ]
 
-> diff --git a/drivers/media/platform/qcom/iris/iris_vidc.c b/drivers/media=
-/platform/qcom/iris/iris_vidc.c
-> index 0101983c45055..02ba14abca356 100644
-> --- a/drivers/media/platform/qcom/iris/iris_vidc.c
-> +++ b/drivers/media/platform/qcom/iris/iris_vidc.c
-> @@ -138,6 +138,8 @@ iris_m2m_queue_init(void *priv, struct vb2_queue *src=
-_vq, struct vb2_queue *dst_
->  	dst_vq->drv_priv =3D inst;
->  	dst_vq->buf_struct_size =3D sizeof(struct iris_buffer);
->  	dst_vq->min_reqbufs_allocation =3D MIN_BUFFERS;
-> +	if (inst->domain =3D=3D DECODER)
-> +		dst_vq->max_num_buffers =3D 64;
->  	dst_vq->dev =3D inst->core->dev;
->  	dst_vq->lock =3D &inst->ctx_q_lock;
+> @@ -469,8 +471,21 @@ static void iris_hfi_gen1_session_ftb_done(struct ir=
+is_inst *inst, void *packet)
+>  				break;
+>  		}
+>  	}
+> -	if (!found)
+> +	if (!found) {
+> +		/*
+> +		 * Some SM8250 firmware reports drain EOS separately from
+> +		 * an actual capture buffer. Await the queued buffer returns
+> +		 * from the output flush above instead of failing the session.
+> +		 */
+> +		if (inst->domain =3D=3D DECODER && uncom_pkt->stream_id =3D=3D 1 &&
+> +		    !filled_len && !output_tag && !offset &&
+> +		    ((hfi_flags & HFI_BUFFERFLAG_EOS) || inst->last_buffer_dequeued) &&
+> +		    iris_drain_pending(inst) &&
+> +		    of_device_is_compatible(core->dev->of_node, "qcom,sm8250-venus"))
+> +			return;
+> +
+>  		goto error;
+> +	}
+
+[Severity: High]
+Can a separate drain EOS packet with output_tag =3D=3D 0 and offset =3D=3D =
+0 falsely
+match queued capture buffer 0 before reaching this if (!found) check?
+
+The v4l2_m2m_for_each_dst_buf_safe() loop right above matches only on
+buf->index =3D=3D output_tag && buf->data_offset =3D=3D offset without veri=
+fying
+buf->device_addr =3D=3D uncom_pkt->packet_buffer.
+
+When capture buffer 0 is queued during drain, found becomes true and
+iris_vb2_buffer_done() hands buffer 0 back to userspace with
+V4L2_BUF_FLAG_LAST and V4L2_EVENT_EOS while firmware still owns its DMA
+mapping prior to HFI_FLUSH_OUTPUT completing.
+
+That can cause IOMMU faults or buffer corruption if userspace unmaps or
+reuses buffer 0, breaks V4L2 drain ordering, and fails the session if real
+buffer 0 later returns with decoded data.  Matching uncom_pkt->packet_buffer
+against buf->device_addr (as iris_hfi_gen2_response.c does) would avoid thi=
+s.
 
 [Severity: Medium]
-Can raising dst_vq->max_num_buffers to 64 corrupt frame timecode and
-timestamp-source flags when more than 32 frames are in flight?
+Does keeping the session alive for a duplicate zero-length EOS packet cause
+iris_hfi_gen1_session_ftb_done() to trigger a redundant flush and
+reinitialize inst->flush_completion?
 
-struct iris_inst still sizes tss[] to VIDEO_MAX_FRAME (32).  Once more than
-32 OUTPUT buffers are queued while earlier CAPTURE buffers remain pending,
-iris_set_ts_metadata() wraps metadata_idx modulo 32 and overwrites live
-entries, causing iris_get_ts_metadata() to miss the match and copy the
-latest input buffer's flags and timecode onto unrelated capture frames.
+Earlier in iris_hfi_gen1_session_ftb_done(), the
+(hfi_flags & HFI_BUFFERFLAG_EOS) && !filled_len block runs unconditionally
+before the buffer lookup and this early return.
 
-In addition, iris_hfi_gen1_set_num_bufs() still configures Gen1 firmware
-with VIDEO_MAX_FRAME (32) buffers, and V4L2_CID_MIN_BUFFERS_FOR_CAPTURE in
-iris_ctrls_init() remains capped at 32 so v4l2_ctrl_s_ctrl() silently fails
-with -ERANGE if min_count exceeds 32.
+A duplicate zero-length completion with HFI_BUFFERFLAG_EOS set calls
+reinit_completion(&inst->flush_completion), queues another
+HFI_CMD_SESSION_FLUSH, and increments inst->flush_responses_pending again,
+which can corrupt flush accounting or race with VIDIOC_STREAMOFF.
+
+[Severity: Medium]
+Does this guard still fall through to goto error when V4L2_DEC_CMD_STOP is
+issued in IRIS_INST_INPUT_STREAMING (before capture streamon or after captu=
+re
+streamoff)?
+
+iris_allow_cmd() permits V4L2_DEC_CMD_STOP when only the output queue is
+streaming, but iris_inst_allow_sub_state() rejects IRIS_INST_SUB_DRAIN_LAST
+in IRIS_INST_INPUT_STREAMING.
+
+Because iris_hfi_gen1_session_ftb_done() ignores the -EINVAL return from
+iris_inst_sub_state_change_drain_last(), iris_drain_pending(inst) stays fal=
+se
+and the separate drain EOS moves the session to IRIS_INST_ERROR.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179861828923.16808.=
-2897437674128774030@163.com?part=3D2
+2897437674128774030@163.com?part=3D1
