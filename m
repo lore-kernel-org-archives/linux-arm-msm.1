@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620785;
-	b=QE7v4IjPbXV1zQzQ1f0ltu+uz1Kdv9uzPBKng8aNgkAb+Ksfpae2A5RB9bLoBA3j+2RP
-	 2hqz3cxeDJOAmuTXZrSoe+Xnm0fVUG/DALnaZ/E9hHVuba7+xDmgm4cz3qGjpHhMGjYDL
-	 LKesbNZBxgbZ+6A2plue/BQtMChQeXJDgWVCBQF/27xyd34UETgo3MFL8vaE+cl7C0i/J
-	 LtxKB/gIh+hRnIR2ZXgU/451dCCshDIkAypPBE3LNkv6tgY8eo0FIPzvl1h+9cEuwqOEP
-	 OnOYEHLCkWBojE3qjbliuGr5rCfH6J/ASCgU7dFzVvZX4JRWS+VRJ5/xlD5dwrPRyIg==
+	t=1798620808;
+	b=pjUSk/CcmA3D9j/e79NLYXJQEpv+yfCUR3cf2aYYI5hCDJfrTo9ijm1cRS+BKDQhcZV4
+	 8OjKJsoIdhbcDRKChwsUdCta63Z0+fLdEMKcXnSkSofYoEppWrqB6iHk66YcFaJuC9Z2N
+	 esDyjyk/BVIhy1DHipsU7b2RW/TaoG/pGyj8IBvS+sol4eZwY7fJc+hE8yHaphK2wowU3
+	 +UeIjDzAW/GVFAHWH4IU0THC0VMFNwNKuwwL7lZIHKnZfonQequdlQMAFN9FDFvI1NCbt
+	 iG9SgSbrO5CoqYhtUQa3V9ENxqYaZROcAXH8pjdm1m/PihAwtZAUz3gQyZd4xIAtMWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620785;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MWvwMAgD+L7Teip8XofTt39NIToxGn+cn7qcw7/x2Ek=;
-	b=lTU1+liI7gWEVaZz+wqXPWezEA6iulbuaP31CuAXPm0aV3PORxFihq0dEgjFhQtzaGhP
-	 32HPl/C0mFXKrFhmP880WryfzabqNxt+A2BV5nqLCdVC+6A4/BlWHFNs45Z+h5YI6Hz9u
-	 i2YCoNE+UkgYK0BNiRSHXWvGnMlC4o8UhrUc/vfbdel0fbYAjJOIZD2qvY4HqBQDT5f9N
-	 NtOWgGMf3bGOy+JngZKu5By9cM9i9cfT8kPXySgh3J3ZnbUfhWzYLICmZ0VstDKVfTSAG
-	 bk5iA5+dHJhmfqIGzqVeF1+6SPKM7rlAtkttOv66Dx0BSEANNoB3FnHCgBxqafdsEmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620808;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=XHy+O8AZ/evEN2mNFSYpkGDGmKkBQR/67x690gpr96o=;
+	b=lb5esEOa1jTH63haPREVP+OnbUbZ/a5dJLNUoxVN9h+W9fPdXLlaS9IDkVmiNsPlTk85
+	 BBtfZQ2MTZNaCRDRhgopcEhHIQKEPU1snlq8RW82JuRVihGYN9dMCQi8Y6Zp7t3uwlBT9
+	 +zkusj+6up1LcySQ5XdDXk2fimcVcprFQ2nHS1RD+Q6vhgO20IlF3OLVrlPglgLPOck7g
+	 7jBMJRtO3xlJaYw1+hykepS4jXpZUF5DD++me6Ah548I67bgiajBEj8GmXMemcxmVx7yA
+	 j9Ukhpv5MaYTV5dlSK9bN07fAQ0YZGuFIRE17s0fuWTwc8HciAfrBDcoLR8KsmQ3qvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PivVVPtt;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJ7RmFuP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402AD606A682;
-	Wed, 30 Dec 2026 08:53:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 402AD606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F9A606A31F;
+	Wed, 30 Dec 2026 08:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PivVVPtt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=MWvwMAgD+L7Teip8XofTt39NIToxGn+cn7qcw7/x2Ek=;
-	b=PivVVPttv6+gUf+xyXeZ0xOOG98VveC1z8Uy4HnlJcXyoqFNWx1J46g7qzIgYo
-	0oEwDxW2Ged1DCRghRuEOVjbHrCCCuJ5nqfhuX77TAKw7iOs2Cn6YUbZ0o4PJoF0
-	UKPp0uddQSrG03fNsZkOzgX9J1o2Nm9Mcrqi4myog2lz8=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3fywfxjRrCXMmSQ--.61281S3;
-	Wed, 30 Dec 2026 16:51:45 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: maarten.lankhorst@linux.intel.com
-Cc: mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com,
- simona@ffwll.ch, robin.clark@oss.qualcomm.com, lumag@kernel.org,
- abhinav.kumar@linux.dev, jesszhan0024@gmail.com, sean@poorly.run,
- marijn.suijten@somainline.org, arpith99@gmail.com, hverkuil+cisco@kernel.org,
- gregkh@linuxfoundation.org, sakari.ailus@linux.intel.com, j@metarealtyinc.ca,
- i@seaslug.moe, arpit.saini@oss.qualcomm.com, linux-arm-msm@vger.kernel.org,
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v4 1/1] drm/atomic-helper: hold modeset locks while resetting
- modes during resume
-Date: Wed, 30 Dec 2026 16:51:44 +0800
-Message-ID: <179862070428.11628.4758812110471766304@163.com>
-In-Reply-To: <179862070322.11628.10402328506565040959@163.com>
-References: <179862070322.11628.10402328506565040959@163.com>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJ7RmFuP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 460421F000D9;
+	Wed, 30 Dec 2026 08:53:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798620808;
+	bh=XHy+O8AZ/evEN2mNFSYpkGDGmKkBQR/67x690gpr96o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CJ7RmFuPTNwKxOrmkyD6nilAGb93rcvvuwGweebtwv/9p17wq2K+jB1jv6hrJl7ws
+	 vtP+0pOB6a1FBB/lpKipwB4f7gB5axr61YldfHECAJBhjv8nFYNUDnuzpo6Zommpcp
+	 n0bxzpEdHFIG8bVv4622Fk3afjFWkzcHe87Hfe+owl6TK7BUsfU2FI1KdOORUMDopN
+	 SZSKSu7Th+t2IhYXYLf7RnxLeTNWtPIrBm/jOofaaXjCHKs1vQOEti1DH2/sbp03Zz
+	 mrZbjzG3PrEatenpLvmBEtj85cFr5n34oa0Bmwq0rPsxTDfX+Q6rEwXaQj6hgSxxew
+	 WQYy9nKsll6Yw==
+Message-ID: <sashiko-outbox-292530@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "River Zhou" <riverzhou2000@163.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
+In-Reply-To: <179862004143.11796.9209166762188058381@163.com>
+References: <179862004045.11796.8543406607782416682@163.com>
+ <179862004143.11796.9209166762188058381@163.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -70,48 +60,118 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3fywfxjRrCXMmSQ--.61281S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF1fCw48CFWrZF48WF48JFb_yoW8Gry8pF
-	47KrZFk3yYvFs8Kan7u3WI9a43ua12yFWFgrs5tws3u3W5K3srZFWFqa15WFWUJryxuw1r
-	tr9Fy34UZF1UAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jqlksUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7AGhpWs0xiGMCgAA3X
+Date: Wed, 30 Dec 2026 08:53:27 +0000
 
-drm_mode_config_reset() destroys and reallocates the CRTC/plane state.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] ASoC: qcom: q6asm-dai: capture rate mask exposes 64 kHz and
+  drops 12/24 kHz
+- [Medium] ASoC: qcom: q6asm-dai: 96 kHz capture pinned to 5 ms periods
+  by 4096 B cap
+- [Low] ASoC: qcom: q6asm-dai: commit message S32_LE capture test
+  contradicts driver
+--
 
-drm_atomic_helper_resume() calls it before acquiring the modeset locks, so
-a concurrent atomic commit can observe or use state that resume is
-replacing. Move the reset inside the DRM_MODESET_LOCK_ALL_BEGIN() block to
-serialize it with atomic commits.
+commit 68f3842b8313fddd2f30cf3b6d0e98eabd9bd66e
+Author: River Zhou <riverzhou2000@163.com>
 
-On the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux 7.3.11,
-the horizontal color stripes reproduced on the 6th s2idle resume cycle
-without this change; with it, 100 resume cycles and a further 50-cycle run
-completed without stripes.
+ASoC: qcom: q6asm: allow 96 kHz capture
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+This commit raises the q6asm capture PCM hardware and frontend DAI rate
+limits from 48 kHz to 96 kHz using SNDRV_PCM_RATE_8000_96000.
 
----
- drivers/gpu/drm/drm_atomic_helper.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+> 7.3.11 and the corresponding board support: 96 kHz S32_LE capture was
+> recorded to a 768044-byte WAV file. The capture rate mask change was
+> compile-tested in the Y700 7.3.11 tree; runtime validation of this exact
+> mask is pending a reboot.
 
-diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic=
-_helper.c
-index 285aac355..d251f749e 100644
---- a/drivers/gpu/drm/drm_atomic_helper.c
-+++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -3920,10 +3920,9 @@ int drm_atomic_helper_resume(struct drm_device *dev,
- 	struct drm_modeset_acquire_ctx ctx;
- 	int err;
-=20
--	drm_mode_config_reset(dev);
--
- 	DRM_MODESET_LOCK_ALL_BEGIN(dev, ctx, 0, err);
-=20
-+	drm_mode_config_reset(dev);
- 	err =3D drm_atomic_helper_commit_duplicated_state(state, &ctx);
-=20
- 	DRM_MODESET_LOCK_ALL_END(dev, ctx, err);
+[Severity: Low]
+Does the S32_LE capture test match what this driver actually supports?
+
+Both q6asm_dai_hardware_capture and Q6ASM_FEDAI_DRIVER capture formats
+only advertise SNDRV_PCM_FMTBIT_S16_LE and SNDRV_PCM_FMTBIT_S24_3LE;
+S32_LE is playback-only since f29b683543cc ("ASoC: qcom: q6asm: fix
+24-bit PCM level via media format V4/V5").
+
+The message also notes that this exact rate mask has not been
+runtime-tested yet.
+
+> diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6as=
+m-dai.c
+> index 57cbce2bb0cb7..22418cf80accc 100644
+> --- a/sound/soc/qcom/qdsp6/q6asm-dai.c
+> +++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+> @@ -92,9 +92,9 @@ static const struct snd_pcm_hardware q6asm_dai_hardware=
+_capture =3D {
+>  				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
+>  	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
+>  				SNDRV_PCM_FMTBIT_S24_3LE),
+> -	.rates =3D                SNDRV_PCM_RATE_8000_48000,
+> +	.rates =3D                SNDRV_PCM_RATE_8000_96000,
+>  	.rate_min =3D             8000,
+> -	.rate_max =3D             48000,
+> +	.rate_max =3D             96000,
+>  	.channels_min =3D         1,
+>  	.channels_max =3D         4,
+>  	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
+
+[Severity: Medium]
+Won't leaving CAPTURE_MAX_PERIOD_SIZE at 4096 bytes pin 96 kHz stereo
+S24_3LE capture to 5 ms periods?
+
+q6asm_dai_open() enforces a 480-frame period step.  At 96 kHz and 2
+channels of S24_3LE (6 bytes/frame), 480 frames is 2880 bytes (5 ms),
+while 960 frames (10 ms) is 5760 bytes and exceeds
+CAPTURE_MAX_PERIOD_SIZE.
+
+ALSA hw_params refinement therefore pins the period size to 480 frames
+and caps the 8-period buffer at 40 ms, forcing 200 Hz
+ASM_CLIENT_EVENT_DATA_READ_DONE completions and q6asm_read() atomic
+allocations and APR sends.
+
+Since q6asm_dai_pcm_new() already pre-allocates
+q6asm_dai_hardware_playback.buffer_bytes_max (512 KiB) for capture too,
+raising CAPTURE_MAX_PERIOD_SIZE would avoid this cap.
+
+> @@ -150,15 +150,13 @@ static const struct snd_pcm_hardware q6asm_dai_hard=
+ware_playback =3D {
+>  		},							\
+>  		.capture =3D {						\
+>  			.stream_name =3D "MultiMedia"#num" Capture",	\
+> -			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
+> -				  SNDRV_PCM_RATE_12000 |		\
+> -				  SNDRV_PCM_RATE_24000),		\
+> +			.rates =3D SNDRV_PCM_RATE_8000_96000,		\
+>  			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
+>  				    SNDRV_PCM_FMTBIT_S24_3LE),		\
+>  			.channels_min =3D 1,				\
+>  			.channels_max =3D 4,				\
+>  			.rate_min =3D     8000,				\
+> -			.rate_max =3D	48000,				\
+> +			.rate_max =3D	96000,				\
+>  		},							\
+>  		.name =3D "MultiMedia"#num,				\
+>  		.id =3D MSM_FRONTEND_DAI_MULTIMEDIA##num,			\
+
+[Severity: Medium]
+Will switching both capture masks to SNDRV_PCM_RATE_8000_96000 advertise
+unsupported 64 kHz capture and drop 12 kHz and 24 kHz?
+
+SNDRV_PCM_RATE_8000_96000 includes SNDRV_PCM_RATE_64000 and omits
+SNDRV_PCM_RATE_12000 and SNDRV_PCM_RATE_24000, which were added in
+c061d1e4b2af ("ASoC: qcom: q6asm-dai: drop SNDRV_PCM_RATE_KNOT").
+
+Because soc_pcm_hw_update_rate() intersects q6asm_dai_hardware_capture
+and Q6ASM_FEDAI_DRIVER capture rates, userspace can now request 64 kHz
+and pass sample_rate =3D 64000 into q6asm_enc_cfg_blk_pcm_format_support(),
+even though Q6ASM playback and compress capabilities exclude 64 kHz.
+
+snd_pcm_hw_limit_rates() computes rate_max from snd_pcm_known_rates
+values rather than bit positions.  Using SNDRV_PCM_RATE_8000_48000 |
+SNDRV_PCM_RATE_12000 | SNDRV_PCM_RATE_24000 | SNDRV_PCM_RATE_88200 |
+SNDRV_PCM_RATE_96000 in both places keeps the 96 kHz ceiling.
+
 --=20
-2.43.0
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179862004045.11796.=
+8543406607782416682@163.com?part=3D1
