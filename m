@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655706;
-	b=iluZPCTEj/6jeVs0EWW96mAqMFzu6hErkcU8sszROUXKNkFwqcM+Iau1dyNJLO5atzlx
-	 aclbmZNbH0lGoWGxe+moqMSSKEWqj54jFlOTmvXd0tT3KdSMNLqLbMgzTPV2FE//Cl7qi
-	 nZUalC77Ni8K6CEq2Pf8IOR8bxBWnsh1saEhzgtIetqusEz70qvmoHwNqVzAe5rMeyLGP
-	 Xb7yMiqcJIwqpyeJJ6mJY3/s/pKXnNSkv/QuUrJeqJa7KwAcsEr3cps0AxzwkPP7ZtPOq
-	 R/mTrTqm2COSoO/l/5y8zvzanz8tf+4tfDPojKxN/t7SUGh+VeJTP+RdC/xb4pOsIUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655706;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=YyOwwLot5YOS1LmAT42DSWbu2hiX+Gxsk9UbEZMhLWw=;
-	b=qeb6XRyV7egUwdd5s9ZkM0UISEqCvRAe6M1PKkdJM6gumGLF55pxHk2Imlomw09z/gMh
-	 BVGC4gzsq/GwPsnGP8W3+2QMZGbgED6a34wwQw5q75pGF4QHOR96NewmksVcJSHpYpFek
-	 2vyEPJSSE0Joj31bz1b0nOX27O6a2pTe8oji02pF4EAudmdGvPCaJjGOwv6o9khlrZZgr
-	 ejq80ftlyGXtsdsfLvXPHEFu/bJHuPhAdXLVeUtqf6bU/eNsqyQBHfiQnuMNS/PBgYyKC
-	 gMfNGAJDnnPK1dXEkWCmQ6v5AYkpaOsq7WMO5X39wGl41Y7qPrd9eR5oTh9+TTe9bQQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="gmLSOA/n";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZxrkrhbB;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798655871;
+	b=Fqq1ySMKAFc8NromWdgV5eDZgiPRFvFArUbhKC7QzNl7Fl1RMh7x0+r7mH37JzeQuc1n
+	 5qyloWGjyuOt3EXTo147fgCRC/WDdeoQR3HkJUpozQ5rsqjE423vHrePPSbItCINn6V7/
+	 GZhFYQ+kv8mFVkgeurDfLJG31eQ+tsw2gm8KcDUizNkIztKeYY7kQ9kASR8+HVyjksxOy
+	 OmdYyqpJI0nE2S3Q8FCqqXg8DNjYcr6ZLh9FQjd5gUEksceM95TisMszFmX/QtCyzBNRV
+	 pqoolp309uJNT5LLZ8KMOYLLi/4dlzZsOfGs/mx4BDq6WwuSmLlOoEQ9qesPYKO3Tew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655871;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=APEaw7FZtaBgNmDfrUXmtpgkj0cQuQ73Nqo9XttN50Y=;
+	b=AtfhSIbLKlD+542U0IV/MP6KHao0dbNV98JwD3Uv5YSUGzQ4bdbPeqcYilAiuq5TmOuq
+	 0RRi2Xh/q+c411Ik/fSDVhefQzo65QK03RHgvA8Pn2QsdSq242XeQP4RnOjIIELog04LO
+	 VgrsPbAXZjeNrocyLI9sUK7T7o7v4mX3ygA8v1VojLb0bJJkBTmFOjmLoF1W3jnHUhoBc
+	 vFo+55hukWnvywaKI+fMSiZB7cFyEVnFbdZC3u3e1w5O8MNN0Buq4OSKFppfe/ngFrsRM
+	 PgqohQjZKdEJS0Ss+t6f1yXEMJGvUuZaXjHRh0Qf4E7Kf7jQr5rPkZrrq2aW/S+tvKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q+2UjL/f";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F38606A31F;
+	Wed, 30 Dec 2026 18:37:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+2UjL/f
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798655871;
+	b=b1P7PdcCAmaEcLIR1tw6BUZhM8P08cy7fNDH8z4MTp0D6M6zxLli83xzeJS8dq7o8I5v
+	 xwZxWmU4dq+SocWj8xc/zm7SInC5SkCm6v+6xb3H0h/1xcB8DhXxgX+GpAumt6pebuR1S
+	 PJNGvkBPLqp6OmDVLjfYCSXqEudzE2C7quqUACDP2JRQTrSev+BgaZpQcQmpnvAimgPik
+	 KqyJoyysoC31cLDfDORy/fEbpWJdCjqAekfCYaxwYg591wPfhL2tEso4IvDZPKeRhxNaD
+	 JHp6S1DSdCRFjukAUf1ixomNIV9gBTmGkVPGkyjahcx0wjrwzAKFarY3XnT4VFcjf6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798655871;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=APEaw7FZtaBgNmDfrUXmtpgkj0cQuQ73Nqo9XttN50Y=;
+	b=PWLBA9JPxF2SRBgeqzghGgLkuDqpUdomXcmYQQgSsoAMPyRT6r/q9nWLJlBAivzObO3V
+	 JoDfXzpC3BHCRL6YXQHGi20oUXW53eClEJe1EpuDQQPK9Cnqu7OteztRIrpOHya14pmXK
+	 3JPeYXCU7jmXv1p4782eq3Agd26Y262s0CE9lWLN6gmEmyPnDgCqH0O/4rQ128VHNp6GN
+	 LiYlSpnEbRuEwCFHMzb4P2z5N03Z2gpFxJ5Le6nLTZ1UxCui+husLvZSNaFfid8uyTfCI
+	 7MFvG8YpWxjSjTgBa6Sf0tNFpqQ4qlNrM83+SATZIZ9rtJvMfZWzXFrHZLzuEXQu+4Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94290606A683
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94290606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gmLSOA/n;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZxrkrhbB
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUIQ7UM4097247
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:35:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	YyOwwLot5YOS1LmAT42DSWbu2hiX+Gxsk9UbEZMhLWw=; b=gmLSOA/nDS4o4rIy
-	La96CpCz5nqlfbL160R4I9KzFSTDKCC0Q8zGGHyNAu+/mySl9UA8kcBZtDWmNDQd
-	UfsQIJVSafoklpynEDkgLYseCmzgVC9RobNGm0ABjv4ph7IsfkdzvR60TzHKAEeR
-	ojNU2RVesJ96HiHuBNREto3sDO5YbF4N5k2nEEby5HO/A77u1H3TjotFbt841z4/
-	H7S76s2hPzHscOHgBoQWaP2qMCpG+G1ntgmpeZflqKW1ezt77GD4/076KdX2qH/e
-	vBNnMnBgBsXJRjwTp+Z2e6fqypT4fxqqKI70fIy3xYfXyOrguSPJ04gOU+M0P6SG
-	RaKpDw==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jw3m1rn17-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:35:01 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e09abcc92aso4772304b3a.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:35:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798655701; x=1799260501; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YyOwwLot5YOS1LmAT42DSWbu2hiX+Gxsk9UbEZMhLWw=;
-        b=ZxrkrhbBAfaZKWJ4pSRJphjoJxX8xulBoYxqmx1lu/QmBieQEa3fdrbvo7nUC6r2gE
-         xWlPvXq07V/K5djhWHDlcKjIDjHnu4qg2/fDdsOetUpfHXwfcZkuAckoyne2TdUn5Sfb
-         8CkhHz1aQOBUTJvpaXMUzKKn8WbxDZsX3xA5EZ56wUs+qgPZdGVmn7aHJQxD0ZkCV2db
-         Gfueex3JtImMCbkzyvEy5IMst29vAS+LGqsVRx/AzR0LFczFnYL2ogsMW4KPNcQk9jbz
-         SI5JqBu5bLePaQQXKRkckjJFtJy9I+NqxyTgtfa6udNMMyBG+QFmHFK0Lq+T41ZkixGO
-         GUQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798655701; x=1799260501;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YyOwwLot5YOS1LmAT42DSWbu2hiX+Gxsk9UbEZMhLWw=;
-        b=GARFAVs3kPUfz9MAdHfQWObqp1RrYJL3hq0HA+Aei/ICOJP4XUKv/2dIxlw4QyUU4W
-         iKSZeoZmqvp1unLhBOkdydVRAUjmqO6IGMpF12l1B4vmqspaIj+YQrmDiFBxz5hyGDK+
-         UlTUSUCB4c0ndeshV0k4XUgejmElbyBnTKQoh/cvuszdS79AIB/5jDd82j3egUYHmMP2
-         naZ5E127wMVr0Ja8CUqnkldk7aoU4BYM9OAdabi6mlZnyo54T4CNhj5/n7ZY2IQaPS7W
-         jCREhjVg+KOaaC2HJFWu6GmGDQbkHHQbZVZXYXoUl/Rior+fbjttkFH6xSuGImsv+Ema
-         AHhQ==
-X-Forwarded-Encrypted: i=1; AL+hErFZP3DCdSDY+Qa+A5OgzURvbhGqm3niwTSeFdxxrrvU+ypS4HMRF3wAjQlEVckSUOec1oYo3eIrbVP6EeG0@vger.kernel.org
-X-Gm-Message-State: AB4q+uEOH6mOETVm3YQCph65sDATJa5FrtkdS+8iCKXl/1HdssNDkrYm
-	wVRwbWOG6jLf7tEx7r0IoPpbDZEcRToFtPTXoRAJ//892U9wrbR62iCs5OKTfrYscFIovLGHBGA
-	d6HZmwwBzamEkJAoDTcqQD0Al+sdRgWCSa9lKLhwoWHBdaYd/GAc5G4TlAE/GBj+6Qk1j
-X-Gm-Gg: AZFdTZeHHlOdiDR7R8KH2hLnza4kgYi8KoA3Y7krd7QxK4GNgTAbZg6PSxLCoQLVLpX
-	rcXj+RHddQCdHPUxAJeHtdCepet05VoXWsP67QzaT5EODho93Hu9oYT+ABm9UaUyD8R3NEU7b1E
-	WPMEvK5h2TymYberLLTR42rgv6O8/e4KM5wJEjZZ9eHiTBD+g+w5+MpA0TkqBSw3fBmLwXk752N
-	mPDrGP5SslB36CyjiXyzXhJkxTbLGHZ0M3wVZid0k9PZ6sTh3gE3mroS9xyQtkZnPjccdwH//LR
-	Z6bB0BBXTIakJL7dkabl739YZL3ATEtSTniVMMNQ6ZYGxY+LPyCgBgWNTWrgP1wUmKZsTFTQSYh
-	eC07iAgR+EOegZen7TITOiomnFy9GQLvk/M4/8+75p78yrQM5kJyI2e1YLK6ktgwRCkUmiCba7F
-	wmUKq/iPFw0iN/Bi3pQ0JG
-X-Received: by 2002:a17:903:41c1:b0:2f7:5b24:36b7 with SMTP id d9443c01a7336-2f772129431mr197300945ad.37.1798655700725;
-        Wed, 30 Dec 2026 10:35:00 -0800 (PST)
-X-Received: by 2002:a17:903:41c1:b0:2f7:5b24:36b7 with SMTP id d9443c01a7336-2f772129431mr197300645ad.37.1798655700080;
-        Wed, 30 Dec 2026 10:35:00 -0800 (PST)
-Received: from hu-bkalkond-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm224339825ad.28.2026.12.30.10.34.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:34:59 -0800 (PST)
-From: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-Date: Thu, 31 Dec 2026 00:03:51 +0530
-Subject: [PATCH v3 15/15] drm/msm/dp: clear MST DSC state before AUX
- teardown
+	by smtp.kernel.org (Postfix) with ESMTPS id E45651F000C2;
+	Wed, 30 Dec 2026 18:37:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798655871;
+	bh=APEaw7FZtaBgNmDfrUXmtpgkj0cQuQ73Nqo9XttN50Y=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Q+2UjL/fkeJyf0VO0hAkYpQNeeviLSxpiIh//k8fCeEaLRBGukFF9/5YCex774/uU
+	 h7+f2pUtDIk6lyNeCbwFytqliNLzzCInS+EJXs4yI8g7UlojJBEFIVCJcO1n0Ok4AW
+	 SLHSGyaPJAj57YqRSSKDiTWiz1IiFY0CwQK8aFYi3KH6+Ll7HwNtuscVi415Q6bjaw
+	 A1370XrlZEfNvn4GA/rrzL+MjYMDaszLydrH+F1gGGum+nLBzmc8RPC6pt31VNHy0K
+	 DnX8tyJ4vfKHxOAhWAvmz8YalFwME1zPc7HYW9G2SK0yq/bbozmrldgkZVQhNFOHkA
+	 UhML2CXJNpPQg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 417FA58C11;
+	Wed, 30 Dec 2026 18:37:50 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Subject: [PATCH net v2 0/4] net: ipa: Four small fixes
+Date: Wed, 30 Dec 2026 12:37:49 -0600
+Message-Id: <20261230-ipa-four-fixes-v2-0-b62d77b7ea6a@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,221 +85,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-dp-dsc-v2-on-mst-v10-v3-15-3fb43c2cd6d8@oss.qualcomm.com>
-References: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
-In-Reply-To: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Kuogee Hsieh <quic_khsieh@quicinc.com>
-Cc: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655622; l=6392;
- i=balaji.kalkonda@oss.qualcomm.com; s=20261001; h=from:subject:message-id;
- bh=FUGlRY17omq8RtRO+fbOtnsACGR82AE0pA5DEDvRrKA=;
- b=xBkJMUiD3uF2TcdiMWZhBBJcWxXxx3/E02b2UAiLJUGJ5mrL3j6WtdyKIJMQHezSdh2xseOGL
- xFvpxwJMFPXAKpE5IPsUB58qU2lt0pvQs6im1qwpefAFtg/9gYOB4MW
-X-Developer-Key: i=balaji.kalkonda@oss.qualcomm.com; a=ed25519;
- pk=U+unGox551qPLS2mzIlN+b5cHksxTMGPnDwePd6KEnI=
-X-Proofpoint-GUID: vsgFwpMhbMsh-j27tNRd5RnXTNOL9Ej5
-X-Authority-Analysis: v=2.4 cv=X+/Hu2Te c=1 sm=1 tr=0 ts=6b354ed5 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=O8rkq3X0JvQfXlpbtD0A:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX9u19cBY500ED
- 71o2yY+Jpgs2dWTimkan8rQYqgykTpa3Pj3v6y8ZlE4oCnfd8k9ThMzxv3SwYZdoqF8hfrgMx0I
- T0ywka/wqMUmZQHAfW3/LOc1D47OC5h0qel6EmJ2IYb0ed+a4TxPV1+cZW7pjzAA1VYcFgE7+l+
- v2HlifYicEz+5XR9ORF9MqEmJ4g5wvE/wD3wZkOMPKVxG79QIMrlUFqFNGC99a5emE2mgGSR3nd
- y/9p4FaG2leB98h0vHOSsJj1sVA7+VSRuTlRf0maSmSjMsOAdMFbM1a0eDiQaAzhh3dKM3Ly1Kg
- Qn7555ZdaCMFoBV2NXRpVv5oB6s/rNRIeTAcHDeHJCB9X0kYJzF71uP229GUHKhqojj5jlzMIdu
- TWfW1dSHtgSFp05oJ5nhB0FKz+jBXDH+xo9l1OfYKUo36eobpLD65n5v/MWL8yinFqD0ktPzn2T
- W4I8DxwuXlK2JGBB0Ww==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX6caO4tPXOUJD
- pmTOi213z4KlV8i3z3VvEpw2BTtWlQTlEifI0bJe9WLIcjCu3DvNyKnB4PSXh2dLAwCvWilAblj
- jlaIw+yj+pTDwPvGhOV2SGS5EB2UvHo=
-X-Proofpoint-ORIG-GUID: vsgFwpMhbMsh-j27tNRd5RnXTNOL9Ej5
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_04,2026-12-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 clxscore=1015 malwarescore=0 phishscore=0 lowpriorityscore=0
- bulkscore=0 priorityscore=1501 adultscore=0 suspectscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300071
+X-B4-Tracking: v=1; b=H4sIAH1PNWsC/3WNwQ6CMBBEf4Xs2TW0IAVP/ofhUOkCa6QlLRAN4
+ d8tePY4M29mVgjkmQJckxU8LRzY2SjkKYGm17YjZBM1yFQWQsoSedTYutljy28KqCp5Mbo0gjI
+ NsTR6OoLYuYOlCeqfGebHk5ppn9qxnsPk/Oe4XcQB/3tYBKZY5HlbVplSpMytGzS/zo0boN627
+ QuqDRjTwwAAAA==
+X-Change-ID: 20261228-ipa-four-fixes-7925da8d1e3a
+To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, Philipp Weber <kernel@phwe.de>, 
+ Amit Bashan <bsnmyt594@gmail.com>, netdev@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655869; l=3228;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=1v7ne+VOSbU+6/16p9dv9UMZlqOGvkW403+kS+VnYoU=;
+ b=zOHrS8DGk+jIpb82D1VZWgmn4mUJX6IKY6oRRm3oXNfm+hngRpvw7a2PSdns6llWFDbW7u79K
+ rC+VIrl92TAC+DoJelmUJHGW5+9sMFPN9Pp0M/daTm9npC9HGzWG2Pu
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
 
-MST topology disable and HPD unplug need AUX transactions to clear branch
-decompression and pass-through state. Disable the MST topology before
-turning off AUX transfers, clear cached DSC state while AUX is still
-available, and avoid redundant DP_DSC_ENABLE writes.
+Four bugs found by reading the driver while adding support for another
+IPA version. Each patch stands alone.
 
-Keep physical branch decompression enabled while individual streams are
-modeset and clear it only during full MST teardown.
+Patch 1 matters after a crash of the modem: the wrong entries of the
+filter tables are reset then, and with IPA v5.0 and v5.5 one of the
+writes lands in the next table. Patch 2 is about cleaning up after an
+error while probing. Patches 3 and 4 are about the messages exchanged
+with the modem.
 
-Signed-off-by: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+Philipp Weber found that the bug of patch 3 does not need a modem: any
+local process can trigger it. Thanks for that, and for testing patches
+1, 2 and 3 in QEMU with a simulated GSI: the bugs are gone with them [1].
+Patch 4 was not covered by these tests.
+
+Philipp Weber and Amit Bashan are also adding the missing length checks
+to qmi_decode() [2][3]. Both ask that patch 3 is merged first: with the
+checks alone, a request with four or five of the optional fields would be
+rejected instead of answered.
+
+This series is compile tested only by me, for arm64 with W=1, after each
+patch. The same four changes have since been in the 6.18 kernel I test on
+a router with an SDX72, together with patches that add its IPA version.
+The modem starts, passes data and comes back after a simulated crash
+there. That shows no harm done, but it does not test the bugs: I have not
+seen any of the four happen on hardware.
+
+The limits for reads in QSB_MAX_READS had a bug as well. It is fixed
+already, by commit 28180aece46c ("net: ipa: preserve DDR QSB_MAX_READS
+fields when configuring PCIe"), so it is not part of this series.
+
+A question, as I have no hardware to try it on: the limits for IPA v5.5
+in ipa_qsb_data[] look as if reads and writes were swapped. The driver
+has no limit for writes, and 12 (DDR) and 8 (PCIe) for reads. The vendor
+driver has 12 and 8 for writes, and 16 for reads, which does not fit the
+field and becomes 0, no limit. Is that on purpose?
+
+This work was written with Claude, an AI coding assistant, from the
+analysis to the text.
+
+[1] https://lore.kernel.org/netdev/20261229113745.322359-1-kernel@phwe.de/
+[2] https://lore.kernel.org/all/20261229114547.322819-1-kernel@phwe.de/
+[3] https://lore.kernel.org/all/20261221173015.381607-1-bsnmyt594@gmail.com/
+
 ---
- drivers/gpu/drm/msm/dp/dp_display.c | 25 +++++++++++++++-------
- drivers/gpu/drm/msm/dp/dp_mst_drm.c | 42 ++++++++++++++++++++++++++++++++++---
- 2 files changed, 56 insertions(+), 11 deletions(-)
+Changes in v2:
+- Patch 3: describe that a local process can trigger the bug, with the
+  KASAN report from Philipp Weber, and add Cc: stable.
+- No code change in any patch. Rebased on net.
+- Link to v1: https://patch.msgid.link/20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index bbbabe2dc588..6a110f98bbe4 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -560,19 +560,33 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 	dp->link->link_params.num_lanes = 0;
- 	dp->link->link_params.rate = 0;
- 
--	msm_dp_aux_enable_xfers(dp->aux, false);
--
- 	drm_dbg_dp(dp->drm_dev, "Before, type=%d sink_count=%d\n",
- 			dp->msm_dp_display.connector_type,
- 			dp->link->sink_count);
- 
--	if (!dp->plugged)
-+	if (!dp->plugged) {
-+		msm_dp_aux_enable_xfers(dp->aux, false);
- 		return 0;
-+	}
- 
- 	/* Don't forget modes for eDP */
- 	if (!dp->msm_dp_display.is_edp)
- 		drm_edid_connector_update(dp->msm_dp_display.connector, NULL);
- 
-+	/*
-+	 * This handler only runs on physical unplug, so the sink is already
-+	 * gone by the time we get here. Disable AUX transfers before tearing
-+	 * down the MST topology so drm_dp_mst_topology_mgr_set_mst()'s
-+	 * DP_MSTM_CTRL write (and any DSC-clear writes) fast-fail with
-+	 * -ENXIO instead of retrying against a dead link for seconds.
-+	 */
-+	msm_dp_aux_enable_xfers(dp->aux, false);
-+
-+	if (dp->msm_dp_display.mst_active) {
-+		msm_dp_mst_display_set_mgr_state(&dp->msm_dp_display, false);
-+		dp->msm_dp_display.mst_active = false;
-+	}
-+
- 	/* triggered by irq_hdp with sink_count = 0 */
- 	if (dp->link->sink_count == 0 || !dp->msm_dp_display.link_ready)
- 		msm_dp_display_host_phy_exit(dp);
-@@ -587,11 +601,6 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 						 dp->panel->dpcd,
- 						 dp->panel->downstream_ports);
- 
--	if (dp->msm_dp_display.mst_active) {
--		msm_dp_mst_display_set_mgr_state(&dp->msm_dp_display, false);
--		dp->msm_dp_display.mst_active = false;
--	}
--
- 	/* signal the disconnect event early to ensure proper teardown */
- 	msm_dp_display_handle_plugged_change(&dp->msm_dp_display, false);
- 
-diff --git a/drivers/gpu/drm/msm/dp/dp_mst_drm.c b/drivers/gpu/drm/msm/dp/dp_mst_drm.c
-index b45b9445e1a8..c0ca50930860 100644
---- a/drivers/gpu/drm/msm/dp/dp_mst_drm.c
-+++ b/drivers/gpu/drm/msm/dp/dp_mst_drm.c
-@@ -662,18 +662,22 @@ static bool msm_dp_mst_aux_in_use(struct msm_dp_mst *mst,
- 
- static int msm_dp_mst_dsc_update(struct drm_dp_aux *aux, u8 flag, bool enable)
- {
--	u8 value;
-+	u8 old, value;
- 	int ret;
- 
--	ret = drm_dp_dpcd_read_byte(aux, DP_DSC_ENABLE, &value);
-+	ret = drm_dp_dpcd_read_byte(aux, DP_DSC_ENABLE, &old);
- 	if (ret)
- 		return ret;
- 
-+	value = old;
- 	if (enable)
- 		value |= flag;
- 	else
- 		value &= ~flag;
- 
-+	if (value == old)
-+		return 0;
-+
- 	return drm_dp_dpcd_write_byte(aux, DP_DSC_ENABLE, value);
- }
- 
-@@ -716,7 +720,8 @@ static int msm_dp_mst_set_decompression(struct msm_dp_mst *mst,
- 		enc->dsc_enabled = true;
- 	} else {
- 		enc->dsc_enabled = false;
--		if (!msm_dp_mst_aux_in_use(mst, aux, false))
-+		/* Keep physical branch decompression on until link teardown. */
-+		if (aux != mst->dp_aux && !msm_dp_mst_aux_in_use(mst, aux, false))
- 			ret = msm_dp_mst_dsc_update(aux, DP_DECOMPRESSION_EN, false);
- 		if (passthrough && !msm_dp_mst_aux_in_use(mst, passthrough, true)) {
- 			int passthrough_ret;
-@@ -958,6 +963,7 @@ void msm_dp_mst_stream_post_disable(struct drm_encoder *encoder,
- 	struct drm_connector *connector = drm_atomic_get_old_connector_for_encoder(state, encoder);
- 	struct msm_dp_mst_connector *mst_conn = to_dp_mst_connector(connector);
- 	struct msm_dp_mst *mst = mst_conn->dp_mst;
-+	struct msm_dp *dp_display = mst->msm_dp;
- 	struct msm_dp_panel *panel = msm_dp_mst_panel_from_encoder(mst, encoder);
- 	struct msm_dp_mst_encoder *mst_enc = &mst->mst_encoders[panel->stream_id];
- 
-@@ -965,6 +971,26 @@ void msm_dp_mst_stream_post_disable(struct drm_encoder *encoder,
- 
- 	msm_dp_display_atomic_post_disable_helper(mst->msm_dp, panel);
- 	msm_dp_mst_set_decompression(mst, mst_enc, false);
-+
-+	/*
-+	 * msm_dp_mst_set_decompression() deliberately leaves the physical
-+	 * branch's own DP_DECOMPRESSION_EN set across stream teardown so a
-+	 * sibling stream sharing that branch AUX doesn't see it toggled off
-+	 * and back on. But once this was the last active stream, no sibling
-+	 * is coming to turn it off later: msm_dp_mst_clear_dsc_state() only
-+	 * runs on full unplug, not on an ordinary DPMS-off/suspend that
-+	 * leaves the hub connected. Clear it here instead of leaking it on
-+	 * until the next hot-unplug.
-+	 */
-+	if (!dp_display->active_stream_mask && mst_enc->dsc_aux == mst->dp_aux &&
-+	    msm_dp_aux_is_link_connected(mst->dp_aux)) {
-+		int ret = msm_dp_mst_dsc_update(mst->dp_aux, DP_DECOMPRESSION_EN, false);
-+
-+		if (ret)
-+			drm_warn(dp_display->drm_dev,
-+				 "failed to clear physical branch decompression: %d\n", ret);
-+	}
-+
- 	/*
- 	 * The port's dsc_aux/passthrough_aux can be freed on hot-unplug; drop
- 	 * these cached pointers now so a later clear-all pass can't dereference
-@@ -1219,12 +1245,22 @@ int msm_dp_mst_resume(struct msm_dp *dp_display)
- 	return drm_dp_mst_topology_mgr_resume(&mst->mst_mgr, true);
- }
- 
-+static void msm_dp_mst_clear_dsc_state(struct msm_dp_mst *mst)
-+{
-+	guard(mutex)(&mst->mst_lock);
-+
-+	msm_dp_mst_clear_dsc_state_locked(mst);
-+}
-+
- int msm_dp_mst_display_set_mgr_state(struct msm_dp *dp_display, bool state)
- {
- 	struct msm_dp_mst *mst = dp_display->msm_dp_mst;
- 	int rc;
- 	bool mst_fec;
- 
-+	if (!state)
-+		msm_dp_mst_clear_dsc_state(mst);
-+
- 	mst_fec = state && drm_dp_sink_supports_fec(mst->panel->fec_capability) &&
- 		dp_display->dsc_caps.num_encoders &&
- 		msm_dp_wide_bus_available(dp_display);
+---
+Christopher Griffin (4):
+      net: ipa: Reset the right slots of the filter tables
+      net: ipa: Clean up the right channels when gsi_channel_init() fails
+      net: ipa: Make room for a full INDICATION_REGISTER request
+      net: ipa: Send the plain size of the statistics regions to the modem
 
--- 
-2.34.1
+ drivers/net/ipa/gsi.c         | 8 +++++---
+ drivers/net/ipa/ipa_qmi.c     | 4 ++--
+ drivers/net/ipa/ipa_qmi_msg.h | 2 +-
+ drivers/net/ipa/ipa_table.c   | 6 ++++--
+ 4 files changed, 12 insertions(+), 8 deletions(-)
+---
+base-commit: 750d641b34bd02d1cf4d6c57919585f72db142d2
+change-id: 20261228-ipa-four-fixes-7925da8d1e3a
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
