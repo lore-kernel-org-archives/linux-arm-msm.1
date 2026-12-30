@@ -1,124 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798607458;
-	b=0r1b65IRyqeDru+Puv4ic/yNqpdLShDAhzyBypSmVi7JWPx7aRMDv5WxUeRaxJ9k/8Cm
-	 Wr2k1ExwFZWPWHGbeuoily9nnKaWnqJ0J5M9qRRm6pfAwfEvRwFPJirHelvomWhnNUf49
-	 0byH98xE35ofEHwAZCEKOpvQ7fP8ZgTMgqSdq08GXubJ9y5lxa0u5MqHGSX/wez/rVz4H
-	 LsXYDLrcSQHEzSIoeCXFp9mn5p1ZZzUZ9f1kYEIbqAKyel9uNZ0thxUxILNtZu0H0t5Pr
-	 5eFHwETHry7Q7clgS3Wbm0S4MMgSRdxx9MEqAxjnFe8NHBebTrHpNWij7U74+U24JrA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798607458;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=hyOaW6aafvnZemf6NbpwE1M/HXhfJY0p8AVfsCGnAI8=;
-	b=dWjdzeoBp2rCktTskn6Y8iX+kdunZWvUehV8slgyeoWDxdHqYc57KjO0m0bocOlixCp5
-	 Wf+hYZloYVsS1gXZBFAvVhk8S5BW/dGv+BiZxw9UEcwOrLEjuUigbjQEB1SzxvK63rBzC
-	 5H3gqWpWKNmmhqAWNMEgM/BfDOTL3GjUPR6RKDJipxl/dAIUiX0VWVkJhAA4wyAQ1wW5K
-	 xXIPi+rLf9gLw7X6s8J0ELslWTJUALD0nx0aRPLPOTMueXzYh2X4Va9zSraxkhSKXKv4T
-	 Cd5uDXSAjx6iNsZO9bQDlTEGs5nklLCBRiKd+cyOjNcscs2u0d6yWT5bDw9rCvjFY1g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hiiTZXYV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DKmdzt3W;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798608646;
+	b=iEIAELws03CKgufA97fs/aS+xfgYOjA4U6mEn0YzRzjxWqjUkTKv50ad/ADtnc8L9rKk
+	 nTIFTnkV5YO64gvSbnlItiBW4Gby9veQp4mdc2cmdRpc0scmE5H3dNCV2dPq0z/jYGJc9
+	 A3lkds9XO1IzFI1SQxjgvR7grKjcRkjPxySwXotxrq/cVaXA0CvS4XY74Qx3zWNTZIW/o
+	 mf5S7j67/0QBusjTApCS+DlkLCS6sigsG8CYSznwDUYLz4ELR5IU+iX7qxSx24B+ReRM/
+	 wQO3xuI75Vxeca3IX/r2H4FXVvbHlh6vqsWCGAoFBe/up4rkcerKB2+qkKqGjsFW/Iw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798608646;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=20ZhNs8syK8WQJQDp8UD1D3XA1PP9dkzwaqbhg6taW8=;
+	b=CdHQY3eGsA1jLocB/EEnqvimVeutGYVILo0wLs3UMIHUx+r/d37uEXyUdwHhGv0O15t+
+	 UYmhTJBW5TmT77TSVx2Nd+rdHbzLuu4qyD+16VRtmhdpe8wT5M8F68IjRvL7iRiMXa8jD
+	 9OmONBEwz5GxvGOMpUD2w0rsC7DKUyyHSTYNjhISOenmjSIb+LAqKGy773wj1lPttM5mU
+	 YQfW1TYD1u/JW9MaI7sG8/drafPyVI/iaXP5GQeov94VJIbZQzsV6d/dvfDhd+VevgVTV
+	 3shAralWxySXRoOBRepUkwckuKpMyD3ZSN4oAyX/KgUWL+MAYVwytaPFpyvh88zPW5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQMj++gN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35671606A31F;
+	Wed, 30 Dec 2026 05:30:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQMj++gN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798608645;
+	b=O77qCRsDeDiP0mY48+/gWXKZIVGInuxWPoTBhzvKAaAZULmKv7u/qvllUMdCyOsHx+vF
+	 9uL23iiB/Nd1OURnEAQCmsMtckhFyn5WbIeCD/bvFrGcP7hXyzVRM/zTiKxSaDVeNInak
+	 osolMfNNk4i1D9jgxFH5PGgtwMOwzbMr/34lnr7qy7/bdM9I3EMFL6mTS4mL7Mc24Pt98
+	 8WwB0CXlfESrGrJgWZb4DKsDMEvl/pNV0igO/Cg3ayqKfxKanj1p03Z+I4w1vLklfT/xj
+	 atuOWAupNziH6DIH8B55u1ePku1/BZChuteyA9a/U+08T0SsEGHtOUNpO55kkxNIKnw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798608645;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=20ZhNs8syK8WQJQDp8UD1D3XA1PP9dkzwaqbhg6taW8=;
+	b=uIdJFjvbtrOCeKpzgKTJqWogKY65CNXDXnZKe5kbekyB7Cr6Z+vB/+jMfmP3urPoaj0f
+	 SnefaQ6tmWKyVWx4HmG9M4AzWmNozG9MlqdcO3qaBj4Zt/i8Bfvlp5fAtZ93V+48d2S3+
+	 TYMedMD5HBOeqydqvFuw8svT3w3mnoUW86Nvgo1bNfILBOVLaUvtLwsCcED13Ti6mVyHe
+	 eIhtkG2uRKHKDXp/Ju734CyORg19Mb+UpPV3IBSvkuokHlzLM+qvx1TPLw839GzKU1geT
+	 TXZ2wGsFOLvFDVVzG8s+QI/oUdWIO8dle0WcA6+t8LLbtbBFII2DcHEtut1j6OsBkIg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4594E606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 05:10:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4594E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hiiTZXYV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DKmdzt3W
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbtMY1367832
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 05:10:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=hyOaW6aafvnZemf6NbpwE1M/
-	HXhfJY0p8AVfsCGnAI8=; b=hiiTZXYVotm73r1vlGVyxBLQKyavgWiqMRL5WhWi
-	Rkq7YC2YsNUx+0ExbsrI6KZM/WXMLfW/iyYo1W0HCoyYtfgfyNts8Rn8YB/puFav
-	OVT8Go94n4wVlOmWLdKd+diyjiyQuVs7J+ceE1mOUkN8xB96nZ9Frhwa47YBDzMP
-	tdN8se3hHsnmZPzjsvVgjs2QYuEXt2Sz8Sd7GgZ+sY8HcDal9oxp6mbu7J+t+V0D
-	s368m53J0ak0N9dg74RjchZkqiuJX3xdXo3c7Lvzc3NGbdgjXel9sO+fRmJyWMTx
-	gEjZj5eZlMZTLLBeLH7VXnP85iW300Grh0AVdMINB9ai9g==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvf89j2y8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 05:10:57 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bbfd324fd9so4804302a91.1
-        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 21:10:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798607456; x=1799212256; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hyOaW6aafvnZemf6NbpwE1M/HXhfJY0p8AVfsCGnAI8=;
-        b=DKmdzt3W3bKXfZAh0pX73YDqj6dsIi87uuTNU3AFLCxiY1h22cDTQzMVayB425mcGc
-         ewhO9Ir/HnqXDEBA48nCxgernqhEV4fWYo1Y4mAUnta1Y4VzlnZDmaWIe3kRX7P9pYk5
-         Eg+6QCA6HIqX4/KzW8z9VhXPZxMAf7Tp/SmnBHAyi5ZiAjX+UdLSQST2maZTUc7pYWDz
-         WXVh67Ew5aW8g3qxm+vU/lX/aQnLTFB3hPDmTiYHSMErb6qN2fpo7swza5gGRtlCOTDz
-         l1XS0V1EBd2ftDSzt+/VJGFN+E+MCR88JsurhgGzyTYpqQNdCSuGhKsCeCYlO1JLEPij
-         Yd9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798607456; x=1799212256;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hyOaW6aafvnZemf6NbpwE1M/HXhfJY0p8AVfsCGnAI8=;
-        b=qPkqidYxjrMVePrEE1Kdhxaj55Gs0AeHkgV50lT059K5sFQB7ZDmcrVNl9r9zCHElr
-         BlyRVqUmuf1hAWgY0dSjkgEsKbNkttwVGBD1tvrQOwEjWt89YUrDNOg8xM7+nHcNGKDI
-         CoMIdRT436tcYMRImJGvjw1+CoVw80oJgrKJC1VhVUCVCwvwKK+NNtzZz4N+KDTEFRjA
-         Rn7jzbEUCRT/docicLG3QGth7Uwi0189OEVMJJ7v85OCmUXypcVlYn+1ruG3MhEg3Pwp
-         Fq4wYwqh7eARijdNesWXAsb/+h+hr3yHlt/agQSQOl9I+k25HfFXcB/p5/lu04aqGVZA
-         j8YA==
-X-Forwarded-Encrypted: i=1; AL+hErEPRfRjr2F/uYIwoHA6K8LDWt/etKAidfKQNcD6OzZW03ch3Nr/XFuzf5SVGJYC6rfTeseai1P7IsuZIASm@vger.kernel.org
-X-Gm-Message-State: AB4q+uE78pokbXiUTN3f8lDr8NDwY+7FVr005lj48UVamq6mbd04J/7H
-	8puRukMs4SG2dy+IkwOxHE1ezAbbxgQvxcbGooFKNeZvKJ4MIoB5hX0y0+OnNWlvqS2Nokpw1W+
-	AI9/BfVfPk9DkhGyY46O2T3DgHSh9Dq6korF31o53eUc23jboVCHFoJ5shklIVl76Y7wY
-X-Gm-Gg: AZFdTZdkjoiarv9dzkXxto9MGpnGTbhqAmRbTT61KW/dyp4D4HP9z95FfRFUrjXTgtQ
-	SBAqtLhbPD9KqNFL9/iCbu0iCCmxBswIylTnVQwC6MMPAqbIS8RrD5VK3FCcts3Uqpaln87TKgv
-	o8t5EoxlWSuHBgiLH/o/o4VCNnep5+xL7YsW1ns+stlBmaeXQxy6nSXZjEGBd4EnFh/od3oVk4d
-	J90Ji8nRwNF/Xjr/obgysO5uc+3R+0VddEtQZ8U6v4TtTdxNZ9WQjPJzM4DiDYyujsLn2JHaedX
-	qb0LzY7doLLcw6HweoCLZsReywjvGzFargKsw61I54DBJSSLr8PL1MIN6Yfi/iLC1+k5EgaidF7
-	4Fes8sspLDMa5va5FJHoSakivAmSH+/MQkvYyd0VNfBYT+NyO1j8s3/X5vKLClC4bdNJkD1DuKr
-	jRFodXoCexDQ==
-X-Received: by 2002:a17:90b:35cc:b0:3b9:7d93:16b9 with SMTP id 98e67ed59e1d1-3bbbb49a178mr19460042a91.45.1798607456038;
-        Tue, 29 Dec 2026 21:10:56 -0800 (PST)
-X-Received: by 2002:a17:90b:35cc:b0:3b9:7d93:16b9 with SMTP id 98e67ed59e1d1-3bbbb49a178mr19460022a91.45.1798607455499;
-        Tue, 29 Dec 2026 21:10:55 -0800 (PST)
-Received: from hu-raryan-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm41042283a91.13.2026.12.29.21.10.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 21:10:55 -0800 (PST)
-Date: Wed, 30 Dec 2026 10:40:49 +0530
-From: Raj Aryan <raj.aryan@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org,
-        Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
-        Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
-        Raj Aryan <raj.aryan@oss.qualcomm.com>
-Subject: Re: [PATCH] arm64: dts: qcom: Add PM4125 charger node and shikra HS
- phy bridge
-Message-ID: <azSSWU+CdmsuetNd@hu-raryan-hyd.qualcomm.com>
-References: <20261126-smblite-dt-v1-1-0f4f4401db3b@oss.qualcomm.com>
- <3ff3cc25-dee1-4283-9789-788bb387e395@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 0587F1F000D9;
+	Wed, 30 Dec 2026 05:30:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798608645;
+	bh=20ZhNs8syK8WQJQDp8UD1D3XA1PP9dkzwaqbhg6taW8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iQMj++gNuYLOWWthdnFd/1/uBcTp2ukv3bC9ek41Ui0gXWo6yROf3x8ahhhdqZv/a
+	 tkaIormg/yq/XNDe0qjOgf2QkGUSJGQFn/PNqsqEH1wLrY/b24D/BFX1StE4Iq2v21
+	 jUfhZMLUN4gtS1fbie8CE4v7rxRU4H5JQcLfKzUPjCEjDp8J5MZqicsThhOwK45l7X
+	 Tsso7bi7eL6j2rqP3lLc25/mlHjmghMGwr+ILRKJJ23DKpYT30QP6b1CQeD4ux35NK
+	 QMdmLuVHw7QkZpIdYO9pIWGPpI8eZyJQwd3xJFYJkvXNABNAdDWGRA1LJpQ038Pi5s
+	 IAYLOFzfaesXw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 759AF589E7;
+	Wed, 30 Dec 2026 05:30:44 +0000 (UTC)
+From: Sirius Crimson via B4 Relay <devnull+crimson1984.foxmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 13:30:40 +0800
+Subject: [PATCH] remoteproc: qcom: pas: reassign SM8650 MPSS memory on
+ restart
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -128,77 +83,343 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3ff3cc25-dee1-4283-9789-788bb387e395@oss.qualcomm.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyMCBTYWx0ZWRfX3fdom4WmjCuL
- x4ZuR3GsHehFHYDs0x7fMRr5v3xFnUw6ogkiU+KUAx8ODRfOTDc86YiwRwhenjO2JFamCMrl0qu
- lOo+XOrO1/jQy8rY4PgJq/ZiBSx2MqaQfW69QU8+2vqRYtLUtnSZL5eEFyaZnr79Xfh2U9CB+jq
- 3CFUKdyGKI13oiEgGgoD6aXPGc61OcsDGB3yU2gqf0+9zGDVUspNV7VHHU/eHTvXWVMHgeFSMMx
- aerN3J4y1fc/g3Z220/c/hp9HgYO/rZ2F4ItPndScRcmDWrDx/Gqs/yW1S4bO5lLeWKTOOhsl5Y
- bM1aacb+gaFG6N18iSb4bUy1CFjAmohXSPYBF0I9vtO6lOORFfssZCSDEKIe0IZPeVFLMXrQNbj
- KqnZfp932vqK9u7ifh5q1mM4n3OY4TSus6oOOT6ALoghzKUnoohYz7RbNUEKLlsk7PXkRdrV19D
- d3UniJ2pMW8/aMbnORw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyMCBTYWx0ZWRfX5F/jc2aGc2VG
- vIlOgTsmUuEp2J9JPU4QPwBUHBsK9iQas5B/4suocWgpkdDenyeGt1tzfVfHBUC9+BEORDjTEt8
- hfcGqUcQgL5/dog6CIUtmU6E+4mtHHw=
-X-Proofpoint-GUID: rnfWGn1UCVgEehCauMjcKi3HoTfoCjUt
-X-Proofpoint-ORIG-GUID: rnfWGn1UCVgEehCauMjcKi3HoTfoCjUt
-X-Authority-Analysis: v=2.4 cv=LPzz05W9 c=1 sm=1 tr=0 ts=6b349261 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=pzrhpDlnpKhxDaXGNOkA:9 a=CjuIK1q_8ugA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 phishscore=0 bulkscore=0 adultscore=0
- malwarescore=0 lowpriorityscore=0 spamscore=0 impostorscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612300020
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-sm8650-pas-dsm-ssr-v1-1-9a099f301130@foxmail.com>
+X-B4-Tracking: v=1; b=H4sIAP+WNGsC/x3MMQqAMAxA0atIZgNpxVq9ijiUGjWDWhoQQby7x
+ fEN/z+gnIUVhuqBzJeonEeBqSuIWzhWRpmLwZJ1xjaEunvXEqagOOuOqhk9hY5c7HwfLZQwZV7
+ k/qfj9L4fBkuqFWQAAAA=
+X-Change-ID: 20261230-sm8650-pas-dsm-ssr-80a706c789c2
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Sirius Crimson <crimson1984@foxmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798608642; l=9773;
+ i=crimson1984@foxmail.com; s=20261230; h=from:subject:message-id;
+ bh=hU1x6IFjD7maqd21tSmbjPmuFOtbBfFp4Tnh4WbYsVg=;
+ b=0U9kCsRAu7jbqExrNo1T2TprpTLedyJkrt4Gmy3yU2TMLX98e989YG/fbgf5rIqG3KSobglnt
+ 8BTce1jLV4PDCqAhDMFixXkOIh6psZUQcMwGuPcn60SJ7xGw0xLnAWk
+X-Developer-Key: i=crimson1984@foxmail.com; a=ed25519;
+ pk=Vh5nVWrfRy/LcI5rN1cHSVP6EOgYk0snlrCyp5JKRIo=
+X-Endpoint-Received: by B4 Relay for crimson1984@foxmail.com/20261230 with
+ auth_id=2052
+X-Original-From: Sirius Crimson <crimson1984@foxmail.com>
+Reply-To: crimson1984@foxmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 05:20:43PM +0100, Konrad Dybcio wrote:
-> On 11/26/26 12:05 PM, Raj Aryan wrote:
-> > PM4125 integrates an SMBLite switch-mode battery charger. Add its
-> > charger node to the PM4125 device tree and enable it on the Shikra
-> > CQM SOM.
-> > 
-> > Shikra's primary HS phy endpoint was wired directly to the dwc3
-> > controller, leaving no place to switch the USB role at runtime.
-> > Route it through an intermediate connector/controller port pair and
-> > mark the phy usb-role-switch capable, needed by the upcoming QUSB2
-> > charger-detection work.
-> 
-> The 'and' in the commit title shows a good boundary to split
-> these patches on
->
+From: Sirius Crimson <crimson1984@foxmail.com>
 
-ACK.
+On Qualcomm SM8650 (tested on Xiaomi MIX Flip), leaving the two MPSS
+DSM regions (mpss_dsm_mem, mpss_dsm_mem_2) and qlink_logging_mem
+assigned to QCOM_SCM_VMID_MSS_MSA across a modem shutdown causes the
+SoC to reset shortly after the next modem boot, before the QMI
+handshake begins.
 
-> 
-> > 
-> > Signed-off-by: Raj Aryan <raj.aryan@oss.qualcomm.com>
-> > Signed-off-by: Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>
-> > Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-> > ---
-> > This DT patch require driver and binding changes for SMBLite extension
-> > and charger type detection to work which are already posted.
-> > - Depends-on:
-> >   https://lore.kernel.org/all/20261126-smblite-charger-for-pm4125-v2-0-20656509518b@oss.qualcomm.com/
-> > - Depends-on:
-> >   https://lore.kernel.org/all/20261111-shikra-qusb2-charger-det-v1-0-5a9d919c66b5@oss.qualcomm.com/
-> > ---
-> 
-> You can get the PM4125 charger node in without having to wait for
-> the PHY patch. I'd actually prefer if you sent the PM4125 change
-> in a series together with the charger driver.
-> 
-> Konrad
+Stock SM8650 firmware expects these regions to be reclaimed back to
+QCOM_SCM_VMID_HLOS when the modem stops and reassigned to
+QCOM_SCM_VMID_MSS_MSA before the modem is authenticated and started
+again.
 
-ACK. I will send the PM4125 DT change along with charger driver.
+Split reserved-memory resolution from SCM ownership transfer and tie
+SM8650 MPSS region assignment to the remoteproc start/stop lifecycle:
 
-Thanks & Regards
-Raj Aryan
+- Resolve the shared/assigned reserved-memory regions once at probe in
+  qcom_pas_init_assign_memory_region().
+- Add region_assign_on_ssr to struct qcom_pas_data/struct qcom_pas and
+  enable it only for sm8650_mpss_resource when the primary compatible
+  is "qcom,sm8650-mpss-pas", so fallback compatibles (SDX75, Hawi)
+  keep probe-lifetime assignment.
+- Assign HLOS -> MSS_MSA in qcom_pas_start() after qcom_q6v5_prepare()
+  and unwind any partial or failed startup back to HLOS.
+- Reclaim MSS_MSA -> HLOS in qcom_pas_stop() on successful shutdown
+  and preserve shutdown errors across qcom_smem_bust_hwspin_lock_by_host().
+- Track SCM-updated owner masks in qcom_pas_reclaim_memory() so any
+  failed reclaim remains visible and is retried on the next start.
+
+Tested on Xiaomi MIX Flip (SM8650): 5 consecutive MPSS stop/start SSR
+cycles with QMI and IPA recovery passed with no SoC resets, and
+error-path behavior was exercised with host lifecycle simulations.
+
+Note: Codex was used to assist with drafting the patch and commit
+message based on SM8650 Xiaomi MIX Flip SSR testing; the changes were
+reviewed and verified by the author.
+
+Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
+---
+ drivers/remoteproc/qcom_q6v5_pas.c | 169 ++++++++++++++++++++++++++-----------
+ 1 file changed, 119 insertions(+), 50 deletions(-)
+
+diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
+index 57a111a0d75e9de24a8d9947b78114df60e00c77..e40e773700a666a2dbdd605d9cac80f6c974b80e 100644
+--- a/drivers/remoteproc/qcom_q6v5_pas.c
++++ b/drivers/remoteproc/qcom_q6v5_pas.c
+@@ -81,6 +81,7 @@ struct qcom_pas_data {
+ 	int region_assign_idx;
+ 	int region_assign_count;
+ 	bool region_assign_shared;
++	bool region_assign_on_ssr;
+ 	int region_assign_vmid;
+ 	bool early_boot;
+ 	bool needs_tzmem;
+@@ -132,6 +133,8 @@ struct qcom_pas {
+ 	int region_assign_idx;
+ 	int region_assign_count;
+ 	bool region_assign_shared;
++	bool region_assign_on_ssr;
++	bool region_assigned;
+ 	int region_assign_vmid;
+ 	u64 region_assign_owners[MAX_ASSIGN_COUNT];
+ 
+@@ -305,6 +308,88 @@ static int qcom_pas_map_carveout(struct rproc *rproc, phys_addr_t mem_phys, size
+ 	return ret;
+ }
+ 
++/*
++ * SCM updates each owner mask only on success. Keep failed transfers
++ * visible so that a later start can retry reclaiming those regions.
++ */
++static int qcom_pas_reclaim_memory(struct qcom_pas *pas)
++{
++	struct qcom_scm_vmperm perm = {
++		.vmid = QCOM_SCM_VMID_HLOS,
++		.perm = QCOM_SCM_PERM_RW,
++	};
++	int err = 0;
++	int offset;
++	int ret;
++
++	for (offset = pas->region_assign_count - 1; offset >= 0; offset--) {
++		if (pas->region_assign_owners[offset] == BIT(QCOM_SCM_VMID_HLOS))
++			continue;
++
++		ret = qcom_scm_assign_mem(pas->region_assign_phys[offset],
++					  pas->region_assign_size[offset],
++					  &pas->region_assign_owners[offset],
++					  &perm, 1);
++		if (ret) {
++			dev_err(pas->dev, "failed to reclaim region %d: %d\n",
++				offset, ret);
++			err = ret;
++		}
++	}
++
++	pas->region_assigned = !!err;
++
++	return err;
++}
++
++static void qcom_pas_unassign_memory_region(struct qcom_pas *pas)
++{
++	if (!pas->region_assigned || !pas->region_assign_idx || pas->region_assign_shared)
++		return;
++
++	qcom_pas_reclaim_memory(pas);
++}
++
++static int qcom_pas_assign_memory_region(struct qcom_pas *pas)
++{
++	struct qcom_scm_vmperm perm[2];
++	unsigned int count = 0;
++	int offset;
++	int ret;
++
++	if (!pas->region_assign_idx)
++		return 0;
++
++	if (pas->region_assigned) {
++		ret = qcom_pas_reclaim_memory(pas);
++		if (ret)
++			return ret;
++	}
++
++	if (pas->region_assign_shared) {
++		perm[count].vmid = QCOM_SCM_VMID_HLOS;
++		perm[count++].perm = QCOM_SCM_PERM_RW;
++	}
++	perm[count].vmid = pas->region_assign_vmid;
++	perm[count++].perm = QCOM_SCM_PERM_RW;
++
++	for (offset = 0; offset < pas->region_assign_count; offset++) {
++		ret = qcom_scm_assign_mem(pas->region_assign_phys[offset],
++					  pas->region_assign_size[offset],
++					  &pas->region_assign_owners[offset],
++					  perm, count);
++		if (ret) {
++			dev_err(pas->dev, "failed to assign region %d: %d\n",
++				offset, ret);
++			qcom_pas_reclaim_memory(pas);
++			return ret;
++		}
++	}
++	pas->region_assigned = true;
++
++	return 0;
++}
++
+ static int qcom_pas_start(struct rproc *rproc)
+ {
+ 	struct qcom_pas *pas = rproc->priv;
+@@ -314,9 +399,15 @@ static int qcom_pas_start(struct rproc *rproc)
+ 	if (ret)
+ 		return ret;
+ 
++	if (pas->region_assign_on_ssr) {
++		ret = qcom_pas_assign_memory_region(pas);
++		if (ret)
++			goto disable_irqs;
++	}
++
+ 	ret = qcom_pas_pds_enable(pas, pas->proxy_pds, pas->proxy_pd_count);
+ 	if (ret < 0)
+-		goto disable_irqs;
++		goto unassign_mem;
+ 
+ 	ret = clk_prepare_enable(pas->xo);
+ 	if (ret)
+@@ -407,6 +498,9 @@ static int qcom_pas_start(struct rproc *rproc)
+ 	clk_disable_unprepare(pas->xo);
+ disable_proxy_pds:
+ 	qcom_pas_pds_disable(pas, pas->proxy_pds, pas->proxy_pd_count);
++unassign_mem:
++	if (pas->region_assign_on_ssr)
++		qcom_pas_unassign_memory_region(pas);
+ disable_irqs:
+ 	qcom_q6v5_unprepare(&pas->q6v5);
+ 
+@@ -464,8 +558,15 @@ static int qcom_pas_stop(struct rproc *rproc)
+ 	if (handover)
+ 		qcom_pas_handover(&pas->q6v5);
+ 
+-	if (pas->smem_host_id)
+-		ret = qcom_smem_bust_hwspin_lock_by_host(pas->smem_host_id);
++	if (pas->region_assign_on_ssr && !ret)
++		qcom_pas_unassign_memory_region(pas);
++
++	if (pas->smem_host_id) {
++		int err = qcom_smem_bust_hwspin_lock_by_host(pas->smem_host_id);
++
++		if (!ret)
++			ret = err;
++	}
+ 
+ 	return ret;
+ }
+@@ -773,10 +874,8 @@ static int qcom_pas_alloc_memory_region(struct qcom_pas *pas)
+ 	return 0;
+ }
+ 
+-static int qcom_pas_assign_memory_region(struct qcom_pas *pas)
++static int qcom_pas_init_assign_memory_region(struct qcom_pas *pas)
+ {
+-	struct qcom_scm_vmperm perm[MAX_ASSIGN_COUNT];
+-	unsigned int perm_size;
+ 	int offset;
+ 	int ret;
+ 
+@@ -795,57 +894,14 @@ static int qcom_pas_assign_memory_region(struct qcom_pas *pas)
+ 			return ret;
+ 		}
+ 
+-		if (pas->region_assign_shared)  {
+-			perm[0].vmid = QCOM_SCM_VMID_HLOS;
+-			perm[0].perm = QCOM_SCM_PERM_RW;
+-			perm[1].vmid = pas->region_assign_vmid;
+-			perm[1].perm = QCOM_SCM_PERM_RW;
+-			perm_size = 2;
+-		} else {
+-			perm[0].vmid = pas->region_assign_vmid;
+-			perm[0].perm = QCOM_SCM_PERM_RW;
+-			perm_size = 1;
+-		}
+-
+ 		pas->region_assign_phys[offset] = res.start;
+ 		pas->region_assign_size[offset] = resource_size(&res);
+ 		pas->region_assign_owners[offset] = BIT(QCOM_SCM_VMID_HLOS);
+-
+-		ret = qcom_scm_assign_mem(pas->region_assign_phys[offset],
+-					  pas->region_assign_size[offset],
+-					  &pas->region_assign_owners[offset],
+-					  perm, perm_size);
+-		if (ret < 0) {
+-			dev_err(pas->dev, "assign memory %d failed\n", offset);
+-			return ret;
+-		}
+ 	}
+ 
+ 	return 0;
+ }
+ 
+-static void qcom_pas_unassign_memory_region(struct qcom_pas *pas)
+-{
+-	struct qcom_scm_vmperm perm;
+-	int offset;
+-	int ret;
+-
+-	if (!pas->region_assign_idx || pas->region_assign_shared)
+-		return;
+-
+-	for (offset = 0; offset < pas->region_assign_count; ++offset) {
+-		perm.vmid = QCOM_SCM_VMID_HLOS;
+-		perm.perm = QCOM_SCM_PERM_RW;
+-
+-		ret = qcom_scm_assign_mem(pas->region_assign_phys[offset],
+-					  pas->region_assign_size[offset],
+-					  &pas->region_assign_owners[offset],
+-					  &perm, 1);
+-		if (ret < 0)
+-			dev_err(pas->dev, "unassign memory %d failed\n", offset);
+-	}
+-}
+-
+ static int qcom_pas_setup_tmd(struct qcom_pas *pas, const struct qcom_pas_data *desc)
+ {
+ 	struct qmi_tmd_client *tmd_inst;
+@@ -964,6 +1020,12 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ 	pas->region_assign_count = min_t(int, MAX_ASSIGN_COUNT, desc->region_assign_count);
+ 	pas->region_assign_vmid = desc->region_assign_vmid;
+ 	pas->region_assign_shared = desc->region_assign_shared;
++
++	/* SDX75 and Hawi also list SM8650 as a fallback compatible. */
++	pas->region_assign_on_ssr = desc->region_assign_on_ssr &&
++		of_property_match_string(pdev->dev.of_node, "compatible",
++					 "qcom,sm8650-mpss-pas") == 0;
++
+ 	if (dtb_fw_name) {
+ 		pas->dtb_firmware_name = dtb_fw_name;
+ 		pas->dtb_pas_id = desc->dtb_pas_id;
+@@ -978,10 +1040,16 @@ static int qcom_pas_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto free_rproc;
+ 
+-	ret = qcom_pas_assign_memory_region(pas);
++	ret = qcom_pas_init_assign_memory_region(pas);
+ 	if (ret)
+ 		goto free_rproc;
+ 
++	if (!pas->region_assign_on_ssr) {
++		ret = qcom_pas_assign_memory_region(pas);
++		if (ret)
++			goto unassign_mem;
++	}
++
+ 	ret = qcom_pas_init_clock(pas);
+ 	if (ret)
+ 		goto unassign_mem;
+@@ -1891,6 +1959,7 @@ static const struct qcom_pas_data sm8650_mpss_resource = {
+ 	.smem_host_id = 1,
+ 	.region_assign_idx = 2,
+ 	.region_assign_count = 3,
++	.region_assign_on_ssr = true,
+ 	.region_assign_vmid = QCOM_SCM_VMID_MSS_MSA,
+ };
+ 
+
+---
+base-commit: 7ad834322f1d5d4dc923aa6399346b4bfaab19a9
+change-id: 20261230-sm8650-pas-dsm-ssr-80a706c789c2
+
+Best regards,
+-- 
+Sirius Crimson <crimson1984@foxmail.com>
+
+
