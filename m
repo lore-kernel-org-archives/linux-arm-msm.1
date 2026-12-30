@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634610;
-	b=lv0SKxfaRHQ42DazYe/UJJNA32Ks7xSsg3ghYagf7/TWYeD/atovlmcc4T1kyRyfZpZ/
-	 TpczskiDEwJytHHkOmeEeTuEhtHB/v/9eeHYz4G0vcUPNh5mh3Ft2UuvJ6IhVJblsn2RB
-	 cvJtrrHxh07UoH0odg4I2/lRJpqClgGmk7y9qRyoIyyr9hY1MXhuvy+2RUgjpyFJJXRwc
-	 6crq5kmE4TmnB8fatVdW22BHfg/maa2k0CK/BaHj4AKEkQDhCGyvqgcgOosepGYrPYOAQ
-	 2LcwQ0HZeF4YS5JqSqKqrZVgtHYSQItFq0shgcqLhlLGY9rA+JG9yKDXu6XGIzUKkMQ==
+	t=1798635010;
+	b=g39BDqACSZkAcaHKzOq9zyqFxorxSDOK3+CyzeHK3+Zl/GH9a4RQtALlNhoh15O42fBZ
+	 5LbHCuWioYkqh4DwmLvXej2N6EDfwtAYK9dTuCjvm/F4gLhmIPNWj6lbkyihV8sPbJupO
+	 H3nHbo/H5aDWbh+qKSbVWlo6ac2ixZ8Az7mty9EY3qPojc73ViR1TsNOh8pW/4jvxjcBS
+	 iJDxnOyuRoZLq382xMfk1Pa9l5iLhKrqueMiVXd/C+jWFCSQBZ0oZuC7sXnC7Uhax/a/0
+	 yOQgNSzrnC+fdvIPE2FmysBerWClPi1Q5AQvv8AonkSUeXMq1Cx50dXNnqZCfGvG7cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634610;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GGvo5PqOXIQMQ0noAbY1zY1khhkNGoHJDsRdTKM39tQ=;
-	b=boH/2SRIl1Ee20ygiisAhd3A5+RZht7A1JEXfoDV49T3+V8vy6NsNZWe336wK1foiz8x
-	 vrjcdZ9ohnqOUSrMAoCxr1BZYT7zPc1A1bnUkqYryEaURSCp0gUxS3nInw3qeh9MrK54K
-	 ovN4iR+GhKza4DpLIaImGjCJpAkFaGt3gKHMWHPHT6HUuDiizQeiDk7qxij6GRLuquz0H
-	 PRAhXwgeAjZeMCv7I4Pf0ZD7h/OEyMk01O67vZ4PTMJNyP+CSlwX2tqzL6KuBP8xOHVdk
-	 CfXz5KwcAMkgOSXHihZgT7/Gf8nJQ0TaBdFXQXa8OAwONe6YrSTWeOEabwwUwVAeRJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635010;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AKF16rzKYK3QgEMLoHtWhtZ09vp8U+XVAOZuDdC9Mkg=;
+	b=lBalqpGBxRC3o1g5i8+H6Xxs8amIVT7WqpOwKALpCWkW/OURr8hrHxnau+TQl1G/Vbuy
+	 TSoZ5a+5DK2a9i4V+IloFs3o12o6hBiX74zl//X4AZ+mFydIylbukkk3myIm17EdqvKfn
+	 0Gf6nIZmSdq7WD5mmvdG1MDBz0Ik2O1zH3G7ptpmofTmkv+3XwbiefMS5j7dpjB0Wh+Ki
+	 zSRKGgBa6jxfNOpNp+JmncPWOiGU8UAAkggcDQvCKWRo3FvSJ8tAVRJMRBcmzsWstA8Ru
+	 8Xj6F1z+dlmq+S7ShgnGbj/qT7IYV0zV+uixfjbniE/wgm0UPJ3eyoInh1yIyMu6m6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vc4DDePs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn4KG6YN;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B6E4606A31F;
-	Wed, 30 Dec 2026 12:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 796F7606A683
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 12:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 796F7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vc4DDePs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A199A1F000DA;
-	Wed, 30 Dec 2026 12:43:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798634610;
-	bh=GGvo5PqOXIQMQ0noAbY1zY1khhkNGoHJDsRdTKM39tQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vc4DDePs42Y2bvPPjWNcG9pr822OUMCNxKkK07oN66m8TRgzDdK1CfFbum9FcOdtI
-	 BZuC3VXsFqP6NUlLEZqH8qomizYP4RgZHU5fRt/EUdDDd4l1hfA2KVMJ0NddmFDtnU
-	 itLCgR+qXkG0xQozKlCslTfEk+RDzv57LePPv2Vk3k/y1ZbETCAwyQBtySfqtWyRvf
-	 vc9xZDyBCAH9qZDu+2GKnOAKJK2wwMFVTZsXMwfXYm7TCHI+74JVa2kDtPUGv2lb30
-	 W3zswVWkr8J03TgBLno1XJMbSUOUGUYkLK2fI3PI3gu0rw05R3jB93wV+w+5fXd3BP
-	 UeXR07Ai4FqQw==
-Message-ID: <sashiko-outbox-292809@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] soc: qcom: ice: unwind clocks and propagate self-test
- failures
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sirius Crimson" <crimson1984@foxmail.com>, "Abel Vesa" <abelvesa@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org
-In-Reply-To: <20261230-qcom-ice-resume-fixes-v1-1-b0fc39959c10@foxmail.com>
-References: <20261230-qcom-ice-resume-fixes-v1-1-b0fc39959c10@foxmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn4KG6YN
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso6413896f8f.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 04:50:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798635008; x=1799239808; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AKF16rzKYK3QgEMLoHtWhtZ09vp8U+XVAOZuDdC9Mkg=;
+        b=Hn4KG6YN9YlROEX2g0Ry/EI5NAhg8Mj8BbtXUwIqzKzmzVG2JWjIgDhJLgqZ4M+I/8
+         lSjqn7PqMzZKGX3HiN732FZPUw0urmEnt/svmyZKMl2zbKi/XduJ0aiIjB4bkyi4P0fu
+         Wm41ffgWG0JTAyK0TukiXsOB+BIewy7mn3riZG+RDcdxrZ82DYlIyqpWwMLhPzDqLH+4
+         qX/QqDpp8VP2ZrEoiuUWblHiDY/iTp/A22wY88NnhX7jZgDDIzarZRqtZAjmxKGoF95J
+         FJVvcNPs7fMn6yYYYLrJKevvPMGiOCgtWlc5wOjcrETdg5vN9L97kajXMyJbRJmchhwJ
+         VzNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798635008; x=1799239808;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AKF16rzKYK3QgEMLoHtWhtZ09vp8U+XVAOZuDdC9Mkg=;
+        b=R58yOiI4GJMEMg9TZhfdQnstezUPMm+S+HkkcmCqPelBs6aIfKSwr2zqpyvuI/PYVH
+         7yWwcjiA65otcDxPKfqynvdhvJSIveQrUcaR15YfhFbKGQt+OwIQe5mXK3lUTCfpJHun
+         UyZ3r4tQp3B69Xjhkv4mBmdrXiWEuLAaWzSLNZcnMUQ95ZBiDEG8+j7adsMpyK6bYHie
+         qANv3JXIkSa3tINdTyvyU5QCyqP8bIxge8xaQlijmvOKUcXa0LAc71cCF+JfZ4IP9XvS
+         sMBBG+oSRWyhSAFsLEkJo/yZze5jJxbaaoz4r8NlMzsFfJ/q4DXq3C9nFGzfvf0IjN6b
+         hZ8A==
+X-Forwarded-Encrypted: i=1; AL+hErFOO4IV6kLFMHr2FmgZwsV3P+05zCDiThZK+AFqwcDizI54dBSHKwTBoGPlMhr/e5bSgci9jAHIQ8Y8W1f2@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvHrH1p3v5fPmHRo2nJNRekJM0V98IrWGkaM/QDSeHFnb76LvR
+	orAkghcGKJ/JLRhQAHiBNmHFI1URAqmTp5vSheHCb06oveqhirLDpoXN
+X-Gm-Gg: AZFdTZfzkuG7pILwCGTKFr5LLny97NrE34L5YDHx3btp18wr0sqhVdru0k4Xx0WFJ9V
+	gFBhRFV9jgsjA/qIX2Jf1TXv5aHQ0dTzeCzx5gajv+j+MRt4vEOSF7ZlMH77I3lLOAMYNRWRrAO
+	UK7TQT8mI2PCvkCfCObQmFY/7ljFN1Jd4S8rSfL/A33EB4SdC2znNw/J/9ieoJf8WGXrelZ1h9r
+	CCVnDSvSe2Z0Hd65ISg9JitE/GIY7KLFknoSx1DP3G5stZnkACrxjM9DmnMlsx+7kQnQ2UQcscJ
+	RCblChGk+ntR1FEClTMKYNxD3mFo4gG4Jryn40gvjZdYE0x6Slm4ljbWzpl359g0/Pqh6zvLQCZ
+	Sgo48jNbZSCNVjuVdZ7B1Osu9AGgOazLhw+TAv8av4THxBYfZqPIg5YxRtaaSleDi6vjv4HBom8
+	S/3qYwXJ2dlf+BtUPJPT5e459kY2ovooZW5Od/7eLSoNXteB3NoTpzf+n3pUaAJdimvLKt4KYx6
+	vu+YvuUI+fiUMd1Rba7MVQ4ztkO37kp3A2UC+0jT3KYLC+YQ0IBXPhUxvmN9ttCZe7C3EL+3v2F
+	JI/7R5iMEIkbaK7kT1dBO8AAElKgxcX/6NoAOTo7fhEPjluF8ANJgPuqFs+O4RVT0FcxH+XTq9O
+	rN0mOJwSoSVt0H5gH7Ig+1AI3BOmj172qDHt/BKCZ
+X-Received: by 2002:a5d:64c7:0:b0:4f1:625a:b64b with SMTP id ffacd0b85a97d-4f1625aba72mr25502480f8f.33.1798635008238;
+        Wed, 30 Dec 2026 04:50:08 -0800 (PST)
+Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm46290061f8f.39.2026.12.30.04.50.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:50:07 -0800 (PST)
+From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+To: sfsarfe@gmail.com
+Cc: srini@kernel.org,
+	broonie@kernel.org,
+	linux-sound@vger.kernel.org,
+	srinivas.kandagatla@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [REGRESSION] ASoC: qcom: q6asm-dai: playback stalls on MSM8974 after 222d04cf55bc
+Date: Wed, 30 Dec 2026 14:49:58 +0200
+Message-ID: <20261230124958.676-1-tvlad744@gmail.com>
+X-Mailer: git-send-email 2.45.1.windows.1
+In-Reply-To: <CANcvtg2jrFnQBCGcOohTH6XqowHmnjHwSy==qfLL=rriiDGt8A@mail.gmail.com>
+References: <CANcvtg1-60ekRS0MgeDHxR2A_WuyP+gZBuSg1f-WaMW+w_FcRA@mail.gmail.com> <20261229212501.383-1-tvlad744@gmail.com> <CANcvtg2jrFnQBCGcOohTH6XqowHmnjHwSy==qfLL=rriiDGt8A@mail.gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,196 +103,55 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 12:43:27 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] soc: qcom: ice: unlocked hwkm_init_complete clear in
-  qcom_ice_enable() races
-- [Medium] soc: qcom: ice: qcom_ice_evict_key() skips HWKM check and
-  slot translation
-- [Medium] soc: qcom: ice: qcom_ice_resume() clock unwind causes MMIO
-  fault and underflow
-- [Low] soc: qcom: ice: missing Fixes trailers for clock leak and HWKM
-  fixes
---
+Hi,
 
-commit effadc838963a4e0f2af9292477c7af2cad20777
-Author: Sirius Crimson <crimson1984@foxmail.com>
+Thanks for the logs and for publishing the tree.
 
-> soc: qcom: ice: unwind clocks and propagate self-test failures
->
-> qcom_ice_wait_bist_status() and qcom_ice_resume() currently leave ICE
-> clocks enabled, keep hwkm_init_complete set, and report success when
-> clock enabling or HWKM built-in self-test (BIST) fails:
->
-> - Clear ice->hwkm_init_complete at the start of qcom_ice_hwkm_init()
->   and on any error in qcom_ice_wait_bist_status(), setting it to true
->   only after BIST polling and HWKM status checks succeed. This avoids
->   leaving HWKM marked ready on a BIST timeout or status mismatch in
->   both qcom_ice_enable() and qcom_ice_resume().
-> - Return -EIO from qcom_ice_wait_bist_status() when HWKM status bits
->   do not match instead of silently returning 0, so callers observe the
->   failure and cannot treat an uninitialized HWKM as ready. Update the
->   stale comments to match this behavior.
-> - In qcom_ice_resume(), disable and unprepare ice->core_clk when
->   enabling ice->iface_clk fails instead of leaking the core clock.
-> - In qcom_ice_resume(), call qcom_ice_suspend(ice) if
->   qcom_ice_wait_bist_status() fails so both clocks are unwound.
->
-> Codex was used to assist with drafting the patch and commit message;
-> the changes were reviewed and verified by the author.
->
-> Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
+I think the silence comes from the wcd9320 driver in your tree, which
+does not recover from an underrun. My commit makes that visible, because
+the underrun is now detected. I have only read the code and the logs, so
+this needs a test on your side.
 
-[Severity: Low]
-This fixes three pre-existing bugs in the ICE driver.  Should the commit
-message include:
+xrun_counter is 1 and trigger_time is 63.70s, while the last playback
+hw_params in dmesg is at 62.8s. So there was one xrun shortly after the
+start, and the stream was restarted with prepare and start only. After
+that Q6ASM looks fine: the trace has a period interrupt every 10 ms and
+no further xrun.
 
-  Fixes: 2afbf43a4aec ("soc: qcom: Make the Qualcomm UFS/SDCC ICE a dedicat=
-ed driver")
-  Fixes: 7cc6e0c34b21 ("scsi: soc: qcom: ice: Add HWKM support to the ICE d=
-river")
-  Fixes: 0d5dc5818191 ("soc: qcom: ice: Allow explicit votes on 'iface' clo=
-ck for ICE")
+On that path I see two problems in wcd9320.c:
 
-> diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-> index e256595b9826f..ca41e444885c2 100644
-> --- a/drivers/soc/qcom/ice.c
-> +++ b/drivers/soc/qcom/ice.c
+1. wcd9320_prepare() writes 0x03 to WCD9320_CDC_CLK_RX_B1_CTL. This
+   clears bit 6, the clock of "RX7 MIX2" used by the speaker. DAPM still
+   has that widget powered up, so it does not set the bit again. The
+   earpiece uses RX1, which is bit 0 and stays set.
 
-[ ... ]
+2. wcd9320_trigger() disables the SLIMbus ports on STOP
+   (disable_ports_on_stop), but only hw_params enables them again.
+   Mainline's wcd9335 leaves them enabled.
 
-> @@ -248,11 +246,13 @@ static int qcom_ice_wait_bist_status(struct qcom_ic=
-e *ice)
->  	     QCOM_ICE_HWKM_CRYPTO_BIST_DONE(ice->hwkm_version) |
->  	     QCOM_ICE_HWKM_BIST_DONE(ice->hwkm_version))) {
->  		dev_err(ice->dev, "HWKM self-test error!\n");
-> -		/*
-> -		 * Too late to revoke use_hwkm here, as it was already
-> -		 * propagated up the stack into the crypto capabilities.
-> -		 */
-> +		ice->hwkm_init_complete =3D false;
-> +		return -EIO;
->  	}
-> +
-> +	if (ice->use_hwkm)
-> +		ice->hwkm_init_complete =3D true;
-> +
->  	return 0;
->  }
+With the old pointer calculation the underrun was probably missed, so
+the stream was never stopped. aplay probably did not have an underrun.
 
-[Severity: Medium]
-When qcom_ice_wait_bist_status() leaves ice->hwkm_init_complete false, can
-qcom_ice_evict_key() still invalidate the wrong hardware keyslot?
+Could you test this on the same 7.3.11 tree, with q6asm unmodified?
 
-Unlike qcom_ice_program_wrapped_key(), qcom_ice_evict_key() does not reject
-calls when hwkm_init_complete is false and only uses it to gate slot
-translation:
+- Remove the WCD9320_CDC_CLK_RX_B1_CTL write from wcd9320_prepare().
+  DAPM already controls these bits.
+- Before starting playback, run:
 
-drivers/soc/qcom/ice.c:qcom_ice_evict_key() {
-	if (ice->hwkm_init_complete)
-		slot =3D translate_hwkm_slot(ice, slot);
-	return qcom_scm_ice_invalidate_key(slot);
-}
+  echo 0 > /sys/module/snd_soc_wcd9320/parameters/disable_ports_on_stop
 
-Both ufs_qcom_ice_enable() and sdhci_msm_ice_enable() ignore the return val=
-ue
-of qcom_ice_enable() (and blk_crypto_hw_enter() ignores pm_runtime_get_sync=
-()
-errors), so key eviction can still reach qcom_ice_evict_key() with use_hwkm
-true and hwkm_init_complete false.  On HWKM v2, skipping
-translate_hwkm_slot() passes logical slot N instead of 2*N to TrustZone,
-leaving hardware slot 2*N programmed while invalidating an unrelated slot.
+If the speaker then keeps playing through PipeWire with xrun_counter
+at 1 or more, please repeat it with disable_ports_on_stop back at 1, to
+see if the second problem matters too. If it does, the ports could be
+disabled in hw_free instead of on STOP.
 
-Should qcom_ice_evict_key() return an error when
-ice->use_hwkm && !ice->hwkm_init_complete, matching
-qcom_ice_program_wrapped_key()?
+If it still goes silent, please send a snd_pcm trace and dmesg that
+cover the start of playback until the sound stops. The attached trace
+starts at 108s, after the xrun.
 
-> @@ -260,6 +260,7 @@ static void qcom_ice_hwkm_init(struct qcom_ice *ice)
->  {
->  	u32 regval;
-> =20
-> +	ice->hwkm_init_complete =3D false;
->  	if (!ice->use_hwkm)
->  		return;
+xrun_counter while the earpiece plays would be useful too.
 
-[Severity: High]
-Can clearing ice->hwkm_init_complete at the start of qcom_ice_hwkm_init()
-race with concurrent keyslot programming and eviction?
-
-CPU0                                CPU1
-cqhci_request()
-  sdhci_msm_cqe_enable()
-    qcom_ice_enable()
-      qcom_ice_hwkm_init()
-        hwkm_init_complete =3D false
-                                    blk_crypto_get_keyslot() /
-                                    blk_crypto_evict_key()
-                                      blk_crypto_hw_enter()
-                                        down_write(&profile->lock)
-                                        qcom_ice_program_wrapped_key()
-                                          !hwkm_init_complete  <-- -EINVAL
-      qcom_ice_wait_bist_status()
-        hwkm_init_complete =3D true
-
-In sdhci-msm, cqhci_request() calls qcom_ice_enable() under mmc_claim_host()
-while the device is runtime-active (for example after retuning or a non-CQE
-request), without holding crypto_profile.lock.  Meanwhile,
-blk_crypto_hw_enter() holds profile->lock without claiming the MMC host.
-
-While qcom_ice_enable() performs its register writes and BIST poll, a
-concurrent qcom_ice_program_wrapped_key() sees hwkm_init_complete =3D=3D fa=
-lse
-and fails encrypted I/O with -EINVAL.  A concurrent qcom_ice_evict_key()
-skips HWKM v2 slot * 2 translation and invalidates the wrong hardware
-keyslot.
-
-[ ... ]
-
-> @@ -324,10 +324,15 @@ int qcom_ice_resume(struct qcom_ice *ice)
->  	err =3D clk_prepare_enable(ice->iface_clk);
->  	if (err) {
->  		dev_err(dev, "Failed to enable iface clock: %d\n", err);
-> +		clk_disable_unprepare(ice->core_clk);
->  		return err;
->  	}
->  	qcom_ice_hwkm_init(ice);
-> -	return qcom_ice_wait_bist_status(ice);
-> +	err =3D qcom_ice_wait_bist_status(ice);
-> +	if (err)
-> +		qcom_ice_suspend(ice);
-> +
-> +	return err;
->  }
->  EXPORT_SYMBOL_GPL(qcom_ice_resume);
-
-[Severity: Medium]
-Can unwinding core_clk and iface_clk in qcom_ice_resume() without tracking
-clock state cause unclocked MMIO accesses and clock enable-count underflows?
-
-struct qcom_ice does not track whether its clocks are currently enabled, and
-qcom_ice_suspend() unconditionally calls clk_disable_unprepare() on both
-clocks.  When qcom_ice_resume() fails and leaves both clocks at count 0,
-callers that ignore resume errors still proceed assuming ICE is clocked.
-
-For example, ufshcd_err_handling_prepare() ignores the return value of
-ufshcd_vops_resume() -> qcom_ice_resume(), and ufshcd_err_handler() then ru=
-ns
-ufshcd_reset_and_restore() -> ufs_qcom_ice_enable() -> qcom_ice_enable().
-On SoCs where GCC_UFS_PHY_ICE_CORE_CLK is owned exclusively by the dedicated
-ICE node (such as SM8650), qcom_ice_enable() then performs MMIO reads and
-writes with the ICE clocks disabled, risking a bus fault or hang.
-
-Paths that ignore resume failure before suspending or unbinding -- such as
-ufshcd_wl_shutdown() calling qcom_ice_suspend() or sdhci_msm_remove() letti=
-ng
-devm_clk_disable_unprepare() run -- will also disable the already-disabled
-clocks a second time and trigger clock framework WARN_ON underflows.
-Tracking whether the ICE clocks are enabled in struct qcom_ice would let
-qcom_ice_suspend(), qcom_ice_enable(), and teardown handle a failed resume
-safely.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-qcom-ice-r=
-esume-fixes-v1-1-b0fc39959c10@foxmail.com?part=3D1
+Thanks,
+Vladyslav
