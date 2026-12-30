@@ -1,50 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624729;
-	b=a7bBLWJ3z1kWLmcdzgdEPXAUR0fSsIgvXuUxGF+TZNtKp6skdQgTjDLVIv4mZSyq3HLv
-	 1bU5bU0KjuDRAue+FLieqGToRPAi3+NXVndwYvZqvsVjrp4sbTZF9F+JcrvlWf7JGKvVn
-	 vvohKTn2L1ksIn5FhI10lpqhHgSO04QyLpt0qaNS119A3oghlb47ihZKh1jJ8HHVVKw2v
-	 FVUY4xcKauEr5IMBfbrQVUTxkbKkTxg4VMpZ/JzCi2HGBDM5PLNktbGciMzxeG6lHMZyJ
-	 iXUa9X4Mxjxz5XZlqKwfC1Ta5f6S1LaSIr/QawLkJwB2bd8x9ZpLUc4DMX6zF2bUyWA==
+	t=1798625295;
+	b=zA3VsiYn3+7qDdcoo4BBr7pBtc6j3uO4crwtvJNe4r0vUtmgZsyhueM7deP9188/XHbw
+	 l9I28hGs7QIJwt6aRTAQyUQ+BmYY6Mj5Yp5wjoyp6okDd/IfbDJHySA/iXQwyiPlWPC/a
+	 fmjhRN8khPW/W446CTC0I1xAInHM+X0kB5tGgwstZbS724UUMTrLTbxT2IwOEvU8CDY8J
+	 ICxvzwOTXgRJaZ4VHlcNV7TosH6ZPP4I6dsgSCL8CNLAS7xZme1sgFi48ui3KsbgOISke
+	 LtHQ+Uw7KWglvKajMQQEBkUTxl2nno4JN5B4LDAr85T6DiymJ827zddZ0JLpkI9gAXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624729;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=1h0UzKSd+eRhgGgV7fxKtd+xYLxo0+CJxr4/n2oTVdg=;
-	b=b+nodFLVOmzDqW8L3aoW6dEe1S4EbZ3EJYDSCtiN9nB9P7sI495feOcQYnVHfylKqW5B
-	 mieY7yP9cl21ucdw/vs5g7gGBb31l+ftEd4lMN5c9qVRx0yfuGRbentlBlpwupjAPjmf7
-	 1YOzPXXfcbL54Ps9zAucJLqIRxwYPeLeF74Eq8MCyHkvTH/Zx3xc7agixwiW9ji8Zs9EA
-	 LBhXJL/9SqQE1usiju9+973UNHAbQCWvtkCi3CamXnTpxJd57UAq6VUgtX5cLfHV3kmt9
-	 TvTy4ENfd1SA17g62ozJMmka5AQjjVTaAWSL6TENiHvvWz5RUBPVC3OX0iMKXbkPHIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798625295;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Oip5eDELs6rn6aARdUIJomgeYhP0p3ShWUYgK3a5EGw=;
+	b=BIE4Jgi4JzZnK6RmGqekvGBEO/pnfbek7D4dSbbtJWH+05uowEm8mApd/Y4rxGiWCa3C
+	 3JElKH9Kc65YG6MMXRRdMOExLWoO0/KQnh+7CO0VvHkcJalgc3/i3sRUysVDtoO0Y3msL
+	 4AT0fEIJmopeoz2R5s52tiGzRqBmYceh1o15HufA0mcN3PXKlLQNf8aZHQNeLsSq0c3Jc
+	 6ACPj3SSLTcGyOiLUcD8MO8DDy0A2W92w9J7ryRkiduOw5gkljmpBiCVMfQksTdlS6Cvj
+	 zw5fEDuFJ3qfO0yaceV/karrQDnelcsBklZrA7TjUQc1BSU0rPWBAJ9EHuXKAdsFleQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3XgAvjJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B568B606A335;
-	Wed, 30 Dec 2026 09:58:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B568B606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip4t1798624712t61932548
-X-QQ-Originating-IP: iNcpg5Hd4xIsO6hJe+kxtoXncwFMCgS6tBpIsH+8uak=
-Received: from [192.168.30.32] ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 30 Dec 2026 17:58:25 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 749468882174272572
-EX-QQ-RecipientCnt: 14
-From: Xilin Wu <sophon@radxa.com>
-Date: Wed, 30 Dec 2026 17:58:24 +0800
-Subject: [PATCH] arm64: dts: qcom: sc8280xp: reserve the Audio PD remote
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA7E606A683;
+	Wed, 30 Dec 2026 10:08:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3XgAvjJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12CED1F000DE;
+	Wed, 30 Dec 2026 10:08:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798625295;
+	bh=Oip5eDELs6rn6aARdUIJomgeYhP0p3ShWUYgK3a5EGw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=n3XgAvjJrWfgSD9+XTid0grYBjA1PWmJsELgweOE3qLK8702QWEsOHtS+FIbxS7Hu
+	 rEwy+TnTXoU5ez7YLhNl9gu5jx+Ueteie/BQcvkep9pf4jx8ZV8ZhD6cWdhzZrcDV5
+	 xIrkaB3D7d0Qpp4PpWD7sMWF4xy/ESXt6qZQ/vhHEfit2QpGRMfOlVY0I6cjEPzIBP
+	 9dbgUIruY7JoPUPaNjL9aJHxz+tdzLfCFs7NQt3lXU8o0rqjXB+f9rVZ/VvQjzVCpI
+	 YoGYbHgPEBLp8H7IPxzpgguAT/W7rJUkPXDuMNNJIFdhQDSXtSTQ44QVNvTlCnzjrX
+	 2Pnb8vBzh300g==
+Message-ID: <sashiko-outbox-292669@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] arm64: dts: qcom: sc8280xp: reserve the Audio PD remote
  heap
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Xilin Wu" <sophon@radxa.com>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com>
+References: <20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -54,101 +60,58 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDMAyA4VeRnBdoIkjdq4wdahs1O2hppgjiu
- 6/bjt/h/08wKSoG9+aEIruarksF3RqIc1gmQU3VwI474tahRc/eHRnDlnTNCWcJGYWGnmlsOx8
- IapuLjHr8vo/n37YNL4nv7wyu6wPRQiC2eQAAAA==
-X-Change-ID: 20261230-sc8280xp-audiopd-heap-e1b921f368a1
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jianping Li <jianping.li@oss.qualcomm.com>, 
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- dragon@radxa.com, Xilin Wu <sophon@radxa.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1708; i=sophon@radxa.com;
- h=from:subject:message-id; bh=yHrxKNN+uIAgtbaeTs3MXEA7ZXxzzgDxBE48YTByZhk=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmVw99k1u0W+LntOl3sgWDp+ZYVhvFvdHX5TIIOLJxY
- dbx4q79HaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACaySIORYUfLWR4vwedvNH0V
- ZH8vqJY7//mtqYfYl8llpyXjDfz//2VkOH484l88192ga0aTnz3xEz+RN9VsHUNHYfVs+9m/Vgl
- N5gcA
-X-Developer-Key: i=sophon@radxa.com; a=openpgp;
- fpr=205F009D07796DD6E516752E32C31567AD9E324E
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: N+gRuBp2eEM1lEFiMqIY4JJFiikQmJA/g5oV9zfVW84Iucww+7ESiVpL
-	rrys9oidAvnKFs7pNlTlC0Kfw7GB1MC2Pv5cbsJYWVyAiis4SmdJFhYWS6mQfBRsBCuNvRe
-	be2IWuA0uvkwLJh/4i8/33B3voDHul4udzm8SN49p3nJbNq0JOIVwbHsxLpdc+Xt1g3QOS9
-	VIbv5hlRqKxRQhDrROzL1KmIQCJcdHvbfG1o3PrxhCvu/lXAQXmH4kewzQMTA1STysoMjdD
-	Dm9uTCgxjaARXOJjkGctGMBI/ykjgggH0DVoCibrLZcpC7oDIA72x6WaW2blGLXnYfQrjMw
-	asAcYx0CbwUiicS/mHW8JHH6yRy2TgB8m8uHqGiBtKbwR8VXV9quG1mTxn5Gj0AqJOj+/eB
-	a7/2nTSs2d8GfCnqGOFcWwDOTdTVkuYouLDmopW6L0tLNwF8YOnm8Ov5iN8RW9GDZUS+DND
-	JfsNpT2Q58MZG/TnkyhEbO6MA40PfwRwxlm2LZKgh4VgOQ3k4XnTClhij7ie7s0/0w3AJ73
-	u1AG+Gn/EpT2ro0L90qq0t61tLK11x+ctSVEBpTUFadtif9ynehxrzpoYbiWC2EJMOqsiXo
-	XI/YLJW5AtGjIbccPv0UZPpM6LCTiS3nymnjo+D+GxND5kfsoQY6a3pm8CWcj2K28yRHdzC
-	CMf5kpsXukpMsuntdzMcofgPaC0voQ080S10d7L1ANiW6oTZOOeaO2+3wJHAqZzGKLWTVHa
-	+MTeVjAMdUrszmk5zX/+OERQ3muy34AkJkVSCYOqM7uqsz9hDo9AQb1GhvWfVXjphhap4aZ
-	esmiA8v4Pr6yzVUneRjc/Jlhqimklmg2oqa2RRcEt8+nFNcDblgv+GTv5OzKMjZQvrlgie1
-	/GrH1/pS66KWzdV3vDV0QWWgCuHDVvpv1xu1K+60WQO8OZIb423fbV/3XZ6LdJZj2ldOFEq
-	U4f/5YBp4UjuVI4fO1Au7UXPiUOrKkMvxyCeiJ25bwSWum32GaCOfKoMC2aGMXqVsui+rGv
-	hFfQTy7zFpM5I3S+jN
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+Date: Wed, 30 Dec 2026 10:08:14 +0000
 
-FastRPC now requires a reserved remote heap to create the audio
-protection domain. On SC8280XP, the ADSP FastRPC node lacks a
-memory-region property, so adsprpcd audiopd fails with -ENOMEM.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] arm64: dts: qcom: sc8280xp: missing qcom,vmids on ADSP
+  FastRPC node
+--
 
-The firmware reserves 8 MiB at 0x84a00000 for the Audio PD remote
-heap. The device tree currently includes this range in a larger
-reserved region starting at 0x83b00000.
+commit 6b4f31b54868abf2dd5a40421be5d5d5127d36e2
+Author: Xilin Wu <sophon@radxa.com>
 
-Split out the heap, retain the no-map property and reference it from
-the ADSP FastRPC node.
+arm64: dts: qcom: sc8280xp: reserve the Audio PD remote heap
 
-Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
-Signed-off-by: Xilin Wu <sophon@radxa.com>
----
- arch/arm64/boot/dts/qcom/sc8280xp.dtsi | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+This commit splits an 8 MiB Audio PD remote heap region at 0x84a00000 out
+of the reserved region at 0x83b00000 and references it from the ADSP
+FastRPC node on SC8280XP.
 
-diff --git a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
-index 6b5d4a065c5f..54d32eb4146b 100644
---- a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
-@@ -626,7 +626,12 @@ reserved-region@80b00000 {
- 		};
- 
- 		reserved-region@83b00000 {
--			reg = <0 0x83b00000 0 0x1700000>;
-+			reg = <0 0x83b00000 0 0xf00000>;
-+			no-map;
-+		};
-+
-+		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap@84a00000 {
-+			reg = <0 0x84a00000 0 0x800000>;
- 			no-map;
- 		};
- 
-@@ -2970,6 +2975,7 @@ fastrpc {
- 					compatible = "qcom,fastrpc";
- 					qcom,glink-channels = "fastrpcglink-apps-dsp";
- 					label = "adsp";
-+					memory-region = <&adsp_rpc_remote_heap_mem>;
- 					qcom,non-secure-domain;
- 					#address-cells = <1>;
- 					#size-cells = <0>;
+> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi b/arch/arm64/boot/dts=
+/qcom/sc8280xp.dtsi
+> index 6b5d4a065c5f5..54d32eb4146bf 100644
+> --- a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
 
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20261230-sc8280xp-audiopd-heap-e1b921f368a1
+[ ... ]
 
-Best regards,
---  
-Xilin Wu <sophon@radxa.com>
+> @@ -2970,6 +2975,7 @@ fastrpc {
+>  					compatible =3D "qcom,fastrpc";
+>  					qcom,glink-channels =3D "fastrpcglink-apps-dsp";
+>  					label =3D "adsp";
+> +					memory-region =3D <&adsp_rpc_remote_heap_mem>;
+>  					qcom,non-secure-domain;
+>  					#address-cells =3D <1>;
+>  					#size-cells =3D <0>;
 
+[Severity: Medium]
+Should this node also specify qcom,vmids =3D <QCOM_SCM_VMID_LPASS
+QCOM_SCM_VMID_ADSP_HEAP> (with dt-bindings/firmware/qcom,scm.h included)?
+
+Without qcom,vmids, fastrpc_rpmsg_probe() leaves cctx->vmcount at 0, so
+fastrpc_init_reserved_mem() returns early without calling
+qcom_scm_assign_mem().
+
+If SC8280XP firmware leaves 0x84a00000 assigned to HLOS at boot, the ADSP
+Audio PD will lack Stage-2/XPU access rights when
+fastrpc_init_create_static_process() passes the region to the DSP, causing
+an access fault or static-process creation failure.
+
+Every other Qualcomm SoC DTSI that sets memory-region on an ADSP fastrpc
+node (including hamoa.dtsi and lemans.dtsi, which use the same 0xf00000 +
+0x800000 split) pairs it with qcom,vmids.  If SC8280XP firmware uniquely
+pre-assigns this region to the ADSP, it would help to document that.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-sc8280xp-a=
+udiopd-heap-v1-1-a620cfb57c7f@radxa.com?part=3D1
