@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620121;
-	b=PK6U/Gc/J1sWH6BAWakqKVyu2ct5kBoSNc9Ty+civ2z0ObtviNscNSZFjAiEy//tCWg7
-	 N+d7xdNLDSZK77JgaE2ybhLZQYMh/VCtd9bZ4vZgpMlKfbs2myvJ5OdOSCyZ5y83Ewtxh
-	 PgUYKBuGQrqpcF1mw57ReL02f/j/dyxWUQ4f3/2IMk305jAO2fGO7m3gUsG3p98B2Zgq7
-	 zNx8p/3KiK/kw/tHibhc9aTWEAdRCVZpoYY10GHNkyCk3PclJCkizpsG559yRto9Iq9tC
-	 teKDV3rIM1DMGEw//FJCCjBUJoZyYjSm9fFHKpfYjWwIG/WmP5U9tqcd3rIxVGo1ROg==
+	t=1798620140;
+	b=JjyVEJxAdkafF+66EGNIvHpin/pG7W8NQKoRTULJqyDeLyX5zrJ+Oc3QBwtt+1ZYbpco
+	 VYfyD66TddXWe0Nh6Uych4n2JgfoZwnNjBJIZPZB9UHTtSa9UuhpCnF0tPccjmq7v8eZS
+	 8cfIzb7BDhH9gCxooM88AJgs5OCyJ3ba62wC79nrene+aX15L/1itDdogdgfFMWjg7sx2
+	 9JSa0TvaEoXgWd+uFlIQY9rwi02fqan417hBsVpj+ezzr/MKR4Bk04vfEWd8q+hF+lHts
+	 i1rREBt/qvGjqHeuE0UzmMFA+Pet6RcOdGFDl3lkJjgRahZT8jI6QEijMCzaaCTWqGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620121;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=A0IFcV631h0MDT+iK6L1TF8ZbaHwIydTFB0oBs/vIL8=;
-	b=xI9ZTYFQtTtSua3vvMgXA6QghleKVj6JcEJvwZ5U0Dp+2d7FpougmoicnZCpPy2/6i6L
-	 XjOFBveALDwFHM8qYbKC8pC2OlWhPaVmp3eY4/qYSocUfKj+kxYoOwsgx8XBEUChuQ11e
-	 kQfZEEWgCpmoqvfp9bMDh0HOAT9KCD96vI81i4FpqyyyX/AZPGJWeIkCvtQZDiyxIq94E
-	 k1l3zZm3cjwQ0tTBNpjv7wMKxsm0drf6cFbGJiPi568pgXgcj70GZZUslSWLP5uRvB6+U
-	 OOAxnhND3UnyjXjl4a1aeAhiLJpUZMgIhlTQFQBlYwp8YM3k1cglmv1bz6pAkFqLCHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620140;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HCIr/ENGkMfg3o/KPqtY9ATwpYsrr/SfaZhINaz+WUc=;
+	b=tl6PJP61+h/NfOIGMZ35KX3o0HdatA1+XZmL30VWDU9a4RIJlhuGEQD+a9adncynex6U
+	 AaQhg/BDqErzWL5KSQU/B0LIuhCWW7rPITKdiZq7DomAADjw8I/bML1J11UIz9t8VoqmN
+	 xjCwo2uZv7M1i0Blsg6ZFMXSddrYKXAJDqupZL3kVMfqO3Gc4/6HPIONXNNzXOn/K1set
+	 BWXduQAj8mDKJIFU8HlOtnzNru0kQH8aH/eZT26FqpEOPlxUA1opHIwfmYO2/9hywC1Qa
+	 I8byr7YH5Em5IKX6bv4puGNkzC41wdKqz+VP1cR6KG+vNgXnh6+mscHCdsmxTIheIhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kfc7qj64;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="nO4gMDw/";
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A196F606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:42:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535E3606A686;
+	Wed, 30 Dec 2026 08:42:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535E3606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kfc7qj64
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40BE11F000D9;
-	Wed, 30 Dec 2026 08:42:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620121;
-	bh=A0IFcV631h0MDT+iK6L1TF8ZbaHwIydTFB0oBs/vIL8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Kfc7qj64AKhks5TK4kYQIRTKhQ1HKjTkBw+c6NzWdG2/QxrzPnR3B3gLO5yt1mQvZ
-	 dmQsQUFGqWVwJncriMklUB/tX+RO+vpOF/WhKiMDMyTSGUBjOnQnksXTfr/+3wrSkL
-	 lT2RoStHHmRc4LGaacpJcwS6MkdTnsvQnMvmThnum/fK2FjSCC5P5cmtuTp6nU/6tA
-	 V32A8q26Poae40j5IuMV1VSB4TE4n5YNU+VIOxdsAanZqtX0iktM5+fDSYG/FdV5sG
-	 MsP+IkWHCpgb/sccjiAqg5BRKgMFUgf5H4Q/5NhRUZ8Dn2onMRk8Vz4HHzOyw+ljkU
-	 AAznz+LL+SZ8Q==
-Message-ID: <sashiko-outbox-292504@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/1] power: supply: bq27xxx: expose bq27z561 charge
- voltage
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "River Zhou" <riverzhou2000@163.com>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <179861961629.18852.2325486588847250428@163.com>
-References: <179861961588.18852.14684760817341920244@163.com>
- <179861961629.18852.2325486588847250428@163.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nO4gMDw/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=HCIr/ENGkMfg3o/KPqtY9ATwpYsrr/SfaZhINaz+WUc=;
+	b=nO4gMDw/pDWkOkl8zNUD13Q1UYEH8tvNShbuZ7TeFWD8c9PREtWAP/iwv9aO4f
+	UHPO2n5sjWBlF6Z6PatgaSxnEwUXFbGsX+XasBkWQ5xz/8u/sGo+8f/t31/wtosW
+	7X+MMrQSWHHLP3EwX02B5UsgoNmXUbLKPbvOwnc/MZ67g=
+Received: from NUCI9.lan (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgBn9JeIwzRrIyoIOw--.38538S3;
+	Wed, 30 Dec 2026 16:40:42 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+ lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
+ i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
+ arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+ linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v5 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Date: Wed, 30 Dec 2026 16:40:41 +0800
+Message-ID: <179862004143.11796.9209166762188058381@163.com>
+In-Reply-To: <179862004045.11796.8543406607782416682@163.com>
+References: <179862004045.11796.8543406607782416682@163.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -61,68 +69,72 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:42:00 +0000
+X-CM-TRANSID:QCgvCgBn9JeIwzRrIyoIOw--.38538S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr43ur47XF48AFyUuFy7GFg_yoW8tFyxpa
+	y0kr42krZ5Jr1rXrnru3W8XF4fJ347GFnxKr42y3yIkr1rGF95XF47C3Wqgr45Kr9rGFW8
+	Xw4qv34S9rsxAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcWrAUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7Ar6-ms0w4oYywAA3n
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] power: supply: bq27xxx: bq27z561 reg/prop aliases silently
-  affect bq27z746
---
+The q6asm capture snd_pcm_hardware and Q6ASM_FEDAI_DRIVER capture DAI
+advertise only rates up to 48 kHz, while the lpass-tx-macro already
+supports 96 kHz and the WCD938X TX rate mask includes 96 kHz. This
+prevents PipeWire/WirePlumber from using the default 96 kHz/24-bit
+capture target.
 
-commit 46ca5f1495956d09309fd9d20bcd46d9f91b10bc
-Author: River Zhou <riverzhou2000@163.com>
+Raise the capture snd_pcm_hardware rates/rate_max and the capture DAI
+rates/rate_max to 96 kHz. Use SNDRV_PCM_RATE_8000_96000 in both places so
+snd_pcm_hw_limit_rates() keeps the 96 kHz ceiling instead of deriving
+192 kHz from the mask.
 
-power: supply: bq27xxx: expose bq27z561 charge voltage
+Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+7.3.11 and the corresponding board support: 96 kHz S32_LE capture was
+recorded to a 768044-byte WAV file. The capture rate mask change was
+compile-tested in the Y700 7.3.11 tree; runtime validation of this exact
+mask is pending a reboot.
 
-This commit adds BQ27XXX_REG_CHGVOLT at address 0x30 for bq27z561 and
-exposes it through POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX.
+Signed-off-by: River Zhou <riverzhou2000@163.com>
+---
+ sound/soc/qcom/qdsp6/q6asm-dai.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-> diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/suppl=
-y/bq27xxx_battery.c
-> index 5cc00501492d9..c799a800d109d 100644
-> --- a/drivers/power/supply/bq27xxx_battery.c
-> +++ b/drivers/power/supply/bq27xxx_battery.c
-
-[ ... ]
-
-> @@ -506,6 +522,7 @@ static u8
->  		[BQ27XXX_REG_SOC] =3D 0x2c,
->  		[BQ27XXX_REG_DCAP] =3D 0x3c,
->  		[BQ27XXX_REG_AP] =3D 0x22,
-> +		[BQ27XXX_REG_CHGVOLT] =3D 0x30,
->  		BQ27XXX_DM_REG_ROWS,
->  	},
->  #define bq27z746_regs bq27z561_regs
-
-[ ... ]
-
-> @@ -843,6 +863,7 @@ static enum power_supply_property bq27z561_props[] =
-=3D {
->  	POWER_SUPPLY_PROP_POWER_AVG,
->  	POWER_SUPPLY_PROP_HEALTH,
->  	POWER_SUPPLY_PROP_MANUFACTURER,
-> +	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
->  };
-> =20
->  #define bq27z746_props bq27z561_props
-
-[Severity: Medium]
-Should bq27z746 also inherit register 0x30 and
-POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX?
-
-Because bq27z746_regs and bq27z746_props are aliased to bq27z561_regs and
-bq27z561_props, this change also enables register 0x30 reads on bq27z746,
-despite the commit message stating the register is marked INVALID_REG_ADDR
-in all other register maps.
-
-Commit abe09806ef8b ("power: supply: bq27xxx: add support for bq27z746")
-notes that the bq27z746 standard register map is a subset of bq27z561, so
-reading 0x30 on bq27z746 may return invalid data or I2C errors if it is
-absent, and overrides any DT constant-charge-voltage-max-microvolt value.
-
-If bq27z746 does not support register 0x30, split bq27z746_regs and
-bq27z746_props from bq27z561; otherwise note bq27z746 in the commit message.
-
+diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-da=
+i.c
+index 57cbce2..22418cf 100644
+--- a/sound/soc/qcom/qdsp6/q6asm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+@@ -92,9 +92,9 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_cap=
+ture =3D {
+ 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
+ 	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
+ 				SNDRV_PCM_FMTBIT_S24_3LE),
+-	.rates =3D                SNDRV_PCM_RATE_8000_48000,
++	.rates =3D                SNDRV_PCM_RATE_8000_96000,
+ 	.rate_min =3D             8000,
+-	.rate_max =3D             48000,
++	.rate_max =3D             96000,
+ 	.channels_min =3D         1,
+ 	.channels_max =3D         4,
+ 	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
+@@ -150,15 +150,13 @@ static const struct snd_pcm_hardware q6asm_dai_hardware=
+_playback =3D {
+ 		},							\
+ 		.capture =3D {						\
+ 			.stream_name =3D "MultiMedia"#num" Capture",	\
+-			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
+-				  SNDRV_PCM_RATE_12000 |		\
+-				  SNDRV_PCM_RATE_24000),		\
++			.rates =3D SNDRV_PCM_RATE_8000_96000,		\
+ 			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
+ 				    SNDRV_PCM_FMTBIT_S24_3LE),		\
+ 			.channels_min =3D 1,				\
+ 			.channels_max =3D 4,				\
+ 			.rate_min =3D     8000,				\
+-			.rate_max =3D	48000,				\
++			.rate_max =3D	96000,				\
+ 		},							\
+ 		.name =3D "MultiMedia"#num,				\
+ 		.id =3D MSM_FRONTEND_DAI_MULTIMEDIA##num,			\
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179861961588.18852.=
-14684760817341920244@163.com?part=3D1
+2.43.0
+
