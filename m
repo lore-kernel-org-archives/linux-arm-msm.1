@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619146;
-	b=Er1qi2yNVO1KTsdfE69BTc92RYisicIpcbsaOgr8ERkJ9XLgxvu6eHK8CtN4w0rc932V
-	 WyLB01uhp/ze7j4ecHiVxp3yP6l/qOtw/G4A0s50xhv1bCjPkBIawFb+ZgZPnnc09NOy/
-	 YlLE23nHOm9k9oRkLDM+p69ckc0Dx5U0uSonagAKH+l99DG718yJnlzrXp6yq9bHU5oyI
-	 lBgBY6nNnPI+Z9BRzz30HhBNlZ89gPIMBzD5igxYKOQXg+wPvwLb3Avo2oPQutf5aBuph
-	 Rvf8vunmorkX/2spuM8rcUdpyCBVz2HE5wFVUAHgFFuBwYgQTsbqAMevXgP4HaEHwmg==
+	t=1798619218;
+	b=ro2cZzVBOhjNo16ZcZQV7uYy+rRuxqeaWYcnbp+n8tZa00DfxjRHrsb4/5aHGelV/4jY
+	 M2brR+Vn/y0bGkjyIDahWcAWMAh3Lh325Ikv4hh22gLpt4BYb4efm0QQmNo8FPZw3+rfo
+	 zwxWxWMySPRA3SGIxi4ubgSAL4yVd9zGS1cS9iE46qhXj5+xUyewjxJ/MQGlkUfci4SlK
+	 skbUFqm74WeAot/HAcf7ycsqlnqw/UOPeiQ3IuMs01WKzzBIhUH54Y0hSaLrARuSMECjZ
+	 QOK7wjaJ7WDxHd9j1LvoZfh75oqpuFabkDTQYzHJuuiJ5iws2Tox21z143U1vn36mcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619146;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Cm2Orc1RW10qnBO1593u7YCvq/yAC4yMu+fQYO9CdHU=;
-	b=e2n1tqpgMACN0Obdbml30UVl7deqR87BEw7tEW6Cbi5iNfBlJHB13VtPtzMG/2A2AP8t
-	 nN+wsetmFciDPguKA4anNSj8xIQk+aoS/GJQdmtKikq5CdmhnAgD0y6S3Z+kky7mAe7Ln
-	 8NfeEc9Z2UekDgGSsK32E6HBRn6bd57BHqt/mwtlEJil1fKrylVyBMeqwitbxMb5y6NTW
-	 r9H7g0Tzznk7ISINPE61hb5PrXL2l+y+9bxO1YcTzteH/XMK4HEJqpPI4HOwjtx6shlHT
-	 VpqCaX88Da/k01CgTXgembqJeOrhRVaPiYXTUtF4X6g2FGQ6AjMU0LIY/atACoeuBYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619218;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=4YwmoxdVn4ki++BHbaTbQbHxafJe6GofTrAk6Twrksk=;
+	b=fJJx5uoBD3+oWF26uhw3rlz6febMEise09uNoG0u41CBwHTF1Td8zYdKWgn+b8eXLpVb
+	 ZnwcobQYdFNPZrd8wJb/Ul3QUidQBngS4HTeBTH3/jH0c2CP0TgJkP7ZhqKNy7Yv0jZRt
+	 +vQumbNVbGbYzr8Qh2YFgS8IWurJBLVaNfW6pMi1uj0wnR+oWxRuAethYEfp5DaAlR7N4
+	 kHehRuk0n1Nw83obGd1MMnf/v7cSDJXV2VHcqK+sb74f0xGazK57n47UFTT0hZHTYJQts
+	 NdYmQW7isHZJAmyrkLTTDb6/Ge02xSwvJHaKczHExf/hUoUsFWi/QJuINZDYneaM6hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M8fe/sP9";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PtP5G8SK;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F60A606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7971606A31F;
+	Wed, 30 Dec 2026 08:26:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7971606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M8fe/sP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C54C1F000DA;
-	Wed, 30 Dec 2026 08:25:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619146;
-	bh=Cm2Orc1RW10qnBO1593u7YCvq/yAC4yMu+fQYO9CdHU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M8fe/sP9UzMuS7HoEgPyjXZj6X0YVttxig6HiMSgcXiimSRIgRbvevM39EO8YNxdX
-	 wMUbqzZSRKr1njZA4TRWjkRZjHot36sx/6+jeVqfcA70voQxcszIZ34YZC9eamRWFU
-	 WAf9u1XqrsDwUsHLlIWT0w3zCJB0dc3WhuuZBoSZ1clpnMW6Gdx0cDX9fi0mYzW4zB
-	 pYxfvyews2eY4t0722e9UV6VI8OcaJX/KfwVBIT/NN82Z+/9aSEFH5UzSqs5xC+Fjv
-	 m8n2+1ho2aWBX7H4flDNn5tsCP2DFRcVgrjiyLKIK7ggEX46LyxGqPwKAGqta+laky
-	 /ZD+plXUxplJg==
-Message-ID: <sashiko-outbox-292477@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/2] media: iris: fix SM8250 HFI Gen1 decode EOS and
- drain handling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "River Zhou" <riverzhou2000@163.com>
-Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <179861828972.16808.2520638837629133446@163.com>
-References: <179861828923.16808.2897437674128774030@163.com>
- <179861828972.16808.2520638837629133446@163.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PtP5G8SK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=4YwmoxdVn4ki++BHbaTbQbHxafJe6GofTrAk6Twrksk=;
+	b=PtP5G8SK4J2jX4X2iYuZBhQTRl3oI0ICl/kjkT1SB8grlbW4o2b/gGUDHJ/ZxU
+	BUHpouN+qt/goNHiZvxOWerf8tFfMz90n3nrLuAoJaAsh1yjdNqWxLR7uxJv3B++
+	7RSkuB91K8tFE7ODiQIrb0kQDiDpFp7rxcy9pGPT6vMSs=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3P1I7wDRr4GpQSA--.25926S3;
+	Wed, 30 Dec 2026 16:26:36 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vikash.garodia@oss.qualcomm.com
+Cc: dikshita.agarwal@oss.qualcomm.com, abhinav.kumar@linux.dev, bod@kernel.org,
+ mchehab@kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject:
+ [PATCH v5 1/1] media: iris: fix SM8250 HFI Gen1 decode EOS and drain handling
+Date: Wed, 30 Dec 2026 16:26:35 +0800
+Message-ID: <179861919574.6276.15289203165597266442@163.com>
+In-Reply-To: <179861919524.6276.1601401174261651784@163.com>
+References: <179861919524.6276.1601401174261651784@163.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -61,194 +66,98 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 08:25:45 +0000
+X-CM-TRANSID:_____wD3P1I7wDRr4GpQSA--.25926S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxur4ktrW3Kr17Gr4xXryDGFg_yoW5uFW7pF
+	90krZxCr1kGF109rn2v3WUXF90ywsY9FWUKF9rZ34ayr18Gw429rnYk3WrZw1xAFZFq3W3
+	Cr1UXwsxur45Zw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jr-B_UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xwnK2s0wDyAlgAA3O
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] media: iris: SM8250 drain workaround matches SM8350/SC8280XP
-  and newer fw
-- [High] media: iris: separate drain EOS falsely matches queued capture
-  buffer 0
-- [Medium] media: iris: iris_hfi_gen1_session_etb_done() misses NULL EOS
-  responses
-- [Medium] media: iris: duplicate drain EOS re-triggers flush and
-  reinit_completion()
-- [Medium] media: iris: separate drain EOS fails in
-  IRIS_INST_INPUT_STREAMING state
-- [Low] media: iris: missing Fixes trailers for drain regression commits
---
+The SM8250 Venus firmware used by the Lenovo Legion Y700 needs a NULL EOS
+input address for H.264/HEVC decode. It can also report the drain EOS
+separately from an actual capture buffer, and emit a duplicate zero-length
+capture completion after the last buffer. Without these fixes the decoder
+moves the session to ERROR on the first drain or on the extra completion.
 
-commit 5e2961f7f81aaddaee3532f33c98023e0fe11d1b
-Author: River Zhou <riverzhou2000@163.com>
+Use a NULL packet_buffer for the SM8250 HFI Gen1 decoder EOS (except for
+VP9, which uses the normal address), and accept the separate drain EOS and
+the duplicate zero-length completion while the drain is pending. This keeps
+the session alive until the queued capture buffers are returned.
 
-> media: iris: fix SM8250 HFI Gen1 decode EOS and drain handling
->
-> The SM8250 Venus firmware used by the Lenovo Legion Y700 needs a NULL EOS
-> input address for H.264/HEVC decode. It can also report the drain EOS
-> separately from an actual capture buffer, and emit a duplicate zero-length
-> capture completion after the last buffer. Without these fixes the decoder
-> moves the session to ERROR on the first drain or on the extra completion.
->
-> Use a NULL packet_buffer for the SM8250 HFI Gen1 decoder EOS (except for
-> VP9, which uses the normal address), and accept the separate drain EOS and
-> the duplicate zero-length completion while the drain is pending. This kee=
-ps
-> the session alive until the queued capture buffers are returned.
->
-> Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-> 7.3.11 and the corresponding board support.
->
-> Signed-off-by: River Zhou <riverzhou2000@163.com>
+Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+7.3.11 and the corresponding board support.
 
-[Severity: Low]
-This fixes two decoder drain regressions in iris HFI Gen1.  Should it
-include:
+Signed-off-by: River Zhou <riverzhou2000@163.com>
+---
+ .../platform/qcom/iris/iris_hfi_gen1_command.c  |  6 ++++++
+ .../platform/qcom/iris/iris_hfi_gen1_response.c | 17 ++++++++++++++++-
+ 2 files changed, 22 insertions(+), 1 deletion(-)
 
-  Fixes: dec073dd8452 ("media: iris: Send dummy buffer address for all code=
-cs during drain")
-  Fixes: 8172f57746d6 ("media: iris: Fix missing LAST flag handling during =
-drain")
-
-> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/d=
-rivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-> index 47e9147a9b6d3..06c8fea3f25b9 100644
-> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-
-[ ... ]
-
-> @@ -460,6 +462,10 @@ static int iris_hfi_gen1_session_drain(struct iris_i=
-nst *inst, u32 plane)
->  		ip_pkt.shdr.session_id =3D inst->session_id;
->  		ip_pkt.flags =3D HFI_BUFFERFLAG_EOS;
->  		ip_pkt.packet_buffer =3D 0xdeadb000;
-> +		if (inst->codec !=3D V4L2_PIX_FMT_VP9 &&
-> +		    of_device_is_compatible(inst->core->dev->of_node,
-> +					    "qcom,sm8250-venus"))
-> +			ip_pkt.packet_buffer =3D 0;
-> =20
->  		return iris_hfi_queue_cmd_write(inst->core, &ip_pkt, ip_pkt.shdr.hdr.s=
-ize);
->  	}
-
-[Severity: High]
-Does gating on of_device_is_compatible(..., "qcom,sm8250-venus") also apply
-this NULL EOS quirk (and the FTB-done suppression below) to SM8350, SC8280X=
-P,
-and SM8250 systems running newer firmware?
-
-In arch/arm64/boot/dts/qcom/sm8350.dtsi and sc8280xp.dtsi, qcom,sm8250-venus
-is the fallback compatible for qcom,sm8350-iris and qcom,sc8280xp-iris.
-
-As shown in drivers/media/platform/qcom/venus/vdec.c from commit 47f867cb1b=
-63
-("media: venus: fix EOS handling in decoder stop command"), only SM8250
-firmware <=3D 1.0.87 requires a NULL EOS address, while newer firmware expe=
-cts
-a non-NULL address, so this breaks decoder drain on those platforms.
-
-Since iris_hfi_gen1_sys_get_prop_image_version() already queries the firmwa=
-re
-version at init, parsing and storing it would allow gating this quirk to the
-affected SM8250 firmware revisions.
-
-[Severity: Medium]
-What happens in iris_hfi_gen1_session_etb_done() if firmware returns an EBD
-completion for this NULL-addressed EOS packet?
-
-iris_hfi_gen1_session_etb_done() only skips pkt->packet_buffer =3D=3D 0xdea=
-db000
-and then matches queued output buffers solely by buf->index =3D=3D pkt->inp=
-ut_tag
-without checking buf->device_addr.
-
-Because ip_pkt.input_tag is 0, an EBD response with packet_buffer =3D=3D 0 =
-(for
-example on newer firmware or an error EBD path) either prematurely completes
-queued output buffer 0 while firmware still owns its DMA mapping or moves t=
-he
-session to IRIS_INST_ERROR if buffer 0 is not queued.
-
-> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/=
-drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> index ffa98139f0eb8..8026f9b2a3568 100644
-> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-
-[ ... ]
-
-> @@ -469,8 +471,21 @@ static void iris_hfi_gen1_session_ftb_done(struct ir=
-is_inst *inst, void *packet)
->  				break;
->  		}
->  	}
-> -	if (!found)
-> +	if (!found) {
-> +		/*
-> +		 * Some SM8250 firmware reports drain EOS separately from
-> +		 * an actual capture buffer. Await the queued buffer returns
-> +		 * from the output flush above instead of failing the session.
-> +		 */
-> +		if (inst->domain =3D=3D DECODER && uncom_pkt->stream_id =3D=3D 1 &&
-> +		    !filled_len && !output_tag && !offset &&
-> +		    ((hfi_flags & HFI_BUFFERFLAG_EOS) || inst->last_buffer_dequeued) &&
-> +		    iris_drain_pending(inst) &&
-> +		    of_device_is_compatible(core->dev->of_node, "qcom,sm8250-venus"))
-> +			return;
-> +
->  		goto error;
-> +	}
-
-[Severity: High]
-Can a separate drain EOS packet with output_tag =3D=3D 0 and offset =3D=3D =
-0 falsely
-match queued capture buffer 0 before reaching this if (!found) check?
-
-The v4l2_m2m_for_each_dst_buf_safe() loop right above matches only on
-buf->index =3D=3D output_tag && buf->data_offset =3D=3D offset without veri=
-fying
-buf->device_addr =3D=3D uncom_pkt->packet_buffer.
-
-When capture buffer 0 is queued during drain, found becomes true and
-iris_vb2_buffer_done() hands buffer 0 back to userspace with
-V4L2_BUF_FLAG_LAST and V4L2_EVENT_EOS while firmware still owns its DMA
-mapping prior to HFI_FLUSH_OUTPUT completing.
-
-That can cause IOMMU faults or buffer corruption if userspace unmaps or
-reuses buffer 0, breaks V4L2 drain ordering, and fails the session if real
-buffer 0 later returns with decoded data.  Matching uncom_pkt->packet_buffer
-against buf->device_addr (as iris_hfi_gen2_response.c does) would avoid thi=
-s.
-
-[Severity: Medium]
-Does keeping the session alive for a duplicate zero-length EOS packet cause
-iris_hfi_gen1_session_ftb_done() to trigger a redundant flush and
-reinitialize inst->flush_completion?
-
-Earlier in iris_hfi_gen1_session_ftb_done(), the
-(hfi_flags & HFI_BUFFERFLAG_EOS) && !filled_len block runs unconditionally
-before the buffer lookup and this early return.
-
-A duplicate zero-length completion with HFI_BUFFERFLAG_EOS set calls
-reinit_completion(&inst->flush_completion), queues another
-HFI_CMD_SESSION_FLUSH, and increments inst->flush_responses_pending again,
-which can corrupt flush accounting or race with VIDIOC_STREAMOFF.
-
-[Severity: Medium]
-Does this guard still fall through to goto error when V4L2_DEC_CMD_STOP is
-issued in IRIS_INST_INPUT_STREAMING (before capture streamon or after captu=
-re
-streamoff)?
-
-iris_allow_cmd() permits V4L2_DEC_CMD_STOP when only the output queue is
-streaming, but iris_inst_allow_sub_state() rejects IRIS_INST_SUB_DRAIN_LAST
-in IRIS_INST_INPUT_STREAMING.
-
-Because iris_hfi_gen1_session_ftb_done() ignores the -EINVAL return from
-iris_inst_sub_state_change_drain_last(), iris_drain_pending(inst) stays fal=
-se
-and the separate drain EOS moves the session to IRIS_INST_ERROR.
-
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drive=
+rs/media/platform/qcom/iris/iris_hfi_gen1_command.c
+index 47e9147..06c8fea 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
+@@ -3,6 +3,8 @@
+  * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reser=
+ved.
+  */
+=20
++#include <linux/of.h>
++
+ #include "iris_hfi_gen1.h"
+ #include "iris_hfi_gen1_defines.h"
+ #include "iris_instance.h"
+@@ -460,6 +462,10 @@ static int iris_hfi_gen1_session_drain(struct iris_inst =
+*inst, u32 plane)
+ 		ip_pkt.shdr.session_id =3D inst->session_id;
+ 		ip_pkt.flags =3D HFI_BUFFERFLAG_EOS;
+ 		ip_pkt.packet_buffer =3D 0xdeadb000;
++		if (inst->codec !=3D V4L2_PIX_FMT_VP9 &&
++		    of_device_is_compatible(inst->core->dev->of_node,
++					    "qcom,sm8250-venus"))
++			ip_pkt.packet_buffer =3D 0;
+=20
+ 		return iris_hfi_queue_cmd_write(inst->core, &ip_pkt, ip_pkt.shdr.hdr.size);
+ 	}
+diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/driv=
+ers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+index ffa9813..8026f9b 100644
+--- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
++++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+@@ -6,6 +6,8 @@
+ #include <linux/bitfield.h>
+ #include <media/v4l2-mem2mem.h>
+=20
++#include <linux/of.h>
++
+ #include "iris_hfi_gen1.h"
+ #include "iris_hfi_gen1_defines.h"
+ #include "iris_instance.h"
+@@ -469,8 +471,21 @@ static void iris_hfi_gen1_session_ftb_done(struct iris_i=
+nst *inst, void *packet)
+ 				break;
+ 		}
+ 	}
+-	if (!found)
++	if (!found) {
++		/*
++		 * Some SM8250 firmware reports drain EOS separately from
++		 * an actual capture buffer. Await the queued buffer returns
++		 * from the output flush above instead of failing the session.
++		 */
++		if (inst->domain =3D=3D DECODER && uncom_pkt->stream_id =3D=3D 1 &&
++		    !filled_len && !output_tag && !offset &&
++		    ((hfi_flags & HFI_BUFFERFLAG_EOS) || inst->last_buffer_dequeued) &&
++		    iris_drain_pending(inst) &&
++		    of_device_is_compatible(core->dev->of_node, "qcom,sm8250-venus"))
++			return;
++
+ 		goto error;
++	}
+=20
+ 	buf->data_offset =3D offset;
+ 	buf->data_size =3D filled_len;
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179861828923.16808.=
-2897437674128774030@163.com?part=3D1
+2.56.0.windows.1
+
