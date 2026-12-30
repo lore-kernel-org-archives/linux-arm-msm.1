@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613172;
-	b=1ZlVvbGc26YyDszeGZAei9yPo0gdlxoruhAFX18cziz+ve2nzKACJ62ESit+HzeHnCVA
-	 pRn4DbkY6Xlhid4yFyFVMZkJv+Klp+vGyWiadXtey35nPPGMQr6Xvj0189638ZHQWiqdT
-	 6XtDtUTXKmYg/ek8M8/L2puEhrYXQ8Or0Jn4VbaDLfS8+9EWSSX7XcV+YOfKyiYsTpgvK
-	 Zsezf+GMA11u9BFwTotkkUgC5PfDV3+evEKK4m5CfjM6BocqfMIhqiD2hiuSMpIWcJJXp
-	 T4GrA/nSNtCKNWPSUfKHcfNrPrmrWbVnERedwyKa2aEHXZe6X7UqjbzfBwuFwg93bLA==
+	t=1798613230;
+	b=oFrcmAk+9FvNP1UmOCm6WVGFXIbuFbKBtQYqDqwsXP+HHksV5sMJ1REE9EFDFFqHJV7X
+	 BmPEiXXybEL4S5v8Y5ZNVdBmRRz/OND/0UEo9E4eAK32rrPLCYhdZ4W4L+RqzenzQLnWD
+	 NATUqh3hZx2JiDB0YU07esCphlkBqKqgGdLuvc4TilusUDFk6WHeW3IYTV42hWCu20mIV
+	 pTSD7rqhG0lS0vMMLc7wIRGhQSzSSYUMzEa5QZzF60ULPBfQ5TruMauIIGgU6W34Rimga
+	 0/rhdTJUcClT8Hi0nmLM0KxjnpN+NNYcC1D7XtQ4GdMOAIQ4Z46T8fzmXy71P56rGEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613172;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+95+yTYfQPLgpFkQvLZtqmCRHqh3M71KxpiHl4UJOxs=;
-	b=hI6UdtfvRINHfNfPYKQ9KKS2zQlep2THf0JbDhZiT4JZ4XA1loTXuBO/aRjigkogQTsW
-	 YT7O5rpLEsJKzWb0bJUlrs4lsqzexi1MGTONhbFq+9LPJLohYyXR9QsNHf5S/lp1bN7uM
-	 lAg3CWSfT8U2QRIyGlyjtqWEF4jDaeyHjcMJWwEz75Ggd9Q3m3jF2ayVRYnnjP9WipfyS
-	 DtskK8tFCq/ovTooF0Mkl19TjG/3YANw5lemrkJox05sEvBODeGY/8J3cmqHOkj7uxQXr
-	 3Qlp+l9TV9LLGhfcdZFWJCsm4PBpVJPjzfzrzBRPZJAq6CII6GnK4v7ziHr7byJrzXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613230;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OFmvd7b3IM9dUkYL38LN3zomV0WVpzG2gUlgYqNpnu8=;
+	b=zDZhqCL1BQIvYA11mvy9EwTGpqYJtoE98MIHL/V5cAcngSFZjNgpAMhtktQ3ZssNm12g
+	 SpP/a/vjeBEmsV9dMAPh0EK+/9DwTUHRPqPMZyL0AhAFBfPNZPJuYCdiTY4ySwronCwIs
+	 ejSZxO4apZNwflHR6JAiG9K67xkim/RfFbuY6bpy5e4aJ+4tbBRCEMxP5T4cxZE8y5kka
+	 xO4sjoO4RcMIiNf8iUBt1cz/fMy8Pd2w/aOYalOiSTNQD733qKI89h9RT3HolyN/AGx5t
+	 P3zoO+lDgvFUlV7KmNIba2WMFuTIPYyTEy+pVO4nb/hyty6g9CLP9eS0XqOPez4ySFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FTrMfU2I;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aLO/aC29";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8702C606A686;
-	Wed, 30 Dec 2026 06:46:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8702C606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770B1606A31F;
+	Wed, 30 Dec 2026 06:47:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FTrMfU2I
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6a86x1201302;
-	Wed, 30 Dec 2026 06:45:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=+95+yTYfQPL
-	gpFkQvLZtqmCRHqh3M71KxpiHl4UJOxs=; b=FTrMfU2IxFvkKsfz7C/bmCVT5vX
-	lpWnNNeV2kqpSyHnj7q6USDcyp9OT5SISkRylA6/iBCCQkeiqUPIW0HP/AhXadxc
-	I65WqsASK/tfBvEOgFILA6EWkTUwAgjwaF7uIBoWk5tLtTSi6vTkkpHw2DL326J5
-	Ym3cmPAcfCNCA+Z7XmyK0yP1WUUxFLioMk+IXe8X8DlkaoI2DC8IOdczsNjAw5G7
-	SES2JL6uwSj7jxbJgnFvIT0oe3FFSBWbt0zT/W1Q15xxRlWkpXhlZ+LJ6r0lV4fT
-	MwlD32y77SkLWPXBwvPRodJijugcB404RRKDQQTxWa7Ltlc7mveZJLn0ovw==
-Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn89r7d-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 06:45:59 +0000 (GMT)
-Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6juOf4183359;
-	Wed, 30 Dec 2026 06:45:56 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-ks5-hyd.qualcomm.com [10.147.255.18])
-	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BU6juQS4183352
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 06:45:56 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4763723)
-	id 71576684; Wed, 30 Dec 2026 12:15:56 +0530 (+0530)
-From: Karthik S <karthik.s@oss.qualcomm.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
-        devicetree@vger.kernel.org, Karthik S <karthik.s@oss.qualcomm.com>
-Subject: [PATCH v1 1/2] PENDING: dt-bindings: sound: qcom,sm8250: add Talos Lyra EVK sound card
-Date: Wed, 30 Dec 2026 12:15:52 +0530
-Message-Id: <20261230064553.2583087-2-karthik.s@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261230064553.2583087-1-karthik.s@oss.qualcomm.com>
-References: <20261230064553.2583087-1-karthik.s@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLO/aC29
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA0601F000D9;
+	Wed, 30 Dec 2026 06:47:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798613230;
+	bh=OFmvd7b3IM9dUkYL38LN3zomV0WVpzG2gUlgYqNpnu8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aLO/aC29ZesXEFVCyswWDp4McjgDsOBVYwBBz6ywfa1rBIRrzUOqfJxwR/16Yejvy
+	 5FhoDtqFQcZ1X70Kfrx9XyBS+2/MARQDKiWSOXW20arHVTnSkibFxOKC7RLIRjkb9i
+	 ivH2vDIbiFwhbCUVWvH37qZD7rok7lMZ2xeXM7bJG0Ct+3z65Wa38JECTEsYLt4XA5
+	 hEolO40JO/9/f9X9WnYjWnGoSbsf2QZ1W93u7AjXIjmhzLZvPrESN/oJUDUjLihfSY
+	 ReiXFTC0w/202cPulKG1FJLtfPdNu5pmiVEc9IJ8Y4WUJoFM3ycrBGy8mCM3y5YKKw
+	 TAsl49qTREJmQ==
+Message-ID: <sashiko-outbox-292385@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 25/25] arm64: dts: qcom: hawi: Add DCP support
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
+Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-25-a036104d5bbf@oss.qualcomm.com>
+References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-25-a036104d5bbf@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -86,57 +61,299 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX3S9uxF+rm43q
- QJkykxaehGfLfSVA5//ogOihqCilIsVTCPnQBYKaBOcwt+fKY7xS/J00dFZTZHsvwSyKwAsGAAC
- 0MzvNbLNhOLRR5J34TvfRb6Yu8PcTOF3phMBq35GgsaaR1AT9UsH3Hu24GKlcA1IsanDk+tIl+E
- U2Ou7Ky9LmEh+jwE09dFqgQCRf170hc0f3Z+6q3RULzWJLHNaWTZ3v5deqsoVRd1X8ZPFNt7C+z
- maIRgTuBEmLFHEZlsiKRFGissyQvajvNIDHAypuZNesdp5bOTKfd3DUDcM7jiro68ebHaDebHSW
- inTbBw8UZ75cPNhw+pV2PUqjjNHhv2C2ftX0G16OYKauovYKDOj1ketPAEQ/qjAAihXeDjfPO5M
- fy4yKO9Ig3apwvUORb0KWutcY4lN/AMWCnW36dJmgs97LZxCgRgW3UQpuBjxh/azm103Vd5UoDs
- jzl1oDNnASfV2EtrRhA==
-X-Proofpoint-ORIG-GUID: V04ZFsDge_x7y66WruUNNVKi4cD5aD1w
-X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b34a8a7 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8 a=mITDVRH8rqty5lmV4ZcA:9
- a=zgiPjhLxNE0A:10
-X-Proofpoint-GUID: V04ZFsDge_x7y66WruUNNVKi4cD5aD1w
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfXxC0kVGY4jp8x
- wHfgoUlFd6+5VJGbEBd2JzK/u4FC4L6h5XgV4QSWtmMNwG27YC1Cr75G9p/oSp/p3osTcSqdx83
- EWscylZK0gps93BO7PPvk5gBef9beRk=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
- impostorscore=0 suspectscore=0 malwarescore=0 adultscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300026
+Date: Wed, 30 Dec 2026 06:47:09 +0000
 
-Add compatible string for the Talos Lyra EVK sound card to the
-qcom,sm8250 sound card bindings.
+Thank you for your contribution! Sashiko AI review found 12 potential
+issues to consider:
+- [High] arm64: dts: qcom: hawi: unparsed iommu-ranges on dcp_virtio
+- [High] arm64: dts: qcom: hawi: display-subsystem inherits dma-coherent
+- [Medium] arm64: dts: qcom: hawi: dcp-power enabled in dtsi with empty
+  endpoint
+- [Medium] drm/msm/dcp: dcp_dpu_kms_destroy() detaches kms->vm before
+  unmapping DCS
+- [Medium] drm/msm/dcp: double msm_kms_init() leaks workqueue and
+  kthread workers
+- [Medium] drm/msm/dcp: OF node refcount leak on dcp_np in
+  dcp_dsi_bridge_init()
+- [Medium] arm64: dts: qcom: hawi: dcp_virtio bypasses soc@0 36-bit
+  dma-ranges
+- [Medium] drm/msm/dcp: dcp_dsi_dual_map_buf() maps DCS IOVAs without
+  reserving in kms->vm
+- [Low] arm64: dts: qcom: hawi: sde_disp0_vdd_active violates pmic-gpio
+  schema
+- [Low] arm64: dts: qcom: hawi: duplicate panel sleep pinctrl and
+  missing reset state
+- [Low] arm64: dts: qcom: hawi: duplicate tlmm block, unsorted nodes,
+  raw macros
+- [Low] arm64: dts: qcom: hawi: use DT macros instead of raw IPCC and
+  PMIC GPIO IDs
+--
 
-Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
----
- Documentation/devicetree/bindings/sound/qcom,sm8250.yaml | 1 +
- 1 file changed, 1 insertion(+)
+commit 731b8aeb9fa75d3d2dbbcaf4f4bd3b83f35df9e9
+Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-index 2b8ee6220d23..4906d5a309d3 100644
---- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-@@ -65,6 +65,7 @@ properties:
-           - qcom,shikra-iqs-sndcard
-           - qcom,sm8250-sndcard
-           - qcom,sm8450-sndcard
-+          - qcom,talos-lyra-sndcard
-           - qcom,x1e80100-sndcard
-           - thundercomm,qcs6490-rubikpi3-sndcard
- 
--- 
-2.34.1
+arm64: dts: qcom: hawi: Add DCP support
 
+This commit adds Qualcomm DCP transport, VirtIO-MMIO, display-subsystem,
+and DSI panel nodes to the Hawi SoC and MTP board devicetrees.
+
+> diff --git a/arch/arm64/boot/dts/qcom/hawi-mtp.dts b/arch/arm64/boot/dts/=
+qcom/hawi-mtp.dts
+> index c38e5fab7a2cb..50484d006db6b 100644
+> --- a/arch/arm64/boot/dts/qcom/hawi-mtp.dts
+> +++ b/arch/arm64/boot/dts/qcom/hawi-mtp.dts
+
+[ ... ]
+
+> @@ -995,3 +1007,99 @@ &usb_dp_qmpphy {
+>  &usb_dp_qmpphy_out {
+>  	remote-endpoint =3D <&pmic_glink_ss_in>;
+>  };
+> +
+> +&dcp_dsi0 {
+> +	panel@0 {
+> +		compatible =3D "novatek,nt37801";
+> +		reg =3D <0>;
+> +
+> +		pinctrl-0 =3D <&sde_te_active &sde_esync0_suspend
+> +			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
+> +			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
+> +		pinctrl-1 =3D <&sde_te_active &sde_esync0_suspend
+> +			     &sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
+> +			     &sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
+> +		pinctrl-names =3D "default", "sleep";
+> +
+> +		vddio-supply =3D <&vreg_l12b_1p8>;
+> +		vci-supply =3D <&vreg_l13b_3p0>;
+> +		vdd-supply =3D <&display_panel_vdd>;
+> +
+> +		reset-gpios =3D <&tlmm 210 GPIO_ACTIVE_LOW>;
+
+[Severity: Low]
+Is pinctrl-1 ("sleep") meant to configure suspend pin states here?
+Currently pinctrl-1 lists the exact same six phandles as pinctrl-0
+("default"), so the sleep state changes no pins, and reset-gpios
+(tlmm 210) has no TLMM pinctrl state for its drive-strength and bias.
+Either add distinct suspend and reset pinctrl states or drop the
+duplicate sleep state.
+
+[ ... ]
+
+> +&pmd8028_e1_gpios {
+> +	sde_disp0_vdd_active: sde_disp0_vdd_active {
+> +		pins =3D "gpio2";
+> +		function =3D "normal";
+> +		input-disable;
+> +		output-enable;
+> +		bias-disable;
+> +		power-source =3D <2>;
+> +		qcom,drive-strength =3D <2>;
+> +	};
+> +};
+
+[Severity: Low]
+Will sde_disp0_vdd_active fail dtbs_check against qcom,pmic-gpio.yaml?
+The binding sets additionalProperties: false and requires child pin
+state nodes to end in -state, so this node should use hyphens and the
+-state suffix (sde-disp0-vdd-active-state).  The raw <2> for
+qcom,drive-strength can also use PMIC_GPIO_STRENGTH_MED from the
+already-included qcom,pmic-gpio.h.
+
+[ ... ]
+
+> +&tlmm {
+> +	sde_te_active: sde-te-active-state {
+> +		pins =3D "gpio86";
+> +		function =3D "mdp_vsync";
+> +		drive-strength =3D <2>;
+> +		bias-pull-down;
+> +	};
+> +
+> +	sde_esync0_suspend: sde-esync0-suspend-state {
+> +		pins =3D "gpio88";
+> +		function =3D "mdp_esync0";
+> +		drive-strength =3D <2>;
+> +		bias-pull-down;
+> +	};
+> +
+> +};
+
+[Severity: Low]
+hawi-mtp.dts already has an &tlmm override block earlier in the file;
+sde_te_active and sde_esync0_suspend should be merged into it instead of
+appending a duplicate &tlmm block.  The new override blocks and the new
+regulator-display-panel-vdd and dcp-power root nodes are also placed out
+of the alphabetical order used by the rest of hawi-mtp.dts and
+hawi.dtsi.
+
+> diff --git a/arch/arm64/boot/dts/qcom/hawi.dtsi b/arch/arm64/boot/dts/qco=
+m/hawi.dtsi
+> index 77d704fa6cf74..523355c605460 100644
+> --- a/arch/arm64/boot/dts/qcom/hawi.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/hawi.dtsi
+> @@ -6854,4 +6854,56 @@ timer {
+>  			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
+>  			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
+>  	};
+> +
+> +	dcp-power {
+> +		compatible =3D "qcom,dcp-power";
+> +		#address-cells =3D <2>;
+> +		#size-cells =3D <2>;
+> +		ranges;
+
+[Severity: Medium]
+Does placing dcp-power at the root node bypass soc@0's 36-bit
+dma-ranges?
+
+In hawi.dtsi, soc@0 declares dma-ranges =3D <0x0 0x0 0x0 0x0 0x10 0x0>,
+which clamps all other apps_smmu clients to 36 bits.  With dcp-power
+under / and no dma-ranges, of_dma_get_range() returns -ENODEV and leaves
+dev->bus_dma_limit unset on dcp_virtio while virtio_mmio_probe() sets a
+64-bit DMA mask.  Because iommu-ranges is not parsed by the kernel,
+iommu_dma_alloc_iova() allocates top-down from the full Stage-1 SMMU VA
+aperture, which can exceed the 36-bit SoC bus width and truncate upper
+IOVA bits.  Consider adding dma-ranges to dcp-power (and its binding) or
+placing it under soc@0.
+
+> +
+> +		mboxes =3D <&ipcc 13 5>;
+> +		interrupt-parent =3D <&ipcc>;
+> +		interrupts =3D <13 5 IRQ_TYPE_EDGE_RISING>;
+
+[Severity: Low]
+Can mboxes and interrupts use IPCC_MPROC_DCP from the already-included
+hawi-ipcc.h instead of the raw client ID 13, matching the rest of
+hawi.dtsi?  Similarly, sde_disp0_vdd_active in hawi-mtp.dts hardcodes
+qcom,drive-strength =3D <2> instead of PMIC_GPIO_STRENGTH_MED.
+
+> +
+> +		dcp_virtio: virtio@9be8000 {
+> +			compatible =3D "virtio,mmio";
+> +			reg =3D <0x0 0x09be8000 0x0 0x1000>;
+> +			interrupt-parent =3D <&intc>;
+> +			interrupts =3D <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
+> +			iommus =3D <&apps_smmu 0x15a3 0x0>;
+
+[Severity: Medium]
+Does enabling dcp_virtio trigger a double msm_kms_init() that leaks a
+workqueue and kthread workers on every boot?
+
+dcp_virtio_probe() calls msm_kms_init(&dcp_kms->base,
+&dcp_dpu_kms_funcs), which allocates kms->wq and the pending_timers
+kthread workers.  Later probe error paths never call msm_kms_destroy(),
+and on normal component bind dcp_kms_init() calls msm_kms_init() a
+second time on dcp_kms->base, overwriting and leaking the first
+workqueue and kthread workers.
+
+> +			iommu-ranges =3D <0x0 0x84000000 0x0 0x04000000>;
+
+[Severity: High]
+Does anything in the kernel actually parse or enforce iommu-ranges?
+
+No C code in drivers/of/, drivers/iommu/, drivers/virtio/, or
+drivers/gpu/drm/msm/dcp/ reads iommu-ranges (of_iommu_get_resv_regions()
+only parses memory-region nodes with iommu-addresses).  With
+virtio_mmio_probe() setting a 64-bit DMA mask, iommu_dma_alloc_iova()
+allocates VirtIO vrings, HFI pools in dcp_hfi_init(), and DSI DCS
+buffers top-down from the end of the SMMU aperture instead of within
+[0x84000000, 0x88000000), causing SMMU faults or firmware DMA failures.
+
+> +			dma-coherent;
+> +
+> +			display-subsystem {
+> +				compatible =3D "virtio,device34";
+> +				iommus =3D <&apps_smmu 0x400 0x2>;
+
+[Severity: High]
+Does display-subsystem unintentionally inherit dma-coherent from
+dcp_virtio?
+
+dcp_subsystem_dev_init() runs of_dma_configure_id() on
+display-subsystem, and of_dma_is_coherent() walks up to dcp_virtio and
+marks dcp_subsystem_dev as DMA coherent.  Because dcp_subsystem_dev is
+used as drm_dev_dma_dev(), iommu_dma_sync_sg_for_device() skips CPU
+cache cleaning on freshly zeroed MSM_BO_WC shmem pages in get_pages(),
+while msm_gem_pgprot() still maps them write-combining (Normal
+Non-Cacheable).  On ARM64 that creates CPU cache aliasing that can leak
+stale DRAM contents to userspace or corrupt framebuffer writes when
+dirty cached zeroes are evicted.  Should display-subsystem specify
+dma-noncoherent?
+
+> +
+> +				#address-cells =3D <1>;
+> +				#size-cells =3D <0>;
+> +
+> +				ports {
+> +					#address-cells =3D <1>;
+> +					#size-cells =3D <0>;
+> +
+> +					port@1 {
+> +						reg =3D <1>;
+> +						dcp_intf1_out: endpoint {
+> +						};
+> +					};
+> +				};
+
+[Severity: Medium]
+Should dcp-power be labeled and marked status =3D "disabled" in hawi.dtsi
+(and enabled in hawi-mtp.dts), and should the empty dcp_intf1_out
+endpoint be omitted until a board connects a panel?
+
+As written, dcp-power is enabled unconditionally in the SoC dtsi, which
+contradicts the commit message and causes dcp_power_probe() to block up
+to 10 seconds waiting for an IPCC wake response on boards without DCP
+firmware.  The empty endpoint also fails qcom,dcp.yaml validation
+(remote-endpoint is required) and causes dcp_dpu_kms_init_dsi_bridges()
+to register an unbindable dsi@0 component match when no panel is
+attached.
+
+> +
+> +				interface@1 {
+> +					reg =3D <1>;
+> +					#address-cells =3D <1>;
+> +					#size-cells =3D <0>;
+> +
+> +					dcp_dsi0: dsi@0 {
+> +						reg =3D <0>;
+> +						#address-cells =3D <1>;
+> +						#size-cells =3D <0>;
+> +					};
+> +				};
+
+[Severity: Medium]
+Can GEM framebuffer allocations in kms->vm collide with the dual-mapped
+DSI DCS buffers?
+
+dcp_dpu_kms_hw_init() calls dcp_dsi_bridge_map_buffers() ->
+dcp_dsi_dual_map_buf(), which maps dcs_tx_iova and dcs_rx_iova directly
+into display-subsystem's IOMMU domain without reserving those intervals
+in kms->vm's drm_mm allocator ([0x1000, 0x100000000)).  Because
+iommu-ranges places dcp_virtio's window at [0x84000000, 0x88000000)
+inside that range, msm_gem_vma_new() can allocate an overlapping GEM
+VMA, triggering WARN_ON and -EEXIST in arm_lpae_map_pages() when pinning
+the framebuffer.
+
+[Severity: Medium]
+Does dcp_dpu_kms_destroy() detach kms->vm before unmapping the DSI DCS
+buffers?
+
+Unlike the error path in dcp_dpu_kms_hw_init(), dcp_dpu_kms_destroy()
+detaches and frees kms->vm without calling
+dcp_dsi_bridge_unmap_buffers(), leaving dsi_bridge->dcs_mapped set.  On
+dcp_component_unregister(), dcp_dpu_kms_cleanup_bridges() then calls
+iommu_unmap() on the restored default domain instead of the display
+domain, and on component rebind dcp_dsi_bridge_map_buffers() returns
+early without mapping the DCS buffers into the new display domain.
+
+[Severity: Medium]
+Does the err_unwind_dma path in dcp_dsi_bridge_init() leak the OF node
+reference on dcp_np?
+
+dcp_dsi_bridge_init() acquires a reference via of_node_get(dcp_np)
+before allocating the DCS DMA buffers and registering the MIPI DSI host,
+but err_unwind_dma never calls of_node_put(dsi_bridge->dcp_np).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
+cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D25
