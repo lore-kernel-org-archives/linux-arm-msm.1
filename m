@@ -1,113 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655636;
-	b=gD0G4BDQ0m8eU1v6khiO5NMA+fofzvBKLvXJMxLgyU2ey8Z3h7tMkvQQAEdhrx59lCmP
-	 vCPnex9XqaTaeb0li3IbywMUeUpaTUvbGnauaDeibI7GyLiK/W7NkISoxnWQ2+FnO499F
-	 ysUMbRbxgP5x8ROAjeg1Pssuy5xvktD8H4XOX+YtxB/ulHh4XnMWPw+v8JGckHu+XzVB0
-	 IJV5OQga/gZcH3UWj28XsHk381P4rL+FMmFKXOx3F4XVizTTwhAJoe99j0HSDapLEbCsc
-	 Cx4inZI5yRjQ2+H86z0V3b1OlS+/RTfY8PIoR6YMkTiFtOTTcUGzi8cOaQ/UAG6DDtw==
+	t=1798655640;
+	b=S0zLElxNmgzsaIKPWcIjq03LFz5Xb3Ov2AFJ/OwUgU3+VJkA+xuTYnohwImgIURASuqT
+	 iQbyq0Yf6AzkAYrlx6xwNYspp79LzIKIHAh+2W8s0qk3+GRnU4EdkQTGrxIohmv9R06Ez
+	 zqxArH/IujwkMglE/fIsk65WyJ7on4PVRI+SBRJVlPd2+sCxa8cwnD6NMrynzA326lqZW
+	 RWO0pbFX1ORuO2Kc+YDdpE84SAbN9J34Bs2TgbP8CQ6tTWG1bDG5PazvkSuz8aXqagyVO
+	 NNVxq1hzAbkfUW9iYkw9jbuoQb0gxc8FnN5vxiq5dgMUKayOko/8T2qK4sSnp3rAaNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655640;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=lrMVSOKl7v/qotbD4jCSb3bafWLY13NPDYsmukSfIwI=;
-	b=F/d9QyIoppTH9S96m8X1DGzSXIYPfWoOY8t6yeagjSLnX8GGioRwy9vyIGtn8yVyiTZZ
-	 xJiLvhf3naTuYTMbwaGBwrufxqOPNy00Jq4Du6wuoynSPFn+aEhqlY51kz54ehfnvp31r
-	 bSUECBfZi9jVraDgxC862BcNPy6yM7Ne1o7I4q0bEm/ieQ7nzDA2UIVf1W9br7wzHuOLa
-	 fpd5kVWPDo47KvgbHpQdQDa5APHua0CRcvFPvYD2Nl3cm/Nyqbvem2P+tieBH8o+T1rVD
-	 CmwcHesHp33OGP48Xn8lr1PZcE8nckp5beE+r6mCKuRDJdqGyZoDxT8hzJIKPesgfaw==
+	bh=eHp83BQ9qkJbm0MgBDht3Ui21CuJqmCDN5uRJNK+a/Y=;
+	b=eS9k7Yx9T+Wej/TkjP+/bhPB5G0cBvkl7/kLMyn++F73kY7c4E1ZwuEUBjCG6kYeU2EK
+	 I7veH8XkByqVKs63XsDevsFuziWdUzV5IiBNqKDl9/SnVNTE7UkgTCpgWAsnwrpX0IB3J
+	 cfHNlO0lH8+OBkmTkonlAs1WWmGXCnnR6Emlmwf11zAyOn3XYp37Hmkuh0BPxskwgpPhg
+	 6qwp7Ylb77xPs9VPOlZnKhPjlC3XQYgjpySfGcGUFi20Tx+OZiFVRlNNbQOUcH0p/TwOr
+	 qwrP+kjTpPJvYLLZYZwuXPSHO6BNx7bP9OGnsN9ahBxD0OcFE1UXozJ5Cti9+hDFUnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X3h1DaeM;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lvd4193s;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="cg1/9W2t";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OKhMxznG;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FD3606A683
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:33:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7FD3606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A07C606A683
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:33:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A07C606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X3h1DaeM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lvd4193s
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUIQBNJ3620647
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:33:54 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cg1/9W2t;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OKhMxznG
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUIQ3hX2759900
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:33:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	lrMVSOKl7v/qotbD4jCSb3bafWLY13NPDYsmukSfIwI=; b=X3h1DaeMiB1Iy5k6
-	kMqrdlbQ8HM1PfWUlxgXsJg73bYpYjjQTXHMDLiL5fxfMEs3IqNQLFq7npZp3iLy
-	1aqBkQjZD+V0TDKNsrKDS0bfst9ZvqJwZQMnI7Xhjt3crDsIZY9aPTQAwSmY3bMq
-	YVZjx4Ujdfn4XNCziS7lCIX5SdZZ4wVgSHSDVFtCVMTfcNP0BcE0xWkYSrm6kPfG
-	4fdK4SSw3ENL175UtZfBNNAnx1zs9BYY7IpudxlfBWsZrb07sMGQXDZMdUUgpiDW
-	dBT3p4VMrFgd6M97nEtmmlW38BnWgevxbs3W5hWLpdstAwLru+yjbmDFobY+6WpO
-	4OK3Dg==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvwv5hqds-1
+	eHp83BQ9qkJbm0MgBDht3Ui21CuJqmCDN5uRJNK+a/Y=; b=cg1/9W2tOJHxzCbh
+	T3UZb+vUaw8PhmqZJq5bESfkKQ0ogQPFt64c+a/ph37ia5vQZmXRpa3s51TNeNdv
+	6LpaU0/zeRx+H70BvfO3FKehfOb7QJ8S6CVXpJ+HyzU1maNXwWIZlLTU7ZxpRVvR
+	BD7pjWMldeT9GbZf5HdYvNeFkFMkBPDRb3BU6j1bcdT3NluvSPh/pigYrlKH7FHu
+	+Bma2nIAbxHW+tbvIgKxF0+5aFRWtZbcxZC/B5sil0uOTAcegfCZDSd9my3e5+6s
+	SQv7oK/jaA4NyPgfa04nVebgRc3RU2GSt+IH8ekqWLPQN8CdMCGDnszvC0haWJca
+	l5CCow==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn8bq0a-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:33:54 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f71af31576so67506685ad.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:33:54 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:33:58 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f7316bfdd6so72806005ad.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:33:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798655633; x=1799260433; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798655638; x=1799260438; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lrMVSOKl7v/qotbD4jCSb3bafWLY13NPDYsmukSfIwI=;
-        b=Lvd4193sEgE0RaVEPIo0XhaEkXlJF2QQHJ4oXm+12bOexqMbewjZyJlnF2P4H3P7EZ
-         bHz8K9BGFwbEKW3lhBBT46BlNJQYVKu3/bt9OpdAF1xyCPwnLeK+Dho8eU41m4wifPlD
-         gXiI7jG/WwurVqu1oFcg9EUwFAzxHarroKVSSJIr3FKIEMx5RjOkdj/zS7Y8o7F4w1c+
-         ZnnZPOwLOHbGtdr6H+RgorWV6FdMF2dwAl0HURwsJN2AxRZqazBN7H5GOE+ab/UkAo5k
-         bujjz5DUJTw1eDkSao8syg3T0flKVPYiLXxNzmFeNLau6L5oqCjQoFQePQqeoBZDnA0G
-         uckg==
+        bh=eHp83BQ9qkJbm0MgBDht3Ui21CuJqmCDN5uRJNK+a/Y=;
+        b=OKhMxznGWOiE7vXim8lQ54kLNsxyz0SjBUAKWa/9MFgC33/EO6RfTm4hkIaoVcfC2t
+         dOhpPoIz/g/0IdtkZo8c9gchRT7kcuTVKXmE6RDWoze8Spm87WINyb7XSorb4sa7dWU1
+         jCCKoqHwetLHmVByskTvISfDdSotdyThywbgGze4wLHQtdjpIFeEH5TfGX25oiiW6h6X
+         WNrMbiM1j6fHUTK6Q6lu2jLpZpd4OtEPRPfXeiKJFoB+r2gWfkn2N0sL1oKw6x/OCwEm
+         YDJzeKMR/UqTIsghU5Oe6pkLus3g8FEnaKL71tfI6de75ldx/4yw4AoLs5TP87GnrfBs
+         VBPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798655633; x=1799260433;
+        d=1e100.net; s=20260707; t=1798655638; x=1799260438;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lrMVSOKl7v/qotbD4jCSb3bafWLY13NPDYsmukSfIwI=;
-        b=wM8Quw2ef63mU+84pAZ6LH0yGyJ2tbOvvg/Lqy504hW6KJxMZb5R6poXYYfH+Twm3X
-         lyUCefw1Mr/zE2wFYaXtPIFYGItClDaSBRc0TYejeqDyec6EuAbJNqJ4ZpOMr+yGaNOE
-         WL9AAeM/XPXmsTUKyF/N8BlM/CeqNhrd4sF4o2UqZXpZw1Bjt963ALieq9DUmFAQmlBc
-         70imj2JY9j+LjAZfUJPFBqgRrj2cpwrxASShGYkcATovZa3BzuN3PYEATgKGL5BPyMpi
-         Ro66z3TSrzEagvPwz4uvex3LZhvqKE3kmviT+coZLyPZxa6TBZUnjBtbTiSC4zW0kkJ0
-         FFFA==
-X-Forwarded-Encrypted: i=1; AL+hErHSsqZPpK/5SeLXlW7+2j0LcZ3/KzBLnV/wVc+8016cl0G2SElkdgfAjxbd0sXpP5DY/ozExqXwduGUujP2@vger.kernel.org
-X-Gm-Message-State: AB4q+uFhyCvwXOnRMBUiWmHZ4ifTgjPyQfuXOABpFHmsqK12ZNwaekev
-	wxzAfvs+KOVyj+Wl3aSk7yKXFG7KvvBmQA+PqXDZWT7vISodofZaA5FtaMV/4D5Y4ZErXoAgP07
-	Gu3FiQUkKSiLd6vYImaTLV+K1k/Gje3yrZnQg66x2c8IJFhGNLFyd/i+F/bVYhW7tWz+8
-X-Gm-Gg: AZFdTZc0qgZtngyjypQcTg+Y+pRxMfrcvrBi4VJzeiAzfhQWyQGQ9WPnz3BDhrktXO+
-	g8FWZeANwVlkhL8t00gr3+JZoFeq/Vp5xUMk/GYpdIhWXQWJSrp6+Pr3lIvggavF3qfiu9waXWK
-	cVM0AzVQYm2dfoWvZPhvTFTgIIcvc4pKxxZArXwpMDxHtd+UUzz9pffyrRR+BeOov2LQpsEQPZO
-	4EPbBCQomfFQRTqFqlenkxOCts7v+jyhvFqtJWnfR9zw5/6N9eM3jExGqqySt+kv/R38HJPk9Ot
-	ctrP+dlAtp+YbzEw6HO368bhxOYfCJqE6gYtdUDt1saXFnG1Kx9kjRvhch6fdvBtsw7f3yeizq/
-	DrqVqCa73wFrcBsvaWY+01Ba+R0mhgs8qbHp2PwEqHWcJET0ywsj5I2uDrbMNkxjxzF9gXFPxGc
-	1WnlF5kMHwEAoj3dISjAX6
-X-Received: by 2002:a17:903:98d:b0:2f4:9ac7:e723 with SMTP id d9443c01a7336-2f772370cafmr215325545ad.42.1798655633375;
-        Wed, 30 Dec 2026 10:33:53 -0800 (PST)
-X-Received: by 2002:a17:903:98d:b0:2f4:9ac7:e723 with SMTP id d9443c01a7336-2f772370cafmr215325345ad.42.1798655632755;
-        Wed, 30 Dec 2026 10:33:52 -0800 (PST)
+        bh=eHp83BQ9qkJbm0MgBDht3Ui21CuJqmCDN5uRJNK+a/Y=;
+        b=tmSD2WN7pvhvf4LvTj0edYvxNYWt1qI+7+vIKHHBoxMs8SgnpquiRjiUS+xDQj7+6y
+         5d/HNP1oyuxI5Aw1ZUMdEEXu4ealmkNRNywYmfJs0sLV3qJWxIy+UGRX5L6KuzemamoZ
+         FzVYc440Au9kcRS65oGsmxlt/KZX+Bo9UClELjYOpej3yrn0nf+1p5aAB9AA8RVKEaFK
+         EM8xckYS2o96D1jmMhR1O1qTzJkHvAizd3cv4xFhiNCRnI0y8OWrsi+7DyoWwyDJ8j9Q
+         9bvyJm8n/Asr3UR0YSgBh3dt2rdl2V3w1TIT0r0JkDr4YUSjdIm+V3MhAu/1nh7irhRh
+         bQFw==
+X-Forwarded-Encrypted: i=1; AL+hErHJr7cdDJEUCVWIUTt4SLv0RT/jqI8rwMPJuqObzabbHOaJ0Uu1g13aywuQamG4Fi00Faz3yv6lemzj9mYg@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGAQXQS5ItIMBBNSGxH6tjeJ3iEDJzdC+leaeyE2HQ2eHIikut
+	8rzYOyC9hBwx1MPwcwFtV4g1NRdFmtnpSv65BMVb3FJsFVcCSpi6iJ0bkt6R/z5ME9LDyWIG3un
+	sK67AeZX7JZQC6t4fghzUGSrcDHIWlsfRtTWpl9M1fTjNs2JhOD7O8ZuYVELthVcPC0L9
+X-Gm-Gg: AZFdTZdhHsK4f4Z9O5YTudXFSct3uVALq9jZrurLxD3O0jOPhUCmBMWimCPJ5KlAEay
+	Ol+WgLecaojhMx+VhL3OEJPV/eqideLqG80jcxgEiSz2K4TtsuENo8j8Ps0niui3xivvSJUs7id
+	XaFLO5bmB/HdOF0XxOqclIqi6+EgrIvdPuMikqwKycvtLgcL4ILclX1IhAjIIBf5O0nSG3F1BHP
+	N90lEGuQHTtG3PhGscCvhkGQWntrVkVpxJ3luz6H2wHkjiNDC9YFbbFqeq1Y/uNJhok9EDBFmRq
+	RMKB96ohFsR9FveGaLz3EYtKgW4ztnVepiDdnOefQQe2aixTA7EYCs7TWU0SL24veXfiUGzIcNi
+	bP5hVe+viMP2oC/Aa1s/BUMe1mDEcvRRU4A/yduxHl4k/2UGD0Lv/i2pd9kVp7zH34dky6SXpMt
+	2NDkgEbOXwNSYW5abGZKrY
+X-Received: by 2002:a17:903:ac7:b0:2f5:7bd4:c728 with SMTP id d9443c01a7336-2f772387711mr205812065ad.61.1798655637862;
+        Wed, 30 Dec 2026 10:33:57 -0800 (PST)
+X-Received: by 2002:a17:903:ac7:b0:2f5:7bd4:c728 with SMTP id d9443c01a7336-2f772387711mr205811965ad.61.1798655637410;
+        Wed, 30 Dec 2026 10:33:57 -0800 (PST)
 Received: from hu-bkalkond-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm224339825ad.28.2026.12.30.10.33.48
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm224339825ad.28.2026.12.30.10.33.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:33:52 -0800 (PST)
+        Wed, 30 Dec 2026 10:33:57 -0800 (PST)
 From: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-Date: Thu, 31 Dec 2026 00:03:37 +0530
-Subject: [PATCH v3 01/15] drm/msm/dp: add configure mainlink_levels base on
- lane number
+Date: Thu, 31 Dec 2026 00:03:38 +0530
+Subject: [PATCH v3 02/15] drm/msm/dp: read the sink FEC capability
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-dp-dsc-v2-on-mst-v10-v3-1-3fb43c2cd6d8@oss.qualcomm.com>
+Message-Id: <20261231-dp-dsc-v2-on-mst-v10-v3-2-3fb43c2cd6d8@oss.qualcomm.com>
 References: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
 In-Reply-To: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -134,211 +133,90 @@ Cc: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655622; l=6234;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655622; l=1817;
  i=balaji.kalkonda@oss.qualcomm.com; s=20261001; h=from:subject:message-id;
- bh=S2kaII1HyXPOfdnU/9NdqjeCuBKkEDOVod9TjIC5Sfo=;
- b=ChYwksaIWXhn4Q7cskVLvRFUOaezv+/8KTnndK4UYOcsNteDbn8Yjb3NImtmnlA53MCsEdACp
- d75y5RGhmFRC0YQRzsTX2wR770OCkRNrQ6b6AQULMeU5jREFa2Pq6Uj
+ bh=+rdDPymy6XVa6NZeP6aTym35v+Fy656CwV8rgZnIiYE=;
+ b=1PNMUp/4ROfB6lLYOexA9fb8/UsYW+k2W20DnpMkajqaQwxKuuWQXLAKhG8yKMNsZ4xopFfye
+ TSvL1LmssczCTX7Yzy7wRk3DU/3GmiP4QY30Ctk7dzn0+wrrY1FCmla
 X-Developer-Key: i=balaji.kalkonda@oss.qualcomm.com; a=ed25519;
  pk=U+unGox551qPLS2mzIlN+b5cHksxTMGPnDwePd6KEnI=
-X-Proofpoint-GUID: LWTE7QWE7l-3kK48wDxo3Hoeoq4-am-F
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX/Mhz6rEmIpV+
- 3y3nrny8tQpWJbCGgFPXTU3KRNcmbG783nkOfVUDmFvJkDwg2ujW5nL4AQ0223+HKenMHcuZkPb
- Y4QzlCGRaEbTls+TsqBBcpXmfsC8mlI=
-X-Proofpoint-ORIG-GUID: LWTE7QWE7l-3kK48wDxo3Hoeoq4-am-F
-X-Authority-Analysis: v=2.4 cv=Gq/XaU1C c=1 sm=1 tr=0 ts=6b354e92 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX8n6ASDfJ5WDn
+ FVZEHkki6Hi1yfLZLV/4aaMqfD1h6NvIySG9VTIcrTpXarVfiwir935Iucex5kFJ1r2bFR3HJSA
+ W4oKYDLivrWHoJ4tuVVao3w0vsahFxrPXMYPDhxRqsrRleYgX5+guSJt83zgM3LBAeCLt2fYWh8
+ jcke1RB+HBFhnVG23EqtybA7NnD3i4Wz4wQUlyL8SZupZYALJPgc1VhvmYO9h9mxWgoMWGtzq8L
+ sk5zAHsOMfpSnYNcXf5YCCrdA6U8/9TMjI+ckwthAyPOLb1gvPZlQrdFgp9ovZMKeDjujdkMC66
+ i8Ng4X8bWViUyEtXlT89YYnN0uNlFutml1AxVFxp/aYsJZIxEN0OHXWKxAijC8dCZ5ANt/Etiwl
+ kL9rZfbSCiMik7NeUSsINYoJJ7GFIyLQwDe3bMVZt34ZbuHJlsbaQ5MwtGajERwn/mYhhiQk/6N
+ 8bpe7T6aKhd7SYc56Ng==
+X-Proofpoint-ORIG-GUID: 1b9VlZAX-AdFwjtrsbruVSq8OU5eV7CP
+X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b354e96 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=JBrycBiVwjGoFAbohf4A:9 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX/7ooVvXRwIvl
- Edvc/cTMaIgedO+mBGggXJmeTywoMvxbirsUZqU17AQ2627hVnu8SCXhYT+wx+SxO6kBKBFKow1
- a0vBj67j8DE8HwmRzcq2JH1GvEcK1jQDA2V2dbt4OsnDKfodx8ojyjp6azhf5rvhdJHPmFEHZVE
- 4infAUBSnmje8zcul8amVON4y9Ncpaxduy+JP4NbLVpoBPpae/mYR2Okg6tnFf+XNJS/eGfC/St
- B1j6BqInqx0f1rj+AB47USTiUBYQtiMpylZV08QzJjWPXPxG5gxOR6h4M7hbSPqL1GxiImNlTjp
- ZR/zTcPNMmGrR0AuxcsmURR5lLavjBgTyTW4t18BzlRs5J4u40Hqp/M2yKCBkvrrDV5ApTYcTfY
- szGgdLa87sBc5PaOAdsL+HBKkm7H72OMIZJrAT3h4hYE+KeA4TzUsopVsSbr4CZL7bHdiAoAq2L
- Ec/KRCHHXuBH6Yj4s5w==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=Eivfrg3jw7WDYLyS7HMA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22 a=TjNXssC_j7lpFel5tvFf:22
+X-Proofpoint-GUID: 1b9VlZAX-AdFwjtrsbruVSq8OU5eV7CP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX4gDQyIZGYGTE
+ ly+/rL67coGuKUUfYyRij6xWtDdaLpRLSFh22vGnQpuQ4h+dlqO2pY4ZUY6IfVU3AaFIMRFhDH1
+ IhX6Eq2zZ1phXAgfR5lAhOk+qQ9RdHM=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-30_04,2026-12-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 impostorscore=0 clxscore=1015 phishscore=0
- suspectscore=0 malwarescore=0 spamscore=0 priorityscore=1501 adultscore=0
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
+ impostorscore=0 suspectscore=0 malwarescore=0 adultscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300071
 
 From: Kuogee Hsieh <quic_khsieh@quicinc.com>
 
-Mainlink_levels determined when two actions to take place by hardware,
-a new BS sequence due to start of video and a static HW MVID is sent
-to panel. This patch add function to configure mainlink level properly
-base on lane number.
+FEC is pre-requirement of DSC. Therefore FEC has to be enabled
+before DSC enabled.
 
-msm_dp_ctrl_configure_mainlink_levels() duplicates the lane-count to
-safe-to-exit-level mapping already written to the same
-REG_DP_MAINLINK_LEVELS register by msm_dp_audio_safe_to_exit_level()
-in dp_audio.c, using a different (hardcoded) mask. The two run from
-unsynchronized paths - link training/maintenance under
-dp->plugged_lock versus ALSA PCM prepare - so they can race and
-clobber each other's write to the register. Drop the dp_audio.c
-writer and its now-unused lane_count field; msm_dp_ctrl_setup_main_link()
-is the only place that needs to program this field, and it already
-runs under the link's own serialization.
+Read the sink's FEC capability DPCD and cache it in the DP panel
+state so later DSC/FEC sequencing can check whether the sink supports
+FEC.
 
 Signed-off-by: Kuogee Hsieh <quic_khsieh@quicinc.com>
 Signed-off-by: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/dp/dp_audio.c   | 34 ----------------------------------
- drivers/gpu/drm/msm/dp/dp_audio.h   |  2 --
- drivers/gpu/drm/msm/dp/dp_ctrl.c    | 25 +++++++++++++++++++++++++
- drivers/gpu/drm/msm/dp/dp_display.c |  4 +---
- drivers/gpu/drm/msm/dp/dp_reg.h     |  4 ++++
- 5 files changed, 30 insertions(+), 39 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_panel.c | 10 ++++++++++
+ drivers/gpu/drm/msm/dp/dp_panel.h |  1 +
+ 2 files changed, 11 insertions(+)
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_audio.c b/drivers/gpu/drm/msm/dp/dp_audio.c
-index 4828b4399aaa..dee1510df802 100644
---- a/drivers/gpu/drm/msm/dp/dp_audio.c
-+++ b/drivers/gpu/drm/msm/dp/dp_audio.c
-@@ -201,39 +201,6 @@ static void msm_dp_audio_setup_acr(struct msm_dp_audio_private *audio)
- 	msm_dp_write_link(audio, MMSS_DP_AUDIO_ACR_CTRL, acr_ctrl);
- }
+diff --git a/drivers/gpu/drm/msm/dp/dp_panel.c b/drivers/gpu/drm/msm/dp/dp_panel.c
+index 260deb56a3ea..9205a5a59ee9 100644
+--- a/drivers/gpu/drm/msm/dp/dp_panel.c
++++ b/drivers/gpu/drm/msm/dp/dp_panel.c
+@@ -195,6 +195,16 @@ static int msm_dp_panel_read_dpcd(struct msm_dp_panel *msm_dp_panel)
  
--static void msm_dp_audio_safe_to_exit_level(struct msm_dp_audio_private *audio)
--{
--	u32 safe_to_exit_level, mainlink_levels;
--
--	switch (audio->msm_dp_audio.lane_count) {
--	case 1:
--		safe_to_exit_level = 14;
--		break;
--	case 2:
--		safe_to_exit_level = 8;
--		break;
--	case 4:
--		safe_to_exit_level = 5;
--		break;
--	default:
--		safe_to_exit_level = 14;
--		drm_dbg_dp(audio->drm_dev,
--				"setting the default safe_to_exit_level = %u\n",
--				safe_to_exit_level);
--		break;
--	}
--
--	mainlink_levels = msm_dp_read_link(audio, REG_DP_MAINLINK_LEVELS);
--	mainlink_levels &= 0xFE0;
--	mainlink_levels |= safe_to_exit_level;
--
--	drm_dbg_dp(audio->drm_dev,
--		   "mainlink_level = 0x%x, safe_to_exit_level = 0x%x\n",
--		   mainlink_levels, safe_to_exit_level);
--
--	msm_dp_write_link(audio, REG_DP_MAINLINK_LEVELS, mainlink_levels);
--}
--
- static void msm_dp_audio_enable(struct msm_dp_audio_private *audio, bool enable)
- {
- 	u32 audio_ctrl;
-@@ -297,7 +264,6 @@ int msm_dp_audio_prepare(struct drm_bridge *bridge,
- 
- 	msm_dp_audio_setup_sdp(audio);
- 	msm_dp_audio_setup_acr(audio);
--	msm_dp_audio_safe_to_exit_level(audio);
- 	msm_dp_audio_enable(audio, true);
- 	msm_dp_display_signal_audio_start(msm_dp_display);
- 	msm_dp_display->audio_enabled = true;
-diff --git a/drivers/gpu/drm/msm/dp/dp_audio.h b/drivers/gpu/drm/msm/dp/dp_audio.h
-index ce2342856adb..846c332857d8 100644
---- a/drivers/gpu/drm/msm/dp/dp_audio.h
-+++ b/drivers/gpu/drm/msm/dp/dp_audio.h
-@@ -14,11 +14,9 @@ struct drm_bridge;
- 
- /**
-  * struct msm_dp_audio
-- * @lane_count: number of lanes configured in current session
-  * @bw_code: link rate's bandwidth code for current session
-  */
- struct msm_dp_audio {
--	u32 lane_count;
- 	u32 bw_code;
- };
- 
-diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-index c19146163e39..b673c7b84f15 100644
---- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
-+++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
-@@ -498,6 +498,30 @@ static void msm_dp_ctrl_mainlink_enable(struct msm_dp_ctrl_private *ctrl)
- 	msm_dp_write_link(ctrl, REG_DP_MAINLINK_CTRL, mainlink_ctrl);
- }
- 
-+static void msm_dp_ctrl_configure_mainlink_levels(struct msm_dp_ctrl_private *ctrl)
-+{
-+	u32 value, safe_to_exit_level;
+ 	link = panel->link;
+ 	link->vsc_sdp_supported = drm_dp_vsc_sdp_supported(panel->aux, dpcd);
++	msm_dp_panel->fec_capability = 0;
++	if (dpcd[DP_DPCD_REV] >= DP_DPCD_REV_14) {
++		u8 fec_capability;
 +
-+	switch (ctrl->link->link_params.num_lanes) {
-+	case 4:
-+		safe_to_exit_level = DP_MAINLINK_SAFE_TO_EXIT_LEVEL_4_LANES;
-+		break;
-+	case 2:
-+		safe_to_exit_level = DP_MAINLINK_SAFE_TO_EXIT_LEVEL_2_LANES;
-+		break;
-+	case 1:
-+		safe_to_exit_level = DP_MAINLINK_SAFE_TO_EXIT_LEVEL_1_LANE;
-+		break;
-+	default:
-+		return;
++		if (!drm_dp_dpcd_read_byte(panel->aux, DP_FEC_CAPABILITY,
++					   &fec_capability))
++			msm_dp_panel->fec_capability = fec_capability;
++		else
++			drm_dbg_dp(panel->drm_dev, "Failed to read FEC capability\n");
 +	}
-+
-+	value = msm_dp_read_link(ctrl, REG_DP_MAINLINK_LEVELS);
-+	value &= ~DP_MAINLINK_SAFE_TO_EXIT_LEVEL;
-+	value |= FIELD_PREP(DP_MAINLINK_SAFE_TO_EXIT_LEVEL, safe_to_exit_level);
-+	msm_dp_write_link(ctrl, REG_DP_MAINLINK_LEVELS, value);
-+}
-+
- static void msm_dp_ctrl_mainlink_disable(struct msm_dp_ctrl_private *ctrl)
- {
- 	u32 mainlink_ctrl;
-@@ -1927,6 +1951,7 @@ static int msm_dp_ctrl_setup_main_link(struct msm_dp_ctrl_private *ctrl,
- {
- 	int ret = 0;
+ 	link_info = &link->link_caps;
+ 	memset(link_info, 0, sizeof(*link_info));
+ 	link_info->revision = dpcd[DP_DPCD_REV];
+diff --git a/drivers/gpu/drm/msm/dp/dp_panel.h b/drivers/gpu/drm/msm/dp/dp_panel.h
+index 7cb9eaeb34c7..365159feb3af 100644
+--- a/drivers/gpu/drm/msm/dp/dp_panel.h
++++ b/drivers/gpu/drm/msm/dp/dp_panel.h
+@@ -46,6 +46,7 @@ struct msm_dp_panel {
+ 	/* dpcd raw data */
+ 	u8 dpcd[DP_RECEIVER_CAP_SIZE];
+ 	u8 downstream_ports[DP_MAX_DOWNSTREAM_PORTS];
++	u8 fec_capability;
  
-+	msm_dp_ctrl_configure_mainlink_levels(ctrl);
- 	msm_dp_ctrl_mainlink_enable(ctrl);
- 
- 	if (ctrl->link->sink_request & DP_TEST_LINK_PHY_TEST_PATTERN)
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 012b819d909b..95b00d416733 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -819,10 +819,8 @@ static int msm_dp_display_post_enable(struct msm_dp *msm_dp_display)
- 
- 	rate = dp->link->link_params.rate;
- 
--	if (dp->audio_supported) {
-+	if (dp->audio_supported)
- 		dp->audio->bw_code = drm_dp_link_rate_to_bw_code(rate);
--		dp->audio->lane_count = dp->link->link_params.num_lanes;
--	}
- 
- 	/* signal the connect event late to synchronize video and display */
- 	msm_dp_display_handle_plugged_change(msm_dp_display, true);
-diff --git a/drivers/gpu/drm/msm/dp/dp_reg.h b/drivers/gpu/drm/msm/dp/dp_reg.h
-index 36cfd94ac162..a82261c7a19b 100644
---- a/drivers/gpu/drm/msm/dp/dp_reg.h
-+++ b/drivers/gpu/drm/msm/dp/dp_reg.h
-@@ -203,6 +203,10 @@
- #define DP_MAINLINK_READY_LINK_TRAINING_SHIFT	(0x00000003)
- 
- #define REG_DP_MAINLINK_LEVELS			(0x00000044)
-+#define DP_MAINLINK_SAFE_TO_EXIT_LEVEL		GENMASK(4, 0)
-+#define DP_MAINLINK_SAFE_TO_EXIT_LEVEL_1_LANE	14
-+#define DP_MAINLINK_SAFE_TO_EXIT_LEVEL_2_LANES	8
-+#define DP_MAINLINK_SAFE_TO_EXIT_LEVEL_4_LANES	5
- #define DP_MAINLINK_SAFE_TO_EXIT_LEVEL_2	(0x00000002)
- 
- 
+ 	struct drm_connector *connector;
+ 	struct msm_dp_display_mode msm_dp_mode;
 
 -- 
 2.34.1
