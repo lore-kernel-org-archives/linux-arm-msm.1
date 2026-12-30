@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627703;
-	b=t3R5EM5hEuBDQUIzXEliry7EAiyYRwe+3Y9WaSk73CrGXluWgbQwVjPQxsyPNwX33mBM
-	 0YoMVhCB/c7cGhbXY843+OoMq/pKBNixxwX+EknvotNX66LAFkif06tJj1xbFki9KiAOm
-	 U/eTCnVlYSaAc4VzjlkWBvnN58fB/tmMnp6lBYvt2HKh43dk2UKwXCUIFdlmr3MHPG1cM
-	 EyiZip9pmWMLpPw1ItEPmeMj1xS+qxFeJnAaXtgbHlW+I2rE/wv/wHp6npHFr0E2mHSyv
-	 5qbf238yiUSb/o9H6mTvJyrYUJ/mcUyOX+rZYgoCULp9Isuyk6MEZVBLoZq4Awj5YKA==
+	t=1798627794;
+	b=HYByEfRlFkeY2QKIpzMX74EiQg9ACEN8xlr16wtbldou+KeQQjFNiJtMNdQA2xQDcMyJ
+	 ZaVTkDIT52dW3+i9xbuGlF/lcFKQ2eJmcFo9XReD7j9EC1b10TRkDg3IK4cXKVa25WIgw
+	 z3OQ3WznZqg4UHWmikaK/wfXFc1F952VUeKAKQzsPovpEv1qGn+a5uXVxirfdncmpe3eQ
+	 dIBh0kfUQNiTmnGD/nfM2fb5BPzoN5Iy/K5oxvutTVBtkCofSaT9mLxIkkqYuDxFjPVh/
+	 14JpWFg3KG2LqRIuAH/w8/4NKkh9k6fWLZjFyrWs2HX50zfm5tGg4s3W5ruugjNonJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627703;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
-	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=8P1J7AG90ZVsy032cHJSKFXCMjeJp2tkiKag1NKZW9Y=;
-	b=B89qhx6+WP0DATfuINAtDp9u4FDi+6et6Nt+sEmq6hRZENXXUgebFYRcRf3mbaoklBhQ
-	 toQxF3nQP6PejWykfrroqz1dm7hAcYdZnAHjWgJBSwBecYOc4drggcVcbbVw6L8RiuJw+
-	 sDaeSqKTsgyEHkfMfbjv3mJ5rAGvEhLqXOhS9SPHZojn0SU/lf/zyaBomO1lz1xKTMMct
-	 yF3UhkdIdXfmVhstJM4dMNardTyL3Uy+6CK0diLE1Cts+UWS80Vt2akyYECzB2eGI8Rcx
-	 JMiB58K9SvGHwjcT2BPzJbWTtLiHsWkzDsFSVWf3PI3A8H1eOy+PO+YhNSH4393VGxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627794;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=W9LR/1ZC8s+jnYhTOEKh1KbuGbfAxqapZbQHC9M/jgo=;
+	b=nLjhlvVw5dwYFyZAOW9qm1FtBa4V42Pb9gJMXBamDGdOpYc+T9iSzUOmKEcRjypubz2a
+	 9DZZ93uq04IQNF7DvLr3yzwIhDT3bCQGntseTMS3UiXvCnwLgMNGVABrLxwYLpj0dSTCM
+	 LLZ8PMzx5joQ6YGtGRw05hDaZX8f6DF0ybfrk5f9u29aaQcwzJamFdNHXQp2HRcjPFqh0
+	 8qJa+i7bQyWhfxQkPe7R8lGv08DAhvgbyqpSveP3E9sPA8ILoE1TUZQoZ3thw7+dgTuJG
+	 DvwugdpHL4Ix2bmSwdlUQrFPlMt0hU9c166wV67YT6sMgbCNH0J6ezx+VLYvZMDCHCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=dlagIslQ;
-	arc=none smtp.remote-ip=185.244.194.184
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8rg+OUj;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A8F606A335;
-	Wed, 30 Dec 2026 10:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12A8F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA7D606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:49:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEA7D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=dlagIslQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798627697; bh=8P1J7AG90ZVsy032cHJSKFXCMjeJp2tkiKag1NKZW9Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=dlagIslQlnMc8Jz6oasc/QG5MAKmgjVp38rZ2BcncaKkpmbWrX8oHSijXpHgbj0oG
-	 TEE0R4hsh3MhIqYPoYWJk0LIFfcViZ7NhoJy1fYChqM3imbRFbOHWbNFJTJ5lefjGz
-	 qnbNdMNSqREHosdvCC8zMSlbKgvynQli4duMLVMCFXHlmihUozNoBfrNIwPUTshFJ/
-	 lwMtu5MpuA6PtzCzElmDHLLdT/GxXy6t2Ds6/T0vGwwQVgvSY0WCeS34l2hOskLUDi
-	 k1KOQr2dqBiZDnyShmdaX1PbnxUuaMHv9xXGhQGmO0Mp2Z9AiDQkwrX9ynrVynG3C2
-	 PUXABD45wDCIQ==
-Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jzmy93P6mz927v;
-	Wed, 30 Dec 2026 11:48:17 +0100 (CET)
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jzmy92fK8z7xjl;
-	Wed, 30 Dec 2026 11:48:17 +0100 (CET)
-X-Virus-Scanned: Debian amavis at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jzmyB3TQVz8shG;
-	Wed, 30 Dec 2026 11:48:18 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id CE64A80165;
-	Wed, 30 Dec 2026 11:48:17 +0100 (CET)
-Authentication-Results: mxe95c;
-	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Amit Bashan <bsnmyt594@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Christopher Griffin <christophergriffin05@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] soc: qcom: qmi: Don't read beyond the end of a
- message
-Date: Wed, 30 Dec 2026 11:48:09 +0100
-Message-ID: <20261230104810.549508-1-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229230006.521523-1-bsnmyt594@gmail.com>
-References: <20261229114547.322819-1-kernel@phwe.de>
- <20261229230006.521523-1-bsnmyt594@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8rg+OUj
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c56b64846dbso1268998866b.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 02:49:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798627792; x=1799232592; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W9LR/1ZC8s+jnYhTOEKh1KbuGbfAxqapZbQHC9M/jgo=;
+        b=f8rg+OUj/3Y3olYTBHtcmgMY73Bs8cHzugAfsIBJyPEMuO1G4ZtXva/fAYPoDNAok5
+         6ie7kE4yVZHlzRDyTfVHgTJXwxsN5vaVYgW+0wQdcDQ3mVvG/MzU2A2PF1v/aiitYqja
+         TxzZ6oYIr4vP9Ej384D8ee/mqxBEREgGqv3gUz325T7Pvk/MvLzGfy5LuZKhzQrgnDNi
+         vcWn7kgrMJNQpH5Lw0i5OCYTbGovHO6w4hdkVJb0xDNwLoYiOgcbgs67WVyRL31brDhT
+         v516+McEGnISrim9cS1oJutpmdap4h9Heip0BJwdcX7zuiDWMzM7Jbul5ymBKiVYss6H
+         vtzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798627792; x=1799232592;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W9LR/1ZC8s+jnYhTOEKh1KbuGbfAxqapZbQHC9M/jgo=;
+        b=yp4flQhqbfHtjE2iGw/4HgjIleLrExHfNQ0oSSSSf4jmA0GmsdvNFtf40V/EjK1Vzv
+         2zfqn1qAXO6xLAdhnZbOIUf0dERpU2c0/m/bUmJ4higjg8tN9UmYkCWSd+p9sV/+hA5K
+         lp/+F/chi+q3Y1dY8C48rsciv3iFoGUMJEx2UPGIu6gben4Sg7Vzva/SLWZXGeDbIS6N
+         OfWCPFD1ElJWS7mUIVdWq/MPi3DJPVeH2f3oREm1xLe6nfHiz6CPESKKKhWgvieBNsl/
+         aYSj2IR8UOXcIxIlpp8EJiri2GNeUFHgTSyaGrP00Jl9WfC8tvgIZu1Ed3qmZOCHoQUX
+         dI0A==
+X-Forwarded-Encrypted: i=1; AL+hErGiHM1J6wPMBGoFnKLOtD7f7LW89jLv8wfSeVXfgVc0W5wRdGdGx0zYAm4r+8UVbjjAh5O7d7esbq12sEYv@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4HASRZKu8m7EEd+xmnn/XlERXPbZIQ8EliRkG6Qs3URHqoJ+T
+	jOzZ/AfvkLalJY1SAMQieAU3k7ktAUD3lWFlnQF6uUuzcWxB89fk/Avt
+X-Gm-Gg: AZFdTZdeDpzjB4UXPCDEItce7a+Za8JKuHiObhxcveR+CYq4T9+yaJrJDqHEY5xsARk
+	vD2ZZoOS7Kz2j3vvDwdnGUfY8gs7UMJ3iPQ2L/WkaGxfuz6tuCTbIWyj1aL9xTcE3LwpWC/NC9e
+	bvyY4u6JemMwWVJkdYMbso00mE+sCrTxTTdywto2eh0H+5nzmQCqGao7lVW/pjy6OUQF8Mf8v/F
+	B+bvt5t7Wa/w9/+WO/yVlU5KUWyQcfJIR8k4WTsQrC6IYHzFDHg6wvvZyiA5GTWdf6YgahY+moz
+	Yw+cG5O/HG6CwFnXdeIU9PqbsC6Dn4pU4KBIV36Mwfv9X9ayNaeQhS8eriFHrcAr/bEbkV2cw1v
+	2+WpgHdtoGfAvRsje7bAmitIBM+F4BtVEUalr/Tge//yjptVP4/l/n7jIRqy9ce9h3Nfa0xQMZg
+	GAelXyw6JpCWHcdEqBxHkpBuhyHHCzq0K94jYOTQtldgmVE9N9ivQ2WIwbkaMmuJQ93PYJYpVvt
+	w4pJJEDk/iOhDA1qVwnXO7qJRa93+Ye9+v0jJG/NWqC48O9bKIbLCL/cUt8C83YKxmxKL4GOYe3
+	4Yi8fyE/bzgdDW4ChFVmqyoO5b813m60HI1uNFrFq/Gwc/xb2CNZb/sRP5igWMCuKbXc5KXb8Bq
+	Ngx32Ng==
+X-Received: by 2002:a17:906:e111:10b0:c5a:9058:bf0a with SMTP id a640c23a62f3a-c5a9058bf88mr54467166b.23.1798627791891;
+        Wed, 30 Dec 2026 02:49:51 -0800 (PST)
+Received: from [127.0.0.1] ([188.0.140.52])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a62b8a92bsm260916466b.85.2026.12.30.02.49.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 02:49:51 -0800 (PST)
+From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-usb@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH v5 3/5] usb: typec: qcom-pmic-typec: start the PD PHY before the port
+Date: Wed, 30 Dec 2026 15:49:47 +0500
+Message-ID: <20261230120000.61001-1-vladislav.poplavskiy2004@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <c8ea5159-e68f-48fa-90bb-25238070ef17@linaro.org>
+References: <20261228084245.50421-1-vladislav.poplavskiy2004@gmail.com> <20261228084245.50421-4-vladislav.poplavskiy2004@gmail.com> <c8ea5159-e68f-48fa-90bb-25238070ef17@linaro.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -93,41 +103,14 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179862769813.2432886.2371908071477080405@mxe95c.netcup.net>
-X-Rspamd-Queue-Id: CE64A80165
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Action: no action
-X-NC-CID: wd5WqTATwU2bEMG8SSaCyI5Ndxora1SAC+j5G3RQ6g==
 
-Hi Amit,
+On 29/12/2026 12:38, Bryan O'Donoghue wrote:
+> The second sentence still doesn't make sense. The Type-C IRQs can fire
+> and signal tcpm_vbus_change() or tcpm_cc_change() ?
 
-On Wed, 30 Dec 2026 01:00:06 +0200, Amit Bashan wrote:
-> If you agree that such cut messages should still be
-> decoded, I would send v2 and you could include it in place of patch 2.
+Yes. The port IRQ handler calls tcpm_cc_change() or tcpm_vbus_change().
+If probe stalls after enabling those IRQs, the TCPM worker can finish
+attachment and call set_pd_rx(true) before pdphy_start() resets the PHY.
+I found this by inspection and haven't reproduced it on the tablet.
 
-I agree, your patch handles this better than my patch 2. As far as I can
-see, the downstream fix that you mention also skips an unknown optional TLV
-without checking its length against the message.
-
-I tested your patch of 21 December in QEMU with KASAN, with the larger
-buffers for pd-mapper and IPA. If a message has an unknown optional TLV that
-doesn't fit into the receive buffer, both still answer. With my patch 2 they
-don't. If a known TLV is cut at the end of the buffer, KASAN reports an
-out-of-bounds read with the old decoder, and your patch rejects the message.
-
-I also compared your patch with the old decoder in userspace, with the
-message tables of pdr, ipa, ath10k and uaudio. Every test message that the
-old decoder accepts without reading behind the end gives the same result.
-
-> The only other buffer that is too
-> small is in samples/qmi, where the longest data response is 7 bytes longer
-> than the buffer.
-
-You are right, I missed this one. The old decoder reads past the buffer
-there. With the patch applied, the response is rejected.
-
-Bjorn, Konrad, please ignore this version of the series. I will send a v2
-with patch 1 unchanged and Amit's patch in place of patch 2.
-
-Thanks,
-Philipp
+I'll put that path in the log in v6.
