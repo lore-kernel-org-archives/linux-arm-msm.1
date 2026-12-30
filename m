@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612256;
-	b=uPNvVbU8vMd7EIp3DjC9mrGmlQkQiTWMTev5yFQyp578qX79FT/kgih+zrrH/yhQmUBG
-	 +uG39gDIT9ImVWMydONbtTSZOe3zdgdjvrjTotD8ZWLiBgQIP9KukWggqBloKoyeUQnYi
-	 WHwOYwZyaHziwJKTz8Ssp5GGC2uLpmgfBz62BmqHyGssXRzUdhQLp/Fbu/LTXuTCh8Kt+
-	 ds4gB3ozi1PuO9nez1hFcE7RRc0aln+plStr32l81FPC9QGQtdU86WItU+2bVAEQfj/gE
-	 EIllFIAEYiiT3WEjlAU1cQ1HWgZtq2kkdMUj4fDQJwAyyaaZ/gXNnX+VZBNCBD5s30w==
+	t=1798612273;
+	b=ideBDhiVVwzIMeBDHP7D6apoh4JBDutBYsFQbpJskiU0U+xaF5M/4CVK2WeWbOvxZiB+
+	 +W7t+T9zXdUuSUuJ+42xVFt3c7rnnOvOQBQebX0UnbQVeL1J4/EmgIaaXnkGDboKKyjDj
+	 Y6BtK7OcRtMGVeWbXJGdkH1PUtxHBp6Y3zYe/yfcglfS8nzOTS4LtcXizQgGSx58a13zp
+	 Ak7YCh+/mQYgkMumAqD+MCniSW+hvfmrbnV/eyBEd8HpnQWl8kzp7Vh9y3Jx1GPdVydyO
+	 NKO0CzlLI29tVAfA6ZWFRJsDpiN1BPeNqC2DEGIrWYI+al77MBx1RHbFKqCiz0W91XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612273;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yAXkVVw957DGNmr3HWdMDOZwnUYDbfQJ9Ha6SbXx72E=;
-	b=eUrm3u2FuQk7DMIWmZxhB6Hoim+5HmDNuX+BfdOZIYZpMW4191MQTvH4YNDQwmeMGn1x
-	 79caPLEcNUCGmgsEducSficYKMsaZeEro533fXioun19m2rWWEYUVRE3ASW+4nwqHCbRm
-	 tQAzy2D5p4hLmDR9n8k5WCaRcXtN1aTGfLwYEj+Rq1uzKzdL5lt0MLtPlt8fQlUJeyl40
-	 KrRsKL0nHb1YBZL25TCDbBg1tuqMiYx1NsJlS8at15DK45OShSbSXIdfz26d6l4pSYEKy
-	 BjywKGOl8wiJMP99SgEcyu1toUXoLqIXcc7wrwAR2A9HuCo8w8UUJaJvsUpTK3lPUxQ==
+	bh=WVh12gJQBvfZak026weu+zYkNA4dk+PE0OARDOVFBfI=;
+	b=h4U1ttX04uypRhUyCZ9LFYxCnW8XHtQ9hcQfIxPr7pLKilVM3M9sqqEhHwublAZJRgdV
+	 JVBDYHCZaqpe+f024StNJQlp7gX4tVk6bbnjUQip0I4nYQ/iNq/cQEMjjYCnrH5IE14+t
+	 dp6xOt561+MdbxSKIGmC3MgH0dgfUlmb8vHkgph9sHA9xmTyviakY5mmk4NvtfdKq0rJN
+	 4lz8qBubBECjMMtkaY29VT8/96gf9P+6RPHTQYDz7SPswrLDjc34viBDMTBV/Q30JhNP+
+	 QraIuhfcx3mSdLXqEZlMO3v1o2JZpuJercz8Tod+uVOAD2KuJf3SuuBuOE5DKP9/0mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eufF6E6+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBw1GPjZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D01606A31F;
-	Wed, 30 Dec 2026 06:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F981606A31F;
+	Wed, 30 Dec 2026 06:31:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eufF6E6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65FC51F000D9;
-	Wed, 30 Dec 2026 06:30:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gBw1GPjZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7751F000DA;
+	Wed, 30 Dec 2026 06:31:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798612255;
-	bh=yAXkVVw957DGNmr3HWdMDOZwnUYDbfQJ9Ha6SbXx72E=;
+	s=k20260515; t=1798612273;
+	bh=WVh12gJQBvfZak026weu+zYkNA4dk+PE0OARDOVFBfI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eufF6E6+DuIEyGkHTFkd6V+7MO5fFqSugaFrJaGwP9lHG4voQGq/uHbZitfeznv9G
-	 SjYZVQ+j0bqLfYfqhV/DxaSYFezLLzdmxukDliANau5HYpzNEQJeHPqF6gTiKp21yP
-	 ZiJyVPYrlCnIjEGGz7RulqXnQYP83PZwGQ8PFezNb0nwB/5USDMKAGR6WRdTCS2AW4
-	 Wmk3M1C/5i7/pOK9tRHO62QLtNBFEXmlkupVPcERhF9WMdA6M8NP/NFUsn7MoJOF43
-	 1C8B9VBeD9JAZJXQ/fWrOxCkE8+5JPc7LPosp/3hCrHGpSv9qOwxx0ukI0J2DbQWmJ
-	 vA+XIsON8nvOg==
-Message-ID: <sashiko-outbox-292355@kernel.org>
+	b=gBw1GPjZE4URXEWpiPF7ANwGN+09r+16gtbTwiKeRHvDJHL4AhnzegBj4UO2os8q2
+	 EzIOFNKJdCSZJmnwLMBbC9rb2Ij+BIkQeGg7Nw637e0TNr2q9Ih5jX6rYj5KfHwwkE
+	 NALEgprKFzpyYweGMSTvWBLiXpT9kv8LP1nYwZ16WgIttZDOpNqAnRM6vOO2uHSEN6
+	 pMaUscBjFEPjkz4I9guH913VfxnadGIaYmH89yOJAjyYSYXwdB2w/sXOPBgszkSy+n
+	 K0F7PWqdDVbYh5wV6k2VozK5ICwYPU+o+eWtlMzktZeKUZ+bUvH5jEjAtYOsILDFcA
+	 z+NEa8pTWchag==
+Message-ID: <sashiko-outbox-292357@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 03/25] dt-bindings: display: msm: Add Qualcomm DCP
+Subject: Re: [PATCH v5 10/25] drm/msm/dcp: Add generic HFI display commands
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
 Cc: virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, media-ci@linuxtv.org, "Michael
  S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
-In-Reply-To: <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-10-a036104d5bbf@oss.qualcomm.com>
 References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
- <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-10-a036104d5bbf@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,274 +61,264 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 06:30:55 +0000
+Date: Wed, 30 Dec 2026 06:31:12 +0000
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] dt-bindings: display: msm: qcom,dcp.yaml globally claims
-  virtio,device34
-- [Medium] dt-bindings: display: msm: qcom,dcp.yaml hardcodes
-  unallocated VirtIO ID 52
-- [Medium] dt-bindings: display: msm: qcom,dcp-power.yaml lacks
-  SoC-specific compatible
-- [Medium] dt-bindings: display: msm: qcom,dcp-power.yaml omits required
-  ranges property
-- [Medium] dt-bindings: display: msm: qcom,dcp.yaml cannot override
-  parent dma-coherent
-- [Medium] dt-bindings: display: msm: MMIO virtio child nested under
-  synthetic dcp-power
-- [Medium] dt-bindings: display: msm: couple VirtIO-MMIO host with DCP
-  display schema
-- [Low] dt-bindings: display: msm: schema property keywords incomplete
-  in DCP bindings
-- [Low] dt-bindings: display: msm: required address/size-cells cause dtc
-  warnings
-- [Low] dt-bindings: display: msm: unbounded port regex in qcom,dcp.yaml
-  dsi ports
-- [Low] dt-bindings: display: msm: inconsistent panel vs bridge OF-graph
-  in qcom,dcp
-- [Low] dt-bindings: display: msm: non-canonical property ordering in
-  DCP schemas
-- [Low] dt-bindings: display: msm: commit message omits new
-  qcom,dcp-power.yaml ABI
+- [Medium] drm/msm/dcp: unaligned u32 access to device_buf in
+  dcp_hfi_parse_kv_buf()
+- [Medium] drm/msm/dcp: ignored KV parse errors in
+  dcp_hfi_get_capabilities()
+- [Medium] drm/msm/dcp: synchronous HFI round-trip on per-frame plane
+  disable
+- [Low] drm/msm/dcp: dcp_hfi_parse_init_caps_kv() clamps truncated index
+  arrays
+- [Low] drm/msm/dcp: dcp_hfi_parse_init_caps_kv() under-advances
+  DSI_INDICES
+- [Low] drm/msm/dcp: dcp_hfi_get_capabilities() lacks upper bound on
+  num_displays
+- [Low] drm/msm/dcp: dcp_hfi_get_capabilities() stacks full completion
+  timeouts
+- [Low] drm/msm/dcp: missing 4-byte alignment check in
+  hfi_sanitize_cmd_buff()
 --
 
-commit f7e0259e019a315724745188a4c5f0850c5b6f3f
+commit 1fc1922d6221c59d24a20b49795431b0dd9eac14
 Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 
-dt-bindings: display: msm: Add Qualcomm DCP
+drm/msm/dcp: Add generic HFI display commands
 
-This commit adds Device Tree binding schemas for the Qualcomm Display
-Co-Processor (DCP) host interface and VirtIO display function.
+This patch adds HFI command helpers for DCP device initialization,
+capability parsing, CRTC properties, plane submission/disable, and
+display frame commits.
 
-> Add a binding for the Qualcomm DCP VirtIO display function.
-> Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
-> indices, and connections to the external display chain.
+[ ... ]
 
-[Severity: Low]
-Does the commit message omit the second binding added by this patch?  The
-diff also introduces qcom,dcp-power.yaml and its new qcom,dcp-power
-compatible ABI, which are not mentioned in the commit description.
-
-> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,dcp-power=
-.yaml b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c b/drivers/gpu/drm/msm/=
+dcp/dcp_hfi_kms.c
 > new file mode 100644
-> index 0000000000000..4d827d39c711c
+> index 0000000000000..2b1926c86e7b9
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
-> @@ -0,0 +1,96 @@
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_kms.c
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: qcom,dcp-power
-
-[Severity: Medium]
-As reported by Krzysztof Kozlowski on v2 [1], should this binding require a
-SoC-specific compatible (with an optional fallback) instead of only the
-generic qcom,dcp-power string?  Without a SoC-specific compatible, future
-SoC quirks or signaling differences cannot be distinguished on already
-deployed DTBs without breaking the DT ABI.
-
-[ ... ]
-
-> +patternProperties:
-> +  '^virtio@[0-9a-f]+$':
-> +    type: object
-> +    allOf:
-> +      - $ref: /schemas/virtio/mmio.yaml#
-> +    properties:
-> +      display-subsystem:
-> +        $ref: /schemas/display/msm/qcom,dcp.yaml#
-> +
-> +    required:
-> +      - iommus
-> +      - iommu-ranges
-> +      - dma-coherent
-> +      - display-subsystem
-
-[Severity: Medium]
-As reported by Dmitry Baryshkov on v1 [2], why is the SoC MMIO virtio@
-device nested as a child of the reg-less dcp-power node?  Placing an MMIO
-peripheral under a synthetic IPCC glue node outside soc@0 solely to delay
-probing until dcp_power_probe() wakes DCP violates DT hardware topology
-rules.
-
-[Severity: Medium]
-As reported by Dmitry Baryshkov on v2 [3], does placing qcom,dcp-power.yaml
-under display/msm/ and requiring a display-subsystem child couple the
-Qualcomm IPCC/VirtIO-MMIO host wrapper to the display schema?  qcom,dcp.yaml
-extends bus-independent virtio-device.yaml, and hard-coupling the two
-schemas prevents the display function from operating over standalone
-virtio-mmio or virtio-pci transports.
+> +	ret =3D dcp_hfi_send_sync(hfi,
+> +				HFI_COMMAND_DEVICE_INIT,
+> +				HFI_CMD_BUFF_DEVICE, 0,
+> +				HFI_PAYLOAD_NONE, NULL, 0,
+> +				HFI_TX_FLAGS_RESPONSE_REQUIRED |
+> +				HFI_TX_FLAGS_NON_DISCARDABLE,
+> +				NULL, 0,
+> +				DCP_HFI_TIMEOUT_INIT_MS);
 
 [Severity: Low]
-Does the nested ^virtio@[0-9a-f]+$ subschema need unevaluatedProperties:
-false since it references /schemas/virtio/mmio.yaml# via allOf?
-Conversely, in qcom,dcp.yaml, the ^interface@[0-9a-f]+$ subschema has no
-$ref or allOf and should use additionalProperties: false instead of
-unevaluatedProperties: false.
+Does hfi_sanitize_cmd_buff() in drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c
+(added in commit "drm/msm/dcp: Add HFI packet helpers") need to check
+IS_ALIGNED(packet_size, sizeof(u32)) before advancing to the next packet?
 
-> +required:
-> +  - compatible
-> +  - '#address-cells'
-> +  - '#size-cells'
-> +  - mboxes
-> +  - interrupts
+drivers/gpu/drm/msm/dcp/hfi/hfi_unpacker.c:hfi_sanitize_cmd_buff() {
+	...
+		packet_size =3D GET_PACKET_SIZE(packet->payload_info);
+		if (packet_size < sizeof(*packet) ||
+		    packet_size > hdr_size - total_pkt_size)
+			return -EINVAL;
+
+		total_pkt_size +=3D packet_size;
+		packet =3D hfi_packet_next(packet);
+	...
+}
+
+Every incoming response on resp_vq is unpacked via dcp_hfi_resp_work() ->
+hfi_unpacker_get_packet_info() -> hfi_sanitize_cmd_buff().  If firmware sen=
+ds
+a multi-packet response with a non-4-byte-aligned packet_size,
+hfi_packet_next() produces a misaligned struct hfi_packet pointer, causing
+misaligned u32 dereferences in hfi_sanitize_cmd_buff() and
+hfi_unpacker_get_packet_info() (triggering CONFIG_UBSAN_ALIGNMENT splats or
+strict-alignment faults) and passing a misaligned payload_ptr downstream.
+
+[ ... ]
+
+> +	case HFI_PROPERTY_DEVICE_INIT_VIG_INDICES:
+> +	case HFI_PROPERTY_DEVICE_INIT_DMA_INDICES:
+> +		count =3D min_t(u32, payload[0], max_words - 1);
+
+[Severity: Low]
+Should dcp_hfi_parse_init_caps_kv() reject payload[0] > max_words - 1 with
+-EINVAL instead of clamping count to max_words - 1 here and in
+HFI_PROPERTY_DEVICE_INIT_DSI_INDICES below?
+
+Clamping silently accepts truncated index arrays and returns max_words, so
+on an unsized property an over-declared payload[0] consumes all subsequent
+KV properties in the buffer as pipe or DSI indices and exits with 0.
+
+[ ... ]
+
+> +	case HFI_PROPERTY_DEVICE_INIT_DSI_INDICES:
+> +		count =3D min_t(u32, payload[0], DCP_MAX_BLOCKS);
+> +		count =3D min_t(u32, count, max_words - 1);
+> +		caps->dsi_count =3D count;
+> +		for (i =3D 0; i < count; i++)
+> +			caps->dsi_indices[i] =3D payload[1 + i];
+> +		return count + 1;
+
+[Severity: Low]
+Can clamping count to DCP_MAX_BLOCKS before returning count + 1 desynchroni=
+ze
+the KV parser on an unsized HFI_PROPERTY_DEVICE_INIT_DSI_INDICES property?
+
+When HFI_PROP_SZ(prop_key) is 0, dcp_hfi_parse_kv_buf() advances the cursor
+by the returned consumed word count.  If payload[0] exceeds DCP_MAX_BLOCKS,
+returning count + 1 leaves the next hfi_util_kv_parser_get_next() call
+pointing at the trailing DSI index words and interprets them as new KV
+property keys.  Returning the full wire count (as VIG_INDICES and DMA_INDIC=
+ES
+do) while storing at most DCP_MAX_BLOCKS entries avoids losing sync.
+
+[ ... ]
+
+> +static int dcp_hfi_parse_kv_buf(struct dcp_hfi *hfi, struct dcp_caps *ca=
+ps,
+> +				const u8 *buf, u32 buf_len)
+> +{
+> +	struct hfi_util_kv_parser kv_parser;
+> +	u32 prop_key, *prop_payload, max_words, last_read;
+> +	int consumed, ret;
+> +
+> +	ret =3D hfi_util_kv_parser_init(&kv_parser, buf_len, (u32 *)buf);
 
 [Severity: Medium]
-Should ranges be listed in required and included in the dcp-power example
-node?  Without ranges on the parent dcp-power node, of_translate_one()
-fails address translation for the child virtio@ reg and iommu-ranges,
-causing devm_platform_ioremap_resource() in virtio_mmio_probe() to fail.
+Does casting buf to u32 * cause unaligned 32-bit loads from
+cache->device_buf on every probe?
 
-> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,dcp.yaml =
-b/Documentation/devicetree/bindings/display/msm/qcom,dcp.yaml
+drivers/gpu/drm/msm/dcp/dcp_hfi.h:struct dcp_hfi_caps_cache {
+	...
+	bool active;
+
+	u8 device_buf[DCP_HFI_CAPS_BUF_SIZE];
+	...
+}
+
+Because u8 device_buf[] immediately follows the 1-byte bool active with no
+padding, offsetof(struct dcp_hfi_caps_cache, device_buf) is always 1 mod 4.
+dcp_hfi_get_capabilities() passes cache->device_buf here, and
+hfi_util_kv_parser_get_next() and dcp_hfi_parse_init_caps_kv() then perform
+direct misaligned u32 loads on every capability word, triggering
+CONFIG_UBSAN_ALIGNMENT splats and faults on strict-alignment configurations.
+Aligning the capability buffers to 4 bytes (or using u32 arrays) avoids thi=
+s.
+
+[ ... ]
+
+> +	if (!wait_for_completion_timeout(&cache->device_done,
+> +					 msecs_to_jiffies(DCP_HFI_TIMEOUT_CAPS_MS))) {
+> +		dev_err(hfi->dev,
+> +			"DEVICE_INIT_DEVICE_CAPS timeout after %ums\n",
+> +			DCP_HFI_TIMEOUT_CAPS_MS);
+> +		ret =3D -ETIMEDOUT;
+> +		goto out_free_cache;
+> +	}
+> +
+> +	if (!wait_for_completion_timeout(&cache->display_done,
+> +					 msecs_to_jiffies(DCP_HFI_TIMEOUT_CAPS_MS)))
+> +		dev_warn(hfi->dev,
+> +			 "DEVICE_INIT_DISPLAY_CAPS not received\n");
+> +
+> +	pipe_caps_timeout =3D !wait_for_completion_timeout(&cache->pipe_done,
+> +						 msecs_to_jiffies(DCP_HFI_TIMEOUT_CAPS_MS));
+
+[Severity: Low]
+Should these three wait_for_completion_timeout() calls share a single
+DCP_HFI_TIMEOUT_CAPS_MS deadline instead of resetting a fresh 1000 ms budget
+for each wait?
+
+All capability events are triggered by the single preceding DEVICE_INIT
+command, and missing display_done or pipe_done is treated as non-fatal.
+Because dcp_hfi_mark_pipe_caps_received() in dcp_hfi_core.c requires all six
+bits in DCP_HFI_PIPE_CAPS_ALL (including unparsed COMMON_LAYER_CAPS and
+DISPLAY_WB_CAPS) before completing pipe_done, omitted or empty optional
+events stall probe for 1000 to 2000 ms (up to 3000 ms across all three
+waits).
+
+[ ... ]
+
+> +	if (cache->display_len > 0)
+> +		dcp_hfi_parse_kv_buf(hfi, caps, cache->display_buf,
+> +				     cache->display_len);
+> +	if (cache->vig_len > 0) {
+> +		opt_ret =3D dcp_hfi_parse_kv_buf(hfi, caps, cache->vig_buf,
+> +					       cache->vig_len);
+> +		if (!opt_ret)
+> +			dcp_hfi_log_pipe_ids(hfi->dev, "VIG_CAPS",
+> +					     caps->vig_pipe_ids,
+> +					     caps->num_vig_pipes);
+> +	}
+
+[Severity: Medium]
+Should dcp_hfi_get_capabilities() check and log or propagate errors from
+dcp_hfi_parse_kv_buf() for display_buf and the pipe capability buffers
+(vig_buf, dma_buf, vig_r1_buf, and dma_r1_buf)?
+
+dcp_hfi_parse_init_caps_kv() mutates caps in place before returning -EINVAL
+on a mid-buffer error.  Discarding the return value for display_buf and
+swallowing opt_ret for the pipe buffers silently returns 0 with partially
+populated capabilities and no error log whenever the final non-zero checks
+still pass from other buffers.
+
+[ ... ]
+
+> +	if (!caps->num_displays) {
+> +		dev_err(hfi->dev, "invalid DCP caps: zero display count\n");
+> +		ret =3D -EINVAL;
+> +		goto out_free_cache;
+> +	}
+
+[Severity: Low]
+Should dcp_hfi_get_capabilities() also reject caps->num_displays >
+DCP_MAX_DISPLAYS?
+
+dcp_hfi_parse_init_caps_kv() stores the raw firmware u32 into
+caps->num_displays without an upper bound.  If firmware reports a value
+greater than INT_MAX (such as 0xffffffff), downstream code converting
+caps->num_displays to signed int via min_t(int, ...) (as in
+dcp_dpu_setup_pipeline() later in the series) gets a negative max_crtc_coun=
+t,
+causing shift-by-negative undefined behavior in (1UL << max_crtc_count) and
+leaving zero CRTCs initialized without an error.
+
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c b/drivers/gpu/drm/ms=
+m/dcp/dcp_hfi_plane.c
 > new file mode 100644
-> index 0000000000000..a67c03ac29f52
+> index 0000000000000..87848a17d5445
 > --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/msm/qcom,dcp.yaml
-> @@ -0,0 +1,177 @@
+> +++ b/drivers/gpu/drm/msm/dcp/dcp_hfi_plane.c
 
 [ ... ]
 
-> +properties:
-> +  compatible:
-> +    const: virtio,device34
+> +int dcp_hfi_plane_disable(struct dcp_hfi *hfi, u32 session_id, u32 pipe_=
+idx)
+> +{
+> +	return dcp_hfi_set_display_property(hfi, session_id,
+> +					    HFI_PROPERTY_DISPLAY_DETACH_LAYER,
+> +					    pipe_idx);
+> +}
 
 [Severity: Medium]
-Does omitting select cause dtschema to apply qcom,dcp.yaml globally to
-every virtio,device34 node in the tree?  Because VIRTIO_ID_VENDOR (0x34) is
-shared across all vendors, this enforces Qualcomm DCP's required properties
-and unevaluatedProperties: false on unrelated vendor VirtIO devices.
-Since qcom,dcp-power.yaml already references this schema via $ref, adding
-select: false or pairing virtio,device34 with a Qualcomm/SoC-specific
-compatible would avoid the conflict.
+Does dcp_hfi_plane_disable() need a synchronous HFI round-trip via
+dcp_hfi_set_display_property()?
 
-[Severity: Medium]
-Should this binding hardcode virtio,device34 before device ID 52 is
-formally allocated?  Commit "virtio: Add vendor-specific device ID" notes
-that value 52 is only proposed for VirtIO TC allocation, so merging it into
-a permanent DT binding risks ABI breakage or an ID collision if a different
-ID is assigned.
-
-[ ... ]
-
-> +  ports:
-> +    $ref: /schemas/graph.yaml#/properties/ports
-> +    description: |
-> +      DPU INTF output-only ports. The port number matches the firmware I=
-NTF
-> +      index. The corresponding interface@N child has a reg value matching
-> +      the port number; its protocol-specific child describes the display
-> +      interface. For a directly attached panel, the graph endpoint conne=
-cts
-> +      to the panel. For a DSI bridge, it connects to the input endpoint =
-of the
-> +      nested DSI host; the DSI host's output endpoint connects to the DSI
-> +      bridge. Each INTF index is represented by one interface node, avoi=
-ding
-> +      duplicate reg values when different interface protocols are used.
-> +      Unused INTF ports are omitted.
-
-[Severity: Low]
-Why does this new binding define two incompatible OF-graph paths for panels
-versus bridges on the same INTF to DSI link?  Directly attached panels
-bypass dsi@0 completely while bridges route through dsi@0/ports; routing
-both uniformly through the DSI host ports, as existing MSM DSI bindings do,
-avoids locking two asymmetric graph topologies into the DT ABI.
-
-[ ... ]
-
-> +patternProperties:
-> +  "^interface@[0-9a-f]+$":
-> +    type: object
-> +    properties:
-> +      "#address-cells":
-> +        const: 1
-> +      "#size-cells":
-> +        const: 0
-> +      reg:
-> +        maxItems: 1
-> +        description: DCP INTF index matching the output port.
-
-[Severity: Low]
-In ^interface@[0-9a-f]+$, #address-cells and #size-cells are listed before
-reg in properties, which conflicts with canonical DT schema ordering and
-its own required list.  Similarly, qcom,dcp-power.yaml lists #address-cells
-and #size-cells before ranges instead of placing ranges right after
-compatible.
-
-[ ... ]
-
-> +            unevaluatedProperties: false
-> +            patternProperties:
-> +              "^port@[0-9a-f]+$":
-> +                $ref: /schemas/graph.yaml#/$defs/port-base
-> +                unevaluatedProperties: false
-> +                properties:
-> +                  endpoint:
-> +                    $ref: /schemas/graph.yaml#/$defs/endpoint-base
-> +                    unevaluatedProperties: false
-> +                    required:
-> +                      - remote-endpoint
-> +            required:
-> +              - port@0
-> +              - port@1
-
-[Severity: Low]
-Does the open-ended ^port@[0-9a-f]+$ pattern allow arbitrary undocumented
-ports beyond port@0 and port@1 to pass unevaluatedProperties: false?
-Declaring explicit port@0 and port@1 entries under properties with per-port
-descriptions, as in dsi-controller-main.yaml, would enforce the fixed
-two-port contract.
-
-> +        required:
-> +          - reg
-> +          - "#address-cells"
-> +          - "#size-cells"
-> +        unevaluatedProperties: false
-> +    required:
-> +      - reg
-> +      - "#address-cells"
-> +      - "#size-cells"
-> +    unevaluatedProperties: false
-> +
-> +required:
-> +  - compatible
-> +  - iommus
-> +  - "#address-cells"
-> +  - "#size-cells"
-> +  - ports
-
-[Severity: Low]
-Do the unconditional #address-cells and #size-cells requirements on both
-display-subsystem and ^dsi@[0-9a-f]+$ trigger dtc W=3D1
-avoid_unnecessary_addr_size warnings?  An external I2C/SPI-controlled DSI
-bridge connected via ports leaves dsi@N with no reg-bearing child, and an
-interface-less display-subsystem (as in the qcom,dcp-power.yaml example)
-hits the same warning; keeping these two properties optional avoids the
-conflict.
-
-> +
-> +unevaluatedProperties: false
-
-[Severity: Medium]
-Can display-subsystem override the parent virtio@ node's required
-dma-coherent property when its separate framebuffer SMMU context is
-non-coherent?  of_dma_is_coherent() inherits dma-coherent from the parent
-unless the child specifies dma-noncoherent, which unevaluatedProperties:
-false rejects here, risking skipped CPU cache maintenance for MSM_BO_WC
-framebuffers in dma_map_sgtable().
-
-[1] https://lore.kernel.org/r/20261027-camouflaged-orca-of-debate-316694@qu=
-oll
-[2] https://lore.kernel.org/r/g72zgjedgdcwzgsnel2lc6m5n2bljh67nkco6qlxe22iz=
-3kipm@vnyh4iezqmb2
-[3] https://lore.kernel.org/r/55uzx3sa4jor5p7i5erhyuangyfvc3ssp5rgelagk4ysp=
-ly2ip@3x46t7swwj56
+Every other per-frame display property and commit helper
+(dcp_hfi_submit_prop_pkt(), dcp_hfi_crtc_set_*(), dcp_hfi_display_commit())
+submits asynchronously on the FIFO cmd_vq.  Calling
+dcp_hfi_set_display_property() here invokes dcp_hfi_send_sync(), blocking
+the DRM atomic commit thread in wait_for_completion_timeout() on a full
+VirtIO response IRQ and resp_work round-trip for every disabled plane and
+risking missed vblank deadlines when compositors toggle cursor or overlay
+planes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-jshekhar-d=
-cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D3
+cp-v4-v5-0-a036104d5bbf@oss.qualcomm.com?part=3D10
