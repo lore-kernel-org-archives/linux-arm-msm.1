@@ -1,66 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635294;
-	b=PnHH20n7Hg4777VQ+mDC6+X13ipwK05sIsE88N70i7TeABirSk16+2o00y8iBS87o/Ff
-	 iQMe7Qi6G3O/vTTVLdGZ4/GvqwXs7N9nqbpKjfP6rF2TH7/J+cZpuxrtugGMR5WjKYR13
-	 yzdu8U91+rd0u2kDeEKMms2tSmUpojc/ubbjYe7VprGts8DmXHIoQc1ts83vcxPvk9qP/
-	 2fduvctXRKdDSoRaLhnpqsbxVVI5+4hHrEU8PqG/cxyphTyQZTFq3oSzI86NzWJjJrsCS
-	 rnIFEHnmOeTh0mya6x2EV0h50FNto5HkdMDZZQS8wUyYF3iOZfHzwstY5COwGElD/3A==
+	t=1798635616;
+	b=JKD2wJX4JwnpEhdUm2Rfi0m5byGPIBn7KO5qVFayCwo5sdGuES/e0tATypU9HrLt8JpY
+	 cdTtx5SGXewkvZilqNA8AQF3aCbswgJfCq8bKjG+Bo0eI11envyrWRsqcat483GM15wW/
+	 vXLTuV5JLT67+jhKssAtxbcLnSM+GGlsHFpV3P9LUU0sASRGUQ7LwhKzLMaehWFDoqGe1
+	 MNlO8fZISa68t8zL1briZ5sZSfUGY0T03P1TmRWBnVgS34k1b+Pz98cHHepbMGp1ublBs
+	 oHVRtg2yqrOKjhYVHdpmY8RKWekX+8ja6ztLbCAMHoY45RQZbkl8f3ZXSkVcvPxCBBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635294;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=g+5xP4p02XY+lam2HYT8/pDacDN5DTvdGBKc7fK+PAQ=;
-	b=gR7oBJAs1QLmd3LiD5vqaRd6iC8UTvzi5jaJmHNt+fCasCIPX7fKggxkfPsFlwwahmgu
-	 8M1XsT1z8HRHl1D6DNn7o6d9d3lARqB/UBGa2u/DX+4A3NpL/PInD3VoVThDpF2gpjPQE
-	 D9W09mgbxxLa/A65cBhC2H/I8zowWXQh1DreKaLtiJm3ThGP+Fj1YhPI9QtoFyArfz6dO
-	 Kxvi7xdV7DCVkNfW22iiAzqIm8HWeKPIMP4Tl4hB0nJUZ1ssWrDFrAFdNgt/vnYnDkol2
-	 4e8IgcRmGLWRsYXGYBLBXCn8obwv29DExopJJtLBCFQE0CKajTsb6Il8q0gW2n6XtoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635616;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=wThthX7Zshnjpblj5mf0U6TU2wn+T0vnd9nQ/x61mUk=;
+	b=FfHN9CJyZ1shGtEyfO4zesjqJpzfXclQ4lmMp3rBBdRBHXm79gl26t8yv3ykvFHulJwg
+	 93GZJM7ULPA9iEjtwe1EgUvBBpRJ43Zlc/AbkAGbAZ7iqC+n6HaZ+u+WSPN7LRqir9fnO
+	 4Bvb4vwQzD8xapWsQEj42XHLoTgAc0g3uHPkUcZ2dhgumgoltcVWGiVwXNfQIIddykBKL
+	 BH8Rnafqvd7Ix+Fp+zh34IjIQKgF3GvAVqMyQ7wUwgXxDU+kU/C/BhWYaeNUwsZjecUTq
+	 76D2CKziu6PdMh0dQzxvp8ydfSKW7UF0QqJ5R8k+5nZeRMaNyaC3FzD1cwbI3c1bUwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ma9TxIvw;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=MIp4yknG;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5CF606A31F;
-	Wed, 30 Dec 2026 12:54:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5CF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0F4606A31F;
+	Wed, 30 Dec 2026 13:00:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0F4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ma9TxIvw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=g+5xP4p02XY+lam2HYT8/pDacDN5DTvdGBKc7fK+PAQ=;
-	b=Ma9TxIvwnBGgdEyfORrGEr57uLRFSX9CmukEyAPjTu/HWNoGtx2ewpa1w4AMgF
-	WhteHdb8SCfJZXDeg+rWchhNZ+DwqGhyYRD5RXYlFXyiG+BkDfu2j+KdQyKwL5WC
-	HZtZ8N/0VfDm3+gG9RFoS55tRbCVomAXOYzoJjKsW21fE=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDnx8pv_jRrw+VJSQ--.3472S2;
-	Wed, 30 Dec 2026 20:52:00 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
- pierre-louis.bossart@linux.dev, srini@kernel.org, david.rhodes@cirrus.com,
- rf@opensource.cirrus.com, lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com,
- i@seaslug.moe, gregkh@linuxfoundation.org, arpith99@gmail.com,
- hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
- linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v4 0/1] ASoC: qcom: q6asm: allow 96 kHz capture
-Date: Wed, 30 Dec 2026 20:51:58 +0800
-Message-ID: <179863511893.16016.3179035868889332795@163.com>
-In-Reply-To: <62384610-ecb4-4dc8-b624-ba68e8506a70@sirena.org.uk>
-References: <179861959953.8848.1038507440272515679@163.com>
- <62384610-ecb4-4dc8-b624-ba68e8506a70@sirena.org.uk>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=MIp4yknG
+Received: from lgs.. (unknown [101.76.242.43])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72c05cadf;
+	Wed, 30 Dec 2026 21:00:08 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: andersson@kernel.org,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	ansuelsmth@gmail.com,
+	quic_srichara@quicinc.com
+Cc: abel.vesa@oss.qualcomm.com,
+	konrad.dybcio@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: [PATCH v3 0/2] clk: qcom: Remove the KPSS and Krait OF providers on unbind
+Date: Wed, 30 Dec 2026 21:00:05 +0800
+Message-ID: <20261230130007.1743351-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,24 +63,46 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wDnx8pv_jRrw+VJSQ--.3472S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU5iSdDUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xDDx2s0-nB+OgAA3q
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2c7095ade03a1kunme1c32dc99e810
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSRkYVkJDGkJLSktKQk8eGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVKS0hKTk
+	xOVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=MIp4yknGAhFCJNbY208owZT3XEUih2l0KCsBiUM8YvYsJpyU3koC6aeWqQDFsDunT0SqMNBgV0J4a2sAxJf8zjd8D8+6lr5vlPRAPFmiy45piuWmF+9Ke0kBaFvf21ZzOmJv5K+C6NmNm/TKQlwUz0LxIT4aqMMgSdWGkZoZn7M=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=wThthX7Zshnjpblj5mf0U6TU2wn+T0vnd9nQ/x61mUk=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Mark,
+Use managed OF clock providers in kpss-xcc and krait-cc so unbinding
+either driver unregisters its provider before devres frees the clock
+data used for lookups.
 
-Thank you for the feedback. I agree, and I will stop sending cover letters
-for single-patch series. For future single patches, the changelog will go
-in the commit message and any administrative notes will go after the
-`---` separator, so the information stays with the patch and mail volume
-is reduced.
+Changes in v3:
+  - Allocate struct clk_hw * directly for the Krait lookup array and use
+    the underlying struct clk handles locally during probe instead of
+    converting back via __clk_get_hw() in krait_of_get() (Christian
+    Marangi).
+  - Collect Reviewed-by tags from Christian Marangi, Konrad Dybcio, and
+    Abel Vesa on patch 1/2.
+  - Link to v2: https://lore.kernel.org/r/20261210130842.210774-1-liguangshuo@mail.sdu.edu.cn
 
-For context, the q6asm 96 kHz capture submission has since been withdrawn
-(v7) because it overlapped with Jiekai He's published WIP work; I will
-coordinate with him before any resubmission. I will follow your guidance
-on future submissions.
+Changes in v2:
+  - Use devm_of_clk_add_hw_provider() in both drivers (Konrad Dybcio).
+  - Return a clk_hw from the Krait provider callback.
+  - Link to v1: https://lore.kernel.org/r/20261130-7242f82796-u09-0@mail.sdu.edu.cn
 
-Thanks,
-River Zhou
+Guangshuo Li (2):
+  clk: qcom: kpss-xcc: Fix potential use-after-free on unbind
+  clk: qcom: krait-cc: Remove the OF clock provider on unbind
+
+ drivers/clk/qcom/kpss-xcc.c |  2 +-
+ drivers/clk/qcom/krait-cc.c | 33 ++++++++++++++++-----------------
+ 2 files changed, 17 insertions(+), 18 deletions(-)
+
+
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+-- 
+2.43.0
 
