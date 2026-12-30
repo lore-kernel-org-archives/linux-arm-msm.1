@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627827;
-	b=i+vsT8143Y+tcM1EYqAAoyC19WNHF9fSFJlV5oEvIWunhTdVa4Zk7G6mOvo+zIPB3VaS
-	 +FyR1yEA7oZvlmVZufn523PtYorz5lm6fGW+uqJhX8ea5r4fxDd8vR0FxzqKnBFcC4Rsj
-	 yh9+fdvGKsVDVBCEmmnRHbgRY+PRdQh6nelp+870tob5/ReWbhhgAttGTSFbx7dJ6iFxI
-	 vtRhsn8fm2iAZYv3D90crtsdeKgLbTkI0jrgQjz/Bcj8pKfz64EtMYj8dEYEulSjuKyVd
-	 mpowOKh4yXZVoqPDYVo5zmC+pGOi7wuvaGxnmmZsoz66ZZcYGsmtjT9dChdHMcXHcIA==
+	t=1798627831;
+	b=Wf0oeLbqwmCmjJyP+fLpP2kjsCoqetLn50FRZ7xKQLA0IfyCdHRnxwZfgqjlsYXAyzS0
+	 VdudIQ3Q+zj6IzjnJYpRG5Qh0Y4VKvycf0O7kN+a0Q5/oCLMb4CjQjRPfU1iZOlfinlj0
+	 TM8D68qleV9qPEnRKZqebXtFHd060cDeP4ztvMKeXN6NErKPECFibQgCjZOVmegoDJrkH
+	 PGfBlVfJNfsrMFL0o0CI0b3sb4doep5g9w/eHMHVvxFUratNygmLW+tI9FRLPWQt53Vbs
+	 DSuKvQe7zg5jmQKTZRdpB2ojDHxMOJhQoJml+28OpbmzF4Eb9p91YrYqRD8zFaa216A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627831;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=immCZRF7qt6ax1s9GahUunEDn3TNG/lmHkzOsF11Pwg=;
-	b=I9dgAzypNnwWh1mdzM9quRmaWVuAggwRhJx6JGNGOCbkjIvPHiwbIAOkCcfCemmw/5P1
-	 PXpekWt+Ak9XtizOg2VqWBDYg0LrsiOhQiRgmTG/Ee3PEmCFOHCFqLvm6+GbNN4CHkXY2
-	 izv/RsiB9U2ThxsHKtbtxrWL9qKkrVmdu/8UraJIAxCNNziiESYWYfCizac1OQGhaoxFR
-	 rXkC/P2fZfehBAg0lfHBNdhkf7uGFbIVVpRTf9Thh/57OmSwobCaKExgtw8XLHXL2YccR
-	 4cbEsCJ/THLtjrOzhlcOSVPCLOyNRL90MgO+3Ag5SQ20vtcGUP9wBUEK30DdJlShEbA==
+	bh=DMNFZUExbGvQqeqZgLqcF9Fq68VYi8Zji6AgSySYWEQ=;
+	b=MThF11XDiBSfvjog6xIstAcckYxhlu2cuxvNpnGHxeG++4tykPLDxJmr5WocXRnHoSvi
+	 FiX7S/KUmx4h2HGNpxyvUT0IcwtizutB5oFpkJUNXtoq/I4yugc3ZB5RjZ9eqSfgFmV1x
+	 3rha2tvDrOPs4gV7oGf0BZBfasSmLD0r75pGxqhLf3Mv2NqeY0l+DI5uxUylQWkmol2KQ
+	 uudOV2Fu9jTNtUDOX/o2iDykkl+zP+C7j2DwjyyBsSOn7YkmGFczoSfJp+8FxLDpEdijF
+	 MxHucY5IPdzeYHkNRrr/cVAWySRtC3mJUGNEtqJIzf0VeumpkH5N+G4/vjMV7ZWQGNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhqZHMBE;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFwTr0Xv;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 289F7606A335
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:50:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 289F7606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B7A606A335
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:50:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B7A606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhqZHMBE
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so7729229a12.1
-        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 02:50:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFwTr0Xv
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c598e30a5a8so1004618266b.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 02:50:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798627825; x=1799232625; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798627829; x=1799232629; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=immCZRF7qt6ax1s9GahUunEDn3TNG/lmHkzOsF11Pwg=;
-        b=KhqZHMBEsni9JpjJ1AznMAxNiYqi+dK6N//jfPjkaprZwH1awp6FB2H7K5FFiuVQ6i
-         wRspOkQl2WNSo2qqVn4aSn/MBgx6Tv+Qq3XPEoYxXJYZ7t8H0cMqcGUvm9mKD6i31JME
-         sPJvyuV1qBbbTiQQqjvI1erejwaiMy2iDn+CiAEbnmxkplPfVv1zE46bfUkYaH0XKrhv
-         GHKl+NoaEK3+03G13MoTlelYuogoBQe9czmYYlfayjLAkeDDwwnQr1HXt2oBkLfQDMza
-         gyzXn8vFrdNUqGQpk44Zo5JNzAXEMQeP/2/P4l0xYIsfnZmVxJt1ywHV0DB84o7Ljh58
-         QEoQ==
+        bh=DMNFZUExbGvQqeqZgLqcF9Fq68VYi8Zji6AgSySYWEQ=;
+        b=VFwTr0XvY8LTnWA8VeoAllO17vB5XBrtX92/TzPZ2M3NZj7XwHqkp1FrkDQPsdLO5e
+         Dbr/l0R8FeadfMNNtZw/M81Jc0GupBdbtZUHyzLtVYaO/V37H8DJiZxv8nwNLv81dW1t
+         qcnz1cyBQSujj8od/9xBL64JdDxT+eCDJGCWyJYzorfPcTj9HkJrF46mlWUgs27kJatQ
+         V83NSxObqL9eKV7GIL3WBd/C/zqIKjdVlaffR/GBYJBy1WDDHTN9UVRcShd/IMB6Ots+
+         QL20+mXQsi0HWgzwAk1iEr8wJWqUSk2C2xBuaRWowSHAU3jjXPF0iF/m+ZBB+0IgXb0r
+         O/5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627825; x=1799232625;
+        d=1e100.net; s=20260707; t=1798627829; x=1799232629;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=immCZRF7qt6ax1s9GahUunEDn3TNG/lmHkzOsF11Pwg=;
-        b=EI6iZDeAPvPDBv2YV7Hkxw9ZwS8Gjhth6pYOo8B3B1QRAWKQHXW1soYvqgkjqQuZ+F
-         CeJrtnIqb7dMtPXO5BMwpn4bXcISBPOxC+2oScv4is3rDkudHdmKtpZKTnbTl6pjE3LD
-         7Hly0FgpkVUO/EcM0Pxgxgl+QpxMM5kGJIpi0pEc2vdcAB//rVU22gB3F8rO+lSx58TV
-         L3iP+xnXxT+hPkXMw2Kgd/IYyXfR9Y3vS3E8B6Zvq/HyinubjU0ugn4lHdBIzO2XzmjB
-         vvhi6nIv7hERHTn7syxjV+g1tSsRe35CiKV5a8lJavta+ib6rMPqewaMx4lTlDTaOwG4
-         Lsag==
-X-Forwarded-Encrypted: i=1; AL+hErFapGe9E1jaIOcGPzDDeIvHm2CjKcrKUbM/k+wcn+HwLmNYv3LbOCt9ybynax0PBeoUc/5sPRN7kgF3AVlU@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMRAIE8j7T5DYnotNqekULtUvXLyMydtK4w/nFx3XOYjJ0/XlS
-	y48QLnlTI2XERxk8bmLn8D3C72xQn99N4a/eqq+CBd/bjqxdlJfzdk5p
-X-Gm-Gg: AZFdTZe7RFtm2j26zZsm1Aots888qdAywW1AUufzahsSH0wGeG92z1vw85r81IZX41L
-	VxHi9o4aGz1yZ1MgpESZsmaELiMwTJK3K3GE6uKVXJEmpYcP99+yTHCEzUgFP9Bk82wZsuhwdcY
-	da3NcKHU6pgjDyHGQm6Ujs5TcrfWQonbJJCWyajaIl/dEbgA3eqAm6m2SV82VoA79X2VgJdgwdh
-	5jKWuaHqozLV+DhnMsp2pAr4LhM49fDFTV8FeNteUFMr5fnYUyQMIl0gRl1ulOIPA4wB+vdV7cr
-	RTIOgSpht9sjkk1ZOhrCYCWtFUhwAo0dhYVwsfkcAWqBcA+BEfFdqPH3QqGHoJcslT94gzz58VR
-	7dh+gNg49lbtnSx5iclol0ZsuvK/gcyTDhqHanmHPMhK6XFEsl2C8AUSvLkjJU3Kg5ANl22Kpjv
-	qFw75JYyMhgyfiLYRsMMon5kaZySZN84dJ6ZEDnF2ub4El2PHuvotv3GjiyKFxHTjIuKeXwWGma
-	ZlbNiEfX8OV8sSRK5OIkk3cKEeCsmB5/Tozuj9xElneFUFvFbHV6aiyofBIQHV1e5shT+ufoaUz
-	FTRXfhVwnVYVaonEXLCsywC+rApNMK+Nl02Pllabotj6nlCr5n3VlrutZWNsqu3M4nzOsPpdJLL
-	8gGuq7Q==
-X-Received: by 2002:a05:6402:2b88:b0:6d4:6572:4ef with SMTP id 4fb4d7f45d1cf-6d93bc898f8mr6818162a12.42.1798627825489;
-        Wed, 30 Dec 2026 02:50:25 -0800 (PST)
+        bh=DMNFZUExbGvQqeqZgLqcF9Fq68VYi8Zji6AgSySYWEQ=;
+        b=MxWZzX9XulKhMivz//tXvgbna9OZpWBwcuBKeYNNozWwn7xLGn+a+eAMJS3QxShHij
+         t62KnXQ9cRzph9+kDjtgIx5mfXt49qOT3aQFkI0npfO4QcHXhYiSCKwJ1b5Bz8cpT7H9
+         Syy8KeSDll7GndZS3nIqdkLcX2PjC9YeQ1/RvX/R0J6ZufvHlScT662e9Zx9ApP95hya
+         vLrVIwmxDjvtKw/zoT6/7Zu4HcuC2uPHufvDTojnHUfRqw0UbH6r+oJVkqhF1TIO7xpM
+         yc/ovC0GgwaBeZtKdlz4R/SkAaZDSb6l2SodS29XJgzONtdYvlG0qBSO9FBqugmWvfL/
+         Ypmw==
+X-Forwarded-Encrypted: i=1; AL+hErFiWIDyz7PZw0zH5JFM8/nwC5DZ40+qZejl0lPwHXIPOvw4dBMQMAc7BzhduU7ybURc4GD5c+NsNssxcYLR@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEhlDkmg3pUeiItrwUkmx2NVq7Q+LSQWXXPcyFMMraXn1PrMUF
+	Tzp30tgqPMtmB6KiT0XtOeNCFJ431F60VVwemOW7zion45vn+7UyatZD
+X-Gm-Gg: AZFdTZf3fKUG93jLsxVwHFxFXPuOA9rEEXbpQKsQfiPHv/MXTNZS6icRH/sO3C9OU0K
+	O/i1DYb8Yg3iS2K+BcYCvyjKZ3E8Rfw9NrrtZwiLXmnfZdqu9EBe4vFI5Q1KZrbcTBLl4qtzVZl
+	o9qn7lVt6TjKWSkLG+Yqa9RGBPIpPMKxOAGdxNnuIhEWYi0D7DYg7jT4qVOkdrzWkou0UmyC3tQ
+	QegL9Cbafvy3+gInOxm5RYksIKbzX3wJN2azFSO7AwVKvGQV68UcJB3Y/M67wmsQalduL9gNOHY
+	HXeO9F+l7NQgRGtBBsLPqtIin7I/tmvwFhGIKRRY5arHpO7osIbQrkLihZEr/w1RewaEx2tEkDe
+	RaA3DpNkZ9O0ZcAyE56Pga6RDhsbEl9ydzE8fHBesmTQCEZFMMrrrn6AkGLy8nPxjOw7ld+BGQ3
+	cMB+wmxnhd8+JPaGGc4wk6eyAWUG7k2/dtrqz4qtc4dKsvOlX+ycq3R8GPJRhdJ5CzXM2yP2ZQu
+	uMH6UKy4kT9I0q5Ql+LmiPi15c3BTnow9bE3kWG6DgoWy5VN7UN0BSSRSdjQJMFexDi78DUJNDQ
+	7419XfEPTYwIoMtUDE+26F8iz2obmwyXIO36mH64J2HBpbHh0a6T6HSAyz+vVhWKaK2aJLz7TkS
+	Cn1orzw==
+X-Received: by 2002:a17:907:3f1b:b0:c55:9597:ce0 with SMTP id a640c23a62f3a-c59ea7ef535mr1582163166b.12.1798627829357;
+        Wed, 30 Dec 2026 02:50:29 -0800 (PST)
 Received: from [127.0.0.1] ([188.0.140.52])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d36dba61c4sm7161661a12.10.2026.12.30.02.50.23
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm982190266b.1.2026.12.30.02.50.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:50:25 -0800 (PST)
+        Wed, 30 Dec 2026 02:50:28 -0800 (PST)
 From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
 To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
@@ -88,9 +88,9 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Rakesh Kota <rakesh.kota@oss.qualcomm.com>,
 	linux-usb@vger.kernel.org,
 	linux-arm-msm@vger.kernel.org
-Subject: [PATCH v6 5/6] usb: typec: qcom-pmic-typec: start the PD PHY before the port
-Date: Wed, 30 Dec 2026 15:49:59 +0500
-Message-ID: <20261230120000.62001-6-vladislav.poplavskiy2004@gmail.com>
+Subject: [PATCH v6 6/6] usb: typec: qcom-pmic-typec: pdphy: turn the PHY off with RX
+Date: Wed, 30 Dec 2026 15:50:00 +0500
+Message-ID: <20261230120000.62001-7-vladislav.poplavskiy2004@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261230120000.62001-1-vladislav.poplavskiy2004@gmail.com>
 References: <20261230120000.62001-1-vladislav.poplavskiy2004@gmail.com>
@@ -105,65 +105,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-probe() enables the port interrupts before it starts the PD PHY. The
-interrupt handler calls tcpm_cc_change() or tcpm_vbus_change(). If probe
-stalls after enabling those interrupts, the TCPM worker can finish
-attachment and call set_pd_rx(true) before pdphy_start() resets the PHY.
+After a Hard Reset the PM8150B can miss the source capabilities and
+leave a Xiaomi Pad 6 at 5 V. The PHY raises neither msg-rx nor
+msg-rx-discarded.
 
-Start the PHY before enabling the port interrupts. Stop them in the
-reverse order.
+The driver enables the PHY once at probe and keeps it running. The
+downstream driver closes and reopens it for every PD session.
+
+Disable the PHY when TCPM turns RX off and enable it when TCPM turns RX
+on. TCPM turns RX off for a Hard Reset, so the next session starts with
+a fresh PHY. As a sink, TCPM enables RX again after a Soft Reset without
+turning it off first, so the PHY keeps running.
 
 Fixes: a4422ff22142 ("usb: typec: qcom: Add Qualcomm PMIC Type-C driver")
 Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
 ---
- drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../typec/tcpm/qcom/qcom_pmic_typec_pdphy.c   | 52 ++++++++-----------
+ 1 file changed, 21 insertions(+), 31 deletions(-)
 
-diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-index 58d1e6a..4aa5869 100644
---- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-+++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
-@@ -98,24 +98,25 @@ static int qcom_pmic_typec_probe(struct platform_device *pdev)
- 		goto fwnode_remove;
- 	}
- 
--	ret = tcpm->port_start(tcpm, tcpm->tcpm_port);
-+	/* TCPM can enable RX as soon as the port reports a CC change. */
-+	ret = tcpm->pdphy_start(tcpm, tcpm->tcpm_port);
- 	if (ret)
- 		goto port_unregister;
- 
--	ret = tcpm->pdphy_start(tcpm, tcpm->tcpm_port);
-+	ret = tcpm->port_start(tcpm, tcpm->tcpm_port);
- 	if (ret)
--		goto port_stop;
-+		goto pdphy_stop;
- 
- 	ret = devm_drm_dp_hpd_bridge_add(tcpm->dev, bridge_dev);
- 	if (ret)
--		goto pdphy_stop;
-+		goto port_stop;
- 
- 	return 0;
- 
--pdphy_stop:
--	tcpm->pdphy_stop(tcpm);
- port_stop:
- 	tcpm->port_stop(tcpm);
-+pdphy_stop:
-+	tcpm->pdphy_stop(tcpm);
- port_unregister:
- 	tcpm_unregister_port(tcpm->tcpm_port);
- fwnode_remove:
-@@ -128,8 +129,8 @@ static void qcom_pmic_typec_remove(struct platform_device *pdev)
- {
- 	struct pmic_typec *tcpm = platform_get_drvdata(pdev);
- 
--	tcpm->pdphy_stop(tcpm);
- 	tcpm->port_stop(tcpm);
-+	tcpm->pdphy_stop(tcpm);
- 	tcpm_unregister_port(tcpm->tcpm_port);
- 	fwnode_handle_put(tcpm->tcpc.fwnode);
+diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+index 07eedf2..d63e0fc 100644
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+@@ -404,25 +404,6 @@ static irqreturn_t qcom_pmic_typec_pdphy_isr(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
  }
+ 
+-static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool on)
+-{
+-	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
+-	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
+-	unsigned long flags;
+-	int ret;
+-
+-	spin_lock_irqsave(&pmic_typec_pdphy->lock, flags);
+-
+-	ret = regmap_write(pmic_typec_pdphy->regmap,
+-			   pmic_typec_pdphy->base + USB_PDPHY_RX_ACKNOWLEDGE_REG, !on);
+-
+-	spin_unlock_irqrestore(&pmic_typec_pdphy->lock, flags);
+-
+-	dev_dbg(pmic_typec_pdphy->dev, "set_pd_rx: %s\n", str_on_off(on));
+-
+-	return ret;
+-}
+-
+ static int qcom_pmic_typec_pdphy_set_roles(struct tcpc_dev *tcpc, bool attached,
+ 					   enum typec_role power_role,
+ 					   enum typec_data_role data_role)
+@@ -462,14 +443,14 @@ static int qcom_pmic_typec_pdphy_enable(struct pmic_typec_pdphy *pmic_typec_pdph
+ 	if (ret)
+ 		goto done;
+ 
+-	ret = regmap_write(pmic_typec_pdphy->regmap,
+-			   pmic_typec_pdphy->base + USB_PDPHY_EN_CONTROL_REG, 0);
++	ret = regmap_update_bits(pmic_typec_pdphy->regmap,
++				 pmic_typec_pdphy->base + USB_PDPHY_EN_CONTROL_REG,
++				 CONTROL_ENABLE, CONTROL_ENABLE);
+ 	if (ret)
+ 		goto done;
+ 
+ 	ret = regmap_write(pmic_typec_pdphy->regmap,
+-			   pmic_typec_pdphy->base + USB_PDPHY_EN_CONTROL_REG,
+-			   CONTROL_ENABLE);
++			   pmic_typec_pdphy->base + USB_PDPHY_RX_ACKNOWLEDGE_REG, 0);
+ 	if (ret)
+ 		goto done;
+ 
+@@ -493,17 +474,25 @@ static int qcom_pmic_typec_pdphy_disable(struct pmic_typec_pdphy *pmic_typec_pdp
+ 	return ret;
+ }
+ 
+-static int pmic_typec_pdphy_reset(struct pmic_typec_pdphy *pmic_typec_pdphy)
++static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool on)
+ {
++	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
++	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
++	unsigned long flags;
+ 	int ret;
+ 
+-	ret = qcom_pmic_typec_pdphy_disable(pmic_typec_pdphy);
+-	if (ret)
+-		goto done;
++	spin_lock_irqsave(&pmic_typec_pdphy->lock, flags);
++
++	/* TCPM can repeat "on" after a Soft Reset. That leaves the PHY running. */
++	if (on)
++		ret = qcom_pmic_typec_pdphy_enable(pmic_typec_pdphy);
++	else
++		ret = qcom_pmic_typec_pdphy_disable(pmic_typec_pdphy);
++
++	spin_unlock_irqrestore(&pmic_typec_pdphy->lock, flags);
++
++	dev_dbg(pmic_typec_pdphy->dev, "set_pd_rx: %s\n", str_on_off(on));
+ 
+-	usleep_range(400, 500);
+-	ret = qcom_pmic_typec_pdphy_enable(pmic_typec_pdphy);
+-done:
+ 	return ret;
+ }
+ 
+@@ -520,7 +509,8 @@ static int qcom_pmic_typec_pdphy_start(struct pmic_typec *tcpm,
+ 
+ 	pmic_typec_pdphy->tcpm_port = tcpm_port;
+ 
+-	ret = pmic_typec_pdphy_reset(pmic_typec_pdphy);
++	/* set_pd_rx() enables the PHY for each PD session. */
++	ret = qcom_pmic_typec_pdphy_disable(pmic_typec_pdphy);
+ 	if (ret)
+ 		goto err_disable_vdd_pdhy;
+ 
 -- 
 2.50.1
