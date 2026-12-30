@@ -1,118 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620547;
-	b=qyccofxebQq4dYv5lWkz8wr+QLGky15gAt5sef/RkExBADMVPOYkhC7icNK+eWZ/vfF7
-	 p7XLC1BYQe6Q9vdGWd9pIlZjjcRCdkUkn7zHi7NmLqHh5NEP7+7IbWCzyhpGM7Lxc1scu
-	 3/aoA+P+7kmP0wr/07XS2OyHYxRza7Le9p5NzSDUCNctarCLysLwsnNvm+gaJdd+q+JTJ
-	 B4EKxU426nzWBB1C4mLyf8ld81MNhH4ratCMDqO+wlxornlGuAlJc8izNWFsrVZjWcKCy
-	 oHkuYusNbOBlpzFsKL6BXPQO7mw8KrZIBJWMAdvkhFO7qwrjRKKovQU5nh7QrYeYASQ==
+	t=1798620587;
+	b=0yBs+tgkp3fEz49T7UopemlJFDpH9mhnjFjJaRv1kbc207eq/+Ef+xcVuYVL509/0eSU
+	 fG7i60J+DOLXb4DacZ6A5+hoV6XbRyR6BEzmwoO/FMQiEqdpvI75bJra5yVu+P5qgICF8
+	 NojML0M8IWoDpDy5dS0r7aQiVIiVu+I1j2IUYvU43Q5lWEaUAtwbBztZfqMSlOtPJ9b49
+	 AQFXcTdOL9uyt95rmkHc1LaTn7GOkmQf6GtfzOmmmSVXLF5ZyG4+9+CRLE7GflwybbzRP
+	 iAmooIVwmRAIQnpww1ga7otTeUrCoaDhnOU9Zfaza1vLITpBcBQtShqVLjgthWGFpZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620547;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9YlJYeqjZheqlKGphDYMmGTOl9MA/9wrtH+4F0i0yA0=;
-	b=hlKARau5BiLYLfxEOtdasDDUp54P1nAjRGo5u9WaUZskz00QDWXkmlZMZhYtIwGjAO3S
-	 N8/HJGy9fRuu1u3MNy6HiuHixBVxaRSdUdITB8+OLs2oE+P4OMNDLevYya5nWbpEYdi4n
-	 5zm1LDraoyNzyZ+5DLj/wpdVtbOG+sYU1oYUqcU62KwOtqB21XM/jeoqz++lylq3QIvx4
-	 /8Xs5QE/Ru5to1IxW7ct48zL8euC9TKQzdXTKH0r/NI2WU8a+E/Ccc7CwfnO98aWDIdsj
-	 mwrVbUxi40eDOg8OTqI7tCrEZBn41ZgqRduCPWxI/qEcnS9qKRIgha1iaQjtwBgPWEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620587;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=l1qM1z9GmaJrVj+m6U6CqQ/6N18H/fA4HHgxRA5q1S8=;
+	b=y3unE4Y/v9aFDLpOiA8y3hXlvB9+Zm+x2FpF8iRoyv41mj0iMkKe0vrwT7micSbDoXte
+	 zV5VaTWtyFCYL5cBhhk0cQOiPlBIsKcMLIQFBiXZoqIXtjf3n73/xuEkGtk8Xy+//w6Wv
+	 uAytrdWlC8HH3DNKiOfFOip7DnKuGuioaZ2fYzQs51OTmX72gJ3qz/z64azUaJtrpFHjq
+	 VhycICjxxN+doyi1MYDp5dwNXnhwORZFpHojiMfx9cfb5aTmfOXgleIDusjM4ltLDHDYr
+	 gwFzQ18MGh5OxEp6GPa32y5rO6DkcoLPa0nFnn3Qn4DisCSWqQp//xCwZ2hQvKac0Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M9bmGMHW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KFVNDw4V;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P0vpazFH;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDAD606A682
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDAD606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B35606A31F;
+	Wed, 30 Dec 2026 08:49:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38B35606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M9bmGMHW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KFVNDw4V
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6a7H11201297
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:49:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=9YlJYeqjZheqlKGphDYMmGTOl9MA/9wrtH+
-	4F0i0yA0=; b=M9bmGMHW/sH3zng1QfE/bGktZvJ2p2cYlkPCvojIMezN+XYEOYv
-	VZ9ic+wTIx/dUALzg6DiaYyiY3IXkzrV9bgkrjn+dwlGvdSnPAffNWKE0kfmYDky
-	q9Vsg99KN0uOn4Afwew9mF4J96FMyTMXeIrlipjkiCoaMc4js7qssqImhkC2OfEh
-	opAcdqVt1D9Loo431iCfecgdQARWZtv3iBMYC5ND40HlMnVD9VdbjHIptuplEEVm
-	wE8PqTVqGjwG+r1tEmwQ/gqSZfRwjt4WCKKH6sjjO4aVoBGuDPO5qzAuFWZMaw8b
-	6qp8AhaaP2TrQBD8QhDgsm8S+WTlM/HHh1Q==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn8a41d-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:49:05 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bc73849f6fso2636738a91.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 00:49:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798620545; x=1799225345; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9YlJYeqjZheqlKGphDYMmGTOl9MA/9wrtH+4F0i0yA0=;
-        b=KFVNDw4Vb/b06u+KhPyo/EvzmRqmx20xwtUFJLo9P70/qgRO0aFTHUYLcqwYcBz/dU
-         0LFPbpP1OViU2fmVUoHNQ8qIWSKtKlJ6BD51ZqjA8q3oMRCZDzVVUHoq8tQ+ahkp59jO
-         q3y++nHhLjBF693o0iPrHBh6WfEttbGvgFA4Mf6AykCSp0huuDOOd8pmLjd6zO0oy4BU
-         Na1Pxfnf6eHFslLgSoc8XczfP/QQVCN25FXMVztiWKhBtmGW53hM1rI0qMY9ba5mhOaz
-         inuRZBVTvt7CcEiL8MA1KnhAsMWXYlYMg9QCGUX2vXz7Dg/udm42LI2Rnb3wGbPBcEAh
-         gnpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798620545; x=1799225345;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9YlJYeqjZheqlKGphDYMmGTOl9MA/9wrtH+4F0i0yA0=;
-        b=yTDq7XpemtQZ2imIS/tKECp4PuZiO6VQkLKQIMpmAi8UeR233f3gQCDjpBRBtApuyS
-         qIdu1PEBURh0PLE1mrtPz3byigdcv6aS2Xka3123fa8dPj2jB4wzTf8XPa4AyUslecvM
-         77Ljp6HjNlbyFaP5dyQfObl+L006lG6Tr3d5U5LE/6jbhQJFHygY94mgh9guY5A/tAo3
-         XQ16dcqjv0uYcPrvwNjQRqeSWTVLouVOSOTqto9x2fZj7bcCwZjYrxV0BX5pZPkh5zOT
-         /5EKNdRUEsntYnvCaUjhuFrOENF/MjLVJmhTh224iOfsYQfvSKiQw2Do4QEiebMyo1Gj
-         myJw==
-X-Forwarded-Encrypted: i=1; AL+hErGfbhipkMm6a0L1S6n76gFQ/d7uWE1T15ytR/AxDq+axLDP9LLQCPhyirSEep3Lsj/uxk32uc3Qpa2Esu65@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXGln5/WQ0IMZ2CYa2b1fvAUeuL8Pw2f+BoM1xtOvF7jxcB5s4
-	+koX7ynaKOsC2NNFXEQPMIeLkzjRCSnd3iLL91d98S8tfu1TUY8mwX2af20MgloCLvk5PfaaJrq
-	L6oYSWXLIWFKQA5eUylNqJO5AmXwMCL13ozeayZJksermiRQyzIXwTv+OR0iOGJvjqFt/
-X-Gm-Gg: AZFdTZfnvGTEZ9La1yR95ahTOM+UiNPcbtDSq7AR23j3VnsIIWDUCHDdIIMPGdf6m06
-	XrKoC0xQCnid2d4Te+FzLYhbPjRbihmWA+lMEReWZgRDhgg3PH7kbVGWgIjb4Oj/MAls+YktO3L
-	oOcx0oiDh45FirdxNuYrHviqKnkW3bSxDXe42wfxjjcVTLXTLsKE3E9Gu7ilE8UZxFkN3GQuHf7
-	F9wQ0o9PsaeAss3/zIdK1C9ueEzRfmg1snJy9B8sthni+2uKlRj58vX8XA1umvyREd2GB36DrFK
-	0v6Oylcy/WPMuDmuZ/9lXdLduKCtBOveGDuS2wDb+bP+3eFs+9QLWxdSFzVZFTayqz4EMNjGYtC
-	kpgA2cL3j0UBhYgbWn2iUAbjfAnH4HRvWP/L9Hrdb1ngty6AI9AwVCCN44uyicHiPAiAuwe5fXO
-	ouvp66W9N7MxRqCpVDJBc=
-X-Received: by 2002:a17:90b:35d1:b0:3bb:ca6b:1d74 with SMTP id 98e67ed59e1d1-3bbca6b2668mr17859799a91.35.1798620545064;
-        Wed, 30 Dec 2026 00:49:05 -0800 (PST)
-X-Received: by 2002:a17:90b:35d1:b0:3bb:ca6b:1d74 with SMTP id 98e67ed59e1d1-3bbca6b2668mr17859786a91.35.1798620544465;
-        Wed, 30 Dec 2026 00:49:04 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c5242847sm54923235a91.9.2026.12.30.00.49.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:49:04 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        "David S . Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Hongmei Xu <hongmei.xu@oss.qualcomm.com>, netdev@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH net v3] net: phy: aquantia: read AQR113C abilities from the PMA
-Date: Wed, 30 Dec 2026 16:48:29 +0800
-Message-ID: <20261230084829.2188548-1-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P0vpazFH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=l1qM1z9GmaJrVj+m6U6CqQ/6N18H/fA4HHgxRA5q1S8=;
+	b=P0vpazFHk/BZ/c6wup3XxqnbnjWZPhpCs+ffFVTFaLv91npcg/FWXFhKC56Y+b
+	IJFvIBw64ZRgWz11zKlT+6bluSBFjrEOmbHcNH0V/RyfkXMS1Qe7MXd71BJt2cXl
+	863Wx7Kj7U7quR1F9hoollTCyRqyEDKTQqwl2S6sBg5CE=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3t62bxTRrGLFgSQ--.61088S3;
+	Wed, 30 Dec 2026 16:49:32 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: sre@kernel.org
+Cc: pali@kernel.org, casey.connolly@linaro.org, linux-arm-msm@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v4 1/1] power: supply: bq27xxx: expose bq27z561/bq27z746
+ charge voltage
+Date: Wed, 30 Dec 2026 16:49:31 +0800
+Message-ID: <179862057187.5288.4615990826923083503@163.com>
+In-Reply-To: <179862057146.5288.17368376296591268571@163.com>
+References: <179862057146.5288.17368376296591268571@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -122,123 +65,239 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzMiBTYWx0ZWRfX3bYsRsPWp173
- AKwf08bfPuYX02DUOYkIDsX2YStiP9JXmzhg3QjF28CJ2X2znooIdCv4Dumv1ldTNC6bbe6UMpH
- WXqpH8gIUbTBKJqkSesSrbJndlqI8FsESdAlYrlhq0iGg21VgA+R44LhNxceWUYG5p1AE01RnNK
- atAjLVwyIiIZh594tI0O2hh5eCHrirdwl8GJWjoyrM5fppzPzaEB4CSlCApxY3ovz0LdWrJWDDf
- tNprtO7u/V1vHxN14qXddKWrNm5Oh1TFCOBpXAxT7eRMeM1iOm3UKE3W0n7+g2t7cj6+0j0qbko
- YJ1e6XQiLbyyg5ErqdlkjZShUF5AR6cFz0gQ5hubsmHEY9lNjr5bRUN3Z0iVCK3fStyJ8xQ27Ea
- 5yE7rdPkrtCqSL4sgoSqlJNNnvb5zm7NejgkCmCWHPSlj7TiwK8LHZhrrOjAby6ypvhD3JmZw9y
- pA2Gt3P1WMfauM8G9+A==
-X-Proofpoint-ORIG-GUID: qCggwYfrX9aUPWuliszU2eb_YG4rMRcK
-X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b34c581 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=2ZgB074CzUTD_Mc8UHMA:9 a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-GUID: qCggwYfrX9aUPWuliszU2eb_YG4rMRcK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzMiBTYWx0ZWRfXy6P83Mjd+oqK
- KAmlPm7PteJ7ou2FzthCYFYFPFbWnvoiuEThErcuC/WpgEA7FH8g0VMItd3daLIVgXmbTgcnavt
- WotP+TEU93a+zMQM/XFpEy0H1HtQPf0=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
- impostorscore=0 suspectscore=0 malwarescore=0 adultscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300032
+X-CM-TRANSID:_____wD3t62bxTRrGLFgSQ--.61088S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XFWxur43CrWDJF1Utw43Jrb_yoWxuFWDpF
+	n8u3WagF17Gr1kGFWI9FnF9a17Cr97Aryv93WxX34Iyw4UJry0qas8tF1kKr9xJFnYgr4U
+	Wry3trWDCF98JrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jwPE-UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7ByAhGs0xZxzHAAA3d
 
-Commit 184ee52965c3 ("net: phy: aquantia: add get_features() for
-AQR113C") gave AQR113C a fixed list of link modes, saying that the PHY
-misreports its speeds in the PMA extended abilities registers. It
-doesn't. The PHY in question was described in DT without
-"ethernet-phy-ieee802.3-c45", so it was created as a Clause 22 PHY and
-phy_probe() read its abilities from BMSR/ESTATUS, which only show 100M.
-Read through the PMA, the AQR113C on Qualcomm Nord RRD reports
-1.11 = 0x41fc and 1.21 = 0x0003, i.e. 10M, 100M, 1G, 2.5G, 5G and
-10G BASE-T, plus 1000BASE-KX, 10GBASE-KX4 and 10GBASE-KR.
+The bq27z561 and bq27z746 report their charge voltage in standard
+register 0x30 (mV). bq27z746 uses the bq27z561 register map and property
+list (the deviations are only in AltManufacturerAccess registers), so
+both chips can expose the value through the standard
+POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX property in microvolts.
 
-The fixed list also includes 1000baseT_Half, which
-genphy_c45_pma_read_abilities() doesn't set for any Clause 45 PHY, and
-which aqr_config_aneg() would advertise through 7.C400 bit 14 behind a
-MAC that supports half duplex.
+Add BQ27XXX_REG_CHGVOLT to the bq27z561 register map and read it on
+demand so I2C errors are returned to the caller. Mark the register
+INVALID_REG_ADDR in all other register maps. No new power_supply
+property, sysfs attribute or ABI is added.
 
-Read the abilities with genphy_c45_pma_read_abilities() instead, which
-also reads the EEE abilities. Set the PMA/PMD and AN MMDs in
-mmds_present so that this works when the PHY was found via Clause 22,
-where MDIO_DEVS1/2 aren't read; otherwise Autoneg isn't reported and
-phy_probe() disables autonegotiation. Clear the backplane modes after
-the read: only the BASE-T MDI is supported, and aqr_config_aneg() can
-only advertise BASE-T modes, so a request to advertise just one of
-them would leave no BASE-T mode advertised. Keep TP, which the fixed
-list provided and the PMA read doesn't set. MII, which the fixed list
-also had through phy_gbit_features, is dropped, as the PHY has no MII
-port.
-
-Fixes: 184ee52965c3 ("net: phy: aquantia: add get_features() for AQR113C")
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Signed-off-by: River Zhou <riverzhou2000@163.com>
 ---
-Changes in v3:
-- Clear 1000baseKX_Full, 10000baseKX4_Full and 10000baseKR_Full after
-  the PMA read, and mask the EEE abilities with the result (Sashiko).
-- Mention the backplane bits in 1.11 and the dropped MII port bit in
-  the commit message (Sashiko).
-- Link to v2: https://lore.kernel.org/netdev/20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com/
+ drivers/power/supply/bq27xxx_battery.c | 40 ++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-Changes in v2:
-- Correct the 1.11 value to 0x41fc and add 10M to the speeds it
-  reports.
-- Describe 1000baseT_Half in the fixed list as a mismatch with the
-  PMA read and with what aqr_config_aneg() advertises, rather than a
-  mode the PHY doesn't report.
-- Link to v1: https://lore.kernel.org/netdev/20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com/
-
- drivers/net/phy/aquantia/aquantia_main.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/aquantia/aquantia_main.c
-index 312bae4927a8..7b373b209b62 100644
---- a/drivers/net/phy/aquantia/aquantia_main.c
-+++ b/drivers/net/phy/aquantia/aquantia_main.c
-@@ -1136,19 +1136,29 @@ static int aqr111_get_features(struct phy_device *phydev)
- 
- static int aqr113c_get_features(struct phy_device *phydev)
- {
--	/* AQR113C does not correctly report 10G in PMA extended abilities.
--	 * Build on aqr111_get_features() for 5G/2.5G and add 10G explicitly.
--	 */
-+	unsigned long *supported = phydev->supported;
- 	int ret;
- 
--	ret = aqr111_get_features(phydev);
-+	/* The PHY can be found via Clause 22, in which case MDIO_DEVS1/2
-+	 * haven't been read. Set the MMDs needed to read the abilities.
-+	 */
-+	phydev->c45_ids.mmds_present |= MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
-+
-+	ret = genphy_c45_pma_read_abilities(phydev);
- 	if (ret)
- 		return ret;
- 
--	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
--			 phydev->supported);
-+	/* The PMA also reports 1000BASE-KX, 10GBASE-KX4 and 10GBASE-KR.
-+	 * Only the BASE-T MDI is supported, and aqr_config_aneg() can't
-+	 * advertise those, so don't claim them.
-+	 */
-+	linkmode_clear_bit(ETHTOOL_LINK_MODE_1000baseKX_Full_BIT, supported);
-+	linkmode_clear_bit(ETHTOOL_LINK_MODE_10000baseKX4_Full_BIT, supported);
-+	linkmode_clear_bit(ETHTOOL_LINK_MODE_10000baseKR_Full_BIT, supported);
-+	linkmode_and(phydev->supported_eee, phydev->supported_eee, supported);
-+
-+	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, supported);
- 
--	genphy_c45_read_eee_abilities(phydev);
+diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq=
+27xxx_battery.c
+index 5cc0050..c799a80 100644
+--- a/drivers/power/supply/bq27xxx_battery.c
++++ b/drivers/power/supply/bq27xxx_battery.c
+@@ -132,6 +132,7 @@ enum bq27xxx_reg_index {
+ 	BQ27XXX_DM_CKSUM,	/* Block Data Checksum */
+ 	BQ27XXX_REG_SEDVF,	/* End-of-discharge Voltage */
+ 	BQ27XXX_REG_PKCFG,	/* Pack Configuration */
++	BQ27XXX_REG_CHGVOLT,	/* Charge Voltage */
+ 	BQ27XXX_REG_MAX,	/* sentinel */
+ };
+=20
+@@ -170,6 +171,7 @@ static u8
+ 		[BQ27XXX_DM_CKSUM] =3D INVALID_REG_ADDR,
+ 		[BQ27XXX_REG_SEDVF] =3D 0x77,
+ 		[BQ27XXX_REG_PKCFG] =3D 0x7C,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 	},
+ 	bq27010_regs[BQ27XXX_REG_MAX] =3D {
+ 		[BQ27XXX_REG_CTRL] =3D 0x00,
+@@ -197,6 +199,7 @@ static u8
+ 		[BQ27XXX_DM_CKSUM] =3D INVALID_REG_ADDR,
+ 		[BQ27XXX_REG_SEDVF] =3D 0x77,
+ 		[BQ27XXX_REG_PKCFG] =3D 0x7C,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 	},
+ 	bq2750x_regs[BQ27XXX_REG_MAX] =3D {
+ 		[BQ27XXX_REG_CTRL] =3D 0x00,
+@@ -217,6 +220,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D INVALID_REG_ADDR,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ #define bq2751x_regs bq27510g3_regs
+@@ -240,6 +244,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x24,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ #define bq27510g1_regs bq27500_regs
+@@ -263,6 +268,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x20,
+ 		[BQ27XXX_REG_DCAP] =3D 0x2e,
+ 		[BQ27XXX_REG_AP] =3D INVALID_REG_ADDR,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq27520g1_regs[BQ27XXX_REG_MAX] =3D {
+@@ -284,6 +290,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x24,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq27520g2_regs[BQ27XXX_REG_MAX] =3D {
+@@ -305,6 +312,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x24,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq27520g3_regs[BQ27XXX_REG_MAX] =3D {
+@@ -326,6 +334,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x24,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq27520g4_regs[BQ27XXX_REG_MAX] =3D {
+@@ -347,6 +356,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x20,
+ 		[BQ27XXX_REG_DCAP] =3D INVALID_REG_ADDR,
+ 		[BQ27XXX_REG_AP] =3D INVALID_REG_ADDR,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq27521_regs[BQ27XXX_REG_MAX] =3D {
+@@ -373,6 +383,7 @@ static u8
+ 		[BQ27XXX_DM_BLOCK] =3D INVALID_REG_ADDR,
+ 		[BQ27XXX_DM_DATA] =3D INVALID_REG_ADDR,
+ 		[BQ27XXX_DM_CKSUM] =3D INVALID_REG_ADDR,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 	},
+ 	bq27530_regs[BQ27XXX_REG_MAX] =3D {
+ 		[BQ27XXX_REG_CTRL] =3D 0x00,
+@@ -393,6 +404,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D INVALID_REG_ADDR,
+ 		[BQ27XXX_REG_AP] =3D 0x24,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ #define bq27531_regs bq27530_regs
+@@ -415,6 +427,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x24,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ #define bq27542_regs bq27541_regs
+@@ -439,6 +452,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D INVALID_REG_ADDR,
+ 		[BQ27XXX_REG_AP] =3D 0x24,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq27421_regs[BQ27XXX_REG_MAX] =3D {
+@@ -460,6 +474,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x1c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x18,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq27426_regs[BQ27XXX_REG_MAX] =3D {
+@@ -481,6 +496,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x1c,
+ 		[BQ27XXX_REG_DCAP] =3D INVALID_REG_ADDR,
+ 		[BQ27XXX_REG_AP] =3D 0x18,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ #define bq27411_regs bq27421_regs
+@@ -506,6 +522,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x22,
++		[BQ27XXX_REG_CHGVOLT] =3D 0x30,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ #define bq27z746_regs bq27z561_regs
+@@ -528,6 +545,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x22,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ #define bq28z620_regs bq28z610_regs
+@@ -550,6 +568,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x02,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x22,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq78z100_regs[BQ27XXX_REG_MAX] =3D {
+@@ -571,6 +590,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] =3D 0x2c,
+ 		[BQ27XXX_REG_DCAP] =3D 0x3c,
+ 		[BQ27XXX_REG_AP] =3D 0x22,
++		[BQ27XXX_REG_CHGVOLT] =3D INVALID_REG_ADDR,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	};
+=20
+@@ -843,6 +863,7 @@ static enum power_supply_property bq27z561_props[] =3D {
+ 	POWER_SUPPLY_PROP_POWER_AVG,
+ 	POWER_SUPPLY_PROP_HEALTH,
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
+ };
+=20
+ #define bq27z746_props bq27z561_props
+@@ -2106,6 +2127,22 @@ static int bq27xxx_battery_voltage(struct bq27xxx_devi=
+ce_info *di,
  	return 0;
  }
- 
--- 
-2.43.0
+=20
++static int bq27xxx_battery_read_chgvolt(struct bq27xxx_device_info *di,
++					union power_supply_propval *val)
++{
++	int chgvolt;
++
++	chgvolt =3D bq27xxx_read(di, BQ27XXX_REG_CHGVOLT, false);
++	if (chgvolt < 0) {
++		dev_err(di->dev, "error reading charge voltage\n");
++		return chgvolt;
++	}
++
++	val->intval =3D chgvolt * 1000;
++
++	return 0;
++}
++
+ /*
+  * Return the design maximum battery Voltage in microvolts, or < 0 if someth=
+ing
+  * fails. The programmed value of the maximum battery voltage is determined =
+by
+@@ -2267,6 +2304,9 @@ static int bq27xxx_battery_get_property(struct power_su=
+pply *psy,
+ 	case POWER_SUPPLY_PROP_MANUFACTURER:
+ 		val->strval =3D BQ27XXX_MANUFACTURER;
+ 		break;
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
++		ret =3D bq27xxx_battery_read_chgvolt(di, val);
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
+--=20
+2.56.0.windows.1
 
