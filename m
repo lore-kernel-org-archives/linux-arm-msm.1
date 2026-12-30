@@ -1,64 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617375;
-	b=qM6X7fqXG7x366NSgiSCr+S2blBAzC358yeSu2JzSFWfHgkhqoqOxSGOXoS9nSRWaF8Y
-	 uTfKa5Q65OpPjGuorvQ4mdu8+yLce19W52RF9w/Y0GcD+BC1cjQCLYWL9MWATYtxo3yNV
-	 XMW6th9n863G9YLiFGUITWWsYMANYqUfrY9ZpHTjSBxGmPmCrFKowMKVYr3WTAd2ahpp8
-	 T4KcUAXy49rRmaKcuoUL5nSN1Ols870FweoMooFckVzJ3RsZ46mf1V+bD7WtEc3E6I7Bp
-	 d/i0Gwkm3/bWHVyQzk1DEHpVinq34VgReZTze+x/TvsaZw02/vETJPVfmohe+dY03Nw==
+	t=1798617607;
+	b=bu2wqwt4OM/ybdLGSK1r5q1dkACOi/7TrzXzy3ZVjjENxH/Qvs5KgcGpE4DmL0teXZXX
+	 QyPXc6LIQS4havKEB+8PyXHNa7u/CdrliA5qU9Xa44pvhqHYYgor5r6JwqVh6A32Cayer
+	 DcV2QLaZEVxgHG5w02FwhfeSmwvdD+qqn3icI/en+DtMjmLh7k7VYRarC6QXwcqSP68nP
+	 xPfhUeW1K6U3ANxQbLrBXgwKtveIYqFk8P5wHfcWuUOIDt+ty4V/tugv36pntgxsNudP2
+	 45EYEZPcdVIqehwDSKxr/egwh/5u36TazWZK//W1ViYsHuWyycnpFJaeXZ5hshBuRSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617375;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=grGc/s7+gaDjRega26RcTANmj4BmUGQscFNca+Ice2Y=;
-	b=wlFLIOD5kaujqoFBjx8s2+a/RBSytcv+AX9AdrrvZE9WATymAy//0Hx4+mbl8kGdwd3T
-	 lVxAAReb9v/XHlXHzyOz2Wf3WRYVXRDyMcDIEjE+mnCCdxhUnvS5ftY0fImvBMBVuGZkc
-	 EpKRJ1ovQFRpCZDFBwcSpWHzWwzkgsCOkO/BafGWtOmf/MDE1FJfbAxMoiUGyGvTMb1Y7
-	 g9AVCqSxroU9CgERudR0+no6XFfEx9rzKJlmQ0sJviT4XV0AZP7u2/dUgbrvoAKL/dV/Q
-	 0ZRENtXyYAz3GPp0JbxRc5kNVH+w+GeErtV0RWnl8KqJzrYjHYlKqrvrs59jl+wt5cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617607;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=7in/NlTdyUmWaL5tiSdC4wqe8fnLFMPYiIsW/1aOWVc=;
+	b=bmprWaUZrCTZwOzsAvcmxIS8RNPVfSLgEZtT1ocDPBtcRf81JBXSOVzqetsJFvic4PKA
+	 sT55RFoKSkzClKChfJe+gviyFCABVlrtkCBmynoAQYuQqiPHX/YrnqNnlwJ7+BhRIHmFw
+	 1g1WVUSpCHW3Sb9h6rSnNbk1KfJwblaW7cJROB5tQyumTvRpsevB5mjbr0GLYztz11KUl
+	 D7mcerf+4NwAXeKLTLKJfZmIi3D0ga/dgbCZO5cYFnB9d5MZKVuLdsVHfKqW239VKJIRX
+	 +/3m2pb31/+LkwJFD072HiLVW4a5gaH24uuTwjl0bBxe3fXzaswu5u5o855+zkVfPIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SygVlaIl;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB6E606A31F;
-	Wed, 30 Dec 2026 07:56:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EB6E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SygVlaIl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=grGc/s7+gaDjRega26RcTANmj4BmUGQscFNca+Ice2Y=;
-	b=SygVlaIlWSAR/iwDJj8rnsjj/yNDCq0/Zc8Pk/9As0cLPb1sYjgAYpQbWKvyyt
-	6mV7w7aRawgPVWKmXhaeXRilwhhS7uIQGFsbdRBp/9dtvxjrwV6cn3tpKJcr+23o
-	ngVzCtRgkp5k/EjhVat/AsD0ZT9H1wzI35d8k2zJTpeh0=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wA3rqH0uDRr+f8qSA--.35989S2;
-	Wed, 30 Dec 2026 15:55:32 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: dmitry.torokhov@gmail.com, hverkuil+cisco@kernel.org, j@metarealtyinc.ca,
- sakari.ailus@linux.intel.com, i@seaslug.moe, gregkh@linuxfoundation.org,
- linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 4/9] input: touchscreen: nt36523: always re-upload
- firmware on
-Date: Wed, 30 Dec 2026 15:55:32 +0800
-Message-ID: <179861733220.7828.10580855131663447101@163.com>
-In-Reply-To: <rwqgsq2zyqtnk3ij5hkvjaguvdbsw3vbhdkuc4g77fum7setiq@puvsz4m4ic7p>
-References: <river-v2-07-input-cover-20261228@163.com>
- <20261228162012.6506-1-riverzhou2000@163.com>
- <rwqgsq2zyqtnk3ij5hkvjaguvdbsw3vbhdkuc4g77fum7setiq@puvsz4m4ic7p>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5BD606A684;
+	Wed, 30 Dec 2026 08:00:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E5BD606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip3t1798617592t2540ba72
+X-QQ-Originating-IP: gIt9oYaNdNsEuvNtU0bu0GO3HSj+P7cCX3HOz1KjfDs=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 30 Dec 2026 15:59:50 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 12503848784496605998
+EX-QQ-RecipientCnt: 14
+From: Xilin Wu <sophon@radxa.com>
+Date: Wed, 30 Dec 2026 15:59:43 +0800
+Subject: [PATCH 1/2] phy: qcom: qmp-pcie: Add QREF supply for SC8280XP PHYs
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -68,15 +53,120 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wA3rqH0uDRr+f8qSA--.35989S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUOfOzDUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BRTV2s0uPQeKAAA3Z
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261230-sc8280xp-pcie-qref-v1-1-82fab6b9f286@radxa.com>
+References: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
+In-Reply-To: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3058; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=J2UfRmzUs7GqsyXXQThYpCm+UAZ/QART3wvOqTju2T8=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmOz/b74mOcQ47v1zti77Q4kUySuKSe7g+LZ7uXl23k
+ P9zdc+0jlIWBjEuBlkxRRaFeIa57JW5156KlerBzGFlAhnCwMUpABPZ9J7hf9hTOw/7f5e2/jCt
+ 8g4XdHfqeSM6e/qVSuaGK338y/wsjRj+R1udus78Z5LYlLhZd1SurvxQ1Zb0M/tD+oRa5WMlG9r
+ r+AA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: Nw9C1WBu09hP/aTNc/IMA0WR2Yc77sApS0FtnTQLEbmC9QHWumbCEcqQ
+	GwyllMubyblooUT1Ug6VWBO6XXlOrHBzJcj4yxATScRCzqcgxLSDwKDxKOi6G+SWqRJ8sb3
+	ulHucRJ+4SE89SrHON8RnrZDc/u0yue0NI7A1ld5Yai6If3aKs7ERLaZO067ZI0kzcEX6TP
+	kJVd42zvvjerT5wBahDRQVZVv+edjQJWPoSSGUSxRI2MjLbjFLo5RWZRaBKv3juhWgtNhaa
+	ZgU1pLje+EZfQKGHYc9C2+Fv36nGhbNbmQjuhg7ijGw7ZtHY4sUX+sy0fEasCOn+zGyF68M
+	h33n9GzUi1asLeO9oKAOuQ8zH/EYZI+0Ro3/wjNBAnz8+JCVldqdgkuvB+aticdStvYw69x
+	JBhFseEmDJsEVoF0+KU5Ch2LqVRdiH5eOf/8WcgacIDHkytG3eZxCqoEFZH0S53LGnP/tZU
+	3w8ouM+IMRpf5ty9F0IVTeXyhtCP85MzquOI8SZPJ6iiB64RQO/vZhXITj1hcoFkYQ2Rkxk
+	abiDBUTAb+ZWloj6jXhN5dnduG9gP7Gh8OHd0mTOzrS3REepTPegEoreadrG70+HjDzQwHf
+	9h4Cqta0bjmxJ+ZpqQwtf0Re3SKci1zBsrRDizSx86L8lf7CRQOgx18oayKj7QMhS/WMrq5
+	Ous1s1P0/pqlEUhlpPiHKeuqlaaS73+bAAzQfWJyLBLkGqNweph+zVOqSf9CD1ponbp/ih6
+	oYAaKP0dW+9xKNdI+Nuug841/r4v1oHUiLLSgaf/0KSK78Oebf+QXHwuzWiKNdfThsIUz1/
+	2J1bV15sVCizJnRtVn1M4RvJOvBHdqIjv2SU+/GZV9b4yAIQWjGPRaLC2lVUvyNEO96UNt/
+	gNEWwT4/UL2GzKZC2rhQEM+qU8gLa0+usYI9xLOzGS7GyF9M8k18KhS/WO8zoaTRO6TETyT
+	9d8PkZKBEGEYaYS3e6BDbRUVkgWXA9VOb8RoCAha/ckGXsOzEZa2UjK5PvaheTOc31TNZQj
+	QcNYBxnw==
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 
-Hi Dmitry,
+On SC8280XP the reference clock of the PCIe PHYs is distributed through
+the QREF/refgen blocks, which are powered by a 0.9V supply that is
+separate from the vdda-phy and vdda-pll supplies. The Windows firmware
+votes for this supply (VREG_L9D on the reference designs) for every
+PCIe instance, but Linux currently only describes vdda-phy and
+vdda-pll.
 
-Thanks for the reminder. I'll add commit messages to all patches in the input
-RFC series and resend. Sorry for omitting them.
+On the reference designs the same supply also powers the USB0 PHYs, so
+it typically happens to be enabled as long as USB0 is active. When the
+USB0 controller is torn down, e.g. by the dwc3-qcom shutdown handler
+on reboot or by unbinding the driver, the supply is switched off while
+a PCIe link may still be idle in ASPM L1.2. The next attempt to exit
+L1.2 then fails, the pending request ends in a completion timeout and
+the CPU takes a fatal asynchronous SError:
 
-River
+  SError Interrupt on CPU1, code 0x00000000be000011 -- SError
+  ...
+  Kernel panic - not syncing: Asynchronous SError Interrupt
+
+It also prevents the link from entering L2 in the shutdown path:
+
+  qcom-pcie 1c00000.pcie: Timeout waiting for L2 entry! LTSSM: 0x14
+
+Use the regulator list with the vdda-qref supply, which is already
+allowed by the binding, for the SC8280XP PHYs, so that the supply can
+be described in DT and is kept enabled while a PHY is in use.
+
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+ drivers/phy/qualcomm/phy-qcom-qmp-pcie.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+index 85c04c506743..d9fbc4d893f1 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+@@ -4877,8 +4877,8 @@ static const struct qmp_phy_cfg sc8280xp_qmp_gen3x1_pciephy_cfg = {
+ 
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+@@ -4910,8 +4910,8 @@ static const struct qmp_phy_cfg sc8280xp_qmp_gen3x2_pciephy_cfg = {
+ 
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+@@ -4946,8 +4946,8 @@ static const struct qmp_phy_cfg sc8280xp_qmp_gen3x4_pciephy_cfg = {
+ 
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+
+-- 
+2.56.1
 
