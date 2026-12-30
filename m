@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635258;
-	b=K71RJIl4CbgggmHNY846BWCtlRd3p8N5IVWJ5LofdM0QC1zh5SbAY2PYJ/NKPpej7HFC
-	 UGGcLvqHpUTbI2vwGBQrr41a2Kod54l79PvvAp7lfcWz1dleH4wJll9y7aCuVJiwu+lNQ
-	 gp2MGgmxilHF8AuHC/odxboA/gQh0KXbsXAB20qV+lYtzEt3Z+hwntra3+pzY9cKG6XiW
-	 VBQzeoN/oVDU2rqVz8dX/DJS43nqqXLmxJ3NMbesyvr+nzxDKMfdopvwu9wRViUGkHpau
-	 FrxdxauvLVtu4/QYKStbgKXQalR6hr1J176wVRWn6QpF3QZz6kOJlIXs1BG2rZpuufw==
+	t=1798635276;
+	b=xO7Xug3zKeMF97NlHkb78gIuPKu+r0NW1XpDc4BNkmv4HSSkgiD/y30aC51mqsddBn0U
+	 HENBbMADXORb+lW9vnK8/HvAP0TuHHc0rJSYBKJHNTgqcTBx60bHmDmNe4Pw+zikp6HTH
+	 o2Mt/V0/0nOo2eLFaTP3okuFf1cTTc8r61wlpuAiiTzCVrvN9Gure2a4nBA89yahZv2jQ
+	 R4bdIDrnjU9krvYOfSZzuSxHp0R6rDMp7VFjewOOL2maavPtlj2uSg3robAfXcLG3mjM4
+	 Fu/YhJh4hi0jnuhMkc7mav2aIa2bTSA8vzYhJMDkyLEbB6HyYYc6ufSYWTKAoF8xpMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635258;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7WRmco2bzJyVYmf1gpAb4BMY1W5zoTg9Fk4wMV55kzo=;
-	b=iwg0sQaa9obRSlDxN46DB894SuhizlCaBxr7BBGIYShYtTLJ0agu1HYaNZFQhaKvTzD2
-	 4mxhQERZNsno474URqKK9ieF5gkZzdXA3C6KRJkI0DQHKWqqhwQwjWRgUPB8v/WJO0cTC
-	 KHl+zsiQTmB7pi91tIZOlFD2ATQUHzW05hx6Plvmfey2Ga3djFPDXkXlwJ//aPZMmPqbz
-	 gF+h9Bu4rDX6fKWlR6inkPUXG9yKHBlKo7b7eQ7bJSaE9LzomZ4k0GOVZ0eH/j8Mc1oXC
-	 CUi5jBnMdIG3C44wD1aINzkMXvxHtVyU8hn3o0ONFo06yhSN+g5MJJOqLV+3l43j8LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635276;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8uOvlpX6izd9XCIs87Z0bS50WIh9CRmMFV9gYvOLsyc=;
+	b=kQq9bGSh/sY7VLiJEUeUu813amygfv9nFWFB8iz22HDyPK8ce4l2QW7uLfR/H+mWXVB+
+	 4J37UjUXZ/HrKtJwMbcYPtge0uAM8RmBHJg4BumbF1PD0jsoTtTIjkO6hUAgNSkgh5XHC
+	 4wLMXq+fdJvlEO3AuTAMwANdHQrgrkCtUKa4ZvPc/wBVuWZI3xkiD5mnDOx6EFPxFRize
+	 F7VwCidRSD6ehhoDYw7Q21VCHeqrqWbt/dbUzJzv4NBHtg04vijn4gEA5IEDqczUMjAA3
+	 /Dlp56hnY/SWChMohhIKAihwiMmVfBChTlDwwcX4gfQ1PjOP3HMn6N/OxZE1X3Um5gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6HVKgiJ;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSz29Kmm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B41F606A683
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 12:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B41F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04E1606A335;
+	Wed, 30 Dec 2026 12:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6HVKgiJ
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso67301665e9.0
-        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 04:54:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798635256; x=1799240056; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7WRmco2bzJyVYmf1gpAb4BMY1W5zoTg9Fk4wMV55kzo=;
-        b=x6HVKgiJAo8aG7XnD9/gLD6I4RHV589jefkJaZAIv7vdZ+do2UZ6IQ13E7QG88LaEX
-         imbIY2hcdJb4KENvRJTOYCbiuQWkHnruHvb4HLqsPLHVvsrfVV0qcRG2K2hyNn9sGl18
-         iTlQsJhMFv4vOhK1rGDpp1x8fkJVBmYgJSNzddlINMeYRy3SncthixLGQtK3lOFZ2NSL
-         RcRkRPg/hQYtZM16ehkmK3AkKAS2zNtiZUl2HsleaGxQ3dvBVxH5DqkfAHqZAx0VoDLK
-         GvYhsGtP088sbZ6loEArbBDVCXgatYJ1RLAwkdG7dbejJ2IYjJpEM936EgxzRrSnVBcy
-         vw/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635256; x=1799240056;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7WRmco2bzJyVYmf1gpAb4BMY1W5zoTg9Fk4wMV55kzo=;
-        b=zFblcwCNUZzGSUZCz5jVT8wjt2xOSIrdoaSlFOxXZVkwlgII+cMQ7deZxMDZohIzX+
-         harnmR7XrIfXYvXrQ/RNZ3xOONLq+7XbQhO5OTUD2gx11yqsktVrIbhUUi5/158w4zJs
-         qsby6z/2b13JvxUV+Fj0XgDwYNvvgyifFfpYeTqmgSzZ/bb1UQflqD1TW8ZdW6ro6j4h
-         H792auOp0DZpTGk/62vOYWowmA4jZhp0Brep/ZOCvKvmxdU9I/Jyi250T8iaTaINY/8n
-         F4asK6suJPu4M6TlQe4g+METm6gx1q4UShMfqWZPpvDaH+VRtRbNfR57jYDIxzSQhSYP
-         PNEg==
-X-Forwarded-Encrypted: i=1; AL+hErF0E2/Mpvh1rkK3WUA+RWTV7nY6wk1WpnYPm276KX3MaMj5vTTGB/cO+EuPylLlCCjkuQADOrP5jIJngcFa@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+e/QLodgjTrMEx01RHX91lym+2ER50cF0DyPytRfo2NUFe/98
-	3PmXQWiQb5jgKDBFXHFlBfwy4wX0ZF14rtqMn1lpm6hnosrEPf+dKcWX
-X-Gm-Gg: AZFdTZdMQEiyxqqgCPYDcCswgyNhOg1Kwk/up+v7zheyC0q9gJ3h+TSqN78NBbuw6be
-	5xXFO6p4k5u2YAQ2yWw+PDV4OLsE+UevJ9zH9dP/pxGBOX4LBTkBTt6vTiS34SeMMWz7Y+UmT14
-	5Ei2VNQWnXRC7NaMC84jWY8GbRONCb+NyPRTKbfP0h1eg7mgjBGONRgPU5OLFX2lypieE52Hcff
-	wSBPAAU6dGifezE8qPUp6KViuRUjv1bAcHdIvvq67yaKqGM35MGeb+NyXSXpAE7Ca34l+8RjIPh
-	vx0m7/j4XVJSlgFMBAyeYq/d228+JS0FWgshlIUzfFvtt95w3DhKUv3WEKxWpKNVlUf3F8YIeso
-	DNPGwWioDriSu0mXYUxfx4ClLHqMvx3xTkvl5kFaloH6lynh1F9lz0AbSc/nuj/pH58ewYXmQFF
-	JoA4DIH6oT3zokE7j8QFROJYlwuXWcbkOyEi6nOr+piIaUtuuocX79WJYPW9rf/FKli5puRRd1g
-	7QLkJNSH9eHb9dQzTjAwE+5y7SJ1dNq1RCfm2MJW9c0QHZADjzC8nIoOCPZ4DjRyHxdoXnMdUj7
-	yOl82OAs3suYSXFsQgZW+3eTzaS7zQ2PKryhdBMXOcs7Iv1JS88qbGDlVTw3ZJQL3Er/So6qMRv
-	XFY2gR5AOlWFAAXcwgAe8m735yVREVakzAYjG0w==
-X-Received: by 2002:a05:600c:3e87:b0:4bd:945e:e134 with SMTP id 5b1f17b1804b1-4bdcf8cfb56mr390668235e9.25.1798635255231;
-        Wed, 30 Dec 2026 04:54:15 -0800 (PST)
-Received: from JakeStone ([72.251.215.6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm735341565e9.11.2026.12.30.04.54.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:54:14 -0800 (PST)
-From: Amit Bashan <bsnmyt594@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Philipp Weber <kernel@phwe.de>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Chris Lew <christopher.lew@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Christopher Griffin <christophergriffin05@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	Amit Bashan <bsnmyt594@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] soc: qcom: qmi_encdec: bound decoder reads by the remaining input
-Date: Wed, 30 Dec 2026 14:53:28 +0200
-Message-ID: <20261230125328.142311-1-bsnmyt594@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSz29Kmm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12FE01F000D9;
+	Wed, 30 Dec 2026 12:54:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798635276;
+	bh=8uOvlpX6izd9XCIs87Z0bS50WIh9CRmMFV9gYvOLsyc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eSz29KmmDVvqhzthxuc3j3eeZG/MR7AFzr7IhX2Z7333Nj2AQ2VQlycmmK6IKTbmF
+	 Fjt2XWbcwpolUY5Rr8Vghzf1mXIx1SjGa1GBdrgG9hbbWylVAmlsWrjp+PsTVMKsn4
+	 rfTx1GKAREQQe87f59KgqB3jmZgFwOeBdJUzoAjdb518tlZVwFp0LoRmWpmbDNSfQZ
+	 RzXcgLKZRNjYri7DZMs6xbVKnpMI80ZBZLTCpcPI8COVWtefNyBnO+2zn9xKHW7ejk
+	 20j2BElqRgY8K2uac0/IZtUbuf+d5gvEdSWS6nEB7XVcsJAEUOEl82f8kKKZxCS6jY
+	 0FG9hy/Hf+g0g==
+Message-ID: <sashiko-outbox-292822@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/3] scsi: ufs: core: serialize MCQ abort and completion
+ handling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sirius Crimson" <crimson1984@foxmail.com>
+Cc: linux-scsi@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-1-dd133bd72a8e@foxmail.com>
+References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
+ <20261230-ufs-mcq-qcom-fixes-v1-1-dd133bd72a8e@foxmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -102,367 +61,282 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 12:54:35 +0000
 
-qmi_decode() walks the receiving driver's element table and reads what
-the table and the lengths found in the message dictate. It does not
-check each read against how much of the message is left. The loop
-condition guarantees one byte. A pass of the loop may then read a
-three-byte TLV header, a one- or two-byte array length, the basic
-elements themselves (their count times elem_size bytes), or a struct or
-a string out of tlv_len bytes, where at the top level tlv_len comes
-from the message and is not compared with the input. A message that
-ends early can be read past its end, and what is found there is then
-copied into the decoded structure handed to the client driver.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] scsi: ufs: mcq: unconditional 500ms poll stalls and fails LU
+  reset on SQEs
+- [Medium] scsi: ufs: data race on lrbp->mcq_pending during
+  ufshcd_link_recovery()
+- [Medium] scsi: ufs: unnecessary hardirq disable on hwq->sq_lock in MCQ
+  submission
+- [Low] scsi: ufs: mcq: ufshcd_eh_timed_out() skips lrbp->mcq_pending
+  ownership check
+- [Low] scsi: ufs: mcq: missing Fixes trailers for pre-existing MCQ bug
+  fixes
+--
 
-Bound each read where it is made:
+commit 6c1419ee81a4b035eaad585525a49e8195e7e9b4
+Author: Sirius Crimson <crimson1984@foxmail.com>
 
- - qmi_decode_basic_elem() takes the number of input bytes left and
-   returns -EFAULT if the read does not fit; all its callers pass it;
- - a TLV header is only read when three bytes are left;
- - a struct or a string is refused when its tlv_len exceeds the input
-   left, which also covers "tlv_len -= data_len_sz" wrapping when a TLV
-   is shorter than its own array length field;
- - the characters of a string are bounded by tlv_len less its length
-   prefix;
- - qmi_decode_message() refuses a buffer shorter than a QMI header.
-   qmi_handle_message() already drops such packets, so this only
-   protects other users of the exported function, of which the tree
-   has none.
+> scsi: ufs: core: serialize MCQ abort and completion handling
+>
+> In MCQ mode, neither blk_mq_rq_state() nor SCMD_STATE_COMPLETE reliably
+> distinguishes a timed-out request that is still owned by the MCQ
+> completion path from one that has already finished scsi_done():
+>
+> - ufshcd_mcq_sq_cleanup() previously polled OCS only for device
+>   management commands, even though CUS can become visible before the
+>   matching CQE for SCSI commands as well.
+> - ufshcd_mcq_force_compl_one() checked only SCMD_STATE_COMPLETE, which
+>   scsi_timeout() can set before any CQE arrives.
+> - ufshcd_mcq_sqe_search() stopped the controller SQ without holding
+>   hwq->sq_lock against concurrent submissions and ignored stop/start
+>   errors.
+> - ufshcd_clear_lu_cmds() ignored ufshcd_clear_cmd() failures during LU
+>   reset.
+>
+> Track active MCQ ownership explicitly and serialize recovery against
+> submission and completion:
+>
+> - Add bool mcq_pending to struct ufshcd_lrb, set it under hwq->sq_lock
+>   in ufshcd_send_command(), clear it before scsi_done() in
+>   ufshcd_compl_one_cqe(), and initialize it in ufshcd_init_cmd_priv().
+> - Add ufshcd_mcq_poll_pending() to reap the CQ and read mcq_pending
+>   under hwq->cq_lock, and use it in ufshcd_mcq_sq_cleanup(),
+>   ufshcd_mcq_abort(), and ufshcd_cmd_inflight().
+> - Guard ufshcd_mcq_sqe_search() with hwq->sq_lock using
+>   spin_lock_irqsave() (matching ufshcd_send_command(), which can run in
+>   softirq context), return a signed status (1 found, 0 absent, negative
+>   on error), and return -EOPNOTSUPP early when
+>   UFSHCD_QUIRK_MCQ_BROKEN_RTC is set so broken-RTC controllers fail
+>   abort cleanly without touching sq_mutex or stopping the SQ.
+> - Propagate ufshcd_clear_cmd() failures from ufshcd_clear_lu_cmds() via
+>   struct ufshcd_lu_reset.
+> - Move lrbp->req_abort_skip initialization into __ufshcd_setup_cmd() so
+>   all commands start with a clean flag.
+>
+> Tested on Xiaomi MIX Flip (SM8650, UFS 4.0 with 9 MCQ queues).
+>
+> Codex was used to assist with drafting the patch and commit message;
+> the changes were reviewed and verified by the author.
+>
+> Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
 
-The length of a top-level TLV is deliberately not compared with the
-input for basic elements. The existing code decodes messages whose TLV
-length does not match the element it carries, and this change keeps
-decoding every message that was decoded from within its buffer, with
-the same result. A message the old code read past is now refused, with
-one of the new rate-limited messages and the existing "failed to decode
-incoming message" line: a transaction waiting for it completes with the
-error, and a message meant for a handler is dropped without the handler
-being called. Some messages that already failed now fail with -EFAULT
-instead of another error code.
+[Severity: Low]
+This fixes several pre-existing MCQ abort and error-handling bugs.  Should
+it include:
 
-A valid message that is longer than the receive buffer of its handle
-arrives cut to the size of the buffer. If the cut goes through a TLV
-that the receiver's table describes, or through the three header bytes
-of any TLV, the old code reads past the buffer and this change refuses
-the message. An optional TLV that the table does not know, cut behind
-its header, is skipped as before. A cut between two TLVs is not
-noticed, before or after this change.
+  Fixes: 8d7290348992 ("scsi: ufs: mcq: Add supporting functions for MCQ ab=
+ort")
+  Fixes: ab248643d3d6 ("scsi: ufs: core: Add error handling for MCQ mode")
+  Fixes: f18fac1e2b72 ("scsi: ufs: core: Rework ufshcd_eh_device_reset_hand=
+ler()")
 
-Two drivers in mainline have a receive buffer that is smaller than
-their longest message: pd-mapper (81 bytes with the QMI header, where a
-crash report takes up to 333) and the IPA server (20 bytes, where an
-INDICATION_REGISTER request takes up to 27). With its TLVs in the order
-of the table, a crash report that does not fit is cut inside its reason
-string; a request with four or five of its optional fields is cut
-inside the header of the fourth. In both cases the old code reads past
-the buffer and still calls the handler, and with this change alone the
-message is refused. Crash reports of that size occur:
-commit 641f6fda143b ("soc: qcom: pd-mapper: Fix element length in
-servreg_loc_pfr_req_ei") quotes the decoder's error message for a
-reason of 81 characters, which the table did not allow until then.
+> diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
+> index 005a704624730..16ccbe3248b9b 100644
+> --- a/drivers/ufs/core/ufs-mcq.c
+> +++ b/drivers/ufs/core/ufs-mcq.c
 
-These two patches enlarge the buffers and have to be applied before
-this one:
+[ ... ]
 
-  soc: qcom: pd-mapper: Make room for the crash report
-  net: ipa: Make room for a full INDICATION_REGISTER request
+> @@ -630,20 +626,15 @@ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int =
+task_tag)
+>  			 __func__, id,
+>  			 FIELD_GET(SQ_ICU_ERR_CODE_MASK, readl(reg)));
+> =20
+> -	/*
+> -	 * For device management commands, there is no order guaranteed between
+> -	 * OCS update and CUS update, which is why we need to wait here. SCSI
+> -	 * commands are excluded because the OCS in their UTRD is not updated
+> -	 * from the CQE.
+> -	 */
+> -	if (!err && blk_mq_is_reserved_rq(rq)) {
+> -		enum utp_ocs ocs;
+> +	/* CUS may become visible before the corresponding CQE. */
+> +	if (!err) {
+> +		bool pending;
+> =20
+> -		err =3D read_poll_timeout(ufshcd_mcq_poll_ocs, ocs,
+> -					ocs !=3D OCS_INVALID_COMMAND_STATUS, 20,
+> -					MCQ_POLL_US, false, hba, hwq, lrbp);
+> +		err =3D read_poll_timeout(ufshcd_mcq_poll_pending, pending,
+> +					!pending, 20, MCQ_POLL_US, false,
+> +					hba, hwq, lrbp);
+>  		if (err)
+> -			dev_err(hba->dev, "%s: OCS not updated. hwq=3D%d, tag=3D%d err=3D%d\n=
+",
+> +			dev_err(hba->dev, "%s: missing completion. hwq=3D%d, tag=3D%d err=3D%=
+d\n",
+>  				__func__, id, task_tag, err);
+>  	}
 
-Stable kernels need them too, each where its problem exists: pd-mapper
-has been in the tree since v6.11, and the request has had five optional
-fields instead of three since v5.13.
+[Severity: High]
+Can this unconditional poll stall the shared SQ and cause LU reset to fail
+on nullified or unfetched SQEs?
 
-With the two patches, both buffers hold the longest message. The
-receive buffers of the other QMI users in mainline hold the longest
-message that their tables describe, except the sample client in
-samples/qmi: its buffer is 7 bytes short of the longest data response,
-which in the order of its table is cut inside the service name and is
-refused by this change too.
+When ufshcd_mcq_abort() finds a timed-out command still in the SQ,
+ufshcd_mcq_sqe_search() nullifies the SQE (so hardware never posts a CQE
+and lrbp->mcq_pending stays true) and returns FAILED.  SCSI EH then runs
+ufshcd_eh_device_reset_handler() -> ufshcd_clear_lu_cmds() ->
+ufshcd_clear_cmd() -> ufshcd_mcq_sq_cleanup() on every busy request on
+that LUN.
 
-Qualcomm's downstream msm-4.14 kernel has carried similar bounds since
-2023 ("soc: qcom: qmi_encdec: out of bound check for input buffer").
+Per UFSHCI 4.0, SQ_ICU posts an aborted CQE only when SQRTSy.RTC is 0.
+Because ufshcd_mcq_sq_cleanup() logs RTC without checking it, a nullified
+or unfetched SQE hits the full 500 ms MCQ_POLL_US timeout while
+hwq->sq_mutex is held and the shared SQ stays stopped.  Since
+ufshcd_clear_lu_cmds() now propagates that -ETIMEDOUT into reset->err and
+continues iterating, LU reset fails (escalating to a full host reset) and
+stalls healthy LUNs on the same hwq for 500 ms per affected request.
 
-Kernels up to v6.19 need adjustments. Older kernels lack more of this
-file's history; in v6.17 to v6.19 it lacks exactly these three commits:
+Polling ufshcd_mcq_poll_pending() only when SQRTSy.RTC is 0 (and handling
+non-zero RTC or nullified SQEs without waiting for a CQE) would avoid both
+the stall and the spurious reset failure.
 
-  commit 5a6d033c4905 ("soc: qcom: check QMI basic element error codes")
-  commit d9c83903be08 ("soc: qcom: fix QMI encoding/decoding for basic
-  elements")
-  commit fe099c387e06 ("soc: qcom: preserve CPU endianness for
-  QMI_DATA_LEN")
+[ ... ]
 
-The first added the error checks after the basic-element reads, which
-the new -EFAULT return of qmi_decode_basic_elem() relies on; the other
-two rewrote lines that this patch changes or carries as context. The
-third also makes the encoder read a 32-bit length from the client's
-structure, so a kernel that takes these three also needs
-commit da994db94e60 ("remoteproc: sysmon: Correct subsys_name_len type
-in QMI request"), which changed sysmon's 8-bit length field to match.
+> @@ -674,35 +665,37 @@ static void ufshcd_mcq_nullify_sqe(struct utp_trans=
+fer_req_desc *utrd)
+>  	mutex_lock(&hwq->sq_mutex);
+> +	ret =3D ufshcd_mcq_sq_stop(hba, hwq);
+> +	if (ret)
+> +		goto unlock;
+> =20
+> -	ufshcd_mcq_sq_stop(hba, hwq);
+> +	/* SQ stop only stops the controller, not concurrent submissions. */
+> +	spin_lock_irqsave(&hwq->sq_lock, flags);
+>  	sq_head_slot =3D ufshcd_mcq_get_sq_head_slot(hwq);
+> -	if (sq_head_slot =3D=3D hwq->sq_tail_slot)
+> -		goto out;
+> -
+>  	cmd_desc_base_addr =3D lrbp->utr_descriptor_ptr->command_desc_base_addr;
+>  	addr =3D le64_to_cpu(cmd_desc_base_addr) & CQE_UCD_BA;
+> =20
+> @@ -711,17 +704,20 @@ static bool ufshcd_mcq_sqe_search(struct ufs_hba *h=
+ba,
+>  		sq_head_slot++;
+>  		if (sq_head_slot =3D=3D hwq->max_entries)
+>  			sq_head_slot =3D 0;
+>  	}
+> +	spin_unlock_irqrestore(&hwq->sq_lock, flags);
 
-Testing: on UML x86_64 with generic KASAN, a KUnit test that decodes a
-short message from an exact-size buffer reports a slab-out-of-bounds
-read in qmi_decode_basic_elem() without this change and passes with it.
-In userspace, the file was compiled unchanged, before and after this
-change, against stub headers and run on 21.9 million generated messages
-(well-formed, truncated, with a byte or a TLV length altered, with bytes
-removed or inserted, with an unknown TLV added, with TLVs duplicated or
-swapped, and random), each message and each destination placed against
-an inaccessible page. Where the old code succeeded without reading past
-the message (14.3 million) the new code returns the same value and the
-same decoded structure; where the old code returned an error (4.7
-million) or read past the message (2.9 million) the new code returns an
-error. The new code never faulted, and a build of it under
-AddressSanitizer, run on 4.9 million of these messages in exact-size
-buffers, reported nothing. The element tables of that test were written
-for it, not taken from in-tree drivers, and the host was little-endian.
-Compile-tested with W=1 on x86_64 and i386 (COMPILE_TEST), on arm64
-(defconfig) and on UML x86_64.
+[Severity: Medium]
+Does hwq->sq_lock need spin_lock_irqsave() here and in
+ufshcd_send_command(), or is spin_lock_bh() sufficient?
 
-The receive buffers were checked in userspace too. The longest message
-that the tables describe was computed for every QMI handle in mainline
-that receives messages, and compared with the buffer that
-qmi_handle_init() allocates for it. INDICATION_REGISTER requests with
-one to five fields and crash reports of up to 286 bytes were run
-through the old and the new code with the tables of both drivers. With
-the buffer sizes before the two patches, the old code read past the
-buffer for every message that did not fit and the new code refused it;
-with the sizes after them, both decoded every message. Valid IPA and
-pdr messages with an added optional TLV that the tables do not know
-were run through both as well: cut in front of that TLV or inside its
-value and, for pdr, also inside its header. The results are the ones
-described above for these cuts.
+hwq->sq_lock is only taken in ufshcd_send_command() (process or
+BLOCK_SOFTIRQ context) and ufshcd_mcq_sqe_search() (process context under
+hwq->sq_mutex), never in hardirq context.  Upgrading ufshcd_send_command()
+from spin_lock() to spin_lock_irqsave() masks hardirqs on every MCQ
+submission across the UTRD memcpy() and MMIO SQ tail writel(), and masks
+hardirqs across the MMIO readl() and SQ scan here.
 
-The problem was found with the help of an AI assistant (Anthropic's
-Claude), and Claude Mythos 5.1 and 5.2 wrote this patch, its
-description and the tests. Claude Opus 5.6 wrote the checks of the
-receive buffers.
+> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+> index dfe7a25ab88e2..08cbba9aac97a 100644
+> --- a/drivers/ufs/core/ufshcd.c
+> +++ b/drivers/ufs/core/ufshcd.c
+> @@ -2446,11 +2446,12 @@ static inline void ufshcd_send_command(struct ufs=
+_hba *hba,
+>  		struct utp_transfer_req_desc *src =3D lrbp->utr_descriptor_ptr;
+>  		struct utp_transfer_req_desc *dest;
+> =20
+> -		spin_lock(&hwq->sq_lock);
+> +		spin_lock_irqsave(&hwq->sq_lock, flags);
+>  		dest =3D hwq->sqe_base_addr + hwq->sq_tail_slot;
+> +		lrbp->mcq_pending =3D true;
+>  		memcpy(dest, src, utrd_size);
+>  		ufshcd_inc_sq_tail(hwq);
+> -		spin_unlock(&hwq->sq_lock);
+> +		spin_unlock_irqrestore(&hwq->sq_lock, flags);
+>  	} else {
 
-Fixes: 9b8a11e82615 ("soc: qcom: Introduce QMI encoder/decoder")
-Cc: stable@vger.kernel.org # see patch description, needs two other patches first and adjustments for <= 6.19
-Signed-off-by: Amit Bashan <bsnmyt594@gmail.com>
----
-Changes in v2:
-- Use my real name in the From: and Signed-off-by: lines.
-- Philipp Weber pointed out [1] that v1 changes only the decoder, not
-  the receive buffers. The description now says what the change means
-  for messages longer than the buffer, names the two patches that have
-  to be applied first, and says how that was checked and which tool
-  wrote those checks; the stable tag mentions the two patches. The code
-  is unchanged.
-- v1: https://lore.kernel.org/r/20261221173015.381607-1-bsnmyt594@gmail.com/
+[Severity: Medium]
+Can lrbp->mcq_pending race between ufshcd_send_command() and
+ufshcd_mcq_force_compl_one() when ufshcd_link_recovery() runs without
+quiescing the tagset?
 
-Please do not apply this patch on its own. Philipp Weber wrote [2] that
-v2 of his series [1] will carry it in place of patch 2, after his
-pd-mapper patch. The IPA patch [3] is part of a series for the net tree
-and has to be merged before this one as well. As posted, the IPA patch
-is not marked for stable.
+ufshcd_send_command() sets lrbp->mcq_pending under hwq->sq_lock, whereas
+ufshcd_mcq_force_compl_one() reads and clears it under hwq->cq_lock.  When
+hba->pm_op_in_progress is true, ufshcd_err_handler() bypasses
+ufshcd_err_handling_prepare() (and blk_mq_quiesce_tagset()) and calls
+ufshcd_link_recovery() directly, which can overlap with
+ufshcd_set_dev_pwr_mode() submitting START_STOP or another in-progress
+ufshcd_queuecommand():
 
-Philipp Weber tested v1, which has the same code, in QEMU with KASAN
-and the larger buffers for pd-mapper and IPA [2]. He writes that both
-drivers still answer a message whose unknown optional TLV does not fit
-into the buffer, that KASAN reports an out-of-bounds read with the old
-decoder when a known TLV is cut at the end of the buffer, and that this
-patch rejects that message. He also compared the two decoders in
-userspace with the message tables of pdr, ipa, ath10k and uaudio: every
-test message that the old one accepts without reading past the end gave
-the same result. For the sample client he writes that the old decoder
-reads past its buffer and that the response is rejected with this
-patch.
+CPU0 (submission)                 CPU1 (ufshcd_err_handler)
+ufshcd_queuecommand()             if (hba->pm_op_in_progress)
+  ufshcd_send_command()             ufshcd_link_recovery()
+    spin_lock_irqsave(&sq_lock)       ufshcd_host_reset_and_restore()
+    lrbp->mcq_pending =3D true            ...
+                                        ufshcd_mcq_force_compl_one()
+                                          spin_lock_irqsave(&cq_lock)
+                                          if (lrbp->mcq_pending)
+                                            lrbp->mcq_pending =3D false
+                                            ufshcd_release_scsi_cmd()
+                                            scsi_done(cmd)  <-- DMA unmap
+    memcpy(dest, src, utrd_size)
+    ufshcd_inc_sq_tail(hwq)         <-- submits after unmap/completion
+    spin_unlock_irqrestore(&sq_lock)
 
-[1] https://lore.kernel.org/r/20261229114547.322819-1-kernel@phwe.de/
-[2] https://lore.kernel.org/r/20261230104810.549508-1-kernel@phwe.de/
-[3] https://lore.kernel.org/r/20261228-ipa-four-fixes-v1-3-644f89377e7d@gmail.com/
+In the reverse order, ufshcd_mcq_force_compl_one() can observe
+lrbp->mcq_pending =3D=3D false just before ufshcd_send_command() sets it,
+leaving the request submitted to a resetting controller until it times
+out.
 
-qmi_encdec.c is the same in v7.0, v7.1, v7.2, v7.3, v7.4-rc7 and v7.4,
-and in the stable releases 7.0.14, 7.1.13, 7.2.15 and 7.3.7, so this
-patch applies to them as it is, and so do the two buffer patches. On
-v6.17, v6.18 and v6.19, and on 6.18.66, the three commits listed above,
-applied in that order, give that same file, and this patch then applies
-there too; the two buffer patches apply there as they are. That was
-tried by applying the patches; nothing was built or run on those
-kernels except v7.4-rc7, and stable releases newer than these were not
-looked at. linux-6.18.y has had the backport of da994db94e60 since
-6.18.19. linux-6.12.y, 6.6.y, 6.1.y, 5.15.y and 5.10.y have other
-versions of the file. For them, or if the three commits are not wanted
-in 6.18.y, I can send a backport.
+[ ... ]
 
-The KUnit test and the userspace reproducer are not posted:
-Documentation/process/security-bugs.rst asks that reproducers are not
-shared publicly. They went to the maintainers in a separate message on
-21 December, after v1. The programs of the receive buffer checks were
-written later and are not in that message.
+> @@ -6146,10 +6152,14 @@ static bool ufshcd_mcq_force_compl_one(struct req=
+uest *rq, void *priv)
+>  	 * them explicitly.
+>  	 */
+>  	scoped_guard(spinlock_irqsave, &hwq->cq_lock) {
+> -		if (!test_bit(SCMD_STATE_COMPLETE, &cmd->state)) {
+> -			set_host_byte(cmd, DID_REQUEUE);
+> +		/* scsi_timeout() can set SCMD_STATE_COMPLETE before any CQE. */
+> +		if (lrbp->mcq_pending) {
+> +			lrbp->mcq_pending =3D false;
+>  			ufshcd_release_scsi_cmd(hba, cmd);
+> -			scsi_done(cmd);
+> +			if (!test_bit(SCMD_STATE_COMPLETE, &cmd->state)) {
+> +				set_host_byte(cmd, DID_REQUEUE);
+> +				scsi_done(cmd);
+> +			}
+>  		}
+>  	}
 
-The tests ran on x86_64 only. For arm64 the patch was compiled, not run,
-and nothing was run on Qualcomm hardware.
+[Severity: Low]
+Should ufshcd_eh_timed_out() also check and clear lrbp->mcq_pending under
+hwq->cq_lock when completing a command in MCQ mode?
 
- drivers/soc/qcom/qmi_encdec.c | 71 +++++++++++++++++++++++++++++------
- 1 file changed, 60 insertions(+), 11 deletions(-)
+When a reserved device-management command times out while
+hba->pm_op_in_progress is true, ufshcd_link_recovery() runs
+ufshcd_mcq_force_compl_one(), which skips reserved requests.
+ufshcd_eh_timed_out() then completes the command via scsi_done() without
+clearing lrbp->mcq_pending, leaving the retired tag with stale
+mcq_pending =3D=3D true.
 
-diff --git a/drivers/soc/qcom/qmi_encdec.c b/drivers/soc/qcom/qmi_encdec.c
-index 28ce6f130b6ac..a605face83a5b 100644
---- a/drivers/soc/qcom/qmi_encdec.c
-+++ b/drivers/soc/qcom/qmi_encdec.c
-@@ -508,6 +508,7 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
-  * @buf_src: Buffer containing the elements in QMI wire format.
-  * @elem_len: Number of elements to be decoded.
-  * @elem_size: Size of a single instance of the element to be decoded.
-+ * @src_len: Number of bytes of wire format available at @buf_src.
-  *
-  * This function decodes the "elem_len" number of elements in QMI wire format,
-  * each of size "elem_size" bytes from the source buffer "buf_src" and stores
-@@ -516,13 +517,24 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
-  * function returns the number of bytes of decoded information.
-  *
-  * Return: The total size of the decoded data elements, in bytes, on success or
-- * negative errno on error.
-+ * negative errno on error. -EFAULT if @src_len is less than
-+ * @elem_len * @elem_size.
-  */
- static int qmi_decode_basic_elem(void *buf_dst, const void *buf_src,
--				 u32 elem_len, u32 elem_size)
-+				 u32 elem_len, u32 elem_size, u32 src_len)
- {
- 	u32 i, rc = 0;
- 
-+	/*
-+	 * elem_len is a table constant or a count taken from the message and
-+	 * elem_size a table constant. Neither says how much input is left.
-+	 */
-+	if ((u64)elem_len * elem_size > src_len) {
-+		pr_err_ratelimited("%s: %u element(s) of %u byte(s), %u byte(s) of input left\n",
-+				   __func__, elem_len, elem_size, src_len);
-+		return -EFAULT;
-+	}
-+
- 	for (i = 0; i < elem_len; i++) {
- 		switch (elem_size) {
- 		case sizeof(u8):
-@@ -632,13 +644,13 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
- 				sizeof(u8) : sizeof(u16);
- 		if (string_len_sz == sizeof(u8)) {
- 			rc = qmi_decode_basic_elem(&val8, buf_src,
--						   1, string_len_sz);
-+						   1, string_len_sz, tlv_len);
- 			if (rc < 0)
- 				return rc;
- 			string_len = (u32)val8;
- 		} else {
- 			rc = qmi_decode_basic_elem(&val16, buf_src,
--						   1, string_len_sz);
-+						   1, string_len_sz, tlv_len);
- 			if (rc < 0)
- 				return rc;
- 			string_len = (u32)val16;
-@@ -656,8 +668,10 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
- 		return -EFAULT;
- 	}
- 
-+	/* string_len fits tlv_len, but behind a length prefix there is less */
- 	rc = qmi_decode_basic_elem(buf_dst, buf_src + decoded_bytes,
--				   string_len, temp_ei->elem_size);
-+				   string_len, temp_ei->elem_size,
-+				   tlv_len - decoded_bytes);
- 	if (rc < 0)
- 		return rc;
- 	*((char *)buf_dst + string_len) = '\0';
-@@ -726,6 +740,17 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 			return decoded_bytes;
- 
- 		if (dec_level == 1) {
-+			/*
-+			 * The loop test promises one byte, a TLV header
-+			 * is three.
-+			 */
-+			if (in_buf_len - decoded_bytes <
-+			    TLV_TYPE_SIZE + TLV_LEN_SIZE) {
-+				pr_err_ratelimited("%s: TLV header, %u byte(s) of input left\n",
-+						   __func__,
-+						   in_buf_len - decoded_bytes);
-+				return -EFAULT;
-+			}
- 			tlv_pointer = buf_src;
- 			QMI_ENCDEC_DECODE_TLV(&tlv_type,
- 					      &tlv_len, tlv_pointer);
-@@ -756,17 +781,19 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 		}
- 
- 		if (temp_ei->data_type == QMI_DATA_LEN) {
-+			u32 left = in_buf_len - decoded_bytes;
-+
- 			data_len_sz = temp_ei->elem_size == sizeof(u8) ?
- 					sizeof(u8) : sizeof(u16);
- 			if (data_len_sz == sizeof(u8)) {
--				rc = qmi_decode_basic_elem(&val8, buf_src,
--							   1, data_len_sz);
-+				rc = qmi_decode_basic_elem(&val8, buf_src, 1,
-+							   data_len_sz, left);
- 				if (rc < 0)
- 					return rc;
- 				data_len_value = (u32)val8;
- 			} else {
--				rc = qmi_decode_basic_elem(&val16, buf_src,
--							   1, data_len_sz);
-+				rc = qmi_decode_basic_elem(&val16, buf_src, 1,
-+							   data_len_sz, left);
- 				if (rc < 0)
- 					return rc;
- 				data_len_value = (u32)val16;
-@@ -774,6 +801,13 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 			memcpy(buf_dst, &data_len_value, sizeof(u32));
- 			temp_ei = temp_ei + 1;
- 			buf_dst = out_c_struct + temp_ei->offset;
-+			/*
-+			 * At the top level tlv_len is the sender's figure and
-+			 * may be smaller than the size of the length field just
-+			 * read, in which case this wraps. Basic elements do not
-+			 * use it; a struct or a string does and is refused
-+			 * below.
-+			 */
- 			tlv_len -= data_len_sz;
- 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
- 		}
-@@ -788,6 +822,20 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 			return -ETOOSMALL;
- 		}
- 
-+		/*
-+		 * A struct or a string is decoded out of the tlv_len bytes at
-+		 * buf_src. At the top level that is the length from the TLV
-+		 * header, which nothing has compared with the input yet.
-+		 */
-+		if ((temp_ei->data_type == QMI_STRUCT ||
-+		     temp_ei->data_type == QMI_STRING) &&
-+		    tlv_len > in_buf_len - decoded_bytes) {
-+			pr_err_ratelimited("%s: element 0x%x of %u byte(s), %u byte(s) of input left\n",
-+					   __func__, temp_ei->tlv_type, tlv_len,
-+					   in_buf_len - decoded_bytes);
-+			return -EFAULT;
-+		}
-+
- 		switch (temp_ei->data_type) {
- 		case QMI_UNSIGNED_1_BYTE:
- 		case QMI_UNSIGNED_2_BYTE:
-@@ -797,7 +845,8 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
- 		case QMI_SIGNED_4_BYTE_ENUM:
- 			rc = qmi_decode_basic_elem(buf_dst, buf_src,
- 						   data_len_value,
--						   temp_ei->elem_size);
-+						   temp_ei->elem_size,
-+						   in_buf_len - decoded_bytes);
- 			if (rc < 0)
- 				return rc;
- 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
-@@ -901,7 +950,7 @@ int qmi_decode_message(const void *buf, size_t len,
- 	if (!ei)
- 		return -EINVAL;
- 
--	if (!c_struct || !buf || !len)
-+	if (!c_struct || !buf || len < sizeof(struct qmi_header))
- 		return -EINVAL;
- 
- 	return qmi_decode(ei, c_struct, buf + sizeof(struct qmi_header),
+For regular SCSI commands in MCQ mode, ufshcd_eh_timed_out() also lacks an
+ownership check parallel to ufshcd_clear_outstanding_reqs() in SDB mode:
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.53.0
+drivers/ufs/core/ufshcd.c:ufshcd_eh_timed_out() {
+	...
+	if (!test_bit(SCMD_STATE_COMPLETE, &scmd->state)) {
+		if (!hba->mcq_enabled) {
+			struct request *rq =3D scsi_cmd_to_rq(scmd);
 
+			if (!ufshcd_clear_outstanding_reqs(hba, BIT(rq->tag)))
+				return SCSI_EH_DONE;
+		}
+	...
+}
+
+If blk_should_fake_timeout() causes scsi_done() to return without setting
+SCMD_STATE_COMPLETE after ufshcd_compl_one_cqe() or
+ufshcd_mcq_force_compl_one() already released the command,
+ufshcd_eh_timed_out() calls ufshcd_release_scsi_cmd() a second time.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-ufs-mcq-qc=
+om-fixes-v1-0-dd133bd72a8e@foxmail.com?part=3D1
