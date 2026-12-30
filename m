@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621869;
-	b=oYbGlnEpUPA8fg2qe/popzNxf7E3vf4lCGSLAh2yM9cCVhrJtctaRnjIIsTyduM2OSmm
-	 loa+uZOZCmxDFXFbfsBKCD+g8bppv9ChW8As8LAIcnFDdHEE7F1ZRbpOdEMeKd8R063ch
-	 /eiwlX1OAeWMAetkZyp5UKUem0UgWdPSp4vDmwXEaMH06sj+IFUEfeDmBltGd0Tgk1qWv
-	 CTv8e7O/UK89CR+YV3yJkzKtlD4HAhfQDjbEDT907VDIqaaDMWfyVdQqSwx0V1xOiJUqL
-	 ZpcQPvTfpEM8o9zSr9PkydqzhbgnfZwfruvnPhdWwYSfcxNpXf9kC5/gFNSfm/fAT7w==
+	t=1798621900;
+	b=eilM827CcH0gs0wvMSf0tN/VNVJJKyESk/SMLFkQPlOvqP2rDgV8PqXb1O1OamPunmdF
+	 RAcyJKE30CcPizgrfpyffkxbwWzeZBr5+o28gTrPcBQSrB08Qm2dy+fSOzfha3n6DQOLe
+	 dwmwwNh0Q3NGvncuK/BFoLjwhXdRIz7WGnXtCSkARwb3rfHvLn6pk0XLgkAwxrZDQHYjp
+	 bzDWXJb8nmiW6DtISRzB+8Hw22+KCT5+LAlWAYi3GXpqJQsFpDfrZQlRuRHC3yPP/De5J
+	 oY4vgk8qHSUqKVuI4GQnN2gNtnq/LKYRyEXARhKuVXQz7bjDKugJf8IqvdruYH5G5wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621900;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=nKg+2zM4O4lFby0y3NRiUKxSz5qAaBjhoE2v3+4/pEA=;
-	b=nGG2zy2Vwq91tFSawg6gtlehXrNRpsXm3sZa1EtPkrDWNmmSNlQkNUCrEcDw6yohCOy8
-	 oZyg7fwOgGuZjR3QVWGBK4YKbHVP5j2C5ipx5aAWA/Qpy6UneGFx1RtsiZNp2K131f/0u
-	 hgDW9yrcyaAx3ANXPFngjcvBNYN638LjUqavohnBztYux1zgiW1ZxJH2tkKwnryIKu+gG
-	 ZyrbVFL1issgbrJQoF/gxnK/YBKQzVxfY/oFB4Kem6HmqgkGfHief7bfZ1DJnK/05ebud
-	 mWdtLgfmPF5bzscVdAeoWzf9ef8WPdmP5c9LuHMW6C93JE5cSCtjOwxZ/LWRxzjneNQ==
+	bh=iIfQEyP5YPaT3ppGbN3jiFbg18b/qB+FrvZh6Yrsy0U=;
+	b=EZSIkMfAzmEiLr749BOkjLDEHxNowSSOo3poV2UbeqQepHV14OivY+UX3Ekxbhx5+IlS
+	 fzyIWuY4kHLsEMkyVc9rf7a1m5zv1mfsyf8X6es3gHyeJUqbQkYPjfDvhJ7nfosXKm/+z
+	 jrpglX247IUES+DazXRdm9JM4ihVhbVvbX58lLcZd3bQU9sN+ilgfKNC94MJYbaprz1cw
+	 LULC8rcSkz3/4K7qAhtki9w0pFuUm3+2HyQ+PlbtyuninjU1/crDlUZWp17tHEzn/HxAq
+	 AFEr8bEpDU23eMKAv0wtmXg87WNOUarTTk9uzIvRTIkclu/bPKf3iypQVQNbT4xiQcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOmN2cUY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDahVHeN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7169C606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 09:11:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 313D1606A683;
+	Wed, 30 Dec 2026 09:11:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOmN2cUY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E54A91F000DC;
-	Wed, 30 Dec 2026 09:11:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDahVHeN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 994501F000DA;
+	Wed, 30 Dec 2026 09:11:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798621869;
-	bh=nKg+2zM4O4lFby0y3NRiUKxSz5qAaBjhoE2v3+4/pEA=;
+	s=k20260515; t=1798621899;
+	bh=iIfQEyP5YPaT3ppGbN3jiFbg18b/qB+FrvZh6Yrsy0U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lOmN2cUYjNA+KCHAvl9gbL8V3v7KEc7mxcJz4vFjjOh8UDM1FxTyB5Ie5Qf0SKZ53
-	 FCW+L8fsvjDYCR1j/4FU/RL0d3tHUkNIhr8agO06ydBPm4VwrmsYQcRro0jXdDBnen
-	 1V0dOqcVZh7igdUhekOap6HuFQfAVL8j4hJBxRUPiXLUR/na7iyFOSa01slPSnew4H
-	 3bSeADAn1M85zrsWIpO+O7BTjxgQEcxSDN9xrKJkDTzDcVOEojBVeB9E3Pqy2FQfsa
-	 SdBtzywl0IlLlyHkwvej52AA6Cj1+EAbjCyVLT4KVZiUxgDwcEfm12zrDGMjdnDPc1
-	 GQ0xpewnvVcLw==
-Message-ID: <sashiko-outbox-292556@kernel.org>
+	b=oDahVHeNROPVD1RiIvZQ4Zu9v5kJRjF6nwJXV3yBFinu7gPtQ5WU/GVuiABtVDTeC
+	 qjpTOPvs220ZxRXZQ2pdKj3tQFwqFSLR431WvArNm+AYKbmFPAzQRDYmrs/iT3AyLn
+	 k2gJ9L5AIQfHc9pTnYJOv3WpeJ+RvBvsMbPWQSCDEAL/+A7tVJGBBnS6A9NYtDTN/h
+	 TXy7Ty4CUy0i21/S7Ja9e6V5lwFpv1pwCnhfDubNZJ/VMG1luJb/50RdSvSweGYU3J
+	 M4cOlA67q5CQL6Vihb9iAb9W+apaQ38XxU9B1f7nBjx6gv/pAJHg07nQeV/WTZW7+3
+	 ESJ6I5Tior6pw==
+Message-ID: <sashiko-outbox-292557@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v4 3/3] media: i2c: y700-camera: add hblank/vblank
- controls and selection rectangles
+Subject: Re: [PATCH v6 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "River Zhou" <riverzhou2000@163.com>
-Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <179862131654.2440.15131548572482726715@163.com>
-References: <179862131087.2440.5250241404471846995@163.com>
- <179862131654.2440.15131548572482726715@163.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
+In-Reply-To: <179862096610.3992.11918646143100123953@163.com>
+References: <179862096512.3992.3158524164715507640@163.com>
+ <179862096610.3992.11918646143100123953@163.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,57 +60,76 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 09:11:08 +0000
+Date: Wed, 30 Dec 2026 09:11:39 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] media: y700_remove() calls y700_power_off() unbalanced when
-  CONFIG_PM=3Dn
+- [Low] ASoC: qcom: q6asm-dai: capture rates expose 12, 24, 88.2 kHz
+  undisclosed
 --
 
-commit 2e4a8bb424efd210bf1474fff6e6e11ff347f548
+commit adda9682edbd05234f41eb633a879d423b6e09db
 Author: River Zhou <riverzhou2000@163.com>
 
-media: i2c: y700-camera: add hblank/vblank controls and selection rectangles
+ASoC: qcom: q6asm: allow 96 kHz capture
 
-This commit adds read-only horizontal and vertical blanking controls and
-implements the get_selection pad callback for the Y700 camera sensors.
+This commit raises the Q6ASM capture PCM hardware and frontend DAI rate
+limits from 48 kHz to 96 kHz and updates their capture rate masks.
 
-> diff --git a/drivers/media/i2c/y700-camera.c b/drivers/media/i2c/y700-cam=
-era.c
-> index 869f3a42d5e19..dfc1148bbdac7 100644
-> --- a/drivers/media/i2c/y700-camera.c
-> +++ b/drivers/media/i2c/y700-camera.c
+> diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6as=
+m-dai.c
+> index 57cbce2bb0cb7..ff98047791924 100644
+> --- a/sound/soc/qcom/qdsp6/q6asm-dai.c
+> +++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+> @@ -92,9 +92,13 @@ static const struct snd_pcm_hardware q6asm_dai_hardwar=
+e_capture =3D {
+>  				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
+>  	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
+>  				SNDRV_PCM_FMTBIT_S24_3LE),
+> -	.rates =3D                SNDRV_PCM_RATE_8000_48000,
+> +	.rates =3D                (SNDRV_PCM_RATE_8000_48000 |
+> +				 SNDRV_PCM_RATE_12000 |
+> +				 SNDRV_PCM_RATE_24000 |
+> +				 SNDRV_PCM_RATE_88200 |
+> +				 SNDRV_PCM_RATE_96000),
+>  	.rate_min =3D             8000,
+> -	.rate_max =3D             48000,
+> +	.rate_max =3D             96000,
+>  	.channels_min =3D         1,
+>  	.channels_max =3D         4,
+>  	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
+> @@ -152,13 +156,15 @@ static const struct snd_pcm_hardware q6asm_dai_hard=
+ware_playback =3D {
+>  			.stream_name =3D "MultiMedia"#num" Capture",	\
+>  			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
+>  				  SNDRV_PCM_RATE_12000 |		\
+> -				  SNDRV_PCM_RATE_24000),		\
+> +				  SNDRV_PCM_RATE_24000 |		\
+> +				  SNDRV_PCM_RATE_88200 |		\
+> +				  SNDRV_PCM_RATE_96000),		\
+>  			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
+>  				    SNDRV_PCM_FMTBIT_S24_3LE),		\
+>  			.channels_min =3D 1,				\
+>  			.channels_max =3D 4,				\
+>  			.rate_min =3D     8000,				\
+> -			.rate_max =3D	48000,				\
+> +			.rate_max =3D	96000,				\
+>  		},							\
+>  		.name =3D "MultiMedia"#num,				\
+>  		.id =3D MSM_FRONTEND_DAI_MULTIMEDIA##num,			\
 
-[ ... ]
+[Severity: Low]
+Does the commit message accurately describe the capture rates being exposed?
 
-[Severity: Medium]
-Can y700_remove() call y700_power_off() on an already powered-off sensor
-when CONFIG_PM is disabled?
+Previously, q6asm_dai_hardware_capture.rates was SNDRV_PCM_RATE_8000_48000,
+which excludes 12 kHz and 24 kHz.  Because dpcm_runtime_setup_fe() ->
+soc_pcm_hw_update_rate() intersects the hardware and DAI rate masks via
+snd_pcm_rate_mask_intersect(), those rates were masked out before.
 
-VIDEO_Y700_CAMERA does not depend on PM, and commit "media: i2c: add Y700
-S5K4H7 and OV13B10 sensor driver" powers the sensor off in y700_probe()
-right after y700_identify():
-
-drivers/media/i2c/y700-camera.c:y700_remove() {
-	...
-	pm_runtime_disable(s->dev);
-	if (!pm_runtime_status_suspended(s->dev)) {
-		y700_power_off(s->dev);
-		pm_runtime_set_suspended(s->dev);
-	}
-	...
-}
-
-With CONFIG_PM disabled, pm_runtime_status_suspended() always returns false
-and runtime PM helpers are no-ops.  Unbinding the driver then calls
-y700_power_off() with clock and regulator enable counts at zero, triggering
-warnings in clk_core_disable() and _regulator_disable().
-
-Leaving the sensor powered on at the end of y700_probe() with
-pm_runtime_set_active(), pm_runtime_enable(), and pm_runtime_idle(), or
-adding a Kconfig dependency on PM, would avoid this.
+This change newly exposes 12 kHz, 24 kHz, and 88.2 kHz capture to userspace
+alongside 96 kHz, while the commit message describes 12 kHz and 24 kHz as
+existing rates and omits 88.2 kHz.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179862131087.2440.5=
-250241404471846995@163.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179862096610.3992.1=
+1918646143100123953@163.com?part=3D1
