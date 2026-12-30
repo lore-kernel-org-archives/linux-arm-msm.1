@@ -1,62 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631989;
-	b=NUKzLBE9iuC8XiliQk3SF+n9lBoOUSF+TO+iu8gTXuNqUG72Zlh6moXhoSbP5k8dCYbw
-	 Rynzpyv9nB2ezJRgY9VIvtASOT93FK5O+qlVYEBo+kviM+9emt2VOr+utJk4m5UV07HFG
-	 vP6RdvtwCEv/dLFvR/OZmn6GvaiIv3KFFZSAHPPSPvadUCxPQO0uHZtVcOTlr6cBONWUr
-	 PNvUD7DgK1S0UWy9cV2x53IYk2mlzxFFyHYOEjrjRGpBiX0u90XyhyQg+i8epsmY7cpeo
-	 obwtyHoaWw+8JJUJNb3kv3dgi48NRPFHEAeF6j85Csj/sAoV384cK/YWX5jzFT04r+g==
+	t=1798632741;
+	b=voZFowzEdWKjyvZOUSrABiMlbFlGw3Cc3tRAAEP9YuTerKhONOznYbikh8trXf3aTEEs
+	 zG2a1ljTQVPa3Z8isV1YZtNiAIgetPiw2SI6axGFUFiX3MIFLnqt976FEmAR6PNsK7IFK
+	 w+PhzG771uZH/cg81VEumvmPQtl4NntMq0UsTK6u47CxwYYzUxR7hmyezuI8LaLqZgLC9
+	 RrC502KxvjgcxbMaQ6NTQlacubsLC+kslFe42ORUnLzFeJs9VV5drl3c08wEw8pGJcJSu
+	 Hj+uk2fr4y9RhiUnGrPowmQARlIH+UPoC5kSae67J05f3PUTEulVmE44LadOLHYqbCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631989;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=A0Gg1BQ9zcm9/oDwK5nw+56OyzzlBR06W2A4E2uc29w=;
-	b=vA1FJJVe8iIG86q2su/qcHPrE936s93+vyHl+lGSgFJ698Mv0rJ3dU2fGxh7exPRKtkx
-	 XhosnL29Qx9VAOmwgWgQ03ObbMtzRIdX9aMKGI3rGqUwHx+fy+W4ieqLRcITd8YJj/CZF
-	 rjL9jkxtiQ1b7tYFsFHuDUzHVCwXub8dqiN+agFafoWhkJ1goilSDIBgysmhmXnTTG2yk
-	 Tfl5hzOqiAp89nuAkJZNlDNhrXfGqx4K/He39qr79KhkIgh2VBmQQCElzdbnFZBOlzZSq
-	 IDC3U8RsVF3hYMzZRs6VO3N7S7eRj4p+RirPlyUrhIw96fANo2XjVMqQ3D2qU0NSMSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632741;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MSPgRDdFyDcmj2FqaDSYYuHEfU27lZ5pEK3yqrPIy5I=;
+	b=TRt7T4yPbTTBO0xWh/5BLTWOiPQ36cA2KB7S0UjlOD6oSrnNpsESA9l2QfzIX1LKzqv+
+	 V6bzktcBn/sRjzQECfpLuVKnUWKLLdIk1pYAHQ668x6fZZiWDaHxbVQ0Qhx3VVsTz0pvO
+	 ggl01FJcw+aDKwQD+uqWMp/2dVpAhTJiXvSphEj2gB/wzrDoJ1Y2dyuTEO+vRJGyiXVPo
+	 ADIsrRqZ7jiDLsGCVjNuPp8FG/RBkP2jLTvFagBun6jGJWNBv9dcRKJ58o06dzmbuWvmp
+	 WeeJf3mKilVfU0kl+ejy4YwcPw9Xjm+5Pwa0M6z2dyX+RjsAQBcW72x5F6vBgQjRwwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwFw2EZ6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cUkOuD7z;
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92E9606A31F;
-	Wed, 30 Dec 2026 11:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ABCC606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 12:12:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3ABCC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwFw2EZ6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 211A31F000DA;
-	Wed, 30 Dec 2026 11:59:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798631989;
-	bh=A0Gg1BQ9zcm9/oDwK5nw+56OyzzlBR06W2A4E2uc29w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FwFw2EZ6XAMBhiubwUHKrtYINmtYbT67/q8yBieUzjAS2SW35L2vmAjvnmCCcRtxq
-	 2pDrvLc29qSFySjAhRl/qnfVCRly0XD+d2nDawzh+YLqBCvycfX+5ry3uIqxqzKo9V
-	 p4Z3/Fce/ZgbTuRxPDkuXEKhZ8hxgG4ZRnD5OUwxeSevh4ZEusyfrm/PazU0MkcOXw
-	 CfFTwYy0rqcAOG2w2QbsrVrln4DgunGIrkbmcELHPOEbXC4Sw+Z02NzTk6i9dG2qyM
-	 50l0ELlpMDhx0M1JQzfb1sWQS32FRIiYFuMq8euImUC1QQuxvRva2aawxsk8Ta8yt0
-	 cmaTmO/Kx58Eg==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id CEAC84383F0E; Wed, 30 Dec 2026 11:59:46 +0000 (GMT)
-Date: Wed, 30 Dec 2026 11:59:46 +0000
-From: Mark Brown <broonie@kernel.org>
-To: River Zhou <riverzhou2000@163.com>
-Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
-	pierre-louis.bossart@linux.dev, srini@kernel.org,
-	david.rhodes@cirrus.com, rf@opensource.cirrus.com,
-	lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, i@seaslug.moe,
-	j@metarealtyinc.ca, gregkh@linuxfoundation.org, arpith99@gmail.com,
-	hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
-	linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4 0/1] ASoC: qcom: q6asm: allow 96 kHz capture
-Message-ID: <62384610-ecb4-4dc8-b624-ba68e8506a70@sirena.org.uk>
-References: <179861959953.8848.1038507440272515679@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cUkOuD7z
+Received: by mail-pj2-f6.google.com with SMTP id 98e67ed59e1d1-3bc20fdd96dso1261362a91.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 04:12:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798632741; x=1799237541; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MSPgRDdFyDcmj2FqaDSYYuHEfU27lZ5pEK3yqrPIy5I=;
+        b=cUkOuD7z/RpMZQxMo1qOxX14LSbnFNH26Jb/cddk0PsEtdt0s6iQDow1LZlo6taN3e
+         FqyZ8v3RG7ZFMVQVbtd4mCJWWwdJqt0PCmGEMCpyiehNytcFAeOb3jjpszUQbP3dpSXf
+         3Q7umeWKVKXQMtVqwMqIuN5VjwEnRgUw2EJIIdIngf7k9lL1LRbSkXDVs112ssMN5p9V
+         9dE0W/uM+pyGyvyEF3RSFDGIx9yUxMYi8IFxNkCc8Ct2ye3rime6H4cjsr/hfUdiWLbb
+         Ok2YjlBZuNZ+Gm/bLmd6eOZbwfz/KdkRpE3TEWpXZJ3Ig14Uv6ClLcPU09utxa2iAoJk
+         K5QA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798632741; x=1799237541;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MSPgRDdFyDcmj2FqaDSYYuHEfU27lZ5pEK3yqrPIy5I=;
+        b=LilDV0PKF+69sbZ8KXls+6GKbkYv3vYPhhZ9KkJ7kpYbajWRzC64/drGjKj4gLR/Y5
+         as/Mu8D6fPPgWdQwzQvl+bonR0shQUcIIq4yR7Xvum2+mN2t8zz1/ppmNyQyLGGIwsYm
+         ceDrxavLeitf0EVNo/KVwXCYuCrlxDCOJWE3kJGWEL+nUxiz7CW2PYS7DFZqvvCwi+Z4
+         3W5kQyyJlTabF53AqXvVe6c2fR1iQT3MNVNNQQ7S80H9oKe6he4t5nrB4dgl7bFT/jnu
+         G4GkC6yw7Jp9nBrodBahEUiDZqP1RzB8NLZ20wWQ0cQmCNcUY1hfTQtfZ2Mgte6uQyA/
+         1vSg==
+X-Forwarded-Encrypted: i=1; AL+hErGAcuxHFZj0UGPHXz2IFeZWk+eu3gNeCo6D2mWgKJvoLw3BvBs7pXileoEZYoluz4I7iS1ZRHKUwDWXoVyD@vger.kernel.org
+X-Gm-Message-State: AB4q+uGQ24nIV9Qn6oOCjrZNE9gRmqlIIc8tkrAshUEw76kYcj5iHdtR
+	T+/cOD/AiwovRTpP/WJJa0mSd+XfeMcDwiBdzckVt8VuPRGBlLyOEQgX
+X-Gm-Gg: AZFdTZcHLRMfzmQVln3dcj5J2juEcKqtoyb0txcPUSAn79J4NBfuOC/l+GRi7nEW2tK
+	6HCnen06AAwSWH95synIa/9mthYeBKlF9T9hkbUxY3ZfwbSxQ3HkrHUlMxnZT8+YSUU3iHP/eOQ
+	zbAqUR+hJ8LbO7pbDMF6oBa372dHEMbl/xTzC3CZM76CJxih/vm1Sc4qMaxsdfLcJw67IBrnngh
+	0vCAHjgWk3QOb5zNH3RW6n3jsHGW8lx1Y896RJLZ5rLnf/EjSIAKx1dKIom5hXocu/Hqbxxv/25
+	7+X0pwai9VJ77nFJhAyrbDXa7I5hSzHBSFEJwr3YSBAwB1W2iRXQz2Vks2xZimpsXXv88WOZJwC
+	uS6bvJI48rZaY0Nj9ruchccWlOZBVlIFbHOUBd3AHKZF6MC6M9SV9xCRMuWLymdfmj5IOdFa/ib
+	8Hkm3X7Gxp2esOLGmbI8PxW6jZFoMfKft75hHYMZBKlXJJGOcPPW3H33jBt5/v7m2dgFf7oyZ6R
+	/7jHyLMDfaJlxZvbEhaBy8WIjhK555SnK8/8tlKQgWN6cIHQpYkk0a42ckKY/eV3/94F5gy4OLq
+	3mKub/jZB3PW3hyV6dNFk39+yKqJ7Ba/i/J1wkojzRlAkSsn5CxjqPfQOugBAF4aoOxzW5lcMgf
+	mR3fxroNRYXmHLNGHkJtFShBiwIIWwHkjgHEhnHequV5wKQ+01pmYC/m+PsChdXgEUervp4Pq7i
+	b9jUihWn6J0B8oiVo03V6YiNSCamTB/duOWbcwqlqHanqsym24T3Ls5d7evddP74f1
+X-Received: by 2002:a17:90b:3a43:b0:3b3:c675:d923 with SMTP id 98e67ed59e1d1-3bbbb455566mr20812384a91.28.1798632740451;
+        Wed, 30 Dec 2026 04:12:20 -0800 (PST)
+Received: from localhost.localdomain (111-242-155-113.dynamic-ip.hinet.net. [111.242.155.113])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm54636383a91.13.2026.12.30.04.12.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:12:20 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
+	Jens Wiklander <jenswi@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org,
+	linux-kernel@vger.kernel.org,
+	dennylin0707@gmail.com
+Subject: [PATCH v2] tee: qcomtee: user: reject a response to a release request
+Date: Wed, 30 Dec 2026 12:11:48 +0000
+Message-ID: <20261230121148.79656-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,41 +100,90 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="CH8skK85LSegnGmv"
-Content-Disposition: inline
-In-Reply-To: <179861959953.8848.1038507440272515679@163.com>
-X-Cookie: Phasers locked on target, Captain.
+Content-Transfer-Encoding: 8bit
 
+qcomtee_user_object_release() queues a request to tell the supplicant that
+an object has been released. No one waits for the response, so the
+completion in this request is never initialized. However,
+qcomtee_user_object_submit() only looks up the request by its ID and then
+calls complete() on it. A supplicant that answers a release request with
+TEE_IOC_SUPPL_SEND while it is still queued makes complete() use the
+uninitialized completion, which crashes the kernel.
 
---CH8skK85LSegnGmv
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+To fix this, only accept a response to a request in the
+QCOMTEE_REQ_PROCESSING state, and dequeue a release request in
+qcomtee_user_object_select() before dropping reqs_lock, so that
+qcomtee_user_object_submit() never sees it in that state. A request that is
+still queued now stays in the queue when the supplicant answers it, so that
+the supplicant can still receive it.
 
-On Wed, Dec 30, 2026 at 04:33:19PM +0800, River Zhou wrote:
-> This is v4 of the qcom-only audio series. The v3 2/2 patch that capped
-> SM8250 playback to 48 kHz in sm8250_snd_startup() is withdrawn: review
-> found that it affects every sm8250 machine driver board and backend link,
-> uses the DPCM backend startup layer incorrectly, adds an unintended
-> 44.1 kHz floor, and races with hw_constraints. That Y700-specific limit
-> needs a board-specific or CS35L45-level design.
+Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
+Suggested-by: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+Changes in v2:
+- Check for QCOMTEE_REQ_PROCESSING in qcomtee_user_object_submit()
+  instead of the release operation, and dequeue a release request before
+  dropping reqs_lock in qcomtee_user_object_select() (Amirreza)
+- Link to v1: https://lore.kernel.org/r/20261226000750.58504-1-dennylin0707@gmail.com
 
-Please don't send cover letters for single patches, if there is anything
-that needs saying put it in the changelog of the patch or after the ---
-if it's administrative stuff.  This reduces mail volume and ensures that=20
-any important information is recorded in the changelog rather than being
-lost.=20
+ drivers/tee/qcomtee/user_obj.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
---CH8skK85LSegnGmv
-Content-Type: application/pgp-signature; name="signature.asc"
+diff --git a/drivers/tee/qcomtee/user_obj.c b/drivers/tee/qcomtee/user_obj.c
+index ff424fc364b5..9d5f338b3b45 100644
+--- a/drivers/tee/qcomtee/user_obj.c
++++ b/drivers/tee/qcomtee/user_obj.c
+@@ -619,8 +619,16 @@ int qcomtee_user_object_select(struct tee_context *ctx,
+ 			ret = qcomtee_cb_params_from_args(params, ureq->args,
+ 							  num_params, uaddr,
+ 							  size, ctx);
+-			if (ret >= 0)
+-				goto done_request;
++			if (ret >= 0) {
++				/* No one is waiting for the response. */
++				if (data->op == QCOMTEE_MSG_OBJECT_OP_RELEASE) {
++					ureq_dequeue(ctxdata, data->id);
++					kfree(ureq);
++				}
++
++				data->np = ret;
++				return 0;
++			}
+ 
+ 			/* Something is wrong with the request: */
+ 			ureq_dequeue(ctxdata, data->id);
+@@ -637,18 +645,6 @@ int qcomtee_user_object_select(struct tee_context *ctx,
+ 		if (wait_for_completion_interruptible(&ctxdata->req_c))
+ 			return -ERESTARTSYS;
+ 	}
+-
+-done_request:
+-	/* No one is waiting for the response. */
+-	if (data->op == QCOMTEE_MSG_OBJECT_OP_RELEASE) {
+-		scoped_guard(mutex, &ctxdata->reqs_lock)
+-			ureq_dequeue(ctxdata, data->id);
+-		kfree(ureq);
+-	}
+-
+-	data->np = ret;
+-
+-	return 0;
+ }
+ 
+ /**
+@@ -671,6 +667,10 @@ int qcomtee_user_object_submit(struct tee_context *ctx,
+ 	/* See comments for reqs_lock in qcomtee_user_object_select(). */
+ 	guard(mutex)(&ctxdata->reqs_lock);
+ 
++	ureq = idr_find(&ctxdata->reqs_idr, req_id);
++	if (!ureq || ureq->state != QCOMTEE_REQ_PROCESSING)
++		return -EINVAL;
++
+ 	ureq = ureq_dequeue(ctxdata, req_id);
+ 	if (!ureq)
+ 		return -EINVAL;
+-- 
+2.43.0
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazTyMgAKCRAv73Ows9A4
-iQ3CAP49qBU2D1I6+M01ORPEqIEYyEvjnBN6duWVpOZfj8v1kgD/aQh0f3kXT7Ds
-QZyuTXIypUcIyss2uHL++mw1rXIkJgU=
-=b4bk
------END PGP SIGNATURE-----
-
---CH8skK85LSegnGmv--
