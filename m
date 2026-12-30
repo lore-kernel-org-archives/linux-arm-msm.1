@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656705;
-	b=Ol44Teacz8trTw9Oe45erG/umsnCE9NEV+rJcn9P84R3Oyc16V7Kp7QkQaQ+vWMo0Ykt
-	 ZeDfVmg+0Kls9MqJ9geHy/fhLv6m9/MXpfO2Z33ylEwUDbbAEYpiCGSnEPDBLfdLY6MN8
-	 zLqu2WES8xksuW5RmHOXUf4UVf7cXqMtlPgmtqJ5L0oirtG/ciKD0XAYuOk6JdF053n9/
-	 Ap+Z21CDhyLpKhTfpU2COoIL/Jo+DfzSvduMtq8U4N0NxvqIfpv1/ovHIBuNnx5aVchcY
-	 mrGf8Xhv+2ES6ulmkI8hNqBs/AVkevE/FGQlhPOOYK3q5+K2g7LDGClbezTcdTBprRw==
+	t=1798656707;
+	b=eOWlhVNVL0a5ehc6JIuw8U3hqBuob3deRVsi378nGaOkNmih3iAaoTXJYHNsOgu37ogt
+	 HYENa8B0YYwDMMbTsd4UimFHDynwzpLVKVyal88fo1lxDlQJu58YZzZ2BQ4wshvgb/sXz
+	 qYp5EDNFNRuo+v8oGTCqt2QGBYpljax5TF5HS0qMwfC8/2WEQ9Yo9FtTCXJLOBgCB0jc3
+	 HnEQqd6LKoAul8P+zAJ7y/TXPYhpyXnivJms+MwL6HHEYFL0PeY8+8Pdr5WvH2/509ReD
+	 NWu/YynZAXEY3TmD35oDgo1GHyYpAzw0k3z8Au0xSxGufH+M1WDOyCjvDMfRGzJYA/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656707;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mXLmn07nY3sWOEPMPaeKHQJ4kuxYL5z5soLHFNSoVR4=;
-	b=3Su5lblislQeAFPea1PX/+VsviyVVCkjNwuIpvSlDRaYVPi2iNc9ApYYv5PxkbwnxNU4
-	 NSqLtUyp217/HOVxNlXaeAGVTYj7MbJvLyXr9u3CbPg/ke763ByrdU7CIkNTXrNRFde0N
-	 6e2RdUNdPUrY2q/UZ/XepPqaj+6X0Qa+OzZE0yR/KN6tLgMWgkfKPe0EWuNnHiqggJXfM
-	 vQJt4BGJNzHvYbv4GO39nbFPbB71eCG27Dk+Z2D0g2GcCR5d4vmuDW7MW0zOMo5y5l/yU
-	 kDSsLZajWqwmmzgTXcJSoOxEVMNW1pPTWPYycNnCCno8W5qdzxvfGRAdpUjChXv93og==
+	bh=ZoBFHsSKHppgjUifxdJx0kOn1pFJWtn6NM3wUN8WVDI=;
+	b=b8ALnnkvpIS9icm7OWhDDdKzhXvqKnlJYSie0skn7s0AiL8S/ojh36FVereJAuU3PfuU
+	 rUmiviDM8D7Sx063SIAbXP6wIXrA1AhkBQp1JB6UNpigTaj6VXim9mJQxphLNv7JkIuj9
+	 TvwqEYHaxJ6Z9yauM1r+Z4/YRrR1ty5B0UGWf0WKxrJ/YZgAKCi1fgRGtTe+PAN4xs4SQ
+	 6liGMFCZxPbov026D+eXEef3DsO8oNgMU2ApJIdC9uthXF944j5D8bC4ZQ5wiT6lZeExc
+	 jw/k7c4iOrtgoa755pcwppXO5Mk5GFiEXx2NdA5KSmKhLFZY3AgkFf/xGSW5jWx0Lng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=fireburn.co.uk;
 	spf=none smtp.mailfrom=fireburn.co.uk;
-	dkim=pass header.d=fireburn-co-uk.20260707.gappssmtp.com header.i=@fireburn-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fWE2C1o+;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=fireburn-co-uk.20260707.gappssmtp.com header.i=@fireburn-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bYSmbZto;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D891606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:51:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D891606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783F4606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:51:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 783F4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=fireburn.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=fireburn.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fireburn-co-uk.20260707.gappssmtp.com header.i=@fireburn-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fWE2C1o+
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so46701675e9.2
-        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:51:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=fireburn-co-uk.20260707.gappssmtp.com header.i=@fireburn-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=bYSmbZto
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd84544573so49750735e9.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:51:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=fireburn-co-uk.20260707.gappssmtp.com; s=20260707; t=1798656704; x=1799261504; darn=vger.kernel.org;
+        d=fireburn-co-uk.20260707.gappssmtp.com; s=20260707; t=1798656706; x=1799261506; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mXLmn07nY3sWOEPMPaeKHQJ4kuxYL5z5soLHFNSoVR4=;
-        b=fWE2C1o+6fHHUak5dVN6zUYmKKgX7xqESJEaXKOT0ypINRlRiAXmiZhs6n0XiTBLaS
-         kMQEqQ+slBfPsEatlvq6hhdS5e8xsj9/zbQn8J1WIYSaozX45D7HkoUDBzPkSxdfDWHd
-         yAX1JlTITacuEeI3fMVzsamVe/CAtCY4EQXMsjR8RhQr807oTDNaOokLci0B2s12k4KT
-         AyLp5KupAZZeAnTfU4hahuyq7hY3aikmekJ2HpT7CYSUuzUARh69YMt0CPT7wSE3/7Mv
-         mqsBRXhQAkUDVo9iSI01xBqK3QrmeuDLjWwTCZijxDPziJGekXHMs85i9zOiC6H/t60t
-         gu+Q==
+        bh=ZoBFHsSKHppgjUifxdJx0kOn1pFJWtn6NM3wUN8WVDI=;
+        b=bYSmbZtokHLykT4XDGhrMlTKuj2S4iKswHoiLqoOt+f2+vukyC4djI0SsTqcZ8esnf
+         Go444fMQ7/lwFqUYm1BxqM6PDZsJqj4gNVGqik4O0QovdyVXxLYKtZMDCivTWOmHBqf5
+         ynu1Ni0NOOtbwEIM0qiUS2amixkP6hvX0lzneFimR3990GwR1QMVNlxrvPvfG5/5X6Kz
+         1VQm/a3BqkOBYnS+ul8YOYrnvZzg308eQp6N0TMuXjyvLMxCcSQ0cakYFuF62WjHWigE
+         wzyitjnlDFmvn/8zZowUqH6jaN8d7Aa2thkSnrOkQSIdNe7L2x3KRWwcauFeC0wx1xv0
+         1fYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798656704; x=1799261504;
+        d=1e100.net; s=20260707; t=1798656706; x=1799261506;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mXLmn07nY3sWOEPMPaeKHQJ4kuxYL5z5soLHFNSoVR4=;
-        b=IcRarQo9a+3bGoYGv2+0OP+tI+HhyCgidY94kVHmwytDISOzIOPzfv07FHWyaWUG8r
-         GIBJR2V8QSodKvAjupa161XA1QjtYwciGAapf0FivD50+Sb/DH0jOzhmKv6LpFRqUVMM
-         oaMyPexZQ7PlPrzjySYXWZTyra0cEpfJJy3FImQLm8bD1GuVBcdrVQ0OybprGbGBbu7K
-         qI3AU/CZsYlCk6XYgJAr/zMsrYW2632lc3u10EEQyQtQkDXgGwqzYFX7zKCaNUA4aciu
-         Zc9ifhmNWpK/8ROe3RJ/PQrQQPdVhUViNn2+VJCsSKF6VSieaefZYkr8wBmGSaqnWpsb
-         9wbg==
-X-Forwarded-Encrypted: i=1; AL+hErHcrc7HmuJDRi7m8lJhvvhLxCFv54Z62tfLCp33t2ZfjDVWFYsJSpYMEe8Ab523PcUEkRsgNpLbWuJc/qEl@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrsg2g8RZWNWkqGbW3Yq3UgmI0P3uacbqruBXyn5xyrb93qK9x
-	zpxRr3EvoW5g41F5+uEMYpPv0wUaRah0aKtqV4BJ83cXpH3bizgJ07gCDmLqaIoaUw==
-X-Gm-Gg: AZFdTZeSqcOgN5I+VRsGVnL1VzKL7nr2zxfRcSYL+izv5KW1gh6VlsyyUmvr6EhxtoC
-	j2wAid3Pv51xcen4LEX6v4JJ6OdzsHwVvHumyhaaMPOjYoYrt61Sx60Rq6sjEFyGjGiUKFSTedE
-	DoEe5mzGGLCvEfhbdM4FebZliT0r4WTxim72dUYmQbTINWliAVTR0uKhWB5ycAx1qtskE+sj4Oz
-	AAXnQ9dc6/Ld0TIwYy7RmnnRfus0oXP3KLk8pqtRLa61bo4Oldi8F0luCBhTXHpXf4SrhIB8xNH
-	m6QvOhFPdbthgV1H5zOflPpkKbXZFC/9mAkBB6A8EYNiQZnPODXTSHk9Ta9nNxY8Uq5ErdKDGAQ
-	CBphhd9F21AxkZ16ik6hvsaKndj8GJIdtcN+oxbkNz2GJm2Bj2j2MPikelgcvo+JaGq55b5eZ6X
-	TGECP/QdvQJQSGUOToK7jthZulfWK/DB0GkWXSs6caUV0HbFW7qsz4BKfFipUHEiaFDwEDLTSte
-	kKvkHvGjfqtleGXBRTli/r6n/ORoRRcRl4yVAbO60Nuqg8taTP06seh9sJuUj+movRdGnvCjAb4
-	n5BxPUYohOCKDdhpEPI20Jjz/As9pRKGcgVu0ykTwVNhN2E1YcE2n8pJzWqUaeVzWElxLw5441f
-	1Onl2Bm7utH3q+CT6a5RQ5g==
-X-Received: by 2002:a05:600c:37ce:b0:4bd:81b8:d7ea with SMTP id 5b1f17b1804b1-4bdcf8da812mr507794435e9.27.1798656703592;
-        Wed, 30 Dec 2026 10:51:43 -0800 (PST)
+        bh=ZoBFHsSKHppgjUifxdJx0kOn1pFJWtn6NM3wUN8WVDI=;
+        b=ViQ23llymrxz5Xq4UmcLJ7sogPl8do3Cg1IkTaH84pqVKVN1vpnmP7hmVy5/jZbMAd
+         Ekm6VrAXMhYvotIQEmLBOL4yKCZ+3/+slkw/pdYETprXGnrymfwVnh7EOUR9hZyREvMy
+         LQm8VwZQRNcmuah//EDOgTOZxlWkSaQpC5Hsys0qLLdFHE0ZpVZZC8/xqp1UboaaWY26
+         iKUOsbAV/4LuwDpjqJdFmumdyf1D5pZP3G98v96f+JQLxVETu+FyBGU1PE4qO9iReaOj
+         pTevfWp1+3QzWKX9ppAOkLcxAYaChwKwtGjAS4q+X/PBt9A0dZ2654pH7M2Q6t4ZTVm7
+         J0tw==
+X-Forwarded-Encrypted: i=1; AL+hErHanlCAVJYVQF7TO5fVQwBjDcg5q2blXHt3zfQxBhb7X2Wzmr53yXK4MXJ+EysziJJeKF8O/GFsE1sEIf3t@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/6mRE4GyEnTA8i2Kpu5UnzekkxGyIVZMmXCi/pGYwylepa9Ag
+	9zDBrPdzIvtAuMRuPvoOXtvri7P8kTmA1X29kkBy544OcDPOuZ1c/7QhG4MgOlmEjQ==
+X-Gm-Gg: AZFdTZc2OyBb5CTOuke0Ro/0mIpiDJj79W3xf108AMNUXiPlofl58aSEYAwj8IeUwsA
+	WmpbvvaSUCInPaIQ5Kj2HOPFfwJaMIw3a3eCuxl412LKi0FKzGlNdFtb4ZM4mF+Py3/uN1lEiX9
+	pCKG/8noBwXejLrLRgcoP90QO7Qjcy6pNo8TROcm56SV4+Qh9whAP7cWO8EoqKTpVS8brGwl9sy
+	UMCKM2u0+bVjtbCjExOlMo8ns9Hm8UJUatQeYXAd6b+iJHbJqin/k1qsXULZSkL7FiOgtgr1OPq
+	DincbwY9DOBZ5QhRzTZ+YLMnodpa4fopzMkETe2Asg8Sca//wQGoJedDFj8S20DO21GL2N/90cC
+	h9G+MNkcdq+HXfLBA7NavS27WNqSBtanUjZHtAozwjyFNS1PTsNOpOPqmNoek02prQ7skm7Z/Yk
+	6fHNeagjaXBamb5Ez1PRrUGwsRUKs/yY6+7KiRJm5sbKIJ791MxHyIAj/4yCa/4IHWfKfAUigSm
+	bFIDMuQ2G2n4zNDQprQuFh/92LZDa9eiErwqPb7LOAWVxszGZzuUd0395c0oUEPTwd8A8BcsTqx
+	mNu/TeypAO4EsVoMOVJ53Zvm0WCZY9oPYGtt/28rzTOMp/q48JS3LW222aHxDolRoTs3bXrX33G
+	CcuqLJmg6Wno8tldd7jC6NQ==
+X-Received: by 2002:a05:600c:4ed3:b0:4bd:b775:74eb with SMTP id 5b1f17b1804b1-4bdcf8b89fdmr448537945e9.29.1798656705844;
+        Wed, 30 Dec 2026 10:51:45 -0800 (PST)
 Received: from axion.fireburn.co.uk ([2a01:4b00:d309:1c00:caf1:6b20:8531:818c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm750079985e9.6.2026.12.30.10.51.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm750079985e9.6.2026.12.30.10.51.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:51:43 -0800 (PST)
+        Wed, 30 Dec 2026 10:51:45 -0800 (PST)
 From: Mike Lothian <mike@fireburn.co.uk>
 To: Rob Clark <robin.clark@oss.qualcomm.com>
 Cc: Sean Paul <sean@poorly.run>,
@@ -95,9 +95,9 @@ Cc: Sean Paul <sean@poorly.run>,
 	dri-devel@lists.freedesktop.org,
 	freedreno@lists.freedesktop.org,
 	Anna Maniscalco <anna.maniscalco2000@gmail.com>
-Subject: [PATCH 1/2] drm/msm: Restart hangcheck after capturing a GPU fault
-Date: Wed, 30 Dec 2026 18:51:22 +0000
-Message-ID: <20261230185123.155823-2-mike@fireburn.co.uk>
+Subject: [PATCH 2/2] drm/msm: Restart hangcheck after a recovery
+Date: Wed, 30 Dec 2026 18:51:23 +0000
+Message-ID: <20261230185123.155823-3-mike@fireburn.co.uk>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261230185123.155823-1-mike@fireburn.co.uk>
 References: <20261230185123.155823-1-mike@fireburn.co.uk>
@@ -112,70 +112,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-adreno_fault_handler() stops the hangcheck timers before it captures the
-crash state, and only a new submit starts them again. When the fault leaves
-the GPU stuck and everything that could submit is waiting for the stuck
-job, no submit comes and the GPU is never recovered. On a OnePlus 11 this
-froze Android until a hard reset.
+msm_trigger_recovery() stops the hangcheck timers before it queues the
+recovery, and only a new submit starts them again. recover_worker() runs
+the remaining submits again, but does not start the timers. When one of
+those submits is stuck too and everything that could submit is waiting for
+it, the GPU is never recovered.
 
-Start the timers again once the state is captured.
+Recoveries started by hangcheck are not affected, as hangcheck_worker()
+starts its timer again itself.
 
-On an Adreno 740, a job which writes to an unmapped address and then waits
-for a value that never comes was still pending after 30 seconds with
-nothing else drawing, and the phone then hung while shutting down. With
-this change it is recovered in about a second. Tested on 7.4 with commit
-ee76c7bb34db ("drm/msm: preemption aware hangcheck") applied.
+Start the timers again at the end of the recovery, also when it found no
+submit to remove, as other rings can still have work.
 
-The cause was found, and the fix and this commit message written, with
+This was noticed while fixing the same problem after a GPU fault. It was
+reproduced on an Adreno 740 with two processes which each queue a job that
+waits for a value that never comes, and a test only hook which calls
+a6xx_fault_detect_irq() in place of the interrupt. The second job was still
+pending after 30 seconds. With this change it is recovered in two seconds.
+Tested on 7.4 with commit ee76c7bb34db ("drm/msm: preemption aware
+hangcheck") applied.
+
+The problem was found, and the fix and this commit message written, with
 Claude Code.
 
-Fixes: e25e92e08e32 ("drm/msm: devcoredump iommu fault support")
+Fixes: ac1b5ab41131 ("drm/msm: Add A5XX hardware fault detection")
 Signed-off-by: Mike Lothian <mike@fireburn.co.uk>
 ---
- drivers/gpu/drm/msm/msm_gpu.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/msm/msm_gpu.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
-index 1fa22d3d185a..2b4c760e138e 100644
+index 2b4c760e138e..7981ea909df6 100644
 --- a/drivers/gpu/drm/msm/msm_gpu.c
 +++ b/drivers/gpu/drm/msm/msm_gpu.c
-@@ -462,6 +462,13 @@ static void get_comm_cmdline(struct msm_gem_submit *submit, char **comm, char **
- 	put_task_struct(task);
- }
+@@ -606,6 +606,13 @@ static void recover_worker(struct kthread_work *work)
+ 	pm_runtime_put(&gpu->pdev->dev);
  
-+static void hangcheck_ring_timer_reset(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
-+{
-+	struct msm_drm_private *priv = gpu->dev->dev_private;
-+	mod_timer(&ring->hangcheck_timer,
-+			  round_jiffies_up(jiffies + msecs_to_jiffies(priv->hangcheck_period)));
-+}
-+
- static void recover_worker(struct kthread_work *work)
- {
- 	struct msm_gpu *gpu = container_of(work, struct msm_gpu, recover_work);
-@@ -642,14 +649,15 @@ void msm_gpu_fault_crashstate_capture(struct msm_gpu *gpu, struct msm_gpu_fault_
- 	kfree(comm);
- 
- resume_smmu:
--	mutex_unlock(&gpu->lock);
--}
+ out_unlock:
 +	/*
-+	 * The fault handler stopped the timers.  The fault may have left the GPU
-+	 * stuck, and no other submit need come to start them again, as every
-+	 * submitter can be waiting for this one.
++	 * msm_trigger_recovery() may have stopped the timers, and nothing else
++	 * starts them again for the submits which are still pending.
 +	 */
-+	for (int i = 0; i < gpu->nr_rings; i++)
++	for (i = 0; i < gpu->nr_rings; i++)
 +		hangcheck_ring_timer_reset(gpu, gpu->rb[i]);
++
+ 	mutex_unlock(&gpu->lock);
  
--static void hangcheck_ring_timer_reset(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
--{
--	struct msm_drm_private *priv = gpu->dev->dev_private;
--	mod_timer(&ring->hangcheck_timer,
--			  round_jiffies_up(jiffies + msecs_to_jiffies(priv->hangcheck_period)));
-+	mutex_unlock(&gpu->lock);
- }
- 
- static bool made_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	msm_gpu_retire(gpu);
 -- 
 2.98.0
 
