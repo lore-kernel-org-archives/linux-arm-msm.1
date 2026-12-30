@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655677;
-	b=5jvLPQ+KN78Fj1pDTIcYMduWZJTs3RyEf1ptgBEQmMvxV6VdY4jUhzHtGURH4hlX/ENH
-	 5xyyJJPCbBWDy0vvLanOEJVA0z7YW14Qmc2UsHLBDuH2/6eCFiYonyMky9ZMy6dj7yhMh
-	 p5YI0L3yuM9PO9c828qP71TsLXJL8byjZ80LcJcUWiD6Cj2+cFBrHmUKlF5YaiKEpSl4j
-	 0qXYyC5txr8puJZOTmuQ5tjvD2boKDZsV7i2WNjZf5p3Cuq0mamzJtIIyNHKgWWSH5gVS
-	 IEGtlv+DE5OIVz8Oa+aX4Fw8YMXEKmd7JYrqM8uquEOm3uhjg2C6ygzKpJrtexKoi3A==
+	t=1798655683;
+	b=i5Oun2+ddiguBC03hvVE6MlKb/vXJvkp4Ty9aasu5XTCN5YAmvIfWaTe1ehrhYIURtpV
+	 g6Jz9TWEdoAlRbRDxpsDRGmZt3wHj1UWvW+QlJIzNyStPAlVty7c8TcJbnU0doymORHdb
+	 XqWHi+fy1xdGY+xT03CKuvm4FhCp3h5bItKri43bVfdfOaEFZSRSuS8RRxUmK/AQu9bE/
+	 noH8y8DWbUB+uvMmgDdU7Ywq2vXIRW++YAB1GD0r7VK2Rrljn2rtu6ZmzyHYgdqabjLAT
+	 bwtZ/LD+PCer1x1lEf3I8TLtHv1n/HYzoGs0jFC33jBXRf1bFbpWunhAffuCtx/r/Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655683;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=/sI36Ch4honCWXFnRhfVSHQiPIgrkOsRHaCZE29jSQ8=;
-	b=i0V1N/cIycYJCevLOrFCGrLmMp5Ri6rIIrC/Ju+fPZsmhoWqJddbFQIOAq/v+SeuARW7
-	 ayBbuR/3dBeqDF3EcHfzwNmgHIRDZkt1SLmwIl4wEsOqmwtJOSHrrDUCRVMVN9ngm59HP
-	 bV5K0M5It0J4CzWLgzqaHDoWBLjEZl6aFv+a24ZpQzg/m7rqD8PxXPsET27GSxyZ5SDkQ
-	 0LDdpBFtQA8kaYOxPzVBvnyXIYMi5vQJlhx600oJwxvz0qMABtTSZuVeRl0ASjfh75OFD
-	 LdxO9xkYfwI3YQpT+id+2QdrFvqot/jIB79WFAeq5vJkl9dIUkCxtZ+zcp2RTpECecA==
+	bh=p6Dta30N2ORgnGJM1Vm9y+0Q9iPsLaQglPJIfTB5NaM=;
+	b=EoQ+hjOhUDVvFIKkNkR2veHp6dBLfjkLqedDLHqnbPYPJduUlBxvECFSIJAPIw1zjlYH
+	 cJRUabsap/YO1zgYaz41NntXzl7zl4HR8/M157lareDocQc0fzg1NMN85OoiWtEd9kP9o
+	 A7TGBIZFY1LEMjY80fo2QVl8eESNIghsdB54my0LdlVO6Hqwd9zJsLBNuY9ouJ3flJVDF
+	 aHIJVgG2UgtX3xPmxbnoTJNXA2tnTIEalsSQ2u8KNUBSyLiWiczfvdPP302f0xkn1BLvN
+	 BFdueliHe8ZYCdoAM/2PDcVpvJbnGGhkK8yky3J65WYQaO2/i9tO5+MfuFxaVJHchjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AgBtcQRi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GRfrt2tf;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="C/SY0MwF";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="cVua/noB";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDD8606A684
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:34:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CDD8606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02E1606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C02E1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AgBtcQRi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GRfrt2tf
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUIQKYM677749
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:34:36 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=C/SY0MwF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cVua/noB
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUIQMXM2880376
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:34:42 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/sI36Ch4honCWXFnRhfVSHQiPIgrkOsRHaCZE29jSQ8=; b=AgBtcQRiQ2LIPw6M
-	ytr9FF9Pjxdt7sThrzq/UxrejZCvq44SvvBy66N/iiNWjvmLznXnNFceGfzK7a5/
-	BlbDPfL9hbr8XASpw8f19DH4YzgU4GOIquqFXdLvnMG5kSPZ9h8nmiSIrzfHiNU3
-	eTVNV6gtCblu7TxWEhlaI1IIH5wfjmOZ7BUdF/cI48w5u6qar6j1qI2YeO5MGYoX
-	Wg4PMo9AsZNd0yo8fabBa/o2+Q52KR/Ow+0qC+jB5iXqlScwsuGl+6rjbbdxuDJ7
-	EZjNPkeZzw4rekl/yVeXORxkXalFWr0uWrWpMma7EJSN3tom30WwlTqwfzykL3mE
-	LevQyA==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjevunhw-1
+	p6Dta30N2ORgnGJM1Vm9y+0Q9iPsLaQglPJIfTB5NaM=; b=C/SY0MwFJJ/wAPeu
+	1NW852vAxpY4FVElifBwCOhjLm5xYBOMIjgVl3JKMLgNjpvW9MZbAQAxxzL2OOOP
+	JopOzzd1xM4QGNWS5FqkRRWd06omPWwipKhQqyew9SomsL9LHulK1iMHt8Q9iJXf
+	vv4x2uWb2+AvkadHKiQ4+svv1kvUhfAsIjPDVs587uPgVbnWZtxKdXks3AOYiqip
+	YnzlamJNUJODddHjSMbH5ke1H9MK1LDnErffgCm/gnoVtGdprg6H2rPbTEJwmGek
+	maxjyIGoiZb8H8XDeTZc9xBPO6j47K2/Y6zhjpherqqhawQWqaQfkOHqKhxkRjhw
+	ZVCbwg==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjnm3q24-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:34:36 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e2f375c5ecso5893685b3a.3
-        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:34:36 -0800 (PST)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:34:41 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f71af31576so67511805ad.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:34:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798655676; x=1799260476; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798655681; x=1799260481; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/sI36Ch4honCWXFnRhfVSHQiPIgrkOsRHaCZE29jSQ8=;
-        b=GRfrt2tf/wBhRGwFmwJAXi73Vo/LrfHVO4HsW0ISfayaW1iXUDitxoTSrggwJoiCjV
-         V0IBH+rlIpNJ38KNOQs2A3WWEK7vak16SFcNaCDJPhaW0Esbyf35VujWQ1g0cgpJkzor
-         4OGoZl3ozKmlqAvRTsG/8/7NuYjL+CjI9aQLEIL8GBQrkpoiH4W1MDySqkQMnPTOjALU
-         LchUYQaVhShR48sCimqm7XAYcP2gcj0m6wifAu53j/5CpUCP6Wo6/7sFu1W1VPoTpx2a
-         03MZNIZS/YlXl1F7IH5e0SSbyaESmoOkBDkKP1HRaAr5FEzuLHrr65QC2YuoB/tQASxW
-         6zmw==
+        bh=p6Dta30N2ORgnGJM1Vm9y+0Q9iPsLaQglPJIfTB5NaM=;
+        b=cVua/noB4E5r0Lyg9OhNw8mJclBLyeOlUCxILwUWPoR93NAruCSqtdNnww7yNuX8pW
+         DaR6Mxy4jY4HqC1DROnhqCrQtX3egiIat5kNTyJSx28aBFJ9N0pjVMY6Jrcltsv50CDL
+         ByHJr6je6FZI30uJfz28HggaeAFkxBXWcZVjnk82SdPyTzVYOvx8QGOkC2YAneNoRFai
+         3hWnZG4YiBFFj5GxX9JGCf8W4gkw3NgAr7Seypgg62cl2wRo9Y4lM7FmFKwL9nXiXePt
+         j8x3WuzGrhm7aemzvtlOm5wjYEjQGoG7L++GADugj1tYFK5E1YxSbpsGJhae1hmgDWZH
+         xkKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798655676; x=1799260476;
+        d=1e100.net; s=20260707; t=1798655681; x=1799260481;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=/sI36Ch4honCWXFnRhfVSHQiPIgrkOsRHaCZE29jSQ8=;
-        b=17uJ7m7f25ylduBi1jwA4FIc+6DK+cGad4Z5Ef/hfmQ9tpz92wvb4zXcthG9mcEUrN
-         BsurrWZ1QKijb5caqBovNO59uu7BwS7oVn1yeVqREGl/XBolsr0YxmZnr1scS2ILZRW5
-         Phfjb6eFjbpJ3Q5lhWbH3swWrc7YmnXMahk4hSI0Cn/SxFFWr3+WX0xJDD50dwJqdjLB
-         v/x/T98FlCLeIJmernuuRpyb/daJO3pPWMhxtyWLsaybuHUrLkgusshUmfuCrEQkVI1l
-         4ZbqjnnYiNiSpo33wgjOv5Bvhgwk6aaDrTMYtVQbyWmyb84l6ZQn21UWokd56K+fWlsJ
-         Cy0w==
-X-Forwarded-Encrypted: i=1; AL+hErHH1cDp0UbfrprwQO/wZocThtTa1FRExOCQJVIKoAGjlikViezX0YSEMIygeDTD+DRzNzQKBQvYBGOSTd26@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7OaXqIFv5ji8eTliQgk3FzU8Gz2T1qEutFodEQWlLzvXj17i7
-	eR7bS+Wodh59h5UpE47y3bybiji27r2ql/BKg1GNuJowCFrOpdkKp0KIvT9xNFtpD6t+GLm3ETB
-	3ICvqGI0c2P+c5J2Gn5UXW1Z+bgjkpReC0sNCypgtJzTDkqjBGLlaYUAOV63ht9LgnT2K
-X-Gm-Gg: AZFdTZcVsa1UPSyjsvHsRNhvSSaVhIcBxb3tOaN6nImYMLwbeUpBeFuBSudEQBx+aC4
-	wKTRdNgrsTh9QCm7inwQtgwVB3tJUBlwJrREhYI3g4LsK/dCfuWA8UKZlo77HJm09aOvVwWFVcI
-	eqUeiIz5Bx3TvpKa90VvSGWj+PDUQuEK4ZaMWJ8FRDiVDqGWUyuO7yeJpasY/WHyspNG4jxLaZO
-	Z6eJXXq6xy6x9XaHAkfVd9CVfyuvhBqCSnyVJSoeEtA5p20jTag/GTWiuemylqQZcWzG5dZo5Kn
-	UnRvimUaFsgxM3SAWunzudMiiMAW/2M0rCNSVgerhwn+D1a3CtxLIQFOPMfbmlBsIC52jzKHQIv
-	ICVC8JcCzICnGVC9ync9Q4viAE2AcXIDXp5s+85SgcJTc7JcEuBgBe6WDAXozJUxObluGSJxxZS
-	ZRvexEdZT6x9It9AzHE8MU
-X-Received: by 2002:a17:903:2285:b0:2f1:6bb:55e3 with SMTP id d9443c01a7336-2f7722ebb6cmr222564555ad.46.1798655675752;
-        Wed, 30 Dec 2026 10:34:35 -0800 (PST)
-X-Received: by 2002:a17:903:2285:b0:2f1:6bb:55e3 with SMTP id d9443c01a7336-2f7722ebb6cmr222564275ad.46.1798655675239;
-        Wed, 30 Dec 2026 10:34:35 -0800 (PST)
+        bh=p6Dta30N2ORgnGJM1Vm9y+0Q9iPsLaQglPJIfTB5NaM=;
+        b=KTND4t7HKP9fWWMSNlc+4Fyp0ipqRIoL4ZWZdh7tCsxV9/I0qP4uHnxOqv8XTHs4DN
+         W7Px64n1+ycsWNLnV2P1wCObdBhGz/px2IGIBTBhuBxO2A72lB5s0gt7XzdgevBbMwem
+         xcO82XnRzsTxCVaMIYQ1k0y+OozM4M2+Dj2qWiTf9jjgkd01hGgRekUYsdE+0xQuSJus
+         xPBCGXq4+7PFD88Am8w4fHVi8hKYP4RY6v8giYR7BAkiqHAQDDuPbLgK2nkr6EZ1JhAl
+         tDrXrEo2RqlvqaHnmbxtaV3dxQOi/82YDt1NG/apTOyYlZoEKzJc6bZ7li1Jkb285cAA
+         4IJw==
+X-Forwarded-Encrypted: i=1; AL+hErEre0dRgT6Bhy6l43ZjzSycB+w7syHxsjeR/0npqrkSZpaEbBUAcarDCsqwz790SmhXZalF2gPXNzz9YpPh@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv+DxFILr7zqTJauWoxjjbZum0awU7W+NLRexJXzrx40T/rM8f
+	txA3Hyi4cejyAzFCmGOQDHer/Q5KITljuXr/KidlYToTEE+HEgUROFStN2Kgdoum1zblg4xVsgP
+	Ws41iZpKfxJXJj6udoa+2L8TTuTI5yfSrlf2wqLyVK9xhRpbxTF9REoUaLZ9C/HFcCpTp
+X-Gm-Gg: AZFdTZcEeWH8JEJtEOJWY26ZpdFaOfHvTj2ZpgepoIOQ1xxMPW4C7tzv8mTqVH1QFWB
+	26E4Vrr8yRvGASgfRW1xzaTQNJHu6Lcb0/Ab+P4Kv648oLJz+/UyZbCq632liGIzrEPLv5DIkZO
+	s5oXooIpoy6arB3e9jmxQ+pkpMVolp8yaHkmHENsEQkp2wonYnZbV2SyQRambIQTpxL5DBkJmo9
+	j/m0j/aOPAsQahB4RFLJYJOkDHpiZBHvuh6k/skEcNodEAhjjtBrFb0nw/L8lbqIwCsK78A48bB
+	/FQ4Vwlbj2aWenvF/0YfO5o5yITHgnGma+lEAoKfGo4sA6ObF3XakomEvq4pLLWhXB5lDnT4t9s
+	fJWKV0kGok83aPWXDvuUAp8CriPEaV5LBUl9LuuhaF0E1ccYwgIntkzlemaiLrhVC9orP1lN0Ix
+	X2DB6/CVG7/0kt5Xf5iClK
+X-Received: by 2002:a17:903:4405:b0:2f5:9eff:3ed0 with SMTP id d9443c01a7336-2f772371814mr198666945ad.46.1798655680511;
+        Wed, 30 Dec 2026 10:34:40 -0800 (PST)
+X-Received: by 2002:a17:903:4405:b0:2f5:9eff:3ed0 with SMTP id d9443c01a7336-2f772371814mr198666685ad.46.1798655679923;
+        Wed, 30 Dec 2026 10:34:39 -0800 (PST)
 Received: from hu-bkalkond-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm224339825ad.28.2026.12.30.10.34.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a1a9c691sm224339825ad.28.2026.12.30.10.34.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:34:34 -0800 (PST)
+        Wed, 30 Dec 2026 10:34:39 -0800 (PST)
 From: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
-Date: Thu, 31 Dec 2026 00:03:46 +0530
-Subject: [PATCH v3 10/15] drm/msm/dpu: program DP DSC compressed interface
- timing
+Date: Thu, 31 Dec 2026 00:03:47 +0530
+Subject: [PATCH v3 11/15] drm/msm/dp: sequence FEC and DSC with stream
+ startup and teardown
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-dp-dsc-v2-on-mst-v10-v3-10-3fb43c2cd6d8@oss.qualcomm.com>
+Message-Id: <20261231-dp-dsc-v2-on-mst-v10-v3-11-3fb43c2cd6d8@oss.qualcomm.com>
 References: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
 In-Reply-To: <20261231-dp-dsc-v2-on-mst-v10-v3-0-3fb43c2cd6d8@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
@@ -134,165 +134,602 @@ Cc: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>,
         linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655622; l=5776;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655622; l=20251;
  i=balaji.kalkonda@oss.qualcomm.com; s=20261001; h=from:subject:message-id;
- bh=FymtDEogMz4TMd1VTy4VutgF9Q9Fu5SGCXAGDZ+2cw4=;
- b=8K8eEiEr3nsETVIbN41eq4V5b9ZvKKSYvmQl4PA34nGc+OWVLJLPavL+S2wPQGibnuXRoFdew
- jljpW09DcifAvEBJooA1BCPjUzjedL1w9Akiz8pkalHZbcvpD5t8wm1
+ bh=P1cgK2sFQFNKfQFdcHmwd9VfeKLUP4s3tTGNz0zRKFE=;
+ b=7nYSHM7EtokQ1yYCdSrl+s/DLb/J/xNtDo7piqnukPniKFyVmB+cOZIknKWORioDmdDl6rPrd
+ Tl8F73Td1U3Dgu1CnbfpWzPnoHZog9jQWVo4FqPfRd9mmeJ0k+Ajluh
 X-Developer-Key: i=balaji.kalkonda@oss.qualcomm.com; a=ed25519;
  pk=U+unGox551qPLS2mzIlN+b5cHksxTMGPnDwePd6KEnI=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX8Iae3AYydth5
- GGJhK8XkVTbsI8YKfYBF8OjsPyix+RXROauBMF4WHAPfAMex0voJjBLh047kNNCwCws8dNQnafG
- L+0ClwUKDscGm/ZERtMn/EHz5yITjxs=
-X-Proofpoint-ORIG-GUID: th0QViW_pFggllZKi7DJGRLtPcggrlOZ
-X-Proofpoint-GUID: th0QViW_pFggllZKi7DJGRLtPcggrlOZ
-X-Authority-Analysis: v=2.4 cv=d/9gWhjE c=1 sm=1 tr=0 ts=6b354ebc cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX/tJMhcbWd/UT
+ l3VygwT6r4CDNHJpgHcZmO8LgkCVIgZP/+qKU8OWDA/yMc4Dg0FY87mBhCzVOmlhaNDUe/nykvY
+ ExUfVxl5C/RcgxEwTEtfbAO3DUbdyys=
+X-Proofpoint-ORIG-GUID: Yuzr0BgfH8Hlqn6MYxpc6Aprzax_6kqu
+X-Authority-Analysis: v=2.4 cv=WNDqzXsR c=1 sm=1 tr=0 ts=6b354ec1 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=V02tk8DqIKndp1TTvKsA:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX/Ma3iViwQlAg
- L2zWlc0JaVGom2Fypp3s7a5Vb0x9BMoX0y7qtln3zH1F98G8axzReBASaeaHFWFcHaJc//ECgUi
- g9vhNNAUzNZn3tiqG8OgfJFoH0do03Hwf7bGvTifz4o0Usd0ZjAy93ztdzo3kZ0bymya8sij2f4
- e8eft4K0TEHerjeRufmY9r1FUWACwFMuucIOuqVDYUB2YRBePI4BvkI2/GTEWT6CcdsEVyIpD4/
- zGWTK42HjB4TJHEYwBCtVe/SanM+c2eZDHs92OGwr4ORmuiAM+zLmV8VTB59Ok+FzNTnHQhxLk8
- r05aWM1ostpJojUwc0fvOQmOlq0jdET3MS5T3SV91NinmnPcNvCKax1ti9rag1EWwrRAupvpp6m
- gNDpz8ivfPbtc7PPZQ960At21rYB4Pl3IFxLA8osmTdWRbJe6BxF3zXN3SWiZb9DDTPwqL509co
- Gi8ulLoNvGbFc0ipzcg==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=ShCq0P3gahL9UO30wM4A:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-GUID: Yuzr0BgfH8Hlqn6MYxpc6Aprzax_6kqu
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX20UD16VnZzaB
+ afHGfr38s+K4csQsP/bwfxwFtJJoXG6GwF1W3WDX9AwfIQ5cCC1HqodswNVIc9uj3y6lQ5T1SPB
+ UgnFzEpoiRVCJuMWTcHwdHDL7F5tGBfVQ/vi3jueNBiaVl7r69w2t25UDiDeuBtdiW9XSJ73jz1
+ ilFL9SrRm+aVJPS6/pzjLeJoBsb+d6/G0LwjrcCbtOTSdjQ9bNMDaxxCXY7vnS7drlCbKefaBVD
+ clk+dTyKkoaJeAjbD93Doa2j2SWZi3NJ9S7SstR5QQaRJpF1nL7XMSVoPj3zERj0lAQhqA2UR/1
+ 4WBzRDpZAE5Q6M8aBZm4lUKs/3TuTSvvCsnun7QRpjkjWvKYwH42ZZS+kcyG/OPtVSnczSnwcLs
+ X1x1YMD4eapwLrLNh4VwqmZ61f8UhI3AhYHMRxo2dp092RJLRZwhmvhAMC/iiLRN9EW4ghjT3/y
+ ATx/hVm/9PYU8XbBg2Q==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-30_04,2026-12-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 phishscore=0 impostorscore=0 clxscore=1015 bulkscore=0
+ malwarescore=0 spamscore=0 priorityscore=1501 suspectscore=0 impostorscore=0
+ phishscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300071
 
-Pass the selected compressed bytes per line and DTO tail clocks from the
-encoder-owned DP configuration to the DPU interface timing block.
+A compressed DP stream requires FEC readiness before link training, source
+FEC after video starts, and sink decompression only after the sink detects
+FEC. The current stream path instead clears source DSC programming and
+never performs the FEC sequence, so a checked DSC mode cannot reach the
+sink.
 
-The values use different units. The data-valid window is derived from the
-slice chunk size and count, then converted to interface clocks by the
-wide-bus rule. The DTO tail is already in source wide-bus pixel clocks, so
-add it to the width and back porch without byte conversion. Use the
-adjusted width when calculating the horizontal total.
+Advertise sink FEC readiness before training. Program the source PPS, DTO
+and compressed transport depth before calculating transfer units, then
+start source FEC after SEND_VIDEO and any MST payload update before
+waiting for READY_FOR_VIDEO. The compressed path cannot depend on that
+indication,
+because its DTO is configured to operate without it. Poll for sink FEC
+detection and enable sink decompression only after it succeeds.
 
-Enable DCE compression data-window programming for DP on supported DPU 7+
-hardware. DP DSC has no border, so program the active-data window from the
-same byte-derived value as the display-data window. This keeps both windows
-consistent with the DP DTO count.
+Track FEC readiness and enablement separately. FEC belongs to the shared
+physical link in MST mode, so keep it active while payload streams come
+and go and stop it only during main-link teardown. Account for the MST FEC
+payload fraction in rate-governor calculations.
+
+Recheck the committed DSC mode against the trained link parameters to catch
+rate or lane fallback. Propagate retraining and stream-start failures, and
+tear down source and sink DSC/FEC state on failures, link maintenance,
+disable and unplug.
 
 Signed-off-by: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c          |  5 +++++
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys.h     |  1 +
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c | 18 +++++++++++++++++-
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c          | 12 +++++++-----
- 4 files changed, 30 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/msm/dp/dp_ctrl.c    | 200 +++++++++++++++++++++++++++++++++---
+ drivers/gpu/drm/msm/dp/dp_ctrl.h    |   5 +
+ drivers/gpu/drm/msm/dp/dp_display.c |  81 ++++++++++++++-
+ drivers/gpu/drm/msm/dp/dp_display.h |   1 +
+ drivers/gpu/drm/msm/dp/dp_reg.h     |   2 +
+ 5 files changed, 272 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-index 6b78f9e9763e..0862fe6f277c 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-@@ -659,6 +659,11 @@ struct drm_dsc_config *dpu_encoder_get_dsc_config(struct drm_encoder *drm_enc)
- 	return NULL;
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.c b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+index d69bb59fe6ae..e2dc9cdd570c 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -122,6 +122,8 @@ struct msm_dp_vc_tu_mapping_table {
+ };
+ 
+ struct msm_dp_ctrl_private {
++	bool fec_ready;
++	bool fec_enabled;
+ 	struct msm_dp_ctrl msm_dp_ctrl;
+ 	struct drm_device *drm_dev;
+ 	struct device *dev;
+@@ -631,6 +633,8 @@ static void msm_dp_ctrl_config_ctrl_streams(struct msm_dp_ctrl_private *ctrl,
+ 
+ 	tbd = msm_dp_link_get_test_bits_depth(ctrl->link,
+ 					      msm_dp_panel->msm_dp_mode.bpp);
++	if (msm_dp_panel->msm_dp_mode.dsc_enabled)
++		tbd = DP_TEST_BIT_DEPTH_8 >> DP_TEST_BIT_DEPTH_SHIFT;
+ 
+ 	config |= tbd << DP_CONFIGURATION_CTRL_BPC_SHIFT;
+ 
+@@ -1975,6 +1979,94 @@ static int msm_dp_ctrl_link_train(struct msm_dp_ctrl_private *ctrl,
+ 	return ret;
  }
  
-+u32 dpu_encoder_get_dsc_extra_pclk(struct drm_encoder *drm_enc)
++static void msm_dp_ctrl_stop_fec(struct msm_dp_ctrl_private *ctrl)
 +{
-+	return to_dpu_encoder_virt(drm_enc)->dp_dsc_extra_pclk;
++	u32 value;
++
++	value = msm_dp_read_link(ctrl, REG_DP_MAINLINK_CTRL);
++	if (value & DP_MAINLINK_CTRL_FEC_ENABLE) {
++		value &= ~DP_MAINLINK_CTRL_FEC_ENABLE;
++		msm_dp_write_link(ctrl, REG_DP_MAINLINK_CTRL, value);
++		msm_dp_read_link(ctrl, REG_DP_MAINLINK_CTRL);
++		usleep_range(1000, 1100);
++	}
++
++	value &= ~DP_MAINLINK_CTRL_FEC_SEQ_MODE;
++	msm_dp_write_link(ctrl, REG_DP_MAINLINK_CTRL, value);
++	if (ctrl->fec_ready)
++		drm_dp_dpcd_write_byte(ctrl->aux, DP_FEC_CONFIGURATION, 0);
++
++	ctrl->fec_ready = false;
++	ctrl->fec_enabled = false;
 +}
 +
- void dpu_encoder_update_topology(struct drm_encoder *drm_enc,
- 				 struct msm_display_topology *topology,
- 				 struct drm_atomic_commit *state,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys.h
-index 61b22d949454..845e456fed8f 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys.h
-@@ -314,6 +314,7 @@ unsigned int dpu_encoder_helper_get_cwb_mask(struct dpu_encoder_phys *phys_enc);
- unsigned int dpu_encoder_helper_get_dsc(struct dpu_encoder_phys *phys_enc);
- 
- struct drm_dsc_config *dpu_encoder_get_dsc_config(struct drm_encoder *drm_enc);
-+u32 dpu_encoder_get_dsc_extra_pclk(struct drm_encoder *drm_enc);
- 
- u32 dpu_encoder_get_drm_fmt(struct dpu_encoder_phys *phys_enc);
- 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-index 2ac517db50fc..32bc83488704 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
-@@ -122,6 +122,22 @@ static void drm_mode_to_intf_timing_params(
- 		timing->hsync_pulse_width = timing->hsync_pulse_width >> 1;
- 	}
- 
-+	if (phys_enc->hw_intf->cap->type == INTF_DP && timing->compression_en) {
-+		struct drm_dsc_config *dsc = dpu_encoder_get_dsc_config(phys_enc->parent);
-+		u32 extra_pclk = dpu_encoder_get_dsc_extra_pclk(phys_enc->parent);
++void msm_dp_ctrl_stop_dsc(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *panel)
++{
++	struct msm_dp_ctrl_private *ctrl =
++		container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
 +
-+		/*
-+		 * The tail is in source wide-bus clocks, not compressed bytes.
-+		 * Grow xres along with width so the active window covers the
-+		 * tail, and borrow the same clocks from h_back_porch rather
-+		 * than adding them so hsync_period stays at drm_mode->htotal / 2.
-+		 */
-+		timing->width += extra_pclk;
-+		timing->xres += extra_pclk;
-+		timing->h_back_porch -= min(timing->h_back_porch, extra_pclk);
-+		timing->dce_bytes_per_line = msm_dsc_get_bytes_per_line(dsc);
++	/*
++	 * msm_dp_panel_disable_dsc() writes MMSS_DP_DSC_DTO* in pixel_base,
++	 * which must stay clocked; skip it when the stream pixel clock is
++	 * already gated (e.g. a repeat call from off_link() after disable()
++	 * has turned the clock off).
++	 */
++	if (panel->msm_dp_mode.dsc_enabled && ctrl->stream_clks_on[panel->stream_id])
++		msm_dp_panel_config_dsc(panel, false, ctrl->mst_mode);
++
++	/* MST owns per-port decompression and keeps FEC until link teardown. */
++	if (msm_dp_ctrl->mst_fec ||
++	    (!ctrl->fec_ready && !panel->msm_dp_mode.dsc_enabled))
++		return;
++
++	drm_dp_dpcd_write_byte(ctrl->aux, DP_DSC_ENABLE, 0);
++	msm_dp_ctrl_stop_fec(ctrl);
++}
++
++static int msm_dp_ctrl_start_fec(struct msm_dp_ctrl_private *ctrl,
++				 struct msm_dp_panel *panel)
++{
++	u32 value;
++	u8 status = 0;
++	int ret, i;
++
++	if ((!panel->msm_dp_mode.dsc_enabled && !ctrl->msm_dp_ctrl.mst_fec) ||
++	    ctrl->fec_enabled)
++		return 0;
++
++	ret = drm_dp_dpcd_write_byte(ctrl->aux, DP_FEC_STATUS,
++				     DP_FEC_DECODE_EN_DETECTED |
++				     DP_FEC_DECODE_DIS_DETECTED);
++	if (ret < 0)
++		return ret;
++
++	value = msm_dp_read_link(ctrl, REG_DP_MAINLINK_CTRL);
++	value |= DP_MAINLINK_CTRL_FEC_ENABLE | DP_MAINLINK_CTRL_FEC_SEQ_MODE;
++
++	/* Retry after a possible collision between FEC enable and video blanking. */
++	for (i = 0; i < 3; i++) {
++		msm_dp_write_link(ctrl, REG_DP_MAINLINK_CTRL, value);
++		usleep_range(900, 1000);
++		ret = drm_dp_dpcd_read_byte(ctrl->aux, DP_FEC_STATUS, &status);
++		if (ret < 0)
++			return ret;
++		if (!(status & DP_FEC_DECODE_EN_DETECTED))
++			continue;
++
++		ctrl->fec_enabled = true;
++		if (ctrl->msm_dp_ctrl.mst_fec)
++			return 0;
++
++		ret = drm_dp_dpcd_write_byte(ctrl->aux, DP_DSC_ENABLE,
++					     DP_DECOMPRESSION_EN);
++		if (ret < 0)
++			return ret;
++		return 0;
++	}
++
++	return -ETIMEDOUT;
++}
++
+ static int msm_dp_ctrl_setup_main_link(struct msm_dp_ctrl_private *ctrl,
+ 			struct msm_dp_panel *panel,
+ 			int *training_step)
+@@ -1987,6 +2079,15 @@ static int msm_dp_ctrl_setup_main_link(struct msm_dp_ctrl_private *ctrl,
+ 	if (ctrl->link->sink_request & DP_TEST_LINK_PHY_TEST_PATTERN)
+ 		return ret;
+ 
++	if (panel->msm_dp_mode.dsc_enabled || ctrl->msm_dp_ctrl.mst_fec) {
++		ret = drm_dp_dpcd_write_byte(ctrl->aux, DP_FEC_CONFIGURATION,
++					     DP_FEC_READY);
++		if (ret < 0)
++			return ret;
++		ctrl->fec_ready = true;
++		ctrl->fec_enabled = false;
 +	}
 +
  	/*
- 	 * for DSI, if compression is enabled, then divide the horizonal active
- 	 * timing parameters by compression ratio. bits of 3 components(R/G/B)
-@@ -143,7 +159,7 @@ static void drm_mode_to_intf_timing_params(
+ 	 * As part of previous calls, DP controller state might have
+ 	 * transitioned to PUSH_IDLE. In order to start transmitting
+@@ -2284,6 +2385,8 @@ static int msm_dp_ctrl_deinitialize_mainlink(struct msm_dp_ctrl_private *ctrl,
  
- static u32 get_horizontal_total(const struct dpu_hw_intf_timing_params *timing)
+ 	phy = ctrl->phy;
+ 
++	msm_dp_ctrl_stop_dsc(&ctrl->msm_dp_ctrl, panel);
++	msm_dp_ctrl_stop_fec(ctrl);
+ 	msm_dp_ctrl_mainlink_disable(ctrl);
+ 
+ 	msm_dp_ctrl_reset(&ctrl->msm_dp_ctrl, panel);
+@@ -2307,6 +2410,15 @@ static int msm_dp_ctrl_link_maintenance(struct msm_dp_ctrl_private *ctrl,
+ 
+ 	msm_dp_ctrl_push_idle(&ctrl->msm_dp_ctrl);
+ 
++	/*
++	 * Clear the hardware FEC_ENABLE bit before retraining so the
++	 * re-enable below is a genuine 0-to-1 transition; mainlink_enable()
++	 * only touches RESET/ENABLE and would otherwise leave FEC_ENABLE set
++	 * across retrain, hiding the edge the sink needs to redetect FEC.
++	 */
++	if (panel->msm_dp_mode.dsc_enabled || ctrl->msm_dp_ctrl.mst_fec)
++		msm_dp_ctrl_stop_fec(ctrl);
++
+ 	ctrl->link->phy_params.p_level = 0;
+ 	ctrl->link->phy_params.v_level = 0;
+ 
+@@ -2316,10 +2428,31 @@ static int msm_dp_ctrl_link_maintenance(struct msm_dp_ctrl_private *ctrl,
+ 
+ 	msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
+ 
++	if (panel->msm_dp_mode.dsc_enabled &&
++	    !msm_dp_dsc_fits_link(&panel->msm_dp_mode,
++				  ctrl->link->link_params.rate,
++				  ctrl->link->link_params.num_lanes,
++				  ctrl->mst_mode)) {
++		ret = -ENOSPC;
++		goto end;
++	}
++
+ 	msm_dp_write_link(ctrl, REG_DP_STATE_CTRL, DP_STATE_CTRL_SEND_VIDEO);
+ 
+-	ret = msm_dp_ctrl_wait4video_ready(ctrl);
++	if (panel->msm_dp_mode.dsc_enabled || ctrl->msm_dp_ctrl.mst_fec) {
++		ret = msm_dp_ctrl_start_fec(ctrl, panel);
++		if (ret)
++			goto end;
++	}
++
++	if (!panel->msm_dp_mode.dsc_enabled)
++		ret = msm_dp_ctrl_wait4video_ready(ctrl);
+ end:
++	if (ret && panel->msm_dp_mode.dsc_enabled) {
++		msm_dp_ctrl_push_idle(&ctrl->msm_dp_ctrl);
++		msm_dp_ctrl_stop_dsc(&ctrl->msm_dp_ctrl, panel);
++		msm_dp_display_set_link_status_bad(panel->connector);
++	}
+ 	return ret;
+ }
+ 
+@@ -2847,7 +2980,7 @@ static void msm_dp_ctrl_mst_calculate_rg(struct msm_dp_ctrl_private *ctrl,
+ 	u64 pclk = panel->msm_dp_mode.drm_mode.clock;
+ 	u64 lclk = 0;
+ 	u64 lanes = ctrl->link->link_params.num_lanes;
+-	u64 bpp = panel->msm_dp_mode.bpp;
++	u64 bpp = msm_dp_mode_bpp_x16(&panel->msm_dp_mode, lanes, true);
+ 	u64 pbn = slots[panel->stream_id].pbn;
+ 	u64 numerator, denominator, temp, temp1, scaled_target_sc;
+ 	u32 x_int = 0, y_frac_enum = 0;
+@@ -2856,8 +2989,12 @@ static void msm_dp_ctrl_mst_calculate_rg(struct msm_dp_ctrl_private *ctrl,
+ 	lclk = ctrl->link->link_params.rate;
+ 
+ 	/* min_slot_cnt */
+-	numerator = pclk * bpp * 64 * 1000;
+-	denominator = lclk * lanes * 8 * 1000;
++	numerator = pclk * bpp * 64;
++	denominator = lclk * lanes * 8 * 16;
++	if (ctrl->msm_dp_ctrl.mst_fec) {
++		numerator *= MSM_DP_MST_FEC_PAYLOAD_DEN;
++		denominator *= MSM_DP_MST_FEC_PAYLOAD_NUM;
++	}
+ 	min_slot_cnt = drm_fixp_from_fraction(numerator, denominator);
+ 
+ 	/* max_slot_cnt */
+@@ -2943,8 +3080,11 @@ int msm_dp_ctrl_prepare_stream_on(struct msm_dp_ctrl *msm_dp_ctrl,
+ 		}
+ 	}
+ 
+-	if (force_link_train || !msm_dp_ctrl_channel_eq_ok(ctrl))
+-		msm_dp_ctrl_link_retrain(ctrl, panel);
++	if (force_link_train || !msm_dp_ctrl_channel_eq_ok(ctrl)) {
++		ret = msm_dp_ctrl_link_retrain(ctrl, panel);
++		if (ret)
++			return ret;
++	}
+ 
+ 	/* stop txing train pattern to end link training */
+ 	msm_dp_ctrl_clear_training_pattern(ctrl, panel, DP_PHY_DPRX);
+@@ -2966,6 +3106,22 @@ int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *
+ 	ctrl = container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
+ 
+ 	ctrl->mst_mode = mst_active;
++	if (mst_active && (panel->link_info.rate != ctrl->link->link_params.rate ||
++			   panel->link_info.num_lanes != ctrl->link->link_params.num_lanes)) {
++		drm_err(ctrl->drm_dev, "MST link changed after bandwidth allocation\n");
++		ret = -ENOSPC;
++		goto stop_dsc;
++	}
++
++	if (panel->msm_dp_mode.dsc_enabled &&
++	    (!msm_dp_ctrl->wide_bus_en ||
++	     !msm_dp_dsc_fits_link(&panel->msm_dp_mode,
++				   ctrl->link->link_params.rate,
++				   ctrl->link->link_params.num_lanes,
++				   mst_active))) {
++		ret = -ENOSPC;
++		goto stop_dsc;
++	}
+ 
+ 	pixel_rate = panel->msm_dp_mode.drm_mode.clock;
+ 
+@@ -2976,7 +3132,7 @@ int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *
+ 
+ 	ret = msm_dp_ctrl_on_pixel_clk(ctrl, pixel_rate, panel->stream_id);
+ 	if (ret)
+-		return ret;
++		goto stop_dsc;
+ 
+ 	/*
+ 	 * Set up transfer unit values and set controller state to send
+@@ -2994,7 +3150,7 @@ int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *
+ 	msm_dp_ctrl_config_msa(ctrl, panel,
+ 		ctrl->link->link_params.rate);
+ 
+-	msm_dp_panel_config_dsc(panel, false, ctrl->mst_mode);
++	msm_dp_panel_config_dsc(panel, panel->msm_dp_mode.dsc_enabled, mst_active);
+ 
+ 	if (!ctrl->mst_mode)
+ 		msm_dp_ctrl_setup_tr_unit(ctrl, panel);
+@@ -3005,21 +3161,35 @@ int msm_dp_ctrl_on_stream(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *
+ 
+ 	ret = msm_dp_ctrl_mst_send_act(msm_dp_ctrl, panel);
+ 	if (ret)
+-		goto err_pclk;
++		goto stop_stream;
+ 
+-	ret = msm_dp_ctrl_wait4video_ready(ctrl);
+-	if (ret)
+-		goto err_pclk;
++	if (panel->msm_dp_mode.dsc_enabled || msm_dp_ctrl->mst_fec) {
++		ret = msm_dp_ctrl_start_fec(ctrl, panel);
++		if (ret)
++			goto stop_stream;
++	}
++
++	if (!panel->msm_dp_mode.dsc_enabled) {
++		ret = msm_dp_ctrl_wait4video_ready(ctrl);
++		if (ret)
++			goto stop_stream;
++	}
+ 
+ 	mainlink_ready = msm_dp_ctrl_mainlink_ready(ctrl);
+ 	drm_dbg_dp(ctrl->drm_dev,
+ 		"mainlink %s\n", mainlink_ready ? "READY" : "NOT READY");
+ 
+-	return ret;
++	return 0;
+ 
+-err_pclk:
++stop_stream:
++	msm_dp_ctrl_push_vcpf(msm_dp_ctrl, panel);
++	msm_dp_ctrl_stop_dsc(msm_dp_ctrl, panel);
+ 	msm_dp_ctrl_off_pixel_clk(msm_dp_ctrl, panel->stream_id);
+ 	return ret;
++
++stop_dsc:
++	msm_dp_ctrl_stop_dsc(msm_dp_ctrl, panel);
++	return ret;
+ }
+ 
+ void msm_dp_ctrl_reinit_phy(struct msm_dp_ctrl *msm_dp_ctrl)
+@@ -3044,6 +3214,8 @@ void msm_dp_ctrl_off_link(struct msm_dp_ctrl *msm_dp_ctrl,
+ 	ctrl = container_of(msm_dp_ctrl, struct msm_dp_ctrl_private, msm_dp_ctrl);
+ 	phy = ctrl->phy;
+ 
++	msm_dp_ctrl_stop_dsc(msm_dp_ctrl, panel);
++	msm_dp_ctrl_stop_fec(ctrl);
+ 	msm_dp_ctrl_mainlink_disable(ctrl);
+ 	msm_dp_ctrl_mst_config(ctrl, false);
+ 
+diff --git a/drivers/gpu/drm/msm/dp/dp_ctrl.h b/drivers/gpu/drm/msm/dp/dp_ctrl.h
+index 8db5f714519d..51f1338ce67d 100644
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.h
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.h
+@@ -12,6 +12,8 @@
+ 
+ struct msm_dp_ctrl {
+ 	bool wide_bus_en;
++	bool plugged;
++	bool mst_fec;
+ };
+ 
+ struct phy;
+@@ -26,6 +28,7 @@ int msm_dp_ctrl_prepare_stream_on(struct msm_dp_ctrl *msm_dp_ctrl,
+ void msm_dp_ctrl_off_link(struct msm_dp_ctrl *msm_dp_ctrl,
+ 			  struct msm_dp_panel *panel);
+ void msm_dp_ctrl_off_pixel_clk(struct msm_dp_ctrl *msm_dp_ctrl, enum msm_dp_stream_id stream_id);
++void msm_dp_ctrl_stop_dsc(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *panel);
+ void msm_dp_ctrl_push_idle(struct msm_dp_ctrl *msm_dp_ctrl);
+ void msm_dp_ctrl_push_vcpf(struct msm_dp_ctrl *msm_dp_ctrl, struct msm_dp_panel *panel);
+ irqreturn_t msm_dp_ctrl_isr(struct msm_dp_ctrl *msm_dp_ctrl,
+@@ -66,4 +69,6 @@ int msm_dp_ctrl_mst_send_act(struct msm_dp_ctrl *msm_dp_ctrl,
+ 			     struct msm_dp_panel *panel);
+ void msm_dp_ctrl_mst_timeslot_setup(struct msm_dp_ctrl *msm_dp_ctrl,
+ 				    const struct msm_dp_mst_slot_info *slots);
++
++void msm_dp_display_set_link_status_bad(struct drm_connector *connector);
+ #endif /* _DP_CTRL_H_ */
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+index d5b35d7c99e9..50ca2e886d4b 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -12,11 +12,13 @@
+ #include <linux/phy/phy.h>
+ #include <linux/delay.h>
+ #include <linux/string_choices.h>
++#include <linux/workqueue.h>
+ #include <drm/display/drm_dp_aux_bus.h>
+ #include <drm/display/drm_hdmi_audio_helper.h>
+ #include <drm/display/drm_dp_mst_helper.h>
+ #include <drm/drm_edid.h>
+ #include <drm/drm_panel.h>
++#include <drm/drm_probe_helper.h>
+ 
+ #include "msm_drv.h"
+ #include "msm_kms.h"
+@@ -98,6 +100,40 @@ struct msm_dp_display_private {
+ 	size_t pixel_len[DP_STREAM_MAX];
+ };
+ 
++struct msm_dp_link_status_bad_work {
++	struct work_struct work;
++	struct drm_connector *connector;
++};
++
++static void msm_dp_link_status_bad_work_fn(struct work_struct *work)
++{
++	struct msm_dp_link_status_bad_work *w =
++		container_of(work, struct msm_dp_link_status_bad_work, work);
++
++	drm_connector_set_link_status_property(w->connector, DRM_MODE_LINK_STATUS_BAD);
++	drm_kms_helper_connector_hotplug_event(w->connector);
++	kfree(w);
++}
++
++/*
++ * Marking link_status BAD takes dev->mode_config.connection_mutex, which the
++ * HPD IRQ thread and the atomic commit path that call this already hold (or
++ * nest under dp->plugged_lock / mst_lock in a way that would invert against
++ * it), so do it from a work item instead of the caller's context.
++ */
++void msm_dp_display_set_link_status_bad(struct drm_connector *connector)
++{
++	struct msm_dp_link_status_bad_work *w;
++
++	w = kzalloc(sizeof(*w), GFP_KERNEL);
++	if (!w)
++		return;
++
++	w->connector = connector;
++	INIT_WORK(&w->work, msm_dp_link_status_bad_work_fn);
++	schedule_work(&w->work);
++}
++
+ struct msm_dp_desc {
+ 	phys_addr_t io_start;
+ 	unsigned int id;
+@@ -767,6 +803,14 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display)
+ 		return -ENOTCONN;
+ 
+ 	/* Serialized by modeset lock or mst_lock. */
++	dp->ctrl->mst_fec = msm_dp_display->mst_active && msm_dp_display->mst_fec;
++	/*
++	 * dp->panel is only used for initial mainlink training; MST streams
++	 * carry their own dsc_enabled. Clear it so a prior SST DSC session's
++	 * flag can't leak into FEC_READY sequencing for a non-FEC MST hub.
++	 */
++	if (msm_dp_display->mst_active)
++		dp->panel->msm_dp_mode.dsc_enabled = false;
+ 	if (msm_dp_display->link_ready)
+ 		return 0;
+ 
+@@ -783,7 +827,14 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display)
+ 		msm_dp_display_host_phy_init(dp);
+ 		force_link_train = true;
+ 
+-		rc = msm_dp_ctrl_on_link(dp->ctrl, dp->panel);
++		/*
++		 * Hold off msm_dp_hpd_unplug_handle()'s link_params reset
++		 * until training finishes publishing its own result; it takes
++		 * the same lock, so this just makes the two mutually
++		 * exclusive instead of letting them interleave.
++		 */
++		scoped_guard(mutex, &dp->plugged_lock)
++			rc = msm_dp_ctrl_on_link(dp->ctrl, dp->panel);
+ 		if (rc) {
+ 			DRM_ERROR("Failed link training (rc=%d)\n", rc);
+ 			// TODO: schedule drm_connector_set_link_status_property()
+@@ -792,8 +843,21 @@ int msm_dp_display_prepare_link(struct msm_dp *msm_dp_display)
+ 	}
+ 
+ 	rc = msm_dp_ctrl_prepare_stream_on(dp->ctrl, dp->panel, force_link_train);
+-	if (rc)
++	if (rc) {
++		/*
++		 * Only this call trained the link from scratch (no other
++		 * stream is active); undo on_link()'s clocks/PHY/FEC state
++		 * instead of leaving link_ready false with them still live.
++		 */
++		if (!msm_dp_display->active_stream_mask) {
++			msm_dp_ctrl_off_link(dp->ctrl, dp->panel);
++			if (dp->link->sink_count == 0 || msm_dp_display->mst_active)
++				msm_dp_ctrl_reinit_phy(dp->ctrl);
++			else
++				msm_dp_display_host_phy_exit(dp);
++		}
+ 		goto err_pm_put;
++	}
+ 
+ 	msm_dp_display->link_ready = true;
+ 
+@@ -872,6 +936,7 @@ static int msm_dp_display_disable(struct msm_dp_display_private *dp,
+ 	msm_dp_display->active_stream_mask &= ~BIT(msm_dp_panel->stream_id);
+ 
+ 	msm_dp_panel_disable_vsc_sdp(msm_dp_panel);
++	msm_dp_ctrl_stop_dsc(dp->ctrl, msm_dp_panel);
+ 
+ 	msm_dp_ctrl_off_pixel_clk(dp->ctrl, msm_dp_panel->stream_id);
+ 
+@@ -2041,6 +2106,7 @@ int msm_dp_display_enable_helper(struct msm_dp *msm_dp_display,
  {
--	u32 active = timing->xres;
-+	u32 active = timing->width;
- 	u32 inactive =
- 	    timing->h_back_porch + timing->h_front_porch +
- 	    timing->hsync_pulse_width;
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c
-index ac82b69aedf6..d9b4f37c27dc 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_intf.c
-@@ -185,10 +185,10 @@ static void dpu_hw_intf_setup_timing_engine(struct dpu_hw_intf *intf,
- 	 * For compressed stream, data validity window needs to be adjusted for
- 	 * compression ratio and then further halved.
- 	 *
--	 * For the compression mode in DP case, the p->width is already
--	 * adjusted in drm_mode_to_intf_timing_params().
-+	 * DP horizontal timings are already in wide-bus clocks. Compressed
-+	 * data still occupies only the byte-count window within that period.
- 	 */
--	if (p->compression_en && !dp_intf) {
-+	if (p->compression_en) {
- 		if (p->wide_bus_en)
- 			data_width = DIV_ROUND_UP(p->dce_bytes_per_line, 6);
- 		else
-@@ -197,8 +197,7 @@ static void dpu_hw_intf_setup_timing_engine(struct dpu_hw_intf *intf,
- 		data_width = p->width >> 1;
+ 	int rc;
+ 	struct msm_dp_display_private *dp;
++	struct drm_connector *connector = msm_dp_panel->connector;
+ 
+ 	dp = container_of(msm_dp_display, struct msm_dp_display_private, msm_dp_display);
+ 
+@@ -2050,6 +2116,8 @@ int msm_dp_display_enable_helper(struct msm_dp *msm_dp_display,
+ 	rc = msm_dp_display_enable(dp, msm_dp_panel, slots);
+ 	if (rc) {
+ 		DRM_ERROR("DP display enable failed, rc=%d\n", rc);
++		msm_dp_display_set_link_status_bad(connector);
++		msm_dp_display_unprepare(msm_dp_display);
+ 		return rc;
  	}
  
--	/* TODO: handle DSC+DP case, we only handle DSC+DSI case so far */
--	if (p->compression_en && !dp_intf &&
-+	if (p->compression_en &&
- 	    intf->mdss_ver->core_major_ver >= 7)
- 		intf_cfg2 |= INTF_CFG2_DCE_DATA_COMPRESS;
+@@ -2132,7 +2200,14 @@ void msm_dp_display_unprepare(struct msm_dp *msm_dp_display)
+ 	if (dp->link->sink_count == 0)
+ 		msm_dp_link_psm_config(dp->link, &dp->link->link_caps, true);
  
-@@ -219,6 +218,9 @@ static void dpu_hw_intf_setup_timing_engine(struct dpu_hw_intf *intf,
+-	msm_dp_ctrl_off_link(dp->ctrl, dp->panel);
++	/*
++	 * msm_dp_irq_hpd_handle() takes this same lock around
++	 * msm_dp_ctrl_link_maintenance(), which touches the same FEC/DSC
++	 * and clock state as off_link(); take it here too so an HPD IRQ
++	 * can't run link maintenance concurrently with this teardown.
++	 */
++	scoped_guard(mutex, &dp->plugged_lock)
++		msm_dp_ctrl_off_link(dp->ctrl, dp->panel);
  
- 		active_hctl = (active_h_end << 16) | active_h_start;
- 		display_hctl = active_hctl;
-+		/* DP DSC has no border; both data windows carry the DTO count. */
-+		if (p->compression_en)
-+			active_data_hctl = display_data_hctl;
+ 	if (dp->link->sink_count == 0 || msm_dp_display->mst_active)
+ 		/* re-init the PHY so that we can listen to Dongle disconnect */
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.h b/drivers/gpu/drm/msm/dp/dp_display.h
+index d086a0010e06..b3b1a47de2e7 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.h
++++ b/drivers/gpu/drm/msm/dp/dp_display.h
+@@ -21,6 +21,7 @@ struct msm_dp {
+ 	bool audio_enabled;
+ 	u32 active_stream_mask;
+ 	bool mst_active;
++	bool mst_fec;
+ 	bool link_ready;
+ 	unsigned int connector_type;
+ 	bool is_edp;
+diff --git a/drivers/gpu/drm/msm/dp/dp_reg.h b/drivers/gpu/drm/msm/dp/dp_reg.h
+index 2e3403bb0d5d..ba8afc1017b4 100644
+--- a/drivers/gpu/drm/msm/dp/dp_reg.h
++++ b/drivers/gpu/drm/msm/dp/dp_reg.h
+@@ -139,6 +139,8 @@
+ #define DP_MAINLINK_FB_BOUNDARY_SEL		(0x02000000)
+ #define DP_MAINLINK_CTRL_ECF_MODE		BIT(26)
+ #define DP_MAINLINK_CTRL_MST_ACTIVE		BIT(8)
++#define DP_MAINLINK_CTRL_FEC_ENABLE		BIT(12)
++#define DP_MAINLINK_CTRL_FEC_SEQ_MODE		BIT(22)
+ #define DP_MAINLINK_CTRL_MST_EN			(DP_MAINLINK_CTRL_ECF_MODE | \
+ 						DP_MAINLINK_CTRL_MST_ACTIVE)
  
- 		intf_cfg |= INTF_CFG_ACTIVE_H_EN | INTF_CFG_ACTIVE_V_EN;
- 	}
 
 -- 
 2.34.1
