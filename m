@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621161;
-	b=mbL9ZFZtneeJ5FVqBowsdwV1vcYhbg4vy3l33AH8KtfksWTFdW/Dcynb4ZaFoDTXKy/s
-	 t+HtA6hvKJC0ZcFByWgrWBEBDD8kWSnSXOaHpxaBJUmHvnqdpiO/rUGYqY85ovND3NJAZ
-	 i3eLrxGrpzX/ZElnU9ha2EdPuBovg8en0TpWdO/wMCnhShrj3wxnxvIdtFpIRzrIRaCyt
-	 CsIv/5pnOUkKtBqR/6zi0ACWi1I67GLkVmNinH8yfyK3yqbEAyYxTW57q5kqISaDb04gF
-	 C5O7iyTHEhRGfPeQ6JUmDb4UMWCyRpYXZ2lB+gVSwrQ+6g1Cdl0ykDmReOIwEmTAu/w==
+	t=1798621250;
+	b=UpPN5hK/M8Ad/lYNo2xFelzXqMpSJveBb5dtijcMX6PUkawfy3h+mwIiP2NoEmSKNwlH
+	 SZav9uR8mABfy4DkM2SVRmAW63p049/AZq+eWoPPeisBxwvvZCoGBiPW2QLaH1GNNi9gI
+	 kLO46oBc1QhQf1L4D6xOnUlEeJ5uaKtbKmqxznHjPsZFQ9KV+VfDee0EfzorUIfaJ6bRH
+	 BWFI34ly5Jx7NdyuIGI2Xvp/f3viFd+9kkhqIS3JKC/er9OFc5JFT53uTBzOf+LFyb0XJ
+	 ghcMAjhmqf8xWNWtuOx5pkhtBdzYrg8tZvN4jmsO2d0MZeGvitNGt8V0g9nMxR9EFMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621161;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=aEfCP8eTuEcoL5WCEjMVdDqiYCzkeDAS7Oyro9Ynxmo=;
-	b=IGo0vJ3bg0EtGe9hF0xX5J6zq3pImRQAXKZP6Urz/xJIJdFwS6PCAQd5utGbYhloXK52
-	 r1aPLUjFgHNJWBhpRSgn7Xthu7vAascOACAHADlOtjPq5vm63QE6Sfxbt7Eh03MPzfylh
-	 TEneyhvI1CPr3CyiPNNoT0k0FhF995ztWCjgCDP/rKN9sBeA/raz5Qix/8gvYRx0o0XGM
-	 5mT3vCNBxs3uBiYU5sl0loNjPW2H7MMGkDV23UT5GLJSq4RVqfHTqXx4xCapYykeH6NCw
-	 Aff/hsMBIsYCnsyt/9G6HtyuQurqeptVhtJm46lOL+NwUf67O9r9lhIwxVu5BvuAFBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621250;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=yF0AT/PGyNr+ZrHuupKFYzqTi9xWPoFGb4By6JMA7dE=;
+	b=mpyb42zvmGnRmDrUjPDoPRz+/iKWs2q8qN+d7RNy7SJ44A1xK7qXOPlxxDVIdxstGqTo
+	 xb4kKJK1CjW6xuHZF2VjhJQtURYyV92hJRAy2tc2IyRO4VHdhOTMPnSfsuU0m09Ki8Qv0
+	 O0ZCcZ4JhNAVIUvznFnZMQwmse0BUo60p3o6p1l9qN4MlgF/qNr7WrGE/KFo1Jr6IqqO7
+	 ETK+r9ncTiO4hvwylwLpPKyxrN55/mnrNwUsuQfUweqHclzIy7XyTfpMpYdpSag7aiKuY
+	 k1wRBqhw7Le1ULIqFnooXIxAaK3R4mBLurEdHw6gmXh4WLTCcVZUpzyPl2ZW91I2EnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p2KROtyX;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B40bag1n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB93606A335;
-	Wed, 30 Dec 2026 08:59:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB93606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A7B606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 09:00:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p2KROtyX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=aEfCP8eTuEcoL5WCEjMVdDqiYCzkeDAS7Oyro9Ynxmo=;
-	b=p2KROtyXAXUPxtQxRbEjy7WbrNsWuSRcZ0GUeg0zsPwWYV+U/eKnOCUf5fUJeV
-	pfQ1pnUF7cId9/IAi1m6EPp5Zl3es28LIHTne5p6jXC+iBOiIYl+ALPe9mKxC6f6
-	YwezI9YeZgvgWCOo3V0xAqKwaIlx23kENXCyf0IQYGchQ=
-Received: from NUCI9.lan (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgB3Nz6ixzRrK1TvOw--.58813S3;
-	Wed, 30 Dec 2026 16:58:13 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: broonie@kernel.org
-Cc: david.rhodes@cirrus.com, rf@opensource.cirrus.com, lgirdwood@gmail.com,
- perex@perex.cz, tiwai@suse.com, patches@opensource.cirrus.com,
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, rriveram@opensource.cirrus.com,
- yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
- srini@kernel.org, i@seaslug.moe, j@metarealtyinc.ca,
- gregkh@linuxfoundation.org, arpith99@gmail.com, hverkuil+cisco@kernel.org,
- sakari.ailus@linux.intel.com
-Subject:
- [PATCH v3 1/1] ASoC: cs35l45: fix DSP boot sequence after firmware download
-Date: Wed, 30 Dec 2026 16:58:12 +0800
-Message-ID: <179862109227.17600.1832915570683272130@163.com>
-In-Reply-To: <179862109125.17600.13250338500916123870@163.com>
-References: <179862109125.17600.13250338500916123870@163.com>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B40bag1n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B9EF1F000D9;
+	Wed, 30 Dec 2026 09:00:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798621250;
+	bh=yF0AT/PGyNr+ZrHuupKFYzqTi9xWPoFGb4By6JMA7dE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B40bag1n3GVkfbAsfOSiwMUYNEzHG6A+EwiPIQC89i7JZzP8ogskyUFc3FfUdNiYZ
+	 AI7bSDeIhLAP/LLeclEN4OjGl1BnzGbZqn1DrjVPAaIE0qdY66AUrBaPi65nCW0Ag8
+	 QQyBLBGfFstZ90lUz9FTRusiWz25TrF7qGrq2Q/EuRQr1exFoTpxWonU+qsnB9lH6h
+	 eIwGnJNsgw2/2at3JGdoDQMX/gBWGuAN9jUmPS1dhgXZjXFKd+ayWDr95WrPQq2V30
+	 RooP1wvJ8UPhpbmUOWoApHMzyNY2JvHYkdJ0zz3e55L6I1JgEA5Rp8gehP2HyQrYyJ
+	 Pk+iG2B/dm8QQ==
+Message-ID: <sashiko-outbox-292539@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v3 1/3] media: i2c: add Y700 S5K4H7 and OV13B10
+ sensor driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "River Zhou" <riverzhou2000@163.com>
+Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <179862046386.17944.14924618852679726786@163.com>
+References: <179862046336.17944.16775023229569004881@163.com>
+ <179862046386.17944.14924618852679726786@163.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -71,104 +61,498 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PigvCgB3Nz6ixzRrK1TvOw--.58813S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGrykGr45Gr47JF4fWr4Uurg_yoWrWF4fpF
-	sxZay8tFsaqwnxAF1rtr4ku3WFvFyI9r4rGr1jvwn5Jrn8tr18J3W0yF18GF4xWry0kFya
-	9FWxW3yfJry8trJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkCztUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wUDB2s0x6XQlQAA3S
+Date: Wed, 30 Dec 2026 09:00:49 +0000
 
-The protection DSP firmware is downloaded asynchronously by wm_adsp.
-PRE_PMU only queues the download work, and POST_PMU can run before the
-download has completed. It also starts the core without resetting it and
-without setting PM_REMAP. On the Lenovo Legion Y700 (SM8250), with two
-CS35L45 amplifiers, this leaves the DSP running from ROM: the first
-playback after boot fails with "Failed to set mailbox cmd 2 (status 1)"
-and the POST_PMU event fails with -42 (both amplifiers).
+Thank you for your contribution! Sashiko AI review found 19 potential
+issues to consider:
+- [High] media: i2c: y700_set_fmt() signature mismatches
+  v4l2_subdev_pad_ops.set_fmt
+- [High] media: y700-camera: UAF of devm-allocated sensor on unbind with
+  open subdev
+- [Medium] media: i2c: OV13B10 0x3813 offset mismatches SGRBG10 Bayer
+  format
+- [Medium] media: i2c: y700-camera duplicates ov13b10 and claims generic
+  DT compatibles
+- [Medium] media: i2c: y700-camera uses deprecated s_stream and omits
+  sensor V4L2 APIs
+- [Medium] media: i2c: y700_apply_controls() programs uncommitted
+  staging ctrl->val
+- [Medium] media: i2c: unbound ctrl_handler.lock races s_ctrl with
+  y700_set_stream()
+- [Medium] media: i2c: y700_probe() leaves sensor unpowered when
+  CONFIG_PM is disabled
+- [Medium] media: i2c: y700_remove() leaks enabled clock and regulators
+  when active
+- [Medium] media: y700-camera: reset GPIO requested deasserted in
+  y700_get_resources()
+- [Medium] media: y700-camera: missing reset assert on clk fail in
+  y700_power_on()
+- [Medium] media: y700-camera: non-atomic single-byte writes in
+  y700_apply_controls()
+- [Low] media: i2c: VIDEO_Y700_CAMERA missing GPIOLIB dependency and
+  misordered
+- [Low] media: i2c: y700-camera dangling doc refs, dead macro, and chip
+  ID mismatch
+- [Low] media: i2c: missing DT binding schemas for samsung,s5k4h7 and
+  ovti,ov13b10
+- [Low] media: i2c: S5K4H7 disables chip ID check in y700_identify()
+- [Low] media: y700-camera: -EPROBE_DEFER on missing OF endpoint and
+  dev_err() spam
+- [Low] media: y700-camera: ignored y700_stop_streaming() error in
+  y700_set_stream()
+- [Low] media: y700-camera: missing mutex_destroy() for s->lock in probe
+  and remove
+--
 
-Flush the wm_adsp download work before the core reset, then follow the
-vendor sequence: assert CORE_SOFT_RESET and set PM_REMAP in
-CCM_CORE_CONTROL before wm_adsp_event() starts the core. The vendor
-driver uses this sequence for the same firmware.
+commit 0f79e2230929f943df869ad6ccddab6f30ec4c1d
+Author: River Zhou <riverzhou2000@163.com>
 
-Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-7.3.11 and the corresponding board support: both CS35L45 amplifiers load
-their protection firmware and playback works. Only the Y700 was tested;
-other CS35L45 boards were not available for regression testing.
+media: i2c: add Y700 S5K4H7 and OV13B10 sensor driver
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
----
- sound/soc/codecs/cs35l45-tables.c |  2 ++
- sound/soc/codecs/cs35l45.c        | 16 ++++++++++++++++
- sound/soc/codecs/cs35l45.h        |  1 +
- 3 files changed, 19 insertions(+)
+This commit adds a DT-based V4L2 camera sensor driver for the front S5K4H7
+and rear OV13B10 sensors on the Lenovo Legion Y700 Gen1 (TB-9707F), along
+with register tables extracted from the stock vendor sensor modules.
 
-diff --git a/sound/soc/codecs/cs35l45-tables.c b/sound/soc/codecs/cs35l45-tab=
-les.c
-index 6a42b52..e8a2473 100644
---- a/sound/soc/codecs/cs35l45-tables.c
-+++ b/sound/soc/codecs/cs35l45-tables.c
-@@ -248,6 +248,7 @@ static bool cs35l45_readable_reg(struct device *dev, unsi=
-gned int reg)
- 	case CS35L45_DSP1_SCRATCH2:
- 	case CS35L45_DSP1_SCRATCH3:
- 	case CS35L45_DSP1_SCRATCH4:
-+	case CS35L45_DSP1_CORE_SOFT_RESET:
- 	case CS35L45_DSP1_CCM_CORE_CONTROL:
- 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
- 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
-@@ -285,6 +286,7 @@ static bool cs35l45_volatile_reg(struct device *dev, unsi=
-gned int reg)
- 	case CS35L45_DSP1_SCRATCH2:
- 	case CS35L45_DSP1_SCRATCH3:
- 	case CS35L45_DSP1_SCRATCH4:
-+	case CS35L45_DSP1_CORE_SOFT_RESET:
- 	case CS35L45_DSP1_CCM_CORE_CONTROL:
- 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
- 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
-diff --git a/sound/soc/codecs/cs35l45.c b/sound/soc/codecs/cs35l45.c
-index 95763e1..7a6255b 100644
---- a/sound/soc/codecs/cs35l45.c
-+++ b/sound/soc/codecs/cs35l45.c
-@@ -130,9 +130,25 @@ static int cs35l45_dsp_preload_ev(struct snd_soc_dapm_wi=
-dget *w,
- 		if (cs35l45->dsp.cs_dsp.running)
- 			return 0;
-=20
-+		/*
-+		 * PRE_PMU only queued the firmware download through wm_adsp;
-+		 * make sure it has completed before resetting the DSP core.
-+		 */
-+		flush_work(&cs35l45->dsp.boot_work);
-+
- 		regmap_set_bits(cs35l45->regmap, CS35L45_PWRMGT_CTL,
- 				   CS35L45_MEM_RDY_MASK);
-=20
-+		/*
-+		 * Match the vendor boot sequence: reset the DSP core, then keep
-+		 * it stopped with PM_REMAP set before wm_adsp_event() starts it.
-+		 * Without PM_REMAP the core can run the ROM instead of the loaded
-+		 * protection firmware, so the first mailbox command fails.
-+		 */
-+		regmap_write(cs35l45->regmap, CS35L45_DSP1_CORE_SOFT_RESET, 1);
-+		regmap_write(cs35l45->regmap, CS35L45_DSP1_CCM_CORE_CONTROL,
-+			     CS35L45_CCM_PM_REMAP_MASK);
-+
- 		return wm_adsp_event(w, kcontrol, event);
- 	case SND_SOC_DAPM_PRE_PMD:
- 		if (cs35l45->dsp.preloaded)
-diff --git a/sound/soc/codecs/cs35l45.h b/sound/soc/codecs/cs35l45.h
-index 52e87ad..2d3c1b5 100644
---- a/sound/soc/codecs/cs35l45.h
-+++ b/sound/soc/codecs/cs35l45.h
-@@ -169,6 +169,7 @@
- #define CS35L45_DSP1_SCRATCH2			0x02B805C8
- #define CS35L45_DSP1_SCRATCH3			0x02B805D0
- #define CS35L45_DSP1_SCRATCH4			0x02B805D8
-+#define CS35L45_DSP1_CORE_SOFT_RESET		0x02B80010
- #define CS35L45_DSP1_CCM_CORE_CONTROL		0x02BC1000
- #define CS35L45_DSP1_YMEM_PACK_0		0x02C00000
- #define CS35L45_DSP1_YMEM_PACK_1532		0x02C017F0
+> diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+> index 25fca08fcaab7..c9729c4234820 100644
+> --- a/drivers/media/i2c/Kconfig
+> +++ b/drivers/media/i2c/Kconfig
+> @@ -891,6 +891,15 @@ config VIDEO_S5K6A3
+>  	  This is a V4L2 sensor driver for Samsung S5K6A3 raw
+>  	  camera sensor.
+> =20
+> +config VIDEO_Y700_CAMERA
+> +	tristate "Lenovo Legion Y700 (TB-9707F) S5K4H7 and OV13B10 sensors"
+> +	depends on I2C && OF
+> +	help
+> +	  V4L2 sensor driver for the front S5K4H7 and rear OV13B10 cameras
+> +	  on the Lenovo Legion Y700 Gen1 (TB-9707F).  The register tables are
+> +	  generated from the stock vendor sensor modules and the
+> +	  power/MCLK/reset wiring is described by the board DT.
+> +
+
+[Severity: Low]
+Should VIDEO_Y700_CAMERA depend on GPIOLIB?  y700_get_resources() requires
+a reset GPIO and returns -EINVAL when s->reset is NULL, so building with
+CONFIG_GPIOLIB=3Dn produces a driver whose probe always fails.
+
+Also, I2C is redundant here under VIDEO_CAMERA_SENSOR, OF omits
+"|| COMPILE_TEST", and the entry is out of alphabetical order in both
+drivers/media/i2c/Kconfig and drivers/media/i2c/Makefile.
+
+[ ... ]
+
+> diff --git a/drivers/media/i2c/y700-camera-regs.h b/drivers/media/i2c/y70=
+0-camera-regs.h
+> new file mode 100644
+> index 0000000000000..f7ae6c6784c6f
+> --- /dev/null
+> +++ b/drivers/media/i2c/y700-camera-regs.h
+> @@ -0,0 +1,289 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/*
+> + * Register tables generated from the stock TB-9707F camera modules:
+> + *   qtech_s5k4h7.bin and TXD_ov13b10.bin (ZUI 15.0.418, vendor.img).
+> + * Only verified register writes (16-bit address, 8-bit data) are kept.
+> + * The two address-zero entries in the S5K4H7 template are not emitted.
+> + * Do not edit by hand; regenerate with scripts/gen-y700-camera-tables.p=
+y.
+> + */
+
+[Severity: Low]
+scripts/gen-y700-camera-tables.py does not exist in the tree, nor does
+docs/camera-bringup.md referenced in y700-camera.c.  In addition,
+Y700_SENSOR_WIDTH in y700-camera.c is unused, the dev_info() at the end of
+y700_probe() is missing a trailing newline, and the commit message states
+that both sensors probe with the expected chip IDs even though S5K4H7 sets
+.check_chip_id =3D false.
+
+[ ... ]
+
+> +static const struct y700_reg ov13b10_init[] =3D {
+
+[ ... ]
+
+> +	{ 0x3811, 0x0f },
+> +	{ 0x3813, 0x08 },
+
+[Severity: Medium]
+Does setting OV13B10 register 0x3813 to 0x08 shift the Bayer pattern away
+from the advertised MEDIA_BUS_FMT_SGRBG10_1X10?
+
+Both ov13b10_init and ov13b10_mode0 program the same crop and flip registers
+as drivers/media/i2c/ov13b10.c (0x3811 =3D 0x0f, 0x3820 =3D 0x88, 0x3821 =
+=3D 0x00),
+where OV13B10_REG_V_WIN_OFFSET (0x3813) is set to odd 0x09 to output GRBG.
+Using even 0x08 shifts the vertical readout window by one line to BGGR,
+causing downstream demosaicing to misinterpret the Bayer order.
+
+[ ... ]
+
+> diff --git a/drivers/media/i2c/y700-camera.c b/drivers/media/i2c/y700-cam=
+era.c
+> new file mode 100644
+> index 0000000000000..c2acf44dca436
+> --- /dev/null
+> +++ b/drivers/media/i2c/y700-camera.c
+
+[ ... ]
+
+> +static const struct y700_variant y700_variants[] =3D {
+> +	{
+> +		.id =3D Y700_S5K4H7,
+> +		.name =3D "S5K4H7",
+> +		.init =3D s5k4h7_init,
+> +		.init_num =3D ARRAY_SIZE(s5k4h7_init),
+> +		.mode =3D &s5k4h7_mode,
+> +		.check_chip_id =3D false,
+> +		.chip_id_reg =3D 0x0000,
+> +		.chip_id_len =3D 2,
+> +		.mbus_code =3D MEDIA_BUS_FMT_SGRBG10_1X10,
+> +	},
+
+[Severity: Low]
+Why is chip ID validation disabled for S5K4H7?  With .check_chip_id =3D fal=
+se,
+y700_identify() accepts any 16-bit value at 0x0000 (including 0x0000 or
+0xffff), risks binding to an unrelated or unresponsive I2C device, leaves
+bring-up logging and an always-true at_probe parameter behind, and
+contradicts the commit message claim that both sensors probe with the
+expected chip IDs.
+
+[ ... ]
+
+> +	gpiod_set_value_cansleep(s->reset, 1);
+> +	usleep_range(5000, 5500);
+> +	gpiod_set_value_cansleep(s->reset, 0);
+> +	usleep_range(10000, 10500);
+> +
+> +	ret =3D clk_prepare_enable(s->mclk);
+> +	if (ret)
+> +		goto sk_err_vdig;
+> +	usleep_range(10000, 10500);
+> +
+> +	return 0;
+> +
+> +sk_err_vdig:
+> +	regulator_disable(s->supplies[1].consumer);
+> +sk_err_vana:
+> +	regulator_disable(s->supplies[0].consumer);
+> +sk_err_vio:
+> +	regulator_disable(s->supplies[2].consumer);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Does the sk_err_vdig unwind path leave s->reset deasserted while powering
+down the S5K4H7 rails?  Reset is released before clk_prepare_enable(), so if
+enabling MCLK fails, all three regulators are disabled without re-asserting
+s->reset to 1 first, violating the power-down sequence used in
+y700_power_off().
+
+[ ... ]
+
+> +static int y700_apply_controls(struct y700_sensor *s)
+> +{
+> +	int ret;
+> +
+> +	if (s->variant->id =3D=3D Y700_S5K4H7) {
+> +		u32 exposure;
+> +
+> +		if (!s->exposure)
+> +			return 0;
+> +		exposure =3D clamp_t(u32, s->exposure->val, 2, 2520);
+> +		/* Stock mode 0 writes 0x0202/0x0203 =3D 0x0002. */
+> +		if (s->analog_gain) {
+> +			u32 gain =3D clamp_t(u32, s->analog_gain->val, 0x40, 0x200);
+
+[Severity: Medium]
+Can y700_apply_controls() program uncommitted staging values into the sensor
+by reading s->exposure->val and s->analog_gain->val?
+
+The V4L2 control core uses ctrl->val (ctrl->p_new) as scratch space for
+VIDIOC_TRY_EXT_CTRLS, read-only VIDIOC_G_EXT_CTRLS (MIN/MAX/DEF), and failed
+VIDIOC_S_CTRL calls without restoring it from ctrl->cur.val.  Because
+y700_s_ctrl() ignores ctrl->id and y700_start_streaming() calls
+y700_apply_controls() directly instead of v4l2_ctrl_handler_setup(), those
+uncommitted values get written to hardware while VIDIOC_G_CTRL still reports
+the old committed value.
+
+> +			ret =3D y700_write(s, 0x0204, gain >> 8);
+> +			if (ret)
+> +				return ret;
+> +			ret =3D y700_write(s, 0x0205, gain & 0xff);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +		ret =3D y700_write(s, 0x0202, exposure >> 8);
+> +		if (ret)
+> +			return ret;
+> +		return y700_write(s, 0x0203, exposure & 0xff);
+> +	}
+> +
+> +	if (s->exposure) {
+> +		u32 exposure =3D clamp_t(u32, s->exposure->val, 4, 3180);
+> +		u8 bytes[3] =3D { exposure >> 16, exposure >> 8, exposure };
+> +		u8 i;
+> +
+> +		for (i =3D 0; i < ARRAY_SIZE(bytes); i++) {
+> +			ret =3D y700_write(s, 0x3500 + i, bytes[i]);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +	}
+> +
+> +	if (s->analog_gain) {
+> +		u32 gain =3D (u32)s->analog_gain->val << 1;
+> +
+> +		ret =3D y700_write(s, 0x3508, gain >> 8);
+> +		if (ret)
+> +			return ret;
+> +		ret =3D y700_write(s, 0x3509, gain & 0xff);
+> +		if (ret)
+> +			return ret;
+> +	}
+
+[Severity: Medium]
+Can splitting these 16-bit and 24-bit exposure and gain registers across
+separate 1-byte I2C transfers tear live updates on a frame boundary?
+
+When an update crosses a byte boundary (such as 0x00ff to 0x0100) while
+streaming, the sensor can latch the intermediate value between sleeping
+y700_write() calls and produce single-frame brightness spikes.  Using
+multi-byte I2C burst writes (or grouped parameter hold) avoids torn
+updates.
+
+[ ... ]
+
+> +	} else {
+> +		y700_stop_streaming(s);
+> +		pm_runtime_put(s->dev);
+> +	}
+
+[Severity: Low]
+Should y700_set_stream() assign ret =3D y700_stop_streaming(s)?  Neither
+y700_stop_streaming() nor y700_write() logs I2C errors, and V4L2 core's
+call_s_stream() expects negative stop errors to be returned so it can emit
+a warning.
+
+[ ... ]
+
+> +static int y700_set_fmt(struct v4l2_subdev *sd,
+> +			struct v4l2_subdev_state *state,
+> +			struct v4l2_subdev_format *fmt)
+
+[Severity: High]
+Does y700_set_fmt() match the struct v4l2_subdev_pad_ops.set_fmt signature?
+include/media/v4l2-subdev.h requires a second parameter
+"const struct v4l2_subdev_client_info *ci" before state:
+
+include/media/v4l2-subdev.h:struct v4l2_subdev_pad_ops {
+	...
+	int (*set_fmt)(struct v4l2_subdev *sd,
+		       const struct v4l2_subdev_client_info *ci,
+		       struct v4l2_subdev_state *state,
+		       struct v4l2_subdev_format *format);
+	...
+}
+
+Assigning y700_set_fmt to .set_fmt fails the build under
+-Werror=3Dincompatible-pointer-types (and would shift arguments and overwri=
+te
+a live struct v4l2_subdev_state via memset() if compiled without that
+error).
+
+[ ... ]
+
+> +static const struct v4l2_subdev_video_ops y700_video_ops =3D {
+> +	.s_stream =3D y700_set_stream,
+> +};
+
+[Severity: Medium]
+Should a new sensor driver implement pad_ops.enable_streams /
+disable_streams with v4l2_subdev_s_stream_helper and active state via
+v4l2_subdev_init_finalize() instead of the deprecated .s_stream and manual
+.open try-state?
+
+The driver also omits v4l2_fwnode_device_parse() and
+v4l2_ctrl_new_fwnode_properties() for sensor orientation and rotation
+controls, and registers with v4l2_async_register_subdev() instead of
+v4l2_async_register_subdev_sensor(), which breaks userspace stacks like
+libcamera and prevents ancillary lens/flash fwnode binding.
+
+[ ... ]
+
+> +static int y700_init_controls(struct y700_sensor *s)
+> +{
+> +	struct v4l2_ctrl_handler *hdl =3D &s->ctrl_handler;
+> +	int ret;
+> +
+> +	s->link_freq_menu[0] =3D s->mode->link_freq;
+> +
+> +	v4l2_ctrl_handler_init(hdl, 4);
+
+[Severity: Medium]
+Is hdl->lock supposed to be assigned &s->lock here?  Without it,
+v4l2_ctrl_handler_init() leaves hdl->lock pointing at its private
+hdl->_lock, so V4L2 control ioctls and y700_set_stream() hold different
+locks:
+
+CPU0                              CPU1
+y700_set_stream(sd, 1)
+  mutex_lock(&s->lock)
+  pm_runtime_resume_and_get()
+  y700_start_streaming()
+    y700_write_table(init)
+    usleep_range(10000, 10500)
+                                  VIDIOC_S_CTRL
+                                    mutex_lock(&hdl->_lock)
+                                    user_to_new()
+                                      *ctrl->p_new.p_s32 =3D c->value
+                                    y700_s_ctrl()
+                                      pm_runtime_get_if_in_use() -> 1
+                                      y700_apply_controls()
+    y700_apply_controls()             y700_write(0x3500..)  <-- races I2C
+      read s->exposure->val  <-- data race on ctrl->val
+
+Because y700_start_streaming() sleeps for over 20 ms after resuming runtime
+PM, concurrent VIDIOC_S_CTRL calls can interleave 1-byte register writes
+with the init/mode tables and race on ctrl->val.
+
+[ ... ]
+
+> +	ep =3D fwnode_graph_get_next_endpoint(dev_fwnode(s->dev), NULL);
+> +	if (!ep)
+> +		return -EPROBE_DEFER;
+
+[Severity: Low]
+Should a missing DT endpoint return -EINVAL or -ENXIO rather than
+-EPROBE_DEFER?  This is an OF-only driver so a missing graph endpoint is
+permanent, and y700_probe() logs the error with dev_err() instead of
+dev_err_probe(), spamming -517 errors on every deferred retry.
+
+[ ... ]
+
+> +	s->reset =3D devm_gpiod_get_optional(s->dev, "reset", GPIOD_OUT_LOW);
+> +	if (IS_ERR(s->reset))
+> +		return dev_err_probe(s->dev, PTR_ERR(s->reset),
+> +				     "failed to get reset GPIO\n");
+> +	if (!s->reset)
+> +		return dev_err_probe(s->dev, -EINVAL, "missing reset GPIO\n");
+
+[Severity: Medium]
+Should s->reset be requested with devm_gpiod_get(s->dev, "reset",
+GPIOD_OUT_HIGH) instead of GPIOD_OUT_LOW?
+
+Throughout y700_power_on() and y700_power_off(), logical 1 asserts reset
+and logical 0 releases it.  Requesting GPIOD_OUT_LOW deasserts reset while
+the sensor rails are still off, risking back-powering the sensor (and on
+S5K4H7, y700_power_on() enables all three rails before asserting reset).
+Since the GPIO is mandatory, devm_gpiod_get() also removes the manual NULL
+check.
+
+[ ... ]
+
+> +static int y700_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev =3D &client->dev;
+> +	struct y700_sensor *s;
+> +	struct v4l2_ctrl_handler *hdl;
+> +	bool powered =3D false;
+> +	bool ctrl_ready =3D false;
+> +	bool pads_ready =3D false;
+> +	int ret;
+> +
+> +	s =3D devm_kzalloc(dev, sizeof(*s), GFP_KERNEL);
+
+[Severity: High]
+Can allocating struct y700_sensor with devm_kzalloc() cause a
+use-after-free when the device is unbound while /dev/v4l-subdevX is open?
+
+Because y700_probe() sets V4L2_SUBDEV_FL_HAS_DEVNODE and omits
+v4l2_subdev_internal_ops.release, unbinding the I2C device runs
+y700_remove() (freeing ctrl_handler) and devres immediately frees s while
+the open file descriptor still references &s->sd.  Closing the fd later
+dereferences freed sd->internal_ops and sd->owner in subdev_close() and
+v4l2_subdev_release().  Allocating s with kzalloc() and freeing it and
+ctrl_handler from internal_ops.release ties their lifetime to the final
+close.
+
+[ ... ]
+
+> +	mutex_init(&s->lock);
+
+[Severity: Low]
+Should this use devm_mutex_init() (or call mutex_destroy(&s->lock) on probe
+error paths and in y700_remove())?  As written, s->lock is never destroyed
+before devres frees struct y700_sensor, breaking init/destroy symmetry for
+CONFIG_DEBUG_MUTEXES.
+
+[ ... ]
+
+> +	ret =3D y700_identify(s, true);
+> +	y700_power_off(dev);
+> +	powered =3D false;
+
+[Severity: Medium]
+Does unconditionally powering off the sensor in y700_probe() leave it
+unpowered when CONFIG_PM is disabled?
+
+VIDEO_Y700_CAMERA has no dependency on PM, and with CONFIG_PM=3Dn
+pm_runtime_resume_and_get() in y700_set_stream() returns 0 without calling
+y700_power_on(), causing every subsequent streaming start and control write
+to fail against an unpowered sensor.
+
+[ ... ]
+
+> +static void y700_remove(struct i2c_client *client)
+> +{
+> +	struct v4l2_subdev *sd =3D i2c_get_clientdata(client);
+> +	struct y700_sensor *s =3D to_y700(sd);
+> +
+> +	v4l2_async_unregister_subdev(sd);
+> +	pm_runtime_disable(s->dev);
+> +	media_entity_cleanup(&sd->entity);
+> +	v4l2_ctrl_handler_free(&s->ctrl_handler);
+> +}
+
+[Severity: Medium]
+Can y700_remove() leak the enabled MCLK and regulators when the device is
+unbound while runtime-active or while an asynchronous pm_runtime_put() is
+pending?
+
+pm_runtime_disable() cancels pending asynchronous suspend work without
+running y700_suspend().  Without checking !pm_runtime_status_suspended() to
+call y700_power_off() and pm_runtime_set_suspended(), devres teardown hits
+WARN_ON(regulator->enable_count) in _regulator_put() and leaves the sensor
+powered on.
+
+[ ... ]
+
+> +static const struct of_device_id y700_of_match[] =3D {
+> +	{ .compatible =3D "samsung,s5k4h7", .data =3D &y700_variants[Y700_S5K4H=
+7] },
+> +	{ .compatible =3D "ovti,ov13b10", .data =3D &y700_variants[Y700_OV13B10=
+] },
+> +	{ }
+> +};
+
+[Severity: Medium]
+Should a board-specific combined driver hardcoding Y700 constraints (24 MHz
+MCLK, 4 lanes, single mode, vendor register tables) claim generic chip-level
+DT compatibles "samsung,s5k4h7" and "ovti,ov13b10"?
+
+drivers/media/i2c/ov13b10.c already exists and already acquires reset GPIO,
+MCLK via devm_v4l2_sensor_clk_get(), and dovdd/avdd/dvdd regulators.
+Claiming "ovti,ov13b10" here collides with extending ov13b10.c for DT and
+breaks non-Y700 DT platforms using either sensor with different clocks or
+lane counts.
+
+[Severity: Low]
+New OF compatibles "samsung,s5k4h7" and "ovti,ov13b10" are introduced here
+without corresponding YAML binding schemas under
+Documentation/devicetree/bindings/media/i2c/.
+
 --=20
-2.56.0.windows.1
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179862046336.17944.=
+16775023229569004881@163.com?part=3D1
