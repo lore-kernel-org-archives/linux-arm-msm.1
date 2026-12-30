@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619515;
-	b=HjsXNf4sIGg8lcUtB9r5zqQWRV+AP3njX5g/Hh6xYkrD/Q6IEBXqexzDHhkF2JrNRB0k
-	 Hqm+PfsSY0LFo34khKsNtyweCkyTTHqK4kkq264838qC78TFh1r1X+eYqTXEDEZfpIT33
-	 TDYnAX9WaM1HlKiF8OOccmXvoFrLMK/mNna+uGhbrlo7DaqteK1KBQ4sEOabHQiR7T+KB
-	 UYkvnSDUayD3rgeB+7DwADkCsY4hIOTZsdUo/X35jhp4YDdwWpYZGvXmLUKSpdp01WQ6P
-	 yscY/nto/0a6ZUyIIhSONequZ/3lvLdDExNHpXAPQzZdPZr5bO4usZZtbpXur0OhnyA==
+	t=1798619633;
+	b=q7KvHGeYKY8cUSefBx8ET5KUFh+vqpm7VDTtlmYwcghLKRu2Bt/4kEfRdAHu3Om2+Wl1
+	 79Qq3yLheZEibZsIxlVvw/RaOzPvNaiFQ3qZTRO64QJFZpBuj9IR3sInSU0/6XlCeux4b
+	 J8NOQXPpoqUliJrMy6RFfb0YyfyxpXwfdyO4q4KjxbKN/Ct6xWJSKA8z3mgXB1fjr1a/f
+	 1bRPTrLbBVcu+eyMes9g0m9Hv5sE0KKpzQeyJnu2+MH4Jr5JUw4uI7yKticsd5uJBBRhy
+	 l4jHpFS5/HfowU764cb8gME9ubBUOiy/CuE2FgVaYdsg8ie1ksxCabImfDsQ0Vc1jXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619633;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=riKVIzjsc87003JAAdSrJQo+K0dK8TwKQgv9IQIopsI=;
-	b=1djq3V3NvS8UnG2f3j22L8q6WnOJhChyL44Yxij+dkpuX2ai49+tGoBmWehwgRlROM4P
-	 usYIAtCQAw7VbjxqkzpbzPPFo0K2acJUDO+C3x1gY26pZxlbAK+1CBtgGA0GHX8wqV7Gc
-	 24Fthp25MyS72ts/sJpMT/1xwXsKXOi2O93SCWqTFzMR2+MnMyM2HrTahGsDAMPwiChOz
-	 FZQCLnH6e8snOoFVp4w7j4VVVAvjhlQ5P8LN9Ty6+mVJeF5qy89ydblBQyGpDYqh2hn5z
-	 8MxMNjBDL1DQcRzATUWF5qBQmFdj+sYHQ3nPGK+uOscs/C/GmAKACcMmPP7ZPDTqwmA==
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=oC48+LYaaU03LSZDSFkLWieSGZQNTDBO5f3O4JljQ+k=;
+	b=SJXyNdzpw2kHj9NwVDr0CwUw2bgBS9X6q7JvtrjH1030CG8AliJ+l7JcMHKGUNz1XHgH
+	 2S5PvkPJvQqjp9sF8fYn9KtNmgsXWsDKnuec6DWvLIML8VA9pDYtD5srItO7H/2iDOT9g
+	 PPYcGw8YJft0d6z8oPXBFTEIeLViVMH1DttMWWVnmNbEC4voEiKc8SjOXgCEyapiO0Q1h
+	 zGbzBpnW9xg75MKWPMipprhNnrJPM3J5kkctnb5L7mUSqH2/7KRQBYGaznaJuNfE5ufXe
+	 6bL6EnhjymQKStNxfOxzf9UgWapQs/3afbW+sDVpIL7lVorw3Kv0EGY6undeOsq0XrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZhmHgbc0;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PtO5Heqt;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED0B606A68A;
-	Wed, 30 Dec 2026 08:31:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED0B606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD61606A31F;
+	Wed, 30 Dec 2026 08:33:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACD61606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZhmHgbc0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PtO5Heqt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=riKVIzjsc87003JAAdSrJQo+K0dK8TwKQgv9IQIopsI=;
-	b=ZhmHgbc0Ka066uj+dvOHFF03+9DyO+2ymofu40Qr0SKBZsarKavgmP6GXBkG2L
-	6CzXBhvZ0eSVbysDPw5As68DX3oy2fZ5Vokc2ILQIf/s2V51Eb2t8ZmlF2yDSNl8
-	/rwiNXx98xTut+1gusqzlrhPdXszbQk3KUHJ5PdyY3xFA=
+	MIME-Version; bh=oC48+LYaaU03LSZDSFkLWieSGZQNTDBO5f3O4JljQ+k=;
+	b=PtO5HeqtVrHMQ1FnKWxTbwlT5p2XFRRQY1qWdVHNtKe1Wx+GFs7w7XcuzZjTmH
+	OnuXrr58ujnv9WVaUJpn2sitDOzulRYEh86MBLKI8Z+esZQNjN+4X76WXn6qfBvc
+	85Bj0mV4aznI7/0kaNDsI0K0PZUsP93TPQhfXyEpgfBk4=
 Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wAXHpdcwTRrBTOWRQ--.56097S2;
-	Wed, 30 Dec 2026 16:31:25 +0800 (CST)
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3P6nfwTRrJ0cjSQ--.610S2;
+	Wed, 30 Dec 2026 16:33:36 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: mchehab@kernel.org
-Cc: j@metarealtyinc.ca, gregkh@linuxfoundation.org, hverkuil+cisco@kernel.org,
- arpith99@gmail.com, sakari.ailus@linux.intel.com,
- linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 0/3] [RFC PATCH 0/3] media: i2c: Y700 camera
- sensors and VCM (RFC)
-Date: Wed, 30 Dec 2026 16:31:24 +0800
-Message-ID: <179861948475.16680.16258945145640024116@163.com>
-In-Reply-To: <river-v2-09-media-camera-cover-20261228@163.com>
-References: <river-v2-09-media-camera-cover-20261228@163.com>
+To: sre@kernel.org
+Cc: pali@kernel.org, casey.connolly@linaro.org, linux-arm-msm@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v3 0/1] power: supply: bq27xxx: expose bq27z561 charge voltage
+Date: Wed, 30 Dec 2026 16:33:35 +0800
+Message-ID: <179861961588.18852.14684760817341920244@163.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -66,21 +61,32 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wAXHpdcwTRrBTOWRQ--.56097S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUY_MaUUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6x1vc2s0wV20mwAA3G
+X-CM-TRANSID:_____wD3P6nfwTRrJ0cjSQ--.610S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Gr4kKFy8KF1kZF17tFy8AFb_yoWftwc_u3
+	y7uw1xtw4Uur4a9w48AFna9Fs7K3yUGws7AayUtF1ayrWUXa1kCFyDu3Z3Xr1DtFZavr4v
+	g3409r4SkF1I9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8QyCJUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7ACQlGs0weDL8gAA3v
 
-Hi all,
+This is v3 of the bq27xxx change. v2 added a new
+POWER_SUPPLY_PROP_GAUGE_VOLTAGE property and a separate sysfs patch. Per
+review, replace that with the existing standard
+POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX property in microvolts,
+read the register on demand, and propagate I2C errors. No new power_supply
+property, sysfs attribute or ABI is added.
 
-I'm withdrawing this v2 media-camera series. The three patches are not a
-consistent series: patch 1 is commit b91ce40a, while patches 2/3 are based
-on a newer y700-camera.c state (parent cc6ba775), so patches 2/3 cannot apply
-on top of patch 1. Patch 3's subject is also truncated.
+The bq27z561 register 0x30 is exposed only for bq27z561/bq27z746; all
+other register maps mark it INVALID_REG_ADDR.
 
-I'll rework this into a self-contained series based on the current tree and
-resend with complete subjects and commit messages.
+The Y700 charger policy will be rebased on the standard property
+separately; the generic bq27xxx patch does not contain Y700-specific code.
 
-Thanks,
-River
+Compile-tested on the Y700 7.3.11 tree (bq27xxx and charger driver objects);
+the gauge register 0x30 was observed as 4480 mV via the existing sysfs
+property. Runtime validation of the new standard property is pending a
+kernel reboot.
+
+River Zhou (1):
+  power: supply: bq27xxx: expose bq27z561 charge voltage
+---
 
