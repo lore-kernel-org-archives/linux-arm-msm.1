@@ -1,56 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614519;
-	b=BHsr4qDSjNUNhTqO3YQZpTg4saYHmCzIL/cVQ13XBS6CxO8GT6puNHALtl8v/weun5Bi
-	 KYKj52SqQQyjdu5JgXochU2YIMd+V8VUXdwfzYIRBGG7ud1Bl6tkuC/BPS5PngGYkxD/T
-	 NE/mL/vJ2gqe3O/sUpEO1zGy0RrbkcPHj4V4ehJBaHYgxFVMhqPEITRah7Vo6mCU61hYy
-	 zFf0lVUd//FdW29BRE0Vxij5I4Y1BIa58jAbQjwHlVIf0jssnAIKqHidFdhF8rQTDLaPF
-	 ojoYL/UxToo9cTcOpFQCujWj5NEc2/yjCmN05yim5/Q67e239Qeu4HAihl21k49CVeg==
+	t=1798615407;
+	b=Xsq3J2nJfnGlTptwII4ylQMWeOgVCjPNahNN4fPCpeA/8OCT6ophwqKWX7Ml7L5HXKVr
+	 KC8ot5Gv0ExfoYGtmmTWRDyLLR5YLBRMs7wbVjZq0/TkRSX53L5oW7iLHqEUbNAItcHLp
+	 2HNe1LjzBWy1lKgV2q228Go0uLdhQw0zY5hZwSiocCRdpoqJu13lC+C2L529+jnqq6MxV
+	 5t310z54vCQqH0l7LnK/UD21UEibA+F5jC2OlHMvx4iD3ZoLmHLJbNr6FZPTU0GoBF2v1
+	 ueff8KqMb2saQwt0ARM5vwwx9g891emU32ZwXB7UaYeWnxJO9bNbel5pLP9mBGAQNwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614519;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1EZXQ3OxxAZYPH0C9+bQVpbmJa/0zD7m+VcjVDxh4/k=;
-	b=FH6LxR+Ss2mmdiLML0Ctf6exDLJuStiKodz4MAGYYXHzj3s9FOYX7DOF+CJABR5n8y5n
-	 4VzakxzsQNuwRdJocWupNPrHbOg5qMFmKMrvSqj1EqFsGxbeleluzA4KOs9UBYcMrkjjU
-	 QnBaO5jOi3eWMIPLYx/H5iLCOhkiQ9Cr3ePBwBKvAxnas8B73YeSXsEMZkcvqyNIzwXx9
-	 ZDhYe2K4LQud7y67SWxqRmSTteL/scCwSJgA3Ehx/EUkC5E4l0XaP1JkoHuUoLYdx2kpH
-	 AD9R2K7WMVA2RTSMT9ijPPCgoZ43jKdtZnoh+4oOgVJ96jJhWtw+kV35kofA0VKzKkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798615407;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=kjsAcIPL0tVAnN2TdwV3nyRptZL/gqQiK0HrBOwHqGo=;
+	b=iRwpashIa7+zMp1IUNXwhSFMDQdXB3kQ6kRfXq9JdrYw+2pGB4iQgcVDi0tOYD9ZDqCf
+	 8J6IskibleyS1DgZo4ANTH6/V0VwT70fvqCEKHzcmcS3kz/3cO64EOyErYZu3KCK5i8w3
+	 6OJpGlsDmUaPvIlqVzwUx4zAMIMolWpNQGjm6q/cyIX6eKw5pe3esTjskxECEPMi4kW9m
+	 N42e4QED4mdb3bPck3Wfs4n2Bq1ETm4Ivydpww92L5sgY4kCajn6+0MuNrT0nSU+rtkA5
+	 4ncebT/pO1A4jPgqSBMryKt1K0q31/tMWsUXxmMRoJbjcZj7Chrkayc+WIhD7HXphsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrZIBpTE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pjCQv9ck;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CW26yE73;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580B9606A31F;
-	Wed, 30 Dec 2026 07:08:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE82606A682
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 07:23:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACE82606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YrZIBpTE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCDAA1F000DA;
-	Wed, 30 Dec 2026 07:08:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798614519;
-	bh=1EZXQ3OxxAZYPH0C9+bQVpbmJa/0zD7m+VcjVDxh4/k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YrZIBpTEoWSXW0gHHrCBFWD4Y4khjIsTGw9UbwtNXLESxH0nK6Vw2gqaQa+bga/iX
-	 /uEAJpmp+rz1286wWjygvLMzKEnmlZoXyQVG0aoYcN/Iay94FISzp+7KBqtRZ1awR4
-	 d5wpga/916itEh117pTuya2y0++siZf9zGznGHTv9lL8/RQAI5nilj8ABe4UsUgkGD
-	 +etjojCoGtyiNwojLv1/cNQGkjWUW4KSVhBNYXFewFo1/bWRz+bU+RQNGl1drahquR
-	 uwffvIxJbrlWYcs6tIdFQX7YzAfiWr0WwN4Z8m+TnhoJ/5dkEJTHUjxuP4B/5VNOsT
-	 P+TzJj4fBAm+A==
-Message-ID: <sashiko-outbox-292410@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] arm64: dts: qcom: maili: Add DCP support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jayant Shekhar" <jayant.shekhar@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261230-b4-jshekhar-maili-dcp-enable-v3-2-eef0f904c981@oss.qualcomm.com>
-References: <20261230-b4-jshekhar-maili-dcp-enable-v3-0-eef0f904c981@oss.qualcomm.com>
- <20261230-b4-jshekhar-maili-dcp-enable-v3-2-eef0f904c981@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pjCQv9ck;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CW26yE73
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6agFo3308002
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 07:23:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=kjsAcIPL0tVAnN2TdwV3nyRp
+	tZL/gqQiK0HrBOwHqGo=; b=pjCQv9ckMaT7RpEIWHdRD4D3VoBbcATvp5/d6gq7
+	xtEV3J251B3DewcUwH1mE8dxQeuFg/xibBsLnEG/qdT0jbKF96MtrNZTvN0bGAC4
+	qemkx7V+ibJybohxQSmxI8e1tSgVAvPMukoH1APWoTEv71wnv+QhSUXWUbNXdSbI
+	hOJ2YZS8XhVTBmpdFqB5GAMfFgWu3HhNTGwyaS8RnlRrHgxUhuxifGvqe4nN0+ap
+	/DbUemyhRCyZ2X0I9hjTe3Iv0IoUU1VRW2Imb7HaZGhQLGWdINKSJ264mK3Q3cO9
+	Orjwfz+0OoYvv7r4cuTyhqabh/5a0InXqBq9bFz3wNx8pQ==
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjevsv3h-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 07:23:20 +0000 (GMT)
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce1abe80f8bso5520447a12.3
+        for <linux-arm-msm@vger.kernel.org>; Tue, 29 Dec 2026 23:23:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798615399; x=1799220199; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kjsAcIPL0tVAnN2TdwV3nyRptZL/gqQiK0HrBOwHqGo=;
+        b=CW26yE730xMY4zz0JCr/bZuoiy4aJGMIr0XXTA+dLpcQN6/RfK8kxTRPwCScBOKUue
+         ibEIfIm2UqcCSvboN93cLGL69SvgXaaBSGajdTuLmVEQI/tNj3NBntx6zMWq1ceX7HFb
+         WGdE+fbj0GhTD8xb6GoNEJs5Gho/r5NkvpQH3lg726s4xdFd4OzT4FShvvF6HcyIbfyj
+         ifS0PAeh3HZtjnIeEyBXVgHgxehfS6/gmZ3JSd/MfBldNgd9dhlUIMXPr0CbY3P+qEHv
+         YiAgpy6xTBW+Wl1KDOXzG2Lfudc/V+PTi5Czh7dny/o07k10+CtouoLh4KIBfVMiZ3hl
+         Sc4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798615399; x=1799220199;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kjsAcIPL0tVAnN2TdwV3nyRptZL/gqQiK0HrBOwHqGo=;
+        b=NmT3FTmFs/byf1cRoI+afyk9eRPXNayZ3HRrYe5g4gb3pvo3G8kxOrG7yzsliUMt7P
+         7+NteXnFQ3HWMYYqGXeQiKtMYuhsIBvrNycAFuKtL0OgZ1fyfkRr+T3+T90FkaKNScZC
+         KZ5xl1TryfQSV6qmTkgeDwDZL08HAZCYgl4Sp12VccObeQv0NtYBiQpyg9Fcadyy5A1Q
+         KIU9JHxDhPIe3KuBqLW6D39RT3P12HdK9BzU863k/s8LkuTwt5UQsKaEEKdJflSsMtXB
+         N2dKJ43jsPqIvY+C2/jzqBfCR5vMuomqJ8SwgpwceaCC6C3KLZqla2lyqov5yvh+UjqG
+         Luhw==
+X-Forwarded-Encrypted: i=1; AL+hErEfA3Rbbj9Xmx63bQnyGbqFXzWt4trbcZZfD+MEJkagC5u6sHinWxAqN2z2hPUwY65ccr2ZnagXtLTx268k@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpDXIs93OIh9OxQ7BzebDQUDfq11gQEdAmSQA1UvCMVxZm3qZ7
+	X0HykihMX5aiRRoBqJJVPjF3MrXwh550LFwuI2F69Yyaa8zAvo1krW9u3aJsbsOeBETT4zaERCk
+	SXSpW9GR+lLIYV+MMWsifwqFFoBUUwGdqvP0KCXIGbNzn+l38Jrx5e14VD6DzZ82LsvYw
+X-Gm-Gg: AZFdTZfNQfsFQJ8RxLBdbBWL5eL03BTcclEfWaoDuZeTxQ9oq+d9Ekd12QY2UBNRIB4
+	tm4j5/VDsnuOOj0iLTeuXI2JHF4cEYSLt3wmEM5cuDBd8C8YjNJPugvDvD7FgqUxYKyR1Pp636T
+	dtjQtN9Hu/9UI12FZZUNnJL+siEbwCVS89ja1fTIhtaPwOSzq1ZVVJD3WSJ+76dx3icXvH5WCXW
+	QPQwS4nXBoY1MikNM8SqS8GYpCvriZIc+RjJRxrIX42H4HQLx9NeB8f3cmlFjYnCxB9BIyEXc4q
+	qaNSdMqz76UpBFpRMnxhr3MOCWIEIYu7E+aXvVabY/R8A63mNk0zwAQ0Dq0SSw7Ah4c+UdJ2OWq
+	AlzK6T48hjvkbriQPsQ4hNZTXQBbo3rF76L5hxchYp2vv5WIy9lqDGatHeI60/sper6GS+dwZIe
+	gceFbENQAJVlj48j2ODWc3Bm0=
+X-Received: by 2002:a05:6a20:c902:b0:42e:1cc0:4542 with SMTP id adf61e73a8af0-430e01b4f4cmr24312739637.53.1798615399515;
+        Tue, 29 Dec 2026 23:23:19 -0800 (PST)
+X-Received: by 2002:a05:6a20:c902:b0:42e:1cc0:4542 with SMTP id adf61e73a8af0-430e01b4f4cmr24312710637.53.1798615399053;
+        Tue, 29 Dec 2026 23:23:19 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.na.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d363218sm23119197a12.29.2026.12.29.23.23.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 23:23:18 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:23:12 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: kuba@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+        linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+        pabeni@redhat.com, hongmei.xu@oss.qualcomm.com, netdev@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] net: phy: aquantia: read AQR113C abilities from
+ the PMA
+Message-ID: <azSxYL0d0ou92jR6@QCOM-aGQu4IUr3Y.na.qualcomm.com>
+References: <20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com>
+ <179851225643.2435140.18089726308780788365@kernel.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,268 +123,57 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 07:08:38 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179851225643.2435140.18089726308780788365@kernel.org>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyOSBTYWx0ZWRfX5Y5RqitAbtJ2
+ FPbu1lCox4K3Yh/Wksk4n4mVufAP7enBbB0vwwJG9DKEoFMJRwm9WUTw+tZC64zpEPFSfYqFGRu
+ Vjd1DVlBl3akFT2DOLmyxVdsMYCr2XU=
+X-Proofpoint-ORIG-GUID: __bH6TG_1PdoGk2wZMNjOs8CXt9pCvas
+X-Proofpoint-GUID: __bH6TG_1PdoGk2wZMNjOs8CXt9pCvas
+X-Authority-Analysis: v=2.4 cv=d/9gWhjE c=1 sm=1 tr=0 ts=6b34b168 cx=c_pps
+ a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=nGvx34MLXVsCRFXr9EAA:9 a=CjuIK1q_8ugA:10
+ a=x9snwWr2DeNwDh03kgHS:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyOSBTYWx0ZWRfX4lRkPop1aTR6
+ +U2Q7uVTEGH0aOEXFiRp9tmG50G+NcnKpAnsTkI0cIi6oyqK9K18M5KWy18BunFHY1VM3+mL8ee
+ TJGldzwbrLdbglTx80ioU8vr6WAlm1fa0CZVp8ZsWf7TDlwpZsb7V8HVCsehHUfHN86CBDc5wf2
+ ZB08ey4FQU4JOi4kN4t20W01aBOhLbYiPdX+zBarT/T/DKsodvQVOwqQ8ygBe7LBA0U+ylWdj1Q
+ anPA2ps4rc5Xg4PiG9TH+kfTYAx7EZEdSh6NwVgpltPR9LCfP9ZGRAYLbpklweC0PN/au2MfceE
+ 0R18HLVtA646E8t+6RcRu3YbSzI3WFuo/TmkFprrnGIGdKcgk2hcWUK+TxgDrLw6w1sa1w0SukR
+ bd+OFCA/GB1dDemPTLj38xOuI64ea6oRdWGIBwjgPja5YcG9T4TX1XlAK8aHTcV3Scw5x9OS8iN
+ lbjyokQrzrA84NRERbA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 adultscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0
+ priorityscore=1501 phishscore=0 impostorscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300029
 
-Thank you for your contribution! Sashiko AI review found 10 potential
-issues to consider:
-- [High] arm64: dts: qcom: maili: invalid and unparsed iommu-ranges on
-  dcp_virtio
-- [High] arm64: dts: qcom: maili: undocumented compatibles and
-  unallocated VirtIO ID
-- [High] arm64: dts: qcom: maili: dcp-power outside soc@0 breaks enum
-  and dma-ranges
-- [High] arm64: dts: qcom: maili: iommus on virtio display-subsystem
-  never attached
-- [Medium] arm64: dts: qcom: maili-mtp: regulator_late_cleanup() turns
-  off panel VDD
-- [Medium] arm64: dts: qcom: maili: missing DCP reserved-memory regions
-  in maili.dtsi
-- [Medium] arm64: dts: qcom: maili-mtp: sde_dsi pinctrl claims
-  unreferenced gpio209
-- [Low] arm64: dts: qcom: maili-mtp: duplicate tlmm block and raw
-  drive-strength
-- [Low] arm64: dts: qcom: maili: DCP display nodes enabled by default in
-  SoC dtsi
-- [Low] arm64: dts: qcom: maili: undocumented raw IPCC signal ID 5 in
-  dcp-power
---
+On Tue, Dec 29, 2026 at 02:44:16AM +0000, netdev-bot+sashiko@kernel.org wrote:
 
-commit 10c545555ff44605b93501e147b6b9a051cbe244
-Author: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+[...]
 
-arm64: dts: qcom: maili: Add DCP support
+> Should the three backplane bits be cleared after the PMA read, or the new
+> modes be described and justified in the commit message?
 
-This commit adds the DCP power-notify wrapper, VirtIO-MMIO transport,
-display subsystem, and DSI endpoints to maili.dtsi, along with the
-Novatek NT37802 panel, panel VDD regulator, and display pinctrl states
-in maili-mtp.dts.
+1.11 does also report 1000BASE-KX, 10GBASE-KX4 and 10GBASE-KR. The
+driver only supports the BASE-T MDI, and aqr_config_aneg() can only
+advertise BASE-T modes, so v3 will clear them after the PMA read and
+say so in the commit message.
 
-> diff --git a/arch/arm64/boot/dts/qcom/maili-mtp.dts b/arch/arm64/boot/dts=
-/qcom/maili-mtp.dts
-> index a5d6f4107290b..be890f28a63a2 100644
-> --- a/arch/arm64/boot/dts/qcom/maili-mtp.dts
-> +++ b/arch/arm64/boot/dts/qcom/maili-mtp.dts
-> @@ -34,6 +34,19 @@ chosen {
->  		stdout-path =3D "serial0:115200n8";
->  	};
-> =20
-> +	display_panel_vdd: regulator-display-panel-vdd {
-> +		compatible =3D "regulator-fixed";
-> +		regulator-name =3D "display-panel-vdd";
-> +		regulator-min-microvolt =3D <1100000>;
-> +		regulator-max-microvolt =3D <1100000>;
-> +		startup-delay-us =3D <233>;
-> +		gpio =3D <&pmd8028_e1_gpios 2 GPIO_ACTIVE_HIGH>;
-> +		enable-active-high;
-> +		regulator-boot-on;
-> +		pinctrl-0 =3D <&sde_disp0_vdd_active>;
-> +		pinctrl-names =3D "default";
-> +	};
+> The old list also provided ETHTOOL_LINK_MODE_MII_BIT through
+> phy_gbit_features. Only TP is kept here, and the commit message doesn't
+> mention MII being dropped. Is that intended?
 
-[Severity: Medium]
-Will regulator_late_cleanup() turn off display_panel_vdd 30 seconds after
-late_initcall_sync?
+Yes. The PHY has no MII port, and the PMA read doesn't set it, as for
+the other Aquantia PHYs that use it. I'll mention it in the commit
+message.
 
-display_panel_vdd probes via regulator-fixed with regulator-boot-on and
-without regulator-always-on, so of_get_regulation_constraints() enables
-REGULATOR_CHANGE_STATUS.  Because its only consumer (panel@0) cannot probe
-in this kernel, use_count remains 0 and regulator_late_cleanup() will drive
-pmd8028_e1_gpios pin 2 low, cutting panel exvdd while bootloader or DCP
-scanout may still be active.
+pw-bot: cr
 
-[ ... ]
-
-> +&pmd8028_e1_gpios {
-> +	sde_disp0_vdd_active: sde-disp0-vdd-active-state {
-> +		pins =3D "gpio2";
-> +		function =3D "normal";
-> +		input-disable;
-> +		output-enable;
-> +		bias-disable;
-> +		power-source =3D <2>;
-> +		qcom,drive-strength =3D <2>;
-> +	};
-> +};
-
-[ ... ]
-
-> +&tlmm {
-> +	sde_te_active: sde-te-active-state {
-> +		pins =3D "gpio86";
-> +		function =3D "mdp_vsync";
-> +		drive-strength =3D <2>;
-> +		bias-pull-down;
-> +	};
-> +
-> +	sde_te_suspend: sde-te-suspend-state {
-> +		pins =3D "gpio86";
-> +		function =3D "mdp_vsync";
-> +		drive-strength =3D <2>;
-> +		bias-pull-down;
-> +	};
-
-[Severity: Low]
-Should these new pin states be merged into the existing &tlmm block in
-maili-mtp.dts instead of appending a duplicate &tlmm node?
-
-The newly added phandle overrides (&dcp_dsi0, &dcp_intf1_out,
-&pmd8028_e1_gpios, &pmh0110_d_e0_gpios, &pmh0110_f_e0_gpios, and &tlmm)
-are also appended unsorted after &usb_hsphy, and display_panel_vdd is
-placed between chosen and clocks.  In addition, sde_disp0_vdd_active uses
-raw qcom,drive-strength =3D <2> instead of PMIC_GPIO_STRENGTH_MED, and
-sde_te_active and sde_te_suspend are identical definitions.
-
-[ ... ]
-
-> +	sde_dsi_active: sde-dsi-active-state {
-> +		pins =3D "gpio210", "gpio209";
-> +		function =3D "gpio";
-> +		drive-strength =3D <8>;
-> +		bias-disable;
-> +	};
-> +
-> +	sde_dsi_suspend: sde-dsi-suspend-state {
-> +		pins =3D "gpio210", "gpio209";
-> +		function =3D "gpio";
-> +		drive-strength =3D <2>;
-> +		bias-pull-down;
-> +	};
-> +};
-
-[Severity: Medium]
-Why do sde_dsi_active and sde_dsi_suspend claim gpio209 when panel@0 only
-references gpio210 in reset-gpios?
-
-In pinctrl-maili.c, gpio209 is an egpio-capable QUP2 SE4 pin (assigned to
-qup_i2c12_data_clk and qup_uart12_default in maili.dtsi).  Muxing it to
-function =3D "gpio" causes msm_gpio_set_mux() to set egpio_enable, claiming
-APPS ownership away from any remote subsystem and creating a pinmux
-conflict if QUP2 SE4 is enabled.  If gpio209 does not control a panel
-signal, it should be dropped from these states; otherwise it should be
-referenced by the panel node.
-
-> diff --git a/arch/arm64/boot/dts/qcom/maili.dtsi b/arch/arm64/boot/dts/qc=
-om/maili.dtsi
-> index 081cf052c77ac..238634efc9138 100644
-> --- a/arch/arm64/boot/dts/qcom/maili.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/maili.dtsi
-> @@ -6939,4 +6939,58 @@ timer {
->  			     <GIC_PPI 11 IRQ_TYPE_LEVEL_LOW>,
->  			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW>;
->  	};
-> +
-> +	dcp-power {
-> +		compatible =3D "qcom,dcp-power";
-> +		#address-cells =3D <2>;
-> +		#size-cells =3D <2>;
-> +		ranges;
-
-[Severity: High]
-Does placing dcp-power directly under / outside /soc@0 prevent child
-enumeration and bypass the SoC dma-ranges?
-
-of_platform_bus_create() only recurses into nodes matching
-of_default_bus_match_table, so without a driver calling
-of_platform_populate(), dcp_virtio (virtio@9be8000) is never instantiated.
-Even if populated later, placing it under / without dma-ranges causes
-of_dma_configure_id() to miss the 36-bit dma-ranges on /soc@0, leaving
-bus_dma_limit and dma_range_map unset.
-
-The IP-specific node name dcp-power also violates the Devicetree Sources
-rule requiring generic node names, and overriding interrupt-parent =3D <&ip=
-cc>
-here forces dcp_virtio to reset interrupt-parent =3D <&intc> instead of
-using interrupts-extended.
-
-[Severity: Low]
-Should dcp-power and the DCP display nodes set status =3D "disabled" in
-maili.dtsi and be enabled per board in maili-mtp.dts?
-
-Leaving them enabled by default in the SoC dtsi exposes any Maili board
-without a wired DSI panel to an active dcp-power node with an unconnected
-dcp_intf1_out endpoint, and causes qcom_ipcc_setup_mbox() to allocate an
-IPCC mailbox channel unconditionally.
-
-[Severity: Medium]
-Does Maili DCP firmware require no-map reserved-memory entries in
-maili.dtsi?
-
-Sibling SoC hawi.dtsi shares the same memory@a0000000 base and surrounding
-reserved-memory map, and reserves 0xa0000000..0xa0480000 right below
-soccp@a0480000 for dcp-dtb@a0000000 and dcp@a0080000.  maili.dtsi leaves
-that 4.5 MiB region unreserved; if Maili DCP firmware uses it and the
-bootloader does not inject reservations, Linux will map normal RAM over
-DCP firmware memory.
-
-> +
-> +		mboxes =3D <&ipcc IPCC_MPROC_DCP 5>;
-> +		interrupt-parent =3D <&ipcc>;
-> +		interrupts =3D <IPCC_MPROC_DCP 5 IRQ_TYPE_EDGE_RISING>;
-
-[Severity: Low]
-Should the raw IPCC MPROC signal ID 5 be defined as a named
-IPCC_MPROC_SIGNAL_* constant in include/dt-bindings/mailbox/qcom-ipcc.h?
-
-Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml points to that
-header for signal IDs, which currently only defines 0 through 3, and all
-other IPCC MPROC consumers in arch/arm64/boot/dts/qcom/ use named macros.
-
-> +
-> +		dcp_virtio: virtio@9be8000 {
-> +			compatible =3D "virtio,mmio";
-> +			reg =3D <0x0 0x09be8000 0x0 0x1000>;
-> +			interrupt-parent =3D <&intc>;
-> +			interrupts =3D <GIC_ESPI 956 IRQ_TYPE_LEVEL_HIGH>;
-> +			iommus =3D <&apps_smmu 0x15a3 0x0>;
-> +			iommu-ranges =3D <0x0 0x84000000 0x0 0x04000000>;
-> +			dma-coherent;
-
-[Severity: High]
-Does iommu-ranges fail dtbs_check and leave the firmware IOVA window
-unenforced at runtime?
-
-Documentation/devicetree/bindings/virtio/mmio.yaml restricts
-additionalProperties to object nodes, so dtbs_check rejects iommu-ranges.
-Nothing in drivers/of/, drivers/iommu/, or drivers/virtio/ parses
-iommu-ranges (DMA windows use dma-ranges via of_dma_get_range(), and IOVA
-reservations use memory-region with iommu-addresses via
-of_iommu_get_resv_regions()), so virtio_mmio_probe() requests a full
-64-bit DMA mask without enforcing 0x84000000..0x88000000.
-
-That range also lies entirely within the existing no-map reserved-memory
-node dsm_partition_1_mem (0x83500000..0x88680000) without any
-memory-region linkage.
-
-> +
-> +			display-subsystem {
-> +				compatible =3D "virtio,device34";
-
-[Severity: High]
-Do qcom,dcp-power, virtio,device34, and novatek,nt37802 (plus
-exvdd-supply) lack DT bindings and drivers in the tree, and does
-virtio,device34 encode an unallocated VirtIO device ID?
-
-virtio_device_of_init() formats the compatible with "virtio,device%x", so
-virtio,device34 specifies hexadecimal ID 0x34 (decimal 52), which is not
-allocated in include/uapi/linux/virtio_ids.h (the highest defined ID is
-VIRTIO_ID_MEDIA =3D 48).  Without bindings or drivers for these compatibles,
-dtbs_check fails and the DCP display stack cannot probe.  In addition,
-qcom,dcp-power omits a SoC-specific compatible string.
-
-> +
-> +				iommus =3D <&apps_smmu 0x400 0x2>;
-
-[Severity: High]
-Will the apps_smmu stream IDs 0x400 and 0x402 declared on
-display-subsystem ever be attached to an IOMMU domain?
-
-virtio_bus has no .dma_configure callback and is absent from
-iommu_buses[] in drivers/iommu/iommu.c, so of_iommu_configure() never
-runs for virtio child nodes.  On qcom,maili-smmu-500, qcom_smmu_cfg_probe()
-keeps boot-valid SMRs in S2CR_TYPE_BYPASS until a Linux IOMMU client
-attaches, leaving boot-active display streams permanently in bypass mode
-and breaking display DMA translation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-b4-jshekha=
-r-maili-dcp-enable-v3-0-eef0f904c981@oss.qualcomm.com?part=3D2
+Shawn
