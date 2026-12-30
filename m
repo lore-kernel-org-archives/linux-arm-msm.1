@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798628418;
-	b=DkFY9lcWVm4MfwljcBeRDQyLjbyCS5TNIH0w2fHjRDGJJbdrwjDGXjf86oVD3ZFoCr6V
-	 7J2VJ53QP3t4wvp6hqVUo0LjOMNYcxwGpj8qsb2BD/CL8ExGx1fG4+thJ8Emi4tEak36v
-	 fnBLuwk54RwKnvPoTNq83MvSD6T5klpMCKttUfqDDogI0nIwTeobooVl9Josml2MbiJoS
-	 iLx+RHnVVFHAJnoQezLdfER7NFZg6Ua7S5B1c/vySq1ElJVFDfowJxYBDEtJHBtC2riSv
-	 82umtfyzajsnEcOolDt6++qWo3jAsI+PqPDu+q5o3nSl5evBGnIfdniDHZ8u+DDwEfA==
+	t=1798628690;
+	b=hZr0xnurZN53RS/w36lVbGIMwNZGdF1fPfhia8HjU9VF7a1Od9M6ITJl5USPPK1kmZ5Q
+	 ycz4LxPekeQq91Zz9AyecExIe71StY668AlZuIhQzigxYNu5DUSm0gVAcui3Yswf5k5iS
+	 FQSJ+T5RURaVCiVZizE6ozZJqc07If7gjYWW+RqV95VxeD7AVeYuS4EMFTRHYaeN7u8D4
+	 irX68c5hffb8E2sRj6uUdKgv/ZFYkPQdL1VdfZnh+hA+lV5huVIoU7iHfzAQoWrONtZmk
+	 YyKQBrdi2YF2IEdbq4E4/0W0CVNXCOiXtkJOJenHjoBA0c28N8NAvSgN1bRq5+lhKbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798628418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628690;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=yJceMwLEM7L2gsrgwZ7sUTS47QaYkCxNXqu9c14qbZI=;
-	b=ek1yAYrk630pTUhmXemeo3HUhf5PG2eIfHvB1eA0mXfbZeBqzlcmD0izQ3v/kFYqgTsk
-	 nnz1CPvejC228YJWGm3xf/LSIWQOQ41upL0OTCDjc8h7ny2UlU0SzXPSbv5pagXwUYHrN
-	 aWoZ+vgDSuR+HoEq5D6a5uS+J5g2mq/rFJ2iMFn1bUcSOga3Rp4S0rx8jKEFEqs9hk/QC
-	 HadTMMGdwbsDY0JC7lzCrULnjHcoTs4K8EVgxuvFuFOnEzvJaEF8WNefzLZl5GGK8KLhA
-	 Yyn2WsF5PY5kywR5a1RT8XvC1Pd8H6jn02D4qTLF0PeCRpxdHExrcSrVeVEk3GKPutQ==
+	bh=av5MPcdQz003oAIv06hdGEtJmarcY3JI7mm/5m78Ww8=;
+	b=b4nasmc+jEPEJPxB2a/XIS6OsuEpP5Gqv8urkfeN37XhXISIH/DnDI8y5iwZK/3j47ne
+	 T/CPiZoiRjuOwSR8soz5nCSnw8nFeLgJ39G5NThu353PjzCjiUhYPSMwh6hCozSDBA02X
+	 Y08GNKvDwARw3dAvwVFpNFAhpP/f3J9M+ybfJIBjwwEIdR1XTZZTCtx5mQBSxll5oyTQN
+	 pWjbpiHTExjqVAiMHF18kj8Myj07VXCsHu/TzBq5Yx2XDfjGstLyn5vRg7Qidn4k0yXzA
+	 qx2Z12kMQuFHyF/BmIC/u35z6yBbXwEn3eg7Pc7LiTJevzYfeOXoPQoWc1sz4kw1LMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLAjN5Vn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcNvzjIv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DE35606A682;
-	Wed, 30 Dec 2026 11:00:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4D1606A31F;
+	Wed, 30 Dec 2026 11:04:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZLAjN5Vn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF5F51F000D9;
-	Wed, 30 Dec 2026 11:00:17 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcNvzjIv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9577E1F000D9;
+	Wed, 30 Dec 2026 11:04:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798628417;
-	bh=yJceMwLEM7L2gsrgwZ7sUTS47QaYkCxNXqu9c14qbZI=;
+	s=k20260515; t=1798628689;
+	bh=av5MPcdQz003oAIv06hdGEtJmarcY3JI7mm/5m78Ww8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZLAjN5VnlSGDHpJ1nr8TMt9yaiD711EwWWNinVcHZsMBcz/bXBuFvoUfmTxV7wozZ
-	 D17bAHLjFuzZOnxJ2aYBHJJseFMsqEAXPVDkQol8BNvJhl/9gb5pc/qOLVsu8/1xt4
-	 EFCxV6XaTc6qfvFpv4F2XWaBrNQHoG7D4d1oE2HwqdLL0EAR5kG8iEXMSqwDDcdtRv
-	 KlM9IbkEJhjBFQHjvOSBVbXVfzOwTbQ+zZ6JVJyKBtyrDL/3JVndoMlAETlf4wO6MJ
-	 UQkqZW6x68g0kICg6ppPokU+cZMPVGx0cwS3o+emDGwdDhV/vVP5pWnDeNSZJbTspa
-	 8+Uoq/ZSrQM/w==
-Message-ID: <sashiko-outbox-292739@kernel.org>
+	b=lcNvzjIvJHgdsjYjxLNm+a6Le9x5rkavsHra77A7oRQ8P88obnDTxJHlCFrPOK0Hj
+	 cn2VuP+rQ5cOaiNErr1qHOTAaoZU11325IOlZf0XYcHhcf1V4gBu15nNTwsY4PU6kr
+	 A1JriocNIIHbBr/Z6FLYir7Av4WSWnpvB93Cmcx5XHjl40YPzTTpSwyGNlwrw8YbRl
+	 z9zAGShV0s26Q1zQ8zLOlu+7z052gcFOwnF3TFZWbaCpugAsF0ijVQ2daWrK7OE5uy
+	 z4y8AWwGdynQ1v2AuMAWZFJ5d7RQKptC/hJCl7k/wYeGoMmERTOOA167L1BAz6tdXN
+	 PbjvDr38WEfUA==
+Message-ID: <sashiko-outbox-292743@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/6] usb: typec: qcom-pmic-typec: wait for CC
- debounce in get_cc()
+Subject: Re: [PATCH v6 2/6] usb: typec: qcom-pmic-typec: drop the software
+ CC debounce
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Vladislav Poplavskiy" <vladislav.poplavskiy2004@gmail.com>
 Cc: linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261230120000.62001-2-vladislav.poplavskiy2004@gmail.com>
+In-Reply-To: <20261230120000.62001-3-vladislav.poplavskiy2004@gmail.com>
 References: <20261230120000.62001-1-vladislav.poplavskiy2004@gmail.com>
- <20261230120000.62001-2-vladislav.poplavskiy2004@gmail.com>
+ <20261230120000.62001-3-vladislav.poplavskiy2004@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,66 +61,77 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 11:00:17 +0000
+Date: Wed, 30 Dec 2026 11:04:49 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] usb: typec: qcom: missing TCPM re-notify after -EBUSY in
-  get_cc()
+- [Medium] usb: typec: qcom: missing or-rid-detect-change IRQ for
+  TYPEC_DEBOUNCE_DONE
 --
 
-commit f7f07d072ff089c00deb156f8cf32af0361f4168
+commit 7d70625bd0d72a3302812496000344f9f4459b01
 Author: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
 
-usb: typec: qcom-pmic-typec: wait for CC debounce in get_cc()
+usb: typec: qcom-pmic-typec: drop the software CC debounce
 
-This commit updates qcom_pmic_typec_port_get_cc() to check
-TYPEC_DEBOUNCE_DONE and TYPEC_STATE_MACHINE_STATUS_REG while attached,
-returning -EBUSY if hardware debounce is still in progress or reporting
-open on disconnect.
+This commit removes the 2 ms software CC debounce timer, the
+debouncing_cc flag, and the CC interrupt filter from the Qualcomm PMIC
+Type-C port driver, relying on the hardware TYPEC_DEBOUNCE_DONE check in
+qcom_pmic_typec_port_get_cc() instead.
 
 > diff --git a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c b/drivers=
 /usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> index d433fc3e7e563..ea2376e681543 100644
+> index ea2376e681543..b5d9ef4d24b6d 100644
 > --- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
 > +++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
-> @@ -388,6 +388,19 @@ static int qcom_pmic_typec_port_get_cc(struct tcpc_d=
-ev *tcpc,
->  	if (!attached)
->  		goto done;
-> =20
-> +	if (!(misc & TYPEC_DEBOUNCE_DONE)) {
-> +		/* CC_ATTACHED can still be set after unplug. */
-> +		ret =3D regmap_read(pmic_typec_port->regmap,
-> +				  pmic_typec_port->base + TYPEC_STATE_MACHINE_STATUS_REG,
-> +				  &val);
-> +		if (ret)
-> +			return ret;
-> +		if (val & TYPEC_ATTACH_DETACH_STATE)
-> +			return -EBUSY;
-> +
-> +		goto done;
-> +	}
+
+[ ... ]
+
+> @@ -257,8 +241,7 @@ static irqreturn_t pmic_typec_port_isr(int irq, void =
+*dev_id)
+>  		break;
+>  	case PMIC_TYPEC_CC_STATE_IRQ:
+>  	case PMIC_TYPEC_ATTACH_DETACH_IRQ:
+> -		if (!pmic_typec_port->debouncing_cc)
+> -			cc_change =3D true;
+> +		cc_change =3D true;
+>  		break;
+>  	}
 
 [Severity: Medium]
-Can returning -EBUSY here leave TCPM stuck in its previous CC state once
-hardware debounce completes?
+Can TCPM miss a debounced CC state indefinitely if a CC interrupt fires
+while hardware CC debounce is still in progress?
 
-tcpm_pd_event_handler() clears port->pd_events before calling get_cc() and
-drops TCPM_CC_EVENT without retrying when get_cc() returns non-zero.  In
-this driver, tcpm_cc_change() is only called from pmic_typec_port_isr()
-for PMIC_TYPEC_CC_STATE_IRQ and PMIC_TYPEC_ATTACH_DETACH_IRQ.
+When qcom_pmic_typec_port_get_cc() returns -EBUSY because
+TYPEC_DEBOUNCE_DONE is clear, tcpm_pd_event_handler() discards
+TCPM_CC_EVENT without scheduling a retry:
 
-Although qcom_pmic_typec_port_start() enables TYPEC_DEBOUNCE_DONE_INT_EN
-and TYPEC_STATE_MACHINE_CHANGE_INT_EN, the debounce-done interrupt
-(or-rid-detect-change / PMIC_TYPEC_OR_RID_IRQ) is omitted from
-pm8150b_port_res and unhandled in pmic_typec_port_isr().
+drivers/usb/typec/tcpm/tcpm.c:tcpm_pd_event_handler() {
+	...
+		if (events & TCPM_CC_EVENT) {
+			enum typec_cc_status cc1, cc2;
 
-If no further cc-state-change or attach-detach interrupt arrives after
-debounce finishes, the port stays stuck until another event such as
-replugging the cable.  Should the driver handle PMIC_TYPEC_OR_RID_IRQ to
-call tcpm_cc_change(), or schedule a deferred retry on -EBUSY?
+			if (port->tcpc->get_cc(port->tcpc, &cc1, &cc2) =3D=3D 0)
+				_tcpm_cc_change(port, cc1, cc2);
+		}
+	...
+}
+
+qcom_pmic_typec_port_start() enables TYPEC_DEBOUNCE_DONE_INT_EN in
+TYPEC_INTERRUPT_EN_CFG_2_REG, and
+Documentation/devicetree/bindings/usb/qcom,pmic-typec.yaml documents
+IRQ 0 (or-rid-detect-change) as delivering tCCDebounce done.
+
+However, pm8150b_port_res omits or-rid-detect-change
+(PMIC_TYPEC_OR_RID_IRQ), qcom_pmic_typec_port_probe() discards
+platform_get_irq(pdev, 0), and pmic_typec_port_isr() has no case for
+PMIC_TYPEC_OR_RID_IRQ.
+
+If the hardware does not separately re-assert cc-state-change or
+attach-detach once TYPEC_DEBOUNCE_DONE sets, attach or Rp current
+changes can be lost.  Wiring or-rid-detect-change into pm8150b_port_res
+and pmic_typec_port_isr() would notify TCPM when debounce completes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230120000.6200=
-1-1-vladislav.poplavskiy2004@gmail.com?part=3D1
+1-1-vladislav.poplavskiy2004@gmail.com?part=3D2
