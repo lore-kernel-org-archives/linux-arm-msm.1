@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635255;
-	b=2sDZInEQXztmAh/rEBo1E/19uGrrRZqUipTBxYjIvHh/3hU3+guWeG18JpdwVPFvlfYT
-	 ttp+lVzoJUIvNFo7ivBUG26ADTp7ZFFuUsocz1OOrhV4+BeX2WmmJ/I/fXR8LTvFxeMO7
-	 KixExje7NKhWWVPImy6j8sT+aqf0Ysg/Ww3HSVhSnBr/NnB7mde320YBSnh64la2VJD6k
-	 4TXFCpuF/TbZwsMNAhp9u5twZCFP+ABDxntUSkuYIOtk0ipXcbhPlnSr9h5vukLnmYVEy
-	 tvN4FRbUCFoDQWN77ZQvMB1tLSg5vA9kAgz4MsogIA7A0QqeEgTnDZDSqB0g5T1BKRw==
+	t=1798635258;
+	b=K71RJIl4CbgggmHNY846BWCtlRd3p8N5IVWJ5LofdM0QC1zh5SbAY2PYJ/NKPpej7HFC
+	 UGGcLvqHpUTbI2vwGBQrr41a2Kod54l79PvvAp7lfcWz1dleH4wJll9y7aCuVJiwu+lNQ
+	 gp2MGgmxilHF8AuHC/odxboA/gQh0KXbsXAB20qV+lYtzEt3Z+hwntra3+pzY9cKG6XiW
+	 VBQzeoN/oVDU2rqVz8dX/DJS43nqqXLmxJ3NMbesyvr+nzxDKMfdopvwu9wRViUGkHpau
+	 FrxdxauvLVtu4/QYKStbgKXQalR6hr1J176wVRWn6QpF3QZz6kOJlIXs1BG2rZpuufw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635255;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4fxr9ZHmg1ZptAa00UoGQWJDhO3zA/yEzUPzXMYNVaA=;
-	b=mbYsfSV+F0t+mnVlDDijjYRI69+Zx1B+1v/fYyD0MlOiE9UYj8FZCo2ObKAYveKkqFi9
-	 lrBfgvzp+Cva4zlmLqDLA6HybdpuemHwIPLM5Kue1t0HNBrWLw/CcV7MyxKeXdpQlW1hn
-	 uxEXUE5u6b6AZBeHZKYK4NdaTRqaajedVkGIvJBHHfyw7IwjnJgnKWNKX7c58SKj3TWsx
-	 IaW1oNTzvDLjxHMtMDUh1q5Oxs1Pt+3JuZyjMg5uYuqcnu5DLULQFc6G0DCds8vnBKHAF
-	 zNAB9rlX2DIjxzYwSVhXbtUOebQiKTk76s+A9/NzcYHXmhsOT8t77f3nfSvmRfP1tZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635258;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7WRmco2bzJyVYmf1gpAb4BMY1W5zoTg9Fk4wMV55kzo=;
+	b=iwg0sQaa9obRSlDxN46DB894SuhizlCaBxr7BBGIYShYtTLJ0agu1HYaNZFQhaKvTzD2
+	 4mxhQERZNsno474URqKK9ieF5gkZzdXA3C6KRJkI0DQHKWqqhwQwjWRgUPB8v/WJO0cTC
+	 KHl+zsiQTmB7pi91tIZOlFD2ATQUHzW05hx6Plvmfey2Ga3djFPDXkXlwJ//aPZMmPqbz
+	 gF+h9Bu4rDX6fKWlR6inkPUXG9yKHBlKo7b7eQ7bJSaE9LzomZ4k0GOVZ0eH/j8Mc1oXC
+	 CUi5jBnMdIG3C44wD1aINzkMXvxHtVyU8hn3o0ONFo06yhSN+g5MJJOqLV+3l43j8LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKCDUofF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6HVKgiJ;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A701F606A31F;
-	Wed, 30 Dec 2026 12:54:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B41F606A683
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 12:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B41F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jKCDUofF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64CC51F000D9;
-	Wed, 30 Dec 2026 12:54:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798635255;
-	bh=4fxr9ZHmg1ZptAa00UoGQWJDhO3zA/yEzUPzXMYNVaA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jKCDUofFj5YCeL7f807niu6Nd35fTGd2mMXQ2z1vNCE0hB6oNmroPCDhyfSQ7Z0sR
-	 EblDbTK7Z6QHDPiMgdZRZq2Msmu7sVlZJHFwGq0ETHjaqggWHQVHnY14oSCx9hyoA4
-	 jZFXeEKoFC0wAkJNgItJnG/NnqcheiRNDQYxdrEt8ynRbSDDlm5MICqUsvR/L1yxSz
-	 eP813cK8+j4ABaMGvTGwrWBkmkLI6VFIoAwklrrAK0bScfRFUAndqa2gWRrgk9nRe8
-	 LJA45w+T/KpPZ3txPYppO5obO4yTAft/kDzvH2+CsnIS4OyN7IVNC47OV9lhkip7Q8
-	 wA4jE2Xt6Ue9w==
-Message-ID: <sashiko-outbox-292820@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] scsi: ufs: propagate HCE, ICE, and Hibern8 enable
- errors
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sirius Crimson" <crimson1984@foxmail.com>
-Cc: linux-scsi@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-2-dd133bd72a8e@foxmail.com>
-References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
- <20261230-ufs-mcq-qcom-fixes-v1-2-dd133bd72a8e@foxmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x6HVKgiJ
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso67301665e9.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 04:54:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798635256; x=1799240056; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7WRmco2bzJyVYmf1gpAb4BMY1W5zoTg9Fk4wMV55kzo=;
+        b=x6HVKgiJAo8aG7XnD9/gLD6I4RHV589jefkJaZAIv7vdZ+do2UZ6IQ13E7QG88LaEX
+         imbIY2hcdJb4KENvRJTOYCbiuQWkHnruHvb4HLqsPLHVvsrfVV0qcRG2K2hyNn9sGl18
+         iTlQsJhMFv4vOhK1rGDpp1x8fkJVBmYgJSNzddlINMeYRy3SncthixLGQtK3lOFZ2NSL
+         RcRkRPg/hQYtZM16ehkmK3AkKAS2zNtiZUl2HsleaGxQ3dvBVxH5DqkfAHqZAx0VoDLK
+         GvYhsGtP088sbZ6loEArbBDVCXgatYJ1RLAwkdG7dbejJ2IYjJpEM936EgxzRrSnVBcy
+         vw/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798635256; x=1799240056;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7WRmco2bzJyVYmf1gpAb4BMY1W5zoTg9Fk4wMV55kzo=;
+        b=zFblcwCNUZzGSUZCz5jVT8wjt2xOSIrdoaSlFOxXZVkwlgII+cMQ7deZxMDZohIzX+
+         harnmR7XrIfXYvXrQ/RNZ3xOONLq+7XbQhO5OTUD2gx11yqsktVrIbhUUi5/158w4zJs
+         qsby6z/2b13JvxUV+Fj0XgDwYNvvgyifFfpYeTqmgSzZ/bb1UQflqD1TW8ZdW6ro6j4h
+         H792auOp0DZpTGk/62vOYWowmA4jZhp0Brep/ZOCvKvmxdU9I/Jyi250T8iaTaINY/8n
+         F4asK6suJPu4M6TlQe4g+METm6gx1q4UShMfqWZPpvDaH+VRtRbNfR57jYDIxzSQhSYP
+         PNEg==
+X-Forwarded-Encrypted: i=1; AL+hErF0E2/Mpvh1rkK3WUA+RWTV7nY6wk1WpnYPm276KX3MaMj5vTTGB/cO+EuPylLlCCjkuQADOrP5jIJngcFa@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+e/QLodgjTrMEx01RHX91lym+2ER50cF0DyPytRfo2NUFe/98
+	3PmXQWiQb5jgKDBFXHFlBfwy4wX0ZF14rtqMn1lpm6hnosrEPf+dKcWX
+X-Gm-Gg: AZFdTZdMQEiyxqqgCPYDcCswgyNhOg1Kwk/up+v7zheyC0q9gJ3h+TSqN78NBbuw6be
+	5xXFO6p4k5u2YAQ2yWw+PDV4OLsE+UevJ9zH9dP/pxGBOX4LBTkBTt6vTiS34SeMMWz7Y+UmT14
+	5Ei2VNQWnXRC7NaMC84jWY8GbRONCb+NyPRTKbfP0h1eg7mgjBGONRgPU5OLFX2lypieE52Hcff
+	wSBPAAU6dGifezE8qPUp6KViuRUjv1bAcHdIvvq67yaKqGM35MGeb+NyXSXpAE7Ca34l+8RjIPh
+	vx0m7/j4XVJSlgFMBAyeYq/d228+JS0FWgshlIUzfFvtt95w3DhKUv3WEKxWpKNVlUf3F8YIeso
+	DNPGwWioDriSu0mXYUxfx4ClLHqMvx3xTkvl5kFaloH6lynh1F9lz0AbSc/nuj/pH58ewYXmQFF
+	JoA4DIH6oT3zokE7j8QFROJYlwuXWcbkOyEi6nOr+piIaUtuuocX79WJYPW9rf/FKli5puRRd1g
+	7QLkJNSH9eHb9dQzTjAwE+5y7SJ1dNq1RCfm2MJW9c0QHZADjzC8nIoOCPZ4DjRyHxdoXnMdUj7
+	yOl82OAs3suYSXFsQgZW+3eTzaS7zQ2PKryhdBMXOcs7Iv1JS88qbGDlVTw3ZJQL3Er/So6qMRv
+	XFY2gR5AOlWFAAXcwgAe8m735yVREVakzAYjG0w==
+X-Received: by 2002:a05:600c:3e87:b0:4bd:945e:e134 with SMTP id 5b1f17b1804b1-4bdcf8cfb56mr390668235e9.25.1798635255231;
+        Wed, 30 Dec 2026 04:54:15 -0800 (PST)
+Received: from JakeStone ([72.251.215.6])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm735341565e9.11.2026.12.30.04.54.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 04:54:14 -0800 (PST)
+From: Amit Bashan <bsnmyt594@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Philipp Weber <kernel@phwe.de>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Chris Lew <christopher.lew@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Christopher Griffin <christophergriffin05@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	Amit Bashan <bsnmyt594@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] soc: qcom: qmi_encdec: bound decoder reads by the remaining input
+Date: Wed, 30 Dec 2026 14:53:28 +0200
+Message-ID: <20261230125328.142311-1-bsnmyt594@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,162 +102,367 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 12:54:15 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] scsi: ufs: positive UIC errors from ufshcd_hba_enable() break
-  runtime PM
-- [Low] scsi: ufs: missing Fixes trailers for bug-fix commit
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [High] scsi: ufs: host: off-by-one tick error in check_hibern8()
-  polling logic [1]
---
+qmi_decode() walks the receiving driver's element table and reads what
+the table and the lengths found in the message dictate. It does not
+check each read against how much of the message is left. The loop
+condition guarantees one byte. A pass of the loop may then read a
+three-byte TLV header, a one- or two-byte array length, the basic
+elements themselves (their count times elem_size bytes), or a struct or
+a string out of tlv_len bytes, where at the top level tlv_len comes
+from the message and is not compared with the input. A message that
+ends early can be read past its end, and what is found there is then
+copied into the decoded structure handed to the client driver.
 
-commit 59b600376a5121f951fd3f3f94be245c5730e4cb
-Author: Sirius Crimson <crimson1984@foxmail.com>
+Bound each read where it is made:
 
-> scsi: ufs: propagate HCE, ICE, and Hibern8 enable errors
->
-> Host-controller enable and inline crypto engine (ICE) setup paths drop
-> failures and leave the controller or ICE in an inconsistent state:
->
-> - ufshcd_hba_execute_hce() and ufshcd_hba_enable() discard errors from
->   ufshcd_vops_hce_enable_notify() on both PRE_CHANGE and POST_CHANGE.
-> - ufs_qcom_ice_enable() drops qcom_ice_enable() return values, and
->   ufs_qcom_hce_enable_notify() and
->   ufs_qcom_fw_managed_hce_enable_notify() ignore the ICE enable and
->   Hibern8 check results.
-> - ufs_qcom_check_hibern8() returns the raw positive TX_FSM_STATE value
->   instead of a negative errno when the link fails to reach Hibern8.
->
-> Propagate these errors end to end and return -ETIMEDOUT from
-> ufs_qcom_check_hibern8() when TX_FSM_STATE is not TX_FSM_HIBERN8.
->
-> Tested on Xiaomi MIX Flip (SM8650, UFS 4.0 with ICE enabled).
->
-> Codex was used to assist with drafting the patch and commit message;
-> the changes were reviewed and verified by the author.
->
-> Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
+ - qmi_decode_basic_elem() takes the number of input bytes left and
+   returns -EFAULT if the read does not fit; all its callers pass it;
+ - a TLV header is only read when three bytes are left;
+ - a struct or a string is refused when its tlv_len exceeds the input
+   left, which also covers "tlv_len -= data_len_sz" wrapping when a TLV
+   is shorter than its own array length field;
+ - the characters of a string are bounded by tlv_len less its length
+   prefix;
+ - qmi_decode_message() refuses a buffer shorter than a QMI header.
+   qmi_handle_message() already drops such packets, so this only
+   protects other users of the exported function, of which the tree
+   has none.
 
-[Severity: Low]
-This fixes several pre-existing error-handling bugs in HCE, Hibern8, and ICE
-setup.  Should this include the corresponding Fixes tags?
+The length of a top-level TLV is deliberately not compared with the
+input for basic elements. The existing code decodes messages whose TLV
+length does not match the element it carries, and this change keeps
+decoding every message that was decoded from within its buffer, with
+the same result. A message the old code read past is now refused, with
+one of the new rate-limited messages and the existing "failed to decode
+incoming message" line: a transaction waiting for it completes with the
+error, and a message meant for a handler is dropped without the handler
+being called. Some messages that already failed now fail with -EFAULT
+instead of another error code.
 
-  Fixes: 5c0c28a84af9 ("ufs: Allow vendor specific initialization")
-  Fixes: 81c0fc51b7a7 ("ufs-qcom: add support for Qualcomm Technologies Inc=
- platforms")
-  Fixes: 39bf2d83b54e ("scsi: ufs: Add quirk to enable host controller with=
-out hce")
-  Fixes: 56541c7c4468 ("scsi: ufs: ufs-qcom: Switch to the new ICE API")
-  Fixes: ad44cf1b2845 ("scsi: ufs: ufs-qcom: Add support for firmware-manag=
-ed resource abstraction")
+A valid message that is longer than the receive buffer of its handle
+arrives cut to the size of the buffer. If the cut goes through a TLV
+that the receiver's table describes, or through the three header bytes
+of any TLV, the old code reads past the buffer and this change refuses
+the message. An optional TLV that the table does not know, cut behind
+its header, is skipped as before. A cut between two TLVs is not
+noticed, before or after this change.
 
-> diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-> index 08cbba9aac97a..105a8bddbb3de 100644
-> --- a/drivers/ufs/core/ufshcd.c
-> +++ b/drivers/ufs/core/ufshcd.c
+Two drivers in mainline have a receive buffer that is smaller than
+their longest message: pd-mapper (81 bytes with the QMI header, where a
+crash report takes up to 333) and the IPA server (20 bytes, where an
+INDICATION_REGISTER request takes up to 27). With its TLVs in the order
+of the table, a crash report that does not fit is cut inside its reason
+string; a request with four or five of its optional fields is cut
+inside the header of the fourth. In both cases the old code reads past
+the buffer and still calls the handler, and with this change alone the
+message is refused. Crash reports of that size occur:
+commit 641f6fda143b ("soc: qcom: pd-mapper: Fix element length in
+servreg_loc_pfr_req_ei") quotes the decoder's error message for a
+reason of 81 characters, which the table did not allow until then.
 
-[ ... ]
+These two patches enlarge the buffers and have to be applied before
+this one:
 
-> @@ -5259,9 +5261,7 @@ static int ufshcd_hba_execute_hce(struct ufs_hba *h=
-ba)
->  	/* enable UIC related interrupts */
->  	ufshcd_enable_intr(hba, UFSHCD_UIC_MASK);
-> =20
-> -	ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
-> -
-> -	return 0;
-> +	return ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
->  }
+  soc: qcom: pd-mapper: Make room for the crash report
+  net: ipa: Make room for a full INDICATION_REGISTER request
 
-[Severity: Medium]
-Can positive UIC status codes returned here break runtime PM?
+Stable kernels need them too, each where its problem exists: pd-mapper
+has been in the tree since v6.11, and the request has had five optional
+fields instead of three since v5.13.
 
-hce_enable_notify callbacks such as ufs_qcom_check_hibern8() (when
-ufshcd_dme_get() fails) can return positive UIC command result codes
-(1..0xFF from ufshcd_wait_for_uic_cmd()).  On runtime resume from
-UIC_LINK_OFF_STATE, ufshcd_wl_runtime_resume() -> __ufshcd_wl_resume() ->
-ufshcd_reset_and_restore() -> ufshcd_host_reset_and_restore() ->
-ufshcd_hba_enable() propagates that positive value straight to rpm_resume().
+With the two patches, both buffers hold the longest message. The
+receive buffers of the other QMI users in mainline hold the longest
+message that their tables describe, except the sample client in
+samples/qmi: its buffer is 7 bytes short of the longest data response,
+which in the order of its table is cut inside the service name and is
+refused by this change too.
 
-rpm_resume() reverts ufs_device_wlun to RPM_SUSPENDED on any non-zero retur=
-n,
-but still runs rpm_idle() and returns the positive value to callers.
-rpm_get_suppliers() and pm_runtime_resume_and_get() only treat negative
-values as errors, so consumer SCSI LUNs can become RPM_ACTIVE while their
-supplier ufs_device_wlun stays suspended and hba->ufshcd_state is
-UFSHCD_STATE_ERROR.
+Qualcomm's downstream msm-4.14 kernel has carried similar bounds since
+2023 ("soc: qcom: qmi_encdec: out of bound check for input buffer").
 
-Normalizing ret > 0 to -EIO in ufs_qcom_check_hibern8() and at the
-ufshcd_hba_enable() or __ufshcd_wl_resume() boundary would prevent positive
-hardware status codes from reaching the runtime PM core.
+Kernels up to v6.19 need adjustments. Older kernels lack more of this
+file's history; in v6.17 to v6.19 it lacks exactly these three commits:
 
-[ ... ]
+  commit 5a6d033c4905 ("soc: qcom: check QMI basic element error codes")
+  commit d9c83903be08 ("soc: qcom: fix QMI encoding/decoding for basic
+  elements")
+  commit fe099c387e06 ("soc: qcom: preserve CPU endianness for
+  QMI_DATA_LEN")
 
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 47fc785612ada..82db9cc4f35b2 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
+The first added the error checks after the basic-element reads, which
+the new -EFAULT return of qmi_decode_basic_elem() relies on; the other
+two rewrote lines that this patch changes or carries as context. The
+third also makes the encoder read a 32-bit length from the client's
+structure, so a kernel that takes these three also needs
+commit da994db94e60 ("remoteproc: sysmon: Correct subsys_name_len type
+in QMI request"), which changed sysmon's 8-bit length field to match.
 
-[ ... ]
+Testing: on UML x86_64 with generic KASAN, a KUnit test that decodes a
+short message from an exact-size buffer reports a slab-out-of-bounds
+read in qmi_decode_basic_elem() without this change and passes with it.
+In userspace, the file was compiled unchanged, before and after this
+change, against stub headers and run on 21.9 million generated messages
+(well-formed, truncated, with a byte or a TLV length altered, with bytes
+removed or inserted, with an unknown TLV added, with TLVs duplicated or
+swapped, and random), each message and each destination placed against
+an inaccessible page. Where the old code succeeded without reading past
+the message (14.3 million) the new code returns the same value and the
+same decoded structure; where the old code returned an error (4.7
+million) or read past the message (2.9 million) the new code returns an
+error. The new code never faulted, and a build of it under
+AddressSanitizer, run on 4.9 million of these messages in exact-size
+buffers, reported nothing. The element tables of that test were written
+for it, not taken from in-tree drivers, and the host was little-endian.
+Compile-tested with W=1 on x86_64 and i386 (COMPILE_TEST), on arm64
+(defconfig) and on UML x86_64.
 
-> @@ -445,9 +448,9 @@ static int ufs_qcom_check_hibern8(struct ufs_hba *hba)
->  		dev_err(hba->dev, "%s: unable to get TX_FSM_STATE, err %d\n",
->  				__func__, err);
->  	} else if (tx_fsm_val !=3D TX_FSM_HIBERN8) {
-> -		err =3D tx_fsm_val;
-> -		dev_err(hba->dev, "%s: invalid TX_FSM_STATE =3D %d\n",
-> -				__func__, err);
-> +		err =3D -ETIMEDOUT;
-> +		dev_err(hba->dev, "%s: invalid TX_FSM_STATE =3D %u\n",
-> +			__func__, tx_fsm_val);
->  	}
-> =20
->  	return err;
+The receive buffers were checked in userspace too. The longest message
+that the tables describe was computed for every QMI handle in mainline
+that receives messages, and compared with the buffer that
+qmi_handle_init() allocates for it. INDICATION_REGISTER requests with
+one to five fields and crash reports of up to 286 bytes were run
+through the old and the new code with the tables of both drivers. With
+the buffer sizes before the two patches, the old code read past the
+buffer for every message that did not fit and the new code refused it;
+with the sizes after them, both decoded every message. Valid IPA and
+pdr messages with an added optional TLV that the tables do not know
+were run through both as well: cut in front of that TLV or inside its
+value and, for pdr, also inside its header. The results are the ones
+described above for these cuts.
 
-[Severity: High]
-This problem wasn't introduced by this patch, but the polling loop earlier
-in ufs_qcom_check_hibern8() [1] can overwrite a successful read or
-skip the final check on the timeout boundary:
+The problem was found with the help of an AI assistant (Anthropic's
+Claude), and Claude Mythos 5.1 and 5.2 wrote this patch, its
+description and the tests. Claude Opus 5.6 wrote the checks of the
+receive buffers.
 
-drivers/ufs/host/ufs-qcom.c:ufs_qcom_check_hibern8() {
-    ...
-		if (err || tx_fsm_val =3D=3D TX_FSM_HIBERN8)
-			break;
+Fixes: 9b8a11e82615 ("soc: qcom: Introduce QMI encoder/decoder")
+Cc: stable@vger.kernel.org # see patch description, needs two other patches first and adjustments for <= 6.19
+Signed-off-by: Amit Bashan <bsnmyt594@gmail.com>
+---
+Changes in v2:
+- Use my real name in the From: and Signed-off-by: lines.
+- Philipp Weber pointed out [1] that v1 changes only the decoder, not
+  the receive buffers. The description now says what the change means
+  for messages longer than the buffer, names the two patches that have
+  to be applied first, and says how that was checked and which tool
+  wrote those checks; the stable tag mentions the two patches. The code
+  is unchanged.
+- v1: https://lore.kernel.org/r/20261221173015.381607-1-bsnmyt594@gmail.com/
 
-		/* sleep for max. 200us */
-		usleep_range(100, 200);
-	} while (time_before(jiffies, timeout));
+Please do not apply this patch on its own. Philipp Weber wrote [2] that
+v2 of his series [1] will carry it in place of patch 2, after his
+pd-mapper patch. The IPA patch [3] is part of a series for the net tree
+and has to be merged before this one as well. As posted, the IPA patch
+is not marked for stable.
 
-	/*
-	 * we might have scheduled out for long during polling so
-	 * check the state again.
-	 */
-	if (time_after(jiffies, timeout))
-		err =3D ufshcd_dme_get(hba,
-				UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
-					UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)),
-				&tx_fsm_val);
-    ...
-}
+Philipp Weber tested v1, which has the same code, in QEMU with KASAN
+and the larger buffers for pd-mapper and IPA [2]. He writes that both
+drivers still answer a message whose unknown optional TLV does not fit
+into the buffer, that KASAN reports an out-of-bounds read with the old
+decoder when a known TLV is cut at the end of the buffer, and that this
+patch rejects that message. He also compared the two decoders in
+userspace with the message tables of pdr, ipa, ath10k and uaudio: every
+test message that the old one accepts without reading past the end gave
+the same result. For the sample client he writes that the old decoder
+reads past its buffer and that the response is rejected with this
+patch.
 
-If the loop observes TX_FSM_HIBERN8 and breaks out, but the thread is
-preempted past timeout before the time_after() check, the fallback read runs
-anyway and can overwrite the successful state.  Conversely, if the loop
-exits when jiffies =3D=3D timeout, neither time_before() nor time_after() h=
-olds
-and the fallback read is skipped.
+[1] https://lore.kernel.org/r/20261229114547.322819-1-kernel@phwe.de/
+[2] https://lore.kernel.org/r/20261230104810.549508-1-kernel@phwe.de/
+[3] https://lore.kernel.org/r/20261228-ipa-four-fixes-v1-3-644f89377e7d@gmail.com/
 
-Now that ufs_qcom_hce_enable_notify() propagates errors from
-ufs_qcom_check_hibern8(), this can abort UFS link startup and leave the
-storage device inaccessible.  (ufs_hisi_check_hibern8() has the same
-pattern.)
+qmi_encdec.c is the same in v7.0, v7.1, v7.2, v7.3, v7.4-rc7 and v7.4,
+and in the stable releases 7.0.14, 7.1.13, 7.2.15 and 7.3.7, so this
+patch applies to them as it is, and so do the two buffer patches. On
+v6.17, v6.18 and v6.19, and on 6.18.66, the three commits listed above,
+applied in that order, give that same file, and this patch then applies
+there too; the two buffer patches apply there as they are. That was
+tried by applying the patches; nothing was built or run on those
+kernels except v7.4-rc7, and stable releases newer than these were not
+looked at. linux-6.18.y has had the backport of da994db94e60 since
+6.18.19. linux-6.12.y, 6.6.y, 6.1.y, 5.15.y and 5.10.y have other
+versions of the file. For them, or if the three commits are not wanted
+in 6.18.y, I can send a backport.
 
-[1] https://sashiko.dev/#/bug/linux-b34c59d4-8a18-41cf-89cc-812c070be72a
+The KUnit test and the userspace reproducer are not posted:
+Documentation/process/security-bugs.rst asks that reproducers are not
+shared publicly. They went to the maintainers in a separate message on
+21 December, after v1. The programs of the receive buffer checks were
+written later and are not in that message.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-ufs-mcq-qc=
-om-fixes-v1-0-dd133bd72a8e@foxmail.com?part=3D2
+The tests ran on x86_64 only. For arm64 the patch was compiled, not run,
+and nothing was run on Qualcomm hardware.
+
+ drivers/soc/qcom/qmi_encdec.c | 71 +++++++++++++++++++++++++++++------
+ 1 file changed, 60 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/soc/qcom/qmi_encdec.c b/drivers/soc/qcom/qmi_encdec.c
+index 28ce6f130b6ac..a605face83a5b 100644
+--- a/drivers/soc/qcom/qmi_encdec.c
++++ b/drivers/soc/qcom/qmi_encdec.c
+@@ -508,6 +508,7 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
+  * @buf_src: Buffer containing the elements in QMI wire format.
+  * @elem_len: Number of elements to be decoded.
+  * @elem_size: Size of a single instance of the element to be decoded.
++ * @src_len: Number of bytes of wire format available at @buf_src.
+  *
+  * This function decodes the "elem_len" number of elements in QMI wire format,
+  * each of size "elem_size" bytes from the source buffer "buf_src" and stores
+@@ -516,13 +517,24 @@ static int qmi_encode(const struct qmi_elem_info *ei_array, void *out_buf,
+  * function returns the number of bytes of decoded information.
+  *
+  * Return: The total size of the decoded data elements, in bytes, on success or
+- * negative errno on error.
++ * negative errno on error. -EFAULT if @src_len is less than
++ * @elem_len * @elem_size.
+  */
+ static int qmi_decode_basic_elem(void *buf_dst, const void *buf_src,
+-				 u32 elem_len, u32 elem_size)
++				 u32 elem_len, u32 elem_size, u32 src_len)
+ {
+ 	u32 i, rc = 0;
+ 
++	/*
++	 * elem_len is a table constant or a count taken from the message and
++	 * elem_size a table constant. Neither says how much input is left.
++	 */
++	if ((u64)elem_len * elem_size > src_len) {
++		pr_err_ratelimited("%s: %u element(s) of %u byte(s), %u byte(s) of input left\n",
++				   __func__, elem_len, elem_size, src_len);
++		return -EFAULT;
++	}
++
+ 	for (i = 0; i < elem_len; i++) {
+ 		switch (elem_size) {
+ 		case sizeof(u8):
+@@ -632,13 +644,13 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
+ 				sizeof(u8) : sizeof(u16);
+ 		if (string_len_sz == sizeof(u8)) {
+ 			rc = qmi_decode_basic_elem(&val8, buf_src,
+-						   1, string_len_sz);
++						   1, string_len_sz, tlv_len);
+ 			if (rc < 0)
+ 				return rc;
+ 			string_len = (u32)val8;
+ 		} else {
+ 			rc = qmi_decode_basic_elem(&val16, buf_src,
+-						   1, string_len_sz);
++						   1, string_len_sz, tlv_len);
+ 			if (rc < 0)
+ 				return rc;
+ 			string_len = (u32)val16;
+@@ -656,8 +668,10 @@ static int qmi_decode_string_elem(const struct qmi_elem_info *ei_array,
+ 		return -EFAULT;
+ 	}
+ 
++	/* string_len fits tlv_len, but behind a length prefix there is less */
+ 	rc = qmi_decode_basic_elem(buf_dst, buf_src + decoded_bytes,
+-				   string_len, temp_ei->elem_size);
++				   string_len, temp_ei->elem_size,
++				   tlv_len - decoded_bytes);
+ 	if (rc < 0)
+ 		return rc;
+ 	*((char *)buf_dst + string_len) = '\0';
+@@ -726,6 +740,17 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 			return decoded_bytes;
+ 
+ 		if (dec_level == 1) {
++			/*
++			 * The loop test promises one byte, a TLV header
++			 * is three.
++			 */
++			if (in_buf_len - decoded_bytes <
++			    TLV_TYPE_SIZE + TLV_LEN_SIZE) {
++				pr_err_ratelimited("%s: TLV header, %u byte(s) of input left\n",
++						   __func__,
++						   in_buf_len - decoded_bytes);
++				return -EFAULT;
++			}
+ 			tlv_pointer = buf_src;
+ 			QMI_ENCDEC_DECODE_TLV(&tlv_type,
+ 					      &tlv_len, tlv_pointer);
+@@ -756,17 +781,19 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 		}
+ 
+ 		if (temp_ei->data_type == QMI_DATA_LEN) {
++			u32 left = in_buf_len - decoded_bytes;
++
+ 			data_len_sz = temp_ei->elem_size == sizeof(u8) ?
+ 					sizeof(u8) : sizeof(u16);
+ 			if (data_len_sz == sizeof(u8)) {
+-				rc = qmi_decode_basic_elem(&val8, buf_src,
+-							   1, data_len_sz);
++				rc = qmi_decode_basic_elem(&val8, buf_src, 1,
++							   data_len_sz, left);
+ 				if (rc < 0)
+ 					return rc;
+ 				data_len_value = (u32)val8;
+ 			} else {
+-				rc = qmi_decode_basic_elem(&val16, buf_src,
+-							   1, data_len_sz);
++				rc = qmi_decode_basic_elem(&val16, buf_src, 1,
++							   data_len_sz, left);
+ 				if (rc < 0)
+ 					return rc;
+ 				data_len_value = (u32)val16;
+@@ -774,6 +801,13 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 			memcpy(buf_dst, &data_len_value, sizeof(u32));
+ 			temp_ei = temp_ei + 1;
+ 			buf_dst = out_c_struct + temp_ei->offset;
++			/*
++			 * At the top level tlv_len is the sender's figure and
++			 * may be smaller than the size of the length field just
++			 * read, in which case this wraps. Basic elements do not
++			 * use it; a struct or a string does and is refused
++			 * below.
++			 */
+ 			tlv_len -= data_len_sz;
+ 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
+ 		}
+@@ -788,6 +822,20 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 			return -ETOOSMALL;
+ 		}
+ 
++		/*
++		 * A struct or a string is decoded out of the tlv_len bytes at
++		 * buf_src. At the top level that is the length from the TLV
++		 * header, which nothing has compared with the input yet.
++		 */
++		if ((temp_ei->data_type == QMI_STRUCT ||
++		     temp_ei->data_type == QMI_STRING) &&
++		    tlv_len > in_buf_len - decoded_bytes) {
++			pr_err_ratelimited("%s: element 0x%x of %u byte(s), %u byte(s) of input left\n",
++					   __func__, temp_ei->tlv_type, tlv_len,
++					   in_buf_len - decoded_bytes);
++			return -EFAULT;
++		}
++
+ 		switch (temp_ei->data_type) {
+ 		case QMI_UNSIGNED_1_BYTE:
+ 		case QMI_UNSIGNED_2_BYTE:
+@@ -797,7 +845,8 @@ static int qmi_decode(const struct qmi_elem_info *ei_array, void *out_c_struct,
+ 		case QMI_SIGNED_4_BYTE_ENUM:
+ 			rc = qmi_decode_basic_elem(buf_dst, buf_src,
+ 						   data_len_value,
+-						   temp_ei->elem_size);
++						   temp_ei->elem_size,
++						   in_buf_len - decoded_bytes);
+ 			if (rc < 0)
+ 				return rc;
+ 			UPDATE_DECODE_VARIABLES(buf_src, decoded_bytes, rc);
+@@ -901,7 +950,7 @@ int qmi_decode_message(const void *buf, size_t len,
+ 	if (!ei)
+ 		return -EINVAL;
+ 
+-	if (!c_struct || !buf || !len)
++	if (!c_struct || !buf || len < sizeof(struct qmi_header))
+ 		return -EINVAL;
+ 
+ 	return qmi_decode(ei, c_struct, buf + sizeof(struct qmi_header),
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.53.0
+
