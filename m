@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798655871;
-	b=bRKdKeo3PP9911CkBEEAe/78+roKrTW5l4c1DvmiCqTMgfq7vD6aWGNT+ULH0Ec+MfjW
-	 MQ1Ip3oZDJRKBQLAKqvc4cVHkJVz3CpsUUUSiHgQ63nt3vJy2rARNSdJHjeEHUKxzfjpf
-	 DRa7I3HiLAZlOWATiYpgetl3UrbqTwJFeheivnFYqtiDxvXsfJBWc8X1Etgj9Ack7phl/
-	 NWs35KfQ2xJ7EhFU3DJUdSRYTWqmf+nCjU5JbFkumgXKCSvn121IJ7jA4l0wb6beS7U2v
-	 Z2H9neBEb/YzErUgAehrg9NNXz3Lc432i9I4Ss8hpTGlnLnxW1MiW9yaO7gkYF6+8KA==
+	t=1798655872;
+	b=JJRmnqub02LN/Y7Yj82gk16DtNxskf2EalOrpI7DrYFfSSKiuQnxYtotd281T3mb6IdB
+	 xIF90KhkOHJ9UR0sDkIsR21O/tjLyxmA74nEMYJWGZg7CQaKjtD11pK+eA3/45JCtYSKD
+	 Lb1b0tpZPZ1MN/GaRwP5bZWv1Ldct6EAn5Hv21ljZa3lvvZvFHyZfoPVe9Koi0I+bYSPe
+	 Sv7tVxC2PdymjTjNGjMlhKcf3S1Wr//Z4m4ZUNLGAWkVI1B468Wv03xV/S7L31Z+z0SPG
+	 RsUcGN5rvvcz+kwOP/JBXawRKletUE3H17+CoKK4eN/4nCVn2AkhcTf1EGI+9Ot/rRw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655872;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F146r+ACeAn0VijFKAnSXrL7yDJue+g0ySBH/jz7UBE=;
-	b=qW4YO49N6MNUBCimg/A463kIRXOwBsiEXpMEijBqhH6+j/+3PO+8OGnfOKaBjFpEaCmz
-	 mOpIN4/uCTBrkztGyuV2KezlyYICJ3XKPjMvfT0gDB951QSM16hprt+kDpc6Vh0gsMSaX
-	 1DyScVdxnn5QKPD8ea6h/tMPw3ilCOFVQPcMVsSzdAqeYD3y6RrlCkkcXXX34VlHtfTbV
-	 atN1z5Q9TV1/eoM5L4+TdKOu/ZjjFSJ4oFY4XkSkWaIes4jmRUqmWdPuvHiXTxq97sDVb
-	 5/O3oVOprzEjuPk5dw+pkUciVSFa6/A2oLq+XVw5KdYpxZ9HTty7aDw2P1U1LFkRcqg==
+	bh=0MMYUU7HDbNdDTWLwxzVvQibt/ck5YumYfRRnYyzFB0=;
+	b=1A1S5dSC8x3ixNqVj21JIcn9ohVK1ruU6uzF303XtLwYLVjrp7k/a9giJ5Pwo1Ph4AKR
+	 3bHdBSr6/XzKj9HTrytPMObthCIU9+Rns5n2Qi2juWXVFuSW6RmtP0pY4e/sWEf91WaNG
+	 bFbiElBZRH5K2ctq0SZGabU7hBApd78n1oThIZeYdsxEhRsUZnhjluFFaRbxTz84D2xF6
+	 W5eAm7pEQLhN9E0HdDAWo9PYlJC0Lof9S8bpKSFCLx8wToMp/b6lnAFeAgxUFkY+Y6XK4
+	 bEcmgwbFK6my/tTyC7bF8n3cv78CkCAGR2pudM16E0qjtJYxyfIGPM080CPr2gEvjUQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkmSh98l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGwZNKVP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D79606A683;
-	Wed, 30 Dec 2026 18:37:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8480A606A697;
+	Wed, 30 Dec 2026 18:37:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZkmSh98l
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGwZNKVP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798655871;
-	b=ANk1NRRv4UOsdALcZdaT0cjq387iu+AB1vX7rInIulsnYNmn0vpaxe6bJU+wENJDGrl7
-	 aGnZVR5UX6oOYkFoNum6geLrDSShvrHyjDukzK3HxkquvFLz+gJtxGcyBd5YrFD695jAy
-	 T4dr4u60qW+mxHbI7mt3kV9jP4JqsjuVvNWQXbDxo+F17AnDfPm8YiBax1hyKpqx69FM5
-	 BiBWVU01hJZr6SixgtZqOywOwiaKKEgm+Dz3FvHoC12XDwWDTNO8hutk89/xGEMaXhpu5
-	 lQealueTVUtoCUsb4fg1z2Il5uh+ym/mbyNxmQzDdGOzyLAP7Gx32uDbYE0E9bE2HCA==
+	t=1798655872;
+	b=221gGckI/unZ0VAMSKxl4PWs4xq/CXS6NhIRBuvzVAocCcTLr28thIbzwNwrZX3+MiZK
+	 d0pzJzeXuky10euQY4en2kbHbIxnr24ASedtPgbKB2L5TCn/yZxheujLti+1B+Je6gNVb
+	 ENVVTrOpZ1OfN6pMdD9F8Z+xbfA97CwJYm5dswegiet06YlWaavMjE+xoNmv1ec0aysEb
+	 gTBAm+hM5/Xcd7S+KYErit94FghDgOb0USBNX2qGF2KlsgB9eBGfw92kEACWmXgNUHmKf
+	 c1y0dfxpHz/o4oK+Xgjdmd4YSpLv6NnZs3BypfexyfgK1Kb4Zcb5v033Q7h7hIZG4hg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798655871;
+	c=relaxed/relaxed; t=1798655872;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F146r+ACeAn0VijFKAnSXrL7yDJue+g0ySBH/jz7UBE=;
-	b=QkNivIlBCtRYpY2GR0t12eUnxoeW6CeinPhvTdF57fSeTcWxZk4Oh75WjY9POT3XLEuZ
-	 EyJOOBV+kZ3H672+aM8qVbP3l2ViVFwAB9+PL2utHnjrZXZ7gvun+g3qfrJ5AAB0syG4f
-	 dKEgWSfSxBoHDnvU1tnvw4jKsXMQujDYooe+GjKi6JCFSjV4y3h3QucweruIQLz5UxSZT
-	 kdi09nTGuYqzxzgcxbdIbOwrjRXQNj0SHwZe2jftVjIjxwrHT+E2C0ldhrvUkWVOjo3gk
-	 1Jx8sFdrHRY3FGxL8B0F2yZzgQmE5yuoVL9sXRfNtAwZwBucCQF3YsRJqf52ZC65jlg==
+	bh=0MMYUU7HDbNdDTWLwxzVvQibt/ck5YumYfRRnYyzFB0=;
+	b=sEo92bradJ2X6QMV+6rvRGVdGV+I/9v1zX2g/GwVHTVld+/hsyeh37Slen5FehT/cYjP
+	 vpAzKo5q7rBjJdvTZwBwPIEKuD4PCnQqstwqrnlOxkXOdItcSY7WBVm86ZKgcBvCfpH0W
+	 D4jbk/IqpEb7KfcK6tiJiax0nikfyKMlimh93izaCaEBTObap/aFVvTGoegF2XW0Wl5qg
+	 0f2gBAGaKegheY7r9Xgy58yYa/IKeWQR305+DpK7LTz8K+QlSwzMSYr+MqbxdRIonvxCY
+	 x8R9ZxMju3+uh6QrQGoIIocTB1B8TTk00d9cosoywLON+FaKR+tulr3hgw3GTk5usDg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 03AFD1F000CE;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7BC261F00935;
 	Wed, 30 Dec 2026 18:37:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655871;
-	bh=F146r+ACeAn0VijFKAnSXrL7yDJue+g0ySBH/jz7UBE=;
+	s=k20260515; t=1798655872;
+	bh=0MMYUU7HDbNdDTWLwxzVvQibt/ck5YumYfRRnYyzFB0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZkmSh98lrezgVaDey5Zb1OrN73IACs8VKyi/kt/f6huORqrAShARAQzPqDNNAfp53
-	 QquH2XPiu7aQ7ZBaL3mF8nktWAxMLJ8CqtwRSJoP1Lwd0nqmoLPnSRRFleMNKSFxkq
-	 fvb2YtcDzw1wtSGxvQAvbRfGhiDWXHKytDBBM5Ltaz89WF3tHzdE3KeaG6LuvlmQoh
-	 xmALhFmJl+Spi44crScEdIokDFCVEtK25eVOmQQ0G8pQ+7jhRAM2qn23DUqAR0GSpH
-	 KelNxAUSTuDgCGiwXx4PsqIMi/3U3xocoRAF9grykw98JQWF7l8E+obX47LhPxN8/b
-	 k8QQiyJ9ozrZg==
+	b=XGwZNKVPL/yIbtg1OoOYRFaQIn1v+03WXbuycceiRvtLnIGkPgYL+TfiFXIeWG3KA
+	 hpebJ52HbSbnMlcqSmTvctv5t7M5Wg8aT4q0KOd8o4waIg5ZU1mWDMJ4HSAcmoCsuJ
+	 oiYZnfpDBflSmiBJyhXD4uCB36gKxIsI91S1wHW3wx6hz03hiImosA8xd9iY9dIfsy
+	 yn1/DfsRxg2C6wHKpGi8Rtu0E/85/bz9klHXlBelSOQtOtYP0uPwIoKxW6Hhfxq0ct
+	 HdH1SvaAuClQbwkE0FQ0vD9P8ueUzdrKxZL4sojLZmc79f4dAgNFFl9yKkygSv+5Vz
+	 LMVuOTRrs0RQg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8099E58C08;
-	Wed, 30 Dec 2026 18:37:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0413158C19;
+	Wed, 30 Dec 2026 18:37:51 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 12:37:50 -0600
-Subject: [PATCH net v2 1/4] net: ipa: Reset the right slots of the filter
- tables
+Date: Wed, 30 Dec 2026 12:37:52 -0600
+Subject: [PATCH net v2 3/4] net: ipa: Make room for a full
+ INDICATION_REGISTER request
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-ipa-four-fixes-v2-1-b62d77b7ea6a@gmail.com>
+Message-Id: <20261230-ipa-four-fixes-v2-3-b62d77b7ea6a@gmail.com>
 References: <20261230-ipa-four-fixes-v2-0-b62d77b7ea6a@gmail.com>
 In-Reply-To: <20261230-ipa-four-fixes-v2-0-b62d77b7ea6a@gmail.com>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -96,11 +96,11 @@ Cc: Manivannan Sadhasivam <mani@kernel.org>, Philipp Weber <kernel@phwe.de>,
  stable@vger.kernel.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655869; l=2301;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655869; l=2130;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=g79Rzp8Kk+83bAGBA7gvHFOU+lBvd9dTGgu1Qa4/Oo0=;
- b=DybWc1eKKOcmr5yE+x5Yn0zlIAc1kHg8KfQjK6+8JIU5rvBY2j1iMjaulDRlj4ktKAU9xH592
- 7m/hEeT6r3QAmWTnzrmwkXlBCB0CS4dIOBP0DqZ9XwnfqyMMw53IB08
+ bh=owhXcAL8D0cM1LKxTTKtpMprRqbeTbvlDTDSGdtMCxk=;
+ b=kyyumoVhMqx7crlodaJUNyiBsjg8g8yPBDdMn+8/W1Ysp0lI9y+tzcSh1M05yliKW7Ts4pTUt
+ 2LQVLys2qhXD5WzRZjZAFbBmbnbxm3YNR9b3dEwtTCbRYlXkNUFscYR
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
@@ -111,62 +111,53 @@ Content-Transfer-Encoding: 7bit
 
 From: Christopher Griffin <christophergriffin05@gmail.com>
 
-A filter table starts with a bitmap of the endpoints that support
-filtering, followed by one slot for each bit set in it, in the order of
-the endpoint IDs. ipa_filter_reset_table() passes the endpoint ID to
-ipa_table_reset_add() where the index of the slot is needed. The two
-differ unless the filtering endpoints are numbered from 0 without a gap,
-which is not so for any supported version.
+An INDICATION_REGISTER request takes up to 20 bytes since two more
+optional fields were added to its description, up from 12. The maximum
+size of a message the QMI server receives was left at 8.
 
-The function runs after the modem has crashed. The slots of the modem's
-endpoints then keep pointing to rules in memory that the modem used to
-manage, and unused entries are written instead. For IPA v5.0 and v5.5 the
-write for endpoint 15 is past the end of the table: it replaces the
-endpoint bitmap at the start of the next table, or the first entry of the
-hashed IPv4 routing table, with the address of the zero rule.
+qmi_handle_init() makes its receive buffer at least as large as a QRTR
+control packet, which is 20 bytes, and the 7 byte QMI header has to fit
+as well. That leaves 13 bytes, enough for three of the five optional
+fields. A request with more of them is cut off, and as qmi_decode() does
+not check that a whole field header is left before it reads one, it can
+read a few bytes past the end of the buffer.
 
-Count the slots while walking the bitmap.
+No modem is known to send more than three of the fields. But the server
+does not check who sent a request, so any local process can send one with
+all five through QRTR, without privileges. Philipp Weber tested this in
+QEMU, with a simulated GSI, and got this report without the patch and
+none with it [1]:
+
+  BUG: KASAN: slab-out-of-bounds in qmi_decode+0x166/0x7f0
+  Read of size 2
+
+Set the maximum to the size of the largest request, as the comment above
+it says. This only makes room for valid requests. It does not make
+qmi_decode() safe against malformed messages.
 
 Found by reading the code.
 
-Fixes: 2b9feef2b6c2 ("soc: qcom: ipa: filter and routing tables")
+Fixes: 6ec7a9c2e8be ("net: ipa: extend the INDICATION_REGISTER request")
 Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/netdev/20261229113745.322359-1-kernel@phwe.de/ [1]
 Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- drivers/net/ipa/ipa_table.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/net/ipa/ipa_qmi_msg.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ipa/ipa_table.c b/drivers/net/ipa/ipa_table.c
-index 4e4a3f8aa..1d83c65e9 100644
---- a/drivers/net/ipa/ipa_table.c
-+++ b/drivers/net/ipa/ipa_table.c
-@@ -236,6 +236,7 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 	u64 ep_mask = ipa->filtered;
- 	struct gsi_trans *trans;
- 	enum gsi_ee_id ee_id;
-+	u16 slot = 0;
+diff --git a/drivers/net/ipa/ipa_qmi_msg.h b/drivers/net/ipa/ipa_qmi_msg.h
+index 1924ac2df..d0fc73e3b 100644
+--- a/drivers/net/ipa/ipa_qmi_msg.h
++++ b/drivers/net/ipa/ipa_qmi_msg.h
+@@ -34,7 +34,7 @@
+ #define IPA_QMI_DRIVER_INIT_COMPLETE_RSP_SZ	7	/* <- server handle */
  
- 	trans = ipa_cmd_trans_alloc(ipa, hweight64(ep_mask));
- 	if (!trans) {
-@@ -245,7 +246,8 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 	}
+ /* Maximum size of messages we expect the AP to receive (max of above) */
+-#define IPA_QMI_SERVER_MAX_RCV_SZ		8
++#define IPA_QMI_SERVER_MAX_RCV_SZ		20
+ #define IPA_QMI_CLIENT_MAX_RCV_SZ		25
  
- 	ee_id = modem ? GSI_EE_MODEM : GSI_EE_AP;
--	while (ep_mask) {
-+	/* The table has one slot for each bit set in the endpoint bitmap */
-+	for (; ep_mask; slot++) {
- 		u32 endpoint_id = __ffs(ep_mask);
- 		struct ipa_endpoint *endpoint;
- 
-@@ -255,7 +257,7 @@ ipa_filter_reset_table(struct ipa *ipa, bool hashed, bool ipv6, bool modem)
- 		if (endpoint->ee_id != ee_id)
- 			continue;
- 
--		ipa_table_reset_add(trans, true, hashed, ipv6, endpoint_id, 1);
-+		ipa_table_reset_add(trans, true, hashed, ipv6, slot, 1);
- 	}
- 
- 	gsi_trans_commit_wait(trans);
+ /* Request message for the IPA_QMI_INDICATION_REGISTER request */
 
 -- 
 2.43.0
