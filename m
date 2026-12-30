@@ -1,57 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630913;
-	b=tTIK4plOd4IgsYHS+yPnJ3XXI4Uv5Xz/aF6AxBA+CmPbaig2eQZPYEvKoNg7gyaKKi63
-	 ss2lsFyJkisWDKnUkl9cML7upG46yGzxExmc0Oze78WaxCatcJlQUtdKyshv1loy6FpeG
-	 icuMDrzf1liHEHt5B/7YxdD9poUu44a26lJc4LzUDo62ebslIHlnhPk4g2rq0uEMCzCJv
-	 voJz4GjArDD0NyRwphAuOZBqM7+6xYaQ8T/Gm75GxhXIT3HOaQVbtloQbcX5sev1un2zV
-	 SSCPxIRl5mDql9Ao4oZyr6ZXTcZRDoG5YkddWTRhrkdIQ85X4uTEZTyWu/8X8dV5syA==
+	t=1798631496;
+	b=U7D/ltyMkbvq1AFdKH2F4HGjxLT1F/L9XWX3StkK5VgRwL1g7i2ro5M/s0enfyjYTVNC
+	 TBMIRYa2rb/o0i+aIDkUXFcLn9p5N+JGivyEdCzj8Vp9IinxBNXTtFboMvzNblKraof+e
+	 J69PIuoLnHVDz/7fB2xfbS+SBsn8auf9nOgw78G2oAiRlrYedbgkksLgGrXgRPeQDxbaJ
+	 CEHAK1JfliqYTlvnU0iqP43DM2n41BM1gPIGbYYKfo15H99EmHLXvUzsbfk0svlErAEDZ
+	 1CelKOlgXSUYg9FlmlX6dzKwS24iMcs0J49lCXFu+Uv2gtbSwgY6Dh94n9rsRhmOLCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630913;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qNgFEf5CjHUyP84Hy1nuIQXpTptLp3sPC/bqhme+Z1U=;
-	b=JZ5dc/lTdYrQR2sRnVYm2O8WNc2TnSkO7Uviu7uHvBIWsjAdVct42kdu/hx9ObrN11cr
-	 gFKIMRIc60x6ELWItPQFNAtyfzqq54RoZ9UI4fO7NQy40O20GF1QD24ROajIXhczkva94
-	 efYrSD42NLH37gXvdNPz3kZmCXBV8wmEmB4C/iLq0PWSkszBNl9EcfDf77t+cXgG6f2uY
-	 wjEn1uO7SwSBkxbbw0AUtLmSVd9rzNQUYZrxUcl1LYZ+73dvrvZBtn0bwxlYFgSSmdeNn
-	 OTSNtiypRC7dx0gNGuq2nsk8UZGQPi67ncdmgcS7FIpxM3hE7FASbDm90pgR7M8/DwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=esIk0oL1JXvfRdE121f6hBVFOU+cf8vTI0y/bculnfI=;
+	b=CquxSdvvjfUjgoZsiYL2g7tiSpBpGCpmTyKeD1M3M7Z4R4z09Z0T/tTgI/PtizVNSVww
+	 PqQEFldGFTIhg79AQv+Xjq+nkdWcmWYenxe7uQmFL30aflJMC7mCODJfYP+kz9/Ilang5
+	 1zTw7rtt/PEQiHI0OHLO1o87OCQhIUfR2KsIYrYtceYWvI2BRZmAu0tHgj/HgVZeoWLYO
+	 X7Qgs3RjkS76WvMUZPW/phzNjq09/2PkLocrBAYBmuEzRyHuMp59twxomzBri38gY+FnT
+	 NMcDcvTTRMaMqgdUd5nJwVE219TddQwdv5Q7Yg9d03bfs/KCPAlFymFjh9IVtfoTlWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8w7sxVy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAiS3ryK;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6959606A335
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 11:41:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A05606A335
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 11:51:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A05606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I8w7sxVy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75E3D1F000DE;
-	Wed, 30 Dec 2026 11:41:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798630913;
-	bh=qNgFEf5CjHUyP84Hy1nuIQXpTptLp3sPC/bqhme+Z1U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=I8w7sxVylwhGzJg6A3vOJV1oiqzbc/YcRy++zf0pBfNbS8qevUcr833jiX15U13e/
-	 TqZtxTFxMd2H32MY7EPt+kUyElyqC9cN+5AyQgQJDOpg1skQSArpJiSXbVMTPV1iwP
-	 2WORP8lmy0KuSoQ6Ifco39oyB+r34bFPodfS9qToxvkGeDI4rWy9vqblmNf+F6jQsg
-	 jCkAM9JRqutnaHskd+KYWm2N4igP+5HApnsq6Xf9ZdvL5xKmKrD5ERQuXvliCmM18Q
-	 IMEIWBQO/c86eCpAy4Ozkgr+ahROhn4xbJRx+FgimvZEHvanQVnGQxiCWkFMP0zDHE
-	 nufBZw0E8+Mlg==
-Message-ID: <sashiko-outbox-292761@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/5] media: iris: hold back input queued during a
- Gen1 decoder drain
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexandre Rapaille" <alexandre@rapaille.org>
-Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20261230-iris-gen1-seq-unchanged-v3-3-789b0ff1effa@rapaille.org>
-References: <20261230-iris-gen1-seq-unchanged-v3-0-789b0ff1effa@rapaille.org>
- <20261230-iris-gen1-seq-unchanged-v3-3-789b0ff1effa@rapaille.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAiS3ryK
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38abd15807eso1644271eec.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 03:51:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798631494; x=1799236294; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=esIk0oL1JXvfRdE121f6hBVFOU+cf8vTI0y/bculnfI=;
+        b=OAiS3ryKWup/I2RschtaD/sSae838OoJ8hIB/08IE4j4cVuvn1sAGeSvsHnMrTNBdn
+         nJn9HKwx8HyC9FC8G68WEKbmDdWhiUEhrlDIur539Z7m1P+9qxghbPD1XZKZ3algOwcq
+         Sp4AZUj6NPMGdBHRzFqb7hMHfPlsh7rKnLH9VPfGA72aRXvQOr0GTLnBtn8a31nwxHKl
+         lhqFV7mYjv8jt8BwFT2pS3jZc4xSRxGWZOY9vLEV5722xb9tT2ppCeg4bgKz9bSjTK7l
+         fDdgxzv8AiOKhED477Qt7hLAeuKzw2NspmjsrG0/fz6FMq3kWXq/lMA4+f6L5+kw4U7T
+         PBkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798631494; x=1799236294;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=esIk0oL1JXvfRdE121f6hBVFOU+cf8vTI0y/bculnfI=;
+        b=VSfcW5cQuAeikibc8FU82/Dej4nFWN6boYpxvobQo3x8L6x4rfY2sxVgFALIlgzamF
+         llz41FGfXv0wds2iJzpt9fBgYkbg5uLTH8plNNzA3EA1DjWm2FmPbMZ/T31cUipki9EW
+         XOzbU5R/vyCYDW/33ci5g4a7wOPbBMVgbd36okBaZZ8q+QiCgEfeBjkhkke/sh9V9AGb
+         4aQoDQTEgaUny4vsf6qRjKSj297ncjzdwyxgr9sxoNso2R0TyJmsniO0vT8RQFOZwfzW
+         9bLv2mOr3TMVZMJ+Z22lzT3nO/78C3pwruVJVof6oJGRO8Eh3sNrP8qS4CAiQ4raBqOr
+         grIA==
+X-Forwarded-Encrypted: i=1; AL+hErEK0CpflntVn3ET8h8rRsE8U3LFIZ21GVw9MNFDvkH6Q3VNiu9G9mxfX2HtomnGPMg5OTNSHGdjE9fIYfyf@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDkEynkJX+pjOZXkDOPXGMV8OneY9P+OAUUXqnotNMeioV2J4R
+	v+5ybcYhiyPKbvEdz8mH8TOLLKtaiM0PZK/6RuqKWDEX23Ncbp5Xnbg=
+X-Gm-Gg: AZFdTZfO6DTdkQVX35wgQogw1SZmTNLZL8HmeXBo7Pghv1iQ1QmFYtTZJMlPIFuCMtD
+	3KGcFRUPU8azSZZ5+QFsOP+S86DEng+x3UbYV6VJKjHniycTnYJTXCsZGkBoSZHPxzZwOyhf4Ru
+	jEVYyAI5+BZ6kjNXVuhPfWbFyN+0KXjdBtGpdCM9t+j6wcywvgwlDgVlFrJE29f9IrjgH1TkNhV
+	vow0aPZ02oFF0YUXwuFXfgKZbPshg8bzfxHxWeiD30PNm+fDJmUGmBKr24kjupPcI0jgWuhT+5r
+	eAlgESK+FrafSSwiX2Q2FvzIpeiOzH0iSXTjL0yLAhRUSRNU2DE7esmFc0yoG1Q82ULNVw9+i1v
+	Yqw6Z8WxzeOoq0MUNhjXL4CmM80+g1ZZ/pDvSBGo52WvASz95lcQ1MMf76QbeLvBWRgyJtS67ft
+	jrz/KZHzDHht7q72BtE4VVWPvSGRjoV7v2XejUc3bxWkrRSdz1NlG+KHiR8WHmPq8qSkemHqwPf
+	4WjRsu97IWXMYJRTUM/0b9r3pV9uxGm2PVLciWgd/dH3kRvV9GmkGfuO++ChbdyJAsu+WTpiuph
+	KxmWqZ5V3OcvU8Ltb2krnFqQSEjxTeXFbGHiX9AHPm33XuE=
+X-Received: by 2002:a05:7300:dc05:b0:38a:45de:f6d5 with SMTP id 5a478bee46e88-38b182d2085mr35000958eec.7.1798631494391;
+        Wed, 30 Dec 2026 03:51:34 -0800 (PST)
+Received: from localhost ([2a09:bac5:3faa:11c3::1c5:155])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm84036987eec.3.2026.12.30.03.51.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 03:51:33 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Philipp Weber <kernel@phwe.de>
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Courtney Cavin <courtney.cavin@sonymobile.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] net: qrtr: Don't let remote nodes change local services
+Date: Wed, 30 Dec 2026 17:20:37 +0530
+Message-ID: <20261230115104.41816-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261229135304.454244-1-kernel@phwe.de>
+References: <20261229135304.454244-1-kernel@phwe.de>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,140 +110,24 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 11:41:53 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] media: iris: UAF on m2m_ctx via iris_inst_change_state()
-  during close
-- [Medium] media: iris: data race on hold_input in
-  iris_hfi_gen1_sys_event_notify()
---
+On Tue, Dec 29, 2026 at 02:53:01PM +0100, Philipp Weber wrote:
+> Murali, if you have already started on this, please let me know.
 
-commit 08ecb7e6a51b1154de8ef6c47f781a359c2ceb61
-Author: Alexandre Rapaille <alexandre@rapaille.org>
+Hi Philipp,
 
-media: iris: hold back input queued during a Gen1 decoder drain
+I haven't started on this, so please go ahead. Thanks for picking it up.
 
-This commit adds a hold_input flag on decoder instances so that input
-buffers queued after V4L2_DEC_CMD_STOP on Gen1 firmware are deferred until
-the client resumes or stops the OUTPUT queue, and signals queue errors if
-the instance enters IRIS_INST_ERROR while input is held.
+One thing: qrtr_endpoint_post() still passes the node from a NEW_SERVER
+payload to qrtr_node_assign(), so a remote can still claim the local
+node, and a BYE is sent for it when the endpoint goes away. With
+955ca0b401da ("net: qrtr: ns: reject BYE from local sockets") that BYE
+is ignored, but without it the local services are still removed. I
+tested both with /dev/qrtr-tun. Ignoring the local node in
+qrtr_node_assign() as well fixes it, which would help if this gets to a
+stable tree without that commit.
 
-> diff --git a/drivers/media/platform/qcom/iris/iris_state.c b/drivers/medi=
-a/platform/qcom/iris/iris_state.c
-> index 5552725c614ea..dbf17faff29d1 100644
-> --- a/drivers/media/platform/qcom/iris/iris_state.c
-> +++ b/drivers/media/platform/qcom/iris/iris_state.c
-> @@ -64,6 +64,10 @@ int iris_inst_change_state(struct iris_inst *inst,
->  		inst->state, request_state);
->  	inst->state =3D request_state;
-> =20
-> +	/* clients may wait for held input, which never comes back after an err=
-or */
-> +	if (request_state =3D=3D IRIS_INST_ERROR && inst->hold_input)
-> +		iris_vb2_queue_error(inst);
-> +
->  	return 0;
->  }
-> =20
+With 955ca0b401da applied, the patch works as described here:
 
-[Severity: Medium]
-Can calling iris_vb2_queue_error() from iris_inst_change_state() cause a
-use-after-free on inst->m2m_ctx when a Gen1 system error races with
-iris_close()?
-
-iris_close() frees inst->m2m_ctx via v4l2_m2m_ctx_release() before
-iris_remove_session() unlinks inst from core->instances.  Concurrently,
-iris_hfi_gen1_sys_event_notify() walks core->instances under core->lock
-without inst->lock and calls iris_inst_change_state().
-
-CPU0                            CPU1
-iris_close()
-  v4l2_m2m_ctx_release()
-    vb2_queue_release(cap_q)
-                                iris_hfi_gen1_sys_event_notify()
-                                  mutex_lock(&core->lock)
-                                  iris_inst_change_state(...)
-                                    /* sees hold_input =3D=3D true */
-    vb2_queue_release(out_q)
-      iris_vb2_stop_streaming()
-        inst->hold_input =3D false
-        iris_hfi_queue_cmd_write()
-          /* pm_runtime fails,
-           * skips core->lock */
-    kfree(m2m_ctx)
-                                      iris_vb2_queue_error(inst)
-                                        vb2_queue_error(q)
-                                          <-- use-after-free
-
-When pm_runtime_resume_and_get() fails in iris_hfi_queue_cmd_write(),
-iris_vb2_stop_streaming() finishes without taking core->lock, so
-v4l2_m2m_ctx_release() can free m2m_ctx while iris_vb2_queue_error() writes
-q->error and wakes q->done_wq.
-
-Even before kfree(), vb2_queue_error() updates the q->error bitfield
-without q->lock while vb2_queue_release() modifies flags in the same word.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/qcom/iris/iris_vdec.c b/drivers/media=
-/platform/qcom/iris/iris_vdec.c
-> index cd8ed15dc3cac..89bffd63bc7dd 100644
-> --- a/drivers/media/platform/qcom/iris/iris_vdec.c
-> +++ b/drivers/media/platform/qcom/iris/iris_vdec.c
-
-[ ... ]
-
-> @@ -548,5 +570,8 @@ int iris_vdec_stop_cmd(struct iris_inst *inst)
->  	if (ret)
->  		return ret;
-> =20
-> +	/* Gen1 firmware doesn't pause after a drain, it would decode new input=
- right away */
-> +	inst->hold_input =3D !hfi_ops->session_resume_drain;
-> +
->  	return iris_inst_change_sub_state(inst, 0, IRIS_INST_SUB_DRAIN);
->  }
-
-[Severity: Medium]
-Is there a data race on inst->hold_input between iris_vdec_stop_cmd() and
-iris_hfi_gen1_sys_event_notify() that can leave waiting clients without a
-queue error wakeup?
-
-iris_vdec_stop_cmd() sets inst->hold_input under inst->lock after
-session_drain() has already released core->lock, while
-iris_hfi_gen1_sys_event_notify() calls iris_inst_change_state() holding
-only core->lock.
-
-CPU0                            CPU1
-iris_dec_cmd(V4L2_DEC_CMD_STOP)
-  mutex_lock(&inst->ctx_q_lock)
-  mutex_lock(&inst->lock)
-  iris_vdec_stop_cmd()
-    session_drain()
-      /* takes & drops core->lock */
-                                iris_hfi_gen1_sys_event_notify()
-                                  mutex_lock(&core->lock)
-                                  iris_inst_change_state(...)
-                                    inst->state =3D IRIS_INST_ERROR
-                                    /* hold_input is still false,
-                                     * skips iris_vb2_queue_error() */
-                                  mutex_unlock(&core->lock)
-    inst->hold_input =3D true       <-- missed queue error wakeup
-    iris_inst_change_sub_state()
-      /* returns 0 on IRIS_INST_ERROR */
-
-iris_vdec_stop_cmd() then returns 0 with inst->state already
-IRIS_INST_ERROR and inst->hold_input set, and later calls to
-iris_inst_change_state() return early on IRIS_INST_ERROR without ever
-calling iris_vb2_queue_error().
-
-Because the driver's lock order is inst->lock then core->lock, system error
-handling cannot acquire inst->lock under core->lock; taking a kref on the
-instance under core->lock and locking inst->lock after dropping core->lock
-would avoid both this race and the close race above.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-iris-gen1-=
-seq-unchanged-v3-0-789b0ff1effa@rapaille.org?part=3D3
+Tested-by: Murali Krishna <muralikrishna2444b@gmail.com>
