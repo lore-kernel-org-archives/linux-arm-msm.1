@@ -1,67 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635782;
-	b=QFM0nLVdXB0nU/C6a/cuy0BHMf26d2xfmEIc3EDUjq7TuI1CQHpemD/MmFbTwRneo1Vz
-	 He5vntnAn8uzU1SZeWj2IU7Cf4bHCQlpwgesysfBE2EqkRSAZlmmFBjUiSzh6aS7XGli/
-	 ITz2S86WGEIRwa2oJjNOmATHURc4OYl3bdxImGMcqtqZPSxQxpFoCzBprnlNgyxIWMg/H
-	 3DX1zC9NUyYjQl87YJYthyqS+NzqLIRnuuXSs66YOVKNNukSmxPI8QIeiEW1mGxUtiwfw
-	 5maR0qa7nFzHPOTk9poEmqvumgW6znLxWsfxX5U/5P8AFxYq9wQi4EMv9zBDAGYMGww==
+	t=1798635937;
+	b=iUfw19bGXoaKOVDwjZDy6W3nQTHfcwMDT7upBcN6PdNSlCNr5OboeARIkoWTgt5+ijtg
+	 W1jO1Gps/DMWGzSpzjCXzR4Z54ihtVd3PBv8gieDC38Melj/H4bXk9EaxfvJyO4gw5Ns+
+	 L5Xf6iz4Vz62MgmeyuCC3T4cMN8kp/ABuDd+1WncmKTrz5tVh2XcSWPouyWoF2UlkFCyA
+	 zsFS9q6zxso6SMl4yo/WvzeHc0i+r/7mykn47ZkLeHd4ZAqNc+7DmtNdhrSx9IJqP8y2g
+	 5BqJCI9UkXNq/qzFJUWVQ5bE91VH6jcKgpDVhKKinzWrj2iIWL8J/j4AxctrF2iyIqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635782;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Xa3PUW6SaTWsHk04ahJMsBrPWh+clKn3mZwOxNfchnk=;
-	b=izO5eW2I5DQ+2G/ir/nGc+Ko14l2BWjdOHngVPaWQD7rhBe7k3f/HJsZOn20KcE7sISN
-	 Bg9dM34YdlZDOoIycxyU83s6oG+dljC+HYV0XhHbhpUDh+0tImMBaCsNNDb5PPa5nBqOY
-	 1wrGa/+UNYtvD3XaMwJawlb2ENU3JN4TdAe+ep6eU0rpxLBGr+baW2Eo5ni2hG+4N8eM1
-	 IU9aH/jIETTX76SVNQygNtx8Eqz2EQaGqJC8yfUOIYNvx+/mp15PkuwlwqZozwwOU1Cor
-	 VkPXduNTONUVKhJm6Tp8DxDGHEpFmU5pcELj6ElXTqS8o44bXQHnKHliiRGpqXQvvvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635937;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mfFQNgf//tyXldNIoqhNTzjx1Rav7BriuB98B/brkfM=;
+	b=S+S4fRgcNW8ehlCehqQMq0uOAxNOCgenl4DJTLcT+nSGLbdEq8pM9diuwZyMvjq71927
+	 0HCicVSoXH5u6+IcFjhA3/yC1BmpiQ3OswtYgaJuxOL2CREo2n+JyrZgXoFp2wJgk4gD5
+	 nyVAzpiPGzFu9GDJ+bWjXBlIetNRpEZOSLIXPQ5Pl4cwFqT31AYqE7E9cs/dwT93CJAWK
+	 NDplCk7rkjhA6+NMCawoN2dGuIIDV1gy+P1dzsDpKpfjX7YreVHYBCJNiJh0iGvNYj8H9
+	 8ehp+IDatC+8naaJniqSoSb/jcW9DoZ/eWroz/Qzy58Evm0GwD8c8RIp3amTDEt2atQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ec+EwKS3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKmy0hiv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D004606A31F;
-	Wed, 30 Dec 2026 13:03:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D68A606A335
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 13:05:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ec+EwKS3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52BD41F000DA;
-	Wed, 30 Dec 2026 13:03:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKmy0hiv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2807D1F000D9;
+	Wed, 30 Dec 2026 13:05:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798635781;
-	bh=Xa3PUW6SaTWsHk04ahJMsBrPWh+clKn3mZwOxNfchnk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ec+EwKS3cgbF8w2wcDbWcKGxzLkpElnyX6zS5uNeiZidwRtJQekwGTMAPXJG1CkQq
-	 MtSSFzneVjnAM28GsR1JfUA77dQEwZqDre66uuvZ+Ckfh3FFgx/Ib4b7kuWDVFOZ3O
-	 FNVt1p1LqA85BOS9bwaA4o7cTX9ClVG8TWLv6kxx5Uj7cozIDIvJPxofRSaQ0tUAQB
-	 TspZXoEJFsZRvvwua3X6lov0FF/OnhN5We2n4r/y+FJnsVOuLEOO6FgrjPmXET29s2
-	 wVMwhHkrcsSStaseX5wlz9wrXGwLbbYad+9M+h4DylFaEVhrqmRV65f+fh2ENr3snZ
-	 3PwNwuBYDnA5w==
-Date: Wed, 30 Dec 2026 07:03:00 -0600
-From: Rob Herring <robh@kernel.org>
-To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, linux-arm-msm@vger.kernel.org,
-	mfd@lists.linux.dev, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
-	Oleg Keri <okerixx@gmail.com>, Burke Cates <burke.cates@gmail.com>,
-	Christian Cortner <ccortner@gmail.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-	Adine Vikash <hello@adinetech.com>,
-	=?iso-8859-1?Q?Lo=EFc?= Minier <loic.minier@oss.qualcomm.com>
-Subject: Re: [PATCH v11 0/8] mfd: qcom-pm8008: Add support for PM8010 over I2C
-Message-ID: <20261230130300.GA3093703-robh@kernel.org>
-References: <20261230-pm8010_i2c_support-v11-0-39427d57d98d@oss.qualcomm.com>
+	s=k20260515; t=1798635937;
+	bh=mfFQNgf//tyXldNIoqhNTzjx1Rav7BriuB98B/brkfM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZKmy0hivGCTRFUKJWEF7VToHKqJWXSCML7OEQugsIN1J1ZvsVgdBwGP0S1N1M9QDs
+	 P0RshmsnEQR9A2q2OX+rRTUt+WYfclCnyfdxb5Zc6ySBvzSe07ADdt4IpAg7GS+TmH
+	 yYmSTy+a2aGKfyApGtZsNSIwYCDF7HYgKp9+mw3vKO7WnyXTbLhBpbK17En1t1kPrS
+	 i7X/X5GUbCfJR8n2JgqlcMnJlnnUmkJjKYbTwg8hTstTe9UdMti04qAat113I58T5p
+	 mImPUUBIequiTZt6ggVFB94MA5M8fC/w41rma3aCzTdUFHloCDeNMADOpZUHzE1axI
+	 GXCvhEIkoSnww==
+Message-ID: <sashiko-outbox-292840@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] soc: qcom: qmi_encdec: bound decoder reads by the
+ remaining input
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Amit Bashan" <bsnmyt594@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261230125328.142311-1-bsnmyt594@gmail.com>
+References: <20261230125328.142311-1-bsnmyt594@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -71,213 +60,87 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261230-pm8010_i2c_support-v11-0-39427d57d98d@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 13:05:36 +0000
 
-On Wed, Dec 30, 2026 at 02:39:42PM +0530, Kamal Wadhwa wrote:
-> Jishnu Prakash, the original author of this series, is no longer able to
-> continue it upstream. I'm taking over as the submitter for v7 to carry it
-> forward; thanks to Jishnu for all the work on the previous versions.
-> 
-> PM8010 is the next generation PMIC following PM8008 and has similar
-> functionality, providing 7 LDOs that power camera sensors and associated
-> hardware, with some differences from PM8008 LDOs. The series also adds
-> support for skipping interrupt configurations which is needed to support
-> SoCs where the PMIC's interrupt pin is grounded, such as Glymur.
-> 
-> Patch 1 adds the new compatible string for PM8010 over I2C
-> 
-> Patch 2 adds PM8010 LDO support
-> 
-> Patch 3 adds dt-binding macros for PM8010 regulator modes and updates
-> documentation for supported modes
-> 
-> Patch 4 adds mode voting support for PM8010, which is not supported on PM8008
-> 
-> Patch 5 adds PM8010 support in the MFD driver
-> 
-> Patch 6 updates documentation to make interrupt configuration optional
-> 
-> Patch 7 updates the MFD driver to tolerate a missing interrupt
-> 
-> Patch 8 updates documentation to make vdd-l1-l2-supply conditional on
-> LDO1/LDO2 use, needed for boards where those LDOs are unused
-> 
-> Signed-off-by: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-> ---
-> Changes in v11:
-> - dt-bindings: Add mode constants for PM8010 regulators (patch 3): fixed
->   trailer order - Krzysztof's Reviewed-by had landed after my
->   Signed-off-by in v10; moved it back above, per convention.
-> - dt-bindings: Make interrupts optional (patch 6): re-added Krzysztof's
->   Reviewed-by, which was inadvertently dropped from v10 even though the
->   patch is unchanged since v9, when he gave it. Thanks to Krzysztof for
->   flagging the miss.
-> - dt-bindings: Make vdd-l1-l2-supply conditional on LDO1/LDO2 use (patch
->   8): changed Loïc's tag from Cc to Suggested-by, since he's the one who
->   proposed this exact fix (posted the diff himself) in reply to v9. Also
->   collected Krzysztof's Reviewed-by, given directly on this patch in
->   reply to v10.
-> - Link to v10: https://patch.msgid.link/20261229-pm8010_i2c_support-v10-0-8aa52effc7c0@oss.qualcomm.com
-> 
-> Changes in v10:
-> - dt-bindings: Make vdd-l1-l2-supply conditional on LDO1/LDO2 use (new
->   patch 8): some boards don't use LDO1/LDO2 and ground VIN_1_2 instead
->   of wiring it to a real rail, so there's nothing to put in
->   vdd-l1-l2-supply. Mirrors the existing interrupts/interrupt-controller
->   allOf: if/then already in this file: only require vdd-l1-l2-supply
->   when the regulators node actually declares ldo1 or ldo2.
-> - Link to v9: https://patch.msgid.link/20261218-pm8010_i2c_support-v9-0-d2559081e265@oss.qualcomm.com
-> 
-> Changes in v9:
-> - dt-bindings: Add mode constants for PM8010 regulators (patch 3):
->   collected Krzysztof's Reviewed-by.
-> - dt-bindings: Make interrupts optional (patch 6): simplified the
->   allOf: if/then/else added in v8, as pointed out by Krzysztof:
->   - Dropped the explicit "required: - #interrupt-cells" in the then
->     branch; the common interrupt-controller.yaml meta-schema already
->     requires #interrupt-cells whenever interrupt-controller is
->     present, so restating it here was redundant.
->   - Dropped the oneOf of interrupts/interrupts-extended in the then
->     branch in favour of a plain "required: - interrupts"; dtschema's
->     interrupts fixup already treats a required interrupts as satisfied
->     by interrupts-extended too (verified this still passes dtbs_check
->     on all 7 in-tree qcom,pm8008 users, which all use
->     interrupts-extended), so the explicit oneOf wasn't needed.
->   - Reworded the commit message to explain the rationale for the
->     if/then/else (interrupts and interrupt-controller only make sense
->     together on this PMIC) instead of restating the diff.
-> - Link to v8: https://patch.msgid.link/20261215-pm8010_i2c_support-v8-0-bcc15d4e5c75@oss.qualcomm.com
-> 
-> Changes in v8:
-> - dt-bindings: Make interrupts optional (patch 6): also disallow
->   "#interrupt-cells" in the else branch of the new allOf: if/then/else,
->   alongside interrupts, as pointed out by Sashiko. Without this, a node
->   that omits interrupt-controller could still declare #interrupt-cells
->   and incorrectly pass dtbs_check.
-> - Link to v7: https://patch.msgid.link/20261215-pm8010_i2c_support-v7-0-928aeadb71e7@oss.qualcomm.com
-> 
-> Changes in v7:
-> - Jishnu is no longer continuing this series; I've taken over as the
->   submitter.
-> - Dropped the "mfd: qcom-pm8008: Drop GPIO support" patch (v6 patch 5):
->   it was already merged independently as commit 4a1d9b4fa4d9 ("mfd:
->   qcom-pm8008: Drop GPIO support"), so the series shrinks from 8 patches
->   to 7.
-> - dt-bindings: Add mode constants for PM8010 regulators (now patch 3):
->   documented the meaning of the regulator-allowed-modes/regulator-initial-
->   mode enum values (0/1) and moved the new allOf: block to after
->   required:, as suggested by Krzysztof. Reworded the new header's comment
->   to clarify the constants apply only to the I2C-connected PM8010
->   (qcom,pm8010-i2c), as suggested by Sashiko.
-> - regulator: Add mode voting support for PM8010 (now patch 4): corrected
->   the commit message, which incorrectly referred to a "status register" -
->   the driver only uses the mode control register (LDO_MODE_CTL1_REG), as
->   pointed out by Sashiko.
-> - dt-bindings: Make interrupts optional (now patch 6): replaced the
->   dependencies: construct with an allOf: if/then/else, since dtschema's
->   implicit interrupts/interrupts-extended equivalence doesn't apply inside
->   dependencies:. Without this fix, dtbs_check would regress on every
->   in-tree qcom,pm8008 user, all of which use interrupts-extended, as
->   flagged by Sashiko. Dropped Rob's Acked-by from v6 since this changes
->   the schema's technical approach; would appreciate a re-review of this
->   patch.
-> - mfd: Tolerate missing interrupt (now patch 7): updated the commit
->   message to mention that pm8008_no_irq_cells/pm8010_no_irq_cells also
->   skip the qpnp-temp-alarm cell when there is no parent IRQ, as pointed
->   out by Sashiko.
-> - Link to v6: https://patch.msgid.link/20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com
-> 
-> Changes in v6:
-> - Rebased series to for-mfd-next tip, fixing merge conflicts from style changes
->   in of_device_id array in drivers/mfd/qcom-pm8008.c.
-> - Made a binding patch to add mode macros for PM8010 regulators and documented
->   them, as suggested by Mark.
-> - Updated mode voting support driver patch to use new PM8010 mode macros in
->   pm8010_regulator_of_map_mode().
-> - Link to v5: https://patch.msgid.link/20261116-pm8010_i2c_support-v5-0-5626ba17c0fb@oss.qualcomm.com
-> 
-> Changes in v5:
-> - Corrected value of HPM threshold load currents for L1/L2 of PM8010.
-> - Link to v4: https://patch.msgid.link/20261111-pm8010_i2c_support-v4-0-4549cab1c8e4@oss.qualcomm.com
-> 
-> Changes in v4:
-> - Made following changes to address Konrad's comment to implement mode voting
->   through load currents set by consumers:
->   - Specified threshold current values for HPM for LDOs supporting mode setting.
->   - Implemented .get_optimum_mode callback in PM8010 regulator ops.
->   - Assigned PM8010 regulator ops only for LDOs supporting mode setting
->     (L1 and L2 of PM8010 right now).
-> - Removed ops member from struct pm8008_match_data and in probe, checked
->   hpm_min_load_uA in place of removed ops to identify LDOs supporting mode
->   voting.
-> - Link to v3: https://patch.msgid.link/20261030-pm8010_i2c_support-v3-0-995ed1ec7a72@oss.qualcomm.com
-> 
-> Changes in v3:
-> - Updated commit message of mode support patch and added regulator ops in match
->   data as suggested by Guru.
-> - Updated pm8010_regulator_get_mode() to read LDO_MODE_CTL1_REG instead of
->   LDO_STATUS1_REG as suggested by Sashiko.
-> - Added NULL check for of_device_get_match_data() as suggested by Sashiko and
->   updated TYPE_PM8008 from 0 to 1 to avoid confusion with this function
->   returning 0.
-> - Link to v2: https://patch.msgid.link/20261014-pm8010_i2c_support-v2-0-b395d2b3f668@oss.qualcomm.com
-> 
-> Changes in v2:
-> - Simplified of_device_is_compatible() call in mode support patch as
->   suggested by sashiko.
-> - Added a change to drop GPIO support in MFD driver as suggested by Konrad.
-> - Replaced match_data parsing in probe in PM8010 MFD support patch with enum
->   identifier and switch() statement as suggested by Lee.
-> - Moved interrupt configuration from probe into separate function in missing
->   interrupt support patch as suggested by Lee.
-> - Added MFD cells for no-IRQ variants of PM8008/PM8010 and updated probe to
->   use them in missing interrupt support patch as suggested by sashiko.
-> - Collected Rob's Acked-by tags on binding changes and Oleg's Tested-by tags
->   on regulator driver changes (not on MFD changes since some significant
->   changes are made in them now).
-> - Link to v1: https://patch.msgid.link/20260918-pm8010_i2c_support-v1-0-de33d78fad9d@oss.qualcomm.com
-> 
-> To: Lee Jones <lee@kernel.org>
-> To: Rob Herring <robh@kernel.org>
-> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> To: Conor Dooley <conor+dt@kernel.org>
-> To: Guru Das Srinagesh <linux@gurudas.dev>
-> To: Liam Girdwood <lgirdwood@gmail.com>
-> To: Mark Brown <broonie@kernel.org>
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: mfd@lists.linux.dev
-> Cc: devicetree@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> 
-> ---
-> Dhruvin Rajpura (1):
->       regulator: pm8008: Add mode voting support for PM8010
-> 
-> Jishnu Prakash (1):
->       dt-bindings: mfd: pm8008: Add mode constants for PM8010 regulators
-> 
-> Kamal Wadhwa (1):
->       dt-bindings: mfd: pm8008: Make vdd-l1-l2-supply conditional on LDO1/LDO2 use
-> 
-> Konrad Dybcio (5):
->       dt-bindings: mfd: pm8008: Add qcom,pm8010-i2c compatible
->       regulator: pm8008: Add PM8010 support
->       mfd: qcom-pm8008: Add PM8010 support
->       dt-bindings: mfd: pm8008: Make interrupts optional
->       mfd: qcom-pm8008: Tolerate missing interrupt
-> 
->  .../devicetree/bindings/mfd/qcom,pm8008.yaml       |  73 +++++++-
->  drivers/mfd/qcom-pm8008.c                          | 156 +++++++++++++---
->  drivers/regulator/qcom-pm8008-regulator.c          | 206 ++++++++++++++++++---
->  .../dt-bindings/regulator/qcom,pm8008-regulator.h  |  22 +++
->  4 files changed, 402 insertions(+), 55 deletions(-)
-> ---
-> base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] soc: qcom: qmi_decode() rejects valid messages on undersized
+  driver buffers
+--
 
-Why are you using a 2 week old linux-next especially as that one has 
-broken DT schemas. You noticed that when running the checks, right?
+commit 855fa28a9fb840d98f475a9443368dd4b4a1bcd0
+Author: Amit Bashan <bsnmyt594@gmail.com>
 
-Rob
+soc: qcom: qmi_encdec: bound decoder reads by the remaining input
+
+This commit adds remaining-input bounds checks to the QMI decoder for
+TLV headers, basic elements, strings, and structs, and rejects buffers
+shorter than struct qmi_header in qmi_decode_message().
+
+> diff --git a/drivers/soc/qcom/qmi_encdec.c b/drivers/soc/qcom/qmi_encdec.c
+> index 28ce6f130b6ac..a605face83a5b 100644
+> --- a/drivers/soc/qcom/qmi_encdec.c
+> +++ b/drivers/soc/qcom/qmi_encdec.c
+[ ... ]
+> @@ -726,6 +740,17 @@ static int qmi_decode(const struct qmi_elem_info *ei=
+_array, void *out_c_struct,
+>  			return decoded_bytes;
+> =20
+>  		if (dec_level =3D=3D 1) {
+> +			/*
+> +			 * The loop test promises one byte, a TLV header
+> +			 * is three.
+> +			 */
+> +			if (in_buf_len - decoded_bytes <
+> +			    TLV_TYPE_SIZE + TLV_LEN_SIZE) {
+> +				pr_err_ratelimited("%s: TLV header, %u byte(s) of input left\n",
+> +						   __func__,
+> +						   in_buf_len - decoded_bytes);
+> +				return -EFAULT;
+> +			}
+>  			tlv_pointer =3D buf_src;
+>  			QMI_ENCDEC_DECODE_TLV(&tlv_type,
+>  					      &tlv_len, tlv_pointer);
+[ ... ]
+> @@ -788,6 +822,20 @@ static int qmi_decode(const struct qmi_elem_info *ei=
+_array, void *out_c_struct,
+>  			return -ETOOSMALL;
+>  		}
+> =20
+> +		/*
+> +		 * A struct or a string is decoded out of the tlv_len bytes at
+> +		 * buf_src. At the top level that is the length from the TLV
+> +		 * header, which nothing has compared with the input yet.
+> +		 */
+> +		if ((temp_ei->data_type =3D=3D QMI_STRUCT ||
+> +		     temp_ei->data_type =3D=3D QMI_STRING) &&
+> +		    tlv_len > in_buf_len - decoded_bytes) {
+> +			pr_err_ratelimited("%s: element 0x%x of %u byte(s), %u byte(s) of inp=
+ut left\n",
+> +					   __func__, temp_ei->tlv_type, tlv_len,
+> +					   in_buf_len - decoded_bytes);
+> +			return -EFAULT;
+> +		}
+> +
+
+[Severity: Medium]
+Does applying this change on the current tree break valid QMI message
+handling in drivers with undersized receive buffers?
+
+With these checks, qmi_decode() returns -EFAULT on truncated messages
+and qmi_invoke_handler() drops them instead of calling the handler.  On
+this baseline, ipa_qmi_setup() allocates only 20 bytes for 27-byte
+IPA_QMI_INDICATION_REGISTER requests, breaking IPA QMI handshakes.
+
+Similarly, qcom_pdm_start() allocates 81 bytes for up to 333-byte
+SERVREG_LOC_PFR_REQ crash reports, dropping crash reports if this lands
+before the buffer-enlargement patches.
+
+The commit also carries Cc: stable@vger.kernel.org while the required
+IPA prerequisite patch in the net tree is not marked for stable.  In
+addition, qmi_sample_probe() in samples/qmi/qmi_sample_client.c still
+allocates 7 bytes less than the longest test_data_resp_msg_v01 response.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230125328.1423=
+11-1-bsnmyt594@gmail.com?part=3D1
