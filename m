@@ -1,56 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609462;
-	b=eyZVhHVoQIGgtclAnUUcTYa0i5CNd71GdoQj1za2VgC0qZ0ow+kLJGCNuy9WWsNzePpk
-	 6FGkF9vFMe8UVcPI4Ab8UeZfbWHMAZXl3OPyIYRkq7XNOhFfWAlPZvbEsDzO8E1nMu7PB
-	 tp9dir2vYm8IKZ9DKc+o9/PnYbbzUbqgn2TUV9iPlceO4SXIqMj9VAGoV9PaAHiKgcHMn
-	 IM8P3J17tOQXXxas8jBNgu76owiFohGEsQO2T7H1xbffJH/5kn2+hR/eMaiT3TiTxMOiv
-	 SH4jfec6FdqxkMA0ROAlaVkLn1y0g3BAt0gWGmRrDVPOhJM2zt+Bb5A6Qt4lHl7Yzmw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609462;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=uDkkYEYlv8XVPz7AimEfKdgY8yYL1jl3bs5DXwFcTBY=;
-	b=czywipRT3sRSo77M/3DtN3PGMEazJ1AzRRsq8AXQOPRsnF/dA1jdoW1NOdu9xZ1MvxN2
-	 TTDTNj1+vFzjBlKW/AvERNOksiohB9fXI37X6Y77l0dz5NYMZFwoYk1wylZVl7gQmxtGW
-	 inFN/vVUtsntP6XQbvGQTkqjFaxVJctPOywLYDTzBFy5R73PGregv7zlyYETGcl0BfJGp
-	 HJZVSp5fzlV/DzdmqMwZJWvdjkMDV15cqHrKJl+h+gKbsoa6LXQBXh/td5z/6fx/ZLFA3
-	 WI+KX7vtc1RO+mM+i+3bvG+MuEZE1KUACm9N+LGkE0W+xcpodmUL7AY1Ku1/DYhZLgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3sz9++h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.89
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798609810;
+	b=Mb9CN9feVGGiHO5vTDvGPo1yV+IGwtLdAUmE1aUMFUHSN3HO+G4AKxxWjXhU46rFlT7/
+	 Q3cY/4necFFoFnZQNbwwgFRYwRLoBYG0w48ezEM8D1+WYmqaUEVxvuOwX1TbXXrx6ael+
+	 6r0o28aCvTZVKTLppkxYR3D2lpeKnpGhp/k7eluzJ9a700qjnMKYFm0MaVQjwFv/9RKh4
+	 SWSP+W7q2lba08kMqsxpCTg6ZMXlra1y2Mvz82KJvqYubCKeGOqFU/s4KeSZYcGH6Y0PP
+	 KVAdm8MrQ0Jd9f1KC8ovAPC0S/yTgKZM+k04FsMazd1tRrRzKaFpDj2xDdZU+zroz4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798609810;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hpswwMfB+nZp7nk2cTisGFNIenLJv7DAx8hemViFtmc=;
+	b=ENtcgF5fecxh3RuZkxi3fHTEb9qk/F08LfMmFNkz4zoamB0pta3f4icsac9Rftg4qZWq
+	 KW8bxMxOuhsX6eJuh6pKbFlqwSL0rPw+dQgRn1V0STkxpsRfgcq4XHRoTFjv9QUcF15KE
+	 7cRmdIXGBZoVEvlUc3Tj9auFwEu5GfiQZaR8Mg3dsQYqAGD7vmDaIQEmAviO8tgA+r8b/
+	 QSPZ/SKp9q34vRmmaRlTtqjcGrBrLqGl1fy3823Hq+wzoOGsS+e8f9HaOOUnEv+szQH0t
+	 D3vg3kvT/94FkN3HqmWpkaQU7RlrmZ6rETjF5kmotrMkAD81y30Ba1+446Xce4evh8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ln+AnvZ8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.89
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022089.outbound.protection.outlook.com [52.101.126.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75940606A31F;
-	Wed, 30 Dec 2026 05:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EBEC606A31F;
+	Wed, 30 Dec 2026 05:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EBEC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W3sz9++h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05A991F000D9;
-	Wed, 30 Dec 2026 05:44:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798609462;
-	bh=uDkkYEYlv8XVPz7AimEfKdgY8yYL1jl3bs5DXwFcTBY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=W3sz9++hTV0sFlnNQJNOS2jqZCWRa3rZ2BUUdu8FYCdNKfzs5JWZUq4kAPPo8fsBH
-	 2cXYgRRBR+ckRwsRSqKl9QVKUW8W1eBrGwrvBayNJtwRPb/4u0PY+8+HKcnK3Miz4B
-	 HXAQX3kwHiVUWDXZ6I6zLlNZ1vJQgFhvDRguJTijtmPW/IY8FbbIsE+vG5c81gvX7I
-	 cTA6d/odcvmk4gIkPCT38tcR7ulqWOcq1nVPZyAdaAtef42mGZ23as9IgV9qVEwqIA
-	 9aF8cXgGsWIQpr4AJPvOh1iq5Ugy7pMxelpMFIZkWUmQSgx47BnQjoia0UTphGf5JL
-	 kYG4U0bKfN5Ng==
-Message-ID: <sashiko-outbox-292320@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] remoteproc: qcom: pas: reassign SM8650 MPSS memory on
- restart
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sirius Crimson" <crimson1984@foxmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org
-In-Reply-To: <20261230-sm8650-pas-dsm-ssr-v1-1-9a099f301130@foxmail.com>
-References: <20261230-sm8650-pas-dsm-ssr-v1-1-9a099f301130@foxmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ln+AnvZ8
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dqUcj1KSrMqrvqaR/lvqEypnHOJFeqN25X39jyN/UVV7tZtMPivD6f18yYIHQoY15jIEd/dpNhK8oRD7rpXB9Itzon76/Lz4cfwknaxNitzLh3h2y4B6wUPO2ogjqJDODLRNVu8MGTxY0+Y1kOz40WtSwCiKcBMMqB5+7zji/TzEE38keCghUxUED/I3PoS2p7BE1Nr+UEWIOoAtfu73OxltGr+xIfwDJIj+WO3AKTN+vlNtM9qjxVytoM4bV96n01Bm++JZqOpoR551/kZMLADtTPKa9yVzi/R4GIN+lHnUtYsjuWnCKXieH/kL/tg9itet4xtb4X+e2YZ+7eXoyg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hpswwMfB+nZp7nk2cTisGFNIenLJv7DAx8hemViFtmc=;
+ b=GZAbPurCehauNJdd+tVCeqEFGA6aSTE4ntOiscF7SS2+VxtKtkdXO6NBTYtt2lTyL1lRtAhvkwPlaj/kVc/98VXWgAZtqSCDqVTp5S66qLGLKlA6eKNnKQ4gCPZF/HpFKoIBv9Pjgm9kcl217Vp2SvevcI2zhjZsGJSHemKi9VDsoygU9F91pmsJ2JlzlEVRzHX0jK5uBUuV/agffxsC/Men9EG25ktg6xg+YAaK8+V5FUR2g+jH5Adn4gUc800o0HuInt1nZPWbGbv9PMS+Sz2FsvC1jiEjjwk9qR354kMwBeEDLFKD1eTcN+JPcGxplJvhQJu+kiklv+fl40N9Jg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hpswwMfB+nZp7nk2cTisGFNIenLJv7DAx8hemViFtmc=;
+ b=ln+AnvZ8MIPSyPMEuPEpfLVwk7YFfqKaMGEa/gwIJkWdLh56K/lhadCur1CvZ3gtlEbfD68k98fDQrrBACUeX5Fr3OJop1MV74w+5Fu1OvH6CdM3QQv38Ryi9jl8ZXYFJg/83LNlE4cIYFQ48ouUUkXPO2krnxGMQuIoCT/07fn6yAbiv9skKL5Si9gSGyFp9e3hZJ2oUjsQGe+PBhiIIcjhLPhL+iwNFnO1YoMLrYpGEp28+CBrACFXHPhK5ouvTueXQMcOXaklF/GxxggsSGjRKLaSVH/1aVbx+9GBRjCivyjj4o+vJOIG6O1uDsviiWW3ZP1+dVn8lskuN5bQnw==
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
+ by TYNPR03MB9924.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
+ 2026 05:50:05 +0000
+Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
+ ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 05:50:05 +0000
+Message-ID: <4b948a0f-6d96-47b9-8679-f8237d2e90ec@amlogic.com>
+Date: Wed, 30 Dec 2026 13:50:02 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 12/12] drm/msm/dsi: Handle divider_get_val() errors
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-clk@vger.kernel.org, linux-sunxi@lists.linux.dev,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ wsa+renesas@sang-engineering.com
+References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
+ <20261229-clk-divider-get-val-checks-v1-12-7a2384e5ab56@amlogic.com>
+ <sashiko-outbox-291473@kernel.org>
+From: Jian Hu <jian.hu@amlogic.com>
+In-Reply-To: <sashiko-outbox-291473@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SE2P216CA0038.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:116::13) To KL1PR03MB7149.apcprd03.prod.outlook.com
+ (2603:1096:820:ca::7)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,177 +95,136 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 05:44:21 +0000
+X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|TYNPR03MB9924:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 58cac6ec-5686-49d0-b761-e86fe2ce0f7a
+request-id: 6e3b919f-70dc-41f8-34f5-08df6638c116
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|1800799024|261223233116899003|22082099003|18002099003|10067099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	MJ1XPu2AJ8DkYV9wsgnjmqE8lXhjBOqLksevF/wR1aBVmNYa6fieki6a8NSUVYMhr65z+DP7VsdgIDr3dYIq9tonueGcDqxvjr2ruGsVio0lLnxvt1SuOauoh/kvIbYb4AEJvyR2ePJfQnycANS40ETIchs3QVxVVVz4EyJNvW/yJnQ8LxSpO6BNMW1u4Z3aBij0D2VzaBbhngIBTOm6mXMYXcbW0U/VHU38ojknJThMTP0MXQjSboQp0Je7T80c6MaZYxwwVcrMc8bxIT6atX30uBApJT/WSR+G7TY1NmY2Y1TRVZodyY2Og7MGgJIei5BTrZb7tw/MmXm1alk0W3/DJGDTvXiBOsTs/eFv/1XIi1k24avd4Cw4XZH+qNXdkwuAxIx1Wm57G4gA+pRMgedR1eM0QRylEIEvzl0+rrqZ833vVe2LyUtabxugxwF/hfH32mu9p0qVNZvE69GiQZtP8IUxskMWINyVHG4jozfr6OCOWtJbQmvEF60F7+EMwWIRlRKr9Q/qjkJSAYbmaiRTyNNFs2oRe98SpW0VudmnhdhaUDYatf807q+hXp6OBifFlHnAJkY0DwS0dqlbwRZZsHib1FEZ/YJPx6RUe0A=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(261223233116899003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ejUwdENZU3B4amdsTzN3Y3lERjNYZG0wRnlsaHdFTnZaRGhVTEIzTHZpNWR0?=
+ =?utf-8?B?NnNvcjN0MGF3c3B0dTdTNmszaXpiM0RmRkNac3dMc1hZamZNalpqWDNCMWpx?=
+ =?utf-8?B?bEVEdC9UNWxsZU91cUV1L0tVM0VsRHlKTno2blV1M3lvUUMrbG9Ub2c4QWxV?=
+ =?utf-8?B?WHdZT3hYSis5NngyK1RMbVBiQldsM3Raa0VlcTQrTEE1MVdJUkJLZnJMTFcv?=
+ =?utf-8?B?T0prYlpLY3VjZk9SL3I4RjA1V2ZEWXlqZndqZHlNR1RLWlNFajdYRGpNZGVv?=
+ =?utf-8?B?SmF4OFF2YXlVRGJpeEx5K053UWwvUm9WU3NCYlJ3ekMrdms5SDUyVmhVQ1Vl?=
+ =?utf-8?B?R3oxOEQxSDhMSStKQW9tYU11QzlPTU41NE9pY0p5bklQUXpKcDc5MWZqRHhM?=
+ =?utf-8?B?ZitxcW40WEhIU1FiWlRPYXo5YktqTVJBRDZvUXZhZ1NnTXRteEZpZi9ZSlVW?=
+ =?utf-8?B?cnFrTm9wa2VlMCtpTjFKVHMrbmhHdUlhSzBreHpySUdna1lRam9Td2t1dWFO?=
+ =?utf-8?B?d1JGTC82ZE1TTUNXS0h2Q1pIY09MME5BbFZzRXlRSitEbXJPbXVxVUhmeXNR?=
+ =?utf-8?B?cDVoY0NDNUdnQ3d4QlF2R3VWQnhZR1hMNnUwcDZFd3l1NnlUSnZaWkZCSDFF?=
+ =?utf-8?B?ei9ucVEyVFhPbjRxM1ZYMnNiS05KOTJqT21jMHJOUm9Pb3JmZWFlQ3hEcGk2?=
+ =?utf-8?B?MElRUmFFaEQ1NGFTWWl4cW0wZ0JWVVU4clRvcWtTb2JqQzVyODlKTjg0d0RK?=
+ =?utf-8?B?ZkNaMnBXZjVTOXNLdE5mZmEydUsxVnBVUE1WNUhMOWJWNmxaOHlSVkhZVUNG?=
+ =?utf-8?B?L284dkppYlU2Mm1aRGZIMDVISDR0UnFuT2VqOGJxZUxWR2tNdTcyYlp5ZnYx?=
+ =?utf-8?B?aXRBSHk2TG1MdDQ4MzF4MStZdFJjNi9sSklCNWRyczZPTGV4SVZNbit6bjlS?=
+ =?utf-8?B?YWFEN1pjRm0wZi9aZVpGRHNOUEJsazJMVFNqbTByZVgrS3NpR2NYOWxzQi9U?=
+ =?utf-8?B?U09MMUFZM3ZkU2ZOUzlsSXBoRUFjWHdkdGN5RmpmT0JEdHJjYytNQTkxRDN3?=
+ =?utf-8?B?L2VJK2tUaGJsZ01jNG5iNG0wY016KzhOUjYrZmlnMjdLMnZFOUhEdTUrNkVr?=
+ =?utf-8?B?dEE4Y2ZiVWNIL1ZITlpyWFhhVWpTZk1SNHdzTXVobmJtSXNtdFhTdGhxM2VF?=
+ =?utf-8?B?dnRpc3RiYUo1YnNldDJQOU9iRHZyT0pxU2NvRWlsT2YxdmE2NFg4SVBBVHQw?=
+ =?utf-8?B?bW1ZV0Z0c3ZDZTlwMXF4dWdzV3MwYnEvUnE5ME93V0JOUWZIcmdkSVNGUmJz?=
+ =?utf-8?B?YkZEWE1HMTVvcUEydXgwOUk0NE9NMFhLMk5NeFl3YXV5dU1QK3pwMEs0bVcv?=
+ =?utf-8?B?dE1UY0RiQkJRWVlONklQZ0lvLzVNMXEwQ04reUNNNStoTHhXemZ5OTB5eXZs?=
+ =?utf-8?B?WllWWVp3NU1zeC9aRmUrTmptanpNaEN2Tmx6MjhNT2txR0NTWTJlTVdQMlow?=
+ =?utf-8?B?Zjg2OE0zWkpudnVLZldPZHl6eUMxNGpDZWdrY29uekt0K3FoR3ZoSk1BV3VH?=
+ =?utf-8?B?S2ZiL2hQZ1F0MG5vcHp0RkxiVnNQUGhFYkMxcHljKzMxMFUwWEs3TGQ0Lzl5?=
+ =?utf-8?B?UVlKRG9TRnd6WSt5SkREL3ZLaGliaU92M0UvTzZ4VmdIUjUyZEFDWDY4MGw5?=
+ =?utf-8?B?UVd3UXJ4MXN6YW9jZWpnU1RHZjJHTEtBNmh3aTZvNFJReldXcUVvdy94Kzcv?=
+ =?utf-8?B?bU5HcjVISEhhZFY5cFBOYTBPbUdMWU8rMmxQRHpDakJ0eWlFc2ZEK1Z1YVYz?=
+ =?utf-8?B?SnMrbC9SbmRvaHBBYmM4dlF1Rm9PNTB2azJwYmNKb0ZYWTJoN1JCOHBWZ3Ar?=
+ =?utf-8?B?QmphU243UmI1MXp2TWwrNStPeTlNV1hEYVBCSU9ycFVmR3NDM1FXNnRBVlBB?=
+ =?utf-8?B?a0RaVFMvcHpIWDdYRVBqSnc1NE0wcHdnYVNnZEhicDJOUzNWRzlzakJNZWk3?=
+ =?utf-8?B?WENJQk9yODZ3NlJHbHBVRzZSbW04N05Wc0x1YmRibllvWmpVaWRFYm1OM09M?=
+ =?utf-8?B?cDdjWTIxR1RETnVHVEQveUE1bDVlT0hqOWQ3UElIb0hndjgrN3F0VEo1cXlK?=
+ =?utf-8?B?bjFuNTdDNUVNWVpock1QTHVZdkZFUFBHNVpVd0orNC9Wc2FUOXVnTlJMR3hp?=
+ =?utf-8?B?RUNxRW5ZWEtMMTV3bWJXcmNvNnI4WXR0a1ZUM3ZRdThyT1ZKVTZ6ZURLZnZw?=
+ =?utf-8?B?aUYyVDl0V1l4UTJ4eEV6ZUtKTGk5NHZUVG5nNGZRaVpSSHZBV2RGcnk4bFdC?=
+ =?utf-8?B?UExac2ZKcDFnU2ZZdEpNK1FnVldWRmZMbUdPRTNpdkxaWk16eVZaZz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6e3b919f-70dc-41f8-34f5-08df6638c116
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 05:50:05.4706
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dkVkSU0pmDD7Z2rbkjB6HiuUUV1nTmOssP3U20e5WDQpnN/0JHJs9zcxckLQxrx3Z3WZc/IbTbM2C7a+t4uybw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR03MB9924
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] remoteproc: qcom: pas: qcom_pas_start() reclaims memory
-  without full shutdown
-- [Medium] remoteproc: qcom: pas: qcom_pas_reclaim_memory() runs after
-  failed shutdown
-- [Low] remoteproc: qcom: pas: qcom_pas_probe() hardcodes SM8650
-  compatible check
-- [Low] remoteproc: qcom: pas: missing Fixes trailer for SM8650 MPSS
-  reset fix
+
+On 12/29/2026 7:58 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] drm/msm/dsi: unreachable divider_get_val() error check and wrong
+>    Fixes tag
+> --
+>
+> commit 0fa57b5f2190c26517854015fc68be44a21c2ccc
+> Author: Jian Hu <jian.hu@amlogic.com>
+>
+> drm/msm/dsi: Handle divider_get_val() errors
+>
+> This commit stores the return value of divider_get_val() in an int in
+> dsi_pll_14nm_postdiv_set_rate() and returns early if it is negative.
+>
+>> diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
+>> index a156c7e7cea83..264efd80c1b14 100644
+>> --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
+>> +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
+> [ ... ]
+>
+>> @@ -649,13 +649,15 @@ static int dsi_pll_14nm_postdiv_set_rate(struct clk_hw *hw, unsigned long rate,
+>>
+>>        value = divider_get_val(rate, parent_rate, NULL, postdiv->width,
+>>                                postdiv->flags);
+>> +     if (value < 0)
+>> +             return value;
+> [Severity: Low]
+> Can divider_get_val() ever return a negative value here?
+>
+> pll_14nm_postdiv_register() sets width to 4 and flags to
+> CLK_DIVIDER_ONE_BASED, and table is NULL.  In drivers/clk/clk-divider.c,
+> _is_valid_div() always returns true without a table or
+> CLK_DIVIDER_POWER_OF_TWO, so divider_get_val() clamps the result to [0, 15].
+>
+> That makes the value < 0 check unreachable dead code, so an invalid rate
+> cannot corrupt REG_DSI_14nm_PHY_CMN_CLK_CFG0 as the commit message claims.
+
+
+Agreed. In 10 and 12 patches the divider_get_val() error path is currently
+unreachable:
+
+- clk: sprd: sprd_div_helper_set_rate() passes table = NULL and flags = 0.
+- drm/msm/dsi: the 14nm post-divider uses width 4,
+   CLK_DIVIDER_ONE_BASED and a NULL table.
+
+> If this is kept as defensive cleanup, the commit message should say so and
+> drop the Fixes tag for f079f6d999cb ("drm/msm/dsi: Add PHY/PLL for 8x96")
+> to avoid unnecessary stable backports.
+
+
+In both cases _is_valid_div() accepts every divisor, so
+divider_get_val() cannot return -EINVAL today. I will keep the checks as
+defensive programming, update the commit messages to describe them that
+way instead of claiming a reachable register-corruption bug, and drop
+the Fixes tags from both commits.
+
+An updated revision will follow.
+
+>
+> --
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com?part=12
+
 --
 
-commit 4fd909a73d3a06981887a06eb41f5a9533b25a41
-Author: Sirius Crimson <crimson1984@foxmail.com>
+Jian
 
-> remoteproc: qcom: pas: reassign SM8650 MPSS memory on restart
->
-> On Qualcomm SM8650 (tested on Xiaomi MIX Flip), leaving the two MPSS
-> DSM regions (mpss_dsm_mem, mpss_dsm_mem_2) and qlink_logging_mem
-> assigned to QCOM_SCM_VMID_MSS_MSA across a modem shutdown causes the
-> SoC to reset shortly after the next modem boot, before the QMI
-> handshake begins.
->
-> Stock SM8650 firmware expects these regions to be reclaimed back to
-> QCOM_SCM_VMID_HLOS when the modem stops and reassigned to
-> QCOM_SCM_VMID_MSS_MSA before the modem is authenticated and started
-> again.
->
-> Split reserved-memory resolution from SCM ownership transfer and tie
-> SM8650 MPSS region assignment to the remoteproc start/stop lifecycle:
->
-> - Resolve the shared/assigned reserved-memory regions once at probe in
->   qcom_pas_init_assign_memory_region().
-> - Add region_assign_on_ssr to struct qcom_pas_data/struct qcom_pas and
->   enable it only for sm8650_mpss_resource when the primary compatible
->   is "qcom,sm8650-mpss-pas", so fallback compatibles (SDX75, Hawi)
->   keep probe-lifetime assignment.
-> - Assign HLOS -> MSS_MSA in qcom_pas_start() after qcom_q6v5_prepare()
->   and unwind any partial or failed startup back to HLOS.
-> - Reclaim MSS_MSA -> HLOS in qcom_pas_stop() on successful shutdown
->   and preserve shutdown errors across qcom_smem_bust_hwspin_lock_by_host(=
-).
-> - Track SCM-updated owner masks in qcom_pas_reclaim_memory() so any
->   failed reclaim remains visible and is retried on the next start.
->
-> Tested on Xiaomi MIX Flip (SM8650): 5 consecutive MPSS stop/start SSR
-> cycles with QMI and IPA recovery passed with no SoC resets, and
-> error-path behavior was exercised with host lifecycle simulations.
->
-> Note: Codex was used to assist with drafting the patch and commit
-> message based on SM8650 Xiaomi MIX Flip SSR testing; the changes were
-> reviewed and verified by the author.
->
-> Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
-
-[Severity: Low]
-This looks like a bug fix for SM8650 MPSS restarts.  Should it include:
-
-  Fixes: a3dd84d308c5 ("remoteproc: qcom: pas: Add SM8650 remoteproc suppor=
-t")
-
-> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom=
-_q6v5_pas.c
-> index 57a111a0d75e9..e40e773700a66 100644
-> --- a/drivers/remoteproc/qcom_q6v5_pas.c
-> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
-
-[ ... ]
-
-> @@ -305,6 +308,88 @@ static int qcom_pas_map_carveout(struct rproc *rproc=
-, phys_addr_t mem_phys, size
-
-[ ... ]
-
-> +static int qcom_pas_assign_memory_region(struct qcom_pas *pas)
-> +{
-> +	struct qcom_scm_vmperm perm[2];
-> +	unsigned int count =3D 0;
-> +	int offset;
-> +	int ret;
-> +
-> +	if (!pas->region_assign_idx)
-> +		return 0;
-> +
-> +	if (pas->region_assigned) {
-> +		ret =3D qcom_pas_reclaim_memory(pas);
-> +		if (ret)
-> +			return ret;
-> +	}
-
-[Severity: Medium]
-Can this reclaim the MPSS regions while the modem is still running after a
-failed shutdown?
-
-In qcom_pas_stop(), a failed qcom_pas_shutdown() intentionally skips
-qcom_pas_unassign_memory_region(), leaving pas->region_assigned set.  If
-that happens during rproc_start() rollback after rproc_start_subdevices()
-fails, rproc_start() ignores the stop() error and leaves rproc->state
-offline.
-
-A later rproc_boot() then re-enters qcom_pas_assign_memory_region() and
-calls qcom_pas_reclaim_memory(), transferring the regions back to HLOS
-even though the previous shutdown failed, which can trigger an XPU fault
-or SoC reset.
-
-[ ... ]
-
-> @@ -407,6 +498,9 @@ static int qcom_pas_start(struct rproc *rproc)
->  	clk_disable_unprepare(pas->xo);
->  disable_proxy_pds:
->  	qcom_pas_pds_disable(pas, pas->proxy_pds, pas->proxy_pd_count);
-> +unassign_mem:
-> +	if (pas->region_assign_on_ssr)
-> +		qcom_pas_unassign_memory_region(pas);
->  disable_irqs:
->  	qcom_q6v5_unprepare(&pas->q6v5);
-
-[Severity: Medium]
-Can this reclaim the MPSS regions before the modem has actually shut down
-on a start timeout?
-
-SM8650 sets both decrypt_shutdown and dtb_pas_id.  In qcom_pas_stop(),
-reclaim is gated on a full shutdown that polls
-qcom_pas_shutdown_poll_decrypt() and shuts down pas->dtb_pas_id.  On
-timeout in qcom_pas_start(), however, the unwind ignores the return value
-of qcom_pas_shutdown(), skips decrypt polling and dtb shutdown, and still
-falls through to unassign_mem:
-
-drivers/remoteproc/qcom_q6v5_pas.c:qcom_pas_start() {
-    ...
-	ret =3D qcom_q6v5_wait_for_start(&pas->q6v5, msecs_to_jiffies(5000));
-	if (ret =3D=3D -ETIMEDOUT) {
-		dev_err(pas->dev, "start timed out\n");
-		qcom_pas_shutdown(pas->pas_id);
-		goto unmap_carveout;
-	}
-    ...
-}
-
-Reclaiming the regions while PAS shutdown is still in progress or has
-failed can trigger an XPU fault or SoC reset.
-
-[ ... ]
-
-> @@ -964,6 +1020,12 @@ static int qcom_pas_probe(struct platform_device *p=
-dev)
->  	pas->region_assign_count =3D min_t(int, MAX_ASSIGN_COUNT, desc->region_=
-assign_count);
->  	pas->region_assign_vmid =3D desc->region_assign_vmid;
->  	pas->region_assign_shared =3D desc->region_assign_shared;
-> +
-> +	/* SDX75 and Hawi also list SM8650 as a fallback compatible. */
-> +	pas->region_assign_on_ssr =3D desc->region_assign_on_ssr &&
-> +		of_property_match_string(pdev->dev.of_node, "compatible",
-> +					 "qcom,sm8650-mpss-pas") =3D=3D 0;
-> +
-
-[Severity: Low]
-Does hardcoding "qcom,sm8650-mpss-pas" here silently disable
-desc->region_assign_on_ssr for any other descriptor that sets it?
-
-Checking index 0 of compatible breaks standard DT match-table dispatch, and
-the binding in Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas=
-.yaml
-also lists qcom,maili-mpss-pas as a fallback alongside SDX75 and Hawi.
-Giving the fallback compatibles explicit qcom_pas_of_match[] entries with
-a non-SSR descriptor (as qcom,sdx75-mpss-pas already has) would let
-qcom_pas_probe() copy desc->region_assign_on_ssr directly.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-sm8650-pas=
--dsm-ssr-v1-1-9a099f301130@foxmail.com?part=3D1
