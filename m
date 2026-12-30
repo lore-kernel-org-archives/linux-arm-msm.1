@@ -1,79 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798633867;
-	b=ftLXnhlhVC5V59Kp9PwuBcvnXUNvOisyg5PplFieh4vOYs1k6nwAmJIUOe7FnFwhzg+J
-	 ToCwFngkxr6c1NCvoBxcJIZgcRrKq1UQgCbrhBxv32FtNGPnPfubq56+7HNpAVpV+mOSY
-	 P3G8XYOB0ET4wsn7H2+0ysEIAM6oQq2NfxOA6oMJCDfIXv/WNQP9PNG5OdKCSJfwvoqvT
-	 iA6UJyRBaI3azndDOKivkmcWmHDTF45eWGmFQhZvSJ9lEdJyT+IT9/Q3BVn4Bwmcf6KP+
-	 6RCOYR67LB9Zw8/pWi44uWw3pMwm2GneVasDdSnjVppD2zX5XHsUpBYQAI3kt8tVnww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798633867;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i6qSslikwpYDQiJTomeqnZbVfPJ7yRxBuYG+L2/E58w=;
-	b=yX7CfiAKP7RVIdrKIlR2+B3hBhcO2eELr1avxCJfW8gQ8Dt+kULTwUUhtfOvDMpvwgpw
-	 gjMjaF5CwYXop3FDLRB9D3eW+zqBse/7MbK3af/TRAfL+djgq/F2FehRnfChCgOXZsLTm
-	 Z3b9oTTxrTZkJahxKj9pD3S52w6EGWT4jrsYtB6vrwZQ5B+Bn5apMD52q+08bbbZ9o0W1
-	 Xcf+A35uBj6d1f6zLuKxzitxzyykB3P2AiNXdIUNIYUsZhZmOQpFW6EcMQmjAPcW91i1N
-	 IAWloS6yR+CXjjEWV/TThuIUIcNtpNn8NHcBmdiGMNcog1Rj3ZP8E7MUXtW+7fpCwNA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h605CNPz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD813606A31F;
-	Wed, 30 Dec 2026 12:31:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h605CNPz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798633867;
-	b=Su3lu+/FdsCwWtxmA0tdxZ0hAIiFfmeNr/0cAiZaf1AxANAOWTmw0s7qJWNb+yjqOdZF
-	 HmxsJoz0RTLvHsJlUKSTh4bNO7FMxIiGlv6EulYcnaEWkzBK3WMsSAAMM/J6nOFNuX+IF
-	 dRDQrCzGqKT8H+WZfsMYoaOUstJdtfklsz19Y52xI3ADpYGMscxeXU//YPtdUnmcqG4pf
-	 E1v0NFg7PPkk0LnFCdarGEtj53aeUaFIa8DMzAUPvk4xwwqBYzex+PLcg1t6Rga9yRxGs
-	 g0nTWW3jnsfKwazY1q0FXYQUKFohNPx3SE5XTeDzqP5gJZMwKA/CpuvQ7qu3fHPprpA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798633867;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i6qSslikwpYDQiJTomeqnZbVfPJ7yRxBuYG+L2/E58w=;
-	b=EIzJZg2SWbePdD3VJiptADHSGajUjDDibIhVq96hY3wFlxAsrtp1Db55NG3Z3C/T2hvB
-	 RxyxRTi18PIWcLsybZkIF9WggI3254e/Q2wxhyElHMoABpj0370kKDPYfwxTwr+hf623k
-	 QXvD7WZxiW12rT1hNNjg/eRRNOJ7T4aHmi/u7DsLgRYHMOLkMT/BtcSuRDxT67RJDbwFu
-	 i3HPcWjuP7t8lyuZujQoiHbDqHP7JdJP3P9Mp/7766WdojL/RVaAjabMgvErEPyGda4iC
-	 iNu9z6XMmbyNZgWlBuf6whbcW8cDSY9lKReaR7/Mo+wRcMutBK5VcLUlIXfZukeXTQA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.181.139
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798634186;
+	b=ygu3htKkpCfXiKI7GglcojMvqVvx51nWpLhb/dx4Qt3ujY9Zdve6ih1/jF9kV8owSjTu
+	 rsxBouUR3z2SKrKoSW3nToDEDROZ5yaLIynCITwaGUXZcu5t+TPCj+IJ2jdgqrdgCUuKk
+	 YamZnwWeo5PuZZIH6V0/rpGfRtrznw8gcCkS8Z3s2XKFZMpkFLZXHrW72ZJjzNOI+dl/Z
+	 +phHHRt1a0sKN1TvMY22M+T2FzsNoYpAZiMmknOr6pTKOVEiJvmxyLeeEwhtbUiJf2ce+
+	 IpU9NiMP/Ss8lbrCYDEwGC+EAzVPZOU8UwX3hXnEMQZraHVeB7eqVHw+o3gPtBSLdHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634186;
+	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:x-ovh-tracer-id:
+	 X-VR-SPAMSTATE:X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=VX3lluyqfvZ0fsTt2COiay0EbinXfamuaPDu+Td94OU=;
+	b=Pbsty2bTfeGzBAFULt3e+GRE3qB420A27JtojSY6BZdnrD5VGMgowLWn3Ir4pmeTIkqX
+	 IylTiVIZnuzFvzCLg+yTF6ttSiYycImneY4O2GyGewqCXp3e1DtMoF49XUnYdcFSz8HKd
+	 k8eRVfFf/lIA/7rFdAW/7tBV053v8p8uT56Rxx7yGH6om+XfhgENx4mSBUKeqfSpjv/bs
+	 DdeS7fwdMTttq2+wEZHDqoyBqKpFCbTg7onq0nwlbmTfoTwFUmDkiD/0jI7yiZENiBd7w
+	 15A8FXkwmioX0gsbSaAelJcXYY+mNilkGc6U9DtAN35dQdNhpswy2sKyXvpPXDDMghQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=rapaille.org;
+	spf=pass smtp.mailfrom=rapaille.org;
+	dkim=pass header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=N+3UQ5zu;
+	arc=none smtp.remote-ip=87.98.181.139
+Received: from 11.mo533.mail-out.ovh.net (11.mo533.mail-out.ovh.net [87.98.181.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1E1B51F000DA;
-	Wed, 30 Dec 2026 12:31:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798633867;
-	bh=i6qSslikwpYDQiJTomeqnZbVfPJ7yRxBuYG+L2/E58w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=h605CNPziRDzEZyd2gw2DkozQLDnvCjUe6/Xl/HCy2pHSd/FLKaJEN6xM8vgawO0t
-	 UFDpBT9gz46fA8nfIJyi5Y2cBIiLYKw2aRrzUTrtAcGOyzI7+lmKBpGuMNl0QYf9Pq
-	 pI93dL5LZwHQ5D/lITEQvd8ykmuVeQAfybShCGGfEjZmYMRKDhvh2V421GXyU50ZIS
-	 yIJ5DBnF3qjqNlK7YRdegeCG+lYFHgJkwX95iqZFHULUDAgRa3MUPOa/h6blLiKSmA
-	 fAcM8GClDKlf1T7LnGOTR4Vow1p+FzJXtlwB/zHHkZaOqTe7jTv11Vce2iNEIWjMDJ
-	 dZP+81XEGFUxg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 868D458AE7;
-	Wed, 30 Dec 2026 12:31:06 +0000 (UTC)
-From: Sirius Crimson via B4 Relay <devnull+crimson1984.foxmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 20:30:53 +0800
-Subject: [PATCH] soc: qcom: ice: unwind clocks and propagate self-test
- failures
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18ED7606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 12:36:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18ED7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rapaille.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rapaille.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=rapaille.org header.i=@rapaille.org header.a=rsa-sha256 header.s=ovhmo349621-selector1 header.b=N+3UQ5zu
+Received: from director3.derp.mail-out.ovh.net (director3.derp.mail-out.ovh.net [79.137.60.223])
+	by mo533.mail-out.ovh.net (Postfix) with ESMTPS id 4jzqLn1fKPz5w0g;
+	Wed, 30 Dec 2026 12:36:17 +0000 (UTC)
+Received: from director3.derp.mail-out.ovh.net (director3.derp.mail-out.ovh.net. [127.0.0.1])
+        by director3.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <bod@kernel.org>; Wed, 30 Dec 2026 12:36:17 +0000 (UTC)
+Received: from mta10.priv.ovhmail-u5.ea.mail.ovh.net (unknown [10.110.168.224])
+	by director3.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jzqLn0fXnz1xrj;
+	Wed, 30 Dec 2026 12:36:17 +0000 (UTC)
+Received: from rapaille.org (unknown [10.1.6.4])
+	(Authenticated sender: alexandre@rapaille.org)
+	by mta10.priv.ovhmail-u5.ea.mail.ovh.net (Postfix) with ESMTPSA id 2692919C3BB0;
+	Wed, 30 Dec 2026 12:36:16 +0000 (UTC)
+Authentication-Results:garm.ovh; auth=pass (GARM-111S00583bbd53a-79a6-4ecf-966b-7637e66a7e06,
+                    A0A9C016383DB96367705D091351FF61A3684383) smtp.auth=alexandre@rapaille.org
+X-OVh-ClientIp:178.51.216.95
+From: Alexandre Rapaille <alexandre@rapaille.org>
+To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Bryan O'Donoghue <bod@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Stefan Schmidt <stefan.schmidt@linaro.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	Alexandre Rapaille <alexandre@rapaille.org>
+Subject: Re: [PATCH v3 0/5] media: iris: fix Gen1 decoder drains and unneeded restarts
+Date: Wed, 30 Dec 2026 13:35:58 +0100
+Message-ID: <20261230123558.3189195-1-alexandre@rapaille.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261230-iris-gen1-seq-unchanged-v3-0-789b0ff1effa@rapaille.org>
+References: <20261230-iris-gen1-seq-unchanged-v3-0-789b0ff1effa@rapaille.org>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,145 +79,33 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-qcom-ice-resume-fixes-v1-1-b0fc39959c10@foxmail.com>
-X-B4-Tracking: v=1; b=H4sIAHz5NGsC/x3LSwqEMBBF0a1IjS3Q9E/cijgI5Ut3DeInhSIE9
- 97B4eFyMxmSwqivMiUcarrMBW1dkfz8/AXrVEyuce/WPRreZImsAk6wPYKDnjCGFwm+ez0/wVN
- 514Q7lHUYr+sPNsIV12cAAAA=
-X-Change-ID: 20261230-qcom-ice-resume-fixes-eaccfa8547fa
-To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Sirius Crimson <crimson1984@foxmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798633863; l=4519;
- i=crimson1984@foxmail.com; s=20261230; h=from:subject:message-id;
- bh=+qwg/4CDufbx1U/gUmvJPc+DjKrYwbcy5kCS36iuNts=;
- b=wpOE/bufMnzxxcCOsIS2Mp0Yzjb/847k1eQ0GHrjucru0U15KWgtt5iIuFcb/JsjOFH+GPoLm
- C/e27cTmhhlAwjql11d/1xY8FY38Kj+otykVmdtiB5XOvHruurB9JvS
-X-Developer-Key: i=crimson1984@foxmail.com; a=ed25519;
- pk=Vh5nVWrfRy/LcI5rN1cHSVP6EOgYk0snlrCyp5JKRIo=
-X-Endpoint-Received: by B4 Relay for crimson1984@foxmail.com/20261230 with
- auth_id=2052
-X-Original-From: Sirius Crimson <crimson1984@foxmail.com>
-Reply-To: crimson1984@foxmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 18068723182160511273
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGb5bfn0JPZz2QafcTrEduZMFQhxb2NlZx6kXFg7odCX6W4IzhCksTNd+zai++YjWN5tuz4Q55sMHGeJ7YMXaATLclxUjbHZUxgAh1adKLQqnt8DFKg0u8RnVrNQAepcLwVWI9RW9FLnwvGtu80fH4FcG/CoZzp91t4HgNgfmh6Mu3WWBjJ3DtY764T+Zx0YeAZ6Mdi/DtXCgAFJTixTblw5f0+9Hxx4guMX2Ue+GX5rOg6OvlYJIYLQKx5KXrxVyiy77y0VyBx8DD7pFdnDXIheBmpUSQaaGoV9wOmyHOsryhw6oOSCUxqjxPLsdhdkWZq31x5nSrmz0BRHP/2dm6NRIUf0aG4XWOlhCRawJexBygsT2aK87AS01aMLEsfO7oHrC3GcibCjBNdfpXkDbgIWIZTIb/exAjxKkH+lq6/4jyA5KJd6aLnOzi0UanvzQta3A6uwWKd6BebGuqbMTQ+DhZX8kKTUM/sdknO+DKXczfmdpCXXNB1Um3m7eQ4XbnINCwi0+fBz/2Mu3CIxqK5i6wYSJwzDMxrTb1Q/2NKKuayUxvWkNgqnUokl6x6E6EqilT4NNHtqikuK1Auf9Q4zPwNJWNcarOr+c4OViqHYXxOJBDY/+oUHUkt7C3y/hf5Y6T+yqohu6gDTf5QoQpSYvBPQsmruOt7b9oTZEFkRQ
+DKIM-Signature: a=rsa-sha256; bh=VX3lluyqfvZ0fsTt2COiay0EbinXfamuaPDu+Td94OU=;
+ c=relaxed/relaxed; d=rapaille.org; h=From; s=ovhmo349621-selector1;
+ t=1798634177; v=1;
+ b=N+3UQ5zuhdNJZIRV6pe1unOFTSdFT3HKp20GQ/oS5BdZSmea9PQK2xapOxu9vdqlkTCNMNyc
+ S6L1xwPfFOMIQe5Loas3LljarOphSSbqH1Y4wSZjMsgk87BWBdly2QDdQsHuefzQSuusYICiTr1
+ mWvjEXR+x/JsRhZGHr2XzC51dPqhJkFhUTcbEaeMMU9TaRBGN4qMhsD61MmnMzh7//WCtsTsXyu
+ xXNehZVDWNyE+FwuA+FAz2OThlAP9O1ULOqYMbR2AOcx17pEfiBu7QPSJa/xpRrKxrZgL4ool0W
+ DeJ0TIvG6g6NNidVz3/yuL+OXg/Tef30mBINZlUWya6kw==
 
-From: Sirius Crimson <crimson1984@foxmail.com>
+I tested the Sashiko remarks on the UNO Q by forcing each case.
 
-qcom_ice_wait_bist_status() and qcom_ice_resume() currently leave ICE
-clocks enabled, keep hwkm_init_complete set, and report success when
-clock enabling or HWKM built-in self-test (BIST) fails:
+Confirmed, I will fix these in v4:
+- patch 2: match the buffer address for the encoder and the DPBs too
+- patch 3: set hold_input before sending the drain
+- patch 4: return -EIO after a session error, not -EBUSY
 
-- Clear ice->hwkm_init_complete at the start of qcom_ice_hwkm_init()
-  and on any error in qcom_ice_wait_bist_status(), setting it to true
-  only after BIST polling and HWKM status checks succeed. This avoids
-  leaving HWKM marked ready on a BIST timeout or status mismatch in
-  both qcom_ice_enable() and qcom_ice_resume().
-- Return -EIO from qcom_ice_wait_bist_status() when HWKM status bits
-  do not match instead of silently returning 0, so callers observe the
-  failure and cannot treat an uninitialized HWKM as ready. Update the
-  stale comments to match this behavior.
-- In qcom_ice_resume(), disable and unprepare ice->core_clk when
-  enabling ice->iface_clk fails instead of leaking the core clock.
-- In qcom_ice_resume(), call qcom_ice_suspend(ice) if
-  qcom_ice_wait_bist_status() fails so both clocks are unwound.
+The use-after-free on close in patch 3 is real too, but only if the
+firmware crashes and the power-up fails during close. Dmitry's 04/26 [1]
+fixes it, tested on top of this series with KASAN.
 
-Codex was used to assist with drafting the patch and commit message;
-the changes were reviewed and verified by the author.
+I found no problem with the two cases in patch 5.
 
-Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
----
- drivers/soc/qcom/ice.c | 31 ++++++++++++++++++-------------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+[1] https://lore.kernel.org/r/20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com
 
-diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-index e256595b9826f3effa0ec7e85980d01d10079a20..ca41e444885c241a5bbb0a28d74633865dcc7e70 100644
---- a/drivers/soc/qcom/ice.c
-+++ b/drivers/soc/qcom/ice.c
-@@ -219,13 +219,10 @@ static void qcom_ice_optimization_enable(struct qcom_ice *ice)
-  * Wait until the ICE BIST (built-in self-test) has completed.
-  *
-  * This may be necessary before ICE can be used.
-- * Note that we don't really care whether the BIST passed or failed;
-- * we really just want to make sure that it isn't still running. This is
-- * because (a) the BIST is a FIPS compliance thing that never fails in
-- * practice, (b) ICE is documented to reject crypto requests if the BIST
-- * fails, so we needn't do it in software too, and (c) properly testing
-- * storage encryption requires testing the full storage stack anyway,
-- * and not relying on hardware-level self-tests.
-+ * In legacy mode we only need to wait until the BIST is no longer running.
-+ * In HWKM mode, also verify the HWKM BIST and boot status bits and leave
-+ * hwkm_init_complete cleared on any timeout or status mismatch so wrapped
-+ * key programming cannot proceed on an uninitialized HWKM.
-  */
- static int qcom_ice_wait_bist_status(struct qcom_ice *ice)
- {
-@@ -237,6 +234,7 @@ static int qcom_ice_wait_bist_status(struct qcom_ice *ice)
- 				 50, 5000);
- 	if (err) {
- 		dev_err(ice->dev, "Timed out waiting for ICE self-test to complete\n");
-+		ice->hwkm_init_complete = false;
- 		return err;
- 	}
- 
-@@ -248,11 +246,13 @@ static int qcom_ice_wait_bist_status(struct qcom_ice *ice)
- 	     QCOM_ICE_HWKM_CRYPTO_BIST_DONE(ice->hwkm_version) |
- 	     QCOM_ICE_HWKM_BIST_DONE(ice->hwkm_version))) {
- 		dev_err(ice->dev, "HWKM self-test error!\n");
--		/*
--		 * Too late to revoke use_hwkm here, as it was already
--		 * propagated up the stack into the crypto capabilities.
--		 */
-+		ice->hwkm_init_complete = false;
-+		return -EIO;
- 	}
-+
-+	if (ice->use_hwkm)
-+		ice->hwkm_init_complete = true;
-+
- 	return 0;
- }
- 
-@@ -260,6 +260,7 @@ static void qcom_ice_hwkm_init(struct qcom_ice *ice)
- {
- 	u32 regval;
- 
-+	ice->hwkm_init_complete = false;
- 	if (!ice->use_hwkm)
- 		return;
- 
-@@ -298,7 +299,6 @@ static void qcom_ice_hwkm_init(struct qcom_ice *ice)
- 	/* Clear the HWKM response FIFO. */
- 	qcom_ice_writel(ice, QCOM_ICE_HWKM_RSP_FIFO_CLEAR_VAL,
- 			QCOM_ICE_REG_HWKM_BANK0_BANKN_IRQ_STATUS);
--	ice->hwkm_init_complete = true;
- }
- 
- int qcom_ice_enable(struct qcom_ice *ice)
-@@ -324,10 +324,15 @@ int qcom_ice_resume(struct qcom_ice *ice)
- 	err = clk_prepare_enable(ice->iface_clk);
- 	if (err) {
- 		dev_err(dev, "Failed to enable iface clock: %d\n", err);
-+		clk_disable_unprepare(ice->core_clk);
- 		return err;
- 	}
- 	qcom_ice_hwkm_init(ice);
--	return qcom_ice_wait_bist_status(ice);
-+	err = qcom_ice_wait_bist_status(ice);
-+	if (err)
-+		qcom_ice_suspend(ice);
-+
-+	return err;
- }
- EXPORT_SYMBOL_GPL(qcom_ice_resume);
- 
-
----
-base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
-change-id: 20261230-qcom-ice-resume-fixes-eaccfa8547fa
-
-Best regards,
--- 
-Sirius Crimson <crimson1984@foxmail.com>
-
-
+Alexandre
