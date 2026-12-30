@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798638895;
-	b=oOjr686M/Higm0XAMFpOpdUO8WfJ+Q9TUG6chZnlqUS7WrJz4uyMqRnX/+8vk+oB2Jr1
-	 puGb+41y3ppTwnkoNPj9Ya2w1bke/DJbBU6h/RtQRtM0xfBYqk8WNXL7h/xNcVrKUg5Hc
-	 9NVOyVcGlOu93UjY5oY/MEjzxc1EvjR8c25TD+3lA/iMv9r51LHLOi4BkKLT2iRy1aO7T
-	 KkvMsS7nPsJx/LqWgSFAJvVNnlX7xfB/sK8Ekogy/bJUnflS1PQZevosbf1p/AjaS3xPs
-	 g4cS/xW5scLT++wVg4xTsDhNM6BvTa5wx/eDMo3hfSQUKmrmlMVqMS0ugLXA5ejzZFQ==
+	t=1798639470;
+	b=qTCo8l7L9zJqqZmIynPdpYi3iBGd+WwDUXb+2HY+vhmtJvzQrY3Ejn0peba9iiy6d6fc
+	 9xM5H6SqajuNctoJtAnlR5/WYxGa/Le8aQPj5MNjw9EXVnv94AvopDrU/SycRUk5LENOy
+	 3VNpC8qICzqNp6RitXD0+G+7JbEVHPgMWB7H9wNb2GhXaPgmboR0nm4nlUH2QIxgNuRyk
+	 KzX2gbV5dTjviptZzishUAylPgJD9iN3WLgiI5nEMkMPMBhp6YMqCnaeBk9RQ8ju0H1fQ
+	 fdZbi4xUv+IUjq2Ee0eqr2TkDxgTvejKSvhmMLIHh5u0//rkI/ALA/R3b0VOtMKdlZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798638895;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bCHegx2UJjGXoVIE1kGgL+6/2L3ExJmUaDdRljip23Q=;
-	b=o03rU2IjR5/orC2lyxAxTwRgFAZcxMk5Zq6q6heKrW0kPB6u2gOmIXcMZKRnimYLnu+W
-	 jy8TEbLU/skvKfkLYbjbj/7fq6ygrwu/Gq9mj9TehdAMPXG2buGYZqX5gAmihOMa0Sxo3
-	 6pvpBhQCO/Fk3ORunvwivsrPmU4RwE9MqgNL4dDPrN3wzaUcCL4CTiJRDWmInc1UM7Kl9
-	 tO7auv4uNAKFy8U/0QCaXPkqvZfHMR+Q/iembkaht4IL9/av4f02V0oAPz+DLaCLLnZjL
-	 dcnPVGNWUxP6TlNy4qP1GHTE+ap0jDI4yVWD5+32Lek35xAX0kMrOB22JYifD50ETiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
+	b=l89sjYFBLzCfmXyI9B/DIONlSOrJ3mkPLl9SEowiWFUna19iqK/KHiB4AWU/jf8nSDdA
+	 A6PeMgXQZZ5oKRkoh3LZV3tR+WlQumSWNSHIZU1OpWqsSSaqx95PBXTA9pAC+76cODB0U
+	 Wr5Jj5Gzl4x5stGOiajC7qME8zUW4hnQxerUQTTbyuul9/VquOs3SXMQWvfikWyugEMAt
+	 3nAv6LpEnRWB7xeLoc18MuPvayqde9r406VD1OxOb6nPh8MUN05TkN2FCm1iiStlhBls6
+	 QvY6rcA2AopnnXxbRH4v13yrum81oih4gspgVxrG4YnK/73X5/DIr4nuIP9sMPyU5cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeWs6v20;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjvag8Ku;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D222D606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 13:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF81C606A689
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 14:04:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF81C606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeWs6v20
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663F81F000DA;
-	Wed, 30 Dec 2026 13:54:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798638895;
-	bh=bCHegx2UJjGXoVIE1kGgL+6/2L3ExJmUaDdRljip23Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YeWs6v20rmrjqe5W2QvzDp9wXdsV3TWIkIF6jUI2Q3udJPQb7u5KjPXuiUtOVQ638
-	 vtmDuNMtnpfkIrd7fexBJifxv9KnuKGwbVLmnI86RPFa58mB70iXyxOhuECmy9SAiZ
-	 LkbkjNFIAATVcj2jUBk2hRnLVusBhxDTrwH6gu7N9XVdZj05pvERw1ljJR9K3LFGb5
-	 7ncBBHMlZ5cNE7Nn+3DV5b2gU3sAKL1kZf7NKpzsTQpDoduL8604PNO3MjlZZSBaL4
-	 HK4LGqYiBAnQEUTEnyV+zI3DMdXof9QdBKYgNR6zRWasdNsMNuzbvux2jzq8R1trix
-	 iV38eeI2J6S/w==
-Message-ID: <sashiko-outbox-292895@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net: qrtr: Don't let remote nodes change local
- services
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Philipp Weber" <kernel@phwe.de>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261229135304.454244-1-kernel@phwe.de>
-References: <20261229135304.454244-1-kernel@phwe.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjvag8Ku
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso44877695e9.2
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 06:04:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798639468; x=1799244268; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
+        b=Zjvag8KuczIo3NxdxpMlcNEFRsy/sFhPwT0bll8rLddTglpD1kSo452ZcKyjnAgZyt
+         00le/dCaTDBkMZQrnQOfmuIYZvBr4OtgM0oAssCrtRaEa01wzgmsldrOP31AvbcMm34s
+         O2GN0d7rfIXqj9AS9MmUYfGufvUzijjIh0m6tVVYVvieEyP2ZceHACYqq91fp9FZ0oAA
+         rV7EzOZsMRtHBzSEtPwgravkTPYt1Izcd3CpEJTAaVVZsagrDgtlE6EOZsB5IbeFpGVJ
+         CjPLu70Xp3SxRP6F4fUp3HPTcjY7PEJh0/oIsRZDl04kCWEf1gP2EYlWgQZExVpmwJTQ
+         FaKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798639468; x=1799244268;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
+        b=P5ep7pf2Hmcsxj9HghOOXJKod3vLYuM+hTWA6k7EUBYZR54D2DJz404WC2IY5BvVq+
+         /w9gWc2uxXRtMNUMZwqGZl1Sj1u3N71YrZ1oQB9JqNED9/uIb6TxRGcSrIdyecaec96/
+         y+kYWTILxmgfumA6qapfmonk9RwW7vEKWVjUSgxgOBeisEKv+J/p/YOyHy02R+3choKo
+         9TDbEjufHi2FtuOHCaGIo5B/u2GyV+1e2Cmr6TGIDT1kdPCk5upZfuEt7LpNVZsu0T9p
+         l15x+Uemgso86wcUbUWvlwvf3I+lmkXY+GPON08MGbyEC6scCu+IGtnj16+JVRIOGMEb
+         dMrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGeUATJFfdZbN6Dwn3GbEs7CAqyOH/c6MOAOiFnYOtkW4H1qC9T9wzHqMYPjp94JkarZKh8M/cMRnPOF5+P@vger.kernel.org
+X-Gm-Message-State: AB4q+uF66pqlOWwSGDjCfTONnpMxsktFL1fvqqalXd3ocEfkbVKWWyba
+	Cqbiz43KGCxlXl1fXgSvQj/cU5T1Taao0VdQ2i9I/oXTkWwJYjs7x/QR
+X-Gm-Gg: AZFdTZfHdsqfGIu6z+tc1KCY+tzyIi+hV8kPqqPdktHhSZZPrmeAvz6QH4pC2jD0+ff
+	/70/KBUBUR7qNuLa7KUegINWCdqxe9Bz4BemGxTvv/aRu1IO3834ad/zfp2y69LTiWsq4syLANa
+	NYJIvar/ZRcgwXXpdOmHIrLi/Wa0tw3tGpTUN4O5tHjIQkhAXJeQeSa44i7vaxdQkm87rboqJI/
+	w/6k/d/CeBfSsnOmHnDGkPdJBK/inD/pMO7FfgsamdPl5Isp6H+EyByR2+uwlTWVFChmF8Xal2u
+	JPZ0mGgmFy/8Ddau66qbjlHn2Ta33IMHDTet4iMNkVThiD0pOa/6rdN3StkxlxIXCBWGiCTe2E5
+	f/5spy0LvEftnCBH2kPKhzLQNBNUxL6zs9K6nrP73RwiyDu8NjmuOzoa4sqRQoPtk9X3GPzgQOq
+	gfKYCC1FX+8hNAsiRKp10aacCduINmd8xGiUbXrMXJeMxK9WQ5MC3jSWVjTUiX1J8VMA1QtnIlU
+	yHPlafbTqf8oTAcLnHjp0dGTE1CKgMOxSAIcMuDGMvLW/4Y1XANHDDB3Alfdt4Z64Skt2t0AmOZ
+	wVSiqRdrdRqCunnQgnyM9GCAK41UjjDcu3iS4mcMDg==
+X-Received: by 2002:a05:600c:1d97:b0:4bd:ae52:3308 with SMTP id 5b1f17b1804b1-4bdcf8d69edmr408194755e9.20.1798639468070;
+        Wed, 30 Dec 2026 06:04:28 -0800 (PST)
+Received: from pipa ([109.166.136.56])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm598063475e9.4.2026.12.30.06.04.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:04:27 -0800 (PST)
+From: Illia Novikov <illania22@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Arec Kao <arec.kao@intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Illia Novikov <illania22@gmail.com>
+Subject: [PATCH 0/3] media: ov13b10: Add DT support and enable on Xiaomi Pad 6
+Date: Wed, 30 Dec 2026 14:04:04 +0000
+Message-ID: <20261230140407.72041-1-illania22@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,73 +105,25 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 13:54:55 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: qrtr: qrtr_endpoint_post() assigns qrtr_local_nid from
-  pkt->server.node
---
+This series adds DT bindings and OF match support for the OmniVision
+OV13B10 sensor and enables it on the Xiaomi Pad 6 (sm8250-xiaomi-pipa).
 
-commit 28756be4aaa68a362fd03afc8f08b1f3ef544eee
-Author: Philipp Weber <kernel@phwe.de>
+Based on earlier downstream pipa DTS work by Armandas Kvietkus (rmux).
+Tested on Xiaomi Pad 6.
 
-net: qrtr: Don't let remote nodes change local services
+Illia Novikov (3):
+  media: dt-bindings: Add OmniVision OV13B10 sensor
+  media: i2c: ov13b10: add OF match support
+  arm64: dts: qcom: sm8250-xiaomi-pipa: add ov13b10 camera node
 
-This patch drops incoming packets from remote QRTR endpoints whose source
-node ID matches qrtr_local_nid, and rejects NEW_SERVER and DEL_SERVER
-control commands targeting the local node when sent by a remote node.
+ .../bindings/media/i2c/ovti,ov13b10.yaml      | 125 ++++++++++++++++++
+ .../boot/dts/qcom/sm8250-xiaomi-pipa.dts      |  86 +++++++++++-
+ drivers/media/i2c/ov13b10.c                   |   9 ++
+ 3 files changed, 219 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
 
-> diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
-> index 45cb8e8c36ca2..7bc9049b57f9c 100644
-> --- a/net/qrtr/af_qrtr.c
-> +++ b/net/qrtr/af_qrtr.c
-> @@ -531,6 +531,10 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, con=
-st void *data, size_t len)
->  	    cb->type !=3D QRTR_TYPE_RESUME_TX)
->  		goto err;
-> =20
-> +	/* Only local sockets can use the ID of the local node */
-> +	if (cb->src_node =3D=3D qrtr_local_nid)
-> +		goto err;
-> +
->  	skb_put_data(skb, data + hdrlen, size);
-> =20
->  	qrtr_node_assign(node, cb->src_node);
+-- 
+2.98.0
 
-[Severity: Medium]
-Can a remote endpoint still claim qrtr_local_nid in qrtr_nodes via
-pkt->server.node?
-
-Right below this check, qrtr_endpoint_post() passes pkt->server.node
-straight to qrtr_node_assign() without checking for qrtr_local_nid:
-
-net/qrtr/af_qrtr.c:qrtr_endpoint_post() {
-	...
-	if (cb->type =3D=3D QRTR_TYPE_NEW_SERVER) {
-		/* Remote node endpoint can bridge other distant nodes */
-		const struct qrtr_ctrl_pkt *pkt;
-
-		pkt =3D data + hdrlen;
-		qrtr_node_assign(node, le32_to_cpu(pkt->server.node));
-	}
-	...
-}
-
-qrtr_node_assign() only skips QRTR_EP_NID_AUTO, so a remote
-QRTR_TYPE_NEW_SERVER packet with pkt->server.node set to qrtr_local_nid
-inserts qrtr_local_nid into qrtr_nodes even though ns.c later rejects the
-command.
-
-If that packet arrives with cb->src_node set to QRTR_EP_NID_AUTO before
-node->nid is assigned, qrtr_node_assign() also sets node->nid to
-qrtr_local_nid.  That breaks local service announcements from
-qrtr_hello_work() and causes qrtr_endpoint_unregister() to emit a bogus
-QRTR_TYPE_BYE for qrtr_local_nid.
-
-Rejecting qrtr_local_nid in qrtr_node_assign() (or checking
-pkt->server.node in qrtr_endpoint_post()) would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229135304.4542=
-44-1-kernel@phwe.de?part=3D1
