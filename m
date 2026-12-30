@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636692;
-	b=yK/F02MdGfDB5nvXaYNugIoG2jAxUokwqCGc5PRARtzuwBddlQiqZIODfstdatnzu0lr
-	 suxd9Fc/JC00Kp92tXB34arqZutxyhMEBpubwBVQkqyIvNOv3aRE31mYIj496EWfhbIOc
-	 XKy2vP04hSuQnu9NWH0B+YUwnyKcK6tOv1wet0IoOKd47staIhWcXt1m/OzthkdrzZ9+B
-	 eBROFpOB8zChC8aAVZ4kCtHVp6hntg7oeaLaIvxcC4DvFLnMc386+W3m7h/xVYmq1zD3p
-	 5R4PG/pFj78Jkh13zdVNwLUQ6s0khQVpdpXGQUZ5B3zPbc49cWCMQvMPEf63cuZgEbw==
+	t=1798638895;
+	b=oOjr686M/Higm0XAMFpOpdUO8WfJ+Q9TUG6chZnlqUS7WrJz4uyMqRnX/+8vk+oB2Jr1
+	 puGb+41y3ppTwnkoNPj9Ya2w1bke/DJbBU6h/RtQRtM0xfBYqk8WNXL7h/xNcVrKUg5Hc
+	 9NVOyVcGlOu93UjY5oY/MEjzxc1EvjR8c25TD+3lA/iMv9r51LHLOi4BkKLT2iRy1aO7T
+	 KkvMsS7nPsJx/LqWgSFAJvVNnlX7xfB/sK8Ekogy/bJUnflS1PQZevosbf1p/AjaS3xPs
+	 g4cS/xW5scLT++wVg4xTsDhNM6BvTa5wx/eDMo3hfSQUKmrmlMVqMS0ugLXA5ejzZFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636692;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=D5Nqp5z+Rl0D9zkKyEPYj/gw/whHnp4EsLPrRUrZ2jI=;
-	b=5BOwjg3GrEFGCkmN7KPpuzcNltnMF4ALYvqkdu3fttpP+cxacQ9XHMVwtvqG+V/DF22T
-	 YQnhydu8rQRB3Ygv65sjwSNbKybCTcHG35K2Ap/pJVNydbIhTU1E+55wzr+x9VgA+r/ry
-	 VpUsJbivIrKJek3iLdFfembtk5YKQru3ttNykacEE3tdXyNTjko/N+b/5w8ctt2TD7tro
-	 FiW8QKauAgtgxBCl7HkxO0tSn7iNyl+zchw+J+34VoCkv9E7nKOVU8TeKaVQi1gtHSExM
-	 njtjO/PvhyBjKfuYSjxa7f2i5Iq395wuNOOwSPsGRQ28EjkJw+Gfy0A1I706keN575w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638895;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bCHegx2UJjGXoVIE1kGgL+6/2L3ExJmUaDdRljip23Q=;
+	b=o03rU2IjR5/orC2lyxAxTwRgFAZcxMk5Zq6q6heKrW0kPB6u2gOmIXcMZKRnimYLnu+W
+	 jy8TEbLU/skvKfkLYbjbj/7fq6ygrwu/Gq9mj9TehdAMPXG2buGYZqX5gAmihOMa0Sxo3
+	 6pvpBhQCO/Fk3ORunvwivsrPmU4RwE9MqgNL4dDPrN3wzaUcCL4CTiJRDWmInc1UM7Kl9
+	 tO7auv4uNAKFy8U/0QCaXPkqvZfHMR+Q/iembkaht4IL9/av4f02V0oAPz+DLaCLLnZjL
+	 dcnPVGNWUxP6TlNy4qP1GHTE+ap0jDI4yVWD5+32Lek35xAX0kMrOB22JYifD50ETiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLMI5Rx4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeWs6v20;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F2D606A31F;
-	Wed, 30 Dec 2026 13:18:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D222D606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 13:54:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLMI5Rx4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 980DB1F000DC;
-	Wed, 30 Dec 2026 13:18:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798636692;
-	bh=D5Nqp5z+Rl0D9zkKyEPYj/gw/whHnp4EsLPrRUrZ2jI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oLMI5Rx4/L/70BiIkdrOpgHO8gBc9o6Zizg0dnvQDUmoO6Jxur5m8yawk3OuCeAzR
-	 GbcU8Pnd+31gLuJIQLw2qAEBSaY2cBFFYS8Vrth7hHyYxgbYFqDvGnp9iyhUXSFFcm
-	 2U6VHz8TAndjPh3k9Zw5403Bwod1ho0QmTs2T0VE=
-Date: Wed, 30 Dec 2026 11:27:50 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: River Zhou <riverzhou2000@163.com>
-Cc: dmitry.torokhov@gmail.com, hverkuil+cisco@kernel.org,
-	sakari.ailus@linux.intel.com, i@seaslug.moe,
-	linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v3 0/6] input: Novatek NT36523 SPI touch and Y700
- input support (RFC)
-Message-ID: <2026123019-unchain-convent-9c01@gregkh>
-References: <179861768606.17124.13496759685606759675@163.com>
- <179862619044.18252.14290742692752625399@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YeWs6v20
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663F81F000DA;
+	Wed, 30 Dec 2026 13:54:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798638895;
+	bh=bCHegx2UJjGXoVIE1kGgL+6/2L3ExJmUaDdRljip23Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YeWs6v20rmrjqe5W2QvzDp9wXdsV3TWIkIF6jUI2Q3udJPQb7u5KjPXuiUtOVQ638
+	 vtmDuNMtnpfkIrd7fexBJifxv9KnuKGwbVLmnI86RPFa58mB70iXyxOhuECmy9SAiZ
+	 LkbkjNFIAATVcj2jUBk2hRnLVusBhxDTrwH6gu7N9XVdZj05pvERw1ljJR9K3LFGb5
+	 7ncBBHMlZ5cNE7Nn+3DV5b2gU3sAKL1kZf7NKpzsTQpDoduL8604PNO3MjlZZSBaL4
+	 HK4LGqYiBAnQEUTEnyV+zI3DMdXof9QdBKYgNR6zRWasdNsMNuzbvux2jzq8R1trix
+	 iV38eeI2J6S/w==
+Message-ID: <sashiko-outbox-292895@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net: qrtr: Don't let remote nodes change local
+ services
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Philipp Weber" <kernel@phwe.de>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261229135304.454244-1-kernel@phwe.de>
+References: <20261229135304.454244-1-kernel@phwe.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -57,23 +60,73 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179862619044.18252.14290742692752625399@163.com>
+Date: Wed, 30 Dec 2026 13:54:55 +0000
 
-On Wed, Dec 30, 2026 at 06:23:10PM +0800, River Zhou wrote:
-> Hi all,
-> 
-> I am withdrawing this v3 series from upstream review. It contains only
-> follow-up changes and depends on the unmerged Novatek NT36523 base driver
-> authored by Jiekai He (ShioUmiusi), who will handle the upstream submission
-> of that base work himself. I will not submit, re-author, or take over those
-> base patches.
-> 
-> I will hold these follow-ups and rework and validate them against the
-> appropriate upstream baseline once the base driver is available. Sorry for
-> the noise.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: qrtr: qrtr_endpoint_post() assigns qrtr_local_nid from
+  pkt->server.node
+--
 
-Please don't keep doing this.  Stop sending out patches until you
-actually know they work, and have properly tested them.  Otherwise you
-will just end up on maintainers "ignore list".
+commit 28756be4aaa68a362fd03afc8f08b1f3ef544eee
+Author: Philipp Weber <kernel@phwe.de>
+
+net: qrtr: Don't let remote nodes change local services
+
+This patch drops incoming packets from remote QRTR endpoints whose source
+node ID matches qrtr_local_nid, and rejects NEW_SERVER and DEL_SERVER
+control commands targeting the local node when sent by a remote node.
+
+> diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
+> index 45cb8e8c36ca2..7bc9049b57f9c 100644
+> --- a/net/qrtr/af_qrtr.c
+> +++ b/net/qrtr/af_qrtr.c
+> @@ -531,6 +531,10 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, con=
+st void *data, size_t len)
+>  	    cb->type !=3D QRTR_TYPE_RESUME_TX)
+>  		goto err;
+> =20
+> +	/* Only local sockets can use the ID of the local node */
+> +	if (cb->src_node =3D=3D qrtr_local_nid)
+> +		goto err;
+> +
+>  	skb_put_data(skb, data + hdrlen, size);
+> =20
+>  	qrtr_node_assign(node, cb->src_node);
+
+[Severity: Medium]
+Can a remote endpoint still claim qrtr_local_nid in qrtr_nodes via
+pkt->server.node?
+
+Right below this check, qrtr_endpoint_post() passes pkt->server.node
+straight to qrtr_node_assign() without checking for qrtr_local_nid:
+
+net/qrtr/af_qrtr.c:qrtr_endpoint_post() {
+	...
+	if (cb->type =3D=3D QRTR_TYPE_NEW_SERVER) {
+		/* Remote node endpoint can bridge other distant nodes */
+		const struct qrtr_ctrl_pkt *pkt;
+
+		pkt =3D data + hdrlen;
+		qrtr_node_assign(node, le32_to_cpu(pkt->server.node));
+	}
+	...
+}
+
+qrtr_node_assign() only skips QRTR_EP_NID_AUTO, so a remote
+QRTR_TYPE_NEW_SERVER packet with pkt->server.node set to qrtr_local_nid
+inserts qrtr_local_nid into qrtr_nodes even though ns.c later rejects the
+command.
+
+If that packet arrives with cb->src_node set to QRTR_EP_NID_AUTO before
+node->nid is assigned, qrtr_node_assign() also sets node->nid to
+qrtr_local_nid.  That breaks local service announcements from
+qrtr_hello_work() and causes qrtr_endpoint_unregister() to emit a bogus
+QRTR_TYPE_BYE for qrtr_local_nid.
+
+Rejecting qrtr_local_nid in qrtr_node_assign() (or checking
+pkt->server.node in qrtr_endpoint_post()) would prevent this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229135304.4542=
+44-1-kernel@phwe.de?part=3D1
