@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798655872;
-	b=TSbP7tGLdiA7l+csZXkRZH8OQjlOyK5AfStEC0+a9t/UoAB7wtg2Ewkhip6b5hKphrf1
-	 wckq0QGdgAtovxkiiJItPeyNkXpDxHE5mOr00l4TDVgI7zGYa77L87bJUJ/ubz92am4+y
-	 JI95sWQdNTSZXajWG4/jWXz50W2t25breWSMjUCiA0cOYKcQJ8psy9mWtmt4F3VDET0At
-	 zrvai59ImRxHjywN5ios34/O/h8R6dIjMlM/5Sfejn0SXUafkVsuVf3TGMWTKaiVUC82h
-	 lbQ/shjMeG3KoadCCkGIRHwPh+i8N8YwMhWEI9ECtOMsyJF+PPqFjh3A+l7BmLruEIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655872;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DuFT5RPPcTJ19aJx0bwHd60iMC4XsZkg/2wjKImUzyY=;
-	b=yia65/FTcdM8cWL8u3zjveu2hqGhRXUXMix9sxdZ4C4ViyajPmeO4DlknqxMs8hKDInc
-	 Qc8EmoiKoKm102cWWCx/W+wB3K0fs7ll7G4g1vpalY3dGKkBHIePonpSGR7jnckIDR2fj
-	 DET4mUqgGkI0o9+6jfbHXtAXBPcTbKuPmSZYoJNDtQ8O4oYEaSzoFByx9e0LO3Tp6AUKv
-	 iYNoWvuZAjn2s7bVzxmZRf8+gbJHn46c9G46+4VTPw+l6mtTf1XZEbHvBMbDUVQBtpnA9
-	 s2q1K8mhGxrRNU7g02KYX+hXHXgjBzBJirGJqrXwuOinnSuJnV+K9xI3S4uLn2C8rww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUHT4akU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2F2606A6A2;
-	Wed, 30 Dec 2026 18:37:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUHT4akU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798655872;
-	b=lUNwlCAjuZvzaliCejRPw2vH2cleeROHsykyYy/MGP2E3kExy9TIbaeoPxqMjXQptBGW
-	 8CHjlS5H15NCrFZ1CQYLDGnZF9FMLNSslHiYVALbconW/NgbUZ137fMtIUSUNc6+zRUlw
-	 jhTRPj4MrbtQlf1LGJv+xrOweop1g494JWfHCpedV6MTjaH12rDfcgi9XiIymLoLqzdFH
-	 Jn5/UKPkPvhNi7byKO39PDDxpD5lXPHhTQU2660YBg1LGLsQyQI4v+W4ZnDBDnfwUPK0e
-	 5TCzZPJsUkv9m8M4Tpd+W+sEcyVvbNUsXVHgS/8Vo6vPwGK+0w07BrnNFo6GOkrq/8A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798655872;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DuFT5RPPcTJ19aJx0bwHd60iMC4XsZkg/2wjKImUzyY=;
-	b=YAniVQokHaHWX7Yf9xvKviXPNh2wma3OreNjhXv4nbh0NdEkf/v3SqZy1QiXYc/LfbW2
-	 BxWkVdOl90BBx2mDdZhfIkA6roIF+uouL5CbwQEDBRonIClZB3xTMsLAqyTntGEfM2FCh
-	 FKqbwBV3xw+vsiNNtcASuixPsz0evWF/g0MKoeZ+p1h19gGwqDubEKdiStelxMh40rnto
-	 nadOnyigIpLbcZuQPU/tXfvNmzbI9RZpdRjcYQRj7j16LjTbgsjsQYDeyVCDd/hgKERJk
-	 NoMJpM2rWnfYzeDV7W3GhcYSMvc7CVSHz+4qzGS3JaFhgGwuGqCmpmV8RrSm2L3Z6og==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798656703;
+	b=jjHZqzxH+vSOS7/KQgttucm18PGLxaeiTy4TZZx0wrK4fdF9tZrcltuN61/N2SAGa4Ji
+	 zSBaN8ZD//BnZ6vVTZvAZ+/Xf0PTWg+5dusJVcB30JDaSTHP/8cPxxhKTi7ck2jXmASuC
+	 CXNSTNVoId+eMNaaqC88WNjorirUtg4bwvioug8Swwd5Ft1kdA9QX7YdbcDewBXjYnUPT
+	 zkTK3OyO0tuPDYiAYUeqTZduYoUmKxJGb2VxKaf/ILLpvXef5IbifvY9/ha2R9flqxjuu
+	 IftJnXQ6WpEkx/0fD0DRskiuykvzB5eCN824xqMOYfHh4tO/SE26CcDpQWbvRmUUrug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656703;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4RoIIMnqRWzTuGRNi8jq3SIjgR2oABnyNdfDr0UpcfU=;
+	b=P/ib4dUXCfDfGoAdTiVpZDKdOhEvfRHr6QybwY4HD3LnHYBaZQt3I/dU1IauiEDhgoY1
+	 1jwNVsAHPiuEYRvBRbDD+w7+8CXOb/HYIb344yrL7jEBmOhzbRJerBrQYzuzhfJtE8ZQN
+	 vWEdieLhtgoMQpqcqCKhznWIIRmBKZyyKK393blrOqPxmw9WHsw80cBWipoFQAvGa1r+x
+	 KWPKrXjx5Vcj9bRyH2p3U62bIYIgqbC84TJC1D6FV6JBEtpJfZeOrrBKHPeTnJt0wxzko
+	 9F92pUrNWxGKUWwEeOXhgKVxLG9TlOk9UHxbAzVgOZYrVGwAwAlF4JMaDO1crGimhRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=fireburn.co.uk;
+	spf=none smtp.mailfrom=fireburn.co.uk;
+	dkim=pass header.d=fireburn-co-uk.20260707.gappssmtp.com header.i=@fireburn-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=raWz65js;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 42D7F1F00934;
-	Wed, 30 Dec 2026 18:37:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655872;
-	bh=DuFT5RPPcTJ19aJx0bwHd60iMC4XsZkg/2wjKImUzyY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BUHT4akUEP1Dz+SEdjZzCB8TKj6FdcMxlLwHtnSR72frW2g1Vl2S5av/gQ4ai95+q
-	 1WWtPAPhmuGzICBLM05n4Ud1CGQdhZiIN+Ts1VlC4YNCSmmTU1OKl6qA+7OK1dknVG
-	 9s2oDIQSTYG+8jmwpIu3uo/lvs6M6r4tqxL8g/bDsJqracrXQXvYa10Soue4VyAg4H
-	 8vBDTtR3sFNWqRBwNXqPh4HchLGmOe4meyd73/bd2dpaE20cbSdDhrw4WDr6hpZFSe
-	 +hI1JitUHWdFXphrq6yrnd+XQbovBm/c3O4LNNZpurGwLpOdO0xeCNlCdmjAVL6P5w
-	 bvENZwKuCWN4g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BEAC658C15;
-	Wed, 30 Dec 2026 18:37:50 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 12:37:51 -0600
-Subject: [PATCH net v2 2/4] net: ipa: Clean up the right channels when
- gsi_channel_init() fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AEF7606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:51:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AEF7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=fireburn.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=fireburn.co.uk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=fireburn-co-uk.20260707.gappssmtp.com header.i=@fireburn-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=raWz65js
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4efce145bdbso4417048f8f.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:51:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=fireburn-co-uk.20260707.gappssmtp.com; s=20260707; t=1798656702; x=1799261502; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4RoIIMnqRWzTuGRNi8jq3SIjgR2oABnyNdfDr0UpcfU=;
+        b=raWz65js3zEZlKIQW4ZgzqBifKx2uKRSd0KmjZgSTdK59h21k4mjIaAC/pAuu3liy/
+         lvhCd4ez7a9JVoLdeuUJjgMdmHBY8GZM6Twn2WZpXxdfbCoXLp31uykX26KEmmcqCo4r
+         jqMnjigEQ2pgGx6Q2+It2U48aKPNkEB0af3CGNcgpGs8DTzCHIP5hNd8uo5D2G+SNGTt
+         51eKYQ08UMntFeJhIECeu5xwUkJgLzzIKf0E6Ln/vEB2x3Guff4sXbjqhn8k3/cxPSd2
+         ArD1SHwgc13y7nrdSkwH7HcCFStY5/TV/yReDds7D69exxpxhaAU4Pzi5prn3Mi8mWue
+         0hEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798656702; x=1799261502;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4RoIIMnqRWzTuGRNi8jq3SIjgR2oABnyNdfDr0UpcfU=;
+        b=bp1F9E6cVVgxB00Xro+FsPFNMhY8N9HYAABkpO95IRpgoB6ATbH3MjMWcoQs3WCKT5
+         qCHNP+1wUOvCBBx2knSOqt0Rk0mcne+dII6z+IaBRCMwqktBigOSDFGTUsRu+o90NWpv
+         YWQ/3lMEVx5WLp0mgYK4CXzOHoPQpB7gQr3mhBB3wANFfNnSjioaorp1v9xVlhGb9Zwf
+         1WPtmpSHEYzrMvQJ58e39MgGmP9+Ydp8a9Lk+emAXGWGVVPeh/sPadRWssV6fZARr5zw
+         OUXf5XftjZizKmnYzkrvfl5RGwlqJ0tfb6msy1E9Q6QyArhOqMC1bfbkNRUaBj8zISPz
+         1bXA==
+X-Forwarded-Encrypted: i=1; AL+hErFi5Dm3XGkVUDnyOiXcZIB89m5vCKC/SdoyeJSYQFd2UuarjXWaP9fDcIIPGHt8wjipKxaE+fDNScd/Ddi6@vger.kernel.org
+X-Gm-Message-State: AB4q+uFo00omFRNBJa7SraPodVXF7ULv9SxWglqAKXkfVHG8AMeEm3mN
+	zawBK64fQDRHisteAfjPewgui0UaF8Mfk0cnsFFX794BNI95pBhN7bOEKri+3W9JIg==
+X-Gm-Gg: AZFdTZdL9vT36FdQNNqO/ZwqJ6yiRC1EsS7UbavDNarrr6VHErZv4504A5035Bv8ypc
+	yGpXxQWE/1Fgk6MnBfIofnspILWY5HhxJV3FcG0dcR7qRBmyP14wcC3/Xs1QXLD6DImlvmWAs9D
+	/w7/aKLqfd6Elunm+owyhtAW7om0rNHyCgCrrGYvyxYKj3YykYj5PPifAVPhixJHfyiuMqMvmFo
+	LauYUJIxdm/NtZ8jn/T08ZPnMVEEHXWRkThkQoqE2rb9s+a/i+NBnpFKm+a6IKgC8Bn6/cRurnX
+	KYofWxpbZW6lJCrUcVIirjjq8kQ1S7h1mf60w9VOtgribsjYthaW6B5f9iByCd8Po+QbTwZArT6
+	A9CxhxDBxReiDg3AukuHceVA+OjmJWPhMW01CTAEGSSgEjilDEMwMRS4QxHQueWT6qZaXtwabRn
+	mr8d7BuIMSuab8TAdL2Uzmg5YTC8wdtl0odn0Dyrtf2zJHD/R+Q7g+itqTFYw/zs6+2jJhyUXCb
+	YMseyDFlf1+DT7MTu0zU27wCyGYoxEOCN2YTLUN/3Ukm93220IOQecxrqPlCxMKBsIVQ9CgnGQa
+	6v9TCWN4qSPteqBfG0yldbfl6tFWoO3l7T/UQ8dDVnaK0trJpwLa55b9/ADUG/oXNGj1q3nsEBV
+	27DNjddvTL471fSsThLJKjg==
+X-Received: by 2002:a05:600d:82c5:b0:4bd:d328:8371 with SMTP id 5b1f17b1804b1-4bdd328864fmr380369425e9.9.1798656701424;
+        Wed, 30 Dec 2026 10:51:41 -0800 (PST)
+Received: from axion.fireburn.co.uk ([2a01:4b00:d309:1c00:caf1:6b20:8531:818c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102afe0sm750079985e9.6.2026.12.30.10.51.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 10:51:40 -0800 (PST)
+From: Mike Lothian <mike@fireburn.co.uk>
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: Sean Paul <sean@poorly.run>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Jordan Crouse <jordan@cosmicpenguin.net>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	Anna Maniscalco <anna.maniscalco2000@gmail.com>
+Subject: [PATCH 0/2] drm/msm: Keep hangcheck running after faults and recoveries
+Date: Wed, 30 Dec 2026 18:51:21 +0000
+Message-ID: <20261230185123.155823-1-mike@fireburn.co.uk>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -83,79 +107,34 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-ipa-four-fixes-v2-2-b62d77b7ea6a@gmail.com>
-References: <20261230-ipa-four-fixes-v2-0-b62d77b7ea6a@gmail.com>
-In-Reply-To: <20261230-ipa-four-fixes-v2-0-b62d77b7ea6a@gmail.com>
-To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, Philipp Weber <kernel@phwe.de>, 
- Amit Bashan <bsnmyt594@gmail.com>, netdev@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798655869; l=1774;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=lLhGpXNMf8Wnq3YNjYV3cARFYq/rSgXuSB+ytDnW8bc=;
- b=hP7cqETcvcCvMCnJJ8+1hlwfwCYS4nanAYreKBX7BzP+TdrltL0VqoZhElGw9xZzxK5dv7ADr
- eFDXel7SDlVBt8hWFKkPIUDmun0wTMW2sWMjNU83DTaRS+k1D2/YIaa
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+The hangcheck timers are stopped in two places and then only started again
+by a new submit. When the GPU is stuck and everything that could submit is
+waiting for it, that submit never comes and the GPU is never recovered. On
+a OnePlus 11 (Adreno 740) this froze Android until a hard reset.
 
-When the initialization of a channel fails, gsi_channel_init() walks
-back over the entries of the endpoint data array to clean up those
-before it. It indexes the array to look at an entry, but takes the
-channel ID from data->channel_id, which is that of the first entry, the
-AP command endpoint. So the command channel is cleaned up once for each
-earlier entry, which frees its memory more than once, and the other
-channels are never cleaned up.
+Patch 1 fixes this after a GPU fault whose state was captured. Patch 2
+fixes the same problem after a recovery that hangcheck did not start. It
+was noticed while patch 1 was being reviewed.
 
-Use the channel ID of the entry. Entries of the modem must then be
-skipped for every version, not only when the AP allocates the channels
-for the modem: the modem numbers its channels separately, so its channel
-ID can be that of an AP channel, and nothing was set up for it here.
+Both were reproduced and tested on the phone, on 7.4 with commit
+ee76c7bb34db ("drm/msm: preemption aware hangcheck") applied, and compiled
+on Linus' tree. For patch 2 a test only hook called the interrupt's
+handler, as I had no way to make the hardware report a hang.
 
-Found by reading the code.
+Claude Code was used to find the problems and to write the fixes, the
+tests and the messages.
 
-Fixes: 650d1603825d ("soc: qcom: ipa: the generic software interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
- drivers/net/ipa/gsi.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Mike Lothian (2):
+  drm/msm: Restart hangcheck after capturing a GPU fault
+  drm/msm: Restart hangcheck after a recovery
 
-diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
-index 624649484..59388047a 100644
---- a/drivers/net/ipa/gsi.c
-+++ b/drivers/net/ipa/gsi.c
-@@ -2332,11 +2332,13 @@ static int gsi_channel_init(struct gsi *gsi, u32 count,
- 	while (i--) {
- 		if (ipa_gsi_endpoint_data_empty(&data[i]))
- 			continue;
--		if (modem_alloc && data[i].ee_id == GSI_EE_MODEM) {
--			gsi->modem_channel_bitmap &= ~BIT(data[i].channel_id);
-+		if (data[i].ee_id == GSI_EE_MODEM) {
-+			if (modem_alloc)
-+				gsi->modem_channel_bitmap &=
-+						~BIT(data[i].channel_id);
- 			continue;
- 		}
--		gsi_channel_exit_one(&gsi->channel[data->channel_id]);
-+		gsi_channel_exit_one(&gsi->channel[data[i].channel_id]);
- 	}
- 
- 	return ret;
+ drivers/gpu/drm/msm/msm_gpu.c | 29 ++++++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.43.0
-
+2.98.0
 
