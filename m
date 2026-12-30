@@ -1,62 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620492;
-	b=Y4C7JEAAJd84I/FdsonDVcI6c38NhkTIaZSZm1U8eDcva+7oY8J+0dt0Ss4ppRGdtJNM
-	 3ESvLFgQjTz8a0yuov/ddztO/Ol6x5tFX798MFY+808tM1zyxIQ52gYDy5+FxugWoZ+Ix
-	 wAOjzXu0zkBRjt9aOz/tsSeA07BQ657nLZMvFhyDoUwQVjAz2KvE3DMekCbvzw5gDPiP7
-	 0TNAW510JW28+nEyP0BIdexKX1lFkC5PHtCe0BO0ef671FKJ4Ov/Yo5FuzPj8XfsipLFk
-	 reHQSwqajQxT39U0BAdZWvKZrGwyQ9qdDJbYaS3ej7lgK/rlq116ls7namxdqHiH12A==
+	t=1798620547;
+	b=qyccofxebQq4dYv5lWkz8wr+QLGky15gAt5sef/RkExBADMVPOYkhC7icNK+eWZ/vfF7
+	 p7XLC1BYQe6Q9vdGWd9pIlZjjcRCdkUkn7zHi7NmLqHh5NEP7+7IbWCzyhpGM7Lxc1scu
+	 3/aoA+P+7kmP0wr/07XS2OyHYxRza7Le9p5NzSDUCNctarCLysLwsnNvm+gaJdd+q+JTJ
+	 B4EKxU426nzWBB1C4mLyf8ld81MNhH4ratCMDqO+wlxornlGuAlJc8izNWFsrVZjWcKCy
+	 oHkuYusNbOBlpzFsKL6BXPQO7mw8KrZIBJWMAdvkhFO7qwrjRKKovQU5nh7QrYeYASQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620492;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=LYBEaEpcgk+7ts+Ul3IJBdwTT7NByk2puskE93dFlVU=;
-	b=n/QkCjtISCun6PiyKg2ADrDdIuZCXJP8ts3NtP6PASUK/6qkkXsCerYT11jGHKgkCEaA
-	 jpe/xHH2jVxFDApK+CBLvf8TU+4DK3r69R0BrBz0nFeyRNQN8Dahip2fJRxpqLp4+Y+++
-	 37WvM5WScKfdtL7sYvkg0L8JyKjmxXaQBMZfvVPgQd2Z4qTEWN36dAptAlM9Vf+u2W804
-	 JtQbvsCDb0M/eZzKPdXEk6Et/c4qvRAX7fh4vjZDL4F44K16Mbqi4EVvLiaC11Xw3YCcB
-	 /A/jmCT5rokJLv5FF7KwvTUldzkDvnUNtLyVAk+McT435zLGKhmJ+tZVVqV11Wgf52A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620547;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=9YlJYeqjZheqlKGphDYMmGTOl9MA/9wrtH+4F0i0yA0=;
+	b=hlKARau5BiLYLfxEOtdasDDUp54P1nAjRGo5u9WaUZskz00QDWXkmlZMZhYtIwGjAO3S
+	 N8/HJGy9fRuu1u3MNy6HiuHixBVxaRSdUdITB8+OLs2oE+P4OMNDLevYya5nWbpEYdi4n
+	 5zm1LDraoyNzyZ+5DLj/wpdVtbOG+sYU1oYUqcU62KwOtqB21XM/jeoqz++lylq3QIvx4
+	 /8Xs5QE/Ru5to1IxW7ct48zL8euC9TKQzdXTKH0r/NI2WU8a+E/Ccc7CwfnO98aWDIdsj
+	 mwrVbUxi40eDOg8OTqI7tCrEZBn41ZgqRduCPWxI/qEcnS9qKRIgha1iaQjtwBgPWEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZURdWpY0;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M9bmGMHW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KFVNDw4V;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55932606A683;
-	Wed, 30 Dec 2026 08:48:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55932606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCDAD606A682
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:49:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCDAD606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ZURdWpY0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=LYBEaEpcgk+7ts+Ul3IJBdwTT7NByk2puskE93dFlVU=;
-	b=ZURdWpY0wOs7Wl1tjiAqNvbpG8n8OECbOQej5O+A07Nd6iSUqJUzVJBM/i1Io1
-	nMKOwCALRix3c/g/8mVQltyQMtS+aTcb+1hMAvDYj3Kl8R5DpA+4h5HuEpS8mBlR
-	PSmdIp3ipj1enMhbLzVcwYivs4fV3VObonYJFmq8l1S4c=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDn7xMuxTRrPl9gSQ--.64616S5;
-	Wed, 30 Dec 2026 16:47:49 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: mchehab@kernel.org
-Cc: sakari.ailus@linux.intel.com, hverkuil+cisco@kernel.org,
- linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
- arpith99@gmail.com
-Subject: [RFC PATCH v3 3/3] media: i2c: y700-camera: add hblank/vblank
- controls and selection rectangles
-Date: Wed, 30 Dec 2026 16:47:48 +0800
-Message-ID: <179862046898.17944.2264440387190287215@163.com>
-In-Reply-To: <179862046336.17944.16775023229569004881@163.com>
-References: <179862046336.17944.16775023229569004881@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=M9bmGMHW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KFVNDw4V
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6a7H11201297
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:49:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=9YlJYeqjZheqlKGphDYMmGTOl9MA/9wrtH+
+	4F0i0yA0=; b=M9bmGMHW/sH3zng1QfE/bGktZvJ2p2cYlkPCvojIMezN+XYEOYv
+	VZ9ic+wTIx/dUALzg6DiaYyiY3IXkzrV9bgkrjn+dwlGvdSnPAffNWKE0kfmYDky
+	q9Vsg99KN0uOn4Afwew9mF4J96FMyTMXeIrlipjkiCoaMc4js7qssqImhkC2OfEh
+	opAcdqVt1D9Loo431iCfecgdQARWZtv3iBMYC5ND40HlMnVD9VdbjHIptuplEEVm
+	wE8PqTVqGjwG+r1tEmwQ/gqSZfRwjt4WCKKH6sjjO4aVoBGuDPO5qzAuFWZMaw8b
+	6qp8AhaaP2TrQBD8QhDgsm8S+WTlM/HHh1Q==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn8a41d-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:49:05 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bc73849f6fso2636738a91.3
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 00:49:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798620545; x=1799225345; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9YlJYeqjZheqlKGphDYMmGTOl9MA/9wrtH+4F0i0yA0=;
+        b=KFVNDw4Vb/b06u+KhPyo/EvzmRqmx20xwtUFJLo9P70/qgRO0aFTHUYLcqwYcBz/dU
+         0LFPbpP1OViU2fmVUoHNQ8qIWSKtKlJ6BD51ZqjA8q3oMRCZDzVVUHoq8tQ+ahkp59jO
+         q3y++nHhLjBF693o0iPrHBh6WfEttbGvgFA4Mf6AykCSp0huuDOOd8pmLjd6zO0oy4BU
+         Na1Pxfnf6eHFslLgSoc8XczfP/QQVCN25FXMVztiWKhBtmGW53hM1rI0qMY9ba5mhOaz
+         inuRZBVTvt7CcEiL8MA1KnhAsMWXYlYMg9QCGUX2vXz7Dg/udm42LI2Rnb3wGbPBcEAh
+         gnpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798620545; x=1799225345;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9YlJYeqjZheqlKGphDYMmGTOl9MA/9wrtH+4F0i0yA0=;
+        b=yTDq7XpemtQZ2imIS/tKECp4PuZiO6VQkLKQIMpmAi8UeR233f3gQCDjpBRBtApuyS
+         qIdu1PEBURh0PLE1mrtPz3byigdcv6aS2Xka3123fa8dPj2jB4wzTf8XPa4AyUslecvM
+         77Ljp6HjNlbyFaP5dyQfObl+L006lG6Tr3d5U5LE/6jbhQJFHygY94mgh9guY5A/tAo3
+         XQ16dcqjv0uYcPrvwNjQRqeSWTVLouVOSOTqto9x2fZj7bcCwZjYrxV0BX5pZPkh5zOT
+         /5EKNdRUEsntYnvCaUjhuFrOENF/MjLVJmhTh224iOfsYQfvSKiQw2Do4QEiebMyo1Gj
+         myJw==
+X-Forwarded-Encrypted: i=1; AL+hErGfbhipkMm6a0L1S6n76gFQ/d7uWE1T15ytR/AxDq+axLDP9LLQCPhyirSEep3Lsj/uxk32uc3Qpa2Esu65@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXGln5/WQ0IMZ2CYa2b1fvAUeuL8Pw2f+BoM1xtOvF7jxcB5s4
+	+koX7ynaKOsC2NNFXEQPMIeLkzjRCSnd3iLL91d98S8tfu1TUY8mwX2af20MgloCLvk5PfaaJrq
+	L6oYSWXLIWFKQA5eUylNqJO5AmXwMCL13ozeayZJksermiRQyzIXwTv+OR0iOGJvjqFt/
+X-Gm-Gg: AZFdTZfnvGTEZ9La1yR95ahTOM+UiNPcbtDSq7AR23j3VnsIIWDUCHDdIIMPGdf6m06
+	XrKoC0xQCnid2d4Te+FzLYhbPjRbihmWA+lMEReWZgRDhgg3PH7kbVGWgIjb4Oj/MAls+YktO3L
+	oOcx0oiDh45FirdxNuYrHviqKnkW3bSxDXe42wfxjjcVTLXTLsKE3E9Gu7ilE8UZxFkN3GQuHf7
+	F9wQ0o9PsaeAss3/zIdK1C9ueEzRfmg1snJy9B8sthni+2uKlRj58vX8XA1umvyREd2GB36DrFK
+	0v6Oylcy/WPMuDmuZ/9lXdLduKCtBOveGDuS2wDb+bP+3eFs+9QLWxdSFzVZFTayqz4EMNjGYtC
+	kpgA2cL3j0UBhYgbWn2iUAbjfAnH4HRvWP/L9Hrdb1ngty6AI9AwVCCN44uyicHiPAiAuwe5fXO
+	ouvp66W9N7MxRqCpVDJBc=
+X-Received: by 2002:a17:90b:35d1:b0:3bb:ca6b:1d74 with SMTP id 98e67ed59e1d1-3bbca6b2668mr17859799a91.35.1798620545064;
+        Wed, 30 Dec 2026 00:49:05 -0800 (PST)
+X-Received: by 2002:a17:90b:35d1:b0:3bb:ca6b:1d74 with SMTP id 98e67ed59e1d1-3bbca6b2668mr17859786a91.35.1798620544465;
+        Wed, 30 Dec 2026 00:49:04 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c5242847sm54923235a91.9.2026.12.30.00.49.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 00:49:04 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        "David S . Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Hongmei Xu <hongmei.xu@oss.qualcomm.com>, netdev@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH net v3] net: phy: aquantia: read AQR113C abilities from the PMA
+Date: Wed, 30 Dec 2026 16:48:29 +0800
+Message-ID: <20261230084829.2188548-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -66,168 +122,123 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wDn7xMuxTRrPl9gSQ--.64616S5
-X-Coremail-Antispam: 1Uf129KBjvJXoW3Gry8Xw45Kw4DXryUCFWktFb_yoW7XF4fpF
-	WDJ345Kr47JFZ2qFW7Jr4jyr1ag34xtF42yryIgay3GasIgryktF1xtFyfurZ7Crs7Gr47
-	uFs0vF4UC3yjkrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWyxiUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xVmams0xTVhbgAA3S
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzMiBTYWx0ZWRfX3bYsRsPWp173
+ AKwf08bfPuYX02DUOYkIDsX2YStiP9JXmzhg3QjF28CJ2X2znooIdCv4Dumv1ldTNC6bbe6UMpH
+ WXqpH8gIUbTBKJqkSesSrbJndlqI8FsESdAlYrlhq0iGg21VgA+R44LhNxceWUYG5p1AE01RnNK
+ atAjLVwyIiIZh594tI0O2hh5eCHrirdwl8GJWjoyrM5fppzPzaEB4CSlCApxY3ovz0LdWrJWDDf
+ tNprtO7u/V1vHxN14qXddKWrNm5Oh1TFCOBpXAxT7eRMeM1iOm3UKE3W0n7+g2t7cj6+0j0qbko
+ YJ1e6XQiLbyyg5ErqdlkjZShUF5AR6cFz0gQ5hubsmHEY9lNjr5bRUN3Z0iVCK3fStyJ8xQ27Ea
+ 5yE7rdPkrtCqSL4sgoSqlJNNnvb5zm7NejgkCmCWHPSlj7TiwK8LHZhrrOjAby6ypvhD3JmZw9y
+ pA2Gt3P1WMfauM8G9+A==
+X-Proofpoint-ORIG-GUID: qCggwYfrX9aUPWuliszU2eb_YG4rMRcK
+X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b34c581 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=2ZgB074CzUTD_Mc8UHMA:9 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-GUID: qCggwYfrX9aUPWuliszU2eb_YG4rMRcK
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzMiBTYWx0ZWRfXy6P83Mjd+oqK
+ KAmlPm7PteJ7ou2FzthCYFYFPFbWnvoiuEThErcuC/WpgEA7FH8g0VMItd3daLIVgXmbTgcnavt
+ WotP+TEU93a+zMQM/XFpEy0H1HtQPf0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
+ impostorscore=0 suspectscore=0 malwarescore=0 adultscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300032
 
-Userspace pipelines such as libcamera's SimplePipeline require the
-sensor subdev to expose HBLANK/VBLANK controls and pad selection
-rectangles. The driver only exposed the default mode and format.
+Commit 184ee52965c3 ("net: phy: aquantia: add get_features() for
+AQR113C") gave AQR113C a fixed list of link modes, saying that the PHY
+misreports its speeds in the PMA extended abilities registers. It
+doesn't. The PHY in question was described in DT without
+"ethernet-phy-ieee802.3-c45", so it was created as a Clause 22 PHY and
+phy_probe() read its abilities from BMSR/ESTATUS, which only show 100M.
+Read through the PMA, the AQR113C on Qualcomm Nord RRD reports
+1.11 = 0x41fc and 1.21 = 0x0003, i.e. 10M, 100M, 1G, 2.5G, 5G and
+10G BASE-T, plus 1000BASE-KX, 10GBASE-KX4 and 10GBASE-KR.
 
-Add read-only HBLANK/VBLANK controls derived from the stock sensor
-timing (front 424/82, rear 197/76). Implement get_selection for CROP,
-CROP_DEFAULT, CROP_BOUNDS, and NATIVE_SIZE, and set_selection for CROP.
+The fixed list also includes 1000baseT_Half, which
+genphy_c45_pma_read_abilities() doesn't set for any Clause 45 PHY, and
+which aqr_config_aneg() would advertise through 7.C400 bit 14 behind a
+MAC that supports half duplex.
 
-Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-7.3.11 and the corresponding board support: libcamera SimplePipeline
-enumerates the camera, and the front snapshot and rear autofocus paths
-continue to work.
+Read the abilities with genphy_c45_pma_read_abilities() instead, which
+also reads the EEE abilities. Set the PMA/PMD and AN MMDs in
+mmds_present so that this works when the PHY was found via Clause 22,
+where MDIO_DEVS1/2 aren't read; otherwise Autoneg isn't reported and
+phy_probe() disables autonegotiation. Clear the backplane modes after
+the read: only the BASE-T MDI is supported, and aqr_config_aneg() can
+only advertise BASE-T modes, so a request to advertise just one of
+them would leave no BASE-T mode advertised. Keep TP, which the fixed
+list provided and the PMA read doesn't set. MII, which the fixed list
+also had through phy_gbit_features, is dropped, as the PHY has no MII
+port.
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+Fixes: 184ee52965c3 ("net: phy: aquantia: add get_features() for AQR113C")
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
- drivers/media/i2c/y700-camera.c | 77 ++++++++++++++++++++++++++++++++-
- 1 file changed, 76 insertions(+), 1 deletion(-)
+Changes in v3:
+- Clear 1000baseKX_Full, 10000baseKX4_Full and 10000baseKR_Full after
+  the PMA read, and mask the EEE abilities with the result (Sashiko).
+- Mention the backplane bits in 1.11 and the dropped MII port bit in
+  the commit message (Sashiko).
+- Link to v2: https://lore.kernel.org/netdev/20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com/
 
-diff --git a/drivers/media/i2c/y700-camera.c b/drivers/media/i2c/y700-camera.c
-index 5eaf5fc..d647f00 100644
---- a/drivers/media/i2c/y700-camera.c
-+++ b/drivers/media/i2c/y700-camera.c
-@@ -37,6 +37,8 @@ struct y700_mode {
- 	u32 height;
- 	u64 link_freq;
- 	u32 pixel_rate;
-+	u32 hblank;
-+	u32 vblank;
- 	const struct y700_reg *regs;
- 	unsigned int num_regs;
- };
-@@ -59,6 +61,9 @@ static const struct y700_mode s5k4h7_mode = {
- 	.height = 2448,
- 	.link_freq = 356000000ULL,
- 	.pixel_rate = 284800000U,
-+	/* Stock mode0 timing: line_length_pclk 3688, frame_length_lines 2530. */
-+	.hblank = 3688 - 3264,
-+	.vblank = 2530 - 2448,
- 	.regs = s5k4h7_mode0,
- 	.num_regs = ARRAY_SIZE(s5k4h7_mode0),
- };
-@@ -68,6 +73,14 @@ static const struct y700_mode ov13b10_mode = {
- 	.height = 3120,
- 	.link_freq = 528000000ULL,
- 	.pixel_rate = 422400000U,
-+	/*
-+	 * Stock mode0 reports frame_length_lines=3196 (VBLANK 76) and
-+	 * pixel_clock=422.4 MHz.  Its saved line_length_pclk (1176) is less
-+	 * than the 4208-pixel width, so derive HTS from the same vendor
-+	 * fields: 422400000 / (30 * 3196) = 4405 lines -> HBLANK 197.
+Changes in v2:
+- Correct the 1.11 value to 0x41fc and add 10M to the speeds it
+  reports.
+- Describe 1000baseT_Half in the fixed list as a mismatch with the
+  PMA read and with what aqr_config_aneg() advertises, rather than a
+  mode the PHY doesn't report.
+- Link to v1: https://lore.kernel.org/netdev/20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com/
+
+ drivers/net/phy/aquantia/aquantia_main.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/aquantia/aquantia_main.c
+index 312bae4927a8..7b373b209b62 100644
+--- a/drivers/net/phy/aquantia/aquantia_main.c
++++ b/drivers/net/phy/aquantia/aquantia_main.c
+@@ -1136,19 +1136,29 @@ static int aqr111_get_features(struct phy_device *phydev)
+ 
+ static int aqr113c_get_features(struct phy_device *phydev)
+ {
+-	/* AQR113C does not correctly report 10G in PMA extended abilities.
+-	 * Build on aqr111_get_features() for 5G/2.5G and add 10G explicitly.
+-	 */
++	unsigned long *supported = phydev->supported;
+ 	int ret;
+ 
+-	ret = aqr111_get_features(phydev);
++	/* The PHY can be found via Clause 22, in which case MDIO_DEVS1/2
++	 * haven't been read. Set the MMDs needed to read the abilities.
 +	 */
-+	.hblank = 197,
-+	.vblank = 76,
- 	.regs = ov13b10_mode0,
- 	.num_regs = ARRAY_SIZE(ov13b10_mode0),
- };
-@@ -117,6 +130,8 @@ struct y700_sensor {
- 	struct v4l2_ctrl *exposure;
- 	struct v4l2_ctrl *analog_gain;
- 	struct v4l2_ctrl *focus;
-+	struct v4l2_ctrl *hblank;
-+	struct v4l2_ctrl *vblank;
- 	s64 link_freq_menu[1];
- 	/* Protects the sensor state and V4L2 control handler. */
- 	struct mutex lock;
-@@ -579,6 +594,54 @@ static int y700_set_fmt(struct v4l2_subdev *sd,
++	phydev->c45_ids.mmds_present |= MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
++
++	ret = genphy_c45_pma_read_abilities(phydev);
+ 	if (ret)
+ 		return ret;
+ 
+-	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
+-			 phydev->supported);
++	/* The PMA also reports 1000BASE-KX, 10GBASE-KX4 and 10GBASE-KR.
++	 * Only the BASE-T MDI is supported, and aqr_config_aneg() can't
++	 * advertise those, so don't claim them.
++	 */
++	linkmode_clear_bit(ETHTOOL_LINK_MODE_1000baseKX_Full_BIT, supported);
++	linkmode_clear_bit(ETHTOOL_LINK_MODE_10000baseKX4_Full_BIT, supported);
++	linkmode_clear_bit(ETHTOOL_LINK_MODE_10000baseKR_Full_BIT, supported);
++	linkmode_and(phydev->supported_eee, phydev->supported_eee, supported);
++
++	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, supported);
+ 
+-	genphy_c45_read_eee_abilities(phydev);
  	return 0;
  }
  
-+static void y700_fill_selection(struct y700_sensor *s, struct v4l2_rect *r)
-+{
-+	r->left = 0;
-+	r->top = 0;
-+	r->width = s->mode->width;
-+	r->height = s->mode->height;
-+}
-+
-+static int y700_get_selection(struct v4l2_subdev *sd,
-+			      struct v4l2_subdev_state *state,
-+			      struct v4l2_subdev_selection *sel)
-+{
-+	struct y700_sensor *s = to_y700(sd);
-+
-+	if (sel->pad != 0)
-+		return -EINVAL;
-+
-+	mutex_lock(&s->lock);
-+	switch (sel->target) {
-+	case V4L2_SEL_TGT_CROP:
-+	case V4L2_SEL_TGT_CROP_DEFAULT:
-+	case V4L2_SEL_TGT_CROP_BOUNDS:
-+	case V4L2_SEL_TGT_NATIVE_SIZE:
-+		y700_fill_selection(s, &sel->r);
-+		break;
-+	default:
-+		mutex_unlock(&s->lock);
-+		return -EINVAL;
-+	}
-+	mutex_unlock(&s->lock);
-+	return 0;
-+}
-+
-+static int y700_set_selection(struct v4l2_subdev *sd,
-+			      struct v4l2_subdev_state *state,
-+			      struct v4l2_subdev_selection *sel)
-+{
-+	struct y700_sensor *s = to_y700(sd);
-+
-+	if (sel->pad != 0 || sel->target != V4L2_SEL_TGT_CROP)
-+		return -EINVAL;
-+	if (sel->r.left != 0 || sel->r.top != 0 ||
-+	    sel->r.width != s->mode->width || sel->r.height != s->mode->height)
-+		return -EINVAL;
-+	y700_fill_selection(s, &sel->r);
-+	return 0;
-+}
-+
- static int y700_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
- {
- 	struct y700_sensor *s = to_y700(sd);
-@@ -601,6 +664,8 @@ static const struct v4l2_subdev_pad_ops y700_pad_ops = {
- 	.enum_frame_size = y700_enum_frame_size,
- 	.get_fmt = y700_get_fmt,
- 	.set_fmt = y700_set_fmt,
-+	.get_selection = y700_get_selection,
-+	.set_selection = y700_set_selection,
- };
- 
- static const struct v4l2_subdev_ops y700_subdev_ops = {
-@@ -636,7 +701,7 @@ static int y700_init_controls(struct y700_sensor *s)
- 
- 	s->link_freq_menu[0] = s->mode->link_freq;
- 
--	v4l2_ctrl_handler_init(hdl, 5);
-+	v4l2_ctrl_handler_init(hdl, 7);
- 	s->link_freq = v4l2_ctrl_new_int_menu(hdl, &y700_ctrl_ops,
- 					      V4L2_CID_LINK_FREQ, 0, 0,
- 					      s->link_freq_menu);
-@@ -647,6 +712,16 @@ static int y700_init_controls(struct y700_sensor *s)
- 					  0, INT_MAX, 1, s->mode->pixel_rate);
- 	if (s->pixel_rate)
- 		s->pixel_rate->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+	s->hblank = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops, V4L2_CID_HBLANK,
-+				      s->mode->hblank, s->mode->hblank, 1,
-+				      s->mode->hblank);
-+	if (s->hblank)
-+		s->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+	s->vblank = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops, V4L2_CID_VBLANK,
-+				      s->mode->vblank, s->mode->vblank, 1,
-+				      s->mode->vblank);
-+	if (s->vblank)
-+		s->vblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
- 	if (s->variant->id == Y700_S5K4H7) {
- 		s->analog_gain = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops,
- 						   V4L2_CID_ANALOGUE_GAIN,
 -- 
 2.43.0
 
