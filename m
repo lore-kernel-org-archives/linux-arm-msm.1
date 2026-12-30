@@ -1,61 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621391;
-	b=WuYdPgPe87c3EOneX1P/WvWUDYcDr6zZkgFd8+HpfadksAlNJfLQQ0E+J7ZHyoancWb9
-	 nWBsJ/N8KoNEF1T6d8hZXsfbeaVJ8eGq4iVO5BVqtJm0oSxByi75Lgk22k0mXLVqDuVVI
-	 o59waVMe5zUOaEHnVJdH3+hdSlZpVIGB5iAjq9v7HlAfFpVmqqjK0He0eRcbK4h30IHJ9
-	 +20swMYI/wMQPUaqiKp/QdCGUlVFa1F/WLooxc6N+xA+OwW93o0kzUrAb4+crqFz4mXG4
-	 GHnoG0NENDw74CPvE8QSG5bcHGIgHNs29XZouBSDqdjYcOtTbWDJFdvCiZDXKs4QEdg==
+	t=1798621499;
+	b=p4eu6NYQsMhVvOUGhBDU5lsfRR1+ADqsR+D+uLTvkMGmmxz3GADYtOw3PgmN0ZaJhzaL
+	 spr4GoJ0gln8KeGeClMlMJZqOcWnAkJ16NKRZP4mG46/y5Vz6n7c+gDtt3uVa3v7DD/VT
+	 SH5EdvIgwpnxAebIdce9KyggkQYwAXuYtHSYPCeZ/mz0gLIFmTIWQ0tHRJGTzfVOJBElP
+	 gPggXaUxiVXift0soCSxazl/PGs+vJYWxS0WQcOPSsnglF9ZVCQnIcayfYcY1X+kWoGqj
+	 KCvx6tVHXZoJrbDGkMCDtDpEe8qfwvPrxHJffBHOGRwAD2gsEqegMRjogRWAi8YL/qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621391;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=6uadD2D33hK/0xMQQdaUyvhXAfBFngO/fZ1m5EjzXqY=;
-	b=pSy8bZs2rkHgSb0h2FI5kUpKoF9cDFeq/ddKDfst5ZKtCZzFbVo3ulSqLK153YNDzELW
-	 E2IevBkvjPu5URT36YBsvakwj/TWHju/XZ88xB4izOp4nT4NTgXyYESRFTMdGwqRj5fX/
-	 IHo7aVGsGCieX3RgV88JiI3qqx+a9RRMmpq8gYG5W1rgjv5yFetmmg+ZL6o8j+sXB8Idy
-	 kjy3/kK1Quvsppbbp3bXL4dEUdl4r/wAtZttwQvGlPmm/78fmLWTJcN8EQfa3ApLECTSp
-	 mkUN2HgJlU/FBbPAsyRiQz9SXCo5QYGuRCwXOfLL0HojbsmEY8eFFgIOJyIkDIEroTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621499;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=Rbv90OId/8tXRXepgIdbmA+Gpew0Ncp0C8X2fw3Gm1s=;
+	b=ARzZt9qP4UJQW9LYHEdXz3ZT9w0Iz4GrS+CSsY3ggXXEz8MY50/bErRm0xecnQgHQXrn
+	 XhHX5lk7ZWznqEx5RkHIxv8I/bHUqbbK94zTAbjCCPYqZNvBGOGy5OjdzSEbNQAeMv2br
+	 FImU82E6QyZ5gGJwOdrwbJ4v8oUobV/WoWRctlLspEpS9JpvjgX/U6Glj6D3g4rNBvByP
+	 zxBaYhAafB6Lwj/jFTkCY2x0av2ZtBYCsVg0MZJT3JWxtJrYhJxCJj2VMGEhRs6BoyoJH
+	 7pxVuYQ9iXF490LwFV/Eg468PdAxdrjdzSOuxw6/G4TkYbOYKIM1Lqm9HOz29sg010Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SrY9T84D;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFC6D60A2604;
-	Wed, 30 Dec 2026 09:03:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFC6D60A2604
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SrY9T84D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=6uadD2D33hK/0xMQQdaUyvhXAfBFngO/fZ1m5EjzXqY=;
-	b=SrY9T84DcRINlEBJRGM1GvbXUl7bj5PtB/lZ6/ZKccDBsnIs6rPYCQmef68cj/
-	DLd+rXKAUEz3lGPf73XYxNIj8aev0q1r16fkOB519zvqfOwXbKdmMElyj7nhJVIc
-	B4G3cQtcHvNIeD+bXrcstR0kiZJX1Hp1sJ/DefF1qAMho=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wBXHMy2yDRrVtpWSA--.47517S2;
-	Wed, 30 Dec 2026 17:02:46 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: mchehab@kernel.org
-Cc: sakari.ailus@linux.intel.com, hverkuil+cisco@kernel.org,
- linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
- linux-kernel@vger.kernel.org, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
- arpith99@gmail.com
-Subject: Re: [RFC PATCH v4 0/3] media: i2c: Y700 camera sensors and VCM (RFC)
-Date: Wed, 30 Dec 2026 17:02:46 +0800
-Message-ID: <179862136605.19048.14815296317518305847@163.com>
-In-Reply-To: <179862131087.2440.5250241404471846995@163.com>
-References: <179862131087.2440.5250241404471846995@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195FE606A31F;
+	Wed, 30 Dec 2026 09:04:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195FE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip3t1798621462t55eace8a
+X-QQ-Originating-IP: B+humeKE2Zg0eCdZDzsKTD+7PNHOz0+4w/NqnCyZb9s=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 30 Dec 2026 17:04:15 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 14594676809207134181
+EX-QQ-RecipientCnt: 12
+From: Xilin Wu <sophon@radxa.com>
+Date: Wed, 30 Dec 2026 17:04:14 +0800
+Subject: [PATCH] arm64: dts: qcom: sc8280xp: Fix the secondary USB HS PHY
+ reset
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,36 +54,86 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wBXHMy2yDRrVtpWSA--.47517S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Wr18tw15XryUCFW5Wr1DAwb_yoWkWwb_u3
-	95Xr93J3W8Cr1UZFnYyr4DZF1kKFWUCr9YyF97tFW3W34UZrs5AF4kWr9xuFyxta13AryD
-	Grn5trWxGFnxWjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xRR0tCDUUUUU==
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xZHS2s0yLYV5AAA3h
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261230-sc8280xp-usb-hsphy-reset-v1-1-f2a4d48683bb@radxa.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTtJGSmCVzEupB3ouICmAwZDu
+ DtVlm/x/wbKSVjhXmyQ+CMq05hRXgpw4TUOjOKzgQzVJV0NqmuoMWvERTsMGsMXEyvP6N3NGlu
+ 1ZL2FnMfEvaz/9eN5WpfuzW7+/WDfD7RPlqZ8AAAA
+X-Change-ID: 20261230-sc8280xp-usb-hsphy-reset-dc75054925d5
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Johan Hovold <johan+linaro@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>, dragon@radxa.com, 
+ Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1316; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=ojxTwFZPl5txJffM7ZrEo1t3zKzrHIntt/Gg0fCXMPg=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNkmJwXMde90Ch7h1p7LVcAb4Kge/Wrz3jt7/rbpnNMU2
+ Da/Jqm9o5SFQYyLQVZMkUUhnmEue2XutadipXowc1iZQIYwcHEKwETOL2T4K7Lm28S/nY/Ck90f
+ 1is4zFshuTgu+oTFn9m57Lw9B2xUzzP8ZnPQ01+d3lFp+kW4a6XOnvbNtUV/P3EaHpfeJrOJ93Q
+ 0MwA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: NvWYEgjCCjcVfqNKr0h2G2u4ktZgjaE5hBxuGXkqXhtQcLtYgjLgyPX6
+	XLER0xSWrZ2jPEbTb2ZIvkl+94yJcQ7QvFBcxfuEc1xN9gRRMYqqwRP9gLvRIH0xqoDdKJQ
+	6CxWE0bC3YrXDVS9jDJgE22EPLADG3cUdLu9lwwNogtcgrDTWAQZ/80ZAM2KsSkvZ69HgFh
+	rOGiQrPVsBXZDxgBxWHMjy0NiiFGGUYVGQ3XNDEtBFhLU3Hwv6CJvY08YkfFTgqLggvOpyB
+	wYFy4MzXFIfYUaxAYg+qJ+jBYWlRjWF8U1WZfDF7xi2JPypXlltQcaDOwy13OtyG9ISkSQS
+	VsNtfpRAt8EWFA6C0/rhE5sftB6xLE5bH+VQP64gOP880L0EZlC9Yro3rkxcbdPLP6pAUzi
+	l5dCOeZRmtXd3otm8ehrdXFrNGRdYuzKjKpT1V95suQBnKj7UgHbAXoyUqVjdC1303VzZ+M
+	Ssc6+q800cxkXzzgKhAftKbMrySg+YcJQc+LkFJHN+N1k/sApR/GA0oktOidn/rJfsyTrD+
+	rSBwGFGcxKdpEG4BJF9iBji8BTjaetthyMxKOQqlPzyAVLshisJh6kq932mVTFzNogKVsBQ
+	8fifiEDp1U5bHhuuU/d77rc7sLhaeDupjUY37QlLSVcR6Sin7bJBOQ73frWOeUz+sBr8/tv
+	spG4BKKUgRPfDipAcG7Twf3H9KkZXhSlcQ0KyDQjTc1Bd2UzDh8vKG1sK+TIlWak+Aokkb1
+	esbSNzvz/HaIO4G1xWv6afbSepcZp62j62Cs+xfkjvTQ8pdTesyVITAetNHonYn4pOIDYBw
+	APfXwB6AO/MNRMwM3YGdYhWlNQENU3a6Ls1uz9utNo8YP/QUXFIIv60J+9GB6S9OfTy3A/7
+	X29YKlIEfdY/geXk969hu4EH+VtkA8xcU3wdsP3w+nYaSp48iohAhl7GI8glxp+BWoldDlU
+	ZKysaLnqHU5WqZgZKHhc0HBS63Wb5G0zU5UXG0PUHbWeAbdM1rxN4qEPGG6HHzK9e0Cb/lE
+	3b7CaiMLgYSsWUfcQz
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-Hi all,
+On the Radxa Dragon Q8B, the secondary DWC3 controller fails to
+resume from suspend-to-idle in device mode. DCTL.CSFTRST stays set
+and the resume callback returns -ETIMEDOUT.
 
-I'm withdrawing this v4 series. Following the v3 review, it's clear that
-the board-specific y700-camera driver is not the right upstream shape.
-The remaining issues include:
+The firmware resets the secondary HS PHY using GCC_USB2_PHY_SEC_BCR
+at offset 0x5002c. GCC_QUSB2PHY_SEC_BCR at 0x12004 controls a
+different reset line.
 
-- it duplicates the existing ov13b10 driver and claims the generic
-  ovti,ov13b10 / samsung,s5k4h7 compatibles without DT bindings;
-- it embeds the GT9768 VCM in the sensor instead of using a standard lens
-  driver;
-- it uses the deprecated .s_stream path and omits the modern sensor APIs
-  (enable_streams/disable_streams, v4l2_fwnode_device_parse,
-  v4l2_ctrl_new_fwnode_properties, v4l2_async_register_subdev_sensor);
-- it has several lifetime, power-management and control-path issues
-  (devm sensor UAF on unbind, CONFIG_PM=n, staging ctrl->val, atomic
-  writes, etc.).
+Use the same reset as the firmware. With only this change the
+controller completes the soft reset and resumes successfully.
 
-I'll rework this properly: add a DT-capable S5K4H7 sensor driver, extend
-the existing ov13b10 driver for DT and the Y700 module, move the GT9768
-VCM to a standard lens driver (or extend dw9768), add DT bindings, and
-rework the control/power/streaming paths to current V4L2 APIs. I won't
-resubmit the board-specific combined driver.
+Fixes: 152d1faf1e2f ("arm64: dts: qcom: add SC8280XP platform")
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+ arch/arm64/boot/dts/qcom/sc8280xp.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks,
-River
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
+index 6b5d4a065c5f..170a1c9e1a3c 100644
+--- a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
++++ b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
+@@ -3784,7 +3784,7 @@ usb_1_hsphy: phy@8902000 {
+ 			clocks = <&rpmhcc RPMH_CXO_CLK>;
+ 			clock-names = "ref";
+ 
+-			resets = <&gcc GCC_QUSB2PHY_SEC_BCR>;
++			resets = <&gcc GCC_USB2_PHY_SEC_BCR>;
+ 
+ 			status = "disabled";
+ 		};
+
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261230-sc8280xp-usb-hsphy-reset-dc75054925d5
+
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
 
