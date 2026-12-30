@@ -1,59 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798592844;
-	b=JnWVgWncMQqcfyO8iY/xqgCplx6dy70sTfnspEOPj4i8v77nNtyRvyfbpNaPeZOtI70x
-	 7b7z5B72nkNnGqxDgv4N4D4VB2mBYbQi/iSnEsPeTj1CD2gNnNRrDJU2II01qcicJSZUv
-	 8cHWGyIDtDaxTBaJ3Cu27zaSTCZ6uBWG6bl9CrwqQn2hYCkCjBwG0BPxBkW57uUJ2svGu
-	 gGAjxFxIwLe6aZMdAnkELHXmm6AQnpwTsDKnNWnuEcfy1bP+6bJHf+tX1i7/tAarbaRg3
-	 qkVUakko04giEeU3MAejCpjnIiiYGohFbnfcnM2AGGQ3/phx75jmfD9lIBi3FHL+YeA==
+	t=1798593445;
+	b=GHuayDW+7ZfYd8y7uyY/mHDvOiAZDww8z7JyOKc34Eg8S7t4EjoEUu6zn5nzfZFMD2re
+	 KVwB90Y6cbFa5W2QQ6Y8vKZWDZ4IsCb3UD23P1mJBK3L25A25yjsAhplHBppYB3Lup2k+
+	 aW8DxYD2CCMWVzVTSN3T9HrF92FfgccDGl5JwZwjCMENB1qiyZPX0M8Fxwxq0H48jyq1W
+	 Zwgv/au7cR9HkBmn7pqKsHgW8ezPWeD46YrAWGNLvPqpZcldpf8t6x7HvknZEpR5TfNh1
+	 kN0Qtz9Ted3HQQ89t/TqtyS/n09szmeAIoxZE17lQFV6SDpKLKRM1z7ZDyFASxtBZyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798592844;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Dw+tTs0Y4jRpKteezNuJjqQcjI7jQFv1ENSfBydR2gs=;
-	b=UxfZrZWzj65k/qwIMxbkam2k0iJQHYBt0ZTJIBmkpTWUst1LG6xji3gTVisXqCHGUv6V
-	 ID9UjFEr6G79XMHHvNeBKu1HUX3+HwKQvKn49Adp2urbBfqjo0ftgj0vM8ubUUicnEGet
-	 G9D3d63u614ba5aVQwXET/dgGm4/E0MWgOtYZjr2bYrCSIDIYEZIRr9b/OHPvZP4LiMBc
-	 xgSsQOVUErYErrMjAdfQ3pDuP1pQUAFrkAJLROHf/xz/yCq86TSsYx+5mfn0DjeMF9DWg
-	 rW8k/5HlLwTY2KVFPpKa4BlzpF8SG1xhRoohnnJSF745APkPZh0EOCeX1qar5bDDkXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593445;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=mn4DXVRCNgpEvWdxi9YwXEANMRS5qh67ci+UohewuSo=;
+	b=3Be+0nr50x7ipAa97atsys6yp+7EsFUx4vp27PX3vFcSQyoEcGgMNAEIqUMQ2HRjF6qw
+	 k3IGvR6/FnqJCTyD0Q7TZZkxA4OyGet/zNWauap3mVFNAdulyKhWBi+5L6UcO1XZmPpWI
+	 7IvDbquM/LtRTzNt46uStZms3s7x3H2mb6vb3GBmFk5s8ijE3r6Sc+kGfb7dNvK/H9Zqd
+	 tmiC2PPFHWLHwysvCrG7Ur+sREL4P/ljcRJYL0lhat9i2G8jWwqHJw3m3lp2XnjoBPizO
+	 nZx07U4pqysW69cXOMxkW1dNyktKM7fVB1JRDgG2wT/EB/h0ljHAhEXQ+GMSorY9NbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Hcy6pf3A;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3D9FE606A335;
-	Wed, 30 Dec 2026 01:07:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D9FE606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKVASHVB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0B2606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 01:17:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Hcy6pf3A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=Dw+tTs0Y4j
-	RpKteezNuJjqQcjI7jQFv1ENSfBydR2gs=; b=Hcy6pf3AN06u1iMwMEamrdT+xo
-	R5B8Ica/fNY2RccJX775Z53UaIlJ7NiKtaaSI1t9sWsrq8ETDxYIo/8QXBNHCDYO
-	zNR06k3hwjcqL2jZaxjk0kqdU75OdSPG7WtKHxAoqWNGvnzUU6rqMVVQMfMSTHEj
-	RSvwK64M4SZuId3MY=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.188.54])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAHei44WTRrMaasAQ--.3471S2;
-	Wed, 30 Dec 2026 09:07:04 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: kees@kernel.org,
-	tony.luck@intel.com,
-	gpiccoli@igalia.com
-Cc: viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	linux-fsdevel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 0/2] pstore/ram: refuse zones overlapping the initrd
-Date: Wed, 30 Dec 2026 09:07:02 +0800
-Message-ID: <20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKVASHVB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E151F000DA;
+	Wed, 30 Dec 2026 01:17:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798593444;
+	bh=mn4DXVRCNgpEvWdxi9YwXEANMRS5qh67ci+UohewuSo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nKVASHVB/2HQ0z3ubak+kA3pk1TGxdvIN9hIb/mbYg9Ok2qDZ9PonMjv6xlmG0dUf
+	 G5J1/zL0bVfj8X8WFr6QL9zz1QJkrSG5v7nmTDDxw45VK3/LUVd2dlWi1H8g+mCjvo
+	 uyYjIvkTexQouiQZhN32ja4nxAk8B6PZybAoSVpbzPP6J8WLhkvwqp9DjLLHDctR+1
+	 dPJJ4oURmlidHCDnJkdc38qBDxUKRJ5SANnBC+poprdHPJkoLUjfZN+Akp82VLlcG5
+	 U2rH9yjxf6qip3H8r5dMA27O5Xrnsv3dmEzL9ZBpctQL1NmXRRoMTPldTb1x9XUQ5z
+	 RAImmvhQ/M7eA==
+Message-ID: <sashiko-outbox-292224@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/2] init: initrd: add initrd_phys_range()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261230010704.522760-2-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261230010704.522760-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261230010704.522760-2-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,79 +60,130 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAHei44WTRrMaasAQ--.3471S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxAw4kJrW7GFWUCw1kWFyDWrg_yoW5XF13pF
-	ZxKw43Jr4ktFWfCw43A3W2qFySkr4rJr45XF17W34rZw15uF18ZrW2qw13WFyDX393G3WU
-	tFWqqryDuFyUZrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4
-	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
-	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVWUJV
-	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_
-	GFylc2xSY4AK67AK6w4l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2
-	IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v2
-	6r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2
-	IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv
-	67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf
-	9x07b0dbnUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREQB2sy8SiE4wAvsP
+Date: Wed, 30 Dec 2026 01:17:24 +0000
 
-On this board the bootloader hands the kernel the initrd buffer at a
-physical address it picks itself, and it cannot know about the
-reservations described in the device tree: those only exist in the
-kernel.  When the buffer lands inside a ramoops zone, the zone is
-registered a few milliseconds later, the console zone starts writing to
-it, and the initrd is destroyed before it is unpacked:
-  printk: legacy console [ramoops-1] enabled
-  ...
-  Initramfs unpacking failed: invalid magic at start of compressed archive
-The fix is to refuse to register a zone that overlaps the initrd, and to
-say which one was dropped.  Patch 1 adds a helper that reports the
-physical range of the initrd; patch 2 uses it in the ramoops driver.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [Medium] init: initrd: initrd_phys_range() returns false when initrd
+  is retained
+- [Medium] init: initrd: unsynchronized reads in initrd_phys_range()
+  race with teardown
+- [Medium] init: initrd: initrd_phys_range() omits reserved bootconfig
+  tail
+- [Medium] init: initrd: initrd_phys_range() calls __pa() on exclusive
+  initrd_end
+- [Medium] init: initrd: initrd_phys_range() returns unaligned byte
+  bounds
+--
 
-The check can only see an overlap while the initrd still exists: the
-built-in driver probes at postcore_initcall(), well before the initramfs
-is unpacked, so the normal case is covered; a module loaded later gets
-no protection.  If all zones overlap, the probe returns -ENODEV and
-leaves ramoops disabled for this boot without changing persistent state.
-Tested under QEMU (virt) with a ramoops console zone pinned over the
-initrd, and on an arm64 device with a test DT placing a ramoops region
-over the 64 MB initrd: without the change the initrd is corrupted and
-unpacking fails; with it the overlapping zones are skipped, ramoops is
-disabled for this boot, and the boot reaches userspace with no pstore
-entries.
+commit 232704d53d5ac843d260c0aa5fb588f6f6e006b3
+Author: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 
-I did not Cc stable, since this requires a bootloader and a device tree
-that disagree about the memory, which seems unusual outside of Qualcomm
-boards.  Happy to add a Cc: stable if maintainers think it belongs there.
+init: initrd: add initrd_phys_range()
 
-Qianhui Xu (2):
-  init: initrd: add initrd_phys_range()
-  pstore/ram: skip zones overlapping the initrd
+This commit adds and exports initrd_phys_range() to report the physical
+address range currently occupied by the initrd, returning false once it
+has been freed.
 
- fs/pstore/ram.c        | 103 +++++++++++++++++++++++++++++++++++-----------
- include/linux/initrd.h |   7 +++
- init/initramfs.c       |  12 ++++++
- 3 files changed, 98 insertions(+), 24 deletions(-)
+> diff --git a/init/initramfs.c b/init/initramfs.c
+> index 11030cc1f35df..668602279ec87 100644
+> --- a/init/initramfs.c
+> +++ b/init/initramfs.c
+> @@ -778,6 +778,18 @@ static void __init do_populate_rootfs(void *unused, =
+async_cookie_t cookie)
+>  	init_flush_fput();
+>  }
+> =20
+> +/* Report the initrd physical range; false once it is freed. */
+> +bool initrd_phys_range(struct range *range)
+> +{
+> +	if (!initrd_start || initrd_end <=3D initrd_start)
+> +		return false;
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+[Severity: Medium]
+Will initrd_phys_range() falsely return false when the initrd is retained?
 
-base-commit: 8e6c3adc3a617e5bc13163945af4cbece30ee0f3
----
-Prepared with AI assistance (LLM coding assistant); reviewed and edited by
-the author, who takes responsibility for the content.
+When retain_initrd or keepinitrd sets do_retain_initrd, do_populate_rootfs()
+skips free_initrd_mem() and keeps the buffer allocated for
+/sys/firmware/initrd via bin_attr_initrd, but still unconditionally zeroes
+initrd_start and initrd_end.  Any driver probing afterward or loaded as a
+module will see false and overwrite the live retained initrd memory.
 
-Changes in v2:
-- 1/2: report the initrd range through struct range with an inclusive
-  end, so the caller can use range_overlaps() (suggested by Guilherme).
-- 2/2: build a struct range per zone and use range_overlaps() instead of
-  the open-coded check; keep the comments to one line each.
+[Severity: Medium]
+Does this omit the bootconfig tail when bootconfig is appended to the initr=
+d?
 
-Link: https://lore.kernel.org/all/20261116040049.434247-1-xiaqinghuan@mail.ustc.edu.cn/
-Link: https://lore.kernel.org/all/3e4fd991-3342-a389-9d09-62b456f614a9@igalia.com/
--- 
-2.53.0
+Early in boot, get_boot_config_from_initrd() saves the original end in
+initrd_mem_end and trims initrd_end down (possibly to initrd_start if the
+initrd contains only bootconfig).  Until do_populate_rootfs() restores
+initrd_end =3D initrd_mem_end and frees the full region, initrd_phys_range()
+omits the bootconfig tail, so a probing driver can claim that memory right
+before free_initrd_mem() poisons and releases those pages to the buddy
+allocator.
 
+Note that initrd_mem_end is currently marked __initdata, so non-__init
+initrd_phys_range() would need the full end tracked outside __initdata.
+
+> +
+> +	range->start =3D __pa(initrd_start);
+> +	range->end =3D __pa(initrd_end) - 1;
+> +	return true;
+> +}
+
+[Severity: Medium]
+Can initrd_phys_range() race with asynchronous initrd teardown in
+do_populate_rootfs()?
+
+Since initramfs_async defaults to true, do_populate_rootfs() runs
+concurrently with device_initcall and late_initcall probes before
+wait_for_initramfs().  Because initrd_start and initrd_end are read twice
+without locks or READ_ONCE() snapshots, an out-of-line __pa() under
+CONFIG_DEBUG_VIRTUAL forces the compiler to reload initrd_end after
+__pa(initrd_start) returns:
+
+CPU0 (driver probe)               CPU1 (do_populate_rootfs)
+initrd_phys_range()
+  if (!initrd_start || ...)
+  range->start =3D __pa(initrd_start)
+                                  free_initrd_mem(...)
+                                  initrd_start =3D 0
+                                  initrd_end =3D 0
+  range->end =3D __pa(initrd_end) - 1  <-- reloads 0, __pa(0) BUG_ON
+
+On x86 with CONFIG_DEBUG_VIRTUAL, __pa(0) triggers a VIRTUAL_BUG_ON() panic;
+without it, the caller can get true with a wrapped bogus range.
+
+There is also no release-acquire ordering when do_populate_rootfs() clears
+initrd_start and initrd_end after unpack_initramfs(), kexec_free_initrd(),
+or free_initrd_mem().  On weakly ordered architectures, a caller can observe
+false and write to the physical memory while unpack reads or cleanup
+memset() stores are still in flight.
+
+[Severity: Medium]
+Is it safe to pass the exclusive end address initrd_end directly to __pa()?
+
+When a page-aligned initrd ends at the top of the linear map (PAGE_END) or
+lowmem, initrd_end lies outside the valid domain of __pa().  On arm64,
+__is_lm_address(PAGE_END) is false so __virt_to_phys_nodebug() falls through
+to __kimg_to_phys() and computes a corrupt range->end; on x86-32 with
+CONFIG_DEBUG_VIRTUAL, __phys_addr() hits BUG_ON().
+
+Since initrd_end > initrd_start is already checked, using
+__pa(initrd_end - 1) translates an address inside the initrd and yields the
+exact inclusive end, matching free_reserved_area().
+
+[Severity: Medium]
+Should the reported physical range be rounded outward to PAGE_SIZE
+boundaries?
+
+reserve_initrd_mem() reserves the enclosing PAGE_SIZE frames, and
+architecture free_initrd_mem() implementations (such as x86 and 32-bit ARM)
+round up to PAGE_ALIGN(end) (and down to PAGE_SIZE for start on ARM) before
+poisoning and freeing those pages.  With byte-exact bounds, a driver
+claiming a sub-page region inside a partial head or tail page sees no
+overlap and maps it, after which free_initrd_mem() poisons and frees that
+page underneath the driver.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230010704.5227=
+60-1-xiaqinghuan@mail.ustc.edu.cn?part=3D1
