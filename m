@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634214;
-	b=fagYLTobrxKFOWNo/ON38mZfZHEKSZ38BfOvOp1bly/c7C8lj9rsiDrIZnnBv+H8wnrS
-	 ZZnQkf2T6B7Bf0Bl41hy3Mtgiwo4UKWbHnpcdX0l43D8gUCetevgwWt+Jk6ZhuECLwjYy
-	 7kS+Rawt/mJ+jJqQ9tp4o/6GztqnKq/ztAsVB84aGr2lMQQszJdUUZikCCz1MQo0fyIrr
-	 aeRivPAQV7YlPqy8hU0pHOE3qQ7ExVVVDgZSpw3q5WyTtKGfgCk8SGJh8OjXpxHkjbe4o
-	 heIjPpmS7ZrdQ+gi2CBU776pRLcKQnJkM4awqK3R6xFbQ7axklFlBU8VyFwRmyv6j0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634214;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=z3TZFNmqozQf9yd4xbMrABegJ+PoEql1vcSy4cxkzT0=;
-	b=duRcj/Ri1H4NDTlMTtgTjpM5P9ImDhwz3O7jmkckKsaEdrsaNK2nkNRAUSL9SCV7uwIO
-	 jOlDOJMRSusWdPCeKyucxdNlLEq9FSeTmIpUhqe7jWTzCCIMmwSaoWoojfXeaQSEXAoO7
-	 f3vBIHVsK0PlmnVSKV11rZZQextsuQCEzHLrgY6Thiu3xVtYZC4ymeb3VbRZEhqxDeR/Z
-	 E55JqsoJfYr1mVqsilYPE3GRpEMAVRcx/IYbMNdvBogYPZ5GXzSNPe7O3OqVFGgIup689
-	 uBNgmrvMeXECLWmjXkE/qTOs+z9XpGhKuKnppV1eUv6QfgiJTgEnjfZ/dFOeVtJYApw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JV0WnRwc;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798634206;
+	b=t/mu8Mv+g77PTPvIlrd+l1DeyIsPTf+9HNx5Hk1zfc+2dXNk15Tjbj8XuQwHJvVUOfFz
+	 Lv6PpcxinaR6gVnOdOJyi12wRCRoEI50kbgB8Grmo8cebutkEXOh87sFj6zCtpAXIFVjx
+	 Ro/IhSj6NbGmVS7O5qoepaW0kP3Ro0q3TsnmDRxpurtM58gUW2cSpdy28v52Q2kOJf/X5
+	 FiTTG0HX0rt8zxH9z0cylsjgn/BmGNxsBzykXRjKPkkvH7NNLTBUgsXGg6lXO8cTv4kf0
+	 rjpT0KRbWuMjTdILIBFc6F6a0Pq1nhKpEl+cSr6DYJ51NPVzts6/8+CZw7ykUsFkipg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634206;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ALxaa0uywEg4p/AM5T4RCWWFpVH8kZxcJE0Z0ai0hPo=;
+	b=jngacRANqRxY6y4LUz5b0rMliAzwXdBAqnRStdLJFDId1Ge0LK1X1PbMYAFUXjQ7WHYl
+	 DKwWLkUIEoBbdkcHw/yaDHajN1M1QXEv6qVcu+ohQo6hWf7viAdVGguvr64xxJZgaUDrk
+	 2mjT896EM6GUALKAzNPUIC/79KYGTzXf1TwuABG2MChtIdeyhLPoprIdhZQBi6lu+/85m
+	 01aV1TqQoxpS+KP3MR5lFtKXABmAnBVm95hAH+WTtOu6lPh66l2vOQULw02bDAkHRCSwi
+	 RQM1dGb/Dye2/bjbqCjrdq/Y2J7yx/r31LIGguIfLLGZkGDVXfZRq6uFshD3g+i8h+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI7baBnT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE9D606A684
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 12:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B3B606A682;
+	Wed, 30 Dec 2026 12:36:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JV0WnRwc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9650B1F000D9;
-	Wed, 30 Dec 2026 12:36:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI7baBnT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798634206;
+	b=Nc+PpsMbp8tGwBbDcbvUcK4mTHuBhIcpYtAXlzqkFEpfNBlRkXCmWWXBUXY+vgBIEhJ1
+	 6xyF7jYvkCwfsAIkb6UthYyUM1txbOslxWIAYvHxYr0/oW3WrBqM0wJdUGirdxwKCA0/1
+	 hzNJapIVFW6kSrUSIRv0Eq9CAPdSTVTOoefS3s55Q7S7ZMKsixIy3zk4xCjx9fD4WI+dq
+	 s47DnIS88PWOBgJUpqTw4x01qGdsSv/WOfRCIp+QVkUgUeynRvg06cwCxLXKMWVDfOKel
+	 oCEmzkRJFEPoVarwpwwcjqIRX8tfI1+xpPL8SpkHPj/roVE4QPRHX3Bnj4uzoypbn4Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798634206;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ALxaa0uywEg4p/AM5T4RCWWFpVH8kZxcJE0Z0ai0hPo=;
+	b=CU1kNGWUff4rWcoOp+8xG+qlp7hIFS4w8D8yj+sgN6zk8bTAHYhmy+uw53DLZQMIXEMb
+	 C//NDW6lQXYHOnceWQX8salZwnsBVzeMduAhhsZYtlNq6kkx3Edb6Ta4HLYU4Pmpmk6Kk
+	 qMvnIXzf20Hgxy/fedTvylyV7Y2DMSiL0fUA33mtW566m6AEpGjDYQk+OB1W5hlBkTGDJ
+	 5JTDaNV5vHc9zqOmEthSDUrq8V9JRd9cwR7S8Ublzzn8Bwpr0Aufs8O0RdkEryWV+nGkL
+	 PeqjVrl6pX1R+HzcuD+QgJZSTIsRH0TLak5FBlYfDYRevgQaFprRM+p3LEHNZHAxiPw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8E27A1F000DC;
+	Wed, 30 Dec 2026 12:36:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798634214;
-	bh=z3TZFNmqozQf9yd4xbMrABegJ+PoEql1vcSy4cxkzT0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JV0WnRwc8gev7tRtj0POHyTu1DmdviC995Y1OsPWaWFFTflSo8iNtbzkzybvxJZlx
-	 Z5lQNNbAKA1VA9H5WvHsQr4HBOdW388N0xBaUYjNCmG2B8/QIWflvUj235j+A5dNnl
-	 kTIoMe+MiHS6B19iE7TjWLTOCmH7ujqq82hJg6eYwhgI+y61Hyu9l/94mwRDZJrboY
-	 H3BgDhDJI76R2+cKM40gxvUNrqv3y9D5r5cOX9Xng/Ef7oupQPw5jY4IDO5mwIqlE/
-	 iWMMXpFgmT0Iua54TU1X7JFc3pa0ANk6W1i5iO4FoFIhnlCWaNdA0NQ+FWRYQptKp2
-	 16Bhjyvf2kATQ==
-Message-ID: <sashiko-outbox-292804@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/msm/dsi: balance the PHY interface clock across
- runtime PM
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sirius Crimson" <crimson1984@foxmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261230-drm-msm-dsi-phy-pm-v1-1-ae44dbc7e50b@foxmail.com>
-References: <20261230-drm-msm-dsi-phy-pm-v1-1-ae44dbc7e50b@foxmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798634206;
+	bh=ALxaa0uywEg4p/AM5T4RCWWFpVH8kZxcJE0Z0ai0hPo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SI7baBnTb2qVf3Ltbi6FQh9q02hqzz3GH0TOGSZX/QZ7m44xhM8Ok9wn4gVX7k5Aw
+	 r9HHnB07nERyAnqLb1vkty1AiN3Ay+1NIW++VJ6qd1O1ExQnzDkmBRWy9lFBT52x2q
+	 /ZlRpDm526SDmHlmw9uwy/DDE0A48dYws5/HfS2aOQMpXzBFfw5UYcfnQV7Vo5oJCv
+	 sJnl7xeaXf2oTRqPSaLwKIuZP0Uym7g8PYeKFcD88od20BxmnHKTXK2fP3r3K+c5WB
+	 4nuiJ2Hz6Xf3jkVbW0fyBMJDgC2Lu26ky4q1mTq55Z6oZPGkzxODkrLcMvGikqj45B
+	 GHroOoBS7a77g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1A8F158B33;
+	Wed, 30 Dec 2026 12:36:45 +0000 (UTC)
+From: Sirius Crimson via B4 Relay <devnull+crimson1984.foxmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 20:36:38 +0800
+Subject: [PATCH 2/3] scsi: ufs: propagate HCE, ICE, and Hibern8 enable
+ errors
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,167 +83,184 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 12:36:54 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-ufs-mcq-qcom-fixes-v1-2-dd133bd72a8e@foxmail.com>
+References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
+In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
+To: Alim Akhtar <alim.akhtar@samsung.com>, 
+ Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
+ Stanley Jhu <stanleyjhu@google.com>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, Sirius Crimson <crimson1984@foxmail.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798634198; l=5296;
+ i=crimson1984@foxmail.com; s=20261230; h=from:subject:message-id;
+ bh=UxXXWNJ0ok7fKl99zZo0KMz1ZuXC3QZqFggiVdB3qGU=;
+ b=4krJWoJsCNcpteU4WQJBqWLmgtbUsWigLJOEbsZI62gOZzp+QQVJtdAK6Rd96r8luLPWfK3fV
+ 0F7VcN23lwXCHFCX2UNEd1/4UWxaJ44wjHspgJskLRujkyEfmu7L+Fl
+X-Developer-Key: i=crimson1984@foxmail.com; a=ed25519;
+ pk=Vh5nVWrfRy/LcI5rN1cHSVP6EOgYk0snlrCyp5JKRIo=
+X-Endpoint-Received: by B4 Relay for crimson1984@foxmail.com/20261230 with
+ auth_id=2052
+X-Original-From: Sirius Crimson <crimson1984@foxmail.com>
+Reply-To: crimson1984@foxmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] drm/msm/dsi: AB-BA deadlock between clk prepare_lock and PHY
-  runtime PM
-- [Medium] drm/msm/dsi: leak of iface_clk prepare/enable on unbind or
-  probe error
-- [Low] drm/msm/dsi: missing Fixes trailer for commit 0b3ccb76b95b
---
+From: Sirius Crimson <crimson1984@foxmail.com>
 
-commit da116c7565f1800a7f6ce792041995d299f8e774
-Author: Sirius Crimson <crimson1984@foxmail.com>
+Host-controller enable and inline crypto engine (ICE) setup paths drop
+failures and leave the controller or ICE in an inconsistent state:
 
-> drm/msm/dsi: balance the PHY interface clock across runtime PM
->
-> The DSI PHY driver relies on pm_clk_suspend()/pm_clk_resume() to manage
-> its "iface" clock. However, pm_clk gates the clock only with
-> clk_disable() without unpreparing it, which keeps the display clock
-> controller's MMCX power domain pinned even after the DSI PHY is runtime
-> suspended. On Qualcomm SM8650 (tested on Xiaomi MIX Flip), this
-> prevents MMCX from powering down when the displays are off.
->
-> Manage the "iface" clock explicitly through devm_clk_get() and
-> RUNTIME_PM_OPS() callbacks (wired via pm_ptr()) calling
-> clk_prepare_enable() and clk_disable_unprepare(). Also hold a runtime
-> PM reference around phy->cfg->ops.pll_init(phy) during probe so reading
-> bootloader PLL state runs with the interface clock prepared and
-> enabled.
->
-> Tested on Xiaomi MIX Flip (SM8650, dual DSC DSI panels).
->
-> Codex was used to assist with drafting the patch and commit message
-> based on SM8650 Xiaomi MIX Flip testing; the changes were reviewed and
-> verified by the author.
->
-> Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
+- ufshcd_hba_execute_hce() and ufshcd_hba_enable() discard errors from
+  ufshcd_vops_hce_enable_notify() on both PRE_CHANGE and POST_CHANGE.
+- ufs_qcom_ice_enable() drops qcom_ice_enable() return values, and
+  ufs_qcom_hce_enable_notify() and
+  ufs_qcom_fw_managed_hce_enable_notify() ignore the ICE enable and
+  Hibern8 check results.
+- ufs_qcom_check_hibern8() returns the raw positive TX_FSM_STATE value
+  instead of a negative errno when the link fails to reach Hibern8.
 
-[Severity: Low]
-This fixes the pm_clk and missing pll_init() runtime PM regressions
-introduced by commit 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL
-Lock issue").  Should this include:
+Propagate these errors end to end and return -ETIMEDOUT from
+ufs_qcom_check_hibern8() when TX_FSM_STATE is not TX_FSM_HIBERN8.
 
-  Fixes: 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
+Tested on Xiaomi MIX Flip (SM8650, UFS 4.0 with ICE enabled).
 
-> diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/=
-dsi/phy/dsi_phy.c
-> index 1fb3899b88bf2..3c961a98d546b 100644
-> --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-> +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+Codex was used to assist with drafting the patch and commit message;
+the changes were reviewed and verified by the author.
 
-[ ... ]
+Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
+---
+ drivers/ufs/core/ufshcd.c   | 16 +++++++++-------
+ drivers/ufs/host/ufs-qcom.c | 24 +++++++++++++++---------
+ 2 files changed, 24 insertions(+), 16 deletions(-)
 
-> @@ -681,22 +681,25 @@ static int dsi_phy_driver_probe(struct platform_dev=
-ice *pdev)
->  	if (ret)
->  		return ret;
-> =20
-> +	phy->iface_clk =3D devm_clk_get(dev, "iface");
-> +	if (IS_ERR(phy->iface_clk))
-> +		return dev_err_probe(dev, PTR_ERR(phy->iface_clk),
-> +				     "Unable to get iface clk\n");
-> +
->  	platform_set_drvdata(pdev, phy);
-> =20
->  	ret =3D devm_pm_runtime_enable(dev);
->  	if (ret)
->  		return ret;
-> =20
-> -	ret =3D devm_pm_clk_create(dev);
-> -	if (ret)
-> -		return ret;
-> -
-> -	ret =3D pm_clk_add(dev, "iface");
-> -	if (ret < 0)
-> -		return dev_err_probe(dev, ret, "Unable to get iface clk\n");
-> -
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index 08cbba9aac97a223b6e378de23994f689979be82..105a8bddbb3de56be38335f1e5f51a9df4659b15 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -5218,7 +5218,7 @@ EXPORT_SYMBOL_GPL(ufshcd_hba_stop);
+  */
+ static int ufshcd_hba_execute_hce(struct ufs_hba *hba)
+ {
+-	int retry;
++	int retry, ret;
+ 
+ 	for (retry = 3; retry > 0; retry--) {
+ 		if (ufshcd_is_hba_active(hba))
+@@ -5228,7 +5228,9 @@ static int ufshcd_hba_execute_hce(struct ufs_hba *hba)
+ 		/* UniPro link is disabled at this point */
+ 		ufshcd_set_link_off(hba);
+ 
+-		ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
++		ret = ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
++		if (ret)
++			return ret;
+ 
+ 		/* start controller initialization sequence */
+ 		ufshcd_hba_start(hba);
+@@ -5259,9 +5261,7 @@ static int ufshcd_hba_execute_hce(struct ufs_hba *hba)
+ 	/* enable UIC related interrupts */
+ 	ufshcd_enable_intr(hba, UFSHCD_UIC_MASK);
+ 
+-	ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
+-
+-	return 0;
++	return ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
+ }
+ 
+ int ufshcd_hba_enable(struct ufs_hba *hba)
+@@ -5270,7 +5270,9 @@ int ufshcd_hba_enable(struct ufs_hba *hba)
+ 
+ 	if (hba->quirks & UFSHCI_QUIRK_BROKEN_HCE) {
+ 		ufshcd_set_link_off(hba);
+-		ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
++		ret = ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
++		if (ret)
++			return ret;
+ 
+ 		/* enable UIC related interrupts */
+ 		ufshcd_enable_intr(hba, UFSHCD_UIC_MASK);
+@@ -5286,7 +5288,7 @@ int ufshcd_hba_enable(struct ufs_hba *hba)
+ 			return ret;
+ 		}
+ 
+-		ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
++		ret = ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
+ 	} else {
+ 		ret = ufshcd_hba_execute_hce(hba);
+ 	}
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 47fc785612adac7dfa72678654deb4e7dff0f2bd..82db9cc4f35b29f049607dbe7cdeb5a7c9f16e6b 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -157,10 +157,12 @@ static void ufs_qcom_config_ice_allocator(struct ufs_qcom_host *host)
+ 	ufshcd_writel(hba, config, REG_UFS_MEM_ICE_NUM_CORE);
+ }
+ 
+-static inline void ufs_qcom_ice_enable(struct ufs_qcom_host *host)
++static inline int ufs_qcom_ice_enable(struct ufs_qcom_host *host)
+ {
+ 	if (host->hba->caps & UFSHCD_CAP_CRYPTO)
+-		qcom_ice_enable(host->ice);
++		return qcom_ice_enable(host->ice);
++
++	return 0;
+ }
+ 
+ static const struct blk_crypto_ll_ops ufs_qcom_crypto_ops; /* forward decl */
+@@ -317,8 +319,9 @@ static const struct blk_crypto_ll_ops ufs_qcom_crypto_ops = {
+ 
+ #else
+ 
+-static inline void ufs_qcom_ice_enable(struct ufs_qcom_host *host)
++static inline int ufs_qcom_ice_enable(struct ufs_qcom_host *host)
+ {
++	return 0;
+ }
+ 
+ static int ufs_qcom_ice_init(struct ufs_qcom_host *host)
+@@ -445,9 +448,9 @@ static int ufs_qcom_check_hibern8(struct ufs_hba *hba)
+ 		dev_err(hba->dev, "%s: unable to get TX_FSM_STATE, err %d\n",
+ 				__func__, err);
+ 	} else if (tx_fsm_val != TX_FSM_HIBERN8) {
+-		err = tx_fsm_val;
+-		dev_err(hba->dev, "%s: invalid TX_FSM_STATE = %d\n",
+-				__func__, err);
++		err = -ETIMEDOUT;
++		dev_err(hba->dev, "%s: invalid TX_FSM_STATE = %u\n",
++			__func__, tx_fsm_val);
+ 	}
+ 
+ 	return err;
+@@ -639,8 +642,12 @@ static int ufs_qcom_hce_enable_notify(struct ufs_hba *hba,
+ 	case POST_CHANGE:
+ 		/* check if UFS PHY moved from DISABLED to HIBERN8 */
+ 		err = ufs_qcom_check_hibern8(hba);
++		if (err)
++			return err;
+ 		ufs_qcom_enable_hw_clk_gating(hba);
+-		ufs_qcom_ice_enable(host);
++		err = ufs_qcom_ice_enable(host);
++		if (err)
++			return err;
+ 		ufs_qcom_config_ice_allocator(host);
+ 		break;
+ 	default:
+@@ -662,8 +669,7 @@ static int ufs_qcom_fw_managed_hce_enable_notify(struct ufs_hba *hba,
+ 		break;
+ 	case POST_CHANGE:
+ 		ufs_qcom_enable_hw_clk_gating(hba);
+-		ufs_qcom_ice_enable(host);
+-		break;
++		return ufs_qcom_ice_enable(host);
+ 	default:
+ 		dev_err(hba->dev, "Invalid status %d\n", status);
+ 		return -EINVAL;
 
-[Severity: Medium]
-Does replacing devm_pm_clk_create() with devm_clk_get() and
-devm_pm_runtime_enable() leak a prepare and enable reference on
-phy->iface_clk on unbind?
+-- 
+2.47.3
 
-dsi_phy_platform_driver has no remove callback and registers no devm
-cleanup action for phy->iface_clk.  If usage_count is still non-zero at
-unbind (for example after userspace writes "on" to power/control),
-__device_release_driver() leaves the device RPM_ACTIVE.
 
-device_unbind_cleanup() then runs pm_runtime_disable() and clk_put(), and
-pm_runtime_reinit() resets runtime_status to RPM_SUSPENDED without
-calling dsi_phy_runtime_suspend().  That leaks a prepare and enable count
-on phy->iface_clk and keeps MMCX pinned on indefinitely.
-
-Previously, pm_clk_destroy() -> __pm_clk_remove() balanced clk_disable()
-and clk_unprepare() before clk_put() even when the device remained
-RPM_ACTIVE.
-
-[ ... ]
-
-> @@ -711,8 +714,25 @@ static int dsi_phy_driver_probe(struct platform_devi=
-ce *pdev)
->  	return 0;
->  }
-> =20
-> +static int dsi_phy_runtime_suspend(struct device *dev)
-> +{
-> +	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
-> +
-> +	clk_disable_unprepare(phy->iface_clk);
-> +
-> +	return 0;
-> +}
-> +
-> +static int dsi_phy_runtime_resume(struct device *dev)
-> +{
-> +	struct msm_dsi_phy *phy =3D dev_get_drvdata(dev);
-> +
-> +	/* Preparing iface pins the display clock controller's power domain. */
-> +	return clk_prepare_enable(phy->iface_clk);
-> +}
-> +
->  static const struct dev_pm_ops dsi_phy_pm_ops =3D {
-> -	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-> +	RUNTIME_PM_OPS(dsi_phy_runtime_suspend, dsi_phy_runtime_resume, NULL)
->  };
-
-[Severity: High]
-Can calling clk_disable_unprepare() and clk_prepare_enable() from the
-runtime PM callbacks cause an ABBA deadlock with the clock framework's
-prepare_lock?
-
-Because devm_pm_runtime_enable() runs before pll_init() registers the DSI
-PHY PLL clocks, CCF sets core->rpm_enabled on those clocks.  Operations
-on the PLL clocks or their downstream dispcc children acquire the global
-prepare_lock and then call clk_pm_runtime_get() or clk_pm_runtime_put().
-
-Before this patch, pm_clk_suspend()/pm_clk_resume() only called
-clk_disable()/clk_enable(), which do not take prepare_lock.  Now the
-callbacks take prepare_lock while runtime_status is RPM_SUSPENDING or
-RPM_RESUMING:
-
-CPU0                              CPU1
-----                              ----
-rpm_suspend(phy_dev)
-  runtime_status =3D RPM_SUSPENDING
-                                  lock(&prepare_lock)
-                                  rpm_resume(phy_dev)
-                                    wait_event(dev->power.wait_queue)
-lock(&prepare_lock)
-
- *** DEADLOCK ***
-
-CPU0: msm_dsi_phy_disable() -> pm_runtime_put() -> ...
-        -> dsi_phy_runtime_suspend() -> clk_disable_unprepare()
-CPU1: clk_prepare() -> clk_core_prepare() -> clk_pm_runtime_get()
-        -> pm_runtime_resume_and_get() -> rpm_resume()
-
-The same deadlock applies to dsi_phy_runtime_resume() when a concurrent
-clock operation waits on RPM_RESUMING.  Once hit, both threads sleep
-uninterruptibly and all system-wide clock prepare/rate operations wedge.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-drm-msm-ds=
-i-phy-pm-v1-1-ae44dbc7e50b@foxmail.com?part=3D1
