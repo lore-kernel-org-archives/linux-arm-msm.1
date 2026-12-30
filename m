@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630621;
-	b=v1TfxvyKfBhp6LbNEZ+Rxu8Cvr03IV57j65jNB42j52rA9H/ESzA3dTKwCrURbnrRd4q
-	 Bw3sddVDMP57cMeVias5roUzdl8DSY/iWMUwb9jUVthB0wDFVKGj9ZlHY29kmAAHAee4F
-	 W8EL8gfhmxYuHmsL3In+ysGPL58kEsVog30mwEH6IjgzFwRwSEaPMTiSUFfORZne9Z5Rf
-	 BSzl3CxGFGDj2dTMFj34QtEtcUTPuzC3IJhXQeQKE28ltgIfIBMHY5uNXaG0C97tZjWh3
-	 o80CSJd9/jxY7PHBRtQa8aVkVtvfQxybJr6nDURkPrTuNT5aD8kyQFFQzNOBL6v6zYA==
+	t=1798630657;
+	b=TCT/Uyu4Q0aNg6Lu6Wa7SERbXp7aM+y/hGkvYskgIAwTFzDHmB+Ng1i9BfHvS9o7rJXU
+	 GFLIWRz8p2m7QtmeFUpplxQ21J5/A6x7aG7tcg+sQDAUDLA90xaYmeHWna58HS4Au+kD0
+	 z+ALS6k26kWY9kM7Gs+g+7yN++1ac+E0IPi+f6NoP0L5Ozq5MPzxskdgIJ4p7XZgLMTqv
+	 rA4YtnS4nMnpZMFXwPGDFwI3tAHCJbVbCeYgqTAZonp8rmULkhdWONvHmBluYWla+QP1A
+	 HTLdTVjfsrpMga8ThUu2D1/XKYVDl3MB7JRliP2LSv4lipUfcDoMyW0VPq0O4/i19Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630621;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=vpCLiESBEjGBUZlBmsHqwzxisvdR8mfcDjagpAnj/Tk=;
-	b=un+oxMMsKar5B5erFxesxI7615zTl55Gp50N3r7FSod3eQbiBlbRnV6qmSlfkTSkiBdO
-	 PFj7XS4/cRyQJuXRhso60B93i1/EPSiBgCvC9N+tMqyWeXutFnySbHwa375yRqjEZK0IL
-	 P/QzVnf/VKUPXSefzIusqC846IqlSwdxr0DsLRsiDlP3kBDOQbpSNaE9La+WQejNo810H
-	 rCYZdNxYhQ7XdjcEgbXJTfc0/Rj6HzMPQ+jcfkGJAaZBsIxTOEvnFEhgSeHzP/9EmM6z2
-	 jqwo3ziZxtJcZ2r1bLEHQ/2U4orHjez6K76EPQChc0ueY1DKNWLvxi6CGUqi+V6X6jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630657;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=673USbeZqg7rG2MUJ9DNuO++I4Tr7jVzUsQ5leGdxwI=;
+	b=y4iqCS1QSGGG24tmoyGSYX0oSnnUaIAQ6BtmxVE5uUdTfDNsHFijmzZlBldRkOkDEx/o
+	 iMZz3QNkrAoQfaKRxF1/1efMDKsyXoPDLptvJ0UzCq8zOq9sm8c8z+C0WpsmBzZ3GgSTI
+	 ZrXKMlb0B+5Rvfo4vmwZr6YsQ4bNagafi4Tm4rRlXqJav+WQQa3VXNs3Uho3z8Akno6Ll
+	 c91CGBUVJRgc5UFbK1Q2BwwGdgI5t2dNZT/9YQBooHTjzW8VO+qUaZK6dS20qFGiWJikK
+	 PNBbn5LojxA0CIaVR40dRv/kWgVDnZvHvY7wvT76t/oKDw6XBcWdM1vm9yrdcnR1Nrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OSsYjq7A;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NuVycJks;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B75606A31F;
-	Wed, 30 Dec 2026 11:36:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B75606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F47606A31F
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 11:37:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OSsYjq7A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=vpCLiESBEjGBUZlBmsHqwzxisvdR8mfcDjagpAnj/Tk=;
-	b=OSsYjq7AE0pJVlmYCc3GnnG63ZFtznM5bZYdZQxIa2VgmZ7aHkmcIGvgMAnB27
-	UxMqjqJUoWY+Fk+CCDcgB+uyY4DB6ABVDE/ryQyVyZNwwbKFYuOJyfNqkDpyPljE
-	DXdfavtQU3D2eda9E9AA6MrdJ7U3vBtqQk3C+mS2EHwmk=
-Received: from NUCI9.lan (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgD3UXVm7DRr7EoeNQ--.63134S2;
-	Wed, 30 Dec 2026 19:35:03 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
- srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
- lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
- i@seaslug.moe, gregkh@linuxfoundation.org, arpith99@gmail.com,
- hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
- linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v7 0/1] ASoC: qcom: q6asm: allow 96 kHz capture
-Date: Wed, 30 Dec 2026 19:35:02 +0800
-Message-ID: <179863050229.17652.1734249037030575295@163.com>
-In-Reply-To: <179862194654.9920.5140754385607753267@163.com>
-References: <179862194654.9920.5140754385607753267@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NuVycJks
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 065221F000DA;
+	Wed, 30 Dec 2026 11:37:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798630657;
+	bh=673USbeZqg7rG2MUJ9DNuO++I4Tr7jVzUsQ5leGdxwI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NuVycJksDopS//pOFSwlc14gHVl/IW+UFHG92EGKjC4K7sAEJKSLMQ/yiQelOLF0C
+	 tUOmxtg9hHcB/ouecTcc9VCq5sCfzcMqsQaaTUr81LjCdc89sr639SCZQylKD3fvjS
+	 kedIYmrdk/Wrx+OXOwb4uRoRnUC/hk1BWpWq7g6LGN1zZedfmYjR4qE+cOQEU91L96
+	 qGqzSEd0ucfMC3EXbkU2+Nw+vRzHOnFYM9lwUNoQIdMcssLIJu8bqKKcjVQR1aSWxV
+	 MiHWbDifb5aSLytq3+j0zAUOiILEnU9TVq4Uqt8O5ZNo4qqMe5NVP/aAfTav4s2J3r
+	 ycOvuXigcH6xg==
+Message-ID: <sashiko-outbox-292759@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 2/5] media: iris: don't flush the Gen1 firmware after
+ every drain
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Rapaille" <alexandre@rapaille.org>
+Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20261230-iris-gen1-seq-unchanged-v3-2-789b0ff1effa@rapaille.org>
+References: <20261230-iris-gen1-seq-unchanged-v3-0-789b0ff1effa@rapaille.org>
+ <20261230-iris-gen1-seq-unchanged-v3-2-789b0ff1effa@rapaille.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -69,47 +61,132 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PCgvCgD3UXVm7DRr7EoeNQ--.63134S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw43CFWkWr4kAr18Gr1DAwb_yoW8ArWkp3
-	95Kw13tr4Dta1xArsFyw47t340krWkKwn8G3WrW3yUC3s8GrW2qr92kayUCa47ua1fWF1Y
-	va1Sv348A3y2v3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UvZXOUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wc8QGs07GdaxwAA3Z
+Date: Wed, 30 Dec 2026 11:37:36 +0000
 
-Hi all,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] media: iris: iris_hfi_gen1_session_ftb_done() skips
+  packet_buffer on DPB
+- [Medium] media: iris: iris_hfi_gen1_session_ftb_done() skips encoder
+  packet_buffer
+- [Low] media: iris: drain_last returns 0 on error state defeating Gen1
+  flush guard
+--
 
-I am withdrawing the v7 q6asm 96 kHz capture submission
-(<179862194654.9920.5140754385607753267@163.com>) from upstream
-review.
+commit cb4982c2420289f4c976a7f62575ba9ffb97d0a1
+Author: Alexandre Rapaille <alexandre@rapaille.org>
 
-Jiekai He pointed out that the capture DAI rate-mask expansion in this
-submission overlaps with his published WIP patch (0042 in his TB-9707F
-tree, published 2026-12-13), and that the same changes are already in
-patch 0041 of the Y700 tree under his authorship. The DAI rate-mask
-changes in my v1-v7 submissions were derived from that work. I should
-have identified the overlap, credited the original work, and coordinated
-with him before submitting. Submitting overlapping changes under my own
-authorship without doing so was wrong, and I apologize for it and for
-the unnecessary review burden.
+media: iris: don't flush the Gen1 firmware after every drain
 
-The v7 submission also changed the capture snd_pcm_hardware rate
-constraints and rate_max to 96 kHz. Extending the ALSA constraints does
-not by itself establish that the DSP supports the advertised rates; the
-DSP protocol, sample format, buffer calculations, and actual captured
-data must be verified, and runtime validation of this exact upstream
-mask was still pending. A local build/checkpatch and testing on a tree
-containing other patches are not sufficient evidence.
+This commit changes iris_hfi_gen1_session_ftb_done() to look up the
+output buffer before handling an empty EOS packet, match decoder client
+buffers by packet_buffer address as well, and only issue
+HFI_CMD_SESSION_FLUSH when no client buffer is available to carry
+V4L2_BUF_FLAG_LAST.
 
-I will not resubmit the overlapping q6asm rate-mask change under my
-name. The prepared v8 series (not sent) is also on hold and will not be
-sent. Any future work in this area will be independently developed and
-validated against the target upstream baseline, will state its
-provenance and prerequisites, and will be coordinated with Jiekai He
-before submission.
+Link: https://lore.kernel.org/r/179861919574.6276.15289203165597266442@163.=
+com # [1]
 
-I have dropped Jake Steinman from the Cc list on this reply and will
-not CC him on correspondence intended for Jiekai.
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/=
+drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> index ffa98139f0eb8..ef753f9dbab1b 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
 
-Thanks,
-River Zhou
+[ ... ]
 
+> @@ -424,21 +426,9 @@ static void iris_hfi_gen1_session_ftb_done(struct ir=
+is_inst *inst, void *packet)
+
+[ ... ]
+
+> -	if (iris_split_mode_enabled(inst) && inst->domain =3D=3D DECODER &&
+> -	    uncom_pkt->stream_id =3D=3D 0) {
+> +	is_dpb =3D inst->domain =3D=3D DECODER && iris_split_mode_enabled(inst)=
+ &&
+> +		 uncom_pkt->stream_id =3D=3D 0;
+> +	if (is_dpb) {
+>  		buffers =3D &inst->buffers[BUF_DPB];
+>  		if (!buffers)
+>  			goto error;
+
+[Severity: Medium]
+Should the BUF_DPB lookup loop below this also check
+iter->device_addr =3D=3D uncom_pkt->packet_buffer?
+
+DPB buffers are queued with packet_buffer =3D buf->device_addr too.  If a
+bufferless EOS arrives in split mode with stream_id =3D=3D 0,
+packet_buffer =3D=3D 0, and a colliding output_tag and offset (such as 0/0),
+the DPB loop will falsely match a live DPB buffer and clear BUF_ATTR_QUEUED.
+
+When firmware later returns that DPB buffer, lookup fails into
+IRIS_INST_ERROR, and iris_destroy_internal_buffers() can DMA-free it
+during capture stream-on while firmware still owns it.
+
+[ ... ]
+
+> @@ -463,14 +453,38 @@ static void iris_hfi_gen1_session_ftb_done(struct i=
+ris_inst *inst, void *packet)
+>  				continue;
+> =20
+>  			found =3D (buf->index =3D=3D output_tag &&
+> -				 buf->data_offset =3D=3D offset);
+> +				 buf->data_offset =3D=3D offset &&
+> +				 (inst->domain =3D=3D ENCODER ||
+> +				  buf->device_addr =3D=3D uncom_pkt->packet_buffer));
+> =20
+>  			if (found)
+>  				break;
+>  		}
+>  	}
+
+[Severity: Medium]
+Why is the packet_buffer address check bypassed for ENCODER?
+
+hfi_msg_session_fbd_compressed_pkt carries packet_buffer, and
+iris_hfi_gen1_queue_output_buffer() sets it for encoder buffers too.
+
+Because HFI_CMD_SESSION_FLUSH is now gated on !found, a bufferless
+encoder EOS with a colliding output_tag and offset will falsely match a
+queued capture buffer, skip the flush, and hand a firmware-owned DMA
+buffer back to userspace with V4L2_BUF_FLAG_LAST.
+
+Extracting packet_buffer per domain alongside the other packet fields and
+checking buf->device_addr =3D=3D packet_buffer for both domains avoids this.
+
+> +
+> +	if ((hfi_flags & HFI_BUFFERFLAG_EOS) && !filled_len) {
+> +		ret =3D iris_inst_sub_state_change_drain_last(inst);
+> +
+> +		/* No client buffer to carry the LAST flag, flush to get one back */
+> +		if (!ret && (is_dpb || !found)) {
+> +			reinit_completion(&inst->flush_completion);
+> +
+> +			flush_pkt.shdr.hdr.size =3D sizeof(struct hfi_session_flush_pkt);
+> +			flush_pkt.shdr.hdr.pkt_type =3D HFI_CMD_SESSION_FLUSH;
+> +			flush_pkt.shdr.session_id =3D inst->session_id;
+> +			flush_pkt.flush_type =3D HFI_FLUSH_OUTPUT;
+> +			if (iris_hfi_queue_cmd_write(core, &flush_pkt, flush_pkt.shdr.hdr.siz=
+e))
+> +				goto error;
+> +			inst->flush_responses_pending++;
+> +		}
+> +	}
+
+[Severity: Low]
+Can !ret fail to act as a one-shot guard if the session is already in
+IRIS_INST_ERROR?
+
+When inst->state =3D=3D IRIS_INST_ERROR, iris_inst_change_sub_state() retur=
+ns
+0 without setting IRIS_INST_SUB_DRAIN_LAST.
+
+If an instance enters IRIS_INST_ERROR while IRIS_INST_SUB_DRAIN is set,
+every subsequent empty EOS packet with is_dpb || !found will see ret =3D=3D=
+ 0,
+reinitialize inst->flush_completion, queue HFI_CMD_SESSION_FLUSH, and
+increment inst->flush_responses_pending.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-iris-gen1-=
+seq-unchanged-v3-0-789b0ff1effa@rapaille.org?part=3D2
