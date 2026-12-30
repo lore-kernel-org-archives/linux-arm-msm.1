@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653868;
-	b=RyHoAfFWvM8r0ASolyC7liMlGTifsnPstCwvczWE0+2uw5fJXbGbIU5xoOzCz7JC+nEY
-	 UdS1XG3CdpgTKRjL+EAwdXKRj3qqEtK7WuoT50yP47PQHJC5XTxbhLKlT8xwYdDLCPpJj
-	 7iTeItVbqOEVIGhpW+wXki8XEGMfYFQWa1mMvDWtiNk6983CqUB0hrMnVR8pPw3iKZwT+
-	 81xTDQZXr+CIIv2Vu726ISazL1s82Eji0suWA4X0DWcZkUYTUpZDwDkxBKh9Q9SKSrEMP
-	 kwue5qUJcbisj8qjQ6/BAxBaE7DuleUnMvQVX6g5+UW216nXOII6NyBip3xaCfz6ZLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653868;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Zqu6GrqFGFsOZXvoBxYT7k55iS8rIz7u3xlMBRbT00I=;
-	b=yRUO8TB8hBMoGY8uhcD0WyAidApC71mST7N2X3GyqAgW+rzpJgkTjAWgk6yAIw6VzSy5
-	 I7uN2scsTVue9lIN0ELrQHArVVcGs9poL8R6vm9nUftyRO72rdc5WLKeaKzXhRoG9ELAU
-	 p7dxkBA6PfNlhRwwl2Z1izjB1lKQgWmazJZ+f38VTfKFxBgt6ON/XC+lGGjpqRIKUM7g/
-	 ThO/7lo3P+h81FXgDljm07IZRewdmD2GKqVYysvmMw4B/CBmeY93Gg8cXKrgUi0X8W+CE
-	 HSmuLNV38C3ZsGGR5SMDCfbgam4DvtiFnt9mrJB/5YJXT2lF0XsGgWkBtO9W75+X3ng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOUkWt1z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798654284;
+	b=18JMPci6fTdTSk8pQTAAR49ETVwz3RJlPCzoiXRH+UyqHe90E9MQiVnAOT/q7UadN+8j
+	 zCvDHwtPTRClnGgL0J67YhnzNPLKtM5K80CxI2hRD0p7eU8zd8X/93u/KYSEeAZ7KBHK4
+	 Qk9jsdG/QOqAlW0Hl5Y3VIXVwzmRefYBbOQd51Wf0HpA53iIGpzy0PYbtS5BobiYZWiYu
+	 DIK/3oVq9/injy0VUKeYR+lTdaQZfbMQzoGbUJCqIq6/5bVi9dIrQjoP0UfOoaklVwVA+
+	 JExmm+nwpe9251bRudh84zIPuXC230mEdu8wP7j15QQ+tZfq4TLWh5APMJrfd7pM+SQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798654284;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vJeTYN+6IYvdBvgDupYDvlVLUSYxUX4G50O5iskfXG4=;
+	b=CVtkj2nM5BfzcNzUDvtyaRzqd9EueIlCOi21Y1YP7TLN7zXgyOau0/vplb9RK2YoiUTZ
+	 IBmNhXnfG8ayu6LjvKQHyPoTsRmzX+8o6QZY9FKo4WUP2pbXTbZUkffXst/6LjQkvucPL
+	 ICK9BoO1nzE2+y4UJNJOskrvnXywVZiLNd0h/h7AHX8YI/tF3zjH3mwHEYYAjLZFfMUbn
+	 xRPO7KOfLr5LTAsyGN17MSVpQL8EpbTEKUk6EnGcmzetpgZSRl3ENA+aT7UKT9e6g2XyS
+	 VxCkSZ9PhgNeAQJnGjnscR/hud6m3qkbzUPX7f1hEoxjz3arh4yFn7rpLzKmdyRoWXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZsq1AJF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B43606A31F
-	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37552606A685
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 18:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37552606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOUkWt1z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAAC51F00934;
-	Wed, 30 Dec 2026 18:04:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798653868;
-	bh=Zqu6GrqFGFsOZXvoBxYT7k55iS8rIz7u3xlMBRbT00I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KOUkWt1zPct7S3qDE5qdy+vruN8JLGiNxh7+CKkTgF1fP0rBOlqoEO7tD7UyaoJME
-	 pkPL5Qb0vSFawKaaL9KvZlydo/WvBvDmJeFDLLze5lkZ2De4KOojVIHN03cmq8SDdf
-	 UJXQ1HP/VY6bqbHnDpST3bbSIvkT+SWBYc9r7Kzoa/Q3an/tP5fnXJBcWGEGdvoBV2
-	 7vHGRN1jDDZSdSXl3Ekm7IvRydMVpPYbc1NsQFJViUzsyiAEkvuWwx9gsGFwIBMq0z
-	 YxdMFJrLTMf63uAFcKQU0Bq3w3XvT3m3QiQ86CwjVOHE552t7tGuy1SkwPa5zuJ9WJ
-	 bdKUdCk7bbGrg==
-Message-ID: <sashiko-outbox-293166@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next] net: ipa: Halt the channels of the modem
- when it stops
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Christopher Griffin" <christophergriffin05@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261229-ipa-modem-halt-v1-1-e9ce647e61c6@gmail.com>
-References: <20261229-ipa-modem-halt-v1-1-e9ce647e61c6@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZsq1AJF
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-6825419e42fso2953815d50.0
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 10:11:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798654283; cv=none;
+        d=google.com; s=arc-20260327;
+        b=M9v7CEcMfljmm2ZViVB4t433kfKADf+fKk5z7qgYeiVGxiX6qnZcPZk5+eh0rpFxVA
+         QzOJyNfxZ1/77SdfFwkq5KH0g7MwP47PyPzdOFNZa5FpGCiDAyxU7Cmp52hYfFUWNAa4
+         oFTTdN+pNwsuuLAl+RFl7RRA5/UZeUAh2Fb7eT4hLdkxnB4EmNN89JCNOFscmoi9kvDc
+         xxycI38Ya3Fa6hNaCIWDBSAheC8R1n9cz0Y8cKeQPxKi+3vSByvL/dqsD2pHwCDksLmf
+         /uvndHYM3To2TXYuiZIRLHv6V5EpU9P5CiaVOq+LxxUu9p5EsBUSJV1HYcglaMKmJAZ9
+         JcbA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vJeTYN+6IYvdBvgDupYDvlVLUSYxUX4G50O5iskfXG4=;
+        fh=H3E1bZqNZzAt3uvxa7bSNqgf7R54BT5KNEYmFmICSNA=;
+        b=YT2+vNl+Ld1wta2qDqUHp28bMk7AGKTEQ5eoBokMawkOW49uG0Bxt2cre+6RGIFN2+
+         za+lwUbaFpNppslYwXbbcET+eqTKg3qRlTIFJwIS6Q3H+I+0qlIoSsNpBpky/zipgNiF
+         whvl1rmJSaR8vx7EmamhlOosIhLrWtPCmEGCz9i4ACl7+qgjhAyv6QITn4FEyRAmGKdM
+         6y29dD3TZPbCgqPHbXTM92eTfUBx81YBAG+stX5xrDFog6DCib8WK9XlGmP6diYoNBse
+         RGL18cTykNLSwG6o+1jfY9ve0qztu8blTbUW1E7AzY9mEFKJ5SE+jTLV4Li+EcndZFqI
+         Be/g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798654283; x=1799259083; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vJeTYN+6IYvdBvgDupYDvlVLUSYxUX4G50O5iskfXG4=;
+        b=EZsq1AJFOpFwLdtOlpZFhWgy8oLMUd8E3/gqYrsUy2AsxcChiJtcfdNKv60DP6Shpx
+         k5KmBZgZ8MSAqONA8S0vecxsXVTyIBea8mQpV88Q85cgDWZmdShA+xrzyoG+d2nm9LiJ
+         DAkMmN2APbtoqLZKadSA+F30HPm9H+RUITu2sP2a49v4w02l9DPTOvmRSYNBos1ymj3J
+         5RPDHOkyQbWqHBYuAJK0Z6sWC1ZYm6pgynbeM2m9RYohMRomZrSrJEm6Tg6kBQUqQFUr
+         EXcJ5u083+3eDZsRfegjXUJHWMg+shMIpf0WOzvnCKaknVsEpmr1URJ1XqQiYt/lgStx
+         Y+nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798654283; x=1799259083;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vJeTYN+6IYvdBvgDupYDvlVLUSYxUX4G50O5iskfXG4=;
+        b=lXuZ1YTeSrrVeTd3khdrAWd/2o4CRhN9hlSC7etV32nE+ke0czCFXHtHcBQuK89zwp
+         OTrm6FKPJvvW66LWpz+zJLRb9DZJaqs2fu1tifKYG0xh0ka5QX4lS9isW0jvzM61/cua
+         cYn//parsPOwol8OmacM0cpRriylPUqddX9XY4agPmZMyBA6/sk3yxQo8kSpz288pwVB
+         CCbCWPplado8jPFAAWlNq4DVuHLsZ486E3fXFYcWJn03Yb9ua3t3GZs9SfOrIhI59znN
+         IifdP+pDkhdISMh4Jvyw1x9/shZhwygk7X6fAAbeY5P4iqWT4W/tCyS0cOCIkj9+Xbag
+         kqGg==
+X-Forwarded-Encrypted: i=1; AL+hErFYEVutb9x2j369ZJyPdJKvbK29rr/XaKJOANnYTVqn5zTuKUrFhWMOTKPu9kp8fEN2n22M1nw2aSVHJo2W@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgKEzHckIUDmxhLVlpOIPf0HkY5rhspd+ikG9JpdgEQ3PM6kIa
+	XSYTO/NGdeiOxCpKDBP9yTh7bFdvKRidYN8r0oTb5tq8wNGM40xh9zkKTJ2fyLj2y7LW/a2tTqL
+	4GbB0nQr1h/OXVzbJUMsL3AgwUnO232o=
+X-Gm-Gg: AZFdTZf7hjb3nIcQDhuMb8G1vvIx6QmpHgRIqGchvB/2pZEaHCh0AFE6f+ahQQnDX2z
+	XMPI4zJH8mC0VMX3z+SBDQI9X7i8pVnr/UPM81V2zKIuwz1TTDLAJbKC+TQrJLq8SOyQbupxcTp
+	27s2bvEMq+7pFnu/PWIIGbQEwFk4vXyFbdHVSiy7Hc1QkVtabzdR1dTBYe5Zq0XgOd+GzjmLRy0
+	8nQVNaNURe+IWvwx9BTzxpD+KezF1gK1yQXkAVvRG10MbWVbiTabBcF4fgygFz2CZSO7up7qglJ
+	10TQNv7nolLA6SYkhnsnzBto7+RWXhuegr+EngLsgmDXGupOlGoecVHmvCr1hccixubdoag5YfS
+	FQluDEe2OgDhA+yNBkL1FkEPJqVspBgLtK8dqTnkKnFXAGUYoaLTzwgKPxRsd8lAeRZ4QAT/4AO
+	d6O0agOVbXZzmcCGvSDGEdLxmsmfbytdTHhT4ffyi6Y/Ra/a8=
+X-Received: by 2002:a05:690e:1c07:b0:682:240a:7680 with SMTP id
+ 956f58d0204a3-682240a7c71mr6858871d50.35.1798654282991; Wed, 30 Dec 2026
+ 10:11:22 -0800 (PST)
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,129 +105,100 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 18:04:26 +0000
+References: <20261228-mica-adsp-v2-0-4605bb83dce9@gmail.com>
+ <20261228-mica-adsp-v2-2-4605bb83dce9@gmail.com> <68550716-844c-4eff-8135-c1a2a909197b@oss.qualcomm.com>
+In-Reply-To: <68550716-844c-4eff-8135-c1a2a909197b@oss.qualcomm.com>
+From: Chia-I Wu <olvaffe@gmail.com>
+Date: Wed, 30 Dec 2026 10:11:10 -0800
+X-Gm-Features: Aa3M54q54u8IdquEAV_XJv_I3-ngCJaZZfxuDBiLXWD9B_Pndk1th1VdwfhGKAo
+Message-ID: <CAPaKu7RYGtvyYGxg6kLhYvLS8THq7b44RqJNcKnS_wJpE_ZW7Q@mail.gmail.com>
+Subject: Re: [PATCH v2 2/5] iommu/arm-smmu-qcom: use identity mapping for X1E
+ Q6V5 in EL2
+To: Yijie Yang <yijie.yang@oss.qualcomm.com>
+Cc: Sumit Garg <sumit.garg@oss.qualcomm.com>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+	Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, linux-arm-msm@vger.kernel.org, 
+	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	dri-devel@lists.freedesktop.org, linux-remoteproc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] net: ipa: gsi_modem_channel_halt() lacks gsi->mutex
-  serialization
-- [Medium] net: ipa: gsi_modem_channel_halt() retries -EAGAIN without
-  delay
-- [Medium] net: ipa: ipa_endpoint_modem_halt_all() misses unlisted modem
-  GSI channels
---
+On Tue, Dec 29, 2026 at 7:27=E2=80=AFPM Yijie Yang <yijie.yang@oss.qualcomm=
+.com> wrote:
+>
+>
+>
+> On 12/29/2026 9:31 AM, Chia-I Wu wrote:
+> > When in EL2 but SCM lacks QCOM_SCM_PIL_PAS_GET_RSCTABLE, we have no
+>
+> The code doesn't check EL2; the condition is "DSP has iommus and
+> firmware lacks GET_RSCTABLE".
+When in EL2, kernel manages iommu. But yeah, I will drop the EL2
+reference and improve the commit message.
 
-commit b9d761505aadc78beda22ce28f0dec08d107f039
-Author: Christopher Griffin <christophergriffin05@gmail.com>
+>
+> > choice but to fall back to IOMMU_DOMAIN_IDENTITY.
+> >
+> > Assisted-by: LLM
+> > Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
+> > ---
+> >   drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 16 +++++++++++++---
+> >   1 file changed, 13 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu=
+/arm/arm-smmu/arm-smmu-qcom.c
+> > index 583bd58fc7b5c..3a743ce3d89ce 100644
+> > --- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> > +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+> > @@ -436,6 +436,12 @@ static const struct of_device_id qcom_smmu_client_=
+of_match[] __maybe_unused =3D {
+> >       { }
+> >   };
+> >
+> > +static const struct of_device_id qcom_smmu_pas_client_of_match[] __may=
+be_unused =3D {
+> > +     { .compatible =3D "qcom,x1e80100-adsp-pas" },
+> > +     { .compatible =3D "qcom,x1e80100-cdsp-pas" },
+> > +     { }
+> > +};
+> > +
+> >   static const char * const qcom_smmu_500_tlbival_errata[] =3D {
+> >       "qcom,eliza-smmu-500",
+> >       "qcom,glymur-smmu-500",
+> > @@ -617,10 +623,14 @@ static void qcom_smmu_write_s2cr(struct arm_smmu_=
+device *smmu, int idx)
+> >
+> >   static int qcom_smmu_def_domain_type(struct device *dev)
+> >   {
+> > -     const struct of_device_id *match =3D
+> > -             of_match_device(qcom_smmu_client_of_match, dev);
+> > +     if (of_match_device(qcom_smmu_client_of_match, dev))
+> > +             return IOMMU_DOMAIN_IDENTITY;
+> > +
+> > +     if (of_match_device(qcom_smmu_pas_client_of_match, dev) &&
+> > +         !qcom_scm_is_pas_get_rsc_table_available())
+>
+> Why SCM directly rather than qcom_pas_is_get_rsc_table_available()
+> from patch 1? If it's probe ordering, please add a comment.
+Also that this driver checks qcom_scm_is_available instead of
+qcom_pas_is_available. I will add a comment on both points.
 
-net: ipa: Halt the channels of the modem when it stops
 
-This commit exports gsi_modem_channel_halt() and adds
-ipa_endpoint_modem_halt_all() to clear modem head-of-line blocking and halt
-modem GSI channels at the end of ipa_modem_crashed().
-
-> diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
-> index 624649484d627..6d4852695a081 100644
-> --- a/drivers/net/ipa/gsi.c
-> +++ b/drivers/net/ipa/gsi.c
-> @@ -1822,7 +1822,7 @@ static int gsi_modem_channel_alloc(struct gsi *gsi,=
- u32 channel_id)
->  				   GSI_GENERIC_ALLOCATE_CHANNEL, 0);
->  }
-> =20
-> -static void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
-> +void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
->  {
->  	u32 retries =3D GSI_CHANNEL_MODEM_HALT_RETRIES;
->  	int ret;
-
-[Severity: Medium]
-Can exporting gsi_modem_channel_halt() without taking gsi->mutex race with
-concurrent GSI commands?
-
-All GSI commands share gsi->completion and gsi->result in gsi_command(), so
-every other public GSI command helper holds gsi->mutex.  Previously only
-gsi_channel_setup() and gsi_channel_teardown() called this under gsi->mutex,
-but ipa_modem_crashed() now calls it unlocked from the SSR notifier:
-
-CPU0                              CPU1
-ipa_remove()                      ipa_modem_crashed()
-  ipa_teardown()                    ipa_endpoint_modem_halt_all()
-    gsi_channel_stop()                gsi_modem_channel_halt()
-      mutex_lock(&gsi->mutex)           gsi_generic_command()
-      gsi_command()                       gsi_command()
-        reinit_completion(...)              reinit_completion(...)  <-- race
-        wait_for_completion_timeout()       wait_for_completion_timeout()
-
-Because ipa_remove() runs ipa_teardown() before ipa_deconfig() unregisters
-the SSR notifier, concurrent commands can clobber gsi->completion,
-CNTXT_GLOB_IRQ_EN, and gsi->result, causing timeouts or failed halts.
-
-Splitting out an unlocked internal helper for gsi_channel_setup() and
-gsi_channel_teardown() and taking gsi->mutex in gsi_modem_channel_halt()
-would avoid both the race and a self-deadlock.
-
-[Severity: Medium]
-Should gsi_modem_channel_halt() sleep between -EAGAIN retries now that it
-halts actively running modem channels?
-
-gsi_modem_channel_halt() loops up to GSI_CHANNEL_MODEM_HALT_RETRIES times
-with no delay.  When a running channel transiently enters STOP_IN_PROC and
-returns -EAGAIN, all 10 retries can be exhausted in microseconds before the
-transition completes, leaving the channel running as the modem powers off.
-
-For comparison, gsi_channel_stop_retry() sleeps 3 to 5 ms via usleep_range()
-between -EAGAIN attempts, as adjusted in 3d60e15f6ead ("net: ipa: change st=
-op
-channel retry delay").
-
-[ ... ]
-
-> diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoin=
-t.c
-> index 0bd9b9fbbf56b..5ec12f637b9f9 100644
-> --- a/drivers/net/ipa/ipa_endpoint.c
-> +++ b/drivers/net/ipa/ipa_endpoint.c
-> @@ -596,6 +596,24 @@ void ipa_endpoint_modem_pause_all(struct ipa *ipa, b=
-ool enable)
->  	}
->  }
-> =20
-> +/* Halt the GSI channels of all modem endpoints; only RX before IPA v4.0=
- */
-> +void ipa_endpoint_modem_halt_all(struct ipa *ipa)
-> +{
-> +	u32 endpoint_id =3D 0;
-> +
-> +	while (endpoint_id < ipa->endpoint_count) {
-> +		struct ipa_endpoint *endpoint =3D &ipa->endpoint[endpoint_id++];
-> +
-> +		if (endpoint->ee_id !=3D GSI_EE_MODEM)
-> +			continue;
-> +
-> +		if (endpoint->toward_ipa && ipa->version < IPA_VERSION_4_0)
-> +			continue;
-> +
-> +		gsi_modem_channel_halt(&ipa->gsi, endpoint->channel_id);
-> +	}
-> +}
-> +
->  /* Reset all modem endpoints to use the default exception endpoint */
->  int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa)
->  {
-
-[Severity: Medium]
-Does iterating ipa->endpoint[] miss modem GSI channels that are omitted from
-the static ipa_data tables?
-
-Upstream ipa_data-v*.c tables intentionally list only a subset of modem
-endpoints (for example, ipa_data-v4.1.c defines only channels 0 and 3, and
-ipa_data-v5.0.c defines only 0, 2, and 7), and enum ipa_endpoint_name has
-only 6 modem entries.
-
-Any unlisted modem GSI channels will be left running across modem stop or
-crash, which can still trigger a reset on the next modem start.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229-ipa-modem-=
-halt-v1-1-e9ce647e61c6@gmail.com?part=3D1
+>
+> > +             return IOMMU_DOMAIN_IDENTITY;
+> >
+> > -     return match ? IOMMU_DOMAIN_IDENTITY : 0;
+> > +     return 0;
+> >   }
+> >
+> >   static int qcom_sdm845_smmu500_reset(struct arm_smmu_device *smmu)
+> >
+>
+> --
+> Best Regards,
+> Yijie
+>
