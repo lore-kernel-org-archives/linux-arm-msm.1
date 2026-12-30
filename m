@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621050;
-	b=e0CbhTtBYZKa2ZW04TWz1rx/SZdGBVUPMcIHc6PYELC4N05vE3zj1eb/XQrz3dnjXcD6
-	 cW8R8HiwdrnXRI+RO5PjXVEIdyxpeelyKcwjLif+/vJk7SXQrMLkjkMU0MmiEoYoL42H0
-	 Pg2uFidrQDf7kG0lZjlaQPXAR1xQc1XGaODNSmr0esZqCFoP/zw27eqVGCOYzLvqIEEYH
-	 uepd0mR+P285OnwP9NstuWbhnWZLbzfBxJDFPKWmHj7zQnHv9xc6ZD4k9BuHOowUwZWHo
-	 2Pn5cITNvl/UrRiwGaMg5N0I73Wa0i3S+MShbVpHNjlaS96Z+0uPT1S/mVo+fWtfxuw==
+	t=1798621096;
+	b=W3KPXlzMEC0iKxuUP7cIiheg1Ii5XRqZ5zqTNofZmnknyJ9Qx5uIAwIoEwvXnbZjbVep
+	 8U2ev6tneQTXmz4ZAbK0O/NBaJSbtH7YH4imcTedwD9h6wCdRNm3JcbOhvAgDDKk4QPCk
+	 zry0VojPvL5Thk6A1RmUcPxr51q2qzQeUyAgBVnIV+h2ki8FWj5ORilCpzWJ3EiCW2KwZ
+	 RDpjG2Gs+OHNRO88WrKPBGUCNVqXpohn3j3yGMfCTfGxsPOA585y1EI3kQufMrjNL6OYq
+	 6IxsA5B6eIBHpmuNU+YA9f1AlwJC0OCOu/raBZ7fGK65rS0N6Q1fhBO94HB0k/a86Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621050;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=hKv8GipSqm/bmwe2zjTgwdJJAQa2OsCuEmJ0wPM34Yg=;
-	b=j8mAZGI46tw9KAAI1S5fHjIYBjCEXse5lAAy+m+dEYh5IcrXts9EhaIAIcdr9JacjnFA
-	 srNPdWvBYcyAEqFvqowEvy+U0LYmsl539kR1PaFDYr4rfFh7h5QFf1ikWC943WpwES0d1
-	 X2WqjpHZ/ic1ghFCDwsjo6kdClwKDQG2YVK7ggPYMAnMsPkejF/3kGNS93BV58q9gTKi3
-	 7XqR56j0nCmSEI0KMBnj+IrCfSebWSNh2R9QIH96PjvMR2ueZla8U5UvaUcgGNDUP7b+u
-	 b83d6+CN+PoaGCGsg3fWAMoziNmqG58th5guGEZa4ty5cR3iUwNLSBeKfQQglzwCPdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621096;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=8TN5rYfWIr4La0LxGgWb3GBU+2hQ+Nglvaxj1wur7RE=;
+	b=EmOt88lUdxWhxIO+R0OHDExeye5eeRMR29Q3hFk4maWXK52A4Q6+Y1x1npYksXbh7RYM
+	 R1CkbQWzTPFkdOT90eeF5+rWp8tvhCFfzz5RKrJCLC9WUxK1NHEOchi7sbWcMyd4ms81O
+	 iCNtJpol6WfUo2xzC125wxqUKgQGMr+WA/zO67EeF4STzCVZPFaBLWGdCX8y5lX9o5JwO
+	 U5QJjMofLo+2IueA91p5fsAuL/aAR8rAlVOKJs86b5U7/FDPcE9TfhELyy+OX6nu15Tqr
+	 lPISSisS6o0Rnt70wFoA0l0wIbP/0pBSyZLBXHgY43k6RBSdRHnAJiVGtws2rP+gUtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HThMeI2A;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE6F1FTX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D88606A31F;
-	Wed, 30 Dec 2026 08:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D88606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4EC606A682
+	for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 08:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HThMeI2A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=hKv8GipSqm/bmwe2zjTgwdJJAQa2OsCuEmJ0wPM34Yg=;
-	b=HThMeI2AKYqPFf8D1XRdyPg9TboBLVP3MQM1eyMDfP3pC5aUSWZp2pOkGmuyIg
-	BdHKfZNbU95+5u7+4QIMYq3s9LwHm/NFC23ibyjbxtR5uAAJx5cDWN9/zV5T5hu2
-	EuiCIDH62BbUOPmVgV7KnOpaojQf5mmQURu5v3Rlfzb6c=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3nxIkxzRreYCaRQ--.29103S3;
-	Wed, 30 Dec 2026 16:56:06 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
- srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
- lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
- i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
- arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
- linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v6 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
-Date: Wed, 30 Dec 2026 16:56:06 +0800
-Message-ID: <179862096610.3992.11918646143100123953@163.com>
-In-Reply-To: <179862096512.3992.3158524164715507640@163.com>
-References: <179862096512.3992.3158524164715507640@163.com>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VE6F1FTX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D51F1F000DB;
+	Wed, 30 Dec 2026 08:58:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798621096;
+	bh=8TN5rYfWIr4La0LxGgWb3GBU+2hQ+Nglvaxj1wur7RE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VE6F1FTXxC9JbaFA+dwu8iKcN1nXCwtmnMENyb9I7QWwsH1WsRcayaRsRP1Q7l+w5
+	 FyWOwOprSf6MXl1XtPgkBnZOyZ8uVGIpqrp3KzOxXtICY3Zm04t+6UaDhpEYYyZrwu
+	 o0PLITPvA43/eh0HfIGRQPz5+BQNqoAdUw1qngxuqYNI2XWfh8qZns9mguMq8stpio
+	 mSLwYk1oXFTmTR61QQISuixutrb5u8ZR0S8NW6Mt4+6eAMdNb2hA4U/DhfrJsu9ykb
+	 5bgNDgPm9EQdzYthOPyZ76GMW9gEqg3fWFsJzStUrOnjsB88sJcKHKlWznXp9+x5/m
+	 ElTGeMbXk9CvA==
+Message-ID: <sashiko-outbox-292535@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v3 3/3] media: i2c: y700-camera: add hblank/vblank
+ controls and selection rectangles
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "River Zhou" <riverzhou2000@163.com>
+Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <179862046898.17944.2264440387190287215@163.com>
+References: <179862046336.17944.16775023229569004881@163.com>
+ <179862046898.17944.2264440387190287215@163.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
@@ -69,82 +61,197 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3nxIkxzRreYCaRQ--.29103S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWw4UKF4xtF1kJrWftry7Jrb_yoW5XF4rpa
-	y0krsrCr95Jr1fXrnru3W0qFs3AayxJF9xKrsFk3yIkr15JFn8Xr47A3WvgF45Kr9rGFy8
-	Xw4qv34S9FsxA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcWrAUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wfi5ms0xye6owAA3O
+Date: Wed, 30 Dec 2026 08:58:16 +0000
 
-The q6asm capture snd_pcm_hardware and Q6ASM_FEDAI_DRIVER capture DAI
-advertise only rates up to 48 kHz, while the lpass-tx-macro already
-supports 96 kHz and the WCD938X TX rate mask includes 96 kHz. This
-prevents PipeWire/WirePlumber from using the default 96 kHz/24-bit
-capture target.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] media: y700_get_selection() and y700_set_selection() miss ci
+  parameter
+- [High] media: y700_set_fmt() omits required v4l2_subdev_client_info
+  parameter
+- [Medium] media: y700_set_selection() rejects non-exact crop rects with
+  -EINVAL
+- [Medium] media: y700_init_controls() never binds ctrl_handler.lock to
+  s->lock
+- [Medium] media: y700_remove() disables runtime PM without powering off
+  sensor
+- [Low] media: ov13b10_mode hblank uses assumed 30 fps instead of sensor
+  timing
+--
 
-Raise the capture snd_pcm_hardware rates/rate_max and the capture DAI
-rates/rate_max to 96 kHz. Keep the existing 12 kHz and 24 kHz capture
-rates and do not add 64 kHz, which is not supported by the Q6ASM
-playback/compress capabilities. The 96 kHz ceiling is kept in both
-rate_max fields.
+commit 0add52eb141f0f7c06d753cea7731b6c43787537
+Author: River Zhou <riverzhou2000@163.com>
 
-The 4096-byte capture period cap is unchanged. It still allows 10 ms
-periods for 96 kHz stereo S16_LE capture; 96 kHz stereo S24_3LE is limited
-to 5 ms periods. Raising CAPTURE_MAX_PERIOD_SIZE would change capture
-buffer sizing for all rates and is left as a separate change.
+media: i2c: y700-camera: add hblank/vblank controls and selection rectangles
 
-Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-7.3.11 and the corresponding board support: 96 kHz stereo S16_LE capture
-was recorded to a 384044-byte WAV file. The capture rate mask change was
-compile-tested in the Y700 7.3.11 tree; runtime validation of this exact
-mask is pending a reboot.
+This commit adds read-only V4L2_CID_HBLANK and V4L2_CID_VBLANK controls
+derived from the stock sensor timing and implements get_selection and
+set_selection pad callbacks for the Y700 camera sensor driver.
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
----
- sound/soc/qcom/qdsp6/q6asm-dai.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+> diff --git a/drivers/media/i2c/y700-camera.c b/drivers/media/i2c/y700-cam=
+era.c
+> index 5eaf5fc290ece..d647f0085b32b 100644
+> --- a/drivers/media/i2c/y700-camera.c
+> +++ b/drivers/media/i2c/y700-camera.c
 
-diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-da=
-i.c
-index 57cbce2..ff98047 100644
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -92,9 +92,13 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_ca=
-pture =3D {
- 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
- 	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
- 				SNDRV_PCM_FMTBIT_S24_3LE),
--	.rates =3D                SNDRV_PCM_RATE_8000_48000,
-+	.rates =3D                (SNDRV_PCM_RATE_8000_48000 |
-+				 SNDRV_PCM_RATE_12000 |
-+				 SNDRV_PCM_RATE_24000 |
-+				 SNDRV_PCM_RATE_88200 |
-+				 SNDRV_PCM_RATE_96000),
- 	.rate_min =3D             8000,
--	.rate_max =3D             48000,
-+	.rate_max =3D             96000,
- 	.channels_min =3D         1,
- 	.channels_max =3D         4,
- 	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
-@@ -152,13 +156,15 @@ static const struct snd_pcm_hardware q6asm_dai_hardware=
-_playback =3D {
- 			.stream_name =3D "MultiMedia"#num" Capture",	\
- 			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
- 				  SNDRV_PCM_RATE_12000 |		\
--				  SNDRV_PCM_RATE_24000),		\
-+				  SNDRV_PCM_RATE_24000 |		\
-+				  SNDRV_PCM_RATE_88200 |		\
-+				  SNDRV_PCM_RATE_96000),		\
- 			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
- 				    SNDRV_PCM_FMTBIT_S24_3LE),		\
- 			.channels_min =3D 1,				\
- 			.channels_max =3D 4,				\
- 			.rate_min =3D     8000,				\
--			.rate_max =3D	48000,				\
-+			.rate_max =3D	96000,				\
- 		},							\
- 		.name =3D "MultiMedia"#num,				\
- 		.id =3D MSM_FRONTEND_DAI_MULTIMEDIA##num,			\
+[ ... ]
+
+> @@ -68,6 +73,14 @@ static const struct y700_mode ov13b10_mode =3D {
+>  	.height =3D 3120,
+>  	.link_freq =3D 528000000ULL,
+>  	.pixel_rate =3D 422400000U,
+> +	/*
+> +	 * Stock mode0 reports frame_length_lines=3D3196 (VBLANK 76) and
+> +	 * pixel_clock=3D422.4 MHz.  Its saved line_length_pclk (1176) is less
+> +	 * than the 4208-pixel width, so derive HTS from the same vendor
+> +	 * fields: 422400000 / (30 * 3196) =3D 4405 lines -> HBLANK 197.
+> +	 */
+> +	.hblank =3D 197,
+> +	.vblank =3D 76,
+
+[Severity: Low]
+Should .hblank be 227 instead of 197 for OV13B10?
+
+ov13b10_mode0 programs PLL2 for a 112 MHz SCLK with HTS 0x0498 (1176 SCLK
+cycles) and VTS 0x0c7c (3196 lines), giving a 10.500 us line period and
+29.80 fps (matching drivers/media/i2c/ov13b10.c) rather than 30.0 fps.  At
+pixel_rate =3D 422.4 MHz, 422400000 * 1176 / 112000000 is 4435 pixels per
+line, so HBLANK is 4435 - 4208 =3D 227.  Reporting 197 causes userspace
+pipelines such as libcamera to slightly miscompute line, exposure, and
+frame durations.
+
+Also, the comment refers to 4405 as "lines" rather than pixels.
+
+[ ... ]
+
+> +static int y700_set_selection(struct v4l2_subdev *sd,
+> +			      struct v4l2_subdev_state *state,
+> +			      struct v4l2_subdev_selection *sel)
+> +{
+> +	struct y700_sensor *s =3D to_y700(sd);
+> +
+> +	if (sel->pad !=3D 0 || sel->target !=3D V4L2_SEL_TGT_CROP)
+> +		return -EINVAL;
+> +	if (sel->r.left !=3D 0 || sel->r.top !=3D 0 ||
+> +	    sel->r.width !=3D s->mode->width || sel->r.height !=3D s->mode->hei=
+ght)
+> +		return -EINVAL;
+> +	y700_fill_selection(s, &sel->r);
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Should y700_set_selection() adjust sel->r instead of returning -EINVAL?
+
+Per the V4L2 subdev selection API, set_selection must clamp sel->r to the
+closest supported rectangle and return 0 (only returning -ERANGE when
+V4L2_SEL_FLAG_GE/LE constraints cannot be met).  Rejecting any non-exact
+rectangle breaks generic crop negotiation and v4l2-compliance, and makes
+the y700_fill_selection() call below unreachable for changing sel->r.  For
+a fixed single-mode sensor, either drop .set_selection or overwrite sel->r
+with the fixed mode rectangle (matching y700_set_fmt()).
+
+[ ... ]
+
+> @@ -601,6 +664,8 @@ static const struct v4l2_subdev_pad_ops y700_pad_ops =
+=3D {
+>  	.enum_frame_size =3D y700_enum_frame_size,
+>  	.get_fmt =3D y700_get_fmt,
+>  	.set_fmt =3D y700_set_fmt,
+
+[Severity: High]
+Does y700_set_fmt() match the struct v4l2_subdev_pad_ops.set_fmt signature?
+
+Introduced in commit "media: i2c: add Y700 S5K4H7 and OV13B10 sensor
+driver", y700_set_fmt() takes three parameters (sd, state, fmt), omitting
+the second parameter const struct v4l2_subdev_client_info *ci required by
+struct v4l2_subdev_pad_ops.  This breaks compilation with
+-Werror=3Dincompatible-pointer-types.
+
+> +	.get_selection =3D y700_get_selection,
+> +	.set_selection =3D y700_set_selection,
+>  };
+
+[Severity: High]
+Are y700_get_selection() and y700_set_selection() missing the ci parameter?
+
+Both callbacks take three arguments (sd, state, sel), but
+struct v4l2_subdev_pad_ops requires four:
+
+include/media/v4l2-subdev.h:struct v4l2_subdev_pad_ops {
+	...
+	int (*get_selection)(struct v4l2_subdev *sd,
+			     const struct v4l2_subdev_client_info *ci,
+			     struct v4l2_subdev_state *state,
+			     struct v4l2_subdev_selection *sel);
+	int (*set_selection)(struct v4l2_subdev *sd,
+			     const struct v4l2_subdev_client_info *ci,
+			     struct v4l2_subdev_state *state,
+			     struct v4l2_subdev_selection *sel);
+	...
+}
+
+Assigning the 3-argument functions here fails to compile with
+-Werror=3Dincompatible-pointer-types.
+
+[ ... ]
+
+> @@ -636,7 +701,7 @@ static int y700_init_controls(struct y700_sensor *s)
+> =20
+>  	s->link_freq_menu[0] =3D s->mode->link_freq;
+> =20
+> -	v4l2_ctrl_handler_init(hdl, 5);
+> +	v4l2_ctrl_handler_init(hdl, 7);
+
+[Severity: Medium]
+Is s->ctrl_handler.lock ever bound to &s->lock?
+
+v4l2_ctrl_handler_init() sets hdl->lock =3D &hdl->_lock, and neither
+y700_init_controls() nor y700_probe() reassigns hdl->lock =3D &s->lock
+despite the comment on s->lock.  Because y700_set_stream() holds &s->lock
+while V4L2 core invokes y700_s_ctrl() under &hdl->_lock, control writes
+can race with streaming setup:
+
+CPU0                              CPU1
+y700_set_stream(sd, 1)
+  mutex_lock(&s->lock)
+  pm_runtime_resume_and_get()
+  y700_start_streaming()
+    y700_write_table()            VIDIOC_S_CTRL
+    usleep_range(10000, 10500)      mutex_lock(&hdl->_lock)
+                                    y700_s_ctrl()
+                                      pm_runtime_get_if_in_use()
+    y700_vcm_init()                   y700_apply_controls()  <-- races
+
+During the >20 ms startup window in y700_start_streaming(), concurrent
+y700_s_ctrl() calls can interleave multi-byte I2C writes (exposure, gain,
+or VCM DAC before y700_vcm_init() finishes) and race on reading
+s->exposure->val, s->analog_gain->val, and s->focus->val.  Setting
+hdl->lock =3D &s->lock after v4l2_ctrl_handler_init() would serialize them.
+
+[ ... ]
+
+[Severity: Medium]
+Can y700_remove() leave the sensor powered on when unbound while active?
+
+In commit "media: i2c: add Y700 S5K4H7 and OV13B10 sensor driver",
+y700_remove() disables runtime PM without powering off an active device:
+
+drivers/media/i2c/y700-camera.c:y700_remove() {
+	...
+	v4l2_async_unregister_subdev(sd);
+	pm_runtime_disable(s->dev);
+	media_entity_cleanup(&sd->entity);
+	v4l2_ctrl_handler_free(&s->ctrl_handler);
+}
+
+pm_runtime_disable() does not run y700_suspend(), so if the device is
+unbound while runtime-active, devres later releases the devm-managed
+regulators and MCLK while still enabled, triggering
+WARN_ON(regulator->enable_count) in _regulator_put() and leaving the rails
+powered.  If !pm_runtime_status_suspended(s->dev), y700_remove() should
+call y700_power_off(s->dev) and pm_runtime_set_suspended(s->dev).
+
 --=20
-2.43.0
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179862046336.17944.=
+16775023229569004881@163.com?part=3D3
