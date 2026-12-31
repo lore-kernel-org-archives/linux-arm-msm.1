@@ -1,85 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798698838;
-	b=UII+VQ3eRNoc943aO80JwyRbnlRpjBa3F85iN3gfQ22XNfsTtuL6yc1CXRVU8xAGEh3K
-	 MklEsQt8RcSZeq3IrODhuMXHDclqOHd4nQLrJwYZD1hofa10BOKr7q7TvLgz6c92It+Sh
-	 Vp/lyZjW9mTt1T9p3ih4iRk5hAII82jjiPir1dhfcJDg3OWT6cymUx4d5VE2IU/kRQ0RU
-	 BVp9udGtWNnz9aoXFgRH/vG98McemlHXwKHA4BnepW4Lf7WFJP3k7uJw91ZYnQncXY3+P
-	 2xYrdWsP7JTJnrRFQ5Ah/TxJC7YlanAKu26Q2VtVddV+ATytkdGbzDAgKg/Zal7kQtg==
+	t=1798699554;
+	b=1nYZhDKaAaHmdkUgC3Cx+dWZc491kSjEbcqe6zquV9W9vDbih1ipxQwNBvuVkx+nQPqj
+	 fkxSEa2YKpcW5rCqSjyNP6ExCzQW4AN7HnkrAur+gf/seb3ZL1O/zaY3gmPUNjfEVFrip
+	 l1CGJFz9N/iurpR/xgMWK04MmR6Ls0WwmeBh+A+tyhUeJT1R61XWCjuyZDUye24a7a/db
+	 Z6Yd+HtJwmUx8HpE8YoDSR+juWCJdNvdRUOPAU5szneuyOZDdPFYhg8eAcrttpmJ7GYXZ
+	 q9Al0+4LTlxnRRuPpL3joeabfFP/wcEHfbP79yxMaZ73Xae2XPp8K5e9wcp/NkABEqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698838;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Bdk2vIlEMuyumtezg6FZpx4Mv/SMPEsuTHNowfxE+qM=;
-	b=ELovB5efYUV+avQmTeSOGK/SprywCXXImkBRl56A8KWLZzQ8ZBBwi2vMtEHOxioM5Y5g
-	 sZy3R7ECje+EPc5WPSeg7PeN+Qtfz1SX1OjYyYMRHN0rDWyTo222WefY+7KTijqIPsp53
-	 h9ecvbDFhtuPBmOtaUQArGzADyDkEKE61JzPZZRu26OHh80Lvzvru8s2CHm7HC3sxWOpt
-	 7Ngt/oKx3KSapMg/M4otFYmVj0HFAxXXlIoOWiOb5S1T96FggNK4godIP/N/RIObHgDtZ
-	 x3/eE7gl7hA70neg1PJ51NaNU+zZKziNvRTZeP4AOAS/LUaB6TXGwFEnvAirFs6zaow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699554;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=RkVvtEOHCkyAgC5qNx0MGIHg/dghcgH1K3wjI6y7vjo=;
+	b=Uy9A4YXYah4ufXHmkoxQGjQY2NGsMgOqF1kztWvBTXKCNxz2CAi5i8E4BeqRBIXJ6HZv
+	 9+fyLFG7n0QlewI2HkrG1duISk8KDEoyM8G2tIOHAbSxgfxo41xf8WOR6AUXsuAsk2Cf2
+	 qFRtkdej8JdTc+A92lClq3VGaVlPHc/vk50Pw6tLtVjiOcT8K8uPKYJQ6r+pdMXcTSdcn
+	 hAqe453MW951p7JDAmc787fQ/Ol5jG4FwU7N4ejbKLhPl0ne1LmGVRuPhtYNjaUNg6mqt
+	 6ZUA4pXrPNFkw664DtqkE5XE5Qh8X2G7u1yrusbq0J3/cjlM2udpjvHswz5V9+gkC4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BCovOHIi;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55616606A683;
-	Thu, 31 Dec 2026 06:33:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55616606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BCovOHIi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798698837; x=1830234837;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Bdk2vIlEMuyumtezg6FZpx4Mv/SMPEsuTHNowfxE+qM=;
-  b=BCovOHIibHspYwqtYWlGfslhijMYNixZHBgjC6tug+xRX7Uaq2kSsEwh
-   zjEhU0DiSKv+ijJEp93L5OqtHx+2whFr5p4tU0DxGd9kJZru8qjDUYxUC
-   P1Yq/Kjghor92fDj2wYlwwFgk5mz8uKmIJTtI416IHAorT2lKay+PWdw2
-   qoPgTmpsZHeqU6VilT+Ea08kWeeQLV/X38Pur51H/QTbfdiBy+nIOsHxv
-   LiwQ0Fgdk1E6wMMyA8nnhCid3pVA8dZ/+05ElZVqVG3++5ggqzmW7heTg
-   l4lFz2AUzk7Stsm6txQhdHzZ8Y1w8E2c+jR1HvQae3pVGoHitwE55xVnO
-   w==;
-X-CSE-ConnectionGUID: 2AxvpUknSHubXVviK25z1A==
-X-CSE-MsgGUID: IxAudwDaQCiJ80W1LZiXRw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7579478"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7579478"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:33:57 -0800
-X-CSE-ConnectionGUID: JlLcLtSiQ+SrLZrH7nFaRQ==
-X-CSE-MsgGUID: 5vHn3EB6SSCySKEYQazVkw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="21010833"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa007.jf.intel.com with ESMTP; 30 Dec 2026 22:33:53 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xj9jT-000000000JP-301N;
-	Thu, 31 Dec 2026 06:33:51 +0000
-Date: Thu, 31 Dec 2026 07:33:11 +0100
-From: kernel test robot <lkp@intel.com>
-To: Karthik S <karthik.s@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
- controller driver
-Message-ID: <20261231072404.5g4B5tN9-lkp@intel.com>
-References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6BA606A31F;
+	Thu, 31 Dec 2026 06:45:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A6BA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip4t1798699495t9fcb14a1
+X-QQ-Originating-IP: zvsTP9JSsIf9ULqFcHHejMnE9fchqHlUR6e7ZHtwIq4=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 31 Dec 2026 14:44:45 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 4390782785766858356
+EX-QQ-RecipientCnt: 25
+From: Xilin Wu <sophon@radxa.com>
+Subject: [PATCH v2 0/5] arm64: dts: qcom: Add support for Radxa
+ DragonStation 6
+Date: Thu, 31 Dec 2026 14:44:29 +0800
+Message-Id: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -89,297 +55,139 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WR3UrEMBCFX6Xk2pEkTfOziPgesheTZOJG3G23y
+ daVZd/dtoqICOLlgZnvzJxzYYXGTIVtmgsbacol94dZyJuGhR0enghynDWTXGohWw5ewVCM1RB
+ rAUVSKZ4s6eTZvDKMlPJ5xT1uP3Q5+WcKdWF8Tox0PM0+9WOM7akUXH02zd2XTQlWWn4eYAiZ4
+ DhzYRLAwcqEXnuXpNUPI8Yz3oZ+f7+g/wClF6yVDhBfQwuTBAHSJRWcpRSE+h8LTzH3Q4Qd4bD
+ cJQC15CH5zgSTfrA8FoJZ7HPdNCZ5wwVpqwPK1nXBC6dRmVYLo5zrOhM5dTqwJb5dLrUf39ZyJ
+ rGm9XsPazSmi8YrhUryb++w7fV6fQcx+XCo5wEAAA==
+X-Change-ID: 20261230-b4-ps786-dts-4e2440f8e6fb
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Songjun Li <lisongjun@radxa.com>, Stephen Chen <stephen@radxa.com>, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3941; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=FZfb95yT/oxwbUfdb3CFmqgoUhIhJTUNJqr4iDVHPeQ=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNmmP++5x/mXRcztPBlS8Z35ewQXi9vhzbNa/jxdV13ks
+ eXdv8ctHaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACZyUJeR4Xm1TcH/kxw1Ok3X
+ D36+ebApvTRqEu9DFzmfzqs5wiotRxgZph3fskVp05bmhw/PGbZeKDMsreO0OaZzxryDy+PbM60
+ pvAA=
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MSyoPQEuxKCuGE6Y67qa//G54+QNLPbR1WDaSAwjgP4p4WFngGuLTEAL
+	M4weDyPv6gLZV2E6smEz3Ct/0LbDZGyCa86A4NGV04hFfTy2g40t02Zsml309bLsvjEP2AX
+	Iwj4oq85z1qb3FFiql94xiUeSbFGRySFLzImuIRrQVmxnnRkh3VzKg97n0x8OFSe8rVe4a/
+	NJ5GTSwVmQx7yBAjgff8EDpAgotBJIT8ImN6TLqCVinGJvpDKkP7MATr1lt1SFCyw3+lmfj
+	ZdYbfgg0OXT0pLRc69odxW9AXGYBRrxExyb7GGYD5jjyMVn1UPHl77jbAN0FBBXWtV2odxR
+	1jd8OnM/g8Gf3AaTC+XQKQy6f/+FER6C88D6MHWWUUKQOYG4BBMcCy17gEBN3B3LWHV3g0R
+	6uGgPUjz859X40i6Dsej1aZU+sf/GYJlsrEVv2VzPVYHeWLV363t3mQRTSDwB/sxaUh3R8N
+	KRYThPZGoUBqi4I4fUFHnVwD7rQ8LTsa6AVga6KTya3DUTQBoVOS2bnBzVfY+Qk0jG8/8NK
+	PyezkcESEtOK8UrqpuBKewHExeEhb+wURvMB4DUtynIjzd2ewazsPQotHQlqy4TtatS13PI
+	lAH+LTrs4AziYv4vNysVS3d4CU39nA8Bob2cOd0ljnDMqZT9WSFJvsYRCBNtGfs1bgaZ4PB
+	RMuj8ykQJ4FbZMAdM5UoU98fenuyJt8v1AaGKaK0FryaXn+VVYxQLrFfvDplmhPvmAjzrVm
+	bw5hsB/z2qlEagSu4oJhqebMKE20c9wjCtDnGRLUi3PzMMMDj1qxWRHX+dmkuTimZwnJaTu
+	4vyAZVfMlRwmItIhKF/12+6bm5PzQj6eS85NsJoqcZNLaEGCQUXboC9JxTIkm4NlWcwPJth
+	ITeEt7VK+2qTAs4br8h3olwNw21WH87r/o53Dcfa9sFa5igXI/rmiTeAGzW0FvfrdxHV6Vy
+	cv4xGlrrZbKrwAPuyFJBGwu4v47Ib+xyECp4NAp8LjXUVdpDLEbwY0DxiF9qI5wQYqca2Oz
+	HkZdczGMKcl82WSb/7tUO3kDzspuZn0o5RZkd+2vNOmTONu++c
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-Hi Karthik,
+The Radxa DragonStation 6 [1] is an all-flash NAS designed for network
+storage and local AI workloads. It has six M.2 slots for NVMe SSDs and
+two 10GbE ports.
 
-kernel test robot noticed the following build errors:
+The system combines an SC8280XP-based rCore-Q8280 module [2] with a
+carrier. This series describes them separately so other carriers can reuse
+the module description.
 
-[auto build test ERROR on next-20261229]
-[also build test ERROR on linus/master]
-[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Two TC9563 PCIe switches provide four of the six M.2 slots. This series
+uses the existing PCIe switch support. The integrated dual 10GbE Ethernet
+controllers are outside its scope.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
-base:   next-20261229
-patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
-patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
-config: riscv-randconfig-r2310-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231072404.5g4B5tN9-lkp@intel.com/config)
-compiler: riscv32-linux-gcc (GCC) 8.5.0
-sparse: v0.6.5-rc1-508-g28d5bf99
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231072404.5g4B5tN9-lkp@intel.com/reproduce)
+The CH7218A on the HDMI path needs power for HPD before the first
+modeset. The bridge change can go through the DRM tree independently.
+The QSEECOM entry enables EFI variable access on the module.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231072404.5g4B5tN9-lkp@intel.com/
+The DTS patches depend on the SC8280XP PCIe QREF series [3], the USB
+controller conversion [4] and the Audio PD remote heap reservation [5].
 
-All error/warnings (new ones prefixed by >>):
+With a monitor connected at boot, next-20261229 also needs the MSM
+DisplayPort fix [6] to read the EDID. With that fix, HDMI returned to
+3840x2160 at 60 Hz after three DPMS cycles and six platform suspend
+tests (pm_test=platform), including three with no test delay.
 
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration
-    static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
-                                   ^~~~~~~~~~~~~~~~~~
-   In file included from drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:13:
-   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration of 'lpi_pinctrl_pm_ops' was here
-    extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
-                                   ^~~~~~~~~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:62:12: warning: 'gpio31_pins' defined but not used [-Wunused-variable]
-    static int gpio31_pins[] = { 31 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:61:12: warning: 'gpio30_pins' defined but not used [-Wunused-variable]
-    static int gpio30_pins[] = { 30 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:60:12: warning: 'gpio25_pins' defined but not used [-Wunused-variable]
-    static int gpio25_pins[] = { 25 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:59:12: warning: 'gpio24_pins' defined but not used [-Wunused-variable]
-    static int gpio24_pins[] = { 24 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:58:12: warning: 'gpio23_pins' defined but not used [-Wunused-variable]
-    static int gpio23_pins[] = { 23 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:57:12: warning: 'gpio22_pins' defined but not used [-Wunused-variable]
-    static int gpio22_pins[] = { 22 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:56:12: warning: 'gpio21_pins' defined but not used [-Wunused-variable]
-    static int gpio21_pins[] = { 21 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:55:12: warning: 'gpio20_pins' defined but not used [-Wunused-variable]
-    static int gpio20_pins[] = { 20 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:54:12: warning: 'gpio18_pins' defined but not used [-Wunused-variable]
-    static int gpio18_pins[] = { 18 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:53:12: warning: 'gpio17_pins' defined but not used [-Wunused-variable]
-    static int gpio17_pins[] = { 17 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:52:12: warning: 'gpio16_pins' defined but not used [-Wunused-variable]
-    static int gpio16_pins[] = { 16 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:51:12: warning: 'gpio15_pins' defined but not used [-Wunused-variable]
-    static int gpio15_pins[] = { 15 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:50:12: warning: 'gpio14_pins' defined but not used [-Wunused-variable]
-    static int gpio14_pins[] = { 14 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:49:12: warning: 'gpio13_pins' defined but not used [-Wunused-variable]
-    static int gpio13_pins[] = { 13 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:48:12: warning: 'gpio12_pins' defined but not used [-Wunused-variable]
-    static int gpio12_pins[] = { 12 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:47:12: warning: 'gpio7_pins' defined but not used [-Wunused-variable]
-    static int gpio7_pins[] = { 7 };
-               ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:46:12: warning: 'gpio6_pins' defined but not used [-Wunused-variable]
-    static int gpio6_pins[] = { 6 };
-               ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:45:12: warning: 'gpio5_pins' defined but not used [-Wunused-variable]
-    static int gpio5_pins[] = { 5 };
-               ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:44:12: warning: 'gpio4_pins' defined but not used [-Wunused-variable]
-    static int gpio4_pins[] = { 4 };
-               ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:43:12: warning: 'gpio3_pins' defined but not used [-Wunused-variable]
-    static int gpio3_pins[] = { 3 };
-               ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:42:12: warning: 'gpio2_pins' defined but not used [-Wunused-variable]
-    static int gpio2_pins[] = { 2 };
-               ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:41:12: warning: 'gpio1_pins' defined but not used [-Wunused-variable]
-    static int gpio1_pins[] = { 1 };
-               ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:40:12: warning: 'gpio0_pins' defined but not used [-Wunused-variable]
-    static int gpio0_pins[] = { 0 };
-               ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:39:12: warning: 'gpio29_pins' defined but not used [-Wunused-variable]
-    static int gpio29_pins[] = { 29 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:38:12: warning: 'gpio28_pins' defined but not used [-Wunused-variable]
-    static int gpio28_pins[] = { 28 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:37:12: warning: 'gpio27_pins' defined but not used [-Wunused-variable]
-    static int gpio27_pins[] = { 27 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:36:12: warning: 'gpio26_pins' defined but not used [-Wunused-variable]
-    static int gpio26_pins[] = { 26 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:35:12: warning: 'gpio19_pins' defined but not used [-Wunused-variable]
-    static int gpio19_pins[] = { 19 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:34:12: warning: 'gpio11_pins' defined but not used [-Wunused-variable]
-    static int gpio11_pins[] = { 11 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:33:12: warning: 'gpio10_pins' defined but not used [-Wunused-variable]
-    static int gpio10_pins[] = { 10 };
-               ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:32:12: warning: 'gpio9_pins' defined but not used [-Wunused-variable]
-    static int gpio9_pins[] = { 9 };
-               ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:31:12: warning: 'gpio8_pins' defined but not used [-Wunused-variable]
-    static int gpio8_pins[] = { 8 };
-               ^~~~~~~~~~
+OpenAI Codex assisted with checking Sashiko's review against the
+schematics, revising the bridge and DT patches, and running build,
+board and fault injection tests.
 
+[1] https://radxa.com/blog/DragonStation-and-DragonBay-AI-NAS-Systems/
+[2] https://radxa.com/products/rcore/rcore-q8280
+[3] https://lore.kernel.org/r/20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com
+[4] https://lore.kernel.org/r/20261230-sc8280xp-flatten-dwc3-v2-1-29f4c98efc14@radxa.com
+[5] https://lore.kernel.org/r/20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com
+[6] https://lore.kernel.org/r/20261210-msm-dp-prebootfix-v1-1-e41513b19782@oss.qualcomm.com
 
-vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+---
+Changes in v2:
+- Use regular system sleep callbacks for the CH7218A, order them
+  against the display controller and retry power-up at modeset.
+- Bind CPU throttling to the existing 95 °C passive trip and keep
+  the PMC8280C critical trip at 115 °C.
+- Clarify why the PMIC RTC is disabled by default.
+- Keep the Ethernet PHY I/O and core supplies on.
+- Let the E-key socket control its 3.3 V supply and mux UART2.
+- Describe both USB-A connectors and the hub supply.
+- Use LED functions and enumerators instead of labels.
+- Explain why the video codec remains disabled.
+- Link to v1: https://patch.msgid.link/20261230-b4-ps786-dts-v1-0-75d7b44a4204@radxa.com
 
-    30	
-  > 31	static int gpio8_pins[] = { 8 };
-  > 32	static int gpio9_pins[] = { 9 };
-  > 33	static int gpio10_pins[] = { 10 };
-  > 34	static int gpio11_pins[] = { 11 };
-  > 35	static int gpio19_pins[] = { 19 };
-  > 36	static int gpio26_pins[] = { 26 };
-  > 37	static int gpio27_pins[] = { 27 };
-  > 38	static int gpio28_pins[] = { 28 };
-  > 39	static int gpio29_pins[] = { 29 };
-  > 40	static int gpio0_pins[] = { 0 };
-  > 41	static int gpio1_pins[] = { 1 };
-  > 42	static int gpio2_pins[] = { 2 };
-  > 43	static int gpio3_pins[] = { 3 };
-  > 44	static int gpio4_pins[] = { 4 };
-  > 45	static int gpio5_pins[] = { 5 };
-  > 46	static int gpio6_pins[] = { 6 };
-  > 47	static int gpio7_pins[] = { 7 };
-  > 48	static int gpio12_pins[] = { 12 };
-  > 49	static int gpio13_pins[] = { 13 };
-  > 50	static int gpio14_pins[] = { 14 };
-  > 51	static int gpio15_pins[] = { 15 };
-  > 52	static int gpio16_pins[] = { 16 };
-  > 53	static int gpio17_pins[] = { 17 };
-  > 54	static int gpio18_pins[] = { 18 };
-  > 55	static int gpio20_pins[] = { 20 };
-  > 56	static int gpio21_pins[] = { 21 };
-  > 57	static int gpio22_pins[] = { 22 };
-  > 58	static int gpio23_pins[] = { 23 };
-  > 59	static int gpio24_pins[] = { 24 };
-  > 60	static int gpio25_pins[] = { 25 };
-  > 61	static int gpio30_pins[] = { 30 };
-  > 62	static int gpio31_pins[] = { 31 };
-    63	
-    64	static const struct pinctrl_pin_desc qcs615_lpi_pins[] = {
-    65		PINCTRL_PIN(0,  "gpio0"),
-    66		PINCTRL_PIN(1,  "gpio1"),
-    67		PINCTRL_PIN(2,  "gpio2"),
-    68		PINCTRL_PIN(3,  "gpio3"),
-    69		PINCTRL_PIN(4,  "gpio4"),
-    70		PINCTRL_PIN(5,  "gpio5"),
-    71		PINCTRL_PIN(6,  "gpio6"),
-    72		PINCTRL_PIN(7,  "gpio7"),
-    73		PINCTRL_PIN(8,  "gpio8"),
-    74		PINCTRL_PIN(9,  "gpio9"),
-    75		PINCTRL_PIN(10, "gpio10"),
-    76		PINCTRL_PIN(11, "gpio11"),
-    77		PINCTRL_PIN(12, "gpio12"),
-    78		PINCTRL_PIN(13, "gpio13"),
-    79		PINCTRL_PIN(14, "gpio14"),
-    80		PINCTRL_PIN(15, "gpio15"),
-    81		PINCTRL_PIN(16, "gpio16"),
-    82		PINCTRL_PIN(17, "gpio17"),
-    83		PINCTRL_PIN(18, "gpio18"),
-    84		PINCTRL_PIN(19, "gpio19"),
-    85		PINCTRL_PIN(20, "gpio20"),
-    86		PINCTRL_PIN(21, "gpio21"),
-    87		PINCTRL_PIN(22, "gpio22"),
-    88		PINCTRL_PIN(23, "gpio23"),
-    89		PINCTRL_PIN(24, "gpio24"),
-    90		PINCTRL_PIN(25, "gpio25"),
-    91		PINCTRL_PIN(26, "gpio26"),
-    92		PINCTRL_PIN(27, "gpio27"),
-    93		PINCTRL_PIN(28, "gpio28"),
-    94		PINCTRL_PIN(29, "gpio29"),
-    95		PINCTRL_PIN(30, "gpio30"),
-    96		PINCTRL_PIN(31, "gpio31"),
-    97	};
-    98	
-    99	static const char * const i2s1_clk_groups[] = { "gpio8" };
-   100	static const char * const i2s1_ws_groups[] = { "gpio9" };
-   101	static const char * const i2s1_data_groups[] = { "gpio10", "gpio11" };
-   102	static const char * const spkr_i2s_mclk_a_groups[] = { "gpio19" };
-   103	static const char * const i2s2_clk_groups[] = { "gpio23" };
-   104	static const char * const i2s2_ws_groups[] = { "gpio24" };
-   105	static const char * const i2s2_data_groups[] = { "gpio25", "gpio26", "gpio27", "gpio28" };
-   106	static const char * const dmic1_clk_groups[] = { "gpio26" };
-   107	static const char * const dmic1_data_groups[] = { "gpio27" };
-   108	static const char * const dmic2_clk_groups[] = { "gpio28" };
-   109	static const char * const dmic2_data_groups[] = { "gpio29" };
-   110	
-   111	static const struct lpi_pingroup qcs615_groups[] = {
-   112		LPI_PINGROUP(0,  LPI_NO_SLEW, _, _, _, _),
-   113		LPI_PINGROUP(1,  LPI_NO_SLEW, _, _, _, _),
-   114		LPI_PINGROUP(2,  LPI_NO_SLEW, _, _, _, _),
-   115		LPI_PINGROUP(3,  LPI_NO_SLEW, _, _, _, _),
-   116		LPI_PINGROUP(4,  LPI_NO_SLEW, _, _, _, _),
-   117		LPI_PINGROUP(5,  LPI_NO_SLEW, _, _, _, _),
-   118		LPI_PINGROUP(6,  LPI_NO_SLEW, _, _, _, _),
-   119		LPI_PINGROUP(7,  LPI_NO_SLEW, _, _, _, _),
-   120		LPI_PINGROUP(8,  LPI_NO_SLEW, _, _, i2s1_clk, _),
-   121		LPI_PINGROUP(9,  LPI_NO_SLEW, _, _, i2s1_ws, _),
-   122		LPI_PINGROUP(10, LPI_NO_SLEW, _, _, _, i2s1_data),
-   123		LPI_PINGROUP(11, LPI_NO_SLEW, _, i2s1_data, _, _),
-   124		LPI_PINGROUP(12, LPI_NO_SLEW, _, _, _, _),
-   125		LPI_PINGROUP(13, LPI_NO_SLEW, _, _, _, _),
-   126		LPI_PINGROUP(14, LPI_NO_SLEW, _, _, _, _),
-   127		LPI_PINGROUP(15, LPI_NO_SLEW, _, _, _, _),
-   128		LPI_PINGROUP(16, LPI_NO_SLEW, _, _, _, _),
-   129		LPI_PINGROUP(17, LPI_NO_SLEW, _, _, _, _),
-   130		LPI_PINGROUP(18, LPI_NO_SLEW, _, _, _, _),
-   131		LPI_PINGROUP(19, LPI_NO_SLEW, spkr_i2s_mclk_a, _, _, _),
-   132		LPI_PINGROUP(20, LPI_NO_SLEW, _, _, _, _),
-   133		LPI_PINGROUP(21, LPI_NO_SLEW, _, _, _, _),
-   134		LPI_PINGROUP(22, LPI_NO_SLEW, _, _, _, _),
-   135		LPI_PINGROUP(23, LPI_NO_SLEW, _, _, i2s2_clk, _),
-   136		LPI_PINGROUP(24, LPI_NO_SLEW, i2s2_ws, _, _, _),
-   137		LPI_PINGROUP(25, LPI_NO_SLEW, i2s2_data, _, _, _),
-   138		LPI_PINGROUP(26, LPI_NO_SLEW, dmic1_clk, i2s2_data, _, _),
-   139		LPI_PINGROUP(27, LPI_NO_SLEW, dmic1_data, i2s2_data, _, _),
-   140		LPI_PINGROUP(28, LPI_NO_SLEW, dmic2_clk, i2s2_data, _, _),
-   141		LPI_PINGROUP(29, LPI_NO_SLEW, dmic2_data, _, _, _),
-   142		LPI_PINGROUP(30, LPI_NO_SLEW, _, _, _, _),
-   143		LPI_PINGROUP(31, LPI_NO_SLEW, _, _, _, _),
-   144	};
-   145	
-   146	static const struct lpi_function qcs615_functions[] = {
-   147		LPI_FUNCTION(i2s1_clk),
-   148		LPI_FUNCTION(i2s1_ws),
-   149		LPI_FUNCTION(i2s1_data),
-   150		LPI_FUNCTION(spkr_i2s_mclk_a),
-   151		LPI_FUNCTION(i2s2_clk),
-   152		LPI_FUNCTION(i2s2_ws),
-   153		LPI_FUNCTION(i2s2_data),
-   154		LPI_FUNCTION(dmic1_clk),
-   155		LPI_FUNCTION(dmic1_data),
-   156		LPI_FUNCTION(dmic2_clk),
-   157		LPI_FUNCTION(dmic2_data),
-   158	};
-   159	
-   160	static const struct lpi_pinctrl_variant_data qcs615_lpi_data = {
-   161		.pins = qcs615_lpi_pins,
-   162		.npins = ARRAY_SIZE(qcs615_lpi_pins),
-   163		.groups = qcs615_groups,
-   164		.ngroups = ARRAY_SIZE(qcs615_groups),
-   165		.functions = qcs615_functions,
-   166		.nfunctions = ARRAY_SIZE(qcs615_functions),
-   167	};
-   168	
-   169	static const struct of_device_id lpi_pinctrl_of_match[] = {
-   170		{
-   171			.compatible = "qcom,qcs615-lpass-lpi-pinctrl",
-   172			.data = &qcs615_lpi_data,
-   173		},
-   174		{ }
-   175	};
-   176	MODULE_DEVICE_TABLE(of, lpi_pinctrl_of_match);
-   177	
- > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
-   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-   180	};
-   181	
+---
+Songjun Li (2):
+      arm64: dts: qcom: add the Radxa rCore-Q8280 module
+      arm64: dts: qcom: add Radxa DragonStation 6
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Xilin Wu (3):
+      dt-bindings: arm: qcom: add Radxa DragonStation 6
+      drm/bridge: simple-bridge: keep CH7218A powered for HPD
+      firmware: qcom: scm: Allow QSEECOM on Radxa rCore-Q8280
+
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    5 +
+ arch/arm64/boot/dts/qcom/Makefile                  |    2 +
+ .../dts/qcom/sc8280xp-radxa-dragonstation-6.dts    | 1502 ++++++++++++++++++++
+ .../boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi  |  717 ++++++++++
+ drivers/firmware/qcom/qcom_scm.c                   |    1 +
+ drivers/gpu/drm/bridge/simple-bridge.c             |  152 +-
+ 6 files changed, 2374 insertions(+), 5 deletions(-)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261230-b4-ps786-dts-4e2440f8e6fb
+prerequisite-message-id: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
+prerequisite-patch-id: 693302682a8f23631b9f2af8a7ee96a66b141be7
+prerequisite-patch-id: bfa91a2e53da909cb51a49757b6cc756417b449d
+prerequisite-message-id: <20261230-sc8280xp-flatten-dwc3-v2-1-29f4c98efc14@radxa.com>
+prerequisite-patch-id: c9ec5852c9d63a3187b800bc2ecf18b3bb60990c
+prerequisite-message-id: <20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com>
+prerequisite-patch-id: 16194a569ad62ac5645b29a64087cc4e46e1dc93
+
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
+
