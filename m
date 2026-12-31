@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709955;
-	b=Y4mSJcOc1eS8LhtkzT/4YEca1KTEOEU6HjLtRSIQLWJLqZrGCtbeI0vjpTQiZVlCnxw0
-	 B4M7kWycfxEnFAQvF6qIRtKwkPCNBFB+2lgQiZem2jQn7Qq6jnmogCKs1AcnZVk1lT9Og
-	 +dpJqBphRN9gXicC3MWx+0gZ/9jfqm7rWcmUDBUOgb/Fik8o9G1nvdXSAGrI6ErSE8lkh
-	 ZUp7/cENqRvyBggeKOsnUf5uCJOtCJjsxdcK0VI4Z/4/FxHUsvdVynsNgBbBk9XudA7Cl
-	 9Jm+uI6r9JGxnqo/wACsqZjsGjVER6Wq3Nf5WGzzKek+uDw7YM4x760Ww+dg22wdBhg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709955;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9RhTjLKZ8cvJ1IqPVstZimAJ5ETjDkJaGlFPpkMQ/hw=;
-	b=0WUfn7RerCwUm9Or4EdARb97zjt6ItPMm6eTgEN+7gpp4ZnevAI/ocZMJnzEuA851li1
-	 MJAT/RExDppIrVpehAPuIxNEJErzJQQ3Lt+gSyMUhYgzpaCOktH0YJNBkXpHnG0TknYWn
-	 J9ITreetRxDCJbSOx6jS5Z80PSz0SKGqFDrSoo87cp5/+1VQZz4kohVhD9doe1qOOHikm
-	 llOhCzzB22MhpXo9ZOw5xhcsfqcgGjgw9B4+bw8/LgUM8bVJfICT7GFIZnkXFZfTd4LFB
-	 cdA8o/OYEFoJbaJuhq0W5/ZCv76krEhqbYvkTsI1avVSECyT8kAkiriiA441CWWi8kw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kuqXdWBr;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NHHOkSJg;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798710172;
+	b=VfyD7pW8pOQqxU9ZYkMnQjVapGDhHtTfbbb47RUxHL+Of3K0rgi3YIn3Vjnbnq9QmURC
+	 Wjt4O8nSL7c6e8vOJEXdOvv96vpaQuMhtOLboe+ydjcvvGwiKuqjKJW8UV+DNc5RpIeln
+	 2v/O5bBHL5dl+afgg5+T7uvDubfimOuvJd6Y+A9mxqz0hGK6rgp9tKUKUvoetS7v3xKAR
+	 9RPljhh7lTkZQX4kaN8u0ho3yFjzf66dsgx28m6bUwS7DvYjf2g9fnYFQ0ohYYIZJWX6H
+	 zBihtQNX90oxb3SofxmXo2GT4hvE5JhuFSX98zZsGgHe6l2tM5ZvJvZcsBEiq8JNMsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710172;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=2XWNFC5Z4IXPxGpUDTt8YX325fazTaTwokD3/QjT1ZY=;
+	b=OJ8tV09C3ZguaKf8WJJtOtc22hcB934f5oS4za2MM0zUefr0pJqottI9TeP/N0jAW9y9
+	 YpUVrmAxYWy1sVVdOUuZb3RqiIpbz0OMgBUm0t2qqtaI0Vn81m4pjzWbgbvhYeoFjtJZ3
+	 v34qzY8RIYYS5sTh+yLaYnWnZWIrqZMfx6QqCm9STcBG2W8Gze5+bViifZ/Yh+UZdS5GJ
+	 ntirQMiqHPku734WFsCC4aKd12Pgj68ETyglxk341kkAtvSV084F5G4+PpfQnVSyIa5pz
+	 5nlNQsQ6ayh8yqgfwSAMU8J9ZFQ2huZrACk16yIOjpx2XJrNWauRSV4DH7wo77gUjbg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNyfBO36;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C694606A31F;
+	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lNyfBO36
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798710171;
+	b=MmWeTdOVCynZNzNtqnkodZ08+R19b60jo1uV50BUEsXeN3AQR/WoFMXuci0tlCsEqJ+5
+	 hadn58pclqxClTQjsI/7MfIxGoXL85RbvO6RVuUu46dPynD3BIRBQ1P0tO47odBVkydmo
+	 QjZFHHWG+oTlzVFaA2Y7dHrzVZlivdx7AfRDSFki88ICNTVAuyu9k+7Hg5IiCO7bocXZJ
+	 4WycriefVJBFifyuCn/Tn3MjcCMRniKUAWCB/0UcqCCy03MfX+Ql8B9SCcCrvCFu9fR8a
+	 SrnBZ7/Rvg40H/8sqoEX2NNobtS13a/Sjep51BKchADiykhkCagCiw2I0jK8HfBhYBw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798710171;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=2XWNFC5Z4IXPxGpUDTt8YX325fazTaTwokD3/QjT1ZY=;
+	b=YMJKoKRYacEN+t9PYzUIvM7gvoxf2kcivUs+4p/dsKRlBo6Q/CsiLgbOx2dG4oIS+v6v
+	 zsLrYxzZvmjMbjuOkCJ+Nr3hCh9yHP09OHXppnMrESFob1tnC5rHeSx6p9AZ3hRGKO52m
+	 ptDbynHLjHVBIVx6DSBKLQTuHdVoNI+GtTCBAKevD6n58yEc5kBubueiEMjf7jcdonvPW
+	 k84y9OFhfPi5aWHI8myiDEC6fWv+LWVEc5+wpQYD5qmGNOYxgstkWremCs83scHhehTE4
+	 72CdgPcY0VNmK2HE0Ttb5NFW4AEc3yPBOrLZJF6JX81xUWayf22QqbA7Nzp1/YBE4Qg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73294606A686
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 09:39:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73294606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=kuqXdWBr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NHHOkSJg
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV9WExp1764104
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 09:39:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9RhTjLKZ8cvJ1IqPVstZimAJ5ETjDkJaGlFPpkMQ/hw=; b=kuqXdWBrOgh5DPnH
-	MhuHhYwZxI1ZhHB1Jze8L7uWKLgRT6UKFNkq2uFt0ZNVllNJ/+UsB0uAv10C4byh
-	QvYw7BJKN3p88OUwWnHx/yuOoMa9FXYdxzSZqgE4VYyBv77ET7QWfh4krHQYii4m
-	FbrRMkJLQQFUFJjP4lClagAvlelQdWFSw5BjB1Ef7TLRRDrJQX29NJAhDWh+5M4L
-	2YXu2d72Lnhv6I8OqrbAJH5smzVK6zpQTtPQoewFAPEiPf1CY5nhYEPydTUyJHBe
-	S/gr/kdMpEM8uouQe+qgxCxoSJ8VdvDvOzdJL+WpQeJwODEf56el8GITRN/o1mKj
-	itnpeg==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwcbfh47v-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 09:39:13 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bb93a6b92eso9572812a91.0
-        for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 01:39:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798709953; x=1799314753; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9RhTjLKZ8cvJ1IqPVstZimAJ5ETjDkJaGlFPpkMQ/hw=;
-        b=NHHOkSJgR37zN/O1bbVPmy/vRnRbhtHI5gHb0FNvzAcjDvHNHj6i3Vlx5dJHw0y+Ao
-         5JLTm7vA3ECPYtap/KAZQH1oKn+9/TvKyexC/7NfmjMKSBL+dxrgOOMwEj3z3iTzJ+8t
-         O4fkGd7zkyzXfRgmwJ9lUhK/r/d+ZOhupPRfmF/jX9DOXeh/UnXFp+qrv3s2nkvxqSja
-         cxSX9X0V8Sswf6il62H2uzHy3CHUL9Uu/NKGYrp6vm8Eos8b3r57v/CxPsVqRId6H6XK
-         gcbIFYK3oQxfO5BxZ+ZxC92VXirwO9cHeoIMSC6qAs6/YhR4p2XAJYxJP6gOnbQo3uhp
-         iOgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798709953; x=1799314753;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9RhTjLKZ8cvJ1IqPVstZimAJ5ETjDkJaGlFPpkMQ/hw=;
-        b=cMkjesAybkSQxCtQDlyDUyG/tLYBBC3PzC+CbQEC6rWdIPA4+JEOyxk0STWk+7Pe5E
-         ZTFUCBbjBGgOKJ3hkT6XHrti92JY//c80ejE8CBQOnFesfRBSFL3Ez3gdccG7/C+j9BI
-         KLDfLJwTtyUbcERoZe/MkbTPPlnMq+88Shh7Nms7AG4APJ9R6Dh8o8M71G6XF1FOqUVA
-         +AbGbQuZlTDpIcRbSDEmuuLrraumJDevUFm1VNkSA6/yFyYK9tGYUDtMBS5pk6Rc/GCD
-         dwMwvq9cM23S+Jro7AEKpb61RlS/ne9ovBeU++V+uuc7LVCyGcudBFNT6EdP+xU8JM22
-         IzLg==
-X-Forwarded-Encrypted: i=1; AL+hErFfbe+tvnR2L0I1RQqsdHYCHW2vCXDEOIR3DL73DFS8qzSG4Q0ESASjX4xioo31oOZHf/NbbNcMtxxQpjdU@vger.kernel.org
-X-Gm-Message-State: AB4q+uG95pU7XtvI/zCCkTPUb4Lr6x8z1U4TCZVTLhszcv2Q5Pg2dA65
-	qnom6oP3rfrx4b4W/iRV+BykJUZQ7HlLA+POGifxz36TgvHQesPDceFyc6d9oEz7Bgurzk0xpOx
-	kEQeZTTnYMX/XFR3Ff78QW6fCA/iE1KnKHZ8Lntt7xA5NaHKspItBEK+omsdG6HqQrXFy
-X-Gm-Gg: AZFdTZcFstSTlO7kjCUORqqYNJ2YL15uKezlnfksehqUkjtsfGhfXaaIkde4e4UuqZT
-	RALO15zh1OndWeJYJNWLUV+8r92M1emgcK7ANhVfXFC9GGKqa6JMsv/8tGYCq27AMmJImNPzDy4
-	0ZLkszJwvtk+kmHxMWtOZgdU+lM95/CgEwvEe8n8AaUJFHDUeGNWrlvY7HlM+ewJdVDaYNEiDRj
-	wstFCRl1q9ljsJBoO5GGBEPWMbX6q8LKjm8W4d0WXIHebjSoVF86fUA1aFb6O1URqc7RC5FFmh7
-	cDxfgCAkf0vDckQLWMsn+B8HT/6An4cFz5P1SSAoZJ1NKDqpfq1t3rcS01mAGowEoefEw6n/1bM
-	xyz9OxqKYrhpZ2MpMv67QWmjqkbLCqowvmIaPLfNOWSekLECzT0jUk/+OUzJFGw4qfKfoVIq4E2
-	87j08=
-X-Received: by 2002:a17:90b:384e:b0:3bb:c2b3:2f7 with SMTP id 98e67ed59e1d1-3bbc2b30314mr24025346a91.3.1798709953042;
-        Thu, 31 Dec 2026 01:39:13 -0800 (PST)
-X-Received: by 2002:a17:90b:384e:b0:3bb:c2b3:2f7 with SMTP id 98e67ed59e1d1-3bbc2b30314mr24025319a91.3.1798709952529;
-        Thu, 31 Dec 2026 01:39:12 -0800 (PST)
-Received: from [10.213.109.130] ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc7d6f20afsm24041395a91.6.2026.12.31.01.39.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:39:12 -0800 (PST)
-From: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Date: Thu, 31 Dec 2026 15:07:40 +0530
-Subject: [PATCH v3 10/10] iio: adc: qcom-spmi-adc5-gen3: Add support for
- Gen4 ADC master PMICs
+	by smtp.kernel.org (Postfix) with ESMTPS id E22CF1F000DA;
+	Thu, 31 Dec 2026 09:42:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798710171;
+	bh=2XWNFC5Z4IXPxGpUDTt8YX325fazTaTwokD3/QjT1ZY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=lNyfBO36GRN7bS/8Ea1mc2gyYLE4Vfbsmb3WXggbsMx8C7kqNjx6g/wUaBaXPuLrc
+	 zCmTQDvaErtS/3eNkpNNsiFIMCEe5HcQsd7XG2hYN1d0frq3BTYuiFjmuDnFuTGSnf
+	 GnQI61+USVwxR0o8Gw3eN077wppMz/TMK6g1XUnd6oHvkVoHt7NZAc6i6xCEG8i3Aw
+	 paiCSXOo7oFbH3tdSNQHK8AR+JdIYIZdMT/dKddP6BHYHeaAGVLxeY/WaUAcvDX1B4
+	 cT7lhPFSYWPaHt0Fbo6y/nGojacxwoaVe2AJqpBpfJqWD56elRKtEA8LQMS9sUdvFE
+	 inuWdITNVqWQA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 41D6158E21;
+	Thu, 31 Dec 2026 09:42:50 +0000 (UTC)
+From: George Moussalem via B4 Relay <devnull+george.moussalem.outlook.com@kernel.org>
+Subject: [PATCH v5 00/13] Enable USB3 for Qualcomm IPQ5018
+Date: Thu, 31 Dec 2026 13:42:40 +0400
+Message-Id: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -119,106 +85,198 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-pmic5_gen4_adc-v3-10-e0a9dd66e52a@oss.qualcomm.com>
-References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
-In-Reply-To: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
-To: Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
-        =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
-        Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-pm@vger.kernel.org, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-        Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>,
-        Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
-        Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
-        Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798709874; l=1638;
- i=jishnu.prakash@oss.qualcomm.com; s=20251014; h=from:subject:message-id;
- bh=1w9yTAyLucdXxYhPPxgrg5/5FxEAq1YuVrA2BON1DFE=;
- b=Oa0YOE2dESGRWSb3RXi4lfwTQblQBne2A50oGmsGpbXfreEX1SZe4ylbsda0HBMwCB0jxE6DE
- IMUExgOFHRiDCDH7OZ9sxGupTWAy+wQUuXiUWgPPn7on7hjMlCxmPe7
-X-Developer-Key: i=jishnu.prakash@oss.qualcomm.com; a=ed25519;
- pk=g89pXdLVwRjdTeQ+uX1QzvBO346E3hQAc1N7fcTXgmk=
-X-Proofpoint-GUID: _l6jqmIB_S3clWC4RoDHVv-AotBHR5EQ
-X-Authority-Analysis: v=2.4 cv=RrRQvymK c=1 sm=1 tr=0 ts=6b3622c1 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=Ug6b_3haKecD3s3ke0IA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOCBTYWx0ZWRfX+cAGTDgBr+qC
- TBHt6qba9LAA0+rRLxHq6+1oUsw8wpgOrPuFd70ivsdoZoeYonUWi6Kyh4g2YtWa2zyZkPN+boh
- wXJiZQcEg6k1XOmabGXznqgR6oorDAk=
-X-Proofpoint-ORIG-GUID: _l6jqmIB_S3clWC4RoDHVv-AotBHR5EQ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOCBTYWx0ZWRfX/gbb03yqrWsD
- DQdxZpCTW9J3V8/t0ybSW7OD+zANjcFsQgD5PPtJ+tdL0aW21SQ6oxgFaztGrjKcpJjGon1LDUR
- rQfIIRiYJFkT7l7uemY+kiBLxCt5GHniFWcgAP0AnQtKir5BB0fhu8jyQhzf2gP/28jqx592WNc
- kkGLRdxr1f9vrlP/t6ugxn9iVmzCzR+PTGTN2sAH6swNCJSVY72yXixWYVeeERXZdaomZM6HN+9
- J9efdLLu6/4AWVv64v48dTXO1Iw1Ug9PPamPRLwyUO49XT0wxk9DX8jzq6qBw0zs2YSLk5GnEqg
- Sx1bT3XjQSBWooSkH3Vni6Bdz9f1q5hFaYQ1QX6lOMTZju+Qdiy7DAcQePynijmCC8oUlmz37R4
- 7WBTk1vlWrxZyZL1+3rVrlMXNdq2x3fpqGXBQPErdHJgkeVBnc66kfuJo502/PTKn+WPObKCKpn
- xlMhhuJPW2fNXg1xrBA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_03,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 bulkscore=0 impostorscore=0
- lowpriorityscore=0 suspectscore=0 spamscore=0 phishscore=0 malwarescore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612310038
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12PQW6DMBBFrxJ5XUeDJ6Z2VrlHVUUGxmWUgokNK
+ FXE3WtoKjVdvsV/ev8uEkWmJI67u4g0c+LQZ9AvO1G3rv8gyU1moUCVYAAlD1cNhZFTqlAeKmV
+ sVVBTlCTyZIjk+bbp3t4z+xg6ObaR3K8EwSoL5qDA7hEwI8pCXieuzzxcps7F0wrc1/s6dKuz5
+ TSG+LUVzmo1P2IK9RwzKwnSeNS6efUeyJ/CNH6GcNlMa86Mf+ZK/5tjnqOtCKzWrnTueb783Iu
+ U8xKPj4/L8g0cG8ryQgEAAA==
+X-Change-ID: 20260803-ipq5018-usb3-4b289b1ed16e
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Nitheesh Sekar <quic_nsekar@quicinc.com>, 
+ Varadarajan Narayanan <quic_varada@quicinc.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
+ George Moussalem <george.moussalem@outlook.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Stanislaw Pal <kuncy7@gmail.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=8722;
+ i=george.moussalem@outlook.com; s=20250321; h=from:subject:message-id;
+ bh=K0H8Nsdy4X2h0ioBHWMxAx5/+OrNE3LJSwNPjdJeBmQ=;
+ b=n41cjBu7W5tRCV/gqgdcANNsIwQ7Mn+is/7dG2lG9UkxONmIZdTcEqktGoBCorFT81LXl8apJ
+ pFcExPGYILfC0xFeR8Oafq9fc2tR4GJeNhxOZ5pAgx5OPUh6o9N1Jhl
+X-Developer-Key: i=george.moussalem@outlook.com; a=ed25519;
+ pk=/PuRTSI9iYiHwcc6Nrde8qF4ZDhJBlUgpHdhsIjnqIk=
+X-Endpoint-Received: by B4 Relay for george.moussalem@outlook.com/20250321
+ with auth_id=364
+X-Original-From: George Moussalem <george.moussalem@outlook.com>
+Reply-To: george.moussalem@outlook.com
 
-At present, support is present for Gen4 ADC channels under a master PMIC
-with Gen3 ADC, through the ADC channel property "qcom,adc5-gen4". Add a
-compatible string "qcom,spmi-adc5-gen4" to support a master PMIC with Gen4
-ADC.
+Patch series adds Qualcomm 22ull Super-Speed USB UNIPHY driver support
+present in Qualcomm IPQ5018 and IPQ5332 SoC which is required to enable
+USB3. This PHY is interfaced with SNPS DWC3 USB and SNPS DWC PCIe.
+Either one of the interface can use it via the mux selection present in
+the TCSR register. Current patch series adds the support for UNIPHY with
+DWC3 USB.
 
-For Gen4 master PMIC, add a new DT property "qcom,adc5-gen3" to distinguish
-Gen3 channels under a Gen4 master, similar to the channel property
-"qcom,adc5-gen4". A channel without either of these properties is
-considered to be of the same type indicated by the top-level compatible
-string.
+The series is now split into 3 parts:
+1. Flatten USB Controller Nodes on IPQ SoCs (merged: 20261001-ipq-flatten-usb-v4-0-486a4d5ede30@outlook.com)
+2. Enable USB3 for Qualcomm IPQ5018 (this patch series)
+3. Enable USB3 for Qualcomm IPQ5332 (ready to be submitted post merging 2)
 
-Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+link: https://lore.kernel.org/r/20261001-ipq-flatten-usb-v4-0-486a4d5ede30@outlook.com
 ---
- drivers/iio/adc/qcom-spmi-adc5-gen3.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Changes in v5:
+- Rebased on top of tree.
+- Removed inline keyword from *get_resources functions as suggested by
+  Mani and updated commit messages accordingly.
+- Removed driver specific PHY type enum and instead use the generic PHY
+  type macros in dt-bindings/phy/phy.h. The driver did not use the enum
+  anyways to distinguish between PCIe GEN2 and GEN3. It does now between
+  PCIe and USB3.
+- Removed dependency on below series which got merged:
+  20261001-ipq-flatten-usb-v4-0-486a4d5ede30@outlook.com
+- Link to v4: https://lore.kernel.org/r/20260908-ipq5018-usb3-v4-0-b789702f0695@outlook.com
 
-diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-index 24937648776a..a2dcb7cdf77e 100644
---- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-+++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-@@ -527,8 +527,10 @@ static int adc5_gen3_get_fw_channel_data(struct adc5_chip *adc,
- 
- 	if (fwnode_property_read_bool(fwnode, "qcom,adc5-gen4"))
- 		data = &adc5_gen4_data_pmic;
--	else
-+	else if (fwnode_property_read_bool(fwnode, "qcom,adc5-gen3"))
- 		data = &adc5_gen3_data_pmic;
-+	else
-+		data = adc->data;
- 	prop->common_props.data = data;
- 
- 	if (!data->adc_chans[chan].info_mask)
-@@ -597,6 +599,10 @@ static const struct of_device_id adc5_match_table[] = {
- 		.compatible = "qcom,spmi-adc5-gen3",
- 		.data = &adc5_gen3_data_pmic,
- 	},
-+	{
-+		.compatible = "qcom,spmi-adc5-gen4",
-+		.data = &adc5_gen4_data_pmic,
-+	},
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, adc5_match_table);
+Changes in v4:
+- Reverted change to rename the binding file.
+  The qcom,ipq5018-uniphy-usb3-phy compatible string is added there.
+- Removed redundant #clock-cells and #phy-cells constraint
+- Updated description of CONFIG symbol to reflect it is a combo
+  PCIe/USB3 PHY.
+- Added separate patch to remove unused of_device.h header file
+- Added separate patch to drop unused phy_to_dw_phy() macro
+- Left names of macro definitions unchanged.
+  This can be revisited in a future patch submission if deemed necessary
+- Inlined reset_control_bulk_assert instead of using a single-use goto
+  as suggested by Konrad.
+- Replaced regmap_set_bits with regmap_assign_bits and pass the enable
+  argument directly to the function.
+- It's worth noting that I left the logic to register 1 phy in this
+  patch unchanged despite Konard's suggestion to register both
+  (PCIe and USB3) to avoid changing the existing binding for the
+  existing PCIe phy instances in ipq5018/ipq5332. Although the silicon
+  is capable of supporting both PCIe and USB3, the instances in scope
+  are wired for single mode only. The next patch set will register both
+  PCIe and USB3 PHYs for the combo PHY instance in IPQ5332 and use
+  #phy-cells to select the right PHY in the respective PCIe and USB3
+  controller nodes.
+- Updated clock order of the IPQ5018 USB3 PHY node to match the order in
+  the binding file.
+- Corrected commit title of last patch to enable the USB3 PHY on the
+  IPQ5018 RDP432-C2 board.
+- Link to v3: https://lore.kernel.org/r/20260825-ipq5018-usb3-v3-0-39be0955a6aa@outlook.com
 
+Changes in v3:
+- The biggest change of this revision is that it does not create a new
+  driver but instead adjust the existing qcom-uniphy-pcie-28lp driver
+  for which the binding is also updated. Both the binding and the driver
+  have been renamed to reflect the updated scope for both PCIe and USB3.
+- The description of the qcom,phy-usb-mux-sel property has been updated
+  based on Krzysztof's feedback to clarify that PCIe is the default mode
+  (with absence of the property) and that the property is only used to
+  select USB3 mode.
+- Updated the driver using multiple patches to:
+  - Rename the driver (incl. symbol) and change scope from PCIe to PCIe
+    and USB3 combo PHY, existing compatible strings remain unchanged.
+  - Refactor and simplify the phy initialization register/value pairs
+  - Use bulk reset_control API to allow for uniform way of acquiring and
+    managing resets for both legacy (unnamed resources) and new (named
+    resources) to maintain backward compatibility.
+  - Add support for the USB3 PHY instance on IPQ5018 SoCs.
+  - Add support for the combo PCIe/USB3 PHY instance on IPQ5332 SoCs.
+- Updated the compatible string of the existing PCIe PHY (instance 0)
+  node in the IPQ5332 SoC devicetree to reflect it is a combo PCIe/USB3
+  PHY. In addition to the existing PCIe-specific resources, added the
+  clock and resets required for USB3 support. The node is now used for
+  both PCIe and USB3 PHYs, and the correct PHY instance is returned
+  based on the phy-cells argument.
+- Added a patch to enable building the driver as a module (which was
+  missing for the original driver).
+- Updated Praveen's email address to praveenkumar.i@oss.qualcomm.com
+  including his SoB tags and retained his authorship of the original
+  patches.
+- Moved patches related to flattening the USB controllers nodes to a
+  separate patch series:
+  link: https://lore.kernel.org/r/20260825-ipq-flatten-usb-v1-0-5c1f3170bbe9@outlook.com
+- Moved patches related to enabling USB3 for Qualcomm IPQ5332 to a
+  separate patch series (to be submitted).
+- Link to v2: https://lore.kernel.org/r/20260812-ipq5018-usb3-v2-0-8f355d7ff0ef@outlook.com
+
+Changes in v2:
+- Rebased on top of master tree
+- Included support for IPQ5018
+- Changed bindings filename to match compatible string
+- Dropped items from compatible list in bindings file
+- Added required block in bindings file
+- Removed double space of reset property in example in bindings file
+- Added branching logic based on compatible string to define the right
+  clocks per SoC in bindings file
+- Renamed phy driver to phy-qcom-uniphy-usb-ss-22ull.c
+- Added missing error handling uniphy_usb_init in phy driver
+- Changed to use devm_clk_hw_register_fixed_rate to register fixed rate
+  pipe clock
+- Changed to use devm_of_clk_add_hw_provider to register clock provider
+- Release exclusive get of vdd and changed to devm_regulator_get as the
+  regulator supply is also acquired by the m31 USB2 phy driver
+- Inlined acquisition of clocks to phy probe function
+- Use reverse xmas tree sorting of variables in phy driver probe
+- Moved USB mux selection away from phy init to probe as it needs to be
+  set before the controller is taken out of reset.
+- Flattened the USB controller nodes in line with latest bindings and
+  flattened driver approach for both SoCs.
+- Set clock frequencies in IPQ5018 controller node to ensure they're
+  parented correctly and override any freqs set by the bootloader.
+- Removed patch to add usb phy node for IPQ5332 as the pcie0 phy shares
+  the same MMIO as the usb3 phy. Hence, chose the approach to override
+  the compatible string of said node and assign the right clocks, reset,
+  and related properties upon enabling it as a USB3 phy instead of
+  adding a new node with the same unit and reg address space.
+- Link to v1: https://lore.kernel.org/r/20230929084209.3033093-1-quic_ipkumar@quicinc.com
+
+---
+George Moussalem (13):
+      dt-bindings: phy: qcom,ipq5332-uniphy-pcie: Document the IPQ5018 USB3 PHY
+      phy: qualcomm: qcom-uniphy-pcie-28lp: Convert to PCIe/USB3 combo PHY driver
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Remove unused of_device.h header file
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Drop unused phy_to_dw_phy macro
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Refactor init regs table definitions
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Use bulk reset_control API
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Assert reset on clock enable failure
+      phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Add support for USB3 PHY on IPQ5018
+      arm64: dts: qcom: ipq5018: Add USB Super-Speed PHY node
+      dt-bindings: usb: qcom,snps-dwc3: Add clocks for USB3 on Qualcomm IPQ5018
+      arm64: dts: qcom: ipq5018: Add clocks required for USB3 support
+      arm64: dts: qcom: ipq5018: Add Super-Speed UNIPHY to USB node
+      arm64: dts: qcom: ipq5018-rdp432-c2: Enable USB Super-Speed PHY
+
+ .../bindings/phy/qcom,ipq5332-uniphy-pcie-phy.yaml |  44 +-
+ .../devicetree/bindings/usb/qcom,snps-dwc3.yaml    |  21 +-
+ arch/arm64/boot/dts/qcom/ipq5018-rdp432-c2.dts     |  14 +
+ arch/arm64/boot/dts/qcom/ipq5018.dtsi              |  33 +-
+ drivers/phy/qualcomm/Kconfig                       |  24 +-
+ drivers/phy/qualcomm/Makefile                      |   2 +-
+ drivers/phy/qualcomm/phy-qcom-uniphy-pcie-28lp.c   | 331 ---------------
+ .../phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c  | 457 +++++++++++++++++++++
+ 8 files changed, 570 insertions(+), 356 deletions(-)
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20260803-ipq5018-usb3-4b289b1ed16e
+
+Best regards,
 -- 
-2.43.0
+George Moussalem <george.moussalem@outlook.com>
+
 
