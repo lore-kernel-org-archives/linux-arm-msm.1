@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693938;
-	b=BMjNyZ4xK7sHm2pN+8hanX4rfOvB4vA14oBgZAN3eTCWXOLm2Sp1JcY2Y9KASSquIW5B
-	 CGX/aES6FnQFIT+vtF4tIiMWbx7vSShGkgy2qA6S9ggnUI3GgyFeLqh8Lj2oTHSu397Ky
-	 0DE2NDJL/1YME9ax+teORPaxjoc3JQ277sLcGooU1qPsmE8hEaAyda5iaZN7UPQ7ggysd
-	 asMR+5noCc7zDK/EAFqRUPfmZCjQe/ffwL7nimz1FCj8qciTWpsZrF30U+F40GVoIGkGn
-	 ZoPaCSif18HToDHU3SpINo2owqLpOoZXL3/VwzN9TM7Y8nFA/8B7eSd3QD9RobwCapA==
+	t=1798696866;
+	b=nN3TVgaoa3gTvPybh9Mhdti+34nsS/6nZLySBtrUG2h080jR4DOK7MaGtVpOPNT6qqHl
+	 jxWURqZ/PnPzcLMeJ02eqocKcDa/5pbzSM+ZyDEQ7s7tvCeob99rZvXx1QKHivAICQLgf
+	 qhRaUZpA91XVNGpuYPkz90W+jsYiPKXv2dCmdYaQcfHvjkC6k2owT3WD8T3mjcsAQDz8r
+	 5Z/+az/rl1EN1qVgZtOSSdFhLoSrUNpBAKh0AXF/6WvSxm8H1NFBRcWWIqmPenYomopEg
+	 9plFS0fTNlJmU2cFuYkOqum7c3NqTekJCvgzVsR8wc1WDUTND1nFLg+Oh+OMfa8/8Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693938;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YHrUflzCtNlPxL3CaRWVMqclHDRg/hOLAEyXuBqtOtA=;
-	b=PbLRbweMgWcRkAtyVxX1NDnJKd7jvPDOiJKOD//MbiXPY4/Ar4Tz6lhI7q1xsMjaurGZ
-	 xYg1/FUNHWBTDAtdz3mHEMLqr5DBMEOVvKzSesHcBdGYj5VBkXcyWgGjV3XvKYLhdfk3j
-	 veeTxe2tzI7UIHGT4U2BC48XkAIrC6I9VwxcNxXjIlz0Fr6YzzebUhHH6pvMtDeut2Jqx
-	 qHuyit9yNGUwiRVkNFAhNeiyVZjZ5RvFE+Qd/+dxdbCeE71HdjCWgxjslGiXWNFX1BrzS
-	 4yuwHE5VppigzBrF8WETHevQxL+rY33vhcpTP5sJvNQD8hcxoVpeHhU4AKedyR1V7Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696866;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
+	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
+	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=7W32aqSPdj+R44hxZu8n7hGtJhv2eKoiudDpvNdo+u4=;
+	b=03OQqyf8UAtLBLCM0unSFn0XUHBmig85h51yvDeJr7sKnpmy+woLDYN+kjlwqZwvhjUN
+	 cqgkKOKI3LXAuuyICkAonTBTPrnEdgAcbLMiGf1CtICIkLDo4HKZp8+UMITXO08nebvPE
+	 c+7QZf+2cMltNOOwwAV4FIxlv4IXS43m6zCQxOqwbSoRrZcjHMLANn3vpkkUyl6Lz/tBZ
+	 Rc4kpaQbKdorKyTREO8jI//4JPxOQBANTibShIwEAGACu6lyZPlvEEDjy+juMXwi7pjD+
+	 HsuTRKhX24Vxzug7LebxUh8TKTn6DkhXrJSq2YxVz/CKqwOVcQksdogd3ONsovvWEWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U35zGOcz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="njNIy/8O";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77854606A31F;
-	Thu, 31 Dec 2026 05:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5482A606A31F;
+	Thu, 31 Dec 2026 06:01:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5482A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U35zGOcz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4A731F000DA;
-	Thu, 31 Dec 2026 05:12:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798693938;
-	bh=YHrUflzCtNlPxL3CaRWVMqclHDRg/hOLAEyXuBqtOtA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=U35zGOczI6nwh12whaXLlyAmYGe2LGbUe3nv6nV3U8YfTFPMbRfkoHvkboOwSGaOb
-	 7Y5KTsK4a3p/EDjOUZ5AIb7gGwv5bjoCUbFo2lbHhuuUHI4CalUtN3T05O47Snij+W
-	 odO4R0+6FpIr3EwGDDEC/Qfxug0EI7pgWHVWg4ooV/LGxZxMx0wwOwkuYrzEIAtB4V
-	 iiDn8VMq4rc4PCBPBAAzk/89pLgv1W/pkTbV0dyyQRB3QcB+5m93R1yiVmCnkAwvdk
-	 VTwWoqCjZKXJ3FLMlNO8ehlG+7RhKWcVmvt1ZcsAggHUssd2kkrHdHerbfP4csKQPF
-	 I1mUG9/IMnRgg==
-Message-ID: <sashiko-outbox-293606@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 09/10] arm64: dts: qcom: nord-rrd: Enable Adreno a735
- GPU
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Akhil P Oommen" <akhilpo@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-nord-gpu-2-v1-9-e21650131973@oss.qualcomm.com>
-References: <20261231-nord-gpu-2-v1-0-e21650131973@oss.qualcomm.com>
- <20261231-nord-gpu-2-v1-9-e21650131973@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=njNIy/8O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=7W32aqSPdj+R44hxZu8n7hGtJhv2eKoiudDpvNdo+u4=; b=n
+	jNIy/8ODaldT9wJ3PzZxPFhFvi1jMpaRZd410IXGgIhKRCg0lr7YJ5gktejn2lxB
+	Z/hdJXhggbfKyOqqF/uPJI7xcnJZRcqXZ2kXz1bdXOyj53ryxOWEvcAquMXAo24H
+	bcHW0rHyOHVASLbsK+y8EwHsJWDaLLaC8yo1CYwQI8=
+Received: from slark_xiao$163.com (
+ [2408:8459:3860:1d65:a0d5:66cd:9858:9880] ) by ajax-webmail-wmsvr-40-129
+ (Coremail) ; Thu, 31 Dec 2026 14:00:05 +0800 (CST)
+Date: Thu, 31 Dec 2026 14:00:05 +0800 (CST)
+From: "Slark Xiao" <slark_xiao@163.com>
+To: "Loic Poulain" <loic.poulain@oss.qualcomm.com>,
+	"Manivannan Sadhasivam" <mani@kernel.org>
+Cc: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>,
+	ryazanov.s.a@gmail.com, johannes@sipsolutions.net,
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+	kuba@kernel.org, pabeni@redhat.com, mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re:Re: [PATCH v3 2/2] net: wwan: mhi: Add network support for
+ Foxconn T99W760
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <CAFEp6-1kSMGY0ydJjTvZqB4okXQgcwkvhMni8r-tOMzXyY7P_g@mail.gmail.com>
+References: <20251119105615.48295-1-slark_xiao@163.com>
+ <20251119105615.48295-3-slark_xiao@163.com>
+ <rrqgur5quuejtny576fzr65rtjhvhnprr746kuhgyn6a46jhct@dqstglnjwevx>
+ <CAFEp6-18EWK7WWhn4nA=j516pBo397qAWphX5Zt7xq1Hg1nVmw@mail.gmail.com>
+ <moob5m5ek4jialx4vbxdkuagrkvvv7ioaqm2yhvei5flrdrzxi@c45te734h3yf>
+ <CAFEp6-1kSMGY0ydJjTvZqB4okXQgcwkvhMni8r-tOMzXyY7P_g@mail.gmail.com>
+X-NTES-SC: AL_Qu2SCvqSuUAr4ymeZOkckk4WhuY7WcOyuPkg2YZSc8EEiATfwxoqcmRnBln26OCLMyOFijy9ciNf1M9lQaVBeeEFn8ektNOfPuRu50r2fg==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,80 +77,61 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 05:12:17 +0000
+Message-ID: <40657dc5.4329.1a2caaf2652.Coremail.slark_xiao@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:gSgvCgCnJw5m7zVrv4iNAA--.29575W
+X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC6AU9oWs172XkzwAA3O
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] drm/msm/adreno: secondary a735 GPU uses primary LLCC slices
-- [Medium] drm/msm: shared mutable msm_devfreq_profile across multiple
-  GPUs
---
-
-commit b1810b39ee51bae00142fae3fa35700791c4622c
-Author: Shivam Rawat <shivrawa@qti.qualcomm.com>
-
-arm64: dts: qcom: nord-rrd: Enable Adreno a735 GPU
-
-This commit enables the secondary Adreno 735 GPU (gpu_1) and its GMU
-(gmu_1) on the Nord RRD board and sets the zap shader firmware path.
-
-> diff --git a/arch/arm64/boot/dts/qcom/nord-rrd.dts b/arch/arm64/boot/dts/=
-qcom/nord-rrd.dts
-> index b496fadee1233..86b9792483690 100644
-> --- a/arch/arm64/boot/dts/qcom/nord-rrd.dts
-> +++ b/arch/arm64/boot/dts/qcom/nord-rrd.dts
-[ ... ]
-> @@ -634,6 +638,14 @@ &gpu_0_zap_shader {
->  	firmware-name =3D "qcom/nord/gen71300_zap.mbn";
->  };
-> =20
-> +&gpu_1 {
-> +	status =3D "okay";
-> +};
-
-[Severity: Medium]
-Does enabling gpu_1 cause the secondary a735 GPU to use the primary
-GPU's LLCC slices instead of its own?
-
-a6xx_llc_slices_init() unconditionally requests LLCC_GPU and LLCC_GPUHTW
-without checking ADRENO_QUIRK_SECONDARY_GPU, even though nord_data[] in
-drivers/soc/qcom/llcc-qcom.c defines dedicated LLCC_GPU_LITTLE (SCID 9)
-and LLCC_GPUHTW_LITTLE (SCID 14) slices.
-
-When gpu_1 powers on, a7xx_llc_activate() programs its GBIF with SCID 12
-(LLCC_GPU), so both GPUs contend on gpu_0's 2048 KB slice while
-LLCC_GPU_LITTLE and LLCC_GPUHTW_LITTLE remain unused and inactive.
-a6xx_llc_slices_init() should pick the _LITTLE slices for secondary GPUs.
-
-[Severity: Medium]
-Can enabling a second Adreno GPU cause gpu_0 and gpu_1 to race on and
-corrupt the shared static msm_devfreq_profile?
-
-msm_devfreq_init() in drivers/gpu/drm/msm/msm_gpu_devfreq.c passes the
-same file-scope static msm_devfreq_profile pointer to
-devm_devfreq_add_device() for both GPUs, and devfreq stores that pointer
-verbatim in devfreq->profile.
-
-CPU0 (gpu_0 sysfs write)          CPU1 (gpu_1 devfreq)
-devfreq_update_interval()         devfreq_monitor()
-  mutex_lock(&gpu0_df->lock)        mutex_lock(&gpu1_df->lock)
-  profile->polling_ms =3D new_delay   read profile->polling_ms  <-- data ra=
-ce
-  mutex_unlock(&gpu0_df->lock)      mutex_unlock(&gpu1_df->lock)
-
-Writing /sys/class/devfreq/<gpu0>/polling_interval mutates
-profile->polling_ms under only gpu_0's lock, racing with gpu_1 and
-altering or zeroing gpu_1's polling_ms without updating its delayed work,
-which can silently disable or desynchronize DVFS on gpu_1.
-
-Similarly, writing /sys/class/devfreq/<gpu0>/timer mutates profile->timer
-under only gpu_0's lock, leaving gpu_1's work item mismatched and causing
-later writes to gpu_1's timer attribute to short-circuit without
-restarting its governor.
-
-Giving each GPU its own struct devfreq_dev_profile in struct
-msm_gpu_devfreq would avoid sharing mutable state between instances.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-nord-gpu-2=
--v1-0-e21650131973@oss.qualcomm.com?part=3D9
+CgpBdCAyMDI1LTExLTIwIDE1OjQ0OjE0LCAiTG9pYyBQb3VsYWluIiA8bG9pYy5wb3VsYWluQG9z
+cy5xdWFsY29tbS5jb20+IHdyb3RlOgo+T24gVGh1LCBOb3YgMjAsIDIwMjUgYXQgNjo0MeKAr0FN
+IE1hbml2YW5uYW4gU2FkaGFzaXZhbSA8bWFuaUBrZXJuZWwub3JnPiB3cm90ZToKPj4KPj4gT24g
+V2VkLCBOb3YgMTksIDIwMjUgYXQgMDI6MDg6MzNQTSArMDEwMCwgTG9pYyBQb3VsYWluIHdyb3Rl
+Ogo+PiA+IE9uIFdlZCwgTm92IDE5LCAyMDI1IGF0IDEyOjI34oCvUE0gRG1pdHJ5IEJhcnlzaGtv
+dgo+PiA+IDxkbWl0cnkuYmFyeXNoa292QG9zcy5xdWFsY29tbS5jb20+IHdyb3RlOgo+PiA+ID4K
+Pj4gPiA+IE9uIFdlZCwgTm92IDE5LCAyMDI1IGF0IDA2OjU2OjE1UE0gKzA4MDAsIFNsYXJrIFhp
+YW8gd3JvdGU6Cj4+ID4gPiA+IFQ5OVc3NjAgaXMgZGVzaWduZWQgYmFzZWQgb24gUXVhbGNvbW0g
+U0RYMzUgY2hpcC4gSXQgdXNlIHNpbWlsYXIKPj4gPiA+ID4gYXJjaGl0ZWNodHVyZSB3aXRoIFNE
+WDcyL1NEWDc1IGNoaXAuIFNvIHdlIG5lZWQgdG8gYXNzaWduIGluaXRpYWwKPj4gPiA+ID4gbGlu
+ayBpZCBmb3IgdGhpcyBkZXZpY2UgdG8gbWFrZSBzdXJlIG5ldHdvcmsgYXZhaWxhYmxlLgo+PiA+
+ID4gPgo+PiA+ID4gPiBTaWduZWQtb2ZmLWJ5OiBTbGFyayBYaWFvIDxzbGFya194aWFvQDE2My5j
+b20+Cj4+ID4gPiA+IC0tLQo+PiA+ID4gPiAgZHJpdmVycy9uZXQvd3dhbi9taGlfd3dhbl9tYmlt
+LmMgfCAzICsrLQo+PiA+ID4gPiAgMSBmaWxlIGNoYW5nZWQsIDIgaW5zZXJ0aW9ucygrKSwgMSBk
+ZWxldGlvbigtKQo+PiA+ID4gPgo+PiA+ID4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvd3dh
+bi9taGlfd3dhbl9tYmltLmMgYi9kcml2ZXJzL25ldC93d2FuL21oaV93d2FuX21iaW0uYwo+PiA+
+ID4gPiBpbmRleCBjODE0ZmJkNzU2YTEuLmExNDJhZjU5YTkxZiAxMDA2NDQKPj4gPiA+ID4gLS0t
+IGEvZHJpdmVycy9uZXQvd3dhbi9taGlfd3dhbl9tYmltLmMKPj4gPiA+ID4gKysrIGIvZHJpdmVy
+cy9uZXQvd3dhbi9taGlfd3dhbl9tYmltLmMKPj4gPiA+ID4gQEAgLTk4LDcgKzk4LDggQEAgc3Rh
+dGljIHN0cnVjdCBtaGlfbWJpbV9saW5rICptaGlfbWJpbV9nZXRfbGlua19yY3Uoc3RydWN0IG1o
+aV9tYmltX2NvbnRleHQgKm1iaW0KPj4gPiA+ID4gIHN0YXRpYyBpbnQgbWhpX21iaW1fZ2V0X2xp
+bmtfbXV4X2lkKHN0cnVjdCBtaGlfY29udHJvbGxlciAqY250cmwpCj4+ID4gPiA+ICB7Cj4+ID4g
+PiA+ICAgICAgIGlmIChzdHJjbXAoY250cmwtPm5hbWUsICJmb3hjb25uLWR3NTkzNGUiKSA9PSAw
+IHx8Cj4+ID4gPiA+IC0gICAgICAgICBzdHJjbXAoY250cmwtPm5hbWUsICJmb3hjb25uLXQ5OXc1
+MTUiKSA9PSAwKQo+PiA+ID4gPiArICAgICAgICAgc3RyY21wKGNudHJsLT5uYW1lLCAiZm94Y29u
+bi10OTl3NTE1IikgPT0gMCB8fAo+PiA+ID4gPiArICAgICAgICAgc3RyY21wKGNudHJsLT5uYW1l
+LCAiZm94Y29ubi10OTl3NzYwIikgPT0gMCkKPj4gPiA+Cj4+ID4gPiBDYW4gd2UgcmVwbGFjZSB0
+aGlzIGxpc3Qgb2Ygc3RyaW5jIGNvbXBhcmlzb25zIHdpdGggc29tZSBraW5kIG9mIGRldmljZQo+
+PiA+ID4gZGF0YSwgYmVpbmcgc2V0IGluIHRoZSBtaGktcGNpLWdlbmVyaWMgZHJpdmVyPwo+PiA+
+Cj4+ID4gSWYgd2UgbW92ZSB0aGlzIE1CSU0tc3BlY2lmaWMgaW5mb3JtYXRpb24gaW50byBtaGkt
+cGNpLWdlbmVyaWMsIHdlCj4+ID4gc2hvdWxkIGNvbnNpZGVyIHVzaW5nIGEgc29mdHdhcmUgbm9k
+ZSAoZS5nLiB2aWEKPj4gPiBkZXZpY2VfYWRkX3NvZnR3YXJlX25vZGUpIHNvIHRoYXQgdGhlc2Ug
+cHJvcGVydGllcyBjYW4gYmUgYWNjZXNzZWQKPj4gPiB0aHJvdWdoIHRoZSBnZW5lcmljIGRldmlj
+ZS1wcm9wZXJ0eSBBUEkuCj4+ID4KPj4KPj4gTUhJIGhhcyB0byBidXNpbmVzcyBpbiBkZWFsaW5n
+IHdpdGggTUJJTSBzcGVjaWZpYyBpbmZvcm1hdGlvbiBhcyB3ZSBhbHJlYWR5Cj4+IGNvbmNsdWRl
+ZC4gU28gaXQgc2hvdWxkIGJlIGhhbmRsZWQgd2l0aGluIHRoZSBXV0FOIHN1YnN5c3RlbS4KPgo+
+aXQgZG9lc27igJl0IG1ha2Ugc2Vuc2UgdG8gaW5jbHVkZSBNQklNLXNwZWNpZmljIGZpZWxkcyBp
+biBhIGdlbmVyaWMgTUhJCj5zdHJ1Y3R1cmUuIEhvd2V2ZXIsIGF0dGFjaGluZyBmd25vZGUgcHJv
+cGVydGllcyBjb3VsZCBiZSByZWFzb25hYmxlCj5zaW5jZSB0aGUgTUhJIFBDSSBkcml2ZXIgaXMg
+cmVzcG9uc2libGUgZm9yIGRldmljZSBlbnVtZXJhdGlvbiwgYW5kCj50aGF0IHdvdWxkIGtlZXAg
+ZGV2aWNlIG1vZGVsIHNwZWNpZmljIGhhbmRsaW5nIGZ1bGx5IGNvdmVyZWQgaW4gdGhhdAo+ZHJp
+dmVyLgo+Cj5JdOKAmXMgZmluZSB0byBrZWVwIGRldmljZS1zcGVjaWZpYyBoYW5kbGluZyB3aXRo
+aW4gV1dBTi9NQklNLiBIb3dldmVyLAo+bmV4dCB0aW1lLCBwbGVhc2UgaW50cm9kdWNlIGEgZGVk
+aWNhdGVkIGRldmljZSBkYXRhIHN0cnVjdHVyZSBmb3IgdGhlCj5tdXgtaWQgaW5zdGVhZCBvZiBh
+ZGRpbmcgYW5vdGhlciBzdHJjbXAuCj4KPlJlZ2FyZHMsCj5Mb2ljCgpIaSBMb2ljLCBNYW5pLApE
+byB5b3UgcmVtZW1iZXIgdGhpcyB0b3BpYz8KQ3VycmVudGx5IHdlIGhhdmUgMyBzdHJjbXAgc2Vu
+dGVuY2VzIGZvciBzdWNoIGNvbXBhcmlzb24gcmVxdWlyZW1lbnQuCkFuZCBub3cgd2UgaGF2ZSBh
+IG5ldyBkZXZpY2UgYmFzZWQgb24gU0RYODEgY2hpcCwgaXQgbmVlZHMgc3VjaCBhCk1VWCBJRCBz
+ZXR0aW5ncyBhcyB3ZWxsLiBJdCdzIG5vdCByZWNvbW1lbmRlZCB0byBhZGQgYSBuZXcgc3RyY21w
+CmluZGVlZC4KClJlZmVyIHRvIHByZXZpb3VzIG9waW5pb24gb2YgTG9pYyBhbmQgTWFuaSAsIHBs
+ZWFzZSBoZWxwIGRvIGEgZmluYWwgZGVjaXNpb24KYWJvdXQgaG93IHRvIG9wdGltaXplIGl0LiBP
+ciB3ZSBjYW4gZGlzY3VzcyBpdCBoZXJlIGluIHRoaXMgdGhyZWFkLiAKClRoYW5rcwo=
