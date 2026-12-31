@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711272;
-	b=oQiSC+jIkQL+YDGQrJlX0ZSlRiRpBOukvZD0nhWg6kaS+SFPF1pme10a9SUnOGBo3RqZ
-	 KvQqKiCPWtJ2yQ9b3ljgCku28a/SSFxeNSloSVUP5rizR/39e8zrV9bEC09YuOqTK81rf
-	 TEqTjiUX6xnz7hYzTHbuTdqSYpsH4NhYb/yOkJWH0EuWL3FiYeRo57c5WQzrf8xUMMU5r
-	 wc/gsD0bcWziWgKUVz0EMHJ3RHoHyiNgfqmuSd6X72keneGs76W6ILaoKHZQj8vyw5PIS
-	 13X89DpaYiHbIUG98/GkOXhmg+3c8qccN4ktaFtmuuFBZr03cYCZfKI9fCON8cZJF+g==
+	t=1798711447;
+	b=3oZOLW4IhdiiFqm4g6wz6myxv25UVQWJZd/RDy2E70oMLzqfUVmS4C6m2ibtG/zOGjWF
+	 gIyJVSj4fd9RAOTRjRYERV7IW9HUJ+h+C4/C8WavRkkTW07D7LmoU0ARYqkXKfx05rlZR
+	 2epqS3O2ip0e+5faiu27RMWmQKwcp28pjpjQIONRQQX0bUfrxiadq2mxTh8HSVaGrao9C
+	 Gc00xtiLFeC9JK2TZwFduo482jWIY/GSEstQrQvjPQcNLgwJbax7Wy9y9VhH0vyZPoHs9
+	 S+lakYYun/kZzruJh8BHl0KQeFpOodnz0C/NVYyqZUY/IDZ/msgIg9OQj0HFBlllXzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711447;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=D5enPQj5wAwW5KIp182hNpFhV6SEIzHziZcXJ83xqDA=;
-	b=oqan2g2ZoXgUCFs1RzGfzbXKqLib5HPdDZEOJ83t+M4NCdQGpRwjpAnA2H/pcOfTcQOk
-	 LZAtkDcBeMGxf6rHsW3D6SH/iyTntFdUGv8Hdf6t5dU4cIOuBaKwCEuHP2OywZexULyk7
-	 kHbdBg7ycpbhy1NJF3Lrb2ig/rKcQ59xOO5mqWJGyzCKnmKGNnGGSBYljJqjUlCZglVDj
-	 ROQd4wgb/AZOZSI2jH8SMtX0ORBEmnBcFpWoTV7GycvHUjTMeJnU5/kwbdP245EJgxDSa
-	 3+serqY8HBxoM+RhJ2VHYAXtaN2FBsfduVeOemo22C6TYhudGb4sy7na6/h3SMULfzw==
+	bh=qoQI5joq62H+avjbJaW8yQkXhVK0IyqYkJqLkqMFCVg=;
+	b=ddlGuWdF/jMeCcef6PP2VCNSklzcoHBtK652IOa5I4Rti6XoyyXOgukH58LabLNFt0RQ
+	 gRMxA+IUdG3QcmLQtEnLLrWrztslwiLORpbTC7NZQTCofkPuj0lTeWF+7L/arvxHU+5Fe
+	 JZUom7wRWbPvRfr5SWvTz/zYmBsKe9fbSfGW5L/EWAaxg6ZQLRIIuKxXSERLGaazXPsLK
+	 FB+G5+hGFi9zGT8t+DRFw52Apu0E3y7iIvRYaBERGOBSTvtnxCqzN9XFxkiNS33XQy710
+	 Xmkyfl0KR9RgYcr5lLPs2+/Fjgc1RwZdRl7mdKrrEZgND5N13JOgr6+C+6jIkuOPVUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LK/mT5RC";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5Ace4YG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766D2606A31F;
-	Thu, 31 Dec 2026 10:01:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E46606A31F;
+	Thu, 31 Dec 2026 10:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LK/mT5RC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21F001F000DA;
-	Thu, 31 Dec 2026 10:01:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5Ace4YG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73FE91F000DB;
+	Thu, 31 Dec 2026 10:04:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711272;
-	bh=D5enPQj5wAwW5KIp182hNpFhV6SEIzHziZcXJ83xqDA=;
+	s=k20260515; t=1798711446;
+	bh=qoQI5joq62H+avjbJaW8yQkXhVK0IyqYkJqLkqMFCVg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LK/mT5RCD6yxGyfXuOfRwn8iOSb+aprMaUC/5bCwLZ4WW+kZxKN0zS+Pzpy0EvlA7
-	 ODyhpPiFDO04W2sWnHo9A/VJEV0sdlvUUESQidA8xRZM1BbxD1PpCKStDIONkhMYT5
-	 G96l5wwT/a4epAa8kK6Pdgjcmaz1gDY/oPbacxDPppUlq6BGAVzqsgMhD9PUV2eEww
-	 9h/cE3i+XPT1uiKuKrcKr75SZ3deTw98van7SmAyusLTfbhLzuXDr8gzHM6YRmUcma
-	 /oYa5PYMJ15NRoKARAIlopWEjc8VRcMHOcsJLRDnUHQI95eZiJz5Hso7R6jmG/RszV
-	 hd8GlgGxFuqmg==
-Message-ID: <sashiko-outbox-293840@kernel.org>
+	b=O5Ace4YGEnnWgyO4IxnBh6v63pPp/cwI+SV4vvQxcPqPd3VMdD6GapuYxwlCIATVp
+	 SvxVeuOomgaimthpwJ1/AGu3UAYKG4VUBAeK2B5UloNaq4bNPMXByldUrG2w1686dr
+	 drVHYyH0Fx5oMgxA3Rvjqe6YuhC5b4FXROqOVANNVkrPVXs6MY8V0lfls2Nj+gY6ps
+	 U82dAwjTYqPcbeqgLknTXrFW/bKOEgmFm9l0cKtPqIJAIXocotw1NNsRvS88lFBzWe
+	 XFQCzWHNy5NrpcyzhEltFLAtHsM7rYDkzHVl4mWgew/ZHkypKuVMxX+Hjh/IAiNYdB
+	 JdS5PIzw4+0gQ==
+Message-ID: <sashiko-outbox-293847@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/7] arm64: dts: qcom: glymur: Add ADC support for
- Glymur boards
+Subject: Re: [PATCH 7/7] arm64: dts: qcom: maili: Add ADC support for Maili
+ MTP
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jishnu Prakash" <jishnu.prakash@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-gen4_adc_dt-v1-4-0e0a9903e8cd@oss.qualcomm.com>
+In-Reply-To: <20261231-gen4_adc_dt-v1-7-0e0a9903e8cd@oss.qualcomm.com>
 References: <20261231-gen4_adc_dt-v1-0-0e0a9903e8cd@oss.qualcomm.com>
- <20261231-gen4_adc_dt-v1-4-0e0a9903e8cd@oss.qualcomm.com>
+ <20261231-gen4_adc_dt-v1-7-0e0a9903e8cd@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,154 +61,88 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 10:01:11 +0000
+Date: Thu, 31 Dec 2026 10:04:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: glymur-crd: pmh0110_h_e0 ADC channels
-  exposed on SiP board
-- [Medium] arm64: dts: qcom: glymur: temp-alarm io-channels defer probe
-  without gen4 ADC
-- [Low] arm64: dts: qcom: glymur: PMIC ADC nodes duplicated in CRD files
-  not PMIC dtsi
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] arm64: dts: qcom: temp-alarm io-channels permanently defer
+  qpnp_tm_probe()
 --
 
-commit 1dccdfc8c20bf5d8d94cf633e637de3818f2e92c
+commit 000bd3e642ec1e022da21790139af97755c0a235
 Author: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 
-arm64: dts: qcom: glymur: Add ADC support for Glymur boards
+arm64: dts: qcom: maili: Add ADC support for Maili MTP
 
-This commit adds PMK8850 VADC channels for the board PMICs, an xo-thermal
-zone, and temp_alarm io-channels bindings across the Glymur, Kalambo, and
-Mahua CRD devicetrees.
+This commit adds PMK8850 ADC channel nodes and thermistor thermal zones
+for Maili MTP, and wires the PMIC temp-alarm nodes to the ADC die
+temperature channels.
 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dts b/arch/arm64/boot/dt=
-s/qcom/glymur-crd.dts
-> index 439838e8a27ef..78bff09ab7346 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur-crd.dts
-> +++ b/arch/arm64/boot/dts/qcom/glymur-crd.dts
-> @@ -12,3 +12,35 @@ / {
->  	model =3D "Qualcomm Technologies, Inc. Glymur CRD";
->  	compatible =3D "qcom,glymur-crd", "qcom,glymur";
+> diff --git a/arch/arm64/boot/dts/qcom/maili-mtp.dts b/arch/arm64/boot/dts=
+/qcom/maili-mtp.dts
+> index a5d6f4107290b..8540e2166eab9 100644
+> --- a/arch/arm64/boot/dts/qcom/maili-mtp.dts
+> +++ b/arch/arm64/boot/dts/qcom/maili-mtp.dts
+
+[ ... ]
+
+> @@ -915,6 +1071,36 @@ volume_up_n: volume-up-n-state {
+>  	};
 >  };
+> =20
+> +&pmh0101_temp_alarm {
+> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 1)>;
+> +	io-channel-names =3D "thermal";
+> +};
 > +
-> +&pmcx0102_d_e0_temp_alarm {
+> +&pmh0110_d_e0_temp_alarm {
 > +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 3)>;
 > +	io-channel-names =3D "thermal";
 > +};
 > +
-> +&pmk8850_vadc {
-> +	channel@300 {
-> +		reg =3D <ADC5_GEN4_OFFSET_REF(0, 3)>;
-> +		label =3D "pmcx0102_d_e0_offset_ref";
-> +	};
-> +
-> +	channel@301 {
-> +		reg =3D <ADC5_GEN4_1P25VREF(0, 3)>;
-> +		label =3D "pmcx0102_d_e0_vref_1p25";
-> +	};
-> +
-> +	channel@303 {
-> +		reg =3D <ADC5_GEN4_DIE_TEMP(0, 3)>;
-> +		label =3D "pmcx0102_d_e0_die_temp";
-> +	};
-> +
-> +	channel@38e {
-> +		reg =3D <ADC5_GEN4_VPH_PWR(0, 3)>;
-> +		label =3D "pmcx0102_d_e0_vph_pwr";
-> +	};
-> +};
-> +
-> +&pmh0110_h_e0_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 7)>;
+> +&pmh0110_f_e0_temp_alarm {
+> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 5)>;
 > +	io-channel-names =3D "thermal";
 > +};
-
-[Severity: Low]
-Should these PMIC-internal VADC channels and temp_alarm io-channels live in
-the shared power-grid DTSI layer (glymur-cob.dtsi, glymur-sip.dtsi,
-mahua.dtsi) instead of the CRD board files?
-
-That layer already owns the PMIC topology and deletes absent PMICs.  Keeping
-these definitions in glymur-crd.dtsi and the individual *-crd.dts files
-duplicates the pmcx0102_d_e0 block in glymur-sip-crd.dts and
-pmh0110_h_e0_temp_alarm across kalambo-crd.dts and mahua-crd.dts, while
-leaving non-CRD boards such as glymur-qcb, mahua-qcb, and the OEM laptops
-without PMIC ADC support.
-
-> diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi b/arch/arm64/boot/d=
-ts/qcom/glymur-crd.dtsi
-> index 5960980a67dc2..bf9a35ed97d8e 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-> +++ b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-
-[ ... ]
-
-> @@ -688,6 +708,21 @@ &pcie6_port0 {
->  	wake-gpios =3D <&tlmm 151 GPIO_ACTIVE_LOW>;
->  };
-> =20
-> +&pmcx0102_c_e0_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 2)>;
+> +
+> +&pmh0110_g_e0_temp_alarm {
+> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 6)>;
 > +	io-channel-names =3D "thermal";
 > +};
-
-[Severity: Medium]
-Does adding io-channels to the PMIC temp_alarm nodes break their probe when
-no driver matches qcom,spmi-adc5-gen4?
-
-pmk8850_vadc uses compatible =3D "qcom,spmi-adc5-gen4", which has no matchi=
-ng
-driver in the tree.  When qpnp_tm_probe() calls devm_iio_channel_get() for
-"thermal", __fwnode_iio_channel_get() finds no bound device on iio_bus_type
-and returns -EPROBE_DEFER.
-
-qpnp_tm_probe() propagates -EPROBE_DEFER before registering the thermal zone
-or requesting the over-temperature alarm IRQ, so all PMIC temp_alarm devices
-on these four CRD boards regress from working stage-based monitoring to
-permanently deferred probe.
-
-[ ... ]
-
-> +&pmk8850_vadc {
-
-[ ... ]
-
-> +	channel@700 {
-> +		reg =3D <ADC5_GEN4_OFFSET_REF(0, 7)>;
-> +		label =3D "pmh0110_h_e0_offset_ref";
-> +	};
 > +
-> +	channel@701 {
-> +		reg =3D <ADC5_GEN4_1P25VREF(0, 7)>;
-> +		label =3D "pmh0110_h_e0_vref_1p25";
-> +	};
+> +&pmh0110_i_e0_temp_alarm {
+> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 8)>;
+> +	io-channel-names =3D "thermal";
+> +};
 > +
-> +	channel@703 {
-> +		reg =3D <ADC5_GEN4_DIE_TEMP(0, 7)>;
-> +		label =3D "pmh0110_h_e0_die_temp";
-> +	};
+> +&pmih0108_e1_temp_alarm {
+> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(1, 7)>;
+> +	io-channel-names =3D "thermal";
+> +};
 > +
-> +	channel@78e {
-> +		reg =3D <ADC5_GEN4_VPH_PWR(0, 7)>;
-> +		label =3D "pmh0110_h_e0_vph_pwr";
-> +	};
+>  &pmh0101_pwm {
+>  	status =3D "okay";
 
-[Severity: Medium]
-Does placing channel@700 through channel@78e in glymur-crd.dtsi expose four
-pmh0110_h_e0 ADC channels on glymur-sip-crd?
+[Severity: High]
+Does wiring io-channels to pmk8850_vadc permanently defer probing for all
+six PMIC temp-alarm thermal zones?
 
-glymur-sip-crd.dts includes glymur-sip.dtsi, which deletes &pmh0110_h_e0
-because that PMIC is not populated on SiP designs, and then includes
-glymur-crd.dtsi without deleting these channels.  Unlike
-pmh0110_h_e0_temp_alarm, which is only added in the CoB board files, these
-VADC channels remain in glymur-sip-crd.dtb and cause IIO reads to attempt
-conversions against a non-existent PMIC.
+pmk8850_vadc in pmk8850.dtsi uses compatible "qcom,spmi-adc5-gen4", which
+has no matching IIO ADC driver in the tree.  With io-channels set,
+devm_iio_channel_get() -> __fwnode_iio_channel_get() returns -EPROBE_DEFER,
+which qpnp_tm_probe() propagates instead of falling back to stage-only mode.
 
-Moving these four channel nodes into the CoB board files (or deleting them =
-in
-glymur-sip-crd.dts) would keep them aligned with pmh0110_h_e0_temp_alarm.
+As a result, none of the six PMIC over-temperature thermal zones register
+on Maili MTP, disabling OS-level PMIC over-temperature monitoring.
+
+Additionally, "qcom,spmi-adc5-gen4" has no DT binding under
+Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml, causing
+dtbs_check failures on maili-mtp.dtb and leaving the new thermistor
+thermal zones unbound.
+
+Should this wait for the qcom,spmi-adc5-gen4 driver and binding, or defer
+the temp-alarm io-channels wiring until they are in place?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-gen4_adc_d=
-t-v1-0-0e0a9903e8cd@oss.qualcomm.com?part=3D4
+t-v1-0-0e0a9903e8cd@oss.qualcomm.com?part=3D7
