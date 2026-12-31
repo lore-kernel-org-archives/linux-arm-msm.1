@@ -1,55 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743751;
-	b=IXJUNMnzvlLEkNbosNUVw8dbn9wFA/5MUAwX3uUO3CVr4Zatc+3yjGx0E+o43ZVLCvor
-	 1Xs8/EfvT+o8hmxUINU0Qok5I8QcZbTCTELzQKrIouJNTFswiRlyOR9y4kRlitmlFcOOI
-	 v5MqIVUCPeh+XXC5gZ8mG9bc5t9x/e146UBCVJn5T5oGGAZx5ZE0tG1ehn8Rfbz9PWqat
-	 Y5UON1qwJ9vY3KFxmhDa9qeRQlBbdgmIfV6ew/n6hI6fug8DmKR1rJ76Ilsi5J+1AnGHw
-	 eEaK+CKZTsQnmfVr2pZsor/k+1tzTEn2vOpgOeWPxnWytPGPFDeVmKdcQ6Uq6AepM2g==
+	t=1798747724;
+	b=Y8DTc1Z+Qs8Nccr5Ueo/8cF9vLoWI6IE5/AUOZkF1vXImtnqs1r6LBTCcXFiMqOKXeKk
+	 JG+zVHMca9blMzuC6d4e1gnHTdBk4QTAmu7iuiaGYlycZnC2jIJ2o1y40jNZpO/82ivT9
+	 sZPNxcETU9Ty9uVlNvjiQv6Gli7p9zCGelR5p2BgmMrP2M1CUXUHlCpvypfFtPcnso6wd
+	 9fgchHJhDEA8MFp0BpCKjMNpm0AxAq/hLEAweoeZ2kzYqMuzKw3qlLnouuYFNhs58tK8a
+	 6P3Xsti5nQarHav6py+RPp5VZMtGsZk7QLfn0yvFd8yuvxFpRpR6nlx/FZfLE/VO1Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743751;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7x7wu8FoKi+O39DzXNIld/qcpRdKaT5MU2Wxdx3g49s=;
-	b=PRjVOHJaeX1ub8ZjUkUYMwuXyU6Ovl9eqdEVjYhsAUXzrIxIsduVHZ6+075Q4IuKIFTX
-	 dMshxVbx4S/MoyJ2HanCkosgbmRZCixY2948xBMIafLHY7lhS65f+P080cN8jsJenXp5I
-	 jx+nEsl/yNubw8dQ5oUFkdEEk21HXPJZX1spWABbrJ5U95diGjUUIHass/f1zyEldlhqp
-	 RZdUXf8FnAGeUC71s0jFuZYn6woyLFjxD2j8NYJzd/PnzN0HQvG+7AqIXxjutedOULLqK
-	 pB4U3cDakFyk3NJ1QXfAvjJ7kntdqRUoWo6BjYVJnTlF1A5RAdSSpy6cNi2zCtlJbpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798747724;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=EP/GMXGkGqPqXrd2wn7ZEB+eVM6NloQKF5SDNQaPRcY=;
+	b=ndslW1Yv5TrqyM8ZJW7Ts8tQsEJG4zh3g6b3Ev1FNJvQt0wKBeVZPK9+Z+zWDechCuD3
+	 LRXZ+biQ9XGy39+Khf0wJ7XFMT9srIq1GvvF5t3wDVzduFSR9i176KbkfdYf2MEaTiZp9
+	 cJ1GA+G07mVgFxH+20oQ0xvCoNMR40zd60ly5bCqUSZULg6IJXnYjs/T9UNjQ0agp+IoK
+	 VKoFw7jWTz4y/6Uj/RvectJFtgIDtGSw0ejwIK3rJ2FRcIXcU3OtqwGr+DNz0ivvDO1hl
+	 Er9WBu9fCutG7chV+RzRH1m3s5dsYOHEVm9vk79jGjQcnl0T/S/VG71BiSylmdm8KOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+Dh1zj8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q3Kq0CgW;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FFC606A31F;
-	Thu, 31 Dec 2026 19:02:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E91606A684
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 20:08:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E91606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+Dh1zj8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5BD81F000CA;
-	Thu, 31 Dec 2026 19:02:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743751;
-	bh=7x7wu8FoKi+O39DzXNIld/qcpRdKaT5MU2Wxdx3g49s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=k+Dh1zj8gLVrIzEj9QDHzGyC6z2U0pE+7glD4rgajanlObnCQ9BbfiEnU4AxBLIIk
-	 qDqLihf8T1mJyMa3Nbdg07qsp1FW633yt/slr/tT+m9oxmGSojmANjwQNvSbIw/YxN
-	 l3Z+TZmj0nc4Vk+By1bsJXi0oW/vlLH0fK0jIloXOukFOX8mSz3Oy5jR4XAX5eZDTL
-	 qB7rhDMIr9py1lFMm4c1I4TdY7reWzAH2dg+qrimHtfXtwIa1SM61NVfbQbvHCqj/8
-	 8qYttfKHDgP3pA0x+Q5r2tuQcIhv6QBAo/Q/UbRyVaSAfEKm0Z0PkeqLCUcsO/ZZet
-	 AU3HvuvKT/sig==
-Message-ID: <sashiko-outbox-294163@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] ASoC: codecs: lpass-va-macro: add SM8750 compatible
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yongyin Meng" <mengslwyts@gmail.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <CAGutVTOvK3yiq8vqosqqeqV=8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com>
-References: <CAGutVTOvK3yiq8vqosqqeqV=8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q3Kq0CgW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=EP/GMXGkGqPqXrd2wn7ZEB+eVM6NloQKF5SDNQaPRcY=;
+	b=Q3Kq0CgWWWENDhYfdrgW0flnGq964UDFiIrrItoVw0GfnQ6PWz8uvAoFq+m7K9
+	2VINH0e6E7NF4jhBBHkHuAu4JdgkF05/EB2frS2D+6khQ1lTfekzz2Rcal02epFa
+	Flg13Ou1FtMiAHh+j/2g93K8WCWaenKY5tkuJdPmbpA60=
+From: Hao Liu <15515732093@163.com>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+ Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
+Subject: [PATCH v4] accel/qaic: bound attach-slice entry processing
+Date: Thu, 31 Dec 2026 20:08:17 +0000
+Message-ID: <d1f717f4337f41808bcfb22e82d99d05.v4.15515732093@163.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -59,77 +57,335 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 19:02:30 +0000
+X-CM-TRANSID:PCgvCgCXHuYztjZrgHAKNg--.1338S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3GrWUZr1DCF43CFW5GFWfKrg_yoWfCFWrpF
+	WrAayjqr4rJrW0gFWqq39rA3WYkwn293yxKry8Ga4ayw1Yvr1Fga4YyFyYkF4rJ34DCFy3
+	tFnFqa4Y9r4UCaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U-FxUUUUUU=
+X-CM-SenderInfo: zprvkiavxtjimztbiqqrwthudrp/xtbDAhYjG2s2tjYe+AAA3X
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] ASoC: lpass-va-macro: Author and Signed-off-by name mismatch
-- [Low] ASoC: lpass-va-macro: redundant SM8750 compatible and wrong
-  modalias claim
---
+The attach-slice ioctl accepts an entry count without an upper bound, then
+copies the entries under SRCU read locks. It maps every slice before
+checking total DBC capacity, so a request that cannot fit still incurs
+the copy and all mappings, extending the SRCU read-side critical section.
 
-commit be267f89462c379482ad88eed3a9ff0d34b910ca
-Author: Yongyin Meng <mengslwyts@gmail.com>
+After validating the device, DBC ID, and GEM handle, reject count > nelem
+with -EINVAL before copying. Copy entries with vmemdup_array_user(). Before
+mapping each slice, precheck its SG range against the remaining capacity,
+then pass that range to the clone helper to avoid a second traversal. Free
+the copied entries with kvfree() after releasing the SRCU read locks.
 
-> ASoC: codecs: lpass-va-macro: add SM8750 compatible
->
-> SM8750 describes the VA macro with:
->
->   compatible =3D "qcom,sm8750-lpass-va-macro",
->                "qcom,sm8550-lpass-va-macro";
->
-> When snd-soc-lpass-va-macro is built as a module, udev matches only the
-> first compatible in the modalias string, so the driver is never autoloaded
-> and the sound card remains deferred with "VA Capture: codec dai not found=
-".
->
-> Add the SM8750 compatible entry pointing to sm8550_va_data so modalias
-> autoloading binds the driver automatically on SM8750 platforms.
->
-> Tested on Xiaomi Pad 8 Pro (SM8750 / piano) with Linux 7.3.11 and
-> PipeWire/WirePlumber.
->
-> Signed-off-by: slwyts <mengslwyts@gmail.com>
+Valid requests still copy entries inside the SRCU read-side critical
+section. This avoids copy and mapping work only for requests that cannot
+fit. The SG walker change is required because the precheck and clone use
+the same range, keeping the capacity count consistent with the clone.
 
-[Severity: High]
-Should the Signed-off-by name match the Author header?  The Author is
-"Yongyin Meng <mengslwyts@gmail.com>", while the trailer uses the handle
-"slwyts" for the same email address, which triggers FROM_SIGN_OFF_MISMATCH
-in checkpatch and violates the DCO guidelines in submitting-patches.rst.
+Fixes: ff13be830333 ("accel/qaic: Add datapath")
+Signed-off-by: Hao Liu <15515732093@163.com>
 
-> diff --git a/sound/soc/codecs/lpass-va-macro.c b/sound/soc/codecs/lpass-v=
-a-macro.c
-> index ee279a21afe17..c6b4716d06b8c 100644
-> --- a/sound/soc/codecs/lpass-va-macro.c
-> +++ b/sound/soc/codecs/lpass-va-macro.c
-> @@ -2247,6 +2247,7 @@ static const struct of_device_id va_macro_dt_match[=
-] =3D {
->  	{ .compatible =3D "qcom,sm8250-lpass-va-macro", .data =3D &sm8250_va_da=
-ta },
->  	{ .compatible =3D "qcom,sm8450-lpass-va-macro", .data =3D &sm8450_va_da=
-ta },
->  	{ .compatible =3D "qcom,sm8550-lpass-va-macro", .data =3D &sm8550_va_da=
-ta },
-> +	{ .compatible =3D "qcom,sm8750-lpass-va-macro", .data =3D &sm8550_va_da=
-ta },
->  	{ .compatible =3D "qcom,hawi-lpass-va-macro", .data =3D &sm8550_va_data=
- },
->  	{ .compatible =3D "qcom,sc8280xp-lpass-va-macro", .data =3D &sm8450_va_=
-data },
->  	{ .compatible =3D "qcom,shikra-lpass-va-macro", .data =3D &shikra_va_da=
-ta },
+---
+v2 to v3: Share SG range traversal between the capacity precheck and
+cloning, and add overflow-safe range validation.
+v3 to v4: Remove the unrelated 4096-entry ceiling, reject counts larger
+than dbc->nelem before copying entries, reuse the prechecked SG range,
+and move kvfree() after SRCU unlocks.
 
-[Severity: Low]
-Is this SM8750 entry needed when qcom,sm8550-lpass-va-macro already carries
-the same sm8550_va_data?  Both sm8750.dtsi and qcom,lpass-va-macro.yaml
-already list qcom,sm8550-lpass-va-macro as the fallback compatible for
-SM8750.
+diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
+index 9ae0a82..cc1b5e9 100644
+--- a/drivers/accel/qaic/qaic_data.c
++++ b/drivers/accel/qaic/qaic_data.c
+@@ -171,48 +171,66 @@ static void free_slice(struct kref *kref)
+ 	kfree(slice);
+ }
+ 
+-static int clone_range_of_sgt_for_slice(struct qaic_device *qdev, struct sg_table **sgt_out,
+-					struct sg_table *sgt_in, u64 size, u64 offset)
++struct qaic_sg_range {
++	struct scatterlist *first;
++	struct scatterlist *last;
++	unsigned int first_offset;
++	unsigned int last_offset;
++	unsigned int nents;
++};
++
++/* Locate the non-empty SG entries covering the half-open range [offset, end). */
++static int qaic_walk_sg_range(struct sg_table *sgt_in, u64 size, u64 offset,
++			      unsigned int limit, struct qaic_sg_range *range)
+ {
+-	struct scatterlist *sg, *sgn, *sgf, *sgl;
+-	unsigned int len, nents, offf, offl;
+-	struct sg_table *sgt;
++	struct scatterlist *sg;
++	u64 end;
++	size_t next_len;
+ 	size_t total_len;
+-	int ret, j;
+-
+-	/* find out number of relevant nents needed for this mem */
+-	total_len = 0;
+-	sgf = NULL;
+-	sgl = NULL;
+-	nents = 0;
+-	offf = 0;
+-	offl = 0;
++	unsigned int len;
++	int j;
+ 
+ 	size = size ? size : PAGE_SIZE;
++	if (check_add_overflow(offset, size, &end) || end > SIZE_MAX)
++		return -EINVAL;
++
++	memset(range, 0, sizeof(*range));
++	total_len = 0;
+ 	for_each_sgtable_dma_sg(sgt_in, sg, j) {
+ 		len = sg_dma_len(sg);
+-
+ 		if (!len)
+ 			continue;
+-		if (offset >= total_len && offset < total_len + len) {
+-			sgf = sg;
+-			offf = offset - total_len;
++		if (check_add_overflow(total_len, (size_t)len, &next_len))
++			return -EINVAL;
++		if (!range->first && offset >= total_len && offset < next_len) {
++			range->first = sg;
++			range->first_offset = offset - total_len;
+ 		}
+-		if (sgf)
+-			nents++;
+-		if (offset + size >= total_len &&
+-		    offset + size <= total_len + len) {
+-			sgl = sg;
+-			offl = offset + size - total_len;
++		if (range->first && end > total_len && end <= next_len) {
++			range->last = sg;
++			range->last_offset = end - total_len;
++			range->nents++;
++			if (range->nents > limit)
++				return -ENOSPC;
+ 			break;
+ 		}
+-		total_len += len;
++		if (range->first)
++			range->nents++;
++		if (range->first && range->nents > limit)
++			return -ENOSPC;
++		total_len = next_len;
+ 	}
+ 
+-	if (!sgf || !sgl) {
+-		ret = -EINVAL;
+-		goto out;
+-	}
++	return range->first && range->last ? 0 : -EINVAL;
++}
++
++static int clone_range_of_sgt_for_slice(struct qaic_device *qdev, struct sg_table **sgt_out,
++					const struct qaic_sg_range *range)
++{
++	struct scatterlist *sg, *sgn;
++	struct sg_table *sgt;
++	unsigned int offf;
++	int ret, j;
+ 
+ 	sgt = kzalloc_obj(*sgt);
+ 	if (!sgt) {
+@@ -220,33 +238,42 @@ static int clone_range_of_sgt_for_slice(struct qaic_device *qdev, struct sg_tabl
+ 		goto out;
+ 	}
+ 
+-	ret = sg_alloc_table(sgt, nents, GFP_KERNEL);
++	ret = sg_alloc_table(sgt, range->nents, GFP_KERNEL);
+ 	if (ret)
+ 		goto free_sgt;
+ 
+ 	/* copy relevant sg node and fix page and length */
+-	sgn = sgf;
++	sgn = range->first;
+ 	for_each_sgtable_dma_sg(sgt, sg, j) {
+ 		memcpy(sg, sgn, sizeof(*sg));
+-		if (sgn == sgf) {
++		if (sgn == range->first) {
++			offf = range->first_offset;
+ 			sg_dma_address(sg) += offf;
+ 			sg_dma_len(sg) -= offf;
+ 			sg_set_page(sg, sg_page(sgn), sg_dma_len(sg), offf);
+ 		} else {
+ 			offf = 0;
+ 		}
+-		if (sgn == sgl) {
+-			sg_dma_len(sg) = offl - offf;
+-			sg_set_page(sg, sg_page(sgn), offl - offf, offf);
++		if (sgn == range->last) {
++			sg_dma_len(sg) = range->last_offset - offf;
++			sg_set_page(sg, sg_page(sgn), range->last_offset - offf, offf);
+ 			sg_mark_end(sg);
+ 			break;
+ 		}
+-		sgn = sg_next(sgn);
++		do {
++			sgn = sg_next(sgn);
++		} while (sgn && !sg_dma_len(sgn));
++		if (WARN_ON_ONCE(!sgn)) {
++			ret = -EINVAL;
++			goto free_table;
++		}
+ 	}
+ 
+ 	*sgt_out = sgt;
+-	return ret;
++	return 0;
+ 
++free_table:
++	sg_free_table(sgt);
+ free_sgt:
+ 	kfree(sgt);
+ out:
+@@ -390,13 +417,14 @@ static int encode_reqs(struct qaic_device *qdev, struct bo_slice *slice,
+ }
+ 
+ static int qaic_map_one_slice(struct qaic_device *qdev, struct qaic_bo *bo,
+-			      struct qaic_attach_slice_entry *slice_ent)
++			      struct qaic_attach_slice_entry *slice_ent,
++			      const struct qaic_sg_range *range)
+ {
+ 	struct sg_table *sgt = NULL;
+ 	struct bo_slice *slice;
+ 	int ret;
+ 
+-	ret = clone_range_of_sgt_for_slice(qdev, &sgt, bo->sgt, slice_ent->size, slice_ent->offset);
++	ret = clone_range_of_sgt_for_slice(qdev, &sgt, range);
+ 	if (ret)
+ 		goto out;
+ 
+@@ -972,46 +1000,54 @@ static int qaic_attach_slicing_bo(struct qaic_device *qdev, struct qaic_bo *bo,
+ 				  struct qaic_attach_slice_hdr *hdr,
+ 				  struct qaic_attach_slice_entry *slice_ent)
+ {
++	struct qaic_sg_range range;
+ 	int ret, i;
+ 
+ 	for (i = 0; i < hdr->count; i++) {
+-		ret = qaic_map_one_slice(qdev, bo, &slice_ent[i]);
+-		if (ret) {
+-			qaic_free_slices_bo(bo);
+-			return ret;
++		if (bo->total_slice_nents > bo->dbc->nelem) {
++			ret = -ENOSPC;
++			goto free_slices;
+ 		}
++
++		ret = qaic_walk_sg_range(bo->sgt, slice_ent[i].size,
++					 slice_ent[i].offset,
++					 bo->dbc->nelem - bo->total_slice_nents,
++					 &range);
++		if (ret)
++			goto free_slices;
++
++		ret = qaic_map_one_slice(qdev, bo, &slice_ent[i], &range);
++		if (ret)
++			goto free_slices;
+ 	}
+ 
+ 	if (bo->total_slice_nents > bo->dbc->nelem) {
+-		qaic_free_slices_bo(bo);
+-		return -ENOSPC;
++		ret = -ENOSPC;
++		goto free_slices;
+ 	}
+ 
+ 	return 0;
++
++free_slices:
++	qaic_free_slices_bo(bo);
++	return ret;
+ }
+ 
+ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_file *file_priv)
+ {
+-	struct qaic_attach_slice_entry *slice_ent;
++	struct qaic_attach_slice_entry *slice_ent = NULL;
+ 	struct qaic_attach_slice *args = data;
+ 	int rcu_id, usr_rcu_id, qdev_rcu_id;
+ 	struct dma_bridge_chan	*dbc;
+ 	struct drm_gem_object *obj;
+ 	struct qaic_device *qdev;
+-	unsigned long arg_size;
+ 	struct qaic_user *usr;
+-	u8 __user *user_data;
+ 	struct qaic_bo *bo;
+ 	int ret;
+ 
+ 	if (args->hdr.count == 0)
+ 		return -EINVAL;
+ 
+-	if (check_mul_overflow((unsigned long)args->hdr.count,
+-			       (unsigned long)sizeof(*slice_ent),
+-			       &arg_size))
+-		return -EINVAL;
+-
+ 	if (!(args->hdr.dir == DMA_TO_DEVICE || args->hdr.dir == DMA_FROM_DEVICE))
+ 		return -EINVAL;
+ 
+@@ -1037,18 +1073,23 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
+ 		goto unlock_dev_srcu;
+ 	}
+ 
+-	user_data = u64_to_user_ptr(args->data);
+-
+-	slice_ent = memdup_user(user_data, arg_size);
+-	if (IS_ERR(slice_ent)) {
+-		ret = PTR_ERR(slice_ent);
+-		goto unlock_dev_srcu;
+-	}
+-
+ 	obj = drm_gem_object_lookup(file_priv, args->hdr.handle);
+ 	if (!obj) {
+ 		ret = -ENOENT;
+-		goto free_slice_ent;
++		goto unlock_dev_srcu;
++	}
++
++	if (args->hdr.count > qdev->dbc[args->hdr.dbc_id].nelem) {
++		ret = -EINVAL;
++		goto put_bo;
++	}
++
++	slice_ent = vmemdup_array_user(u64_to_user_ptr(args->data), args->hdr.count,
++				       sizeof(*slice_ent));
++	if (IS_ERR(slice_ent)) {
++		ret = PTR_ERR(slice_ent);
++		slice_ent = NULL;
++		goto put_bo;
+ 	}
+ 
+ 	ret = qaic_validate_req(qdev, slice_ent, args->hdr.count, obj->size);
+@@ -1092,11 +1133,8 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
+ 	list_add_tail(&bo->bo_list, &bo->dbc->bo_lists);
+ 	srcu_read_unlock(&dbc->ch_lock, rcu_id);
+ 	mutex_unlock(&bo->lock);
+-	kfree(slice_ent);
+-	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
+-	srcu_read_unlock(&usr->qddev_lock, usr_rcu_id);
+-
+-	return 0;
++	ret = 0;
++	goto unlock_dev_srcu;
+ 
+ unprepare_bo:
+ 	qaic_unprepare_bo(qdev, bo);
+@@ -1106,12 +1144,11 @@ int qaic_attach_slice_bo_ioctl(struct drm_device *dev, void *data, struct drm_fi
+ 	mutex_unlock(&bo->lock);
+ put_bo:
+ 	drm_gem_object_put(obj);
+-free_slice_ent:
+-	kfree(slice_ent);
+ unlock_dev_srcu:
+ 	srcu_read_unlock(&qdev->dev_lock, qdev_rcu_id);
+ unlock_usr_srcu:
+ 	srcu_read_unlock(&usr->qddev_lock, usr_rcu_id);
++	kvfree(slice_ent);
+ 	return ret;
+ }
+ 
 
-The commit message says udev only matches the first compatible, but
-of_modalias() includes every compatible with a C prefix and do_of_entry()
-emits of:N*T*Cqcom,sm8550-lpass-va-macro.  The T* wildcard already matches
-preceding compatibles, so autoloading works via the existing SM8550 entry.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CAGutVTOvK3yiq8vqos=
-qqeqV=3D8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com?part=3D1
