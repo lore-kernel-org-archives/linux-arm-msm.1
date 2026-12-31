@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798751565;
-	b=lHvzVhcQXux5eFQ7vhsrTcD+zsYl6SnEgqw4PDodV7rvJQYXGB7K6C9bfANiwfmA3LUX
-	 waICrEObU/tSdVVbcrsQBISL4t1yN0zOPVc6YYhTJZ15wpqdm4zzbz1RlJrbGZWyT/f89
-	 8ifYmIuhcwzG3yXDaEWrS5n2nnn05UwWZ6knsX1jcalj1iDYR/rF8ftbFKI5ZOFkHthK7
-	 0mKMYPqPPVvFGxW2jB6EH02hEGNItYTidSF2bnUJuvdDI0WtIHb8Z8O5J22fPaQcg1cfh
-	 ECz36KUrKal0zF5wmNhlHnFvH4gLDEu6DQmKfffwZS7nkTa5ZysO8hhSiu5gLHJtBgw==
+	t=1798752899;
+	b=1rUJaBUK5kBHx8RJbCY/4qQW7qtIOibrnsARcihxxNm1RaEF15XhfG7dYJnWXN8GtV8d
+	 SE9tQzEQw99nSBmlohJ/AZqFFxIEY6w/xWfhqVU+8HgL1Ow6U20PPrG6nPiqjacx06CJh
+	 sVBW9emeYPatSnCBz9o3z0fzexkl/jo+xy5oc32kCpA7eeObXBFc7BOoQlpnMmBhQNFMB
+	 Bt64JX2gpDaDWnCXAhNflGqx4vr6HSeP1eF/5/ymodOrFCHbM3K/OxMGrA2uMhvWLkKvB
+	 JgV7QilZh1z2tcJkUVTSJjbk6kWcqYB5NWopfqU93oZ7ptrj5JKhK7BjuM4/y8I/XOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798751565;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RewyVPE+J+i/4kY0H/hPXuCvF8WhxWNB6D+DSCQIIac=;
-	b=qjBlTwg7J6HfYDs2RSvZpEtgDVSgXvovClpmomkiEj7nTjPKT9Of7gLSmOnhZEz7UI+t
-	 K7dbEEAATNTeytGJN97U5YyXFBIl5OEu/5k6eVyqg+/1wnTXm7LP9Me3JwSVX+cHwgyXP
-	 3OaEVZlhLsZVhvpOanxSMIXz9Zol0DBoj0Gh2qtGm4mHUFuu3FzrlcfdOVimi6DMZjVlA
-	 gmOMwKhdYwvTK1h6OiLnEeBVj4CJ4jN5Ss7fn5wKnxFMjD36gW7rpDgOmC20KqE0EPeCb
-	 SjMwu9s0UBtsO+Q7q8LooJQHMdmdfgPIcJupVxJe186XGYN5qmkFaQ3Esm6THzsi23Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798752899;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=knwROJ5NtsLJvLllKtj9phJucXnyyiP09T41hPOSiwE=;
+	b=Ev8/ey7pq+2VLAyC7MSAuvCFOEJcZoNFz/o76fKaos2nmfhaGTThscy76W7vEgaOFFGe
+	 1kdM4aIXBpApEF9AE35etuHxLPjQ8SdtnXLJCeTW3kHrEK7pHnrfgHiIi6h2bMk0XjUXV
+	 s70KWzXgSITy3PaxY0uQfZU5yywGidHTQ8xHyAgtWIvcmYWE91An7AdDXw9hI4PR6Cr4z
+	 lVaU5QJJd4fmsqB6auRxOpg55u/UN8sopghlAkhJUA68diUAopnflQclSrmZ20j8dqcUQ
+	 FcdUwpUGJdJP49dqA/9UaEVHnHLi3oulhHdETb5hwW0AaRKE9DlyHbBhyqLzBTSjpBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NoS8Nqs/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMumJAU+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41AC9606A685;
-	Thu, 31 Dec 2026 21:12:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B166606A31F
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 21:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoS8Nqs/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FE9B1F000D0;
-	Thu, 31 Dec 2026 21:12:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMumJAU+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B641F000C4;
+	Thu, 31 Dec 2026 21:34:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798751565;
-	bh=RewyVPE+J+i/4kY0H/hPXuCvF8WhxWNB6D+DSCQIIac=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NoS8Nqs/obao1teGz+Q8JXTO6va5RTONiUUqI2V0wcPXlmWiimOg/pX+Ecx/AUZME
-	 LPZVo6o8Y+48o0P8+MpYhR7szDUnOEFPYCSVeZFKUIBOAtFaSnIgbqHaauB4Ll87v2
-	 4nWQH4oERMJaHnQ08s9drjFS5x9RD95nrorZIfJvpvhFbWeUIIuZog0Ez767YRPTYK
-	 JNTMo71ifNVaB311O82FlsnniAsRmOdnhdpWnjaKcv62sqODdNROh48hd/oJ5Kk//B
-	 bzj6la1GM3F+tqPdpkPZF1mDzKSuVJ31510k6yT19d9oeq9sZJuK+1NIb+uqvwK1nO
-	 +86mfG1NGTxKg==
-From: Sasha Levin <sashal@kernel.org>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/4] power: supply: lenovo_yoga_c630_battery: fix oops when the probe fails
-Date: Thu, 31 Dec 2026 16:12:38 -0500
-Message-ID: <20261231211241.900903-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261231211241.900903-1-sashal@kernel.org>
+	s=k20260515; t=1798752898;
+	bh=knwROJ5NtsLJvLllKtj9phJucXnyyiP09T41hPOSiwE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gMumJAU+u8j/aBNesElJn+p36iYIUelEhQ80JIE64Q8duqKPVuEp7w2Vw8xUUmEOT
+	 3UalT50KhDXfFraa1yNcVzErzxm0bf+fXBzhhb8PkzMMbkhzGoOoEh504H7HD9pdhF
+	 Ov6PrWvsh2Mc1318rRzu1EOgaHBwY/m080Hysidr+jwxNKAnw/cPhGBIUeaedfRl9o
+	 gn+gEQLYt/C8enWFa9vS+Vj5u1W2rUNRFO6qBLpNAO4YZXkJ/nz9os2Ut/QZovpNpW
+	 IbdBNorzDeXqwl0uRbao61rMFyDJozpZQpc+gMOjujtk8LLWWKKxigCpWrfoNqC7zt
+	 eJDSoiPQRS6EA==
+Message-ID: <sashiko-outbox-294282@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] power: supply: lenovo_yoga_c630_battery: fix
+ deadlock on unit change
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Sasha Levin" <sashal@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20261231211241.900903-2-sashal@kernel.org>
 References: <20261231211241.900903-1-sashal@kernel.org>
+ <20261231211241.900903-2-sashal@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -63,53 +61,89 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 21:34:58 +0000
 
-If the EC does not answer when the driver is probed, or if the battery
-supply cannot be registered, yoga_c630_psy_probe() jumps to
-err_unreg_bat and calls power_supply_unregister() for a supply that was
-not registered. ecbat->bat_psy is NULL in the first case and an error
-pointer in the second, so the probe oopses instead of failing. In a VM
-with an emulated EC that did not answer:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] power: supply: wrong-unit reads before old bat_psy unregister
+--
 
-  BUG: KASAN: null-ptr-deref in power_supply_unregister+0x22/0x130
-  Write of size 4 at addr 000000000000061c by task (udev-worker)/177
-  Call Trace:
-   power_supply_unregister+0x22/0x130
-   yoga_c630_psy_probe+0x325/0x3f0 [lenovo_yoga_c630_battery]
-   really_probe+0x2ac/0x680
+commit 949473112d68fa6990b2ab23925d685681bcba0b
+Author: Sasha Levin <sashal@kernel.org>
 
-Return the error. There is nothing to undo at these two points: the
-adapter supply is device managed.
+power: supply: lenovo_yoga_c630_battery: fix deadlock on unit change
 
-Found while analysing a report from slockdep, a static lock-order checker.
+This commit releases ecbat->lock before unregistering and re-registering
+ecbat->bat_psy in yoga_c630_ec_refresh_bat_info(), and moves the initial
+battery registration out of the lock in yoga_c630_psy_probe().
 
-Fixes: db9cc848128e ("power: supply: lenovo_yoga_c630_battery: add Lenovo C630 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/power/supply/lenovo_yoga_c630_battery.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/drivers/power/supply/lenovo_yoga_c630_battery.c b/drivers/po=
+wer/supply/lenovo_yoga_c630_battery.c
+> index a083e22d3b516..01d356bd538bd 100644
+> --- a/drivers/power/supply/lenovo_yoga_c630_battery.c
+> +++ b/drivers/power/supply/lenovo_yoga_c630_battery.c
 
-diff --git a/drivers/power/supply/lenovo_yoga_c630_battery.c b/drivers/power/supply/lenovo_yoga_c630_battery.c
-index 01d356bd538bd..7afc3d6e655ec 100644
---- a/drivers/power/supply/lenovo_yoga_c630_battery.c
-+++ b/drivers/power/supply/lenovo_yoga_c630_battery.c
-@@ -459,12 +459,12 @@ static int yoga_c630_psy_probe(struct auxiliary_device *adev,
- 	scoped_guard(mutex, &ecbat->lock) {
- 		ret = yoga_c630_psy_update_bat_info(ecbat);
- 		if (ret)
--			goto err_unreg_bat;
-+			return ret;
- 	}
- 
- 	ret = yoga_c630_psy_register_bat_psy(ecbat);
- 	if (ret)
--		goto err_unreg_bat;
-+		return ret;
- 
- 	ret = yoga_c630_ec_register_notify(ecbat->ec, &ecbat->nb);
- 	if (ret)
--- 
-2.53.0
+[ ... ]
 
+> @@ -386,16 +387,21 @@ static void yoga_c630_ec_refresh_bat_info(struct yo=
+ga_c630_psy *ecbat)
+>  {
+>  	bool current_unit;
+> =20
+> -	guard(mutex)(&ecbat->lock);
+> -
+> -	current_unit =3D ecbat->unit_mA;
+> +	scoped_guard(mutex, &ecbat->lock) {
+> +		current_unit =3D ecbat->unit_mA;
+> =20
+> -	yoga_c630_psy_update_bat_info(ecbat);
+> +		yoga_c630_psy_update_bat_info(ecbat);
+> =20
+> -	if (current_unit !=3D ecbat->unit_mA) {
+> -		power_supply_unregister(ecbat->bat_psy);
+> -		yoga_c630_psy_register_bat_psy(ecbat);
+> +		if (current_unit =3D=3D ecbat->unit_mA)
+> +			return;
+>  	}
+> +
+> +	/*
+> +	 * Not with the lock held: power_supply_unregister() waits for the
+> +	 * readers of the properties, and they take the lock.
+> +	 */
+> +	power_supply_unregister(ecbat->bat_psy);
+> +	yoga_c630_psy_register_bat_psy(ecbat);
+>  }
+
+[Severity: Low]
+Can concurrent readers on the outgoing bat_psy now observe capacity values
+in the wrong unit before power_supply_unregister() runs?
+
+CPU0 (EC irq thread)              CPU1 (reader on old bat_psy)
+yoga_c630_ec_refresh_bat_info()
+  lock(&ecbat->lock)
+  yoga_c630_psy_update_bat_info()
+    ecbat->unit_mA =3D true
+    ecbat->design_capacity =3D ...
+                                  power_supply_get_property()
+                                    yoga_c630_psy_bat_get_property()
+                                      lock(&ecbat->lock)  (blocks)
+  unlock(&ecbat->lock)
+                                      unlock(&ecbat->lock)
+                                      val->intval =3D ecbat->design_capacity
+                                      <-- uAh returned as ENERGY_FULL_DESIGN
+  power_supply_unregister(...)
+
+yoga_c630_psy_bat_get_property() shares switch cases for
+POWER_SUPPLY_PROP_CHARGE_* and POWER_SUPPLY_PROP_ENERGY_* without checking
+that psy->desc still matches ecbat->unit_mA.  Once ecbat->lock is dropped,
+readers queued during the 100 ms info refresh (or arriving before
+power_supply_unregister() takes psy->epc_sem) complete on the old
+descriptor and return uAh values for ENERGY_* properties, or vice versa.
+
+Checking ecbat->unit_mA against the requested property (or psy->desc) and
+returning -ENODATA on a mismatch would prevent reporting values in the
+wrong unit during the transition.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231211241.9009=
+03-1-sashal@kernel.org?part=3D1
