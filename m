@@ -1,66 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682370;
-	b=DXln5gqT+Q9eObXu3ungZEebjeal03eaFaDAOVFlbwLl4wdsl4HT2SglH0cwfKWtulVb
-	 Bb6gq9CgJHq9eg4Da96U7jGhV1p9toZwRcWiM4C5CN0DoM6HKlwShVgt8RXNp+UQRLNHV
-	 lLQXPD079QBZkhRp+Pe70gdOrzejjRTPRIzqR6ms1jhyamFMAkqa0DLQtNCdzWMdjufLM
-	 UaYjlLYUkH6tdhDvWuVG33FH2tzQnZICjbzwn4Pq6kUOOXw1Vg2pb5ZgmZfnduLyPvi0W
-	 bYEERG6JhE7HSs3go95O4S/PLdHwNDnDWYm/uFKCq0idQtEGz+8G5O802pjcVZxfOIw==
+	t=1798683579;
+	b=wkOJCoGzAs6GSaAFC0XxgaRiN1cf0s7FrszoqhfvpPwZxmTnAyZ+d7mKQn2QiKr6H0vX
+	 trJHPfGnIZBKlEAZj11xKOynhfjQguxLcHKUmFLFwEt9oS1eSs69eE2bZBu62erzfb6jA
+	 s3Bqvg/thQXaury8qFMN1XyfmG72/UJAW1g2oT/g/6O2+0HGJyXqOJDB4j/xmtwMsjhzX
+	 /lD+2LDfJNrZLnTLPyUijCoHHCQXkHaPX7JKwRkso2GHpSq5kQZHFhAFiPz/y+jZlpg7w
+	 20mR1WrkqXcS24xEtMMdyVA9hopKo0KeNwEPKWHD4oT6oHSkuUPIiIsv13MaY9zNkpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682370;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GlLD2qkQsoXrJyK941Q4/2WmZ7dIv9uATZJ0OcFwJBw=;
-	b=i5D+H73hCpj7iuCAFKtrd9+uzskEr693ww0DN2ttBCkNPU9uDu0lprE6Jd3UMztCWhNX
-	 irRpqUqMIeNi9ihlEAmKSz80GfVSWCUCX0CMCow3rcom4xX3XRluPi3evI1dQUMB3IdLy
-	 Uu+lkWSfwJS4q3ttxP0gqkYPHpicxt0GoFD5l7euqKupmhbwWLvuCVAgaaCdRCV5PNYqv
-	 rPeP75Ij0ttcz4qgdZFrjFNjsCLawTIZ7TcaXPKNQzSFCa5TeQsJqLJMRonfMz90QUh6v
-	 iDSgE2Gl5QqsnffPTLlha7C4LrevDYt9Fbkz/pcgcNUetv+8Z10YdpP3JfmkjrgbUtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683579;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=RTl3+RxcK5Mp9xMc+5SRjg/8opiJaybAahl+WR6jfWQ=;
+	b=oFLpNhPXKJPtx3I+hk7uu3r+qVCSnP4cLOeBfsEpsnH5srEn3FkBPNr6h5YuQv0/BHqf
+	 7FH/Zj43n0HpxWvVLmIppDh1CzBarNoL7VJU8jN3gpMG0XY6brXM+2D7S5wdF6e3hs11H
+	 5gUJNTg6nUvpvh8ZsNdElzM3xn0sHcy7wPqJ88UUrx5/1CZTrsk+YyPKod04+8eZYhHbr
+	 o8NNpV/obHe5drcHBiZ90oxBr10i82ho1qKidefHCuahqKIHyTwMtQXeZyiPNm+z8i9Al
+	 mZ6I+HEqmFHWBNTFUhQcDmwTRj+TkDrCNkGPl9Ao/E/aBEZuLChVwJkyBPOs8bQ1++g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=gxrvIWa7;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	dmarc=pass header.from=bydra.dev;
+	spf=pass smtp.mailfrom=bydra.dev;
+	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=GpCjH+NE;
+	arc=none smtp.remote-ip=136.175.108.184
+Received: from mail-108-mta184.mxroute.com (mail-108-mta184.mxroute.com [136.175.108.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F833606A683;
-	Thu, 31 Dec 2026 01:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F833606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FD1606A684
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 02:19:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FD1606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=gxrvIWa7
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4k099X6vqSz1XMfsM;
-	Thu, 31 Dec 2026 01:59:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1798682366; x=1801274367; bh=GlLD2qkQsoXrJyK941Q4/2Wm
-	Z7dIv9uATZJ0OcFwJBw=; b=gxrvIWa7nwzO0ZEWLHMjuy5svc58L2o7epOOf2bZ
-	zaTxS0sSZEox389BkMySWAPi3X9h9bsQ8kzTEWLO2LHLfXFTUBRYpMTmmsnbWJXf
-	v6jmNsP8y4KLaVBB6uFmfJfcGvFYqjoXFbWJEUnTaLyeiOS/HYmLR/1Gp+Zmi/mM
-	JpBG6+S+hsH+RJG954mtxfP7S1MTWxDEkufex80ahZwkMmFMSlpcnrHIPpP4Sq8x
-	FFfRZlEESZnKLq87QwY+VCJVHg7kKpnugGSWyGfUzzqSk/Tc9a5GD1jCAXPpUhyQ
-	LGnwRj3a7wq/HL6Iq81aaNP0/mtzPg33fA+uC/WHKu57tQ==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id VqLnBoc-fLTi; Thu, 31 Dec 2026 01:59:26 +0000 (UTC)
-Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4k099V2TB7z1XMYJf;
-	Thu, 31 Dec 2026 01:59:26 +0000 (UTC)
-Message-ID: <738a03ec-afed-4091-8f15-c78a80be91c9@acm.org>
-Date: Wed, 30 Dec 2026 17:59:23 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=GpCjH+NE
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta184.mxroute.com (ZoneMTA) with ESMTPSA id 1a2c9e5240b000b42b.00c
+ for <linux-arm-msm@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Thu, 31 Dec 2026 02:19:27 +0000
+X-Zone-Loop: 28ead3e7f513139e06b1809d1c6f379f587c8d24cb33
+Received: by filter007.mxroute.com (Postfix) id 4k09cT14vmzWZk2;
+	Thu, 31 Dec 2026 02:19:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
+	s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=RTl3+RxcK5Mp9xMc+5SRjg/8opiJaybAahl+WR6jfWQ=; b=GpCjH+
+	NE4Uz6xI+ZVSaUG7Y7yrS+JehMhmr+cRD+BB6GN7zXwdClmerlfi2B84yDoPoLKiuQk1NbY7z0gwb
+	iFpIFgxEmoW07yMsJMC5ONDkF4LP/MpebPtUJwRtbNTPauA0voftLWsTjvcFvHA5LsmoRVyGtIC32
+	oDImBmVIcX6BYS5CZgOsp0CYkT52fyBOKZiuy/1QJsKAMreWaatqRPdq1nq+pVMGvMN59Hez3hGKh
+	OEJ8xAL6S6PvCd34AMTqf+1sE92C+u+9OuhGqLYRZDYfeRbC1RPwmg50/3WxvsDCfej7QJOCZ3eUo
+	dnkiGEfRDCNK9AyZdadQ2/5sXTyg==;
+Received: from submission.mxroute.com
+	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <oss@bydra.dev>)
+	id 1xj5l7-0000000BpAV-0ShJ;
+	Thu, 31 Dec 2026 03:19:17 +0100
+From: Dra <oss@bydra.dev>
+To: SignKirigami <prcups@krgm.moe>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 2/4] clk: qcom: Add the Netrani global clock controller
+Date: Thu, 31 Dec 2026 13:18:38 +1100
+Message-ID: <20261231021840.36523-1-oss@bydra.dev>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261230-netrani-clock-v3-v4-2-d9c833c70099@krgm.moe>
+References: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe> <20261230-netrani-clock-v3-v4-2-d9c833c70099@krgm.moe>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -70,32 +89,44 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] scsi: ufs: core: serialize MCQ abort and completion
- handling
-To: crimson1984@foxmail.com, Alim Akhtar <alim.akhtar@samsung.com>,
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
- <20261230-ufs-mcq-qcom-fixes-v1-1-dd133bd72a8e@foxmail.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-1-dd133bd72a8e@foxmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: oss@bydra.dev
 
-On 12/30/26 4:36 AM, Sirius Crimson via B4 Relay wrote:
-> In MCQ mode, neither blk_mq_rq_state() nor SCMD_STATE_COMPLETE reliably
-> distinguishes a timed-out request that is still owned by the MCQ
-> completion path from one that has already finished scsi_done():
+Hi SignKirigami,
 
-Why is this patch necessary? The SCSI core already serializes regular
-completions and error handling.
+> +static struct gdsc gcc_pcie_0_gdsc = {
+> +	.gdscr = 0x7b004,
+
+Should this GDSC use .collapse_ctrl = 0x62128 and
+.collapse_mask = BIT(0)?
+
+Motorola's Parrot DT enables gcc_pcie_0_gdsc [1] with a separate
+collapse vote at 0x162128, bit 0 [2]. The GCC base is 0x100000.
+With VOTABLE alone, gdsc_update_collapse_bit() still updates
+SW_COLLAPSE at 0x7b004.
+
+Commit 7e77a3926529 ("clk: qcom: gcc-sm8550: use collapse-voting for
+PCIe GDSCs") addressed a similar case where firmware could leave a
+vote in place. I see gcc-sm4450.c also uses the GDSCR directly.
+Do you know which register the firmware uses on Netrani?
+
+On the two register questions from Sashiko, Parrot [3] has the same
+asymmetry as v4. The SE5 dividers are at 0x2774c and 0x28744, and
+the QSPI0 halt registers at 0x27744 and 0x28748.
+
+Parrot also uses BRANCH_HALT for all five CLKREF_EN clocks, while
+gcc-sm4450.c uses BRANCH_HALT_DELAY at the same offsets. Have you
+observed bit 31 change on disable with v4 on portov?
+
+The static frequency rows selected by all 28 clock sources that use
+tables match Parrot, as do all 27 reset mappings. I compared the
+sources with help from Claude Code and Codex.
+
+I haven't performed any hardware testing.
+
+[1] https://github.com/MotorolaMobilityLLC/kernel-devicetree/blob/64a11ce2c479de36e0fb0a4bc036cfd2780cd182/qcom/parrot.dtsi#L2693-L2699
+[2] https://github.com/MotorolaMobilityLLC/kernel-devicetree/blob/64a11ce2c479de36e0fb0a4bc036cfd2780cd182/qcom/diwali-gdsc.dtsi#L129-L149
+[3] https://github.com/MotorolaMobilityLLC/kernel-msm/blob/b51ed36a9427c98d59eec120854b9c68611fdefe/drivers/clk/qcom/gcc-parrot.c
 
 Thanks,
-
-Bart.
+Dra
