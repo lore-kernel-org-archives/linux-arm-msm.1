@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798710174;
-	b=Ir1NKYGCatousYqh6vHwFA2fdA6npb3p+Jk2iHdGIu1MCySAG1vRL6NTW0lDGKpalSfF
-	 JNMUd2x0QKOmyE394vxM2LktZWWr76B7UCvm9ONmg71mZAUGv/F2CFAjTWGtJNW0dJ/tm
-	 PZOVnJhr3p3Ne4qfGIAJSXTXLuvt0gMbgI5Z5wnvdX11GofxcwFCro89ape9jp7edm9rU
-	 Sny8aQeaTJkmUs99iJYBofYUiKIZ1dqPZDKjNhFppWOL3xcacpsrxLgsdpa1gDTadZYHI
-	 FUQqMzQA911yKuoPtuq6yAU+R3MNxNskVNxgevJupbLRkJBvgqEwgybk/62yfy0Wh9Q==
+	t=1798710177;
+	b=SQV71aovTev/B+ri70chXGNkvSACy9i30rGIK8dwykR800vhZSb3SGPo9bkUJ9GEbmBV
+	 vmP7YBL02PkZFM6lH0GzKmIFAtnaxmGIX3AurSJz36Dwyl0e1RfJOVndBk7dCz7ZAUReQ
+	 bMC1M1SEupAk6iaHir1Q7I0XJk2/RTNH7nXdiNnFAJao+NQ/acNE3IyLAzVQ7L2QKafFu
+	 nbO4A/jWNZCjVki16/dI2MJMkM9fOK1B/BLhzAlRQWywE6LhZh6pCMKh5KMSSIju8+Ytd
+	 03Wp3NsjbUQurJCb/cePoe5aLfo6UiEE67q70ooKCiDzGcvQRxAJ+8tRHJOWUynJB3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710177;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Nq5rVgry3PyTjAvFpg/yfFzY8PEF80kZIMrFgS408cE=;
-	b=m48Gii7q6yyEkwb/SWOq1TVNrfhypMKwrrAJUMcpnmLPGjhvqt9266/7feuTQxiAED+L
-	 5NUCNFKRIwN8GaC8UkninchhjUO2hQtxTAa9TCo0n2Cl1F+K/94YryrcJy+UADpk+winP
-	 Ol1vBJHy9T3ltkELiXk+6TufmHK4yCOP2okSUgdl+CUt7yeVC+lyd/BblZz02DD/YiX/S
-	 wRs46HkMQ3rjVb3muQnHwYWwMxbVXHf1ARLwKpF4VAe6sK5pH04g2J/hWUj72XEUNlrnJ
-	 f2kuaKqSVA3M2NOteKmdJqkJeAVjAN+KzMkJR1Ra2TiRz6A88jca0WvYm4rIdWKkXiA==
+	bh=o4i/rey6lK8voR/Zj01uPc5TLkdC2eHzQGilEHsWS/U=;
+	b=ueavzGWQggQbh9lc+TJrkI7oTXunTSF8EqURfSpWWINuvOEWyVTOIZl6gU/HFWNY6xa2
+	 DCErSXTnorDxxmiGvsNLfJWv7xIOYThLGn6Yco2gG4tXX/OFam/CcX8gwb/fWRRSVUJOZ
+	 fwmyHALgkGfH8loApFXxFsIS4sbF1JsiElYqYUb8w/cZ2RPVUCGHmxu3D2cx/W4lIOUf6
+	 0ikCGPv30fLXrClHH87Ca2n5lqu0T6fIgwA0tIDF5kXBcf4XJtLZKLIGTIIHewHbUQgWY
+	 ADw0FYTtAjmVJNgKMhV8uGTlBVgNqelbM3s0jpiY6NlFcelYbEntZD5+KqEABEyH0vQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLHPgg3p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9FIdF+Y;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF7A606A69A;
-	Thu, 31 Dec 2026 09:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C3C606A6AB;
+	Thu, 31 Dec 2026 09:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLHPgg3p
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9FIdF+Y
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798710174;
-	b=0T/r+XLYAUoUnDxZ/qp1FZd/3o/5jedUtMKZ+V2DgBZt8b7CK9IAUKimjWcW1q0uzfNP
-	 0p1SVeGG5Lkrg6Wv0v7SSBVqDQpJ8XeYmzAZ6mUc5a28vOlk1HVWAuZGiPHYz7NYEee8Q
-	 kJkR+yEZFlirBJCd0vq5vDAy7w21vFWLXp2i0y6bwEsUHoVFXm6Lhzndjb8VHVNiqbodc
-	 ySPiUukxTAq6Gt28YnAFsqN5PigiQ5n2RujNdP74TB/ZfkDiRswVIbx7fTnKDV3du2Che
-	 tGcOWPlalj+nQUzjeiXMhH7dSM5ubBepNzBUssLaa2akX/IbxTmyb3ZlzDpnPV9x9WQ==
+	t=1798710177;
+	b=GR+8Rff3tnKUgKaVpMVRdaMuCj2LkatMqAXTiBOGkTw+OclUQx67WDoFym9tLjdX3FyG
+	 ZDcl7ZuaCyPltkPVjZtQA5qFXVPloaAg2Fr50X4ZzxqdzNlc2jfuxBTZcBc+UOinOxcX1
+	 uR0WP8FrL0mg0SY/r8Qv5gZPu96ijnUty4vJQ6/sc1LLFdbd33dwVMk3MsUqBDI5O55vr
+	 jPaDxVDpaDBkaM/kbxcCiLJ/sDSiwcgRfn3RGxBFjaCLqcjrBVzDxVjVChq6zlgwiAKyI
+	 3zFZCR1+HI2jIILOxpDu/P269R17JGo/xfx8pQ7UQRaR6Co4pZnDCpYqK0DuzaB0Y6A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798710174;
+	c=relaxed/relaxed; t=1798710177;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Nq5rVgry3PyTjAvFpg/yfFzY8PEF80kZIMrFgS408cE=;
-	b=QyfCdOO9NO+Oh5nd9tehl0PPrSdwaG7te27+nDp3bN+Cf76PkKCmFRs3g0SttP/MHtMt
-	 QwW1uTupt5VG3FLpzdARyfjnL+ltySn1D/A4l3rXUHBQoEDSuIiSl5/2vvZKjP5tXgqxd
-	 NHG7UhNAowF0S6uUHqfa5f0S4+z8xm5/OevWyiFE5XditkpFoQDsyNDEZ3zSUQRK474hl
-	 F3egcFh9ahSR4OhWsAKKwTg5rZ69R2cmYd8naquqA5k80iWxYkQ5J7VFFU3XDPTE3WO2G
-	 i4N62pEXqkvX3HZewez3mHf22sMAgLuzgjgPgpsiJaL6LfI6ekgIWaHCeuU/eVqx2zA==
+	bh=o4i/rey6lK8voR/Zj01uPc5TLkdC2eHzQGilEHsWS/U=;
+	b=WKfI0MckHxz42aEnTGaE1IXJBCIKGxpvAAI52lPj/FjjNf/yD2bzTX6oQTLyPM3VMAiH
+	 A4x1/rsgcF/F1IMlfKPC5iJtylt8uuW2DjzVPl3/f7EgRYlKMum49j9pBrqTjRJTKl9Tf
+	 KjomdIalqmOlyvKAgVmIiEz52e7kobargrqw2iCjcCmSDJfJPwpT2OOuVcQWRfLnSXquw
+	 iggxPKolrvXH3TZ7tfdR5fIGyjfXGVk6GrNtfe9+UFqHx+xEsqPgQ/cYzekcudrq1bPuf
+	 c26eZm5YXXy90hLaFZDOuXpoVRAFuOOJwIAAhDKBdhV15ldgI5q5BzK1iOxtNr77AtQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DA4861F008B3;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4A2F41F000DA;
 	Thu, 31 Dec 2026 09:42:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798710174;
-	bh=Nq5rVgry3PyTjAvFpg/yfFzY8PEF80kZIMrFgS408cE=;
+	s=k20260515; t=1798710177;
+	bh=o4i/rey6lK8voR/Zj01uPc5TLkdC2eHzQGilEHsWS/U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QLHPgg3p2YnQ8hN7TkEbmUJ9XQPO6XivI3yYYMIhZ0R9m0LJGxYrQd7cM1KqtXQ1/
-	 ZqM0SIoIQ+7ECd0631R1qb5fXCkIylFDInU3ryEaRuEO4OOH0ohTMRf0sSWS6WQmN1
-	 +opCGQqzSAKIQcwPuckJBsCAFB4SH41iXUFN+2CI/1Bg5nmWhRe+LCY1fVK8CKn5/X
-	 zVdyMA/v3Q5RnGKboaQXVwtGz8I96pd2r+digkuWliIc8I7NNi8bnBnwnEdTzp5rQY
-	 99dHiGBXxvhjHn+t0z/74p07FIwDBfoLSWHiUI7ArIxlJG+e/eUWRQhKd/4ucctKE1
-	 fOKPoWkpMq+aQ==
+	b=X9FIdF+YgFI/UkF40BmkeRqfcBDHLJEbXj2NcJ/lew0kVO1mpMe2AxrXymtmtFf5x
+	 sAt56kcUv2JYlm4W844ZzZiF0+kqGqJIL62Vt0RiDCD446N68wQx2AN4wzeCJ834jR
+	 UWuWqCN44Pu3FDPXjbuv/MssZgBmb07WLk9vyQGgW88NaqfVvM+7CV45llvcoe4WtZ
+	 SC5Pg5Nd3C9bWiROSdtI5OB4z4yWM6TgaZc0YTQgadbONubbYaD/9iYmpYiMGpBrEm
+	 DRzgc3zWu3RtzkvoCyiIr/92QHIjmQLRWD6bRPE3yMhqAfRjzMwlfOOcTBztB/kUik
+	 xHoQ2UstdSKtQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2358E58E38;
-	Thu, 31 Dec 2026 09:42:52 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 982B558E31;
+	Thu, 31 Dec 2026 09:42:51 +0000 (UTC)
 From: George Moussalem via B4 Relay <devnull+george.moussalem.outlook.com@kernel.org>
-Date: Thu, 31 Dec 2026 13:42:47 +0400
-Subject: [PATCH v5 07/13] phy: qualcomm: qcom-uniphy-pcie-usb3-28lp: Assert
- reset on clock enable failure
+Date: Thu, 31 Dec 2026 13:42:45 +0400
+Subject: [PATCH v5 05/13] phy: qualcomm: qcom-uniphy-pcie-usb3-28lp:
+ Refactor init regs table definitions
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-ipq5018-usb3-v5-7-487dc1ef1241@outlook.com>
+Message-Id: <20261231-ipq5018-usb3-v5-5-487dc1ef1241@outlook.com>
 References: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 In-Reply-To: <20261231-ipq5018-usb3-v5-0-487dc1ef1241@outlook.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -102,15 +102,16 @@ To: Vinod Koul <vkoul@kernel.org>,
  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-usb@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
  Stanislaw Pal <kuncy7@gmail.com>, 
  Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
  George Moussalem <george.moussalem@outlook.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=1022;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798710168; l=2585;
  i=george.moussalem@outlook.com; s=20250321; h=from:subject:message-id;
- bh=JI7l+WS7HbICgSdN9rRki/zsTP6rnovVUHcB7nooYvA=;
- b=CT4T3R9JIYy0+1cowIDigNFZShTPi3BBPbz6tsVf1YTKYWqX6mLXxnspE9CzXGA+fWeuxv3pv
- fVYkSB4yAc4Aw336HhIZcIb9nGOewIOGJvZmw35wwKkyz+guAwjpmTw
+ bh=pHIDe29ajvZSlIs5tNF3eUBP7fFHXhJL5oJ8n3BCBxo=;
+ b=gxMA9nniGAatEZY9+IVn98na6GS4b2X208QgVj54LFoFqc8KBpc6/x/VBpD2iY1ZatLKZ/9HJ
+ dXHeliHLpXbCnlMoEtwyiEIGAgvRUq9dop++FE2N1UtXAY8AfuhYzS7
 X-Developer-Key: i=george.moussalem@outlook.com; a=ed25519;
  pk=/PuRTSI9iYiHwcc6Nrde8qF4ZDhJBlUgpHdhsIjnqIk=
 X-Endpoint-Received: by B4 Relay for george.moussalem@outlook.com/20250321
@@ -121,28 +122,95 @@ Content-Transfer-Encoding: 7bit
 
 From: George Moussalem <george.moussalem@outlook.com>
 
-When the PHY fails the enable clocks, it leaves the PHY out of reset.
-Fix this by asserting the reset before returning the error.
+Refactor the IPQ5018/IPQ5332 UNIPHY PCIe init data by introducing a
+helper macro for register/value entries and converting open-coded struct
+initializers to the compact form.
 
+No functional change intended.
+
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Tested-by: Stanislaw Pal <kuncy7@gmail.com>
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: George Moussalem <george.moussalem@outlook.com>
 ---
- drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c  | 60 +++++++---------------
+ 1 file changed, 19 insertions(+), 41 deletions(-)
 
 diff --git a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-index 2531c1856dba..49cfc8fbfa67 100644
+index 386bdc782ea8..701c7e886a9b 100644
 --- a/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
 +++ b/drivers/phy/qualcomm/phy-qcom-uniphy-pcie-usb3-28lp.c
-@@ -164,6 +164,7 @@ static int qcom_uniphy_pcie_power_on(struct phy *x)
- 	ret = clk_bulk_prepare_enable(phy->num_clks, phy->clks);
- 	if (ret) {
- 		dev_err(phy->dev, "clk prepare and enable failed %d\n", ret);
-+		reset_control_bulk_assert(phy->num_resets, phy->resets);
- 		return ret;
- 	}
+@@ -72,51 +72,29 @@ struct qcom_uniphy {
+ 	int lanes;
+ };
  
++#define PHY_INIT_CFG(o, v)		\
++	{				\
++		.offset = o,		\
++		.val = v,		\
++	}
++
+ static const struct qcom_uniphy_regs ipq5018_pcie_regs[] = {
+-	{
+-		.offset = SSCG_CTRL_REG_4,
+-		.val = 0x1cb9,
+-	}, {
+-		.offset = SSCG_CTRL_REG_5,
+-		.val = 0x023a,
+-	}, {
+-		.offset = SSCG_CTRL_REG_3,
+-		.val = 0xd360,
+-	}, {
+-		.offset = SSCG_CTRL_REG_1,
+-		.val = 0x1,
+-	}, {
+-		.offset = SSCG_CTRL_REG_2,
+-		.val = 0xeb,
+-	}, {
+-		.offset = CDR_CTRL_REG_4,
+-		.val = 0x3f9,
+-	}, {
+-		.offset = CDR_CTRL_REG_5,
+-		.val = 0x1c9,
+-	}, {
+-		.offset = CDR_CTRL_REG_2,
+-		.val = 0x419,
+-	}, {
+-		.offset = CDR_CTRL_REG_1,
+-		.val = 0x200,
+-	}, {
+-		.offset = PCS_INTERNAL_CONTROL_2,
+-		.val = 0xf101,
+-	},
++	PHY_INIT_CFG(SSCG_CTRL_REG_4, 0x1cb9),
++	PHY_INIT_CFG(SSCG_CTRL_REG_5, 0x023a),
++	PHY_INIT_CFG(SSCG_CTRL_REG_3, 0xd360),
++	PHY_INIT_CFG(SSCG_CTRL_REG_1, 0x1),
++	PHY_INIT_CFG(SSCG_CTRL_REG_2, 0xeb),
++	PHY_INIT_CFG(CDR_CTRL_REG_4, 0x3f9),
++	PHY_INIT_CFG(CDR_CTRL_REG_5, 0x1c9),
++	PHY_INIT_CFG(CDR_CTRL_REG_2, 0x419),
++	PHY_INIT_CFG(CDR_CTRL_REG_1, 0x200),
++	PHY_INIT_CFG(PCS_INTERNAL_CONTROL_2, 0xf101),
+ };
+ 
+ static const struct qcom_uniphy_regs ipq5332_pcie_regs[] = {
+-	{
+-		.offset = PHY_CFG_PLLCFG,
+-		.val = 0x30,
+-	}, {
+-		.offset = PHY_CFG_EIOS_DTCT_REG,
+-		.val = 0x53ef,
+-	}, {
+-		.offset = PHY_CFG_GEN3_ALIGN_HOLDOFF_TIME,
+-		.val = 0xcf,
+-	},
++	PHY_INIT_CFG(PHY_CFG_PLLCFG, 0x30),
++	PHY_INIT_CFG(PHY_CFG_EIOS_DTCT_REG, 0x53ef),
++	PHY_INIT_CFG(PHY_CFG_GEN3_ALIGN_HOLDOFF_TIME, 0xcf),
+ };
+ 
+ static const struct qcom_uniphy_data ipq5018_pcie_data = {
 
 -- 
 2.53.0
