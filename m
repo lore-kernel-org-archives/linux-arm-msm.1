@@ -1,68 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798718279;
-	b=HSbIWLocHOqzgqMWYgfcslzBGR+cE+wZwEGpWE0EDgYp4TdMEzWQ4TdxyDVw7idcpqvu
-	 kLARUrQmk10PY4AdS0SwqmLBBytJYfYrTgYrqHrdqPBg9Phy2TbGJ7LvNDStDlA0+ESGp
-	 vew7ZUsEYY2Os/gJ8gOYb9t3LrmUOibCXk11K8RH9WXZj/ZEhIwj4pCsRiA+g37qQXPJg
-	 ixLX1w6hrmfiLhjo3jyc5JqwJLNAMkNqPofjPnqsvlVr7PMFjaelQKKPI4XuV+HbmaxwK
-	 mOj5triZAy42xo9ZI1wlEwVyJKcqGQ4YSZbUy3z/wQCcoC+TKMUx5byO5TuiShpAjrg==
+	t=1798718998;
+	b=jiVjxAV+rGJ0JlIFbiciMGek8IT+7JhrDqjRLsfQBiJMbgHcKOd8/1kXGsGW9K/h3gz3
+	 OedDFEDYp+g5viGGAMabAbYpyUoNZeZgOukLEij5uxrKHpvyY6OS+3P0G2aUGyGxgvF3Q
+	 OoM2rNr0XMb0Pns4wFdX7CRcc4tPUpcfZu2gH24EqbaRN19VAgmX26YjoHa6bW8HQqrTD
+	 dsbVAN4R8oOCIwwQs3plXMZChjM2x76LzJoU3kEhJLVn4eIK8IkzqiQyKv9x65boAJAOD
+	 +iOIxzHHxLRlfpr7nv1NBoAxIEBuZrzTGymHo7TogKaw48sHmu6jcKG3w1GCBMcKcGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798718279;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798718998;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qdrIt1EIvKZUk4naxzz1wkgZp6ZU0LwphmTuUeX6OA4=;
-	b=OVFn+9Etag+qNaVQptPEbO3pzfOZ/eGzt+ePdTqEn9NlzULoxuJujAWU5d1213DqzN97
-	 UJj6rjgXcDQFfR+Gzs8qKGSr2LNEzJ/16qo1v4vakqP3aWo6a/z4KJc56heRW1ATqJ5j6
-	 rvcAglJk7w8+Af/HJ4l69FBi492srwe8i3wyZ2Jxx/NfcHsWnDVTOCsULd94ALbR0+GRu
-	 XvggTHecHLscKwdTQgMMuRgTrO1YoU1lKqSpqo3c040fDmJmMXYmq6PP4avuL+eEU/PvP
-	 KxBnqesBxD2dwvGRavkusqXLNA7a4NY7N9qC+nMxcHeYkgLSoCX5WdRrp+oVbwvYU+g==
+	bh=KKTojVtHW6pvemXkd6oId42LPWKAgZEwoA9hVKKso30=;
+	b=bXQRNd3sSGtRn4TK2G2V3goyD9lDBtdF+cP3UGZjZXUb0R9nVScH5cAPYNPvKhBrpuVG
+	 mKDKCv3/RxALcH07IEyBNTv/klq4/k0frsNDFBN+ncjJide5MoDFwXOWEyJCkA8uR6+rM
+	 JlzMy8QwsKyZx3iqETRIXAEi9smRMc1CZsQcNb34cayR1OFdPT0wZgbZrJi1ztTwG2AgN
+	 KHr7EU5dlMApjlHNvoevgajWTWA9lipI5iOvv5UYWtrbI+a52dzYrtUeqpqA7gGmejNnk
+	 /ybyR88J5gCgi0VGUX3tHzmJdnM9NdiTuUzwYtfJlcaKjRptvRIH97FIG6Kj1cqziNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp5GOhae;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nqLE7eRz;
+	arc=none smtp.remote-ip=91.218.175.141
+Received: from out-141.mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D203606A31F;
-	Thu, 31 Dec 2026 11:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE6E606A686
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 12:09:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE6E606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp5GOhae
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4747F1F000DA;
-	Thu, 31 Dec 2026 11:57:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798718279;
-	bh=qdrIt1EIvKZUk4naxzz1wkgZp6ZU0LwphmTuUeX6OA4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lp5GOhaejX9i7IxaIrK3dAgzToR814ev2nAA+cCKeDfBw6iYYQN3ybKiD0gUjIkOO
-	 5HAUawvjpo7ID82cX9qAcUvP4CeeaLULPnVCg4d6kLeU/XG4rFz+WmV9xhc3quK0X3
-	 42a/jyNZ2A3trHTFPZuFnZ9iV/bERsV1sEsDsq8hEmbUqlSxVTdLA0NE7Jf4hocP+s
-	 RsUr1UcH5ITZ1ECXYQKBeBSzhdkh33PUzHwBZV+bhCjIrJzPdtifuXvToOyAv3R3lf
-	 bk4BVzVudB/8WSwlpPddRlkUwQHzVa7m+jeLp7bX3USLMrhrkp0FKaYOh9QCdoKSp2
-	 EvuRa8n0fvwlQ==
-Date: Thu, 31 Dec 2026 11:57:47 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>, Thara Gopinath
- <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel
- Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
- <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
- <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
- <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
- <priyansh.jain@oss.qualcomm.com>
-Subject: Re: [PATCH v3 10/10] iio: adc: qcom-spmi-adc5-gen3: Add support for
- Gen4 ADC master PMICs
-Message-ID: <20261231115747.587e8533@jic23-hlaptop>
-In-Reply-To: <20261231-pmic5_gen4_adc-v3-10-e0a9dd66e52a@oss.qualcomm.com>
-References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
-	<20261231-pmic5_gen4_adc-v3-10-e0a9dd66e52a@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nqLE7eRz
+X-Envelope-To: linux-arm-msm@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=tAFz9OfUYRLs+iOpuPNKf4HfguZ96mEeoKfrgalSeAg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798718995; v=1; x=1799323795;
+ b=nqLE7eRz9aYhYH0f/wO8iBq3CVKwMbnUuniM4LsMFkJD3ZhNtleCLk03V9ErzvqeXO7MYL3h
+ Mu2ycs0AwrO2YT80XhciEicFS+ZH5IB4dhHs4CUBuaHyMqfiz8zG76pJyZV/SwwXtlov+8nn1uk
+ ayrsV8CQMZGmzQ71nPTG6pLI=
+X-Envelope-To: linux-arm-msm@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8b77ba01bb328184;
+	Thu, 31 Dec 2026 12:09:54 +0000
+X-Mizu-Trace-ID: 8b77ba01bb328184
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Stephen Boyd <sboyd@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	David Collins <david.collins@oss.qualcomm.com>,
+	Trijal Saha <trijalsaha2012@gmail.com>
+Cc: Luka Gejak <luka.gejak@linux.dev>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: [PATCH v2 1/4] dt-bindings: spmi: Allow controllers without registers
+Date: Thu, 31 Dec 2026 13:09:28 +0100
+Message-ID: <20261231120937.36072-2-luka.gejak@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261231120937.36072-1-luka.gejak@linux.dev>
+References: <20261231120937.36072-1-luka.gejak@linux.dev>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -72,65 +74,93 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 31 Dec 2026 15:07:40 +0530
-Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
+An SPMI controller that drives the bus through GPIOs has no registers,
+so its node has no unit address. Allow such node names and move the
+reg requirement to the three Qualcomm bindings that rely on it.
 
-> At present, support is present for Gen4 ADC channels under a master PMIC
-> with Gen3 ADC, through the ADC channel property "qcom,adc5-gen4". Add a
-> compatible string "qcom,spmi-adc5-gen4" to support a master PMIC with Gen4
-> ADC.
-> 
-> For Gen4 master PMIC, add a new DT property "qcom,adc5-gen3" to distinguish
-> Gen3 channels under a Gen4 master, similar to the channel property
-> "qcom,adc5-gen4". A channel without either of these properties is
-> considered to be of the same type indicated by the top-level compatible
-> string.
-> 
-> Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Another thing sashiko picked up on that I missed entirely is that
-the name indio_dev->name is suppose to reflect the part number.
-To do that you'd have to add the name string to the adc5_genX_data_pmic.
+Explicitly allow device specific properties on the child nodes so
+their own bindings can describe them.
 
-If there is a strong reason to keep the device identifying as gen3 then
-add a note on it here.
+Co-developed-by: Trijal Saha <trijalsaha2012@gmail.com>
+Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
+Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+---
+Changes in v2:
+- New patch to allow controllers without registers while keeping reg
+  mandatory for the existing controllers.
+- Explicitly allow device specific properties on SPMI child nodes.
 
-Thanks,
+ .../devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml  | 3 +++
+ .../devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml         | 1 +
+ .../bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml           | 3 +++
+ Documentation/devicetree/bindings/spmi/spmi.yaml             | 5 ++---
+ 4 files changed, 9 insertions(+), 3 deletions(-)
 
-Jonathan
-
-> ---
->  drivers/iio/adc/qcom-spmi-adc5-gen3.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> index 24937648776a..a2dcb7cdf77e 100644
-> --- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> +++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> @@ -527,8 +527,10 @@ static int adc5_gen3_get_fw_channel_data(struct adc5_chip *adc,
->  
->  	if (fwnode_property_read_bool(fwnode, "qcom,adc5-gen4"))
->  		data = &adc5_gen4_data_pmic;
-> -	else
-> +	else if (fwnode_property_read_bool(fwnode, "qcom,adc5-gen3"))
->  		data = &adc5_gen3_data_pmic;
-> +	else
-> +		data = adc->data;
->  	prop->common_props.data = data;
->  
->  	if (!data->adc_chans[chan].info_mask)
-> @@ -597,6 +599,10 @@ static const struct of_device_id adc5_match_table[] = {
->  		.compatible = "qcom,spmi-adc5-gen3",
->  		.data = &adc5_gen3_data_pmic,
->  	},
-> +	{
-> +		.compatible = "qcom,spmi-adc5-gen4",
-> +		.data = &adc5_gen4_data_pmic,
-> +	},
->  	{ }
->  };
->  MODULE_DEVICE_TABLE(of, adc5_match_table);
-> 
+diff --git a/Documentation/devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml b/Documentation/devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml
+index 44c864fd5fc7..1fa7770e3487 100644
+--- a/Documentation/devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml
++++ b/Documentation/devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml
+@@ -90,6 +90,9 @@ patternProperties:
+           cell 4: interrupt flags indicating level-sense information,
+                   as defined in dt-bindings/interrupt-controller/irq.h
+ 
++    required:
++      - reg
++
+ required:
+   - compatible
+   - reg-names
+diff --git a/Documentation/devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml b/Documentation/devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml
+index d0c683dd5284..83933b1c9334 100644
+--- a/Documentation/devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml
++++ b/Documentation/devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml
+@@ -83,6 +83,7 @@ properties:
+ 
+ required:
+   - compatible
++  - reg
+   - reg-names
+ 
+ unevaluatedProperties: false
+diff --git a/Documentation/devicetree/bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml b/Documentation/devicetree/bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml
+index 0f7089e0950a..68fafdcf7ca0 100644
+--- a/Documentation/devicetree/bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml
++++ b/Documentation/devicetree/bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml
+@@ -84,6 +84,9 @@ patternProperties:
+           cell 4: interrupt flags indicating level-sense information,
+                   as defined in dt-bindings/interrupt-controller/irq.h
+ 
++    required:
++      - reg
++
+ required:
+   - compatible
+   - reg-names
+diff --git a/Documentation/devicetree/bindings/spmi/spmi.yaml b/Documentation/devicetree/bindings/spmi/spmi.yaml
+index c1b06fa5c631..39b8d1b31521 100644
+--- a/Documentation/devicetree/bindings/spmi/spmi.yaml
++++ b/Documentation/devicetree/bindings/spmi/spmi.yaml
+@@ -22,7 +22,7 @@ description: |
+ 
+ properties:
+   $nodename:
+-    pattern: "^spmi@.*"
++    pattern: "^spmi(@.*|-[0-9]+)?$"
+ 
+   "#address-cells":
+     const: 2
+@@ -50,8 +50,7 @@ patternProperties:
+     required:
+       - reg
+ 
+-required:
+-  - reg
++    additionalProperties: true
+ 
+ additionalProperties: true
+ 
+-- 
+2.56.1
 
