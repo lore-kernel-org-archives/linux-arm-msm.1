@@ -1,50 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702680;
-	b=t+bz1VUJVmO+sEzquv5DnF7iXGlRydyIrVe60k6GoCjDKGXIpaKE7ClR2NUC6GrxzSSJ
-	 UwWGSwsdN0yM8UwNwV8e1Z67gokfSLdZmQw7TPfJd3XMokczln8LQKv0D/T5v/SivqGN7
-	 5iqhWzoz4h9MOSHPXA5nR/OwUjV7+Toc7ud1oAMEd8E9zDaSeVmOd+CueY9sj3etCBANt
-	 Us91F8ZEpC+3nsT5O2HjN13OGRUoGmeYY1BSfro3i/Dz0M8qF/g8qsm2plkfznTF84Wlp
-	 Pn4e9oq6IHblreTqNWNzJ7kS8PKOKld+F8ikS4fa4rDMRkbQ0CIy9/xKaXt07OGQs9A==
+	t=1798703236;
+	b=ven9jOAy585cuHcLC0exGaQ2clVOgnikuxyFeXwCYg2//6tgKIBINAHb24u+UMvMmQ90
+	 H3MbwE/qsjKWae5bUue3F+MNB82E2xI0P6LC1CR8caGYi43KwcUWbbz+sl1FzXv+jvqyI
+	 RUxHfBboPzvJOvNOmYeNAcZO+pcOUvNwp99FdcYuE0FafV3L+/ehivztIXcTskCgjiH5l
+	 ZmA1WR9ygvKaDYpfGQ6Ti7aKqjEoiBlvERMN17/fZHbi0+AOA3ZYXATcvGGwTPNq0u6qf
+	 JRSRN6mxYBNTeVHj57aBQayN9LE1nOFB+B2DAhmJJGm2BuUR3ieURqjNGFjp6r8KOaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702680;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=e0ra7OQvZOskowFRHicxN/pracZ60kW7Maq6UmCn74M=;
-	b=4gHYA896NUM1j+lgj11UHFXOvnfxs4baTLPv8g345OlQJTWtklH+ez9fXcXiNhRHHd+n
-	 hUTr3V87K6/uDrhbpxwNRNIBeUjemyuFPJEUvd+uzNXt3F9f3XghNqYuldRGPQ5MXpBhD
-	 x24h088bQ90oYnrwz7MK9ZjqyuECz/0s6GqSKBYRKmqeM/La+qIctyn+ZCE7pUsvPBg6U
-	 UbAUFNGsG9GPMgWUWumLenJ+87GRga82veiRkuzlc0CbMgX9zR2ZG3DyQYk6RJc6QBtXN
-	 kLOD+mwe/TyvgLAU4NMqrKb2Mzjax6OG57cUtfVeMmhbeaAUghGBOJfG4JGj04QCdmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703236;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=iU/jXJX7Szd2GhZmBy29uUdYyz8NluzLlmPT+jUHAi0=;
+	b=JUbpanN2OBFkKjMPepQ7iQzqBvFRkqCO9dvUuXz+Yd759EJTgCpQkBn3hbdCfQ1TE53Y
+	 rCawOsWsE1lGLlJrlDNqVKnxrQueh49Orj9rx6Vhl3gFRMn6T6RH2XMXS4jOQO9GhNlmq
+	 omWC+Q+0m3mrB5cSxJVEy7JpzxH7rmWarfhQ7p1HBNf4iRUVGZtjPw5MD5rG+D501O5Yf
+	 UZVC4S23LMlGBqvqfwuMD5QJl7/20vLgGb3DgO3aJcNbhL/41n/pj3gTefYpDib6pkiA2
+	 1ayCeqfw+edmbV1YM7lVkkmIzaz2qYiNBml1Av/w+SjqJ17Ws6P7Z6qkmUrWWVsCuLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.206.34.216
-Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F+tdxEB4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TLFtg+ZL;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8705C606A31F;
-	Thu, 31 Dec 2026 07:37:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8705C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip4t1798702668t05b1d544
-X-QQ-Originating-IP: e8LMEoZof6kMgVafzFb03ydBIMTixtVoJjsUCMXxGIk=
-Received: from [192.168.30.32] ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 31 Dec 2026 15:37:41 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 5749175894093995126
-EX-QQ-RecipientCnt: 15
-From: Xilin Wu <sophon@radxa.com>
-Date: Thu, 31 Dec 2026 15:37:38 +0800
-Subject: [PATCH v2] arm64: dts: qcom: sc8280xp: reserve the Audio PD remote
- heap
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D090606A683
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 07:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D090606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F+tdxEB4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TLFtg+ZL
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV5uEZk1295450
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 07:47:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=iU/jXJX7Szd2GhZmBy29uUdY
+	yz8NluzLlmPT+jUHAi0=; b=F+tdxEB4hhnTHHdk7rk8lMpqzXsz6jZRu/3VLWuu
+	XUkLYX3g9KnU1AwVsvSQwzIya5qugoTs/7Coyrf4S0SlGO4SJwzNfHFQNhMXpnfK
+	MkGly1wwNlNCXDO6m60WLr2kWr1FXypYKNO6pmOKmWpBdZDwguEpNWndeQyv8tKQ
+	MZb7RairkpqpR08L0/G+pdyhvOwzPuYAQQa+NbUHZ8fthzOOtcP7srgcJbrq13Sg
+	UzSYIrJxp3foivPbevKvMaeNRT842/Pbst8SZx+WQQgmw+LTD54ZGebL6lkU+Dk0
+	X1EJKBwcYJYvH2zDVkz+ds/75REs3gkaSJCAneffzJkr/g==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwcbfgv9w-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 07:47:08 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f7a4f1caddso41916395ad.1
+        for <linux-arm-msm@vger.kernel.org>; Wed, 30 Dec 2026 23:47:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798703228; x=1799308028; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iU/jXJX7Szd2GhZmBy29uUdYyz8NluzLlmPT+jUHAi0=;
+        b=TLFtg+ZLrvVT2fHcIHP2mcXP2s1EGqL4epu1vGGlkisgoPgEwhRi9JE7SJIsZgP3su
+         Tjy07l/Lw9F6qy1TFkn5ips2zvBLXGdXQOZEujQ0r3TNWFPrmsrh7v6JAxk/gtA2MWFb
+         HpZ6FE8zCInMby1n3BiJtHjcXqQYmf8aeJNH7XBQvH/pJYi7MTfLstnEtuZrKAGIcpc2
+         0ZdAIe6E2NKX4Bxvl3t+xYDJwmAkh7VCZXzSV+1QNiB9UcTY/E103Wgq5D7YdiouPAfv
+         jw7SBVthRwRoPkqjeDJXapNDDUxL51QGLTt34xvyCQLbg11JARCRFx3XkJbSFPTXqk6S
+         X44w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798703228; x=1799308028;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iU/jXJX7Szd2GhZmBy29uUdYyz8NluzLlmPT+jUHAi0=;
+        b=BAvq50D8/ygv/fH76fgF/pRcPMtKGsd8MAzMjBgJQpTxsSZZS928iWIJrBbnXopu4U
+         gvn9pn5Uv5xgagyZHaP3kvSa2RKWYYuKVTxXGPS68trxmuzUQFf08iDainak3FBJtOnQ
+         XpEdQOewL+scBJwEIib5zkOtQjnxvIRe2x5Z8TcOHsm3HI1rF6b2MGGIjsexYtlZyvPX
+         oX3g/oV5lsVWIYQrYJa9NwK0YqD67K66q0U9wiDVSTUyz5naXQ5zJZa4YSwV9W8hrPKg
+         9FwFwr7aCSzWqasP7xH3C29Jv8pUqq1z4An41NeIh+jOMM7AvQAgHJwWclLJxSfPLDft
+         1YRA==
+X-Forwarded-Encrypted: i=1; AL+hErHKTCBJ9m/F8rHcxYsJgkk2bWPeHVEi8o0fCezfVhO1JWt9bN0eyCzUAz8kInGB8Is4epCqu/gsm7wsRHCv@vger.kernel.org
+X-Gm-Message-State: AB4q+uHp2LoVUA6ORMOR4VgAueH2eWTuvz2cmCFaYxkBalguY921TURz
+	jIyMUYRQPnttXLnjjF1d8qp9AOeOs7HTyRmt80WovZj5zts1Z+iIM/wnykQNicofpjfvxmGyPVO
+	+wQO2ACfqJgIOVea+6G2jnF1TaSNYVKrVgPHlgfOkpwzfVF61xXHk7Tw+1Ifo6p5LugHF
+X-Gm-Gg: AZFdTZd9+oUO4TOQd13QTSEVadm5QKDnmw6/iTAvSiOszNhHAkCWwsMbwDZNatsnzs0
+	LV8xLoj06z96k1RK+p8WmzjLF2eZ2RinWj8wZZBJ9bE4o79YMx8RCZw1xpFYCnUc1mgnEfSVctN
+	ago/Q1CrdAdtF6x4BtfZ9HpJsx9w6g7V7aTHNB1ytYDVtvyTmiPFV7Kp3F1ETsvWukhLoIc7rQm
+	m7PviQYMIdm327ug1klEdb73Og7B8XsjI8f2ZA5uA3QQAOqDMOREQpRZ9o0wi0ZDoLQMvqhAQ1t
+	UyLyazVu7uY4uwD80dmD16HiNaW0YO1jR5ABT+hulruRow8ZebCc7SnF2Ki5WbcihMmo7gEVbDO
+	e/9GvfszmKm3P/Rw6CySOoZlRmGkrcxGLf0ZrCbhv7b7fHZWyO2JgZul2JOn4AzSUqxM6l4KR7O
+	BPkkcdnWVYLTaC6xLFg2NU5oA=
+X-Received: by 2002:a17:902:e804:b0:2f5:2d2f:dc06 with SMTP id d9443c01a7336-2f772334c35mr238838615ad.42.1798703228061;
+        Wed, 30 Dec 2026 23:47:08 -0800 (PST)
+X-Received: by 2002:a17:902:e804:b0:2f5:2d2f:dc06 with SMTP id d9443c01a7336-2f772334c35mr238838445ad.42.1798703227554;
+        Wed, 30 Dec 2026 23:47:07 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.na.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f79964a40dsm166117335ad.47.2026.12.30.23.47.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:47:07 -0800 (PST)
+Date: Thu, 31 Dec 2026 15:47:01 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] pinctrl: qcom: lpass-lpi: Restore pin configuration
+ after LPASS power collapse
+Message-ID: <azYIdWo-l4U7beu-@QCOM-aGQu4IUr3Y.na.qualcomm.com>
+References: <20261216131607.242430-1-shengchao.guo@oss.qualcomm.com>
+ <b8f28524-c1aa-4de9-8c58-0b25d416409d@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -54,128 +125,81 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-sc8280xp-audiopd-heap-v2-1-6336208351c1@radxa.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7Zh2iICuvIdhUdqp1ETatNBgC
- HcX8AAuX/L++wskjo4T3IoFImeXnB82oFMBulfDk9GZjYEEVZJKgUk31Ig5oJqM88Fgzyogy+5
- K0pZVoyRs2xDZuvnoPtofp6l7sR732G70Lo0+fo7jLHfv30eWKFFVJLTtLrWu7T0qM6uz9m9o1
- 3X9AljKq5/MAAAA
-X-Change-ID: 20261230-sc8280xp-audiopd-heap-e1b921f368a1
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Srinivas Kandagatla <srini@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jianping Li <jianping.li@oss.qualcomm.com>, 
- Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- dragon@radxa.com, stable@vger.kernel.org, Xilin Wu <sophon@radxa.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2877; i=sophon@radxa.com;
- h=from:subject:message-id; bh=TAIEpDIJhVpqpZrnc0IexklC1H7j12/se2GtqEPpiqs=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlmbG6nJZ3Ud274E75nyirP4y3e1+aKH3nh5n59k6fHN
- c21byr2dJSyMIhxMciKKbIoxDPMZa/MvfZUrFQPZg4rE8gQBi5OAZjIoYmMDPO+HvuR8Yw1eM59
- tc9WczzMQtwWt/An67y5OUV1+vS3kusY/ruaH9/fYWATtSdKuVmRVya0ztDoX84ssXkzVh3TfVK
- eyAsA
-X-Developer-Key: i=sophon@radxa.com; a=openpgp;
- fpr=205F009D07796DD6E516752E32C31567AD9E324E
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: ORqNQdnYjakCZkr5WZUPcChqhj/Jn8cFp8RsHRlEC9gvy5uwuh9tLHa2
-	uGGAefz10MHUQkXfINwT2Qsrw3rSZ8/UBq+B0xYPXi7T8bmnseYqY73UTeGHAW681di7Get
-	ZiicBKL9y/UWB/zq8m9g8lYbJtqRBo4A0vNoyjIyjqJaYjt7avHW/apVCNZRGw8YFuMLtWF
-	r6TS5Gczi4add9hfd0YRn9ge/RSbAVt3E0UbIaZ6EOOLK4Z9hEK+6SWPa7glPHsMKVJ6Cxo
-	uVY8yVyloN2+RGEonK5ku/zuKzPyOQh6Uxz1EOjQkJadZDFi9/vMI88OSQf9nvXSmVy5MXC
-	QMZjnmYw/vL46H3aHIQ1bV0NOMuZE/C/nt6/mndvY8v9c3F2242QnnmILdZUjK5BxdrFO+w
-	mLwClmQoN/QUUgTETu3djgims/D788Q9iCKolm+afY6IVbAceOesSwhtJBBGHlHgNWjn+rS
-	6IDBIVWyDO2x54ibqoNV/ligDlw7dUW3sDH11oSovyir+ebnDCjkb/VIu4ytBEnsBDhlGkx
-	5dgEeaOI+HPnb2xnyrtYMCyaJsL3tqqFn3zEokDJAsnc95zZGazqg7lbAPkRV6+2ewp76GX
-	TF9AumqtM9fYsBL6rfJZ2aQioFzhKsgtb2o4oBxTNQtbCNCM0jI5OptUlgFbfAZsfRV935N
-	N8Fx2ItQO9QQBEcIbOgrDi6bBkRxE3ErrgirvdO+cfLGZyYGCMzegfUKd1IE75b1ZCJhh5s
-	LsAwJVC1P7JdIli5MMSvkxNmBDH8taiGJ6m23rh0rIBUSrQ/M7bt1BomwrDSxO8XSXYyQwP
-	KGnRiHkaDpfwaIKUlmPWPd5RHS1FuXiioxU0peo+5UM/7J530r6YJ06zcW9CyBVk8VuzcIq
-	05/3pwCa0Z16f++VcFnclzZ0s6bCZmQKLMRNnfQZzPZdIGdnDsJ6sup819gNSFWJULHhHD4
-	0OfIy2cgU3mwXOPWUTh1I9MijQAhg3/ha4aoMcS9RdhV302Tzhxi+tyZ7MKTuNJU1Etc5ez
-	GAn4R/daZELrXVCgUfv75/D36Dzs+qehYsGBYihw==
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b8f28524-c1aa-4de9-8c58-0b25d416409d@oss.qualcomm.com>
+X-Proofpoint-GUID: 097m9MkUi2k43mOwgBvAHlEs8UQtyAgc
+X-Authority-Analysis: v=2.4 cv=RrRQvymK c=1 sm=1 tr=0 ts=6b36087c cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=OwtPhaJV3-HZa36DDScA:9 a=CjuIK1q_8ugA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzMCBTYWx0ZWRfX6srnKKidzffk
+ tGpsmYTY7fcYotQ58r966moqdTMLjedrbIqmRAnYTiNesHdl7bqtlZi6U5kFK8hHjWHq/6kcT56
+ RbeJVm6QG+ZrYrh36NVlOV+LAfG1sWU=
+X-Proofpoint-ORIG-GUID: 097m9MkUi2k43mOwgBvAHlEs8UQtyAgc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzMCBTYWx0ZWRfX/fyJQmQwMTqX
+ z4mifl5j2KNnnL0BFJhFG2AQLPhIRbljmgBg+jIg0aiklT8K38rAcoDj31VJosH0rMgd99fz3q4
+ ZWp8EagS+a1X8YdnCZFKt93pXQR9MCrusESzMDnDVcqeQqlv7AshTxdaB2Uvp8XNWzqIsQtfPYZ
+ RTaY8GzFeKbbVdCGmj+gZdIU8bKx5l8rVczkgQwG0d0tDEixSJNwjD0RHN6BTgkci2rv0PEotSE
+ mxex3nl8ajhR0IXcNV5XhN4nUOGgU9andc5PH7VBMIth3bVtGhR7+M/+AHQnShxlgbUb3WmhgW8
+ N11/QzHNcuuMNuX4gMDjSHi3mezjQiPQevuWe16puHmDuYohI1pLK4H74ymmW8cRzkr9aYgHS+p
+ eoRFLwh//PYUftn6+ddoWuV4SJRD2KCX1m+4dkAz5YHiuALicHUGDi+QFlzqiOUS/WqeQ/w2qdE
+ Yv+laj1bJj8embTqVNg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 bulkscore=0 impostorscore=0
+ lowpriorityscore=0 suspectscore=0 spamscore=0 phishscore=0 malwarescore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612310030
 
-FastRPC now requires a reserved remote heap to create the audio
-protection domain. On SC8280XP, the ADSP FastRPC node lacks a
-memory-region property, so adsprpcd audiopd fails with -ENOMEM.
+On Mon, Dec 21, 2026 at 02:18:09PM +0100, Konrad Dybcio wrote:
+> On 12/16/26 2:16 PM, Shawn Guo wrote:
+> > The LPASS LPI pin controller loses its register contents when the LPASS
+> > is power collapsed, which happens whenever the audio DSP is stopped or
+> > restarted, whether audio is playing or not. The driver never programs
+> > the pins again, so after an ADSP restart every pin is left in its reset
+> > state: an input with a pull down, muxed to function 0. On the Lenovo
+> > Yoga Slim 7x, this disconnects the clock and data pins of both speaker
+> > SoundWire buses and drives the SD_N lines of the four WSA884x amplifiers
+> > low. The amplifiers never attach again and playback stays silent.
+> > 
+> > Keep a copy of the values written to the pin configuration, pin value
+> > and slew rate registers, and write them back when the registers no
+> > longer match the copy. Write the value registers before the
+> > configuration registers, as lpi_config_set() does, so that outputs
+> > don't glitch. Also keep the value of a pin that lpi_gpio_set_mux()
+> > leaves driving as it was without writing it. The separate slew rate
+> > registers are shared between pins, so only compare and restore the
+> > fields set through this driver.
+> > 
+> > Check this on runtime resume. The consumers of the pin controller resume
+> > it through their device links before they resume themselves, so the
+> > pins are restored before the SoundWire controllers restart their links.
+> > A pin controller that stays runtime active across an ADSP restart, as
+> > during playback, isn't resumed, so also register for the LPASS SSR
+> > notifications and check an active pin controller once the DSP is back.
+> > The pin registers stay accessible while the DSP is down, they only lose
+> > their contents.
+> > 
+> > Since the runtime resume callback now takes the lock, initialize it
+> > with devm_mutex_init() before enabling runtime PM, so that it stays
+> > valid until devres has disabled runtime PM.
+> > 
+> > Tested on the Lenovo Yoga Slim 7x by stopping and starting the ADSP
+> > through the remoteproc sysfs interface during playback and while audio
+> > was idle.
+> > 
+> > Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+> > ---
+> > Changes in v2:
+> 
+> Sashiko still has a couple of grumpy points
 
-The firmware reserves 8 MiB at 0x84a00000 for the Audio PD remote
-heap. The device tree currently includes this range in a larger
-reserved region starting at 0x83b00000.
+Indeed! I will address with v3.
 
-Split out the heap, retain the no-map property and reference it from
-the ADSP FastRPC node.
-
-With memory-region alone, the Audio PD starts, but loading the FLAC
-decoder can reset the system. Set qcom,vmids so FastRPC assigns the
-heap to LPASS and ADSP_HEAP.
-
-Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xilin Wu <sophon@radxa.com>
----
-Changes in v2:
-- Set qcom,vmids to LPASS and ADSP_HEAP as suggested by Sashiko.
-- Cc stable as the FastRPC change was backported to v7.3.4.
-- Link to v1: https://patch.msgid.link/20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com
-
-Tested on the Radxa Dragon Q8B and DragonStation 6 with a 7.3.6-based
-kernel. With both VMIDs set, the Audio Module Database (AMDB) loaded
-and unloaded the FLAC and AAC decoders 21 times each on both boards.
-
-Codex helped prepare the patch and run the AMDB tests.
----
- arch/arm64/boot/dts/qcom/sc8280xp.dtsi | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
-index 6b5d4a065c5f..06a25a46fe5f 100644
---- a/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sc8280xp.dtsi
-@@ -13,6 +13,7 @@
- #include <dt-bindings/clock/qcom,sc8280xp-lpasscc.h>
- #include <dt-bindings/clock/qcom,sm8350-videocc.h>
- #include <dt-bindings/dma/qcom-gpi.h>
-+#include <dt-bindings/firmware/qcom,scm.h>
- #include <dt-bindings/interconnect/qcom,icc.h>
- #include <dt-bindings/interconnect/qcom,osm-l3.h>
- #include <dt-bindings/interconnect/qcom,sc8280xp.h>
-@@ -626,7 +627,12 @@ reserved-region@80b00000 {
- 		};
- 
- 		reserved-region@83b00000 {
--			reg = <0 0x83b00000 0 0x1700000>;
-+			reg = <0 0x83b00000 0 0xf00000>;
-+			no-map;
-+		};
-+
-+		adsp_rpc_remote_heap_mem: adsp-rpc-remote-heap@84a00000 {
-+			reg = <0 0x84a00000 0 0x800000>;
- 			no-map;
- 		};
- 
-@@ -2970,6 +2976,9 @@ fastrpc {
- 					compatible = "qcom,fastrpc";
- 					qcom,glink-channels = "fastrpcglink-apps-dsp";
- 					label = "adsp";
-+					memory-region = <&adsp_rpc_remote_heap_mem>;
-+					qcom,vmids = <QCOM_SCM_VMID_LPASS
-+						      QCOM_SCM_VMID_ADSP_HEAP>;
- 					qcom,non-secure-domain;
- 					#address-cells = <1>;
- 					#size-cells = <0>;
-
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20261230-sc8280xp-audiopd-heap-e1b921f368a1
-
-Best regards,
---  
-Xilin Wu <sophon@radxa.com>
-
+Shawn
