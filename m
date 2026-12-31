@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728929;
-	b=fmAVAVsgEOPcOpHQatEippBvfT4+M+/QBr0NqUpIEa3jVSTjcgEAs205s4S5ubsinb93
-	 6iLrJ4eRnjgh1xXrxFGTKn0Ekc4czHeGzNIDPrdYlmLpAOGcr4ImRpfhQHYUG8DZ8NX48
-	 9kZzSAL51JJyDKgRW6JkPY0b/3DaQGGicotPKmJQKvLRw7MQN+87ysaE0irLHFO73Ga2R
-	 vmn7ZbQ7s4i88DtUibbhZuZdunZERtY3lgao4YkYWWGGHI/KllW6DOd60/g2T/OqF5RU/
-	 NxBL5DLsqZJhhoWTQMVYMTIT0q+OemuCl3Z3zaxDRxN7mK2lxx11sUgtRUJUsb8t70g==
+	t=1798728991;
+	b=ZxLoybeKIGAE1t5s390bFo0hmrCXlsTpV3uVdJAHxn8/RYlYa/S64aCvI3JEtdLB3+se
+	 eTXa5Cyso0DYP96zB9YefXdH4le4dBn8MxqhT6ja3vNjZORpSnanNhr/r0PERW1niCMHB
+	 /A3nnxFnbOSZh6FeOJww73K+ocdlLtIPzqBo9EHCCTM9lY3DyFoaztjQbfWIsWJnBT8P9
+	 i+tYsHScj8Voxc1wc5lxlkDAfpQJBHjLw2bj9sr7vxL69bTKEwaA4zhrH3FDUllZO9sP6
+	 GRnjrsPcNSfeHLWR3LV48oXrnlrVon5PX8eqUiZbI2BQwkWFj+juJTu4awY4oO3BPKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728991;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
 	bh=pGOF8EZLIlJZn3MT3mkLYjjvdGV72g0tx2V7o2ohI5c=;
-	b=Hmezft3WOFLIIfxR0vW+YggAFuvjBGsZV7h6wbT8ueijFmriULB9gTbzBMJO/fRJ9FVY
-	 5Jh8hsHokWFwMqEv7PfxFBVxCVZQuiC0MYRnWSrCoy1v5xjZlv+f1ePF4Q6FbbS6RlGcz
-	 3yfAfTRMHU6Y8SLD33dIHugJvCqTobfnLWHXAJDRKSzCcUhJqPu1l8y/ugheYKpPsj69K
-	 nHNTgG0VHlwMvsi+UCTPAzG7YBISeRLkYQ4jNXuGL4MjasLWPPurN+nENdMUksS/PrPJU
-	 GGUar5iCdnfRJ9Ti+PrPf9X8GvbUIFGq04jAY+UEkDYJcnvRo2oNMg5sDmhLQQFOhkg==
+	b=P0pOaekFitqxBjE03fDvI91nsvF4l1QK5ThEAutuXFbPpc7j8dCFmjR0L0VxXFmfOl/L
+	 H5jy9LOxaew2LOOn6+KkUtLfgaDGkjmHiqLdB8Uzmv3EJdLbL4lQBDeY+CS3JSt2jYB/j
+	 A5J7dgjf1XzsUGGjJ2RRZmfRLv/Dme5kWhMgnPO+WlYCf4h9JDDsAa4lTbM+Ymsw6/WgI
+	 /+ulWmtHfWWQ7ICjRRou815gCHRIarO56SeyWD0YUXcLB0KRxWaUR9VtJJBsvmsDm9Ju3
+	 QSBEJn5Unk/IAuCU+Nfg/5sv1hKdVa3a0mJq2iF2X2fHmk2rQ5qQTLNxULU51jIlZYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bqN3dHNb;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HuYjXza2;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BA2606A31F
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 14:55:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89BA2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A5C606A31F
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 14:56:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95A5C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bqN3dHNb
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HuYjXza2
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
 	MIME-Version; bh=pGOF8EZLIlJZn3MT3mkLYjjvdGV72g0tx2V7o2ohI5c=;
-	b=bqN3dHNbXEeYD6L8VMKRBG7OG4nFpNVsRCjwjk6IraseOmV0zC9ykE8ML/VfRx
-	+RntUfwsEdk79Gk/LYJkafXlN3ekH4CMSDrVeZUI8ai4uivn6MRY/CM3jVcly/ej
-	2C8JX6jagS2Y1nGX424ZIWtcK2nkS4DCrOKgB1pEQkYxc=
+	b=HuYjXza22WpFisdRTUWTsYFJPRrE8yKRhGQnEsqDYHi9YycBRx3tXCjf2YYRnG
+	87OiRDOJviDrSjiz+kEh5xQFNwQXlOjHDjJ9T+YRhYTUuHuAKdwVbfPx8fTkiPkD
+	DbUqupna34UYqzCjQpwymeb6QVEy2N2IyQ7qVrNrFB+44=
 From: Hao Liu <15515732093@163.com>
 To: jeff.hugo@oss.qualcomm.com, carl.vanderlip@oss.qualcomm.com
 Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
 Subject: [PATCH v3] accel/qaic: bound attach-slice entry processing
-Date: Thu, 31 Dec 2026 14:54:56 +0000
-Message-ID: <590cb0382c2a4c2bbcab2c46f9c66b0a.v3.15515732093@163.com>
+Date: Thu, 31 Dec 2026 14:56:05 +0000
+Message-ID: <bd80e7737647444c9dec5bbfb4636b0f.v3.15515732093@163.com>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -56,12 +56,12 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wDnPxLCbDZrZJyGSg--.15265S2
+X-CM-TRANSID:QCgvCgDHM6MGbTZrkhoCPA--.1681S2
 X-Coremail-Antispam: 1Uf129KBjvJXoW3JF1UZryrZw1fCryUWFW8Xrb_yoW3ur45pF
 	WrAas0qr45trWIgrWjq39rA3WYkwn293y8Kry8G3sayw1YywnYga4YyFyYkF1rJ34kCF13
 	tFnFq3WY9r4UAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U6wZxUUUUU=
-X-CM-SenderInfo: zprvkiavxtjimztbiqqrwthudrp/xtbDAQa0rGs2bMbceAAA3M
+X-CM-SenderInfo: zprvkiavxtjimztbiqqrwthudrp/xtbDAQrFvWs2bQrfTgAA3Y
 
  drivers/accel/qaic/qaic_data.c |  155 ++++++++++++++++++++++++----------------
  1 file changed, 92 insertions(+), 63 deletions(-)
