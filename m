@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798743055;
-	b=ar5u7mt1BB24Hgg0WMci8sw/zQ/5eNW18yvAmDmvLeZBhpdELElaZnXElanyC17Aajnc
-	 8vnukX5tYW77s5EvDNFezy7JFVj1ZsQVf2ky/CVDN8WreWF2qQ0yw8WkAUwBE2NKlbp8o
-	 8Kb7tHxAjIgXhqTaodYNWF7MkOeLZJNHlW4nC0blQiAeYZQjGMtcIK5gonkZ6K6C1JaQu
-	 GYsN2LOyfXm/NDS2qS7lQrNAQAxxfK5DVwjskLKmx1dSIFg4sG70AIbqy/2PNPmhkPS67
-	 bE15D4KZppxJo1PZ7eHWTIxUdK1L/zQf1biScdLa0x3Sf8wp7Jn+vjjXYDVczk9+1yA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743055;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=I4ZzW3ejmCn++BYq64w9yY2/5pkgX3T4Pw0sZ+K2zgk=;
-	b=oDngdtp0sPJC1EiA2dw5rRYiu6C3fd+Z4cbFxvzUwxOBvzSUDAXg+gTKfgl6hZZG/MvE
-	 OSfwMefojDPOf+D870SGvbmh3tliPiX2/4HMVvUN/g4SP/PVJBbW2uYcJxGAbswQ+/RA5
-	 imbD3qDLc5DRrxX2qJ9+EBdqPgWGM9Emhy0T8j+jza4ccef9dU6UYcizojDBz+j0695uz
-	 QjNRN8zLO2+Pi9JgrnSKsfc9VAkejh9CgT1fIawsmaxcZ3qUIfT1OLfrD6B8WhHOxQGIz
-	 CES5SHaIsPeHcrGKqr9DhlB76pDMM39W5wlvtRzGJDPNhGoAbIswKiVHiG0cqfGXfVA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vqeaLdbh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798743751;
+	b=IXJUNMnzvlLEkNbosNUVw8dbn9wFA/5MUAwX3uUO3CVr4Zatc+3yjGx0E+o43ZVLCvor
+	 1Xs8/EfvT+o8hmxUINU0Qok5I8QcZbTCTELzQKrIouJNTFswiRlyOR9y4kRlitmlFcOOI
+	 v5MqIVUCPeh+XXC5gZ8mG9bc5t9x/e146UBCVJn5T5oGGAZx5ZE0tG1ehn8Rfbz9PWqat
+	 Y5UON1qwJ9vY3KFxmhDa9qeRQlBbdgmIfV6ew/n6hI6fug8DmKR1rJ76Ilsi5J+1AnGHw
+	 eEaK+CKZTsQnmfVr2pZsor/k+1tzTEn2vOpgOeWPxnWytPGPFDeVmKdcQ6Uq6AepM2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743751;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7x7wu8FoKi+O39DzXNIld/qcpRdKaT5MU2Wxdx3g49s=;
+	b=PRjVOHJaeX1ub8ZjUkUYMwuXyU6Ovl9eqdEVjYhsAUXzrIxIsduVHZ6+075Q4IuKIFTX
+	 dMshxVbx4S/MoyJ2HanCkosgbmRZCixY2948xBMIafLHY7lhS65f+P080cN8jsJenXp5I
+	 jx+nEsl/yNubw8dQ5oUFkdEEk21HXPJZX1spWABbrJ5U95diGjUUIHass/f1zyEldlhqp
+	 RZdUXf8FnAGeUC71s0jFuZYn6woyLFjxD2j8NYJzd/PnzN0HQvG+7AqIXxjutedOULLqK
+	 pB4U3cDakFyk3NJ1QXfAvjJ7kntdqRUoWo6BjYVJnTlF1A5RAdSSpy6cNi2zCtlJbpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+Dh1zj8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0EA606A683
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 18:50:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A0EA606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FFC606A31F;
+	Thu, 31 Dec 2026 19:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vqeaLdbh
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-68254272790so4046291d50.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 10:50:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798743053; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lr5dITKY1I5piSdTxPifPocSD8w7Dc/N7gKl2fYFnia8xsOoz4P0cqPsFzclsomDei
-         Tv7tnwGD7qed3gytQYdf88DQpmYKl6xtn8aTHRGV9aESVSm3hI5KD4F6BAfE7i05MiEY
-         4pQsyS/j0Sn0flXYoI+raIkepxuWO09Xa8jr/mwi6AGz2Cd4CwqOx4guIYtlCsc3lMFx
-         RRdmdjiSK5dgeH/K/qzvZq2mnCFHmW7H1PBTbsVa1xQbilk314/Xrc8u6PanypSdo4dE
-         KnDMPEAEUQ15VbXT1tlL5Pbo0DsTJhV09uA7uxRPF5DBdv7/nE331rWk6fqXM6xPSVAD
-         xQ8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=I4ZzW3ejmCn++BYq64w9yY2/5pkgX3T4Pw0sZ+K2zgk=;
-        fh=HfbSxq0rPDgIypASKZUG+6iqdVfdNJ7Nd/1meJURmbo=;
-        b=i7MnaUGPsuqwLUaWDtLFzhHMym03zQwWlj7LTHJ5bUfyD5lomAcyx9yJrtBiaPMxo0
-         EUsmHdpnjEWwHztoZcZyD9PuBzCcBGu5o4+XDO3AEFMqM6QRln1GAXekMWYnTMQHKydO
-         DtkwHrP3wHSGD6yveSgtqqJMQ4mIPdRhgbzC+CiNOfrsvvsc6MOrY/7JxkeYFU48AbTG
-         G/ZgTwCNRNagOc68+FwiI6oGVA6LLfIt8DjPU06YxDBWUUk+4/flEuT0dcfQ58eT3+I8
-         oiuSv2EAFf+0/qd1a+DnrxXvAGuIlFfJg/PBfRH/iKImgnjuKPM9+w7dnCjg6WxBTTK7
-         TyZA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798743053; x=1799347853; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I4ZzW3ejmCn++BYq64w9yY2/5pkgX3T4Pw0sZ+K2zgk=;
-        b=vqeaLdbh2qAixIlrsJiZ9Yey57KoPviSEvCuoqnjhGGRaKBY8dWBCcDeoHvLGWtx5B
-         KIVeHd7WzbicszQ1k27qhMPWFrlxaRgjn+XoREvlO7+KtxZn3RAfYi1TAlv9+5+1O6kh
-         08o2JJ3aD8uKpKq0WVpGb151amNzNgzFODZxNvMDyJU3R7Ko47PGlCSqPGRWCD4sXWEx
-         yAh+mB0bPpaag9/w5mxAwPwviV0YQhETOrFSzgt91iY6TBVqH1c3gpTCRrMfLVypPnnK
-         HpVFXUWHHEVpbCPzO7LAcyYaxnxQGUvLlpi2KbTxa4r/SJ6ON6dVrIDv4R4pbjhBeCC6
-         yVQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798743053; x=1799347853;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=I4ZzW3ejmCn++BYq64w9yY2/5pkgX3T4Pw0sZ+K2zgk=;
-        b=HKq+aoVHoqJHXslwIyWreb6w9ni0JsBEy3ZoxF8IQiMtvyu6Z/1ZuhsOJkhyeWqdMJ
-         VmyDvNCuBAWaM/nCTAGpXdbslZbXp/cqDsIIIjJqEuTxK1awrMNp7x60p6NaYEJSY7/J
-         g8DB/BJS7xC5+51l5ufTehyJplChZ9AGlSjaKCrosHClIQ69GkSluRYmNyonYIhC4EFM
-         ESACsO9hIXCEo2mwrjc6zKiznUIlQ/coxPnWaZRkA6JCGuNs5nFlk3K/CHS5ye2rtgYz
-         2KXPvLVIt2tfx9SO3XM3UmbekyN73juaKzLhclLpB89CcJ8DiT3Yc+z5HU3MRJIf+LLI
-         +vSA==
-X-Forwarded-Encrypted: i=1; AL+hErH7ViLOB+07DvbqBG597QXlsiqNHXlX+jSsZ3B9H0u3OZ++D2fJ8Im9IejavVgP8y5/YttItF+Rt3Mi3Nw7@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVv54Ff9DoUDwhhir56KCxWEJJQxjrUW22ff72ibgdVkE6tmqI
-	/GbpW9giJeiJwOqC8VeDQwlq51Ecbowe721ruiVELkGk6hcjRhPaKBWle7o5Ibtv41H2tp0h4TP
-	fWNK/ZJJuAGmzKpj8zuei9hUE+zsMI0c=
-X-Gm-Gg: AZFdTZdbi2Fs0k9ezjfWrz85jUfaKbacumr3b7fiIq7vVvzAv/3o0He+jPVJ+JyFrYg
-	Gswha3csklBN5G76FX6UJfuA4GkKSX1lTXxYpve8VCr5wODohv6vqy0IkfgrzfOSMsL8McNmtCH
-	vau2TEspLltHjWB8qS5NMUA8NUuVRYjHL6unDsGXWpY4aFjNt7BrOB4CheHUAWblgmyTZcNcOq9
-	70ayTPEiKHPhXyPNqFLu2R7SUJT+GimbJxqNFfNPmmH2GbgCmI7AJnqF/yauGSZIr/JiuCPWyIM
-	dXdMnTeNa4RT6i7QM+UJqrqrDjarWcgc8a/xu/ytIR9AbwLAoQi9N9TcHBs0nuHhK8vC5AuNQ/A
-	2bSQtrWg9bTqGHH7RBdMThbj1LdOL9dVNyiUPfmsotz9jbQ228QOk/CbY2w==
-X-Received: by 2002:a05:690e:484b:b0:682:88f:132a with SMTP id
- 956f58d0204a3-6820e9c50ebmr4036209d50.17.1798743053389; Thu, 31 Dec 2026
- 10:50:53 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 31 Dec 2026 10:50:53 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+Dh1zj8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5BD81F000CA;
+	Thu, 31 Dec 2026 19:02:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798743751;
+	bh=7x7wu8FoKi+O39DzXNIld/qcpRdKaT5MU2Wxdx3g49s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=k+Dh1zj8gLVrIzEj9QDHzGyC6z2U0pE+7glD4rgajanlObnCQ9BbfiEnU4AxBLIIk
+	 qDqLihf8T1mJyMa3Nbdg07qsp1FW633yt/slr/tT+m9oxmGSojmANjwQNvSbIw/YxN
+	 l3Z+TZmj0nc4Vk+By1bsJXi0oW/vlLH0fK0jIloXOukFOX8mSz3Oy5jR4XAX5eZDTL
+	 qB7rhDMIr9py1lFMm4c1I4TdY7reWzAH2dg+qrimHtfXtwIa1SM61NVfbQbvHCqj/8
+	 8qYttfKHDgP3pA0x+Q5r2tuQcIhv6QBAo/Q/UbRyVaSAfEKm0Z0PkeqLCUcsO/ZZet
+	 AU3HvuvKT/sig==
+Message-ID: <sashiko-outbox-294163@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] ASoC: codecs: lpass-va-macro: add SM8750 compatible
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yongyin Meng" <mengslwyts@gmail.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <CAGutVTOvK3yiq8vqosqqeqV=8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com>
+References: <CAGutVTOvK3yiq8vqosqqeqV=8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -103,51 +59,77 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Yongyin Meng <mengslwyts@gmail.com>
-Date: Thu, 31 Dec 2026 10:50:53 -0800
-X-Gm-Features: Aa3M54rBFU2ohji8Tmmomm1rGTwhVsq_btN_WXYR_Yc0EPD-MCqLGksZy_VLQbc
-Message-ID: <CAGutVTOvK3yiq8vqosqqeqV=8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com>
-Subject: [PATCH v2] ASoC: codecs: lpass-va-macro: add SM8750 compatible
-To: srini@kernel.org, lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, 
-	tiwai@suse.com
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 31 Dec 2026 19:02:30 +0000
 
-SM8750 describes the VA macro with:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ASoC: lpass-va-macro: Author and Signed-off-by name mismatch
+- [Low] ASoC: lpass-va-macro: redundant SM8750 compatible and wrong
+  modalias claim
+--
 
-  compatible = "qcom,sm8750-lpass-va-macro",
-               "qcom,sm8550-lpass-va-macro";
+commit be267f89462c379482ad88eed3a9ff0d34b910ca
+Author: Yongyin Meng <mengslwyts@gmail.com>
 
-When snd-soc-lpass-va-macro is built as a module, udev matches only the
-first compatible in the modalias string, so the driver is never autoloaded
-and the sound card remains deferred with "VA Capture: codec dai not found".
+> ASoC: codecs: lpass-va-macro: add SM8750 compatible
+>
+> SM8750 describes the VA macro with:
+>
+>   compatible =3D "qcom,sm8750-lpass-va-macro",
+>                "qcom,sm8550-lpass-va-macro";
+>
+> When snd-soc-lpass-va-macro is built as a module, udev matches only the
+> first compatible in the modalias string, so the driver is never autoloaded
+> and the sound card remains deferred with "VA Capture: codec dai not found=
+".
+>
+> Add the SM8750 compatible entry pointing to sm8550_va_data so modalias
+> autoloading binds the driver automatically on SM8750 platforms.
+>
+> Tested on Xiaomi Pad 8 Pro (SM8750 / piano) with Linux 7.3.11 and
+> PipeWire/WirePlumber.
+>
+> Signed-off-by: slwyts <mengslwyts@gmail.com>
 
-Add the SM8750 compatible entry pointing to sm8550_va_data so modalias
-autoloading binds the driver automatically on SM8750 platforms.
+[Severity: High]
+Should the Signed-off-by name match the Author header?  The Author is
+"Yongyin Meng <mengslwyts@gmail.com>", while the trailer uses the handle
+"slwyts" for the same email address, which triggers FROM_SIGN_OFF_MISMATCH
+in checkpatch and violates the DCO guidelines in submitting-patches.rst.
 
-Tested on Xiaomi Pad 8 Pro (SM8750 / piano) with Linux 7.3.11 and
-PipeWire/WirePlumber.
+> diff --git a/sound/soc/codecs/lpass-va-macro.c b/sound/soc/codecs/lpass-v=
+a-macro.c
+> index ee279a21afe17..c6b4716d06b8c 100644
+> --- a/sound/soc/codecs/lpass-va-macro.c
+> +++ b/sound/soc/codecs/lpass-va-macro.c
+> @@ -2247,6 +2247,7 @@ static const struct of_device_id va_macro_dt_match[=
+] =3D {
+>  	{ .compatible =3D "qcom,sm8250-lpass-va-macro", .data =3D &sm8250_va_da=
+ta },
+>  	{ .compatible =3D "qcom,sm8450-lpass-va-macro", .data =3D &sm8450_va_da=
+ta },
+>  	{ .compatible =3D "qcom,sm8550-lpass-va-macro", .data =3D &sm8550_va_da=
+ta },
+> +	{ .compatible =3D "qcom,sm8750-lpass-va-macro", .data =3D &sm8550_va_da=
+ta },
+>  	{ .compatible =3D "qcom,hawi-lpass-va-macro", .data =3D &sm8550_va_data=
+ },
+>  	{ .compatible =3D "qcom,sc8280xp-lpass-va-macro", .data =3D &sm8450_va_=
+data },
+>  	{ .compatible =3D "qcom,shikra-lpass-va-macro", .data =3D &shikra_va_da=
+ta },
 
-Signed-off-by: slwyts <mengslwyts@gmail.com>
----
-Changes in v2:
-- Resend without the >78-char "diff --git" header line so Gmail's
-  automatic text wrapper does not break the diff header. No code change.
-- Link to v1: https://lore.kernel.org/all/
-  CAGutVTOu+eLrzYbnUBkqb05-C5YL-QV75OOy27p42k91YrKSPg@mail.gmail.com/
+[Severity: Low]
+Is this SM8750 entry needed when qcom,sm8550-lpass-va-macro already carries
+the same sm8550_va_data?  Both sm8750.dtsi and qcom,lpass-va-macro.yaml
+already list qcom,sm8550-lpass-va-macro as the fallback compatible for
+SM8750.
 
- sound/soc/codecs/lpass-va-macro.c | 1 +
- 1 file changed, 1 insertion(+)
+The commit message says udev only matches the first compatible, but
+of_modalias() includes every compatible with a C prefix and do_of_entry()
+emits of:N*T*Cqcom,sm8550-lpass-va-macro.  The T* wildcard already matches
+preceding compatibles, so autoloading works via the existing SM8550 entry.
 
---- a/sound/soc/codecs/lpass-va-macro.c
-+++ b/sound/soc/codecs/lpass-va-macro.c
-@@ -2247,6 +2247,7 @@ static const struct of_device_id va_macro_dt_match[]
- 	{ .compatible = "qcom,sm8250-lpass-va-macro", .data = &sm8250_va_data },
- 	{ .compatible = "qcom,sm8450-lpass-va-macro", .data = &sm8450_va_data },
- 	{ .compatible = "qcom,sm8550-lpass-va-macro", .data = &sm8550_va_data },
-+	{ .compatible = "qcom,sm8750-lpass-va-macro", .data = &sm8550_va_data },
- 	{ .compatible = "qcom,hawi-lpass-va-macro", .data = &sm8550_va_data },
- 	{ .compatible = "qcom,sc8280xp-lpass-va-macro", .data = &sm8450_va_data },
- 	{ .compatible = "qcom,shikra-lpass-va-macro", .data = &shikra_va_data },
--- 
-2.53.0
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CAGutVTOvK3yiq8vqos=
+qqeqV=3D8+pEe1Rsu1mbAavjOxQtsy1k1g@mail.gmail.com?part=3D1
