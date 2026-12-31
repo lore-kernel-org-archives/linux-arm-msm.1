@@ -1,51 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798718998;
-	b=jiVjxAV+rGJ0JlIFbiciMGek8IT+7JhrDqjRLsfQBiJMbgHcKOd8/1kXGsGW9K/h3gz3
-	 OedDFEDYp+g5viGGAMabAbYpyUoNZeZgOukLEij5uxrKHpvyY6OS+3P0G2aUGyGxgvF3Q
-	 OoM2rNr0XMb0Pns4wFdX7CRcc4tPUpcfZu2gH24EqbaRN19VAgmX26YjoHa6bW8HQqrTD
-	 dsbVAN4R8oOCIwwQs3plXMZChjM2x76LzJoU3kEhJLVn4eIK8IkzqiQyKv9x65boAJAOD
-	 +iOIxzHHxLRlfpr7nv1NBoAxIEBuZrzTGymHo7TogKaw48sHmu6jcKG3w1GCBMcKcGQ==
+	b=o/25A9433ipsrhSfBOLjx+H+fajUGP15aXVIpc6XzYW9jK6PaPIFIIYCfj9ff3AhdjQ9
+	 ZhOoW0AtKVfvYDJV86v7EYdlRqtgOQBAqOZe/O5gL0bAuA+yGqJFO+TXf58Vosu4HhJGA
+	 N3dE+qz+DskdG2yx8hC7cR1UgxM9Y+KK7dF774Q9r9TlPp7F9pOFpkUdVMV53SSXIFi3M
+	 ScLNtjZObj8VwWk9yD3NHeWCX+hpXwscw3PZafVZQmTB1dHbu9femymhLmy9Zv6ExLRjH
+	 pvkd5dZHlm56RXMI4rqEyKSeQiC/i4TYIpEqWN0Pdm4n+voS9l2Ma0ZgkZqwp3xluVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798718998;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KKTojVtHW6pvemXkd6oId42LPWKAgZEwoA9hVKKso30=;
-	b=bXQRNd3sSGtRn4TK2G2V3goyD9lDBtdF+cP3UGZjZXUb0R9nVScH5cAPYNPvKhBrpuVG
-	 mKDKCv3/RxALcH07IEyBNTv/klq4/k0frsNDFBN+ncjJide5MoDFwXOWEyJCkA8uR6+rM
-	 JlzMy8QwsKyZx3iqETRIXAEi9smRMc1CZsQcNb34cayR1OFdPT0wZgbZrJi1ztTwG2AgN
-	 KHr7EU5dlMApjlHNvoevgajWTWA9lipI5iOvv5UYWtrbI+a52dzYrtUeqpqA7gGmejNnk
-	 /ybyR88J5gCgi0VGUX3tHzmJdnM9NdiTuUzwYtfJlcaKjRptvRIH97FIG6Kj1cqziNw==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=IXS+K9tyCAAXX74yhFDzsIu4HJCJviywNK1mJOtilGU=;
+	b=SLQEoa3KHRj5qnc3De/JVrgPsKmYUBVdFCT7xTKd2hIq6zvYmQHn0Y2j4+iMkLfrKpLX
+	 jjcyzFit+8mSFsZI3YHZ7W8Ag51rziQjUprmfgeLaOtVzOXjM2qBJgWuTe7TTcFZFmDs4
+	 QVsF14O1BFt6JkxOeRbLyuEGtlov7TFmMd+ho+pvUuZgHYjS56D6dGeRyXVIFRGFzxBax
+	 jI/24mWQQj7TdE0PWSNNPUT0sQ1+qIPZ6ILSWXDl9f9BDbWWqLk4i9iD8lCa/lU8vFHiS
+	 aIjHa1+THsToem1sarIMVKJnD4Rd21eQPRdD02RxT+6BgabOUN18Mg6pXn7N7IT0x2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nqLE7eRz;
-	arc=none smtp.remote-ip=91.218.175.141
-Received: from out-141.mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=POoZ4pkA;
+	arc=none smtp.remote-ip=91.218.175.134
+Received: from out-134.mta0.migadu.com (out-134.mta0.migadu.com [91.218.175.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE6E606A686
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 12:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE6E606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B6E606A31F
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 12:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B6E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nqLE7eRz
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=POoZ4pkA
 X-Envelope-To: linux-arm-msm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tAFz9OfUYRLs+iOpuPNKf4HfguZ96mEeoKfrgalSeAg=;
+DKIM-Signature: a=rsa-sha256; bh=BUSGsktgUEeN8+zpaPiAVXOmEnri34asNKKBDahwIH4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798718995; v=1; x=1799323795;
- b=nqLE7eRz9aYhYH0f/wO8iBq3CVKwMbnUuniM4LsMFkJD3ZhNtleCLk03V9ErzvqeXO7MYL3h
- Mu2ycs0AwrO2YT80XhciEicFS+ZH5IB4dhHs4CUBuaHyMqfiz8zG76pJyZV/SwwXtlov+8nn1uk
- ayrsV8CQMZGmzQ71nPTG6pLI=
+ t=1798718994; v=1; x=1799323794;
+ b=POoZ4pkAix4StA+LpwWmfyFyJH6U4qvstgi7L+aXEvXf/BOM4YPKAwZ2Om3rSlFBNBxV4GFs
+ 6GUvOW4L1p7ghQecP+c+qkEMgAQBvVhQbfi4GEtyqq1CQc3YXMgpQSCmOyMSeIb3IkvSfsTJ/5E
+ 7sefOGdZb7r/xg8NA+vwAXg8=
 X-Envelope-To: linux-arm-msm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8b77ba01bb328184;
-	Thu, 31 Dec 2026 12:09:54 +0000
-X-Mizu-Trace-ID: 8b77ba01bb328184
+Received: by smtp.migadu.com with ESMTPS id e1763583943c035e;
+	Thu, 31 Dec 2026 12:09:53 +0000
+X-Mizu-Trace-ID: e1763583943c035e
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
 To: Stephen Boyd <sboyd@kernel.org>,
@@ -59,12 +58,10 @@ Cc: Luka Gejak <luka.gejak@linux.dev>,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH v2 1/4] dt-bindings: spmi: Allow controllers without registers
-Date: Thu, 31 Dec 2026 13:09:28 +0100
-Message-ID: <20261231120937.36072-2-luka.gejak@linux.dev>
+Subject: [PATCH v2 0/4] spmi: Add a GPIO bus controller
+Date: Thu, 31 Dec 2026 13:09:27 +0100
+Message-ID: <20261231120937.36072-1-luka.gejak@linux.dev>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231120937.36072-1-luka.gejak@linux.dev>
-References: <20261231120937.36072-1-luka.gejak@linux.dev>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -76,91 +73,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An SPMI controller that drives the bus through GPIOs has no registers,
-so its node has no unit address. Allow such node names and move the
-reg requirement to the three Qualcomm bindings that rely on it.
+On the Google Pixel 8 and Pixel 9, the host can only reach the clock
+buffer of the modem over an SPMI bus wired to GPIOs. This series adds
+a controller for that bus.
 
-Explicitly allow device specific properties on the child nodes so
-their own bindings can describe them.
+The modem uses the same bus once it starts running. Since the controller
+cannot detect other masters, the caller has to keep the modem in reset
+during a transfer.
 
-Co-developed-by: Trijal Saha <trijalsaha2012@gmail.com>
-Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
-Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
----
+Trijal sent v1 and I am picking up v2.
+
 Changes in v2:
-- New patch to allow controllers without registers while keeping reg
-  mandatory for the existing controllers.
-- Explicitly allow device specific properties on SPMI child nodes.
+- Allow SPMI controllers without registers in a separate patch and use
+  the common binding for the GPIO controller.
+- Sample data on the falling clock edge, as we already do for the ACK.
+- Hold SDATA low before releasing it during arbitration and before the
+  sequence start condition.
+- Stop clocking the bus on the first GPIO error and still try to
+  release both lines.
 
- .../devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml  | 3 +++
- .../devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml         | 1 +
- .../bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml           | 3 +++
- Documentation/devicetree/bindings/spmi/spmi.yaml             | 5 ++---
- 4 files changed, 9 insertions(+), 3 deletions(-)
+Link to v1:
+https://lore.kernel.org/all/20261231021325.365078-1-trijalsaha2012@gmail.com/
 
-diff --git a/Documentation/devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml b/Documentation/devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml
-index 44c864fd5fc7..1fa7770e3487 100644
---- a/Documentation/devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml
-+++ b/Documentation/devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml
-@@ -90,6 +90,9 @@ patternProperties:
-           cell 4: interrupt flags indicating level-sense information,
-                   as defined in dt-bindings/interrupt-controller/irq.h
- 
-+    required:
-+      - reg
-+
- required:
-   - compatible
-   - reg-names
-diff --git a/Documentation/devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml b/Documentation/devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml
-index d0c683dd5284..83933b1c9334 100644
---- a/Documentation/devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml
-+++ b/Documentation/devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml
-@@ -83,6 +83,7 @@ properties:
- 
- required:
-   - compatible
-+  - reg
-   - reg-names
- 
- unevaluatedProperties: false
-diff --git a/Documentation/devicetree/bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml b/Documentation/devicetree/bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml
-index 0f7089e0950a..68fafdcf7ca0 100644
---- a/Documentation/devicetree/bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml
-+++ b/Documentation/devicetree/bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml
-@@ -84,6 +84,9 @@ patternProperties:
-           cell 4: interrupt flags indicating level-sense information,
-                   as defined in dt-bindings/interrupt-controller/irq.h
- 
-+    required:
-+      - reg
-+
- required:
-   - compatible
-   - reg-names
-diff --git a/Documentation/devicetree/bindings/spmi/spmi.yaml b/Documentation/devicetree/bindings/spmi/spmi.yaml
-index c1b06fa5c631..39b8d1b31521 100644
---- a/Documentation/devicetree/bindings/spmi/spmi.yaml
-+++ b/Documentation/devicetree/bindings/spmi/spmi.yaml
-@@ -22,7 +22,7 @@ description: |
- 
- properties:
-   $nodename:
--    pattern: "^spmi@.*"
-+    pattern: "^spmi(@.*|-[0-9]+)?$"
- 
-   "#address-cells":
-     const: 2
-@@ -50,8 +50,7 @@ patternProperties:
-     required:
-       - reg
- 
--required:
--  - reg
-+    additionalProperties: true
- 
- additionalProperties: true
- 
+Luka Gejak (1):
+  dt-bindings: spmi: Allow controllers without registers
+
+Trijal Saha (3):
+  dt-bindings: spmi: Describe an SPMI bus on GPIOs
+  spmi: Add a GPIO bus controller
+  MAINTAINERS: Add an entry for the SPMI GPIO bus driver
+
+ .../spmi/qcom,glymur-spmi-pmic-arb.yaml       |   3 +
+ .../bindings/spmi/qcom,spmi-pmic-arb.yaml     |   1 +
+ .../spmi/qcom,x1e80100-spmi-pmic-arb.yaml     |   3 +
+ .../devicetree/bindings/spmi/spmi-gpio.yaml   |  61 +++
+ .../devicetree/bindings/spmi/spmi.yaml        |   5 +-
+ MAINTAINERS                                   |   8 +
+ drivers/spmi/Kconfig                          |  16 +
+ drivers/spmi/Makefile                         |   1 +
+ drivers/spmi/spmi-gpio.c                      | 364 ++++++++++++++++++
+ 9 files changed, 459 insertions(+), 3 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/spmi/spmi-gpio.yaml
+ create mode 100644 drivers/spmi/spmi-gpio.c
+
+
+base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
 -- 
 2.56.1
 
