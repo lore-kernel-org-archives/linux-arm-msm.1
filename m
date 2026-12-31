@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798716991;
-	b=mYPjNQxIvjqlN6iFutyZmiO+9hhtI63njOt/i+3kqcI1Z1GIZEedKJo8B6twX2r0hPKC
-	 5WjNKC6Z/LukFpTf5j0iY72MoGUYVVdScI1Li4951BEmqU7/X6jco2oyrXEyC8PsulZ/X
-	 exZNz6cVrD5SHfkG5gWtmBUrZ3S7y7Lx36m7v8EvFOHi5SwKmEm+Huihx0zu0o0554NhR
-	 YRd5EPyL7p5LJSBXea6l2zhSO0wvVrGBHH7ZGjpwTaCApNAr0EeWN0l28ZYyI6L9hOI7N
-	 BJUvx+pKcnkFg81FZUrIOUpyvw9cZAQfQqAB3+cjfscNHA3wPY0il/waAHKrPPMr8sw==
+	b=V//SmcTjqUOEBTKAno2k1zN4XoHu96URWkpdwQCh5nCwSnQA6lQKlWrP2Xivw8xYRioP
+	 ulg7Oo8WBAUMZnDgsApb/TsvWJuqqcmyHYZcv7afzZj6Z/C08AaXx5K0NCEv19TRua+Hs
+	 oIvch3BAjxL4tvZFa4yj6agqMCjLsuratKONNz4RNrCXG60eG9uFkJM1kOlpgpjTg/H/B
+	 PFsNGNYZGRakRrcR2nYaW6kdBxKJRl2a2JbUOPydM+ANF/+f2+o8LmdWaDLK1F3Z6YvLA
+	 cRDn/9NGXbb4encpJtmQtnQjF7rGM5arL4STdYUiCc75X/KaDK7bXSL0ilqvMxEWI+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798716991;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GmzHflQOPXx+1idccvjlnIiojy/ZMIbxwDjij0p9s3M=;
-	b=k9EvYPerDLMavGwikYRaeCzssCpW6yWckvffpWr9JXjKDUokb0TdMP1etVzF5a2fu3Hy
-	 baf0SiQkS/Z3/GMCWl/q8/YBxU5Z+ET9uv7g3eIbZARvWPr0h3j9+yU5MUS9OOA0R4Y6l
-	 DpRBwD+scc9sZGYbP6Ol8LP90LCaHSpciyUMmX1GsjZ+vHCjmSUDggoUG95/LSz/A5pkD
-	 GQHW3cb/WNvE5uyZbfTfP6yYxI21jHPaW08Bf0JxzIlgFLwrZFbuBFsY6EHvxpoImEa4K
-	 GcqSjlKLCw7M4/CzN0yQ9HfdC9+uCy+nhTIfK0MwkT6LtrR0bob3rByI3st7Ztrwc4Q==
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=d11fOxI/WAIsTkryLgME0EBat63ryVht6lzy7jweE3U=;
+	b=p2oiJXyVDvriP5le9Hu4UJm8nmlRHLhXyWH6Gyrfa2mdOlVonio1L11GCqoTtWuE6NBt
+	 JV+6Fb7NULHEx/mmg9g6Gw4itGDZABjnUcmsAFhZaY/NvKcqhkVx5pORG0l5q/wJetPlJ
+	 H9YKCr5AqIOEUncRNOOzVh1XuJ4VPmU4YnO8ref5prnV3Eyv2jtrSWybkX4lWPQb7Cr9O
+	 u+E+9RuaIK8/6pG4nwkFpJlneyjeG1s/o0myDyeizmmXfk8QlZ+c7JvoFX5RZdrpdqaS7
+	 lO+1A35Nx+/amzK6UYSls+sz+oSVg99v4X+Y4nTUn7i+hWvmPgpcZilM8LsfRQlIFNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KI/RY/SZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi8fr2Ta;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6C9E606A31F
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 11:36:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75F6606A31F;
+	Thu, 31 Dec 2026 11:36:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KI/RY/SZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6009B1F000DC;
-	Thu, 31 Dec 2026 11:36:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi8fr2Ta
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA6B1F000DA;
+	Thu, 31 Dec 2026 11:36:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798716990;
-	bh=GmzHflQOPXx+1idccvjlnIiojy/ZMIbxwDjij0p9s3M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KI/RY/SZ8bqkUVs4edrY2WQcEmGP7IlM//gQkSyc+WrrHLYN1czApmtFMLHFAUBja
-	 gEUuOqhjVfcCpT9Mkl6oaqsXYb75MIkch0qr9Xe9WvnOUqb42mjR9l2qedNqo0jNtP
-	 XL4mFI/sx2ldTfCXl2VhYIogHBG0vP1+CC2xLMX3G4JOnhoJBSNPIm9VnRrca9Rz8j
-	 bGSi7anKPSRR8ysM8zHeeOP1oFNIfppS5js8ciOhYeSJae/gmu+Zxc9pM+MXz52/yF
-	 IS9jny48JusEVv5QssjjCdWdBvamwBxRtSW5y4MefdKx9ng+aeYsSYq+YD1oujzxlp
-	 X95aECf0RlQBA==
-Message-ID: <sashiko-outbox-293900@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/2] bus: mhi: host: pci_generic: Add OPPO CKB01
- SDX55 support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bai Yunquan" <liaic@outlook.com>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <BL4PR22MB5958168FF58152589D7EE301B22FA@BL4PR22MB5958.namprd22.prod.outlook.com>
-References: <BL4PR22MB59585873189B00CD7C42FA0DB22FA@BL4PR22MB5958.namprd22.prod.outlook.com>
- <BL4PR22MB5958168FF58152589D7EE301B22FA@BL4PR22MB5958.namprd22.prod.outlook.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798716991;
+	bh=d11fOxI/WAIsTkryLgME0EBat63ryVht6lzy7jweE3U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Yi8fr2TaxyOOgJRnaI1C3uQh2pS2CGttPKF3f7Aib3Incvge4We0HPDyCxB7LVm+i
+	 GyY6pOlhES3qvgglZGkiYsD6duHoaFPtiX7kYCy5TGXFSDloF88LNnHvVVNpLZleKf
+	 kqdZoukqrI3OAl1yY75U1IuI0Oq7VPdT4cgEemU4jQK5CSH7gYFdJjiSMwyysNCdIn
+	 j6VyAGQaW4jEUVwMrOFAivReT7z+UviixCcbdSWmfryxlTdtWw6LBDRFT2Mk8ejICh
+	 XZ5C65Wl+gaCYibSWrweodo6n8rWBi7SbILC8uu/1FYn+xEg9wMZ1w6eRRqKcD9x6y
+	 Oh88FUgzqYLmA==
+Message-ID: <a752cfc2-4247-4b25-8c1a-514940d36e81@kernel.org>
+Date: Thu, 31 Dec 2026 11:36:26 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,158 +51,77 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 11:36:29 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/9] media: qcom: camss: Fix data-lane check
+To: muzafferkadir@mainlining.org, Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, Robert Foss <rfoss@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ phone-devel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+ <L6LGf1EKpr26k1OVl59WtbQEfUr7CHnj5WgY967laQN3kRjHhbTDh67MdX-Qb2MLITDyz66PcSQ1UTH_VBalAg==@protonmail.internalid>
+ <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] mhi: pci_generic: mhi_pci_runtime_resume() re-enables DMA on
-  faulted device
-- [Medium] mhi: pci_generic: __mhi_pci_suspend() drops pending platform
-  fault cleanup
-- [Medium] mhi: pci_generic: mhi_pci_platform_stop() races with
-  recovery_work queueing
-- [Medium] mhi: pci_generic: freeze/restore breaks
-  platform_managed_recovery devices
-- [Low] mhi: pci_generic: undocumented oppo,ckb01 DT compatible and
-  vendor prefix
---
+On 22/12/2026 08:16, Muzaffer Kadir via B4 Relay wrote:
+> From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+> 
+> Some devices can use lane 4 in data-lanes.
+This commit log needs more detail.
 
-commit f5a3c2aea903391e781796baec819dc36c1bd5c4
-Author: Bai Yunquan <liaic@outlook.com>
-
-bus: mhi: host: pci_generic: Add OPPO CKB01 SDX55 support
-
-This commit adds an OF-based override table to mhi_pci_get_dev_info() and a
-device profile for the OPPO CKB01 SDX55 modem with
-platform_managed_recovery enabled.
-
-> diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pc=
-i_generic.c
-> index 701f6f49cc9a8..1ffa0920ca5ae 100644
-> --- a/drivers/bus/mhi/host/pci_generic.c
-> +++ b/drivers/bus/mhi/host/pci_generic.c
-
-[ ... ]
-
-> @@ -1028,6 +1029,16 @@ static const struct mhi_pci_dev_info mhi_netprisma=
-_fcun69_info =3D {
->  	.sideband_wake =3D true,
->  };
-> =20
-> +static const struct mhi_pci_dev_info mhi_oppo_ckb01_info =3D {
-> +	.name =3D "oppo-ckb01",
-> +	.config =3D &modem_qcom_v2_mhiv_config,
-> +	.bar_num =3D MHI_PCI_DEFAULT_BAR_NUM,
-> +	.dma_data_width =3D 32,
-> +	.mru_default =3D 16384,
-> +	.no_m3 =3D true,
-> +	.platform_managed_recovery =3D true,
-> +};
-
-[Severity: High]
-Can system suspend/resume re-enable PCI bus mastering on a faulted device
-whose MHI DMA rings have already been freed?
-
-mhi_oppo_ckb01_info is the first profile to enable platform_managed_recover=
-y.
-On fault, mhi_pci_platform_fault_cleanup() revokes bus mastering with
-pci_clear_master(), tears down MHI without MHICTRL.RESET, and frees the MHI
-DMA rings via mhi_unprepare_after_power_down().  Because pm_runtime_forbid()
-only blocks runtime suspend, a subsequent system suspend/resume runs
-mhi_pci_resume() -> mhi_pci_runtime_resume():
-
-drivers/bus/mhi/host/pci_generic.c:mhi_pci_runtime_resume() {
-	...
-	pci_set_master(pdev);
-	pci_wake_from_d3(pdev, false);
-
-	if (!test_bit(MHI_PCI_DEV_STARTED, &mhi_pdev->status) ||
-			mhi_cntrl->ee !=3D MHI_EE_AMSS)
-		return 0; /* Nothing to do at MHI level */
-	...
-}
-
-This re-enables bus mastering on an un-reset endpoint while its ring memory
-has been returned to the host allocator, causing a DMA use-after-free.
-
-[Severity: Medium]
-Can __mhi_pci_suspend() permanently drop a pending platform fault cleanup?
-
-When mhi_intvec_threaded_handler() receives a non-AMSS execution environmen=
-t,
-it sets MHI_PCI_DEV_FAULT, queues recovery_work, and updates mhi_cntrl->ee.
-If system suspend runs before recovery_work executes, __mhi_pci_suspend()
-cancels recovery_work with cancel_work_sync() and skips MHI suspend because
-mhi_cntrl->ee !=3D MHI_EE_AMSS.
-
-On resume, mhi_pci_runtime_resume() returns 0 without re-queuing
-recovery_work.  Because MHI_PCI_DEV_FAULT is already set, later fault
-callbacks return early, leaving the controller un-cleaned with
-MHI_PCI_DEV_STARTED set until unbind or reboot.
-
-[Severity: Medium]
-Can mhi_pci_platform_stop() return while recovery_work is still tearing down
-the MHI controller?
-
-mhi_pci_platform_stop() calls cancel_work_sync() before
-mhi_pci_platform_fault_cleanup() deletes health_check_timer and without
-disabling recovery_work:
-
-CPU0                                CPU1
-mhi_pci_platform_stop()             <softirq> health_check()
-                                      !test_bit(MHI_PCI_DEV_FAULT)
-                                      !mhi_pci_is_alive()
-  set_bit(MHI_PCI_DEV_FAULT)
-  cancel_work_sync(recovery_work)
-                                      queue_work(recovery_work)
-                                    kworker: mhi_pci_recovery_work()
-                                      test_and_clear_bit(DEV_STARTED)
-                                      mhi_power_down(...)
-  mhi_pci_platform_fault_cleanup()
-    test_and_clear_bit(DEV_STARTED)
-    /* returns false */
-  return                            <-- returns while kworker still
-                                        tears down MHI
-
-mhi_pci_handle_platform_fault() can race the same way if preempted between
-setting MHI_PCI_DEV_FAULT and queuing recovery_work.  This lets a PCI reset
-or AER callback proceed while MHI teardown and DMA ring deallocation are
-still running.  Deleting health_check_timer before calling
-disable_work_sync(&mhi_pdev->recovery_work), as mhi_pci_remove() does, would
-close both races.
-
-[Severity: Medium]
-Do hibernation freeze and thaw/restore break devices with
-platform_managed_recovery enabled?
-
-mhi_pci_freeze() calls mhi_power_down(mhi_cntrl, true) unconditionally,
-which writes MHICTRL.RESET in mhi_pm_disable_transition() despite
-platform_managed_recovery being set.  On thaw or restore, mhi_pci_restore()
-queues recovery_work to reinitialize MHI, but mhi_pci_recovery_work()
-redirects platform_managed_recovery devices into
-mhi_pci_platform_fault_cleanup(), leaving the modem permanently faulted and
-stopped.
-
-[ ... ]
-
-> +static const struct of_device_id mhi_pci_of_overrides[] =3D {
-> +	{
-> +		.compatible =3D "oppo,ckb01",
-> +		.data =3D &mhi_oppo_ckb01_override,
-> +	},
-> +	{}
-> +};
-
-[Severity: Low]
-Should the "oppo" vendor prefix and "oppo,ckb01" board compatible be
-documented in Documentation/devicetree/bindings/vendor-prefixes.yaml and
-Documentation/devicetree/bindings/arm/qcom.yaml before or alongside this
-patch?
-
-Neither is currently documented in-tree, which triggers checkpatch
-UNDOCUMENTED_DT_STRING warnings and risks a compatible mismatch if upstream
-board bindings are added later.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/BL4PR22MB5958587318=
-9B00CD7C42FA0DB22FA@BL4PR22MB5958.namprd22.prod.outlook.com?part=3D2
+---
+bod
