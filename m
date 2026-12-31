@@ -1,50 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699556;
-	b=VBlZMbP+qwjM2kMtlG2RADaHfDERbjbNMuuXp59J1dIeijGBxD98j66pVlYiEGVuxjqu
-	 w8Bucc2a9d9AsE7pdfVjzqCa7jmwrQq+a04WX3REGRhZsLHqSo3kt2oisp3A7pfFjKDNw
-	 2FP4WrJ5lVnlHu8EjyyZCElCc9Q2ifEC+7xqKEY0X3kXkfn4oQSU3lDUIY0rV1RcgEyw6
-	 f+IC98o3szE+iOjvX5yrzegGnO2ox2UYm0yU0bJ6vRvwjz1wevPBh4419dapTo8eHzVZB
-	 lg6rCjxuuunt9weIwtZbgn3JHL0yyQ7G81YDe366VrCHGK6ZgiLGrkrfypWikYbt++A==
+	t=1798699563;
+	b=U4CDZ10N817Q+21zjYv/kHKFsaFiYOyO1kET0lAqPws9sZCv02xH1jUnEvPOj4Tw102K
+	 2Y2yxAbxRL6H0Eo1fh2u1WpWSLOub4wd4hnjfXBKodZJKfGx9fU+MpnLlMxKPz52ghMmY
+	 nZvatYjiXzIYdrkiasmgE1+mjSH7zVOO4PZ8HgvKcVDajHxWdQcE7dihV/l7sxIwvPbcL
+	 AejCcIag+Gij45gz69HpT+/i5i/nT52kk8nb159G04kxShUH9IwcUGfURV4jFeJNtu4pB
+	 tmZ27OFAqlqHK6wbuXc8TZV+bbjq4Dl9Utxtw/OGqWH61ROzKmqyX36ho9OjZqvAb2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699563;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=HCf47t2JeqmkwrWwKuIH41HLAKobzDp5BLZnSrAphL0=;
-	b=Rw/57GDNAw4xawJnxrCxRFOohZOkFzaqLbFWSRAPeHH+qdYHuZkwJ2aLbpgYp0cWxbhE
-	 065q3Y4262L7a1O7Wqj0ewkkKjfPk/C5zTMXaT1e6k9lhlIOrlH/pToxbcW43f+c8VFem
-	 IqYCqAUBEe8517y0kJLV1yDAVZAxx+2qR4FOQnw7HZ72cGVnnLLbD/YNEVtGLU0DjKXwh
-	 tiNJRSmVE7lRcaJiZ7MKCZTT3W/Hr8X+cCxsXZ78P/RgHbo1AQkNLqMRjfKUxpIKqlIav
-	 CfaczrQRxes6OyAJxcyxZ7ScEJvBeekEPyz+8rCFNkXiKiyObTolEnnu9f5uBIuAMow==
+	bh=YuuwrcTQnw61igqBlCbw0ifgdHFCfS6eoX1YYr3oZ+Y=;
+	b=4ov6a3k9h/CKvR21Dajj4zDUAe1szmCSyakvR7J6+yptIzf3S2MMvhv27nXm883fYzL0
+	 NFq1Hr5r95HfA8Lu4osB5CNY3hl15QEGD2OIZQWQbFdshoe/h3Oz3KiGR0LDC60Ow8bAn
+	 2xsjulVhmWCIMoUfj44P/QdKmuBYaLWpxzjgvKETkGNRPpyS7YTJyXi0tbzz2vkvD3e/z
+	 Su+o83CrBAg5wu2AH0SZavSW9gTI+Qk67VSsb39El8c/3PW1ZTxAxEn9NK6X+4VYNQmkl
+	 uU0qC7GRRthuuTrju74qjVqeCUPKme8VQa6w9cOd8m97BOh449vYr+0ECS+vFqhpKGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488A0606A683;
-	Thu, 31 Dec 2026 06:45:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 488A0606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6003606A6A6;
+	Thu, 31 Dec 2026 06:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6003606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip4t1798699503t045198c1
-X-QQ-Originating-IP: PBVS57U8pewdt73/2ckCVgxycuF8reBmNQyXcE6WGGQ=
+X-QQ-mid: zesmtpip4t1798699507te171fd94
+X-QQ-Originating-IP: cTKObMJJo1Z1K4/qLurPAytvIbTROMhPtBrodViKAqo=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 31 Dec 2026 14:45:00 +0800 (CST)
+	id ; Thu, 31 Dec 2026 14:45:04 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4524809507546982640
+X-BIZMAIL-ID: 5502848879638182459
 EX-QQ-RecipientCnt: 25
 From: Xilin Wu <sophon@radxa.com>
-Date: Thu, 31 Dec 2026 14:44:31 +0800
-Subject: [PATCH v2 2/5] drm/bridge: simple-bridge: keep CH7218A powered for
- HPD
+Date: Thu, 31 Dec 2026 14:44:32 +0800
+Subject: [PATCH v2 3/5] arm64: dts: qcom: add the Radxa rCore-Q8280 module
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -56,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-b4-ps786-dts-v2-2-c78590cc480e@radxa.com>
+Message-Id: <20261231-b4-ps786-dts-v2-3-c78590cc480e@radxa.com>
 References: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
 In-Reply-To: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -76,336 +75,781 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  Songjun Li <lisongjun@radxa.com>, Stephen Chen <stephen@radxa.com>, 
  dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9336; i=sophon@radxa.com;
- h=from:subject:message-id; bh=Rgc2YCSRH0znM4MfZOJtaukElZI0F/09Y+BJ6xvPvnI=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNmmPx9ryNpGbhLbeWnf1oSLER1bFhhMiTz9TsUytlH0Q
- +3vS47+HaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACbi9J3hn9o+Y02FVb8kDySf
- y1bX5FmafSFUU0WygdHiQrb38XORbowMHVd0RG0igjzFUkVl1sxSttwhF7exW+T0/mBr/en82xU
- 5AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=18600; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=KgjVt2Aao+YcpP6u6wFYQpJwpopSGJTNXs4e7qwAZRQ=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNmmP58YpPmXcgQ4frFITbi4+/bypPlTnqd9XCF3U/PPC
+ 9XXH7+JdJSyMIhxMciKKbIoxDPMZa/MvfZUrFQPZg4rE8gQBi5OAZiIyhxGhu0LBStbu+YFOvxf
+ xMwkJbaoeuGslrqSioebAhnknggqfGRkuHb3fKDz40/PH0yStOQ90SdwxOXNjbWxTaHiK+2XT/k
+ pxAUA
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: NJUpruR5GkPls3cegVRLbL80DB4AvpmpIzR0BLnj5IzXHDKmQuKH0I45
-	eujV4zAkDrOmBb896jL4PxEsL+eSeBZA0a+PfRibdi/mAYesYXI2OUyipHlHe64NEm6B0Am
-	4Hpwcn9fAO2utjksc0nSXcuZPkgCq9lGVuPPVShBin093JfpxwpETKMXD1m7UTwCeHoGRox
-	a/aBVJsC8jZYEaruJnj8jHTQEuy6HVTHkmp7kYe3RfP6uRqk3bokBP3zdx87ZssZY0gkQhm
-	hittTSh6AiqZEK20UNFJZnuodyUqIs4GcPUtmnOes4FgTfiMksxdwiGPp8Mecvx6gEUI98l
-	CVk05CPtr9kHoVdukeRSu55wfgPy2s+sUCnzESdNBVkVA0qmkgItPqkXNnmrR/eJHgnw5Qv
-	LBIgd1tirCarSzdP0gQNn7TNqVRos5z0YmVJVDUhPNYJRwa6ImFsueZkEbZlCUF1uxIrJiL
-	Mg8Pl2Rj4lFpIEd32wvmQgUp/CCTafIbV7lfyzdW3rL9uQLC45nLL+OuNrHtndMsRP64na5
-	ohooeQJkxwreTdnFxhI93FRrHYQKBMT9z4THwFEs9ISwTL7piiCl4NCXZ0ebeyaNobvBIor
-	9vmHt04YgrSY1PgnmecsjkjktRlroA06cKD+sTh5quX71Zr0VFf48iCQrrEs8FLXsZl7tz6
-	aqVaJ7GaO/ZqoqVde+dZW6wBfCEo5pkqCT9GQ++TKzEA+YuJQS1LahvYByC4gNIIdtrzeNQ
-	sJJ1ZUK11WA0HHBrta7Nls1TyCkWWvhKGaHKPig7fWq/TWshDb/5e6xcJy6QScCeM3xGEqQ
-	TsZ8Iy1OlLGg/uMflntk8xRA3WQ4c19u3zhuoaFMpPVNQIk6s95dhkp0WZO/sRVbnJhJmPw
-	Sp+Lm4yBFhQNjpoZUNHwWT4+00jACnZyRsCjR8fjjwqo9B39LMiXtntgGEL9Lj4nlu6yuUw
-	4L7CiYY0WdsaRWiVFyAyhmzhHkvYXcRcNPIHgWWKGdfKVC6AV5dSnWEcXEC3GqLQiW8EiVO
-	erIh7djf0p0nV/9MPYXigmvCm/+mU0Cjo+7kb54fLdHJq6iPhKb6GzBbRwY29N73z/Z1BmJ
-	A==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-XMAILINFO: OTaQrRjuGKLtJsQqi0NfuK76Hk+999Z+QLttnRYN0XqhtE2/iOdD0OcC
+	l5lv7E5t6yq6rsRy0hZ3TAdj5Dv+9hNVo6YF2LpyQoG6oIpB5REBeTlMqyhnZcXiDvfqV6g
+	KaV3mib8W4ULkrrzlFu8XbHzkdtZX+pxl83YsLBD/Jx4dCG3uY22/fOKGLG6hFQl0uelWHf
+	eLlp7q4H0bPeetY+YK4KbXaaEY1fGKuVKdabbxxKlvUc+tioF+fCsenBuXXwqHlLquIMQSK
+	A8b7X7OwWQQeHq3YNIF8JISWiofh/+HNhjvoP/uSAXD5sRm2Z3O/IHOgFn8O9Pq8koUplwn
+	uWwib9NHfMWBxojTPGqy5RuHcUTqaNg8rCtG1poShqrvO5PW4lsBGtYYrnx4hSM0+zwhZ/s
+	yR5njz1osyP9fzWnUrD7ICZw/mYsoHNQ0nC1NJwYo6uc1wXk3O7xp9wNqFS7JyuAOJygIlB
+	5pRU/4RiNPjgoxJmBQmW75vjfybGh1uFcXrEoxMDlRxnTKcPateTdXdk7a2Xaqm2QVb+uFk
+	6vo5+07qplSR+JEtotbRwVa/SeL4a91OSaD5QtAp0teYwRcK9I5Tu7hnZq13+tHbtLj6dO7
+	f+qFeXJwCK9bhwfGhr2/cyieMcZ1tY+8tmXcjAiz3XNw8WG9Wxwsfzm5v+ilcxcBlKyaMdR
+	65EkI8lteu/0JeHbxH6l52gd+8CEsXxc8kNn9vl4VdtM2WDsM51AvOWw3ZpQeJysDcJmWkB
+	QDFHPzTkZKEvmpn2D+O24IjDtV+sAOyByRz2OXatd39eNuNN32dOGYA9yjSx80S9J48TWmb
+	9+x2Z886TpYIIgbCzi8w550gKbA1NgagMd3ApqBnvbJWmtJwOHtUekk0oX5WIT8ZQJAldYW
+	QBX+xv8zMz07q0QkKaDiz2ThS6wwWYlhe/MVxsN5hv8hkws1B6c47JHpLgh48SOmxU9rSAp
+	vLypSlMsQBOAb9ENVL/mLSUWFJG5b0IKKvjqToD4jFMB+FMw3OD1FK5O1S6oNhJ54ASyb9X
+	cuznC3VlAP5H34SIROzhUw2AU6sczCz3slewXYwA==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
 X-QQ-RECHKSPAM: 0
 
-The CH7218A needs power to signal HPD and respond to DisplayPort AUX
-transactions. On the Radxa DragonStation 6, the display remains
-disconnected when the bridge supply is first enabled at modeset time.
-The source needs to detect the sink before it can select a mode.
+From: Songjun Li <lisongjun@radxa.com>
 
-Power the CH7218A before registering the bridge and keep it powered
-while the output is blanked. Use the regular system sleep callbacks
-so that GPIO expanders and regulator suppliers on an I2C bus are
-still accessible when the bridge powers down and back up.
+The Radxa rCore-Q8280 is an SC8280XP system-on-module. Describe the PMIC
+supplies, debug UART, EEPROM, thermistors, GPU and remote processors
+shared by its carrier boards.
 
-Link the display controller to the bridge so it suspends first and
-resumes after the bridge. If power-up fails on resume, retry it on
-the next atomic enable without taking a second regulator reference.
+Describe how the PMIC RTC stores its offset in UEFI but leave it disabled
+by default. The carrier has a dedicated RTC.
 
-Fixes: f146c6086b79 ("drm/bridge: simple: add Chrontel CH7218A")
+Describe the Gen2 video firmware and its reserved memory but leave Iris
+disabled. With this firmware the driver fails to initialize the codec and
+triggers a watchdog timeout. The required patches to fix it are not in
+upstream yet.
+
+Signed-off-by: Songjun Li <lisongjun@radxa.com>
+Co-developed-by: Stephen Chen <stephen@radxa.com>
+Signed-off-by: Stephen Chen <stephen@radxa.com>
+Co-developed-by: Xilin Wu <sophon@radxa.com>
 Signed-off-by: Xilin Wu <sophon@radxa.com>
 ---
- drivers/gpu/drm/bridge/simple-bridge.c | 152 +++++++++++++++++++++++++++++++--
- 1 file changed, 147 insertions(+), 5 deletions(-)
+ .../boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi  | 717 +++++++++++++++++++++
+ 1 file changed, 717 insertions(+)
 
-diff --git a/drivers/gpu/drm/bridge/simple-bridge.c b/drivers/gpu/drm/bridge/simple-bridge.c
-index a1a1d8c4c035..107a98803a06 100644
---- a/drivers/gpu/drm/bridge/simple-bridge.c
-+++ b/drivers/gpu/drm/bridge/simple-bridge.c
-@@ -11,11 +11,13 @@
- #include <linux/of.h>
- #include <linux/of_graph.h>
- #include <linux/platform_device.h>
-+#include <linux/pm.h>
- #include <linux/regulator/consumer.h>
- 
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_crtc.h>
-+#include <drm/drm_device.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
-@@ -23,6 +25,7 @@
- struct simple_bridge_info {
- 	const struct drm_bridge_timings *timings;
- 	unsigned int connector_type;
-+	bool needs_power_for_hpd;
- };
- 
- struct simple_bridge {
-@@ -31,8 +34,12 @@ struct simple_bridge {
- 
- 	const struct simple_bridge_info *info;
- 
-+	struct device		*dev;
-+	struct device_link	*link;
- 	struct regulator	*vdd;
- 	struct gpio_desc	*enable;
-+	bool			hpd_vdd_enabled;
-+	bool			hpd_powered;
- };
- 
- static inline struct simple_bridge *
-@@ -101,6 +108,16 @@ static const struct drm_connector_funcs simple_bridge_con_funcs = {
- 	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
- };
- 
-+static void simple_bridge_detach(struct drm_bridge *bridge)
-+{
-+	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
+diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
+new file mode 100644
+index 000000000000..bb4ef132f4b3
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi
+@@ -0,0 +1,717 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
++ */
 +
-+	if (sbridge->link) {
-+		device_link_del(sbridge->link);
-+		sbridge->link = NULL;
-+	}
-+}
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/leds/common.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 +
- static int simple_bridge_attach(struct drm_bridge *bridge,
- 				struct drm_encoder *encoder,
- 				enum drm_bridge_attach_flags flags)
-@@ -108,10 +125,18 @@ static int simple_bridge_attach(struct drm_bridge *bridge,
- 	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
- 	int ret;
- 
-+	/* Restore HPD before the display controller resumes sink detection. */
-+	if (sbridge->info->needs_power_for_hpd) {
-+		sbridge->link = device_link_add(bridge->dev->dev, sbridge->dev,
-+						DL_FLAG_STATELESS);
-+		if (!sbridge->link)
-+			return -EINVAL;
-+	}
++#include "sc8280xp.dtsi"
++#include "sc8280xp-pmics.dtsi"
 +
- 	ret = drm_bridge_attach(encoder, sbridge->bridge.next_bridge, bridge,
- 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (ret < 0)
--		return ret;
-+		goto err_detach;
- 
- 	if (flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)
- 		return 0;
-@@ -124,12 +149,63 @@ static int simple_bridge_attach(struct drm_bridge *bridge,
- 					  sbridge->bridge.next_bridge->ddc);
- 	if (ret) {
- 		DRM_ERROR("Failed to initialize connector\n");
--		return ret;
-+		goto err_detach;
- 	}
- 
- 	drm_connector_attach_encoder(&sbridge->connector, encoder);
- 
- 	return 0;
++/delete-node/ &pil_video_mem;
++/delete-node/ &pil_nsp1_mem;
++/delete-node/ &remoteproc_nsp1;
 +
-+err_detach:
-+	simple_bridge_detach(bridge);
-+	return ret;
-+}
++/ {
++	aliases {
++		i2c12 = &i2c12;
++		serial0 = &uart17;
++	};
 +
-+static int simple_bridge_disable_vdd(struct simple_bridge *sbridge)
-+{
-+	int ret;
++	leds {
++		compatible = "gpio-leds";
++		pinctrl-0 = <&user_led>;
++		pinctrl-names = "default";
 +
-+	if (!sbridge->hpd_vdd_enabled)
-+		return 0;
++		led-0 {
++			color = <LED_COLOR_ID_BLUE>;
++			function = LED_FUNCTION_STATUS;
++			function-enumerator = <1>;
++			gpios = <&tlmm 4 GPIO_ACTIVE_HIGH>;
++			linux,default-trigger = "heartbeat";
++		};
++	};
 +
-+	ret = regulator_disable(sbridge->vdd);
-+	if (!ret)
-+		sbridge->hpd_vdd_enabled = false;
++	vph_pwr: regulator-vph-pwr {
++		compatible = "regulator-fixed";
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <4200000>;
++		regulator-max-microvolt = <4200000>;
++		regulator-always-on;
++	};
 +
-+	return ret;
-+}
++	reserved-memory {
++		linux,cma {
++			compatible = "shared-dma-pool";
++			size = <0x0 0x8000000>;
++			reusable;
++			linux,cma-default;
++		};
 +
-+static int simple_bridge_power_on_for_hpd(struct simple_bridge *sbridge)
-+{
-+	int ret;
++		pil_video_mem: video-region@8c600000 {
++			reg = <0 0x8c600000 0 0x700000>;
++			no-map;
++		};
++	};
 +
-+	if (sbridge->hpd_powered)
-+		return 0;
++	thermal-zones {
++		eeprom-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 2>;
++		};
 +
-+	if (sbridge->vdd && !sbridge->hpd_vdd_enabled) {
-+		ret = regulator_enable(sbridge->vdd);
-+		if (ret)
-+			return ret;
++		led-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 6>;
++		};
 +
-+		sbridge->hpd_vdd_enabled = true;
-+	}
++		left-edge-2-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 7>;
++		};
 +
-+	ret = gpiod_set_value_cansleep(sbridge->enable, 1);
-+	if (ret) {
-+		simple_bridge_disable_vdd(sbridge);
-+		return ret;
-+	}
++		left-edge-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 5>;
++		};
 +
-+	sbridge->hpd_powered = true;
-+	return 0;
-+}
++		pmc8280c-thermal {
++			cooling-maps {
++				map0 {
++					trip = <&pmc8280c_throttle>;
++					/* Limit CPU4-7 to 2496 MHz. */
++					cooling-device = <&cpu4 5 5>,
++							 <&cpu5 5 5>,
++							 <&cpu6 5 5>,
++							 <&cpu7 5 5>;
++				};
++			};
 +
-+static void simple_bridge_power_off(void *data)
-+{
-+	struct simple_bridge *sbridge = data;
++			trips {
++				pmc8280c_throttle: trip0 {
++				};
++			};
++		};
 +
-+	gpiod_set_value_cansleep(sbridge->enable, 0);
-+	simple_bridge_disable_vdd(sbridge);
- }
- 
- static void simple_bridge_enable(struct drm_bridge *bridge,
-@@ -138,6 +214,14 @@ static void simple_bridge_enable(struct drm_bridge *bridge,
- 	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
- 	int ret;
- 
-+	if (sbridge->info->needs_power_for_hpd) {
-+		/* Retry if the supply or the enable GPIO failed on resume. */
-+		ret = simple_bridge_power_on_for_hpd(sbridge);
-+		if (ret)
-+			drm_err(bridge->dev, "Failed to power on bridge: %d\n", ret);
-+		return;
-+	}
++		smb2351-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 3>;
++		};
 +
- 	if (sbridge->vdd) {
- 		ret = regulator_enable(sbridge->vdd);
- 		if (ret)
-@@ -152,6 +236,9 @@ static void simple_bridge_disable(struct drm_bridge *bridge,
- {
- 	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
- 
-+	if (sbridge->info->needs_power_for_hpd)
-+		return;
++		top-left-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 0>;
++		};
 +
- 	gpiod_set_value_cansleep(sbridge->enable, 0);
- 
- 	if (sbridge->vdd)
-@@ -163,6 +250,7 @@ static const struct drm_bridge_funcs simple_bridge_bridge_funcs = {
- 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
- 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
- 	.attach		= simple_bridge_attach,
-+	.detach		= simple_bridge_detach,
- 	.atomic_enable = simple_bridge_enable,
- 	.atomic_disable = simple_bridge_disable,
- };
-@@ -171,12 +259,14 @@ static int simple_bridge_probe(struct platform_device *pdev)
- {
- 	struct simple_bridge *sbridge;
- 	struct device_node *remote;
-+	int ret;
- 
- 	sbridge = devm_drm_bridge_alloc(&pdev->dev, struct simple_bridge,
- 					bridge, &simple_bridge_bridge_funcs);
- 	if (IS_ERR(sbridge))
- 		return PTR_ERR(sbridge);
- 
-+	sbridge->dev = &pdev->dev;
- 	sbridge->info = of_device_get_match_data(&pdev->dev);
- 
- 	/* Get the next bridge in the pipeline. */
-@@ -195,9 +285,11 @@ static int simple_bridge_probe(struct platform_device *pdev)
- 	/* Get the regulator and GPIO resources. */
- 	sbridge->vdd = devm_regulator_get_optional(&pdev->dev, "vdd");
- 	if (IS_ERR(sbridge->vdd)) {
--		int ret = PTR_ERR(sbridge->vdd);
--		if (ret == -EPROBE_DEFER)
--			return -EPROBE_DEFER;
-+		ret = PTR_ERR(sbridge->vdd);
-+		if (ret == -EPROBE_DEFER ||
-+		    (ret != -ENODEV && sbridge->info->needs_power_for_hpd))
-+			return dev_err_probe(&pdev->dev, ret,
-+					     "Unable to retrieve vdd regulator\n");
- 		sbridge->vdd = NULL;
- 		dev_dbg(&pdev->dev, "No vdd regulator found: %d\n", ret);
- 	}
-@@ -208,6 +300,21 @@ static int simple_bridge_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(sbridge->enable),
- 				     "Unable to retrieve enable GPIO\n");
- 
-+	platform_set_drvdata(pdev, sbridge);
++		top-right-thermal {
++			thermal-sensors = <&pmk8280_adc_tm 1>;
++		};
++	};
++};
 +
-+	/* HPD must work before the first modeset and while the output is off. */
-+	if (sbridge->info->needs_power_for_hpd) {
-+		ret = devm_add_action_or_reset(&pdev->dev, simple_bridge_power_off,
-+					       sbridge);
-+		if (ret)
-+			return ret;
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pm8350-rpmh-regulators";
++		qcom,pmic-id = "b";
++		vdd-l1-l4-supply = <&vreg_s12b>;
++		vdd-l2-l7-supply = <&vreg_bob>;
++		vdd-l3-l5-supply = <&vreg_s11b>;
++		vdd-l6-l9-l10-supply = <&vreg_s12b>;
++		vdd-l8-supply = <&vreg_s12b>;
 +
-+		ret = simple_bridge_power_on_for_hpd(sbridge);
-+		if (ret)
-+			return dev_err_probe(&pdev->dev, ret,
-+					     "Failed to power on bridge\n");
-+	}
++		vreg_l1b: ldo1 {
++			regulator-name = "vreg_l1b";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
 +
- 	/* Register the bridge. */
- 	sbridge->bridge.of_node = pdev->dev.of_node;
- 	sbridge->bridge.timings = sbridge->info->timings;
-@@ -279,6 +386,7 @@ static const struct of_device_id simple_bridge_match[] = {
- 		.compatible = "chrontel,ch7218a",
- 		.data = &(const struct simple_bridge_info) {
- 			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
-+			.needs_power_for_hpd = true,
- 		},
- 	}, {
- 		.compatible = "mstar,tsumu88adt3-lf-1",
-@@ -322,11 +430,45 @@ static const struct of_device_id simple_bridge_match[] = {
- };
- MODULE_DEVICE_TABLE(of, simple_bridge_match);
- 
-+static int simple_bridge_suspend(struct device *dev)
-+{
-+	struct simple_bridge *sbridge = dev_get_drvdata(dev);
-+	int ret;
++		vreg_l3b: ldo3 {
++			regulator-name = "vreg_l3b";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-boot-on;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
 +
-+	if (!sbridge->info->needs_power_for_hpd)
-+		return 0;
++		vreg_l4b: ldo4 {
++			regulator-name = "vreg_l4b";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
 +
-+	ret = gpiod_set_value_cansleep(sbridge->enable, 0);
-+	if (ret)
-+		return ret;
++		vreg_l6b: ldo6 {
++			regulator-name = "vreg_l6b";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-boot-on;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
 +
-+	sbridge->hpd_powered = false;
-+	ret = simple_bridge_disable_vdd(sbridge);
-+	if (ret)
-+		simple_bridge_power_on_for_hpd(sbridge);
++		vreg_s10b: smps10 {
++			regulator-name = "vreg_s10b";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++			regulator-always-on;
++		};
 +
-+	return ret;
-+}
++		vreg_s11b: smps11 {
++			regulator-name = "vreg_s11b";
++			regulator-min-microvolt = <1272000>;
++			regulator-max-microvolt = <1272000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
 +
-+static int simple_bridge_resume(struct device *dev)
-+{
-+	struct simple_bridge *sbridge = dev_get_drvdata(dev);
++		vreg_s12b: smps12 {
++			regulator-name = "vreg_s12b";
++			regulator-min-microvolt = <984000>;
++			regulator-max-microvolt = <984000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++	};
 +
-+	if (!sbridge->info->needs_power_for_hpd)
-+		return 0;
++	regulators-1 {
++		compatible = "qcom,pm8350c-rpmh-regulators";
++		qcom,pmic-id = "c";
++		vdd-bob-supply = <&vph_pwr>;
++		vdd-l1-l12-supply = <&vreg_s1c>;
++		vdd-l2-l8-supply = <&vreg_s1c>;
++		vdd-l3-l4-l5-l7-l13-supply = <&vreg_bob>;
++		vdd-l6-l9-l11-supply = <&vreg_bob>;
++		vdd-l10-supply = <&vreg_s11b>;
 +
-+	return simple_bridge_power_on_for_hpd(sbridge);
-+}
++		vreg_bob: bob {
++			regulator-name = "vreg_bob";
++			regulator-min-microvolt = <3008000>;
++			regulator-max-microvolt = <3960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++			regulator-always-on;
++		};
 +
-+static DEFINE_SIMPLE_DEV_PM_OPS(simple_bridge_pm_ops, simple_bridge_suspend,
-+			       simple_bridge_resume);
++		vreg_l1c: ldo1 {
++			regulator-name = "vreg_l1c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
 +
- static struct platform_driver simple_bridge_driver = {
- 	.probe	= simple_bridge_probe,
- 	.driver		= {
- 		.name		= "simple-bridge",
- 		.of_match_table	= simple_bridge_match,
-+		.pm		= pm_sleep_ptr(&simple_bridge_pm_ops),
- 	},
- };
- module_platform_driver(simple_bridge_driver);
++		vreg_l6c: ldo6 {
++			regulator-name = "vreg_l6c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8c: ldo8 {
++			regulator-name = "vreg_l8c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9c: ldo9 {
++			regulator-name = "vreg_l9c";
++			regulator-min-microvolt = <2960000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l12c: ldo12 {
++			regulator-name = "vreg_l12c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l13c: ldo13 {
++			regulator-name = "vreg_l13c";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s1c: smps1 {
++			regulator-name = "vreg_s1c";
++			regulator-min-microvolt = <1888000>;
++			regulator-max-microvolt = <1888000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++	};
++
++	regulators-2 {
++		compatible = "qcom,pm8350-rpmh-regulators";
++		qcom,pmic-id = "d";
++		vdd-l1-l4-supply = <&vreg_s11b>;
++		vdd-l2-l7-supply = <&vreg_bob>;
++		vdd-l3-l5-supply = <&vreg_s11b>;
++		vdd-l6-l9-l10-supply = <&vreg_s12b>;
++		vdd-l8-supply = <&vreg_s12b>;
++
++		vreg_l2d: ldo2 {
++			regulator-name = "vreg_l2d";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3d: ldo3 {
++			regulator-name = "vreg_l3d";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			/*
++			 * Also feeds VDDPX_9. In LPM the OCP limit is only 60-90 mA
++			 * and it trips during suspend, which resets the board.
++			 */
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4d: ldo4 {
++			regulator-name = "vreg_l4d";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6d: ldo6 {
++			regulator-name = "vreg_l6d";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l7d: ldo7 {
++			regulator-name = "vreg_l7d";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8d: ldo8 {
++			regulator-name = "vreg_l8d";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9d: ldo9 {
++			regulator-name = "vreg_l9d";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++			/*
++			 * Left on by the firmware for the PCIe PHY QREF and the USB0
++			 * PHYs. Turning it off when a deferred PCIe PHY drops the only
++			 * vote hangs the SoC, so keep it on.
++			 */
++			regulator-always-on;
++		};
++
++		vreg_l10d: ldo10 {
++			regulator-name = "vreg_l10d";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++&dispcc0 {
++	status = "okay";
++};
++
++&gpi_dma0 {
++	dma-channel-mask = <0x3f>;
++	status = "okay";
++};
++
++&gpi_dma1 {
++	dma-channel-mask = <0x3f>;
++	status = "okay";
++};
++
++&gpi_dma2 {
++	dma-channel-mask = <0x3f>;
++	status = "okay";
++};
++
++&gpu {
++	status = "okay";
++};
++
++&gpu_zap_shader {
++	/* Reuse firmware from x13s as the SoC is unfused */
++	firmware-name = "qcom/sc8280xp/LENOVO/21BX/qcdxkmsuc8280.mbn";
++};
++
++&i2c12 {
++	clock-frequency = <400000>;
++	pinctrl-0 = <&qup_i2c12_data_clk>;
++	pinctrl-names = "default";
++	status = "okay";
++
++	eeprom@50 {
++		compatible = "belling,bl24c16f", "atmel,24c16";
++		reg = <0x50>;
++		pagesize = <16>;
++		vcc-supply = <&vreg_s10b>;
++		wp-gpios = <&tlmm 3 GPIO_ACTIVE_LOW>;
++		read-only;
++
++		nvmem-layout {
++			compatible = "fixed-layout";
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			mac_addr0: mac-address@9e {
++				reg = <0x9e 0x6>;
++			};
++
++			mac_addr1: mac-address@a4 {
++				reg = <0xa4 0x6>;
++			};
++		};
++	};
++};
++
++&iris {
++	firmware-name = "qcom/vpu/vpu20_p4_gen2_s6.mbn";
++	memory-region = <&pil_video_mem>;
++};
++
++&lpass_tlmm {
++	status = "okay";
++};
++
++&mdss0_dp2_phy {
++	vdda-phy-supply = <&vreg_l3b>;
++	vdda-pll-supply = <&vreg_l6b>;
++};
++
++&pcie2a_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pcie2b_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pcie3a_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pcie3b_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pcie4_phy {
++	vdda-phy-supply = <&vreg_l6d>;
++	vdda-pll-supply = <&vreg_l4d>;
++	vdda-qref-supply = <&vreg_l9d>;
++};
++
++&pmk8280_adc_tm {
++	status = "okay";
++
++	sys-therm@0 {
++		reg = <0>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM1_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@1 {
++		reg = <1>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM2_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@2 {
++		reg = <2>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM3_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@3 {
++		reg = <3>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM4_100K_PU(1)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@5 {
++		reg = <5>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM2_100K_PU(3)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@6 {
++		reg = <6>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM3_100K_PU(3)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++
++	sys-therm@7 {
++		reg = <7>;
++		io-channels = <&pmk8280_vadc PM8350_ADC7_AMUX_THM4_100K_PU(3)>;
++		qcom,hw-settle-time-us = <200>;
++		qcom,avg-samples = <2>;
++		qcom,ratiometric;
++	};
++};
++
++&pmk8280_pon_pwrkey {
++	status = "okay";
++};
++
++/* Disabled by default in favor of the dedicated carrier RTC. */
++&pmk8280_rtc {
++	qcom,uefi-rtc-info;
++};
++
++&pmk8280_vadc {
++	channel@144 {
++		reg = <PM8350_ADC7_AMUX_THM1_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm1";
++	};
++
++	channel@145 {
++		reg = <PM8350_ADC7_AMUX_THM2_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm2";
++	};
++
++	channel@146 {
++		reg = <PM8350_ADC7_AMUX_THM3_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm3";
++	};
++
++	channel@147 {
++		reg = <PM8350_ADC7_AMUX_THM4_100K_PU(1)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm4";
++	};
++
++	channel@345 {
++		reg = <PM8350_ADC7_AMUX_THM2_100K_PU(3)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm6";
++	};
++
++	channel@346 {
++		reg = <PM8350_ADC7_AMUX_THM3_100K_PU(3)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm7";
++	};
++
++	channel@347 {
++		reg = <PM8350_ADC7_AMUX_THM4_100K_PU(3)>;
++		qcom,hw-settle-time = <200>;
++		qcom,ratiometric;
++		label = "sys_therm8";
++	};
++};
++
++&qup0 {
++	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
++	status = "okay";
++};
++
++&qup1 {
++	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
++	status = "okay";
++};
++
++&qup2 {
++	firmware-name = "qcom/sc8280xp/qupv3fw.elf";
++	status = "okay";
++};
++
++&qup_i2c12_data_clk {
++	drive-strength = <2>;
++	bias-disable;
++};
++
++&remoteproc_adsp {
++	/* Radxa rCore-Q8280 currently reuses the validated Dragon Q8B ADSP firmware. */
++	firmware-name = "qcom/sc8280xp/radxa/dragon-q8b/qcadsp8280.mbn";
++	status = "okay";
++};
++
++&remoteproc_nsp0 {
++	firmware-name = "qcom/sc8280xp/qccdsp8280.mbn";
++	status = "okay";
++};
++
++&rxmacro {
++	status = "okay";
++};
++
++&tlmm {
++	gpio-reserved-ranges = <74 6>, /* QSPI Flash */
++			       <125 5>; /* SPI (TPM) */
++
++	user_led: user-led-state {
++		pins = "gpio4";
++		function = "gpio";
++		bias-pull-up;
++	};
++};
++
++&uart17 {
++	compatible = "qcom,geni-debug-uart";
++	status = "okay";
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l6b>;
++	vdda-pll-supply = <&vreg_l3b>;
++};
++
++&usb_0 {
++	dr_mode = "otg";
++	usb-role-switch;
++};
++
++&usb_0_hsphy {
++	vdda-pll-supply = <&vreg_l9d>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l7d>;
++};
++
++&usb_0_qmpphy {
++	vdda-phy-supply = <&vreg_l9d>;
++	vdda-pll-supply = <&vreg_l4d>;
++};
++
++&usb_1 {
++	dr_mode = "otg";
++	usb-role-switch;
++};
++
++&usb_1_hsphy {
++	vdda-pll-supply = <&vreg_l4b>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l13c>;
++};
++
++&usb_1_qmpphy {
++	vdda-phy-supply = <&vreg_l4b>;
++	vdda-pll-supply = <&vreg_l3b>;
++};
++
++&usb_2_hsphy0 {
++	vdda-pll-supply = <&vreg_l1b>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l7d>;
++};
++
++&usb_2_hsphy1 {
++	vdda-pll-supply = <&vreg_l8d>;
++	vdda18-supply = <&vreg_l1c>;
++	vdda33-supply = <&vreg_l7d>;
++};
++
++&usb_2_hsphy2 {
++	vdda-pll-supply = <&vreg_l10d>;
++	vdda18-supply = <&vreg_l8c>;
++	vdda33-supply = <&vreg_l2d>;
++};
++
++&usb_2_hsphy3 {
++	vdda-pll-supply = <&vreg_l10d>;
++	vdda18-supply = <&vreg_l8c>;
++	vdda33-supply = <&vreg_l2d>;
++};
++
++&usb_2_qmpphy0 {
++	vdda-phy-supply = <&vreg_l1b>;
++	vdda-pll-supply = <&vreg_l4d>;
++};
++
++&usb_2_qmpphy1 {
++	vdda-phy-supply = <&vreg_l8d>;
++	vdda-pll-supply = <&vreg_l4d>;
++};
++
++&vamacro {
++	vdd-micb-supply = <&vreg_s10b>;
++	qcom,dmic-sample-rate = <4800000>;
++	status = "okay";
++};
++
++&xo_board_clk {
++	clock-frequency = <38400000>;
++};
 
 -- 
 2.56.1
