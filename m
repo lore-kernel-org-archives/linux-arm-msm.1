@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798724617;
-	b=oezTqoFtgSkssLzTIus5tI8fDaB4KawlWKoFQD3rhgJbSnX4sxQj8A5nFNmVbFLeLoAe
-	 DOcV83qWm2erv4pmCiORgpGDESauACjwsDK1+27zeJmrL/wm0SVKnGuQNvQeGBlHL7ILK
-	 VyYmjaJlP4x5ZUYMxZgrXWIz22/AY220nJGtzTLZj1QYOD3FqvP5WiDiemaqWduaUkt3V
-	 p53l8u/ccS+j0pJU3dmwbbcFAQb4Os4SrdH0LW4PJfYA4bTnd2yze0rFPkCbhwriZGxCK
-	 ThZwqqKk58zp8npLnAQi+rgdGBEx+EbDneWJ0q/mqS1bnLivgDijRUVNbr11oR+cGpA==
+	t=1798725300;
+	b=bZy7tqSKeigM87NFEpr4cwAvzV1sDJ+2EzOmfn1E9H45ap8jSeUavqnDaHNYXmi6hPvI
+	 HbL2h1S+fxc6YCIvdRlCI7TLaQ7YJGGW5GtSa7AE2vJyTomGZt8+L8ECnU5hi4RDaM+g0
+	 MkEzL/Ogpu/3HkUMK+mRGrd35lwS0mMTLKoW1H2WBsyHzhO6c1MmoxCA08DSqfzh8XDJw
+	 10MBQWZw/iTFAgeeOwvtA2Lpqj6i4ASARoX/VQjpsWijvtVIDJ3vRxlF9b79Q1ULxJB1/
+	 BXXCwdpxivV/A3ZRLTlgwQtdYA2oK715Bjhdgp+r70p4NvX/aGQ5io9UyZvd0T88GYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798724617;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Zq+dDNo/+zUTQ+bX4LDnyNFfO8em5OC55Y5TA51n7f4=;
-	b=ft2cPmZvg7j+BHFssto+tQWNU23x2PfXA2toiMbP1EAQmME0cZriRzP4MQWhA0VxUL2e
-	 5XHUD4cW/NThWqZZfT0EP8oo5B7MFCpQxK/khpQwPhmipwi7+NeFBxq+kHAmSXfUd4eNX
-	 92NcBGkDtXtnIfIwkwO/31hKxmvo4joQCA554CJMd0XsjQZ46w8QznSxEIX0J5dZrzwqa
-	 yy7YGAr7iCpFbpttCBteaUXoc1uJhq/wkwBGBrdTQPNFek9+YIwOko+WXpHlRQ6EhDmI0
-	 0JPchZBoepzrwBveNxffIQsFfSi+EkfyCkkdFBRLma2ppDo4GNgG+CVVIMMgNkij+Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725300;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=I9eTKQwF+UzNgR5IPbMc1/8eNlFll8FYSbXUZmYpOJE=;
+	b=lW8AVyLUCUPi+NexJ5motOMQ83czqSQVq5s25KtvNmiUUFCpD9ZZZ1M6gOeQgyC6Hjj4
+	 wawJA+AKNKEaA/7Zk+4zIDf5WhgyqkqEVCm+sfxZ2+QbP+fHDMeDGzZitrGg2eEJ+L8Sw
+	 Apd4poxoYeeNLHjp3dFytMO4O0d1Fgbts3gSTsju0ic2bfQO6iVfo01Dp29tNxcBOw++p
+	 MMqdmoADQdsykEGpm7btKJP/fbrayARgZSuNVDS55Vou4ovvoXXKlZHb7DQZEp2VR4UTB
+	 3U2CNd6dzbyNnzkPEs4DS3BL9xujQiTExcUske1UZCiwIy0HBcUu67MNFmkeKq9ACgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dej2XZWa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaZ7gpJ0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F27E606A31F
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 13:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDF3606A31F;
+	Thu, 31 Dec 2026 13:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dej2XZWa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCF0B1F000DB;
-	Thu, 31 Dec 2026 13:43:36 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaZ7gpJ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070441F000DB;
+	Thu, 31 Dec 2026 13:54:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798724617;
-	bh=Zq+dDNo/+zUTQ+bX4LDnyNFfO8em5OC55Y5TA51n7f4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dej2XZWa+1u50Ik+RZnhQxEQYWpoO3WAwME72h2dGiSZ0fcYw6Iw1ptuwbQFjcPAo
-	 Gflrql5euY54SFVmu+TMd3KEF34GhZXtgvlfRuflySWIoJngJSG44AcyjeqkFYpKvQ
-	 Awa17kJ8dQ2B0TsEw35pQIbNSkvfmJas5to5/gjNRDkI5KA1NEJm0Qc5D3YkqCjZt9
-	 4Kaf/NRY0w2OoZIbflHDG5RDRjjZw/Vf1oob0PMqKFd9bs9RDI1iAZrVkC14dBpSbw
-	 CIodHJnoTt6jDKXzC6ytD/bUin3f/lYRCvWQkrAhujm0DYini24o1bqbCH+mNtiw9K
-	 6GuzC/GjaycVA==
-Message-ID: <sashiko-outbox-293984@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] accel/qaic: cap the number of entries in count-based
- ioctls
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hao Liu" <15515732093@163.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <b0e0e066c57645f191f63cff4d3738f3.v2.15515732093@163.com>
-References: <b0e0e066c57645f191f63cff4d3738f3.v2.15515732093@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798725299;
+	bh=I9eTKQwF+UzNgR5IPbMc1/8eNlFll8FYSbXUZmYpOJE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IaZ7gpJ0FCmtiNq4RsWxt8B9d5OSrFMkMh+MtfUGjZqjzbq1YMKwpKYRBhpt6NqKo
+	 E7uxA6TQxd62TBeHYo6L6j6i3eL/rDU2zO5HBlPT1bsNpYDHSZUOuL45As0j8e9r3p
+	 PU6dhqSU0G9K0IE7fHJObFIFZCE0T5AILXpPHbQxmo9iokc4+bcdmF+dvOBJ9qtzoU
+	 IeK34BhUDfUx4cVVUUf5io/evX+1vc/E4hLGhTpw8es6dTRM5PplIHArnPt1XXinSf
+	 uwFTEhtVMqTT75OPPxyq7S/iCAlAajwk9eJ4yHqfNE7hjOIBzDim7cSL4HdNw9qwnO
+	 gsmuMv2dFbfpQ==
+Subject:
+ Re: [PATCH net] net: qrtr: Don't let remote nodes change local services
+From: netdev-bot+sashiko@kernel.org
+To: kernel@phwe.de
+Cc: mani@kernel.org, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, andersson@kernel.org,
+ courtney.cavin@sonymobile.com, loic.poulain@oss.qualcomm.com,
+ muralikrishna2444b@gmail.com, linux-arm-msm@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 31 Dec 2026 13:54:58 +0000
+Message-ID: <179872529853.2435140.7385141542959783491@kernel.org>
+In-Reply-To: <20261229135304.454244-1-kernel@phwe.de>
+References: <20261229135304.454244-1-kernel@phwe.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,215 +65,236 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 13:43:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] accel/qaic: SZ_1M cap with kvmalloc amplifies memory and slice
-  allocations
-- [Medium] accel/qaic: commit message states false memdup WARN and
-  overflow claims
-- [Medium] accel/qaic: 72 MiB copy and 1M slice loop stall SRCU in
-  attach-slice ioctl
-- [Low] accel/qaic: tautological SZ_1M check on u16 count in
-  qaic_perf_stats_bo_ioctl()
-- [Low] accel/qaic: open-coded kvmalloc drops vmemdup_*_user(),
-  user_buckets, GFP_USER
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 (4) · Low: 0 (1)
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The fix is incomplete in the endpoint layer: a remote node can
+  still claim the local node's ID through the NEW_SERVER payload.
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  qrtr_ns_worker() (net/qrtr/ns.c:651) interprets every received message…
+- [Medium] This problem wasn't introduced by this patch, but name service
+  nodes and servers are not cleaned up on endpoint removal if they were…
+- [Medium] This problem wasn't introduced by this patch, but
+  ctrl_cmd_del_server() (net/qrtr/ns.c:536) looks up the node with…
+- [Medium] This problem wasn't introduced by this patch, but
+  qrtr_ns_remove() (net/qrtr/ns.c:789-808) does not free the name…
+- [Low] This problem wasn't introduced by this patch, but the check under
+  the comment 'Local servers may only unregister themselves' in…
+
 --
 
-commit 22ee04aed9bf8f0c9607261d4be1326976eb094e
-Author: Hao Liu <15515732093@163.com>
+net: qrtr: Don't let remote nodes change local services
 
-accel/qaic: cap the number of entries in count-based ioctls
+This patch drops packets from remote endpoints that use the local node ID as
+their source. It also makes the name service reject NEW_SERVER and DEL_SERVER
+commands from remote nodes when the payload names the local node.
 
-This commit caps hdr.count at SZ_1M in the attach-slice, execute, and
-perf-stats ioctls and replaces their memdup_user()/memdup_array_user()
-calls with kvmalloc*(), copy_from_user(), and kvfree().
-
-> The attach-slice, execute/partial-execute and perf-stats ioctls take a
-> user-controlled hdr.count and use it, unbounded, to size a
-> memdup_user()/memdup_array_user() allocation and to drive loops over
-> the copied array. memdup_*() is kmalloc-backed, so a count that asks
-> for more than KMALLOC_MAX_SIZE triggers the allocator's WARN and a
-> huge-allocation failure path instead of a clean error; the loops also
-> iterate with a signed int against the unsigned count. A local user
-> with access to the accel device can trigger the WARN at will, e.g.
-> QAIC_EXECUTE with count =3D 0xffffffff.
-
-[Severity: Medium]
-Are the WARN and overflow claims in the commit message accurate?
-
-memdup_user() and memdup_array_user() allocate with GFP_USER | __GFP_NOWARN,
-and ___kmalloc_large_node() uses WARN_ON_ONCE_GFP(size > KMALLOC_MAX_SIZE,
-flags).  Oversized counts therefore already fail silently with -ENOMEM on
-64-bit (or -EOVERFLOW on 32-bit) without emitting a WARN.
-
-The signed int loop cannot overflow either, because even an 8-byte
-qaic_execute_entry needs over 16 GiB for count > INT_MAX and fails before
-any loop runs.  In addition, struct qaic_perf_stats_hdr defines count as
-__u16 (max 65535), so perf-stats is already bounded well below both
-KMALLOC_MAX_SIZE and 1M.
-
-> diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_dat=
-a.c
-> index 9ae0a822db3c0..3a751b7b3405f 100644
-> --- a/drivers/accel/qaic/qaic_data.c
-> +++ b/drivers/accel/qaic/qaic_data.c
-> @@ -17,11 +17,13 @@
->  #include <linux/moduleparam.h>
->  #include <linux/overflow.h>
->  #include <linux/scatterlist.h>
-> +#include <linux/sizes.h>
->  #include <linux/spinlock.h>
->  #include <linux/srcu.h>
->  #include <linux/string.h>
->  #include <linux/types.h>
->  #include <linux/uaccess.h>
-> +#include <linux/vmalloc.h>
->  #include <linux/wait.h>
->  #include <drm/drm_file.h>
->  #include <drm/drm_gem.h>
-> @@ -990,6 +992,14 @@ static int qaic_attach_slicing_bo(struct qaic_device=
- *qdev, struct qaic_bo *bo,
->  	return 0;
->  }
-> =20
-> +/*
-> + * Upper bound on the number of entries a single count-based ioctl
-> + * (attach slice, execute, perf stats) may carry. Matches the 1M cap
-> + * drm/syncobj applies to its user handle arrays; keeps the copied
-> + * array allocation and the signed-int loops over it bounded.
-> + */
-> +#define QAIC_MAX_IOCTL_ENTRIES	SZ_1M
-
-[Severity: High]
-Does raising the effective ceiling to SZ_1M with kvmalloc() let an
-unprivileged /dev/accel user amplify unaccounted kernel memory and CPU usag=
-e?
-
-Previously memdup_*() failed above KMALLOC_MAX_SIZE (4 MiB on 4 KiB-page
-systems).  With SZ_1M and GFP_KERNEL kvmalloc(), attach-slice allocates up =
-to
-72 MiB before BO lookup and DBC ownership checks, and execute/partial-execu=
-te
-allocates up to 16 MiB before checking device state or DBC ownership.
-
-More importantly, qaic_attach_slicing_bo() calls qaic_map_one_slice() for a=
-ll
-hdr->count entries before checking bo->total_slice_nents > bo->dbc->nelem.
-Because qaic_validate_req() allows overlapping slices and every valid slice
-adds at least one nent while scanning bo->sgt and allocating four kernel
-objects, passing SZ_1M slices burns hundreds of MiB to tens of GiB of
-unaccounted memory and O(count * nents) CPU time before failing with -ENOSP=
-C.
-
-Bounding count against dbc->nelem (or a much smaller limit) and checking
-bo->total_slice_nents > bo->dbc->nelem inside the loop would prevent this
-amplification.
-
-[ ... ]
-
-> @@ -1039,12 +1050,17 @@ int qaic_attach_slice_bo_ioctl(struct drm_device =
-*dev, void *data, struct drm_fi
-> =20
->  	user_data =3D u64_to_user_ptr(args->data);
-> =20
-> -	slice_ent =3D memdup_user(user_data, arg_size);
-> -	if (IS_ERR(slice_ent)) {
-> -		ret =3D PTR_ERR(slice_ent);
-> +	slice_ent =3D kvmalloc(arg_size, GFP_KERNEL);
-> +	if (!slice_ent) {
-> +		ret =3D -ENOMEM;
->  		goto unlock_dev_srcu;
->  	}
-> =20
-> +	if (copy_from_user(slice_ent, user_data, arg_size)) {
-> +		ret =3D -EFAULT;
-> +		goto free_slice_ent;
-> +	}
-
-[Severity: Medium]
-Can allocating and copying up to 72 MiB from userspace here stall concurrent
-synchronize_srcu() callers?
-
-Unlike __qaic_execute_bo_ioctl(), qaic_attach_slice_bo_ioctl() holds
-usr->qddev_lock and qdev->dev_lock SRCU read locks across the 72 MiB copy,
-then holds bo->lock and dbc->ch_lock across the uninterruptible 1M-slice
-loop in qaic_attach_slicing_bo().
-
-This amplifies the SRCU hold time by 18x, blocking device reset in
-qaic_notify_reset(), DRM teardown in qaic_destroy_drm_device(), and DBC
-disable/SSR paths.
-
-[ ... ]
-
-> @@ -1371,12 +1387,19 @@ static int __qaic_execute_bo_ioctl(struct drm_dev=
-ice *dev, void *data, struct dr
->  	received_ts =3D ktime_get_ns();
-> =20
->  	size =3D is_partial ? sizeof(struct qaic_partial_execute_entry) : sizeo=
-f(*exec);
-> -	if (args->hdr.count =3D=3D 0)
-> +	if (args->hdr.count =3D=3D 0 ||
-> +	    args->hdr.count > QAIC_MAX_IOCTL_ENTRIES)
->  		return -EINVAL;
-> =20
-> -	exec =3D memdup_array_user(u64_to_user_ptr(args->data), args->hdr.count=
-, size);
-> -	if (IS_ERR(exec))
-> -		return PTR_ERR(exec);
-> +	exec =3D kvmalloc_array(args->hdr.count, size, GFP_KERNEL);
-> +	if (!exec)
-> +		return -ENOMEM;
+> diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
+> index 45cb8e8c36ca2..7bc9049b57f9c 100644
+> --- a/net/qrtr/af_qrtr.c
+> +++ b/net/qrtr/af_qrtr.c
+> @@ -531,6 +531,10 @@ int qrtr_endpoint_post(struct qrtr_endpoint *ep, const void *data, size_t len)
+>  	    cb->type != QRTR_TYPE_RESUME_TX)
+>  		goto err;
+>  
+> +	/* Only local sockets can use the ID of the local node */
+> +	if (cb->src_node == qrtr_local_nid)
+> +		goto err;
 > +
-> +	if (copy_from_user(exec, u64_to_user_ptr(args->data),
-> +			   args->hdr.count * size)) {
-> +		kvfree(exec);
-> +		return -EFAULT;
-> +	}
+
+[Severity: Medium]
+Can a remote node still claim the local node ID through the NEW_SERVER
+payload? This check only looks at cb->src_node, but a few lines further down
+qrtr_endpoint_post() also assigns the node ID from the payload:
+
+	if (cb->type == QRTR_TYPE_NEW_SERVER) {
+		...
+		pkt = data + hdrlen;
+		qrtr_node_assign(node, le32_to_cpu(pkt->server.node));
+	}
+
+qrtr_node_assign() only filters out QRTR_EP_NID_AUTO, so with server.node set
+to the local ID, the remote endpoint's node is inserted into qrtr_nodes under
+that ID. ctrl_cmd_new_server() rejects the command later in the worker, but
+nothing removes the mapping again.
+
+When the endpoint goes away, qrtr_endpoint_unregister() queues a BYE for each
+index that maps to the node:
+
+	src.sq_node = iter.index;
+	...
+	qrtr_local_enqueue(NULL, skb, QRTR_TYPE_BYE, &src, &dst);
+
+One of these then has the local node as its source.
+
+In this tree, the check in ctrl_cmd_bye() rejects that BYE:
+
+	if (from->sq_node == qrtr_ns.local_node)
+		return -EINVAL;
+
+That check was added by commit 955ca0b401da ("net: qrtr: ns: reject BYE from
+local sockets"), which has no stable tag. This patch does have one, and it
+doesn't name 955ca0b401da as a prerequisite.
+
+If a stable tree takes this patch without 955ca0b401da, wouldn't the BYE
+delete all services of the local node and broadcast the removals? The commit
+message says:
+
+    With the fix, a remote node can't add or
+    remove a service of the local node anymore.
+
+Would it make sense to skip the assignment, or drop the packet, when
+pkt->server.node is qrtr_local_nid? The check in the name service would still
+be needed for packets whose header type differs from the payload command.
+
+>  	skb_put_data(skb, data + hdrlen, size);
+>  
+>  	qrtr_node_assign(node, cb->src_node);
+
+[Severity: Medium]
+This is a pre-existing issue, but can name service nodes and servers outlive
+the endpoint that created them if the header type and the payload command
+differ?
+
+Right after this line, qrtr_endpoint_post() registers the payload node ID only
+if cb->type is QRTR_TYPE_NEW_SERVER, while qrtr_ns_worker() dispatches on
+pkt->cmd.
+
+If a remote sends a QRTR_TYPE_DATA packet to QRTR_PORT_CTRL with cmd set to
+NEW_SERVER and an arbitrary non-local server.node:
+
+qrtr_endpoint_post()
+    payload node ID is not added to qrtr_nodes
+
+qrtr_ns_worker()
+    ctrl_cmd_new_server()
+        server_add()
+            node_get(node_id)    <- allocates the node
+
+qrtr_endpoint_unregister()
+    no qrtr_nodes entry for this ID, so no BYE is sent for it
+
+The node and its server then stay after the endpoint is gone. Lookups still
+report the server, and the node keeps counting against QRTR_NS_MAX_NODES.
+
+> diff --git a/net/qrtr/ns.c b/net/qrtr/ns.c
+> index 61310933fa1db..d925bb37f9d1f 100644
+> --- a/net/qrtr/ns.c
+> +++ b/net/qrtr/ns.c
+> @@ -484,6 +484,9 @@ static int ctrl_cmd_new_server(struct sockaddr_qrtr *from,
+>  	if (from->sq_node == qrtr_ns.local_node) {
+>  		node_id = from->sq_node;
+>  		port = from->sq_port;
+> +	} else if (node_id == qrtr_ns.local_node) {
+> +		/* Remote nodes can't change the servers of the local node */
+> +		return -EINVAL;
+>  	}
+>  
+>  	srv = server_add(service, instance, node_id, port);
+
+[Severity: Medium]
+This is a pre-existing issue, but can service, instance, node_id and port be
+left over from an earlier message here?
+
+qrtr_ns_worker() allocates recv_buf zeroed once and reuses it for every
+message in the loop. It only checks msglen for negative values before reading
+the buffer as a full struct qrtr_ctrl_pkt:
+
+	pkt = recv_buf;
+	cmd = le32_to_cpu(pkt->cmd);
+
+qrtr_endpoint_post() enforces the minimum size only for two header types:
+
+	if ((cb->type == QRTR_TYPE_NEW_SERVER ||
+	     cb->type == QRTR_TYPE_RESUME_TX) &&
+	    size < sizeof(struct qrtr_ctrl_pkt))
+		goto err;
+
+A 4-byte DEL_SERVER from a remote node, or a 4-byte NEW_SERVER command under
+another header type such as QRTR_TYPE_DATA, passes this check.
+
+If it is handled in the same worker run as an earlier full message, wouldn't
+ctrl_cmd_del_server() or ctrl_cmd_new_server() act on the fields of that
+earlier message, possibly from another sender? Should the worker compare
+msglen with the size that the command needs?
+
+> @@ -521,6 +524,9 @@ static int ctrl_cmd_del_server(struct sockaddr_qrtr *from,
+>  	if (from->sq_node == qrtr_ns.local_node) {
+>  		node_id = from->sq_node;
+>  		port = from->sq_port;
+> +	} else if (node_id == qrtr_ns.local_node) {
+> +		/* Remote nodes can't change the servers of the local node */
+> +		return -EINVAL;
+>  	}
+>  
+>  	/* Local servers may only unregister themselves */
 
 [Severity: Low]
-Could all three ioctls use vmemdup_user() and vmemdup_array_user() instead =
-of
-open-coding kvmalloc(), kvmalloc_array(), and kvmalloc_objs() with
-copy_from_user()?
+This isn't a bug introduced by this patch, but can the check under this
+comment in ctrl_cmd_del_server() ever reject anything?
 
-Using raw kvmalloc*() with GFP_KERNEL drops the user_buckets slab isolation
-(CONFIG_SLAB_BUCKETS) and GFP_USER cpuset enforcement that memdup_*_user()
-provided, routing slab-sized user payloads back to generic kmalloc-* caches.
+	if (from->sq_node == qrtr_ns.local_node && from->sq_port != port)
+		return -EINVAL;
 
-vmemdup_user() and vmemdup_array_user() in linux/string.h preserve both whi=
-le
-supporting kvfree().  The new linux/vmalloc.h include is also unnecessary
-since kvmalloc*()/kvfree() are declared in linux/slab.h.
+For a local sender, the block above has already set port to from->sq_port, so
+the comparison is always false. A local DEL_SERVER with another port isn't
+rejected. The supplied port is ignored and the sender's own server is removed.
 
-[ ... ]
+[Severity: Medium]
+This is a pre-existing issue, but does a DEL_SERVER for an unknown node ID
+create a node here? A little further down, ctrl_cmd_del_server() does:
 
-> @@ -1843,12 +1866,23 @@ int qaic_perf_stats_bo_ioctl(struct drm_device *d=
-ev, void *data, struct drm_file
->  		goto unlock_dev_srcu;
->  	}
-> =20
-> -	ent =3D memdup_array_user(u64_to_user_ptr(args->data), args->hdr.count,=
- sizeof(*ent));
-> -	if (IS_ERR(ent)) {
-> -		ret =3D PTR_ERR(ent);
-> +	if (args->hdr.count > QAIC_MAX_IOCTL_ENTRIES) {
-> +		ret =3D -EINVAL;
->  		goto unlock_dev_srcu;
->  	}
+	node = node_get(node_id);
+	if (!node)
+		return -ENOENT;
 
-[Severity: Low]
-Is this QAIC_MAX_IOCTL_ENTRIES check in qaic_perf_stats_bo_ioctl() dead cod=
-e?
+	server_del(node, port, true);
 
-struct qaic_perf_stats_hdr defines count as __u16 (maximum 65535), so
-comparing it against SZ_1M is always false and triggers
--Wtautological-constant-out-of-range-compare on Clang W=3D1 builds.  Unlike=
- the
-other two ioctls, the check also runs after taking usr->qddev_lock and
-qdev->dev_lock.
+node_get() allocates and stores a new node if the ID is unknown. server_del()
+then finds no server and returns -ENOENT, which is ignored, so the empty node
+stays in the nodes xarray.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/b0e0e066c57645f191f=
-63cff4d3738f3.v2.15515732093@163.com?part=3D1
+qrtr_endpoint_post() doesn't add DEL_SERVER payload IDs to qrtr_nodes. Unless
+the ID is registered in another way, qrtr_endpoint_unregister() sends no BYE
+for it and the node is never freed.
+
+If a remote sends DEL_SERVER with enough distinct unknown IDs, node_count
+reaches QRTR_NS_MAX_NODES and node_get() fails for legitimate new nodes, even
+after that remote has disconnected.
+
+Could this path use xa_load() instead of node_get()?
+
+[Severity: Medium]
+This is a pre-existing issue outside of the quoted hunks, but does
+qrtr_ns_remove() in net/qrtr/ns.c leak the nodes, servers and lookups of the
+name service when the qrtr module is unloaded?
+
+	cancel_work_sync(&qrtr_ns.work);
+	synchronize_net();
+	destroy_workqueue(qrtr_ns.workqueue);
+	...
+	sock_release(qrtr_ns.sock);
+
+Nothing here walks the nodes xarray, the servers xarray of each node or the
+qrtr_ns.lookups list.
+
+The entry of the local node always remains once node_get() has created it,
+since ctrl_cmd_bye() is the only function that frees a node and it returns
+-EINVAL for the local node.
+
+Remote nodes and lookups can remain as well, if their BYE or DEL_CLIENT
+messages are still queued when cancel_work_sync() cancels the pending work.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229135304.454244-1-kernel%40phwe.de
