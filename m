@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711447;
-	b=3oZOLW4IhdiiFqm4g6wz6myxv25UVQWJZd/RDy2E70oMLzqfUVmS4C6m2ibtG/zOGjWF
-	 gIyJVSj4fd9RAOTRjRYERV7IW9HUJ+h+C4/C8WavRkkTW07D7LmoU0ARYqkXKfx05rlZR
-	 2epqS3O2ip0e+5faiu27RMWmQKwcp28pjpjQIONRQQX0bUfrxiadq2mxTh8HSVaGrao9C
-	 Gc00xtiLFeC9JK2TZwFduo482jWIY/GSEstQrQvjPQcNLgwJbax7Wy9y9VhH0vyZPoHs9
-	 S+lakYYun/kZzruJh8BHl0KQeFpOodnz0C/NVYyqZUY/IDZ/msgIg9OQj0HFBlllXzA==
+	t=1798711454;
+	b=BRf7tcrbFfbGXK12UxPSfUDgJ9LWnPu7lljbfW8T3gcpDmj6UVgvCemnLtiBTi2x57B+
+	 Ush92wo8qacw6DJLEGEBddn88uGvaG4QDX0cJ4q2lwuK2PNTUsfBzbsWg9xS1rOBV5hng
+	 2PtX63WM7ELgNO7FJAEdFTQbAvfc8JAtjmeHwQ7MnRKCUTg8mWQIGqIAdZdui8lnQXrgF
+	 4B3PrnBQEOf5368ERXxKb/+EAb6u6n6T0ZjZ1V8ePPJcyg6HCIYtvoGtShh/aMisp2UzQ
+	 NVDW04J7Fbn8QWu+SCuv2DWbHWulu5M3bU6vd+8eMqCgKgrdoU3jxn/IoSkfHPTRHPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711447;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qoQI5joq62H+avjbJaW8yQkXhVK0IyqYkJqLkqMFCVg=;
-	b=ddlGuWdF/jMeCcef6PP2VCNSklzcoHBtK652IOa5I4Rti6XoyyXOgukH58LabLNFt0RQ
-	 gRMxA+IUdG3QcmLQtEnLLrWrztslwiLORpbTC7NZQTCofkPuj0lTeWF+7L/arvxHU+5Fe
-	 JZUom7wRWbPvRfr5SWvTz/zYmBsKe9fbSfGW5L/EWAaxg6ZQLRIIuKxXSERLGaazXPsLK
-	 FB+G5+hGFi9zGT8t+DRFw52Apu0E3y7iIvRYaBERGOBSTvtnxCqzN9XFxkiNS33XQy710
-	 Xmkyfl0KR9RgYcr5lLPs2+/Fjgc1RwZdRl7mdKrrEZgND5N13JOgr6+C+6jIkuOPVUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711454;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NSPr6v/WyZd3EhMNB3nLv1MOUwQFzmV/H70BsOIDdIM=;
+	b=PCe4/Y3Ihny230AhajzkxCzCnhpmWnYi97iqy0xCSE1yw7Jl1D9IW1yg0c8hKD55Zd0X
+	 9j0eP2ndgcsbTjUH5XiJLYxx5iY8MahzyJfLG+s3op2GpaXP6BMqscIraK26WsbCIxtCT
+	 NGxDDzXJ+cd+thrW24ix4A7GkbBvPRXEykBpRrjulNlTSuDOT/gi9EcN5To5IgMBI+zfh
+	 aofwF68dSIqIJRHgxzc6OXeOH9XFhha03AWHO/EHt/22zPZk/6+2Vf0zJsef7C+pVxzPF
+	 EbgYQZPTIkfl+e+l4hYJatjjrTwiLPRJAc2NV5+FGDzuL7R6NPA+zJ4sNDxOqIGgGmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5Ace4YG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SwJZ5IR4;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E46606A31F;
-	Thu, 31 Dec 2026 10:04:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3D7606A6AD
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 10:04:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE3D7606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5Ace4YG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73FE91F000DB;
-	Thu, 31 Dec 2026 10:04:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711446;
-	bh=qoQI5joq62H+avjbJaW8yQkXhVK0IyqYkJqLkqMFCVg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=O5Ace4YGEnnWgyO4IxnBh6v63pPp/cwI+SV4vvQxcPqPd3VMdD6GapuYxwlCIATVp
-	 SvxVeuOomgaimthpwJ1/AGu3UAYKG4VUBAeK2B5UloNaq4bNPMXByldUrG2w1686dr
-	 drVHYyH0Fx5oMgxA3Rvjqe6YuhC5b4FXROqOVANNVkrPVXs6MY8V0lfls2Nj+gY6ps
-	 U82dAwjTYqPcbeqgLknTXrFW/bKOEgmFm9l0cKtPqIJAIXocotw1NNsRvS88lFBzWe
-	 XFQCzWHNy5NrpcyzhEltFLAtHsM7rYDkzHVl4mWgew/ZHkypKuVMxX+Hjh/IAiNYdB
-	 JdS5PIzw4+0gQ==
-Message-ID: <sashiko-outbox-293847@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] arm64: dts: qcom: maili: Add ADC support for Maili
- MTP
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jishnu Prakash" <jishnu.prakash@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261231-gen4_adc_dt-v1-7-0e0a9903e8cd@oss.qualcomm.com>
-References: <20261231-gen4_adc_dt-v1-0-0e0a9903e8cd@oss.qualcomm.com>
- <20261231-gen4_adc_dt-v1-7-0e0a9903e8cd@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SwJZ5IR4
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5a89895a31so203207466b.3
+        for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 02:04:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798711452; x=1799316252; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NSPr6v/WyZd3EhMNB3nLv1MOUwQFzmV/H70BsOIDdIM=;
+        b=SwJZ5IR4JnU+Ty8Hh1EHoahlKCkzN6PHG1esKrpzGJW7TK61wTqGxirDSe3+CQlvxP
+         Mln1pq7lI0dllxqRtrrDAPBcNP/F6Kw4DSP/H7RKBtnrquh0m3A8bbKMIG98RhfYp2Fp
+         8REFBvNsVBJW8hCkcqWcj7mAOJShAAJNiQ+TYgLhUctk/OJm2W/XaetRiS4ttUAfKYZ9
+         XPNJvnHcW1mjyWu3xUTmUhgNzKcrCtHdevF4qtV+M25FweGfDFSLgAYFuzOD9OwGxyr9
+         bvXCX5A2EtIERIud9qDSqY5/MfCuoJ310Q8fJvQuK+LGtIqBhoyuTh+z3w/yyslnyGRw
+         qxsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798711452; x=1799316252;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NSPr6v/WyZd3EhMNB3nLv1MOUwQFzmV/H70BsOIDdIM=;
+        b=ChHZkQpfhiP2lV6qNaAbHOFQGfTKoN6eDdZWrwn8b+9pElXLJ9DcEMHxK3ITO0+NDM
+         zgfLLejNduMw0G1TD6SPjRx1Pp4mTzau5pgI1kO0q4SOixQzlDzVNDg2y/xxYBPw8+ZA
+         eOMd/Q5rVRpg9zB69sduWrbjONX0DWmbLZNrtqz9A1v089hQ49wxTVXgDfNU6k4lZz63
+         FiINIyiuoLwQuBnwaCp0+o8EIyWXs2AiRlMNNjAo6O4AGkUpDrYWRANqamQdMFQMWEJO
+         5SSwvQrZEQkpSSB+2YpWPdG1HUzZdT2jKiPH2minGVa08sFZXnyCfGEOsH1Iv/1dqj4Z
+         t+RA==
+X-Forwarded-Encrypted: i=1; AL+hErF8Xeqh+O3g4bAWLpA5xLd4XyyEdJvJt7HhxhlLdx73wwmEvyTTF34EJ7dCC3F3UPh7oFxBHHiDow1H18nY@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUh9Djzfoh9VZmjdqoVd2JaF9uxXtgw6IxlTzCcH9cVgdZOggv
+	y0TWj/ZFcD7rUvOMsMn0wrJIekLinRr48F8YKi/DKD/cN4BAk1UPRtNnsbNbfFj0
+X-Gm-Gg: AZFdTZeT++auIVAqSm94OoTYFsIlrBACI9XOeznyaXjPSEeN3Wv/dsx5vIPWFEhQ6B6
+	rn1xBxQ7xJKzapiwMBOmgTCk9/hDw1Ku5kl/fi69aPArEhTL9CxnLuHYRnrJmRQtEiqpAFa7BSz
+	f442X86YgUuPisfW/ehLnYex06ZrScEUWaClQd1QsJv3PP2ltpWrSrQXuWtK93/eyfP68rWAb+a
+	TMSTsJL/dDVKjdl46022f62Vk3qZWBhMmr9BXY5Di/XGpWPTJKqKj+U2B4XIABua4JpJtc1HD5r
+	xZ6HLpp28umWZUYIQYjihHbrt2mD563LpV+4uNWYuMU/HJsAipa/VGHrwAeXvHc+6ztKhN7ydbB
+	wTRVwh+Jco9SiaVqJJ1KT4SAV+yofGIvr/It+BcvPspuhHQllELKhdOHh1H0wBW3P0okg1nNlqp
+	fUtpSuufL6Xqv477dTkmmPq1KWg0Nyz26xcKz00T/5sZHnLOSZlMK5nXrGMBbNkIhOsLJeIxg2w
+	R4B8z3DeYiOuDpVeeibUGyJ2R2wiOndGCTDdMM3DG5jFoSJJYYVf1iI0Q3qQSYt1m7vjGhHbIYB
+	4ZMzMlF3SQsJC7Jb99mB2nLwgpaRUO11ecjyLqhtxwI8lFXjfr98ecI=
+X-Received: by 2002:a05:6938:e08b:20b0:c5a:7e4f:8d7d with SMTP id a640c23a62f3a-c5a7e4f8e8amr293902566b.3.1798711451823;
+        Thu, 31 Dec 2026 02:04:11 -0800 (PST)
+Received: from [192.168.0.68] ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f57c5sm1038501166b.47.2026.12.31.02.04.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 02:04:11 -0800 (PST)
+Message-ID: <91ab3261-d3f7-47c5-ad64-fba09b3e0348@gmail.com>
+Date: Thu, 31 Dec 2026 12:04:10 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,88 +90,55 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 10:04:06 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung-a52q: Reserve hypervisor
+ memory
+To: =?UTF-8?Q?Miroslav_Mr=C3=A1z?= <mraz.miro@seznam.cz>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261231014816.267301-1-mraz.miro@seznam.cz>
+From: Erikas Bitovtas <erikas99876@gmail.com>
+Content-Language: en-US
+In-Reply-To: <20261231014816.267301-1-mraz.miro@seznam.cz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: qcom: temp-alarm io-channels permanently defer
-  qpnp_tm_probe()
---
 
-commit 000bd3e642ec1e022da21790139af97755c0a235
-Author: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 
-arm64: dts: qcom: maili: Add ADC support for Maili MTP
+On 12/31/26 03:48, Miroslav Mráz wrote:
 
-This commit adds PMK8850 ADC channel nodes and thermistor thermal zones
-for Maili MTP, and wires the PMIC temp-alarm nodes to the ADC die
-temperature channels.
-
-> diff --git a/arch/arm64/boot/dts/qcom/maili-mtp.dts b/arch/arm64/boot/dts=
-/qcom/maili-mtp.dts
-> index a5d6f4107290b..8540e2166eab9 100644
-> --- a/arch/arm64/boot/dts/qcom/maili-mtp.dts
-> +++ b/arch/arm64/boot/dts/qcom/maili-mtp.dts
-
-[ ... ]
-
-> @@ -915,6 +1071,36 @@ volume_up_n: volume-up-n-state {
->  	};
+> Tested on v7.3-rc5 with our own A52 device tree, on the upstream one only
+> compile tested. The A72 probably needs this too, I have none to test.
+> 
+I can confirm this is happening on Samsung Galaxy A72 as well. I have a
+patch for it in our sm7125-mainline fork:
+https://github.com/sm7125-mainline/linux/commit/991a66fa5b356c84e35dfe19ae9fdc099678fa23
+I was going to submit it after the merge window, but oh well.
+>  arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+> index ecba5be81..e97cf037f 100644
+> --- a/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+> +++ b/arch/arm64/boot/dts/qcom/sm7125-samsung-a52q.dts
+> @@ -15,6 +15,14 @@ / {
+>  	qcom,board-id = <0x22 0x6>;
 >  };
-> =20
-> +&pmh0101_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 1)>;
-> +	io-channel-names =3D "thermal";
+>  
+> +&reserved_memory {
+> +	/* Owned by the Samsung hypervisor, executing from it hangs the CPU */
+> +	memory@b0200000 {
+> +		reg = <0x0 0xb0200000 0x0 0x1600000>;
+> +		no-map;
+> +	};
 > +};
 > +
-> +&pmh0110_d_e0_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 3)>;
-> +	io-channel-names =3D "thermal";
-> +};
-> +
-> +&pmh0110_f_e0_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 5)>;
-> +	io-channel-names =3D "thermal";
-> +};
-> +
-> +&pmh0110_g_e0_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 6)>;
-> +	io-channel-names =3D "thermal";
-> +};
-> +
-> +&pmh0110_i_e0_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(0, 8)>;
-> +	io-channel-names =3D "thermal";
-> +};
-> +
-> +&pmih0108_e1_temp_alarm {
-> +	io-channels =3D <&pmk8850_vadc ADC5_GEN4_DIE_TEMP(1, 7)>;
-> +	io-channel-names =3D "thermal";
-> +};
-> +
->  &pmh0101_pwm {
->  	status =3D "okay";
+Could you move this to sm7125-samsung-common.dtsi instead, and then
+reserve more memory (0x2000000)? That should fix it on A72.
+Also, since you're fixing a bug, you should Cc: stable@vger.kernel.org.
 
-[Severity: High]
-Does wiring io-channels to pmk8850_vadc permanently defer probing for all
-six PMIC temp-alarm thermal zones?
-
-pmk8850_vadc in pmk8850.dtsi uses compatible "qcom,spmi-adc5-gen4", which
-has no matching IIO ADC driver in the tree.  With io-channels set,
-devm_iio_channel_get() -> __fwnode_iio_channel_get() returns -EPROBE_DEFER,
-which qpnp_tm_probe() propagates instead of falling back to stage-only mode.
-
-As a result, none of the six PMIC over-temperature thermal zones register
-on Maili MTP, disabling OS-level PMIC over-temperature monitoring.
-
-Additionally, "qcom,spmi-adc5-gen4" has no DT binding under
-Documentation/devicetree/bindings/mfd/qcom,spmi-pmic.yaml, causing
-dtbs_check failures on maili-mtp.dtb and leaving the new thermistor
-thermal zones unbound.
-
-Should this wait for the qcom,spmi-adc5-gen4 driver and binding, or defer
-the temp-alarm io-channels wiring until they are in place?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231-gen4_adc_d=
-t-v1-0-0e0a9903e8cd@oss.qualcomm.com?part=3D7
+Erikas
