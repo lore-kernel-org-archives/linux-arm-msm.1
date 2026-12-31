@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798718998;
-	b=o/25A9433ipsrhSfBOLjx+H+fajUGP15aXVIpc6XzYW9jK6PaPIFIIYCfj9ff3AhdjQ9
-	 ZhOoW0AtKVfvYDJV86v7EYdlRqtgOQBAqOZe/O5gL0bAuA+yGqJFO+TXf58Vosu4HhJGA
-	 N3dE+qz+DskdG2yx8hC7cR1UgxM9Y+KK7dF774Q9r9TlPp7F9pOFpkUdVMV53SSXIFi3M
-	 ScLNtjZObj8VwWk9yD3NHeWCX+hpXwscw3PZafVZQmTB1dHbu9femymhLmy9Zv6ExLRjH
-	 pvkd5dZHlm56RXMI4rqEyKSeQiC/i4TYIpEqWN0Pdm4n+voS9l2Ma0ZgkZqwp3xluVw==
+	t=1798719000;
+	b=xoVDGY4t80iGFRXkPjbH1akpXeXLNMMnvzGc/IT5NNY8KZQj2FNbVWFbv7jbk/eQ3L3s
+	 cM+8awLR5i7iyy0jJNzivV6SJsxcAkTLJkDhW/PDHYa/IG/Gyp2uXl1SCLlEcJWKA56Sm
+	 jLTcsL2Mzc8+iJpZZ4Y+Yo4TBPm8xGLzv3XVBEEG7QJkncnLovnjEtcAbQQu+iA/QJ2hH
+	 5fa7XXvm66i0HPjOfX0EmgAr+Kk3urKSU1YhiEGhJPC4ejMTdHW9xPPhSsYACfjifyLNd
+	 DVLyOPP6jjmJWGiWqopU0HUDTG9zOOeENEEpcubdJQagQvz1KbizWg0KZNrVuEkGgFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798718998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798719000;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=IXS+K9tyCAAXX74yhFDzsIu4HJCJviywNK1mJOtilGU=;
-	b=SLQEoa3KHRj5qnc3De/JVrgPsKmYUBVdFCT7xTKd2hIq6zvYmQHn0Y2j4+iMkLfrKpLX
-	 jjcyzFit+8mSFsZI3YHZ7W8Ag51rziQjUprmfgeLaOtVzOXjM2qBJgWuTe7TTcFZFmDs4
-	 QVsF14O1BFt6JkxOeRbLyuEGtlov7TFmMd+ho+pvUuZgHYjS56D6dGeRyXVIFRGFzxBax
-	 jI/24mWQQj7TdE0PWSNNPUT0sQ1+qIPZ6ILSWXDl9f9BDbWWqLk4i9iD8lCa/lU8vFHiS
-	 aIjHa1+THsToem1sarIMVKJnD4Rd21eQPRdD02RxT+6BgabOUN18Mg6pXn7N7IT0x2A==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wRUeiTYM9WyiVKmG8wpFnrXvt3Ooll2kTrYuhWzilNc=;
+	b=a4Ttmw2aVzsRG+KlmpjLc3wAW6CniTLAxtxq3UZKgVnFn59oMaVMhh5VeGM+nU7QLyJZ
+	 Z/3nesiXAb6O267/CY8Ctq82e+nh+3hQV3yj7W97M6BdLPRSqbiK3955zE+UGe5iPJoqp
+	 k0lxjzqyv3sjDCe9k1I9CiQhcn4OpWWKHeP5/iXCxsH9+BVbc5j55KoXtECJITLOAgNCt
+	 6atvCACc0dObuoiaiXvXDKuvRyD5fDGWWcYxKfXrfw35oPsrHpN2ypm7ZdWBGXPHDrmQv
+	 KVJwpLXmBBqt272xHXXtH1NlRZJWZKdKGXvxUQZZHmR8qS0SPp/EwCVrf1rj1lzQbXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=POoZ4pkA;
-	arc=none smtp.remote-ip=91.218.175.134
-Received: from out-134.mta0.migadu.com (out-134.mta0.migadu.com [91.218.175.134])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="QuLAFyA/";
+	arc=none smtp.remote-ip=91.218.175.143
+Received: from out-143.mta0.migadu.com (out-143.mta0.migadu.com [91.218.175.143])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B6E606A31F
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 12:09:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B6E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83D4606A684
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 12:09:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D83D4606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=POoZ4pkA
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QuLAFyA/
 X-Envelope-To: linux-arm-msm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BUSGsktgUEeN8+zpaPiAVXOmEnri34asNKKBDahwIH4=;
+DKIM-Signature: a=rsa-sha256; bh=mID8M6L2B4h5x1T0i+v7TPR1M+S1kIPAHMWrBKHxyOs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798718994; v=1; x=1799323794;
- b=POoZ4pkAix4StA+LpwWmfyFyJH6U4qvstgi7L+aXEvXf/BOM4YPKAwZ2Om3rSlFBNBxV4GFs
- 6GUvOW4L1p7ghQecP+c+qkEMgAQBvVhQbfi4GEtyqq1CQc3YXMgpQSCmOyMSeIb3IkvSfsTJ/5E
- 7sefOGdZb7r/xg8NA+vwAXg8=
+ t=1798718997; v=1; x=1799323797;
+ b=QuLAFyA/luxiDPqSQLO0Ovra0ljpC7uYCp0cQMjJqOJy5Hsh4iI5UYsLZ5RXrJs+3I4pLZYO
+ TISSTlMJCLRmYInrNa9hJZC3LoJzh4shBpdJxcP0Ikjl9Jc2Coa8wOftwLJ1MuRJINyr9ZIn+yY
+ dskwwlMGDGFGfhZAaFnH7qi8=
 X-Envelope-To: linux-arm-msm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e1763583943c035e;
-	Thu, 31 Dec 2026 12:09:53 +0000
-X-Mizu-Trace-ID: e1763583943c035e
+Received: by smtp.migadu.com with ESMTPS id cf908d5328de3159;
+	Thu, 31 Dec 2026 12:09:56 +0000
+X-Mizu-Trace-ID: cf908d5328de3159
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
 To: Stephen Boyd <sboyd@kernel.org>,
@@ -58,10 +59,12 @@ Cc: Luka Gejak <luka.gejak@linux.dev>,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org
-Subject: [PATCH v2 0/4] spmi: Add a GPIO bus controller
-Date: Thu, 31 Dec 2026 13:09:27 +0100
-Message-ID: <20261231120937.36072-1-luka.gejak@linux.dev>
+Subject: [PATCH v2 2/4] dt-bindings: spmi: Describe an SPMI bus on GPIOs
+Date: Thu, 31 Dec 2026 13:09:29 +0100
+Message-ID: <20261231120937.36072-3-luka.gejak@linux.dev>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261231120937.36072-1-luka.gejak@linux.dev>
+References: <20261231120937.36072-1-luka.gejak@linux.dev>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -73,51 +76,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the Google Pixel 8 and Pixel 9, the host can only reach the clock
-buffer of the modem over an SPMI bus wired to GPIOs. This series adds
-a controller for that bus.
+From: Trijal Saha <trijalsaha2012@gmail.com>
 
-The modem uses the same bus once it starts running. Since the controller
-cannot detect other masters, the caller has to keep the modem in reset
+On some Google Pixel phones, the host talks to the clock buffer of the
+cellular modem over an SPMI bus that is wired to GPIOs. Add a binding
+for such a bus.
+
+The host cannot detect other masters, so the bus must not be shared
 during a transfer.
 
-Trijal sent v1 and I am picking up v2.
-
+Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
+Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+---
 Changes in v2:
-- Allow SPMI controllers without registers in a separate patch and use
-  the common binding for the GPIO controller.
-- Sample data on the falling clock edge, as we already do for the ACK.
-- Hold SDATA low before releasing it during arbitration and before the
-  sequence start condition.
-- Stop clocking the bus on the first GPIO error and still try to
-  release both lines.
+- Reference spmi.yaml for the bus cells and child nodes.
+- Use unevaluatedProperties so the common binding can describe them.
 
-Link to v1:
-https://lore.kernel.org/all/20261231021325.365078-1-trijalsaha2012@gmail.com/
-
-Luka Gejak (1):
-  dt-bindings: spmi: Allow controllers without registers
-
-Trijal Saha (3):
-  dt-bindings: spmi: Describe an SPMI bus on GPIOs
-  spmi: Add a GPIO bus controller
-  MAINTAINERS: Add an entry for the SPMI GPIO bus driver
-
- .../spmi/qcom,glymur-spmi-pmic-arb.yaml       |   3 +
- .../bindings/spmi/qcom,spmi-pmic-arb.yaml     |   1 +
- .../spmi/qcom,x1e80100-spmi-pmic-arb.yaml     |   3 +
- .../devicetree/bindings/spmi/spmi-gpio.yaml   |  61 +++
- .../devicetree/bindings/spmi/spmi.yaml        |   5 +-
- MAINTAINERS                                   |   8 +
- drivers/spmi/Kconfig                          |  16 +
- drivers/spmi/Makefile                         |   1 +
- drivers/spmi/spmi-gpio.c                      | 364 ++++++++++++++++++
- 9 files changed, 459 insertions(+), 3 deletions(-)
+ .../devicetree/bindings/spmi/spmi-gpio.yaml   | 61 +++++++++++++++++++
+ 1 file changed, 61 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/spmi/spmi-gpio.yaml
- create mode 100644 drivers/spmi/spmi-gpio.c
 
-
-base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
+diff --git a/Documentation/devicetree/bindings/spmi/spmi-gpio.yaml b/Documentation/devicetree/bindings/spmi/spmi-gpio.yaml
+new file mode 100644
+index 000000000000..ecc8fbf2f173
+--- /dev/null
++++ b/Documentation/devicetree/bindings/spmi/spmi-gpio.yaml
+@@ -0,0 +1,61 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/spmi/spmi-gpio.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: SPMI bus on GPIOs
++
++maintainers:
++  - Luka Gejak <luka.gejak@linux.dev>
++  - Trijal Saha <trijalsaha2012@gmail.com>
++
++description:
++  An SPMI bus whose two lines are GPIOs of the host. The host does not check
++  whether another master uses the bus, so it needs exclusive access during a
++  transfer. If the bus is shared with a modem that uses it while it runs, only
++  use the bus while the modem is held in reset.
++
++allOf:
++  - $ref: spmi.yaml#
++
++properties:
++  $nodename:
++    pattern: "^spmi(-[0-9]+)?$"
++
++  compatible:
++    const: spmi-gpio
++
++  sclk-gpios:
++    maxItems: 1
++    description: Bidirectional clock line, released between transfers
++
++  sdata-gpios:
++    maxItems: 1
++    description: Bidirectional data line, released between transfers
++
++required:
++  - compatible
++  - "#address-cells"
++  - "#size-cells"
++  - sclk-gpios
++  - sdata-gpios
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/spmi/spmi.h>
++
++    spmi {
++        compatible = "spmi-gpio";
++        #address-cells = <2>;
++        #size-cells = <0>;
++        sclk-gpios = <&gpa3 2 GPIO_ACTIVE_HIGH>;
++        sdata-gpios = <&gpa3 3 GPIO_ACTIVE_HIGH>;
++
++        child@5 {
++            reg = <5 SPMI_USID>;
++        };
++    };
 -- 
 2.56.1
 
