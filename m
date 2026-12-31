@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798749112;
-	b=dS3luN98ZsraRKISYcoohWjsp56QwT1kIcDhY7L+5hXmJn5vnMCZUVjAt3RJ2JIeaAWe
-	 CQWQikoCnIrk1GV6dsZFEQIsgL4YsOcZbg9HS035lIAL9qLjVCiCDYnKNDcIMywaA34AV
-	 zEkxdEAMBucuXlru7jBNcZ8BsbBw2r1cTkZOSnBp7rtRehvMm2XbgZ74zTpuAXVzJrhTi
-	 aUk/NXqwGvx5efqeJ8DArn7VwkW3CfSBk0zkywiYPd9H/apAgkkaTd98wZP7B2nfoBFH9
-	 i6YNTI7KtQPJiy6PsFW8UEd+i/oyfP+DVUT1XrI/Lbt9Xh+ySh7Uwd0G6cMdPH9nN+A==
+	t=1798749765;
+	b=Kyh7pONRmirhtif1e6uMGhn6DbhUVhmhhw9iy1I5csXgRMeqFIv6wJe7xLhEpZgD6SZ1
+	 oW66Q7W8Q8/JMyApl5NxCtJ0UMUrYB28hi84mcinBEGQhebahMqyt1VGzYVCNXOB7gB5j
+	 qLJjWytFA04ZdnDk1rA2+qoT+9Vw0+7Ca4sYGwkXhK8+Hl/jqPcze1o0Y9YDAS1tAZtz4
+	 0wEM8vOyKktI+sh5CSRDac21Y/s55HwEqZxPMBtBZny8K3cRgytrmHcTereb7gEEJ+l/z
+	 stfozQt3wcHMtlTncnR9i5p9mkoOJKaoo9YU89pzANrr/3Gj+Q5b+77pzB+rtu7nPSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798749112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749765;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=DUCB+Sk9MmdOL7GKy0oDnJ11Uu+JhpOYgt1A6JlrKvE=;
-	b=o+zWZp/OoaaU898W29yNwOUYCI1LQ4UswM4nNz+GwzRV/JB/lnF2rr/C6ImOyT9nNFWh
-	 0D03CIJOgVObE8v197g6KGVGT0P2tUAWN6w0+fB561fjY7+hZuWwMxCOH3yFRpDFIp6zS
-	 4m2PWO4mC7r64g1EeyCGIJ1NWiol9e2fLsnwwdOWO6PC7XyeUikp9LuX8wycq6Q8QEUCs
-	 8yn/khCbEkoLIikCxNjZAXqs5buvVWsu7wVxJ8/KW3XT/IDweQW0QIXsk8Ih/WCQitOnE
-	 xjt+zeC3xwzJQLlaXvjaTLGMrTFwKy4oWr0Ac319cqaQeyamMOqPNGzJvAIWYcSg3wA==
+	bh=XE5W/6te+x3bKpn9qC9SY594Hyg0eWeEjqKt5AyX9Ao=;
+	b=mAvPl8lYoIY+mZ+Pb1OwCUcltstfLgAGMn9pv//oxd55FYvuYpOqo12qOXKEMXqYOR7h
+	 3Oh3um9+xbtZKAuKql8414rLJKWuUZ9eUVhSAADmcb13yTsJM28pL5e0h8XAY4eGF/iSg
+	 k9yaQFLpNq4A82cVadB1qCtWYAWAMnMMrVbH9+fMd82yAdZoA6B34tL7ewWkqX59ajXbn
+	 QuYjkuCj9BuAvJoqTSKeZNs+bMKf0T8TmRmcOLgWLGzafPLNgjCroj6HJGYtumiLfvLSw
+	 8WT7v2NMIDI+CkTRID3N4boLYyoXlnGW2nSoXt+XXt7GUaXE7D7KXUvKa3muahRtfrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4qcUrlX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3myOS5B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F0D606A686
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 20:31:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B40606A31F
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 20:42:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4qcUrlX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84541F000C4;
-	Thu, 31 Dec 2026 20:31:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V3myOS5B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 975C51F000C4;
+	Thu, 31 Dec 2026 20:42:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798749112;
-	bh=DUCB+Sk9MmdOL7GKy0oDnJ11Uu+JhpOYgt1A6JlrKvE=;
+	s=k20260515; t=1798749764;
+	bh=XE5W/6te+x3bKpn9qC9SY594Hyg0eWeEjqKt5AyX9Ao=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=R4qcUrlXa2BdQonytr0p1rdS3ZI/JPCATGX43pKwHvBB3IaHsGmO7EbdNouMkLIsa
-	 F48G9fmcrg4m8QZsB56SLxp3F47ZnXCXyD3nABpQfJzprULctohIXAZ7G3Y4T/Ke7A
-	 Q85CDflXFVgNprvSBoxhqaLjJv8h/da1hNldWO0Z/fRhLr24S7TUzKjqby6WLSz+mB
-	 3tWyARo7sWUKrgFA8Y9NuVJSMneEXOptPXj0vdbd4CfvouI2PXuxg9doN/nXutpT4n
-	 vq/lBn1oy2OYb618erZDBJsKBKz1BZxg98tehRioOGkF7IXezHTJYC4iG7dV+sSbl2
-	 iTRfgjhIACv8w==
-Message-ID: <sashiko-outbox-294243@kernel.org>
+	b=V3myOS5Bcb+67prU5vW1Ce6mJiMNUkLvp3CLacPjkCvaSMAR3YQNUS4QD+dGkO5vv
+	 D6O75MEhyElzEzq4rDKyJZQyv2RSMUXC98bECDN7nids5eomG/6KbMK4tuRMOJwvWR
+	 k5mEJtzlQIjyWflH6kM4biaqGv7X8mGyR1Qw2aiQ2dK+64qEPiUTvQ0K8B5QgrdD/S
+	 bsGYQZKj8T2WXkQy3NBQUBILp1TMXDd19F+nPYNBTlI4OwmnoDPpU7CpQvH+EZmzsl
+	 i0yJ2fzkVitf/QRnow6WpKLHZVbQRg6Gc8yQJox/BZihLtWJhZwb8u4jSZNUaSoVe1
+	 ymQ+BWVYQQaYw==
+Message-ID: <sashiko-outbox-294255@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] accel/qaic: bound attach-slice entry processing
+Subject: Re: [PATCH] drm/msm/hdmi: free the IRQ on unbind
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hao Liu" <15515732093@163.com>
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <d1f717f4337f41808bcfb22e82d99d05.v4.15515732093@163.com>
-References: <d1f717f4337f41808bcfb22e82d99d05.v4.15515732093@163.com>
+To: "Yuansheng Yang" <0xbeac@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org
+In-Reply-To: <20261231203115.3228281-1-0xbeac@gmail.com>
+References: <20261231203115.3228281-1-0xbeac@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -59,114 +59,74 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 20:31:51 +0000
+Date: Thu, 31 Dec 2026 20:42:44 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] accel/qaic: unlocked dbc->nelem read and copy before ownership
-  check
-- [Medium] accel/qaic: -EINVAL instead of -ENOSPC for slice count
-  exceeding nelem
+- [Medium] drm/msm/hdmi: wrong hdmi->dev guard triggers devm_free_irq()
+  WARN_ON
+- [Low] drm/msm/hdmi: commit message misstates sub-device removal IRQ
+  lifetime
 --
 
-commit 3f68d3c55fbd3cebbaf5ee1ea39620c245269e2c
-Author: Hao Liu <15515732093@163.com>
+commit 71937db7bece809ba94ce23c38d34177233b9759
+Author: Yuansheng Yang <0xbeac@gmail.com>
 
-accel/qaic: bound attach-slice entry processing
+drm/msm/hdmi: free the IRQ on unbind
 
-This commit rejects attach-slice ioctl requests whose count exceeds
-dbc->nelem before copying the slice entries with vmemdup_array_user(),
-prechecks each slice's SG range against remaining DBC capacity before
-cloning, and frees the copied entries after releasing the SRCU read locks.
+This commit frees the HDMI IRQ in msm_hdmi_unbind() before calling
+msm_hdmi_destroy() so the IRQ cannot fire during HDMI teardown.
 
-> diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_dat=
-a.c
-> index 9ae0a822db3c0..cc1b5e91ecc5b 100644
-> --- a/drivers/accel/qaic/qaic_data.c
-> +++ b/drivers/accel/qaic/qaic_data.c
+> The HDMI IRQ is registered against the aggregate DRM device during
+> component bind, but msm_hdmi_unbind() destroys the workqueue and I2C
+> adapter while the IRQ can still fire, and sub-device removal can free
+> the hdmi structure with the IRQ still requested.
 
-[ ... ]
+[Severity: Low]
+Is the claim about sub-device removal freeing struct hdmi with the IRQ
+still requested accurate?
 
-> @@ -1037,18 +1073,23 @@ int qaic_attach_slice_bo_ioctl(struct drm_device =
-*dev, void *data, struct drm_fi
->  		goto unlock_dev_srcu;
->  	}
+On sub-device removal, msm_hdmi_dev_remove() calls component_del(), which
+runs devres_release_group() on the aggregate device before returning.
+The IRQ is therefore already freed before driver core frees struct hdmi;
+the actual window is msm_hdmi_destroy() running before that release.
+
+> diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.c b/drivers/gpu/drm/msm/hdmi/h=
+dmi.c
+> index 6c41d064b440a..c4767149d2910 100644
+> --- a/drivers/gpu/drm/msm/hdmi/hdmi.c
+> +++ b/drivers/gpu/drm/msm/hdmi/hdmi.c
+> @@ -252,9 +252,12 @@ static void msm_hdmi_unbind(struct device *dev, stru=
+ct device *master,
+>  		void *data)
+>  {
+>  	struct msm_drm_private *priv =3D msm_drm_get_priv(master);
+> +	struct hdmi *hdmi =3D priv->kms->hdmi;
 > =20
-> -	user_data =3D u64_to_user_ptr(args->data);
-> -
-> -	slice_ent =3D memdup_user(user_data, arg_size);
-> -	if (IS_ERR(slice_ent)) {
-> -		ret =3D PTR_ERR(slice_ent);
-> -		goto unlock_dev_srcu;
-> -	}
-> -
->  	obj =3D drm_gem_object_lookup(file_priv, args->hdr.handle);
->  	if (!obj) {
->  		ret =3D -ENOENT;
-> -		goto free_slice_ent;
-> +		goto unlock_dev_srcu;
-> +	}
-> +
-> +	if (args->hdr.count > qdev->dbc[args->hdr.dbc_id].nelem) {
-> +		ret =3D -EINVAL;
-> +		goto put_bo;
-> +	}
+> -	if (priv->kms->hdmi) {
+> -		msm_hdmi_destroy(priv->kms->hdmi);
+> +	if (hdmi) {
+> +		if (hdmi->dev)
+> +			devm_free_irq(master, hdmi->irq, hdmi);
+> +		msm_hdmi_destroy(hdmi);
+>  		priv->kms->hdmi =3D NULL;
+>  	}
+>  }
 
 [Severity: Medium]
-Should this return -ENOSPC instead of -EINVAL?
+Can devm_free_irq() trigger a WARN_ON() here when the IRQ was never
+registered?
 
-Previously, a request on an owned DBC with count > dbc->nelem failed with
--ENOSPC in qaic_attach_slicing_bo(), and exceeding dbc->nelem through
-multi-segment SG expansion still returns -ENOSPC.  Returning -ENOSPC here
-(after checking DBC ownership) preserves the existing UAPI behavior.
+msm_hdmi_modeset_init() sets hdmi->dev before bridge/connector setup and
+devm_request_irq(), and its fail path leaves hdmi->dev non-NULL.  If any
+of those fail, msm_drm_init() unwinds via component_unbind_all() ->
+msm_hdmi_unbind(), hitting WARN_ON(devres_release(...)) in devm_free_irq().
 
-> +
-> +	slice_ent =3D vmemdup_array_user(u64_to_user_ptr(args->data), args->hdr=
-.count,
-> +				       sizeof(*slice_ent));
-> +	if (IS_ERR(slice_ent)) {
-> +		ret =3D PTR_ERR(slice_ent);
-> +		slice_ent =3D NULL;
-> +		goto put_bo;
->  	}
-
-[Severity: High]
-Can reading dbc->nelem and calling vmemdup_array_user() before acquiring
-dbc->ch_lock race with DBC lifecycle changes and bypass ownership checks?
-
-dbc->nelem is read outside dbc->ch_lock, while release_dbc() synchronizes
-only on dbc->ch_lock before zeroing dbc->nelem and save_dbc_buf() writes
-it during activation.  Because count > dbc->nelem is not re-checked after
-taking dbc->ch_lock, a concurrent teardown and reactivation can slip by:
-
-CPU0                              CPU1
-qaic_attach_slice_bo_ioctl()
-  read dbc->nelem (large)
-                                  release_dbc()
-                                    wakeup_dbc()  /* sync ch_lock */
-                                    dbc->nelem =3D 0
-                                    dbc->usr =3D NULL
-                                  save_dbc_buf()
-                                    dbc->nelem =3D small
-                                    enable_dbc(..., usr)
-  srcu_read_lock(&dbc->ch_lock)
-  dbc->usr =3D=3D usr  /* passes */   <-- count > nelem not re-checked
-
-Because dbc->usr !=3D usr is checked only later, any unprivileged user with
-access to the accel device can probe another user's DBC with a bogus
-args->data pointer and distinguish -EINVAL (count > nelem) from -EFAULT
-(count <=3D nelem) to detect active DBCs and binary-search their nelem.
-
-Switching to vmemdup_array_user() also lets a non-owner targeting an
-active DBC trigger unaccounted vmalloc allocations and stall
-copy_from_user() while holding usr->qddev_lock and qdev->dev_lock SRCU
-read locks before being rejected by the ownership check.
-
-Taking dbc->ch_lock and checking dbc->usr =3D=3D usr and
-dbc->id !=3D qdev->ssr_dbc before reading dbc->nelem and copying slice_ent
-(or re-checking count > dbc->nelem under dbc->ch_lock) would address
-these issues.
+Because struct hdmi persists across unbind and hdmi->dev is never cleared,
+a subsequent bind that fails before devm_request_irq() hits the same
+warning.  Tracking IRQ registration with a dedicated flag set only after
+devm_request_irq() succeeds and cleared when freed would avoid this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/d1f717f4337f41808bc=
-fb22e82d99d05.v4.15515732093@163.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231203115.3228=
+281-1-0xbeac@gmail.com?part=3D1
