@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798752899;
-	b=1rUJaBUK5kBHx8RJbCY/4qQW7qtIOibrnsARcihxxNm1RaEF15XhfG7dYJnWXN8GtV8d
-	 SE9tQzEQw99nSBmlohJ/AZqFFxIEY6w/xWfhqVU+8HgL1Ow6U20PPrG6nPiqjacx06CJh
-	 sVBW9emeYPatSnCBz9o3z0fzexkl/jo+xy5oc32kCpA7eeObXBFc7BOoQlpnMmBhQNFMB
-	 Bt64JX2gpDaDWnCXAhNflGqx4vr6HSeP1eF/5/ymodOrFCHbM3K/OxMGrA2uMhvWLkKvB
-	 JgV7QilZh1z2tcJkUVTSJjbk6kWcqYB5NWopfqU93oZ7ptrj5JKhK7BjuM4/y8I/XOQ==
+	t=1798754595;
+	b=ebtTxGst6JGbtwCwb51bnHijNn8UnDmicb7EBLahvwmcwdT81FNIByQ26xfDvk7PCVL2
+	 8/qXsGgoKUnzffBDrvcMfCGsFmhXjIpd1jKZTJG+TH6oZbrSpx0PHPtIxRWjhEycC0QEr
+	 jsMhWFIXIim2wC8a46PHqSqm0X+U2HrnU1Xpuy/syg+UgTIB31lwbhyZDByyadCX+0bYL
+	 M8VpYt9cIbNZzu3Zf8qanuVUqTeeltPqXxmciwpZonOW9Dyzsv+a0tbQXL3692Et9Vnzd
+	 OKUTTkNnBZMqFsL5Ov2KhZQBogow0gBDD/RnuGjGm8z/z4FKEknlwZaHbLneTIqLl0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798752899;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=knwROJ5NtsLJvLllKtj9phJucXnyyiP09T41hPOSiwE=;
-	b=Ev8/ey7pq+2VLAyC7MSAuvCFOEJcZoNFz/o76fKaos2nmfhaGTThscy76W7vEgaOFFGe
-	 1kdM4aIXBpApEF9AE35etuHxLPjQ8SdtnXLJCeTW3kHrEK7pHnrfgHiIi6h2bMk0XjUXV
-	 s70KWzXgSITy3PaxY0uQfZU5yywGidHTQ8xHyAgtWIvcmYWE91An7AdDXw9hI4PR6Cr4z
-	 lVaU5QJJd4fmsqB6auRxOpg55u/UN8sopghlAkhJUA68diUAopnflQclSrmZ20j8dqcUQ
-	 FcdUwpUGJdJP49dqA/9UaEVHnHLi3oulhHdETb5hwW0AaRKE9DlyHbBhyqLzBTSjpBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798754595;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+	b=0oWeiqXdXjVDUmx84Lt/AwlpVlAz06TeXK4gu4K8fUS1yil8Ue4CcLn9rDE3rURMyuG6
+	 lO6U8mfX+CuK8wFwhfTSUnVZUHOAWJ7vOLaWhdtODYVECHKa6DdpaXedv0agwims556yb
+	 QOAWt3r0JiRIvO5KSCRmLR2+dDjCzyfimoBke6fll62bY6FpF1hM/Fw5eUG0ODWVnSosP
+	 mSH//p2FloXlDg0hT6fq0Atcxk+esPSHa9UudQUfjds8Nwef8BUbqJOolnJER67hLt9Qh
+	 UVtanG7v6u4/3QBTVk0ZwXfFaqnj+MfD//wEJ34sOY7slhJhovGZRxLmygbqUP9pW6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMumJAU+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B166606A31F
-	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 21:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C930B606A31F;
+	Thu, 31 Dec 2026 22:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C930B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gMumJAU+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B641F000C4;
-	Thu, 31 Dec 2026 21:34:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798752898;
-	bh=knwROJ5NtsLJvLllKtj9phJucXnyyiP09T41hPOSiwE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gMumJAU+u8j/aBNesElJn+p36iYIUelEhQ80JIE64Q8duqKPVuEp7w2Vw8xUUmEOT
-	 3UalT50KhDXfFraa1yNcVzErzxm0bf+fXBzhhb8PkzMMbkhzGoOoEh504H7HD9pdhF
-	 Ov6PrWvsh2Mc1318rRzu1EOgaHBwY/m080Hysidr+jwxNKAnw/cPhGBIUeaedfRl9o
-	 gn+gEQLYt/C8enWFa9vS+Vj5u1W2rUNRFO6qBLpNAO4YZXkJ/nz9os2Ut/QZovpNpW
-	 IbdBNorzDeXqwl0uRbao61rMFyDJozpZQpc+gMOjujtk8LLWWKKxigCpWrfoNqC7zt
-	 eJDSoiPQRS6EA==
-Message-ID: <sashiko-outbox-294282@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/4] power: supply: lenovo_yoga_c630_battery: fix
- deadlock on unit change
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Sasha Levin" <sashal@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-In-Reply-To: <20261231211241.900903-2-sashal@kernel.org>
-References: <20261231211241.900903-1-sashal@kernel.org>
- <20261231211241.900903-2-sashal@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798754594; x=1830290594;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+  b=TkI+KTMwsC25O76/1866jQ1Zxh44in5+RuHMuw+lHrUHnh7TgJfXgMfy
+   8yhz/ZHC3G983CCyEIcWdH6N2KCGEqr/RlddflcS1eWDZDl5XS2kdYL07
+   TcCWG35obWvGT8lwY9uZMZ7CdMCTEOaRAU8aUZ/Vus7VjzuVcSnMmrQ24
+   3yqDXQGMC1c7wmcgr9pSOtgVfLklncqKTF2Aza5YhA/qgnsN+qN9k5DZV
+   X5B6d0wpoIoXQ+ov3xvNFIQ1TopAccMtLOP6p2ZtyDDI7joph4sBZ966Z
+   tVDceI7E/73D+LfVC6f+CJx24P5+ClppoxKUUBe2Hy3dGXe9wEOO7iYL2
+   w==;
+X-CSE-ConnectionGUID: xWi3BCBETBS7DU8hnj6/NQ==
+X-CSE-MsgGUID: x3YNgS1LQyWAiMp5cMr+QA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7695280"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7695280"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:03:13 -0800
+X-CSE-ConnectionGUID: BGq9n7RkRnyVnU8W251qTg==
+X-CSE-MsgGUID: /GyhaX+UQ/q7NyaCQIg3Qg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="17756690"
+Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 14:03:10 -0800
+Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjOEl-000000002Wd-2UuD;
+	Thu, 31 Dec 2026 22:03:07 +0000
+Date: Fri, 1 Jan 2027 06:02:37 +0800
+From: kernel test robot <lkp@intel.com>
+To: Karthik S <karthik.s@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
+ controller driver
+Message-ID: <20270101055206.2g7J5yJl-lkp@intel.com>
+References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,89 +89,53 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 21:34:58 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] power: supply: wrong-unit reads before old bat_psy unregister
---
+Hi Karthik,
 
-commit 949473112d68fa6990b2ab23925d685681bcba0b
-Author: Sasha Levin <sashal@kernel.org>
+kernel test robot noticed the following build errors:
 
-power: supply: lenovo_yoga_c630_battery: fix deadlock on unit change
+[auto build test ERROR on next-20261229]
+[also build test ERROR on linus/master]
+[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-This commit releases ecbat->lock before unregistering and re-registering
-ecbat->bat_psy in yoga_c630_ec_refresh_bat_info(), and moves the initial
-battery registration out of the lock in yoga_c630_psy_probe().
+url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
+base:   next-20261229
+patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
+patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d741ce75768c1989872c791779fc91ab8fbb500a)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/reproduce)
 
-> diff --git a/drivers/power/supply/lenovo_yoga_c630_battery.c b/drivers/po=
-wer/supply/lenovo_yoga_c630_battery.c
-> index a083e22d3b516..01d356bd538bd 100644
-> --- a/drivers/power/supply/lenovo_yoga_c630_battery.c
-> +++ b/drivers/power/supply/lenovo_yoga_c630_battery.c
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101055206.2g7J5yJl-lkp@intel.com/
 
-[ ... ]
+All errors (new ones prefixed by >>):
 
-> @@ -386,16 +387,21 @@ static void yoga_c630_ec_refresh_bat_info(struct yo=
-ga_c630_psy *ecbat)
->  {
->  	bool current_unit;
-> =20
-> -	guard(mutex)(&ecbat->lock);
-> -
-> -	current_unit =3D ecbat->unit_mA;
-> +	scoped_guard(mutex, &ecbat->lock) {
-> +		current_unit =3D ecbat->unit_mA;
-> =20
-> -	yoga_c630_psy_update_bat_info(ecbat);
-> +		yoga_c630_psy_update_bat_info(ecbat);
-> =20
-> -	if (current_unit !=3D ecbat->unit_mA) {
-> -		power_supply_unregister(ecbat->bat_psy);
-> -		yoga_c630_psy_register_bat_psy(ecbat);
-> +		if (current_unit =3D=3D ecbat->unit_mA)
-> +			return;
->  	}
-> +
-> +	/*
-> +	 * Not with the lock held: power_supply_unregister() waits for the
-> +	 * readers of the properties, and they take the lock.
-> +	 */
-> +	power_supply_unregister(ecbat->bat_psy);
-> +	yoga_c630_psy_register_bat_psy(ecbat);
->  }
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration; behavior is undefined
+     178 | static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+         |                                ^
+   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration is here
+     149 | extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
+         |                                ^
+   1 error generated.
 
-[Severity: Low]
-Can concurrent readers on the outgoing bat_psy now observe capacity values
-in the wrong unit before power_supply_unregister() runs?
 
-CPU0 (EC irq thread)              CPU1 (reader on old bat_psy)
-yoga_c630_ec_refresh_bat_info()
-  lock(&ecbat->lock)
-  yoga_c630_psy_update_bat_info()
-    ecbat->unit_mA =3D true
-    ecbat->design_capacity =3D ...
-                                  power_supply_get_property()
-                                    yoga_c630_psy_bat_get_property()
-                                      lock(&ecbat->lock)  (blocks)
-  unlock(&ecbat->lock)
-                                      unlock(&ecbat->lock)
-                                      val->intval =3D ecbat->design_capacity
-                                      <-- uAh returned as ENERGY_FULL_DESIGN
-  power_supply_unregister(...)
+vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
 
-yoga_c630_psy_bat_get_property() shares switch cases for
-POWER_SUPPLY_PROP_CHARGE_* and POWER_SUPPLY_PROP_ENERGY_* without checking
-that psy->desc still matches ecbat->unit_mA.  Once ecbat->lock is dropped,
-readers queued during the 100 ms info refresh (or arriving before
-power_supply_unregister() takes psy->epc_sem) complete on the old
-descriptor and return uAh values for ENERGY_* properties, or vice versa.
+   177	
+ > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+   180	};
+   181	
 
-Checking ecbat->unit_mA against the requested property (or psy->desc) and
-returning -ENODATA on a mismatch would prevent reporting values in the
-wrong unit during the transition.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231211241.9009=
-03-1-sashal@kernel.org?part=3D1
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
