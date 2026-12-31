@@ -1,85 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708142;
-	b=helfJprKoJ3BA9RByzE+A+hnA9JxwvicPMvsTmgZigNcncJOncSBdifneL6X0gmmV4wy
-	 hhprw+xz1O1R2k0d8Zw/KhuOfVGEjgGaTvwo+2KL+tDn4qi2/59YN1EiJrQML9SiFkzIw
-	 8UdhOX7n0WVHNYbPM1UzVJD61yfJT/I6F4qwfLR/iKzHnVxYCMpxjVPlHxJGa9BFaAjdB
-	 4WDeqSInmFT/WJ1hqvvc3rXxUWpTtqwXdxM21LblNyeeu3JhSe3UFIMTnbyXVsdGBIfUV
-	 EvvFdooDP8+t585g5sL+g82ts9bLaDX3mNDPatzK2+ik/35eNIYZUhIJ/OO+VJFR0Tw==
+	t=1798708923;
+	b=HczFjUgceAHfjCWC6786cAYov96aSH5ydZQ4hjm61e8N2J4pKsEG+sDD4RTQzGfChG5K
+	 8/tZS7vauMCCbTfm7VAWY4mchUEtGH2ctBGBUepF33cKhuRle+qO+ovO2hn4/QFnVmTbc
+	 j38MhV4WO6l29uz5kqbflVmG9m+WkX6FK2qOAcCx+Zi0BegN085dTUVCo/b4rYKgakTGc
+	 kd1Ff5dU+BQsOoZuy5W33/Qi6GLFZhNgyoViSvXXS0WNPSc8a5Yh6p4MQUsGI6Fh1m7yr
+	 /Hc6vBh9wYpgT7P2Bdw2mu2xlXTeWw0ftFTyVGCS+2Y+d2aIqKkW6RJUweZyuRuJmmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708142;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lXHhst9US8D+UNfZ6+oni3r/YeofzCJk5CUzpI/YrsA=;
-	b=Xd7+2HCIcbHbpJ/gsK4IMAQp47ows9aeYVaDTcddovi0pl79nyZPqo+UpzswkKc1BDiD
-	 uZ5HSUZWgoaaxF2dH6CWmH9m2aPNr0SvITsDuTUVY2aeEygJ+CVMW1/LmKBnLmy7WbQkK
-	 lrXQzjOh/eZaebi6KWa+UN3CQD3TGYUV9exlFNG5AbeDlDNuIyQPzXJpXXB6TOGFc0Gqd
-	 y+8wxc271QN0WV1xt4iA04rGxOEXrPnPg8rsKF1Kb6BnMOgxUVlt47XvrioClluw+WrY1
-	 2RUfdvPHE89AFNdhXOIz81p1M4VO7AZ2U7YZwpcl9sj5R+jKxYWEkPwtdVm76HbuW1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708923;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=WKc3t9WoJ9uCmHB93j+SdNmoizats8djW7bp80MkCik=;
+	b=iT1A3AK3N5e2DUJtzbDBwohElhmcIYCbgfQJ9Y449olsoJkfNfLPe3BG4+RJK38V5oD+
+	 7eGLUeXS5GFyXZXeT3LKU5lizuS8MJH4x3tgo2f04N+ncL05/+pDS1vm5ZyuuWUN7NP1X
+	 k2EarqFxSgMJHBBO55y2vHY83CoK/12c6yW55z5veT0mDxPRB1hTLbQlfOR3hV7iAef7W
+	 DLC8oDO/lr7bIMLa/1V0BJldpYAjoxcvu7wLqRakPIWjmBR+9MMn/J/bMGRsGWAAbh7qD
+	 ctQWfVFxH5TY3G4R8zy8W12IJ+/DjMrJixQsCESFWplXrSfZlGyMX0tkkcpRgDckHOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvX4Vaia;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qr6WqWl+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=acnUOLUB;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3133606A31F;
-	Thu, 31 Dec 2026 09:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3133606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A9B606A68B
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 09:22:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A9B606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvX4Vaia
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qr6WqWl+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=acnUOLUB
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV5tnou3361347
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 09:22:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=WKc3t9WoJ9uCmHB93j+SdNmo
+	izats8djW7bp80MkCik=; b=Qr6WqWl+b7gGjQcBEcdb8dRcRETclaTYdIpFfrA8
+	YMe6YqdKeRuAyzrODuCd9fMuiw98IENezFbEfzKt75o6wVv4GVcR+cealQd0cunV
+	AjTkO6DCDdF8w/DDAefF2A6DEYI/1gf1cGkaNb0sktAWcgVCFOqg1/huHLvSydCc
+	qIbtIPGMCKhUstqwoOgtoWLWs0jRAazuQi7rFHbaZr8X7mU38kjJtpXpvKoCnwnT
+	T+IsmQrX69BiudUJMLGYLOf8FokUPq3kKylG3DjaKb6Rkeot+9b/5V1XxFeYp4gV
+	SLJRt2btVORtF7U1r/VuIr/nvlHmAB/zfBevJVuDU1EpQA==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwdu40vrw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 09:22:02 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f72c98ec39so75153505ad.1
+        for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 01:22:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798708142; x=1830244142;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lXHhst9US8D+UNfZ6+oni3r/YeofzCJk5CUzpI/YrsA=;
-  b=fvX4VaiaR6qTYdOIO84fGDnb6cA82sbjVJR/EY4sPTHLmK8FcZmVrRi8
-   oS5OAKaHNNhUNATkGmffujYk6Mhpg7g9S634xHHbz2j2RsPeO+ekiL5kH
-   F3BdGZZGXk27XfCgH8K+ZmrBK0ju7n5Zyxj10Vjw4LWfUoSAVuxq0Cw9d
-   2NwxF7H8qa8irLkeZlIkP2brimzQgEOclIZAw7TH5cDm2KeuHm/ZHwIPW
-   JFWSBvcZ0bqwliZbYWaKzJeihCSLEfYSN6othu1zzI+wev+VYtuHPhegy
-   0dn0sMePh8ngHrtS251WRwlvXX28Or2f2R9aKcYWR6Rs3XS8oW8XfGLmc
-   Q==;
-X-CSE-ConnectionGUID: VJ36snaoQliBgR0gMCz+xA==
-X-CSE-MsgGUID: S0APXo65SxSY1bWtNoHUlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7618498"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7618498"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 01:09:02 -0800
-X-CSE-ConnectionGUID: 05z+vOVgS6CDqVeOCfjm3A==
-X-CSE-MsgGUID: wVCHVuh/RGKOAzGPQtJizw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="18044493"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 01:08:58 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjC9Y-000000000Mx-1TAt;
-	Thu, 31 Dec 2026 09:08:56 +0000
-Date: Thu, 31 Dec 2026 10:08:09 +0100
-From: kernel test robot <lkp@intel.com>
-To: Karthik S <karthik.s@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
- controller driver
-Message-ID: <20261231100040.vh7os4vb-lkp@intel.com>
-References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+        d=oss.qualcomm.com; s=google; t=1798708922; x=1799313722; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WKc3t9WoJ9uCmHB93j+SdNmoizats8djW7bp80MkCik=;
+        b=acnUOLUB5PX3TiOB88cuA9ldMvqmEi9KCItKcAoN/omylok1MA06OBVZy/MZF/3pbV
+         o/WoMt2SdXNakz1+VMbXA0C/UtmLirESfevRLVS0olwRuNjTTkFF/6dxtLhkE+sUo2mg
+         3GOT/FoDWNeCD6mj/xZMS9K/HFIa6vzL1E/lqMG4LulRyNwAG6AlCwiIkj7dO9SQmCI6
+         Hgd5uHRXH38N9XJcmEUcyO6ujDcLZ4tYaF9p2cFDvi2meAmMxl2omUYOwjP0DU+5QnaW
+         LR5h7rY2n+lt3ueGnbgM9GyRALvbI8Ey3kPYeFgDGCvX+jfZy2Cs6kNJZz4oOkeFp7fS
+         3hQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798708922; x=1799313722;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WKc3t9WoJ9uCmHB93j+SdNmoizats8djW7bp80MkCik=;
+        b=xe0J65wL7folOxc4LIP2aLOGpJ0tA+Y4AM0OeyyO+eRPUMegb6a67wcf+TzViEMSm3
+         FjDYXMM8oiP1OFamyr81CBa1R9tqY3tf8B28UZ2/IAJVGFIM0PNQmyGhfeVSqNLOCd7O
+         Jixd5MAQKAU1qYXuKDh8DNFV+6Ut4N8K7mx2Yr5pL4Pd45nmi7pv+TOXxlz8wKnpXvzC
+         bhhiI6fWDIQdjExQVDfwNPCW7EwCsHNOaOcHzD6Th2gh6uEUZ7vgBf1bChHeQ4aNCo5X
+         DTWvqG6VI2VQfDW70wD174MfnRnVMjATbQrw2w0cAC5KDs9dZAU3VRvbJB52XOfWNcuv
+         y9Sw==
+X-Forwarded-Encrypted: i=1; AL+hErEuifx1IpnDoC7YykRfHTHjklz7XrE7uyXqnC34oBGHTEwr4RilIgq/64aUrYHnH9+ZXxnrQcCqyJjELlax@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGKwOh8sNgwnhWLU5BwWvsFgBLwJXU0cmEXtxkMfZUZeR9laYX
+	a5hl0sgNRlShNVtvP3ywcE3Tiew9O9F9T8DS/Ys5jorRfiHgTEmC4k+/EvUO8pYMY8B2SwwktEz
+	XM6ZOy/gGkTvURCYETKY2xEHAXQ0PK1dJ/ogh7pJ6Cm4CSD9AaxiRdOGtWbvjf2pHUppe
+X-Gm-Gg: AZFdTZfqMjvBfSOj1UmoCWQKKQhecMyv7c/f4p6QCbjOrVL7e1vpUnsQKY20Y7FKDPV
+	iTRcZy218OepBoD/K8GlA8mjXL9fF8Q4x2m3o47DJOh7BrgQWMm+BZsvsqJIt185I+N6tXzJoO1
+	YiEMEN8twn0Oc89xpeBfuHVJBy6STkRr5h6Z11ioadLm2AoNsLTmx43z5CFXO151P6OD7tM5pYs
+	t+M72WdIvr0xZdg33BofBEg7uQ0+BuJgsFVa8K50zt1eAMW01S6KVEkGErlSzAmmghxezweeFi1
+	3mbnJl83GG0pdhf/ba62vPIP6tAhVrixOOiqLd2V7GQG4brVUFSYPObrSSzeQsxyHNiXH6uxQKA
+	FrxT1wA97toNLAn7UdOX53bK9AqFAfSCRPkpEgwquqc6lMjqi9jJ/XoBeVyDQOdT+4JGm7tosar
+	MHOS77lKu3H9ZVDpgHFniAnMk=
+X-Received: by 2002:a17:903:46c8:b0:2f7:61a8:24ef with SMTP id d9443c01a7336-2f7722fc8b7mr249429485ad.15.1798708921517;
+        Thu, 31 Dec 2026 01:22:01 -0800 (PST)
+X-Received: by 2002:a17:903:46c8:b0:2f7:61a8:24ef with SMTP id d9443c01a7336-2f7722fc8b7mr249429235ad.15.1798708920925;
+        Thu, 31 Dec 2026 01:22:00 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.na.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm233218595ad.53.2026.12.31.01.21.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 01:22:00 -0800 (PST)
+Date: Thu, 31 Dec 2026 17:21:55 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+Cc: Vinod Koul <vkoul@kernel.org>, Srinivas Kandagatla <srini@kernel.org>,
+        Bard Liao <yung-chuan.liao@linux.intel.com>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soundwire: qcom: Stop accessing the controller while the
+ audio DSP is down
+Message-ID: <azYes4WzOgpAWiQq@QCOM-aGQu4IUr3Y.na.qualcomm.com>
+References: <20261216135802.243329-1-shengchao.guo@oss.qualcomm.com>
+ <8202d8fd-763a-491d-9f95-a2d19d544440@linux.dev>
+ <ayOHvwHYorjE2Ykm@QCOM-aGQu4IUr3Y>
+ <9e2ac5ef-0453-43dd-8f66-26f49e539181@linux.dev>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -91,170 +127,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+In-Reply-To: <9e2ac5ef-0453-43dd-8f66-26f49e539181@linux.dev>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzNyBTYWx0ZWRfX7RZG0qB8pngL
+ DUDh/0jcDGQ9bt4D2CVmpV1EoWMTpIDOCmbt5xaprMQMdpF0jlxVS+y1dnR3/pk0Qqz24bhf9Bk
+ FAamsZxz4UnBNjqLmFKraWA8KffeggY=
+X-Proofpoint-GUID: JHUJrjdZ6Mf-7vYGAS-w5kzDyPjEqFGg
+X-Authority-Analysis: v=2.4 cv=dPYzC+Zb c=1 sm=1 tr=0 ts=6b361eba cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=aNesyfuzsFiVYmhfdvYA:9 a=CjuIK1q_8ugA:10 a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzNyBTYWx0ZWRfXwSnNsPGg9fE7
+ iw1cBgQHf/QHjyQCXHOt3hailkxQYYIkbREcPaMqaaikZ8rikDaXJYAL26x+mb7Tqf5kxY9Wn3s
+ XPKencFNBMgV+Lo3dCx7D/kMBrB9jEeaUwmCz6UdYomXr7qgPcSQPU6ppAMxyJ75pWRdYTVVD5y
+ 5aJKzQwKW/v0Ap848FJn5pQ6Q6SDDrzFAF4WY2BN13KXCbKSFg/FkN5n6NPpc11BX8Lny57mA48
+ LCiWWGzA19/srZgGQPwckXHjTHvVMiQQstLxLIv+P8/bNNC95dbLa7MqpfL8TeUcgiDgsOndhYE
+ ICBssNZr6lD8t0Y8ChLEtALoo6wsHDnnKk0A2LsJnxu0S7J1YxK2d+j7W2PdXIlJ3dJfIHBjZjR
+ yIwAdHnFOcWlUVKwmftSxAkOPIr2wq6VOLcB5ex1LHR7SOhlGzOtJzlQhuxujww2wSoXGfhkw9g
+ DiyiVJ62OHGPXb0zbRQ==
+X-Proofpoint-ORIG-GUID: JHUJrjdZ6Mf-7vYGAS-w5kzDyPjEqFGg
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 impostorscore=0 phishscore=0 adultscore=0 bulkscore=0
+ malwarescore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612310037
 
-Hi Karthik,
+On Thu, Dec 17, 2026 at 11:20:00AM +0100, Pierre-Louis Bossart wrote:
 
-kernel test robot noticed the following build warnings:
+[...]
 
-[auto build test WARNING on next-20261229]
-[also build test WARNING on linus/master]
-[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+> > Preventing it is the point, and the runtime PM reference does that for
+> > the access that resets the machine today, the one in runtime suspend.
+> > The check on register access is for the crash case: there, the DSP is
+> > already gone at QCOM_SSR_BEFORE_SHUTDOWN, and the stream teardown that
+> > follows when the sound card goes away still disables and deprepares the
+> > stream, which transfers on the bus. Failing those transfers is the only
+> > safe option, and the teardown carries on regardless, as the card is
+> > being removed. I'll document it as that in v2.
+> 
+> Yeah but the entire stream state machine assumes the hardware is
+> functional. It doesn't make sense to disable/deprepare a stream if the
+> hardware is gone already. Somehow you need a kill switch for the whole
+> SoundWire bus/streams, where you only deal with clock/power usage. On
+> restart you assume that it's a hardware/bus reset and work from there.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
-base:   next-20261229
-patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
-patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
-config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261231/20261231100040.vh7os4vb-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231100040.vh7os4vb-lkp@intel.com/reproduce)
+Agreed, that's a better structure than threading the restart through
+runtime PM. Let me give the hardware background first, as it's what
+made v1 look the way it does.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231100040.vh7os4vb-lkp@intel.com/
+The SoundWire controllers on these SoCs sit in the LPASS, and their
+clock comes from the WSA macro, which gets its own clock from the audio
+DSP: the DSP turns the LPASS clocks on and off on request of the
+kernel, through the q6prm service. When the DSP stops or crashes, those
+requests are dropped, and once it is running again, q6prm makes them
+again when its service comes back, a little over 100 ms after remoteproc
+reports the DSP up in my traces. Until then the controller has no
+clock, and any access to its registers hard resets the SoC, without a
+kernel message. I hit that both while the DSP was down and in the
+window after it was back.
 
-All warnings (new ones prefixed by >>):
+So the two notifications remoteproc gives are both at the wrong time
+for a restart: QCOM_SSR_BEFORE_SHUTDOWN comes before the DSP stops, but
+after it is already gone on a crash, and QCOM_SSR_AFTER_POWERUP comes
+too early to touch the hardware. v1 worked around the latter by
+restarting the bus on the next runtime resume, whose clock enable only
+succeeds once the clocks are back. That is where the state variables
+and the suspend come from, and I agree it's fragile: it doesn't recover
+a bus that stays active across a restart either.
 
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:31:12: warning: unused variable 'gpio8_pins' [-Wunused-variable]
-      31 | static int gpio8_pins[] = { 8 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:32:12: warning: unused variable 'gpio9_pins' [-Wunused-variable]
-      32 | static int gpio9_pins[] = { 9 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:33:12: warning: unused variable 'gpio10_pins' [-Wunused-variable]
-      33 | static int gpio10_pins[] = { 10 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:34:12: warning: unused variable 'gpio11_pins' [-Wunused-variable]
-      34 | static int gpio11_pins[] = { 11 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:35:12: warning: unused variable 'gpio19_pins' [-Wunused-variable]
-      35 | static int gpio19_pins[] = { 19 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:36:12: warning: unused variable 'gpio26_pins' [-Wunused-variable]
-      36 | static int gpio26_pins[] = { 26 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:37:12: warning: unused variable 'gpio27_pins' [-Wunused-variable]
-      37 | static int gpio27_pins[] = { 27 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:38:12: warning: unused variable 'gpio28_pins' [-Wunused-variable]
-      38 | static int gpio28_pins[] = { 28 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:39:12: warning: unused variable 'gpio29_pins' [-Wunused-variable]
-      39 | static int gpio29_pins[] = { 29 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:40:12: warning: unused variable 'gpio0_pins' [-Wunused-variable]
-      40 | static int gpio0_pins[] = { 0 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:41:12: warning: unused variable 'gpio1_pins' [-Wunused-variable]
-      41 | static int gpio1_pins[] = { 1 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:42:12: warning: unused variable 'gpio2_pins' [-Wunused-variable]
-      42 | static int gpio2_pins[] = { 2 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:43:12: warning: unused variable 'gpio3_pins' [-Wunused-variable]
-      43 | static int gpio3_pins[] = { 3 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:44:12: warning: unused variable 'gpio4_pins' [-Wunused-variable]
-      44 | static int gpio4_pins[] = { 4 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:45:12: warning: unused variable 'gpio5_pins' [-Wunused-variable]
-      45 | static int gpio5_pins[] = { 5 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:46:12: warning: unused variable 'gpio6_pins' [-Wunused-variable]
-      46 | static int gpio6_pins[] = { 6 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:47:12: warning: unused variable 'gpio7_pins' [-Wunused-variable]
-      47 | static int gpio7_pins[] = { 7 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:48:12: warning: unused variable 'gpio12_pins' [-Wunused-variable]
-      48 | static int gpio12_pins[] = { 12 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:49:12: warning: unused variable 'gpio13_pins' [-Wunused-variable]
-      49 | static int gpio13_pins[] = { 13 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:50:12: warning: unused variable 'gpio14_pins' [-Wunused-variable]
-      50 | static int gpio14_pins[] = { 14 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:51:12: warning: unused variable 'gpio15_pins' [-Wunused-variable]
-      51 | static int gpio15_pins[] = { 15 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:52:12: warning: unused variable 'gpio16_pins' [-Wunused-variable]
-      52 | static int gpio16_pins[] = { 16 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:53:12: warning: unused variable 'gpio17_pins' [-Wunused-variable]
-      53 | static int gpio17_pins[] = { 17 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:54:12: warning: unused variable 'gpio18_pins' [-Wunused-variable]
-      54 | static int gpio18_pins[] = { 18 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:55:12: warning: unused variable 'gpio20_pins' [-Wunused-variable]
-      55 | static int gpio20_pins[] = { 20 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:56:12: warning: unused variable 'gpio21_pins' [-Wunused-variable]
-      56 | static int gpio21_pins[] = { 21 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:57:12: warning: unused variable 'gpio22_pins' [-Wunused-variable]
-      57 | static int gpio22_pins[] = { 22 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:58:12: warning: unused variable 'gpio23_pins' [-Wunused-variable]
-      58 | static int gpio23_pins[] = { 23 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:59:12: warning: unused variable 'gpio24_pins' [-Wunused-variable]
-      59 | static int gpio24_pins[] = { 24 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:60:12: warning: unused variable 'gpio25_pins' [-Wunused-variable]
-      60 | static int gpio25_pins[] = { 25 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:61:12: warning: unused variable 'gpio30_pins' [-Wunused-variable]
-      61 | static int gpio30_pins[] = { 30 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:62:12: warning: unused variable 'gpio31_pins' [-Wunused-variable]
-      62 | static int gpio31_pins[] = { 31 };
-         |            ^~~~~~~~~~~
-   32 warnings generated.
+For v2, I'd do what you suggest:
 
+ - On power-down, a kill switch: from then on nothing on the bus is
+   accessed, the streams are torn down without bus transactions, the
+   peripherals are marked unattached, and the controller only drops its
+   interrupt and clock.
 
-vim +/gpio8_pins +31 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+ - On power-up, a complete bus restart, as after a hardware reset:
+   initialize the controller and let the peripherals attach and be
+   enumerated again. To do that at the right time, I'd add a
+   notification from q6prm for when the LPASS clocks are available
+   again, rather than using QCOM_SSR_AFTER_POWERUP.
 
-    30	
-  > 31	static int gpio8_pins[] = { 8 };
-  > 32	static int gpio9_pins[] = { 9 };
-  > 33	static int gpio10_pins[] = { 10 };
-  > 34	static int gpio11_pins[] = { 11 };
-  > 35	static int gpio19_pins[] = { 19 };
-  > 36	static int gpio26_pins[] = { 26 };
-  > 37	static int gpio27_pins[] = { 27 };
-  > 38	static int gpio28_pins[] = { 28 };
-  > 39	static int gpio29_pins[] = { 29 };
-  > 40	static int gpio0_pins[] = { 0 };
-  > 41	static int gpio1_pins[] = { 1 };
-  > 42	static int gpio2_pins[] = { 2 };
-  > 43	static int gpio3_pins[] = { 3 };
-  > 44	static int gpio4_pins[] = { 4 };
-  > 45	static int gpio5_pins[] = { 5 };
-  > 46	static int gpio6_pins[] = { 6 };
-  > 47	static int gpio7_pins[] = { 7 };
-  > 48	static int gpio12_pins[] = { 12 };
-  > 49	static int gpio13_pins[] = { 13 };
-  > 50	static int gpio14_pins[] = { 14 };
-  > 51	static int gpio15_pins[] = { 15 };
-  > 52	static int gpio16_pins[] = { 16 };
-  > 53	static int gpio17_pins[] = { 17 };
-  > 54	static int gpio18_pins[] = { 18 };
-  > 55	static int gpio20_pins[] = { 20 };
-  > 56	static int gpio21_pins[] = { 21 };
-  > 57	static int gpio22_pins[] = { 22 };
-  > 58	static int gpio23_pins[] = { 23 };
-  > 59	static int gpio24_pins[] = { 24 };
-  > 60	static int gpio25_pins[] = { 25 };
-  > 61	static int gpio30_pins[] = { 30 };
-  > 62	static int gpio31_pins[] = { 31 };
-    63	
+For the kill switch, I don't think the SoundWire core can currently
+take a bus down without bus transactions, as the stream state machine
+assumes working hardware, as you say. Would you prefer that in the
+core, e.g. a way for a manager to mark its bus dead so that stream
+operations complete without touching it, and to start it again from
+reset, or kept in the qcom driver?
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> > This is the sequence the qcom driver already uses: the controller
+> > enumerates in hardware, and the driver passes the result to the core
+> > with sdw_handle_slave_status(), in probe, in the interrupt handler, and
+> > in runtime resume for buses without clock stop. The patch reuses it for
+> > a bus that was reset. A core helper for re-enumerating after a manager
+> > reset would be cleaner, and I'm happy to look at one, but it would also
+> > change the existing callers.
+> Humm, not sure what enumeration means for a controller. The enumeration
+> sequence is defined in the SoundWire spec only for peripherals.
+
+Sorry, that was sloppy wording. I meant the peripherals: the controller
+has a hardware enumerator that reads the device IDs of the attaching
+peripherals and assigns their device numbers, and the driver then
+passes the result to the core with sdw_handle_slave_status().
+
+Shawn
