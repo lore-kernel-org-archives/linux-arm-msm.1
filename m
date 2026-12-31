@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740962;
-	b=PghFcwJEZtkW6KlyspP19/aQSiL8Yt2xsk7tfFVAPO7r0ZR6yLQlRWuVQGicDFKqIkYg
-	 BSGQZiAmQBmhyo8JhRvMRmOYp+fbTjQIbiOX2Q73zFp4wJJz/YbzauR0wit/CHfSqOP/r
-	 lERYEcWUL0lIvJp2pdgnoFMUyhvP6DltTqqDFDcIoosZZzTD3N8xMh+/u83FbWjfx7FmS
-	 8st+ERuUaP8G3GY/Fcgtxd0I0aIuyAMoikjw22IKWbllxttr5sgbREnAYVIYhF90mImt5
-	 830c+ETgeFcmQ6z6HFoTFdjxBQIMhXqgsBAIpTmZuEKoxA4Z48f2PU41oq4zry0CtcQ==
+	t=1798741978;
+	b=osUunTurHASe/k5MDFehAjQ5FjfPZPdyl0Na68xkDBorcdAD+8Wd/+2dU8QYS/H+BcDz
+	 ww7FI2xxn+p0L0OyxRCAf6YFoQrfri5Vh/fIVVAyZBjC59k+BqkRfiKei00Y4Na/bt687
+	 mn+57k4BK4X8ttSnjQ7DqrZzPdVNvmhvrt3mfMPeWLNsG+AOBnqoWS7A7pWwyXpXyRoHD
+	 wBy+yng/TdnjqR53oEoHuxHhOaYhBBAussb1ZrnCAfwBaDLLovGXT1M/COqrzP1PyDO/c
+	 Z05yNueuTb8wQZ74uzL7TZCMgT5hyuXmlwYMlu5cwi/2QEDnR+dJZVcB/norLrkpkJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798741978;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
 	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
 	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=1CXT6kw9y3WTh5EZ7AGbUyzczxOCPBsQPrKCGWEJyTQ=;
-	b=hwDJH/wA4nexkZWKqRYIO+S91sNf8XyQv46LjfGduTfujGZ7R6NRnjsEkvUTEXiB+yif
-	 6mrN3+o7gPznKbIYda/cDszuGs0UYW3RuC7wT90k7Sl4DM2uCsA2mStI6i4JvtCBn+Lph
-	 AKzM2cKkqSTaFlfrlDLdqeH9YGQiN0ZTTStCDjl0OcXU/fBlCtAIVBiye06z7lNRbAirg
-	 PrSvF6oP/Rb150MV0bNvN7M/MpLbj7Yf0Neh8slCXWUp5vWoOPcA+gcwtLOouB6aBgp7x
-	 WbR3/avOwe/xn/UB+OT+Bv5G+GzAcRiq8Zi6lDQlLEnA+EkbNfK3G7V+mnmB4QUPjFQ==
+	bh=vn1yfECrJV23Al6J3H4nj1bSkMr/vC8/CvaYIB4CgXY=;
+	b=V5AUt/S+ohzF1noPUaDmMOnz4WpVK3ygvXWK/kRH5NmTZXoWtN+mjYb/E+33Sz3HjR+X
+	 W4CiELWQMVbZ8JhEC+HeuV6lceK84aGPqT6r8sPWYgmJx/w9+TbYgJEIfttcyjO0dG0OM
+	 lGWOglPXbYt7i/gPwfN/Gb7g/xeOKnb5yJ5MFnXUlA375Ha8DWRdVBDJtvfhWsGllt5BC
+	 rtol50imbXXCO+2XT+K4e6SMZLjKLCCeXa5dKiOhf4eDGcEOS8++WpSln56ckgjalmZMM
+	 linyEqeR9K51YIW37iMSftcAYr3UH/TKAwZvg6J3xeEk0bahvBRgpbWjJJst6qInw6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=fqwqf.xyz;
 	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=jhPZrWaP;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=DLQZaGn9;
-	arc=none smtp.remote-ip=23.251.234.57
-Received: from e234-57.smtp-out.ap-northeast-1.amazonses.com (e234-57.smtp-out.ap-northeast-1.amazonses.com [23.251.234.57])
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=tEUtmYoM;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Cjv13pFT;
+	arc=none smtp.remote-ip=23.251.234.53
+Received: from e234-53.smtp-out.ap-northeast-1.amazonses.com (e234-53.smtp-out.ap-northeast-1.amazonses.com [23.251.234.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F27D606A31F;
-	Thu, 31 Dec 2026 18:16:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F27D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D92C606A686;
+	Thu, 31 Dec 2026 18:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D92C606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=jhPZrWaP;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=DLQZaGn9
+	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=tEUtmYoM;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Cjv13pFT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1798740960;
+	d=fqwqf.xyz; t=1798741977;
 	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=do6WWgN8h+ZLvmgl1Jgd8M34sVS//w/UUu4oISXp8bk=;
-	b=jhPZrWaPP3xRvC8jA19qz9SeHpz/VxlGwqHcdSpaaIc+wWiZQBE8Ial2E3rVQCtq
-	ES85QHxdOyswzIpQyYz0nZHAi6B5o9wihfV4oG7+UfPQ/YOPd18G4qSfJXI/nFF2CEH
-	gLoMuFpS2vq+sduAKCqfjl5vfUb9kckO4BQUM8LA=
+	bh=CGqUKmuTNLFe7QgBuiuQhh3D7kuLYhONDUdCiL3M92w=;
+	b=tEUtmYoM/lfdxPBBODVUrMdBgtERAfT6uBD+Dosn+6N7vXKDiYYNOPuwEwni7TPX
+	y5KU9NV5hkEZLOnH4B7F52+UtYSpAnvJw7WxJsHManueMlLUKC4odCoZFATWWVVlAKf
+	zjxhSM4LMVHagnVfFge7SATNFowhdVgiPZHArSow=
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798740960;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798741977;
 	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=do6WWgN8h+ZLvmgl1Jgd8M34sVS//w/UUu4oISXp8bk=;
-	b=DLQZaGn9m8oa32PucKYgYH+/KMpPGGss6vCnGbZqCnbgdghnXrKNhAZNSIAPr54g
-	w7BrYqzgFnTCCn2N8TZiBgBMJTKUiYohTGEKzunLcls4l2re45nOiybTUQkqBQQIRK3
-	0rB7jh20Sg+ItacOBPll674yjGKTO95idHclsDDA=
+	bh=CGqUKmuTNLFe7QgBuiuQhh3D7kuLYhONDUdCiL3M92w=;
+	b=Cjv13pFTtbWUtiBGD7QQbGSJMql848g7yinLZ2a642HYN6TCSJv+HuTRGn5zGcSe
+	E7NAi0iClUvGkERhN8+0KVfyNdAv2yCvjBjWqX3k7mXCtS0DmrIYyByrjDYYABuUhkl
+	ihc3uWGUDppRSyq4rPx41wuKKujkdqU7yQMysa4o=
 In-Reply-To:
- <20261005-linux-mainline-7-2-sm8650-hdk-rfc-0-v1-0-ed985aefd611@kernel.org>
+ <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
 References:
- <20261005-linux-mainline-7-2-sm8650-hdk-rfc-0-v1-0-ed985aefd611@kernel.org>
+ <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
 X-Mailer: git-send-email 2.53.0
 From: Jizhou Tong <fqwqf@fqwqf.xyz>
 To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
@@ -60,10 +60,11 @@ Cc: vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com,
 	mchehab@kernel.org, wenmeng.liu@oss.qualcomm.com, 
 	william.bright@imd-tec.com, linux-media@vger.kernel.org, 
 	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/4] media: qcom: camss: Add NV12 capture on X1E80100
-Message-ID: <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
+Subject: [RFC PATCH 1/4] media: qcom: camss: Release VFE completion
+ mappings by owner
+Message-ID: <010601a2cd606628-325e725a-e816-4858-a26b-020081871cc7-000000@ap-northeast-1.amazonses.com>
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 31 Dec 2026 18:16:00 +0000
+Date: Thu, 31 Dec 2026 18:32:56 +0000
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -75,73 +76,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.31-23.251.234.57
+X-SES-Outgoing: 2026.12.31-23.251.234.53
 
-Hi Bryan,
+vfe_get_output_v2() maps the completion port by line ID. A PIX
+output on port 3 writing Y and UV through clients 0 and 1 would
+release the mappings for RDI0 and RDI1 and leave its own in place.
 
-I tested the full-resolution PIX path on a Surface Laptop 7
-(X1P64100) with an OV02C10 sensor. This series builds on your
-SM8650 ISP RFC [1]. It adds one NV12 node per full IFE680 on the
-X1E80100 platform and keeps the fourth RDI on the Lite instances.
+Release the entries owned by the line. This also handles dynamically
+allocated write masters on the older VFEs.
 
-Patch 1 fixes a completion mapping issue I found along the way.
-Stopping PIX can remove the mappings for RDI0 and RDI1 because
-the write master numbers differ from the completion port.
+Remove the mapping under the =
+same lock that stops the clients. An
+interrupt between stopping the clients=
+ and dropping the mapping
+could otherwise refill a stopped output. Drop the=
+ stream reference
+even if the subsequent reset times out.
 
-On the laptop I captured 180 consecutive 1928x1092 NV12 frames at
-29.94 fps through CSID0 and IFE0, with a 1936-byte stride and one
-memory plane. The IFE880 white balance settings initially gave me
-black frames. Setting the IFE680 gain field at bit 17 in patch 3
-restored the image.
+Assisted-by: Codex:GPT-6
+Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
+---
+ drivers/media/platform/qcom/camss/camss-vfe.c | 30 +++++++++++--------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-I ran this test on a local integration kernel with =
-board and PHY
-changes and frame mode for the separate IR RDI path. I =
-haven't
-tested concurrent RGB and IR capture with this series. I also
-built the RFC on arm64 with W=3D1 and used a register model to test
-buffer layout, simultaneous completions and late interrupts.
-
-Would you prefer to describe the IFE680 stages using William's
-per-version approach [2]? Wenmeng's Gen3 series [3] also changes
-the RDI backend. Which base should I use for the next revision?
-
-The RFC base was v7.2-rc1 with [1], Loic's size fixes [4], commits
-9f90b69f3f55, b54a4c8ebf61 and fc02156a3efb, and [5], in that order.
-I adapted the contiguous DMA change to keep the metadata queues on
-vmalloc.
-
-[1] https://lore.kernel.org/all/20261005-linux-mainline-7-2-sm8650-hdk-rfc=
--0-v1-0-ed985aefd611@kernel.org/
-[2] https://lore.kernel.=
-org/all/20261013-sm8550-camss-ife-v1-2-d50de00077b7@imd-tec.com/
-[3] https://lore.kernel.org/all/20261203-camss-vfe-v1-0-d306e66476d4@oss.=
-qualcomm.com/
-[4] https://lore.kernel.org/all/20261222-fix-camss-height-cla=
-mping-v2-0-0cf6d4c118f2@oss.qualcomm.com/
-[5] https://lore.kernel.=
-org/all/20261216-camss-compliance-v1-1-96a572e44403@oss.qualcomm.com/
-
-Thanks,
-Jizhou
-
-Jizhou Tong (4):
-  media: qcom: camss: Release VFE =
-completion mappings by owner
-  media: qcom: camss: Route CSID680 PIX =
-completions through IPP
-  media: qcom: camss: Drive VFE680 through output =
-descriptors
-  media: qcom: camss: Enable full-resolution NV12 on X1E80100
-
- .../platform/qcom/camss/camss-csid-680.c      | 140 ++++++++++++++----
- .../media/platform/qcom/camss/camss-csid.h    |   2 +
- .../media/platform/qcom/camss/camss-vfe-680.c | 138 +++++++++++------
- .../platform/qcom/camss/camss-vfe-880-pp.c    |  31 +++-
- .../platform/qcom/camss/camss-vfe-880-pp.h    |   1 +
- drivers/media/platform/qcom/camss/camss-vfe.c |  91 +++++++++---
- .../media/platform/qcom/camss/camss-video.c   |  55 +++++++
- .../media/platform/qcom/camss/camss-video.h   |  10 ++
- drivers/media/platform/qcom/camss/camss.c     |  12 +-
- 9 files changed, 374 insertions(+), 106 deletions(-)
-
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c =
+b/drivers/media/platform/qcom/camss/camss-vfe.c
+index 485feb0bd7..=
+6d37ac3228 100644
+--- a/drivers/media/platform/qcom/camss/camss-vfe.c
++++ b/drivers/media/platform/qcom/camss/camss-vfe.c
+@@ -1221,22 +1221,31 @@ static void vfe_buf_flush_pending(struct vfe_output=
+ *output,
+ 	}
+ }
+=20
+-int vfe_put_output(struct vfe_line *line)
++static void vfe_put_output_locked(struct vfe_line *line)
+ {
+ 	struct vfe_device *vfe =3D to_vfe(line);
+-	struct vfe_output *output =3D =
+&line->output[0];
+-	unsigned long flags;
+ 	unsigned int i;
+=20
+-	spin_lock_irqsave(&vfe->output_lock, flags);
++	lockdep_assert_held(&vfe->=
+output_lock);
+=20
+-	for (i =3D 0; i < output->wm_num; i++)
+-		vfe_release_wm(vfe, output->wm[i].bus_client);
++	/* Fixed ports and =
+dynamically allocated WMs both record their owner. */
++	for (i =3D 0; i < ARRAY_SIZE(vfe->wm_output_map); i++)
++		if (vfe->wm_output_map[i] =3D=3D line->id)
++			vfe_release_wm(vfe, i);
+=20
+ 	for (i =3D 0; i < line->num_outputs; i++)
+ 		line->output[i].state =
+=3D VFE_OUTPUT_OFF;
++}
++
++int vfe_put_output(struct vfe_line *line)
++{
++	struct vfe_device *vfe =3D to_vfe(line);
++	unsigned long flags;
+=20
++	spin_lock_irqsave(&vfe->output_lock, flags);
++	vfe_put_output_locked(line=
+);
+ 	spin_unlock_irqrestore(&vfe->output_lock, flags);
++
+ 	return 0;
+ }
+=20
+@@ -1262,6 +1271,8 @@ static int vfe_disable_output(struct vfe_line *line)
+ 				ops->vfe_wm_stop(vfe, output->wm[i].bus_client, line);
+ 		output->gen2.active_num =3D 0;
+ 	}
++	/* A late completion must not =
+refill a stopped write master. */
++	vfe_put_output_locked(line);
+ 	spin_unlock_irqrestore(&vfe->output_lock, flags);
+=20
+ 	return vfe_reset(vfe);
+@@ -1279,18 +1290,11 @@ int vfe_disable(struct =
+vfe_line *line)
+ 	int ret;
+=20
+ 	ret =3D vfe_disable_output(line);
+-	if (ret)
+-		goto error;
+-
+-	vfe_put_output(line);
+=20
+ 	mutex_lock(&vfe->stream_lock);
+-
+ 	vfe->stream_count--;
+-
+ 	mutex_unlock(&vfe->stream_lock);
+=20
+-error:
+ 	return ret;
+ }
+=20
