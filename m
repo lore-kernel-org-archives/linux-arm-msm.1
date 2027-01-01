@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798791343;
-	b=bP7678ZYBB8+5wlOTn2mndEftnda97qroEsvynBW9nfR5VSjGd20f8/NLMoC55Pyf6qG
-	 tvejLJbJTDfeJQZLyndCGG3ytJSllmW3QqjLd4POkGUaxF7M2Px5cd/V8vo5SuSrqYHIO
-	 9d23HBkEQ00+KXjtfnEu+KiaL/j1KML8uav8wEZnHD2krZb/43q+zrgjDyJWDYoq6TKCI
-	 1yN/wyBYlT5W8NtUNiZnZXXK9GFIHcKTXisd+HUETBQLnkJvtTiyiajNEjnYAsejyU7q8
-	 PMuS/WhYFQbnvsgll0dBWcmipX/Vehp7CnVi9/4BctYnU47/VR+FjdUXraIrwxZBNPA==
+	t=1798791692;
+	b=YZF7NwydqGJz5wo0/USG3rInwLDzCGUpSkRG8f1s+T4YfMeglUSuzAGo2YsZGrxEyeGy
+	 ap3rKFhVTK+OGOhiFxa9b1ZoW5K7Jr3kv4vADyEQzWlgZCMcp0PIRdJJ49bAWgKOFaWd7
+	 6zoqcp8UpVpWIq1aZ8wL3Z0bG6kHrjBhJ3MhiyKjH2C3RGtNm0l9RYLs1NZYOVI8Wng2F
+	 5fF1VDeOhLEGbNgS/I8MLUduXDQU4W9z31EtT916L2uNDPVBraumGU8933AuVbL6OpPYV
+	 +SCYy7iNVdfZpr+Vd9ggPPxXxIZzKs3AChRJGNXT89dXtOpKsHkaIY5ftmxkvpko/aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798791343;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=/xoqK3Tyzg60RUIxEoafgdEoTfJbB8BJIXSrkEpf3D8=;
-	b=VlSYHQ0/ixkC6zVYLrThLEUoTjC65UHtveDLBs4CwsDCipNlgbwuOC2tn+rIBASUbQh3
-	 rphC0G+/XRJ+VhG38FmFbmD4BKbB8qO8/FkWGz593GzZEC37r/wMSmbwWJ+gGbOCljo8M
-	 pi7XQelP0hio89FWwNhiTWy9tzZ+drl80N+8EwS6Surv3Ez351n98jubVBhD3y2DLJso/
-	 6B0pX4z2GERJ23kaBvA6vXVMCydboqoFjvJxgw5OCOlIBzgn5mE1C8pozXlmkfHFNrozn
-	 2JEiRoPybQtL7FIMKS7ohIo3DXy/Xl/ockUlDzK9dITLIKjFfMGWs1w6o79LLw33BjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798791692;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=X7iozzGOX7IhJKo6vo+yy+Gm/J9FAYbBgEZliZXXtsY=;
+	b=NqphgpkpcDJ7Mt6g1+Olxn/kSrLkzzAsCy3+L1xdOGgwQhGy/Dn1NcsXi9kQ88GAiD+l
+	 w/VVXA76jTz4hpRRvIOjM4JzEjzCiJWxjF8eo1GxFl6sgr0vHUGZ8/2W+cllVfG9R4V7Y
+	 KpVpGu5VFojgGQX70zCpe/szsAjnP5zQvaYeNvIR1C9L/hriHcDIMO6OS5XfTK28a9sbt
+	 3Ys4SSfgt+c6yv/AcjmJQuk6LmZs0UGSSvLrC9LNxPoa1rx17GDr452Dc9LjuRd4ukzXh
+	 WHXzzlcpRGY1O2O1jLzwOTVOohcnUzJrrO2XQBGxR70pN9XT5f4x2O9ER7LqFHO/CPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seznam.cz;
-	spf=pass smtp.mailfrom=seznam.cz;
-	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=MIGOBkbg;
-	arc=none smtp.remote-ip=77.75.78.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEwufNlx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D6B606A31F;
-	Fri,  1 Jan 2027 08:15:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60D6B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D1C606A31F
+	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 08:21:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=MIGOBkbg
-Received: from email.seznam.cz
-	by smtpc-mxd-559b9bf58c-vq56s
-	(smtpc-mxd-559b9bf58c-vq56s [2a02:598:128:8a00::1000:a13])
-	id 17485acfc71ea1591b94a44d;
-	Fri, 01 Jan 2027 09:15:21 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
-	t=1798791321; bh=/xoqK3Tyzg60RUIxEoafgdEoTfJbB8BJIXSrkEpf3D8=;
-	h=From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	b=MIGOBkbgh/cMdFxS9NRUba3PDJCI9RNK/79M42tH5VbXjGHlzBtGNs2OmsPdI9XJU
-	 oW+RW7dPqG3X8hjaMATgB/IFoiGRYLkAoKmWeZXU0VDzZ8Bz8GW2/MitU7qw+lC2oB
-	 qQ4aWOc4LN5kFcHEUOnC689kIexjG0GKl93HyvUas9E96Rdx1LrWj7cy828Ha8Dbcd
-	 CGT/zT4oWYZ7n3W0blOcW5U7bLGThJ4bubCxpSOPulPOTnkCW0a4IyPSYxoPsrwHvy
-	 vlNd971GBu0tHATberqqO0RCaX10EpSdGxPir+l40Alwjg6eHoe2i4S3aWImXeoBlw
-	 Lj7FQTdo9DSRw==
-Received: from [127.0.1.1] (nat-118b.starnet.cz [109.164.49.118])
-	by smtpd-relay-5dfd47847-bx6cb (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 05f58412-8c31-408f-bfc8-7a83e5796c67;
-	Fri, 01 Jan 2027 09:15:00 +0100
-From: Miroslav =?utf-8?q?Mr=C3=A1z?= <mraz.miro@seznam.cz>
-To: Erikas Bitovtas <erikas99876@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, Miroslav =?utf-8?q?Mr=C3=A1z?= <mraz.miro@seznam.cz>
-Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung-a52q: Reserve hypervisor memory
-Date: Fri, 01 Jan 2027 09:06:03 +0100
-Message-ID: <179879076334.1342122.7894853709323411489@seznam.cz>
-In-Reply-To: <91ab3261-d3f7-47c5-ad64-fba09b3e0348@gmail.com>
-References: <20261231014816.267301-1-mraz.miro@seznam.cz> <91ab3261-d3f7-47c5-ad64-fba09b3e0348@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEwufNlx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B28D1F000C4;
+	Fri,  1 Jan 2027 08:21:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798791691;
+	bh=X7iozzGOX7IhJKo6vo+yy+Gm/J9FAYbBgEZliZXXtsY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=cEwufNlx8hTVqR4k7VFnd726ww2VyR5P4agxHrzcTMdjD8XoCC2ZXB1CnGf2HzN6R
+	 gCD1cgoC0Qc52MtX8icBj9GR1wKJuIQN2ZQrD/RfF6KnB0UXPSC1S+Gs7ygK+IbI6f
+	 ewQZrQ1FbqXD+VdB8P/mCkyxIA4oyLopHN0DHH3c5BjfULVjVUaJouwz+dcCuhW7g+
+	 b/JtLQvfyF6IH+xoycvpJpqOpX40RFjxzXD1Spx2FiMeO/Aiawy7D0TNCi44BQ6Zed
+	 DN/gjwj8yui91sO6YttlrE2ke2HD5d7cnefxnku7NM7P9zV7l/o763Dtisoyw5NIgU
+	 eE+kWyUOhGEHA==
+Message-ID: <sashiko-outbox-294569@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] cpufreq: qcom-hw: Mark LMh IRQ unavailable if request
+ fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiawen Liu" <liu1298662399@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org
+In-Reply-To: <20270101074556.268-1-liu1298662399@gmail.com>
+References: <20270101074556.268-1-liu1298662399@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -72,28 +60,69 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Fri, 01 Jan 2027 08:21:31 +0000
 
-On 12/31/26 11:04, Erikas Bitovtas wrote:
-> I can confirm this is happening on Samsung Galaxy A72 as well. I have a
-> patch for it in our sm7125-mainline fork:
-> I was going to submit it after the merge window, but oh well.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] cpufreq: data race on data->throttle_irq in
+  qcom_cpufreq_hw_lmh_init()
+--
 
-Thanks for confirming it, and sorry, I did not know you had a patch.
+commit 06fa4e11dc9a2748575f75fa7d4ba98533320633
+Author: Jiawen Liu <liu1298662399@gmail.com>
 
-> Could you move this to sm7125-samsung-common.dtsi instead, and then
-> reserve more memory (0x2000000)? That should fix it on A72.
+cpufreq: qcom-hw: Mark LMh IRQ unavailable if request fails
 
-Yes, I will move it in v2.
+This commit resets data->throttle_irq to -ENXIO when request_threaded_irq()
+fails in qcom_cpufreq_hw_lmh_init(), preventing later cpufreq callbacks from
+treating the unowned IRQ as installed.
 
-About the size: where does 0x2000000 come from? The comment in Samsung's
-atoll-sec-common.dtsi, which both phones use, gives 0xb0200000 to
-0xb1800000. Your patch ends at 0xb1c00000. On my A52, code runs fine from
-the pages above 0xb1800000, up to about 0xb21c0000. Did 0x1600000 still
-hang on your A72? If so, I will use the bigger size for both.
+Link: https://lore.kernel.org/r/ff263bb6-1e0b-4cd8-a1c3-82ee162427bf@oss.qu=
+alcomm.com
 
-> Also, since you're fixing a bug, you should Cc: stable@vger.kernel.org.
+> diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpu=
+freq-hw.c
+> index 3f420677f5c2f..cc3c5a3f0ae48 100644
+> --- a/drivers/cpufreq/qcom-cpufreq-hw.c
+> +++ b/drivers/cpufreq/qcom-cpufreq-hw.c
+> @@ -525,6 +525,7 @@ static int qcom_cpufreq_hw_lmh_init(struct cpufreq_po=
+licy *policy, int index)
+>  				   IRQF_ONESHOT | IRQF_NO_AUTOEN, data->irq_name, data);
+>  	if (ret) {
+>  		dev_err(&pdev->dev, "Error registering %s: %d\n", data->irq_name, ret);
+> +		data->throttle_irq =3D -ENXIO;
+>  		return 0;
+>  	}
 
-The A52 and A72 files are not in v7.4, they are new in the current merge
-window. So no stable kernel has the bug yet, and I think Fixes: is enough.
+[Severity: Low]
+Can this store to data->throttle_irq race with __qcom_cpufreq_hw_get()?
 
-Miroslav
+qcom_cpufreq_hw_driver_probe() exposes data->cpu_clk before calling
+cpufreq_register_driver(), and qcom_cpufreq_hw_cpu_init() sets data->policy
+before qcom_cpufreq_hw_lmh_init() runs.  A concurrent clk_get_rate() reads
+data->throttle_irq without holding policy->rwsem or throttle_lock:
+
+CPU0                                   CPU1
+qcom_cpufreq_hw_cpu_init()
+  data->policy =3D policy;
+  qcom_cpufreq_hw_lmh_init()
+    data->throttle_irq =3D
+      platform_get_irq_optional(...);
+    request_threaded_irq(...) -> err
+    data->throttle_irq =3D -ENXIO;       qcom_cpufreq_hw_recalc_rate()
+                                         __qcom_cpufreq_hw_get()
+                                           if (data->throttle_irq >=3D 0)
+                                             <-- data race
+
+This causes a data race on data->throttle_irq and briefly exposes the
+unowned IRQ number so a concurrent clk_get_rate() caller can take
+qcom_lmh_get_throttle_freq() instead of the LUT frequency path.
+
+Keeping the candidate IRQ in a local variable and writing data->throttle_irq
+only after request_threaded_irq() succeeds (initialized to -ENXIO before
+setting data->policy, using WRITE_ONCE()/READ_ONCE()) avoids both the data
+race and the transient exposure.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074556.268-=
+1-liu1298662399@gmail.com?part=3D1
