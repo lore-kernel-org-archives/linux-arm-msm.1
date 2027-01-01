@@ -1,57 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798832524;
-	b=MrjHu/UokVMNNoSy5ru3RKjhtwYMuv2di/rmHj+88/SQ0dk1E9fc78YR0cgQ0CiJY/rv
-	 4YI/d3Hte/akKuKyB8zg08QmiNP2WnLmjit8pnFrFyzZMiGkmUAhWxTZpvTMg/q2J19EV
-	 KUJ1qckKY9S/lJ6N6tdIr+yBZOdJli8KdnIYy3DCoA74LDDkoTy+AXK+aJZ3Afi0/MN8F
-	 +YjVHydN2FhywkW6WbD2MRnwFxG5KDeD5XXXg52Dj+5b/wJZBT8w/Kr858D51V4R+nC77
-	 DmujCWDUOgFdhwRM47zcvIGVsBTy4l9ZtRx/feejlCUQ91hS/Ja5ueXAQVrseJv30EQ==
+	t=1798835174;
+	b=j/Bxxk4EgxjuKFKXOZ0Q21QAcU84NJXZq5vHcwx+ZMH7KPu0hYjk3+qZa3iNe17t9Viz
+	 9Kwe93L2q/bDh1WGa3nh4D3FcNbW04LSMS8XkTjPvW9BfitbtPnub61KElzy19LBiv4Bf
+	 sb90AXmQ+UM4sD3uebnXz1gr6fjUD5RuM44rcFtu/BDOFecEvVgL10hQUfdhIFqAZyHFD
+	 lf+wLjfT1fRQdS3M4GTS53B+TRvwELIlTHmWdqobZ4tKYONYDIWsjxjm41ewWgdHakD9K
+	 OINiD8ZEvQ8DKplx2lxCKyLclvOHEpHUBnyJVjTaEADvblerTiU5YjNA7lWEl7NwpCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798832524;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=36X+HwPyUpkCxjfa0XXPA1KRrfyWexr5l70+oE5oG9Q=;
-	b=O2X5QU8zQWknPQ/dKObuQjYqWYJlCPQh8OeL6xgtFjCymgwlSB+cZo2q3evAD5hXlvmO
-	 o9Yb2pa1WyWolmtdoQvs96fath2vl+wC2R5WO50yj7BpHlCDa15HDKUc222KENydurcMQ
-	 zPGLZzH+mBvYPCJTfP8bs21Wv/HFdsURpZBYldfRRJ9GBjiryojy6VcpYWuLdjf+/QWMv
-	 dMFLXn+H2tKwXiQou3YNkOUKsj0+p635PcTjzbVDcCiRhNScmxHQsnn1ctffd5mWolAvf
-	 EJnz37TmgWwC40UhY2DLULQ9pqja0iWm21ZfJDViQkn9x04OcKDLdg3ZQVKoh1YduJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835174;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SzXNFF9k1RXrVtGi2bZaV5WUDIsIQxciiH+ibOkZTHg=;
+	b=kPH8uzQMGPNz1cf5RWQeEzEU+GsYd/n2+Mh181Py6FzVl3YEaJ+BWm60JFcJ0RtJhdpa
+	 jhJNvr77t3fJ5Cb0b4qPuJjIM8ZghZbzPWIUmwJUMypLEOtm/cUfOq7p2JoSWMqHhRGok
+	 +VjQrBgop95dz1wQjyloyeir9s+JBI8oqby7frufiQCzLLicH3BKf8l/jKf42qa2w31vV
+	 Vi/xOUuUQNFr9oDpHziZTga36Orz69vXkFI8y+hRzMWIchNT/bFmisF1qbY7hCwl/uUSp
+	 bfAd1gWmz/wksJ8fzEBB9lWoH79kiTo6Az5RXemkejebiqFLr9YNxUM3iWNGAg4eXeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXAeoUYM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhSNaxQ2;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4786F606A31F
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 19:42:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3004B606A31F
+	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 20:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3004B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXAeoUYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093A61F000C4;
-	Fri,  1 Jan 2027 19:42:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798832524;
-	bh=36X+HwPyUpkCxjfa0XXPA1KRrfyWexr5l70+oE5oG9Q=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cXAeoUYMwhKFOrpFUJfFBpQesXQREPynPFKZuDW8D5Nf0pgQT8sxwgpfvZvEfgd0k
-	 9m8gncXm60hDX8LdB9T76mAtCq/HfIOwnOcRGlSCdsCDw+ocEychfBIC+WastFVl9O
-	 nRu12DiYHR70D/yZDLsHDKLpAyzhT8a2IxE8WVciouVhpbqhcAHZYuDLh/Xtt5xe4X
-	 1LvO+0SXzRBSxtgv/l2098g7DOGDkPY+zkcMv+5PYitgEjfKc/ma/IC78C20tHt0CP
-	 7NNMrieh0bRT4Gt6ddtxw9BhmqZhu5uBIuFAy386r2T6Zj1DwBSgl19QQvC5Sce5NW
-	 kxveJ6NIGy+Zg==
-Message-ID: <sashiko-outbox-294981@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] media: venus: venc: use static capture buffers and
- fix m2m double-submit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Edward Jessen" <edwardjessen@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20270101-venus-hfi3xx-v1-2-9d1590128219@gmail.com>
-References: <20270101-venus-hfi3xx-v1-0-9d1590128219@gmail.com>
- <20270101-venus-hfi3xx-v1-2-9d1590128219@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bhSNaxQ2
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-5624bc0023fso44485441cf.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 01 Jan 2027 12:26:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798835173; x=1799439973; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SzXNFF9k1RXrVtGi2bZaV5WUDIsIQxciiH+ibOkZTHg=;
+        b=bhSNaxQ2hEQUtR1qXRFehoqSUmEwcn7tqth7F/CFLlAYsowzPpipO2b+SUDU9v6Ssn
+         oC9ZxFHv2TTelmfsJ1We0P1LYN4YoIHs80RTqFbC6GF+LZTuM3tS1f+CPhYvRwtZmqTp
+         dD3kACHjrNhpwXaoCjUtzd75wlH0UrEVL+xN0X90uE2ypiG/YHipuvAuvr4yki9iUDpY
+         Hu3gNt133IkGKNPONMMUK5hcsSK7+OSZCU7F/n6+2e15c1XrDFe4yapGsifvL+T4Gs2v
+         UmDHmNNNSZYUkZjCmbg7YVoiDJOUHvGJ4xq63XpLg8ElO9uqClG7dWOfWB4sIlD7B3Fp
+         sCbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798835173; x=1799439973;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SzXNFF9k1RXrVtGi2bZaV5WUDIsIQxciiH+ibOkZTHg=;
+        b=AICUbdmHoB2I6Asfyiv7NSg5zCWwGOl+TMt05bZ39CCfl6o1LX9cJD7lXrP/r0Q4qK
+         pjYrBXMTVbcYSosaMovNN5xbX/r/lNpPu1c5jH16A8Bf8ObR1MDkX62p7XerKERuZQS0
+         Ks0LnUpVLRTJ2T0s5OFN/g6DUNs7zKPt28i+oZRJyqpjh6JqgqHAlQx/HwEKSJVSgYId
+         g7baeWWSzJqDz8kyd5WueDH0svuT0Diy/9UZQEhuZCg2NikaB9S1kiK+f2XS+6KpQP3B
+         om/VX5ILlY/OtENt+CqigJuLWBdVi/MYxAjCobVAAh4Bibph3ozMXkrKkbqW6+MB/WUt
+         AD+w==
+X-Forwarded-Encrypted: i=1; AL+hErE5JkBaxke04eYwNy2CJIm0KaxaJt477j5Uch0FPdls6qxw7y1nGF1hKhsLtWWXtgSZsgxlUQDLtfPvBTMT@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4Z6+dLGp6qDZ9O9TLlK5K/RIuDG+y0xB5gLXAXIqSW77GoU7L
+	JxgrsZ0I0AkGq9V+03REaZUANtUrOPIno3LW6/XBG6PKO2M9U6+UNS+yL+NsNsau3DKSyW8O
+X-Gm-Gg: AZFdTZcHGuJnGp9Ik0qFxJ0R4RNR8qXZjU1YQr3SiuVJVzyhRwwwUm1zJYJU2KLthPY
+	ynC6ko7MDHRX6jWGTZOvVlfwh/8gQgHNRK8zOpjVik1epdifxmsMLglK3YEIOKlf1fcB6ThSQS0
+	DR2swOE9w3KxJzmz37RB9gWiM28uN3iWGHr2tTjLzTbOiwgplgWHVscvB6XFVGRah+CvKrFKUJi
+	zQLSc7oTHFDgoQNM2q1QyQUZ9XcGwXKjuh3TQOJqk0wDdHKN+a3NjqGHTyYwvaw+hTq4bbnXyAH
+	TjZellhRVkDDJUYwsTrfvgC7CKjq0ou7SjzmeA8EoWTQFg/CuJmNdvo7LxOTaBUgJHoLjkwggWK
+	/0BRwT3QtmzEuUGy12ZEjdMUh12Ivd2QLqwangUSe5M2kR9oNC+eJAfYgIHQ38ftYm0ierTEizQ
+	KNGL3s4qp+IQA/55dbBjUW/QS2xkRWCPZRf4S1lrFgXKVWg+DD5Zz9OjC/Kw5ILRI9vQn6vdM2n
+	WlHClBqPICLqDTt/2BYTJqsgD1Zah138oub4vcFC+Yp5iM+FDGVXFk93cMCVH4g7x6puMmrnGDe
+	4WdpZVXoQHKyoEXr+ciOUfUjkst81t80JkRPBtv+4LgIXKCvpvkxTySMfwxJ0b5fKcnuIkwREPm
+	F/BMCHc/61E/v+ypWbIkiGXcJauS8uNJHEhrgEPzyfb+I17/dgZKZbJgdE3wvI/8+Y1r8X1iDc+
+	l8socKZJQ64EGfoH+uUoCmv3/tMYfMNLlRhfh1QnemdF44dYcmiw3V/IysxHRsas/wk8n4XGqVW
+	+2N5vpTK9mwrQKq56Sun0HVvhMesvBuzetFZUUV5nN88skdmrPiSUg+hsvM5fVgFaw=
+X-Received: by 2002:ac8:5f95:0:b0:560:1f68:e3e9 with SMTP id d75a77b69052e-5608f4d822fmr613291051cf.39.1798835173108;
+        Fri, 01 Jan 2027 12:26:13 -0800 (PST)
+Received: from LRMS.tailf8556c.ts.net ([2600:4041:5051:1300:1176:ae85:f1cc:87a1])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560971e9d30sm236474411cf.16.2027.01.01.12.26.11
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 01 Jan 2027 12:26:12 -0800 (PST)
+From: Jesse Casco <jesse.casco@gmail.com>
+To: Balaji Kalkonda <balaji.kalkonda@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Mahadevan P <mahadevan.p@oss.qualcomm.com>,
+	Kuogee Hsieh <quic_khsieh@quicinc.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 13/15] drm/msm/dp: enable DSC for MST streams
+Date: Fri,  1 Jan 2027 15:26:10 -0500
+Message-ID: <20270101202610.29834-1-jesse.casco@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261231-dp-dsc-v2-on-mst-v10-v3-13-3fb43c2cd6d8@oss.qualcomm.com>
+References: <20261231-dp-dsc-v2-on-mst-v10-v3-13-3fb43c2cd6d8@oss.qualcomm.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,261 +112,29 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 19:42:03 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [High] media: venus: venc: static V1/V3 mode breaks DMABUF/USERPTR and
-  DMA lifetime
-- [Medium] media: venus: venc: venc_create_bufs() breaks V4L2 UAPI with
-  -ENOTTY
-- [Medium] media: venus: venc_queue_setup() hardcodes min =3D 8 instead of
-  querying HFI
-- [Medium] media: venus: venc_start_streaming() corrupts vb2 done_list
-  on submit error
-- [Medium] media: venus: venc_start_streaming() lacks rollback on
-  initial submit error
-- [Medium] media: venus: data race on inst->enc_state in
-  venc_start_streaming()
-- [Low] media: venus: venus_helper_m2m_device_run() left as unused dead
-  code
-- [Low] media: venus: missing Fixes trailers for pre-existing encoder
-  bugs
---
+Hi Balaji,
 
-commit 4af809e1a53998255c8a2785940d41b593c77349
-Author: Edward Jessen <edwardjessen@gmail.com>
+On Thu, 31 Dec 2026 00:03:49 +0530, Balaji Kalkonda wrote:
+> +	mst_mode = msm_dp_mst_get_mode(msm_dp_display, drm_encoder, state);
 
-> media: venus: venc: use static capture buffers and fix m2m double-submit
->
-> HFI 1xx/3xx encoder firmware operates in static output buffer mode even
-> when SYS_INIT capabilities advertise dynamic mode, and rejects mid-stream
-> buffer allocation on CAPTURE. In addition, using
-> venus_helper_m2m_device_run() re-submits buffers already queued by
-> venus_helper_vb2_buf_queue(), triggering a firmware assertion in
-> VBUF_ReleaseByPtrEx (vbuffer.c:1219).
->
-> - Return false from is_dynamic_bufmode() for encoder sessions on
->   IS_V1() || IS_V3().
-> - Reject VIDIOC_CREATE_BUFS on CAPTURE_MPLANE and enforce min =3D 8
->   capture buffers on IS_V1() || IS_V3().
-> - Process initial queued capture and output buffers once in
->   venc_start_streaming() and use a no-op venc_m2m_device_run(), matching
->   vdec.c.
->
-> Tested on Motorola Moto X4 (sdm630-motorola-payton, Venus 4.4 /
-> VIDEO.VE.4.4-00060).
->
-> Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
+Thanks for working on this. I tried the series on an ASUS Zenbook A16
+(Glymur) and it doesn't boot: this call also runs for the eDP panel,
+where msm_dp_mst is NULL.
 
-[Severity: Low]
-This fixes two pre-existing encoder bugs: treating HFI 1xx/3xx encoders as
-using dynamic capture buffers and double-submitting buffers through
-venus_helper_m2m_device_run().  Should this include:
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000580
+  pc : msm_dp_mst_get_mode+0x48/0x178 [msm]
+  Call trace:
+   msm_dp_mst_get_mode+0x48/0x178 [msm] (P)
+   msm_dp_display_set_mode_helper+0x164/0x370 [msm]
+   msm_dp_display_atomic_pre_enable+0x38/0x140 [msm]
+   msm_edp_bridge_atomic_pre_enable+0x64/0xc0 [msm]
 
-  Fixes: f03835204f70 ("media: venus: helpers: rename a helper function and=
- use buffer mode from caps")
-  Fixes: aaaa93eda64b ("[media] media: venus: venc: add video encoder files=
-")
+Returning NULL from msm_dp_mst_get_mode() when msm_dp_mst is NULL fixes
+it here. This was v3 ported to next-20261211 on top of MST v10.
 
-> diff --git a/drivers/media/platform/qcom/venus/helpers.c b/drivers/media/=
-platform/qcom/venus/helpers.c
-> index 59eee3dd9e06c..e58ed2085b885 100644
-> --- a/drivers/media/platform/qcom/venus/helpers.c
-> +++ b/drivers/media/platform/qcom/venus/helpers.c
-> @@ -547,6 +547,15 @@ static bool is_dynamic_bufmode(struct venus_inst *in=
-st)
->  	if (IS_V4(core) || IS_V6(core))
->  		return true;
-> =20
-> +	/*
-> +	 * HFI 1xx/3xx encoder firmware does not implement
-> +	 * HFI_PROPERTY_PARAM_BUFFER_ALLOC_MODE and operates in static output
-> +	 * buffer mode even when SYS_INIT capabilities list dynamic mode.
-> +	 */
-> +	if (inst->session_type =3D=3D VIDC_SESSION_TYPE_ENC &&
-> +	    (IS_V1(core) || IS_V3(core)))
-> +		return false;
-> +
->  	caps =3D venus_caps_by_codec(core, inst->hfi_codec, inst->session_type);
->  	if (!caps)
->  		return false;
+Happy to test a v4 on this laptop.
 
-[Severity: High]
-Does switching V1/V3 encoders to static capture buffer mode break
-V4L2_MEMORY_DMABUF and V4L2_MEMORY_USERPTR capture queues and leave stale
-DMA addresses registered in firmware?
-
-In static mode, session_register_bufs() registers inst->registeredbufs once
-at streamon, while m2m_queue_init() still enables VB2_DMABUF and VB2_USERPTR
-with min_queued_buffers =3D 1.  For those memory types, videobuf2 defers
-buf_init until QBUF, and when userspace re-queues a buffer index with a new
-dmabuf fd or userptr mid-stream, videobuf2 calls venc_buf_cleanup() and
-immediately unmaps the old DMA mapping.
-
-venc_buf_cleanup() only unlinks buf->reg_list without calling
-hfi_session_unset_buffers(), leaving the unmapped DMA address registered in
-the active firmware session (risking a firmware DMA use-after-free or IOMMU
-fault).  Any capture buffers not queued before streamon are also submitted
-to firmware without ever being registered.
-
-Should dst_vq->io_modes be restricted to VB2_MMAP on IS_V1() || IS_V3(), or
-should mid-stream DMA backing replacement be rejected?
-
-> diff --git a/drivers/media/platform/qcom/venus/venc.c b/drivers/media/pla=
-tform/qcom/venus/venc.c
-> index 79acf7c1ec9a3..0ee76204d57e5 100644
-> --- a/drivers/media/platform/qcom/venus/venc.c
-> +++ b/drivers/media/platform/qcom/venus/venc.c
-> @@ -569,6 +569,18 @@ venc_encoder_cmd(struct file *file, void *fh, struct=
- v4l2_encoder_cmd *cmd)
->  	return ret;
->  }
-> =20
-> +static int venc_create_bufs(struct file *file, void *fh,
-> +			    struct v4l2_create_buffers *b)
-> +{
-> +	struct venus_inst *inst =3D to_inst(file);
-> +
-> +	if (b->format.type =3D=3D V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
-> +	    (IS_V1(inst->core) || IS_V3(inst->core)))
-> +		return -ENOTTY;
-> +
-> +	return v4l2_m2m_ioctl_create_bufs(file, fh, b);
-> +}
-
-[Severity: Medium]
-Does unconditionally returning -ENOTTY here break the V4L2
-VIDIOC_CREATE_BUFS UAPI for V1/V3 capture queues?
-
-VIDIOC_CREATE_BUFS with count =3D=3D 0 is required to validate format.type =
-and
-memory, populate index, capabilities, and max_num_buffers, and return 0.
-Returning -ENOTTY short-circuits count =3D=3D 0 probes, rejects pre-streamon
-buffer creation, and causes v4l2-compliance failures since the ioctl is
-supported on the device.
-
-Allowing count =3D=3D 0 through to v4l2_m2m_ioctl_create_bufs() and returni=
-ng
--EBUSY only when count > 0 while streaming is active (updating
-inst->num_output_bufs in venc_queue_setup() if pre-streamon creation is
-permitted) would keep UAPI compliance.
-
-[ ... ]
-
-> @@ -1150,6 +1162,8 @@ static int venc_queue_setup(struct vb2_queue *q,
->  		inst->input_buf_size =3D sizes[0];
->  		break;
->  	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
-> +		if (IS_V1(core) || IS_V3(core))
-> +			min =3D 8;
->  		*num_planes =3D inst->fmt_cap->num_planes;
->  		*num_buffers =3D max(*num_buffers, min);
->  		inst->num_output_bufs =3D *num_buffers;
-
-[Severity: Medium]
-Why hardcode min =3D 8 for V1/V3 capture buffers instead of querying
-HFI_BUFFER_OUTPUT via venus_helper_get_bufreq(), as venc_out_num_buffers()
-already does for HFI_BUFFER_INPUT?
-
-venc_queue_setup() has already initialized the HFI session via
-venc_init_session().  Hardcoding 8 doubles minimum contiguous DMA capture
-allocations on V1/V3 platforms when firmware needs fewer buffers, while
-venc_verify_conf() will still fail streamon with -EINVAL if a configuration
-requires more than 8.
-
-[ ... ]
-
-> @@ -1296,6 +1310,14 @@ static int venc_start_streaming(struct vb2_queue *=
-q, unsigned int count)
->  	if (ret)
->  		goto error;
-> =20
-> +	ret =3D venus_helper_process_initial_cap_bufs(inst);
-> +	if (ret)
-> +		goto error;
-> +
-> +	ret =3D venus_helper_process_initial_out_bufs(inst);
-> +	if (ret)
-> +		goto error;
-
-[Severity: Medium]
-Can an error from venus_helper_process_initial_cap_bufs() or
-venus_helper_process_initial_out_bufs() corrupt q->done_list?
-
-Both helpers call return_buf_error() -> v4l2_m2m_buf_done(vbuf,
-VB2_BUF_STATE_ERROR) when session_process_buf() fails, placing the buffer on
-q->done_list before returning the error.  vb2_start_streaming() then hits
-WARN_ON(!list_empty(&q->done_list)), and when invoked from vb2_core_qbuf()
-(due to min_queued_buffers =3D 1) resets vb->state without unlinking
-vb->done_entry, corrupting q->done_list on a later completion.  When the
-failing buffer belongs to the opposite queue from q->type, the error path
-also leaves earlier opposite-queue buffers in firmware and unsubmitted ones
-stranded.
-
-[Severity: Medium]
-Does jumping to error: after venus_helper_vb2_start_streaming() succeeds
-permanently leak inst->internalbufs and leave the HFI session running?
-
-The error path only returns buffers on q->type and clears streamon_out or
-streamon_cap, without calling hfi_session_stop(), hfi_session_unload_res(),
-venus_helper_unregister_bufs(), or venus_helper_intbufs_free().  Because
-inst->streamon_out & inst->streamon_cap is then false,
-venus_helper_vb2_stop_streaming() skips all teardown, and neither
-venc_release_session() nor venus_close_common() frees inst->internalbufs,
-leaking those DMA allocations while firmware still holds registered capture
-buffer addresses.
-
-> +
->  	inst->enc_state =3D VENUS_ENC_STATE_ENCODING;
-
-[Severity: Medium]
-Can submitting initial buffers before setting inst->enc_state =3D
-VENUS_ENC_STATE_ENCODING race with venc_buf_done() and leave the new stream
-stuck in VENUS_ENC_STATE_STOPPED?
-
-venus_helper_vb2_stop_streaming() does not reset inst->enc_state, so reusing
-an encoder fd that stopped mid-drain leaves it at VENUS_ENC_STATE_DRAIN.
-venc_buf_done() runs in venus_isr_thread() without inst->lock:
-
-CPU0                                  CPU1 (venus_isr_thread)
-venc_start_streaming()
-  venus_helper_process_initial_out_bufs()
-    session_process_buf() [EOS]
-                                      venc_buf_done()
-                                        if (LAST && enc_state =3D=3D DRAIN)
-  inst->enc_state =3D ENCODING;
-                                          enc_state =3D STOPPED; <-- clobber
-
-Once clobbered to VENUS_ENC_STATE_STOPPED, all subsequent queued buffers are
-completed with zero payload instead of being encoded.  Setting
-inst->enc_state =3D VENUS_ENC_STATE_ENCODING before submitting initial buff=
-ers
-avoids this race.
-
-[ ... ]
-
-> @@ -1403,8 +1425,12 @@ static const struct hfi_inst_ops venc_hfi_ops =3D {
->  	.event_notify =3D venc_event_notify,
->  };
-> =20
-> +static void venc_m2m_device_run(void *priv)
-> +{
-> +}
-> +
->  static const struct v4l2_m2m_ops venc_m2m_ops =3D {
-> -	.device_run =3D venus_helper_m2m_device_run,
-> +	.device_run =3D venc_m2m_device_run,
->  	.job_abort =3D venus_helper_m2m_job_abort,
->  };
-
-[Severity: Low]
-With venc_m2m_ops.device_run switched to venc_m2m_device_run(),
-venus_helper_m2m_device_run() has no callers left in the tree.  Should its
-definition and EXPORT_SYMBOL_GPL() in helpers.c and its declaration in
-helpers.h be removed (or turned into a shared no-op helper for vdec.c and
-venc.c)?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-venus-hfi3=
-xx-v1-0-9d1590128219@gmail.com?part=3D2
+Thanks,
+Jesse
