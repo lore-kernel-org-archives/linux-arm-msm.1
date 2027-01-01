@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798769271;
-	b=EN9+0PMZ6Kx/CB8/I1hz8/bQdjG/udkHgjiYS2Uwb4DEgLF2JB4wd+LvyFsTokPSrJ7q
-	 csB3I6o6W46P/OpuaJguFuNBUF7TqU5poxcTlgEMB1FuynOD/Ipql+vhPIGMkqoYkX05n
-	 D8ltApvKUBM00E+2V0iKS+zn4Dex9bmsQNg3GVh6SP+Ej7e2BaG1UN2vrJrXhR7IFrvF4
-	 rcXSaWYMAJIBySnRZ2wFMu1/5GxXNChXE4nQndN9cPyprWr3CQznGewmSKdfKCoLBnEnx
-	 ldYZuN2otVbvwoJcfJm26yBa6JAaBT0jh2BL2Mlzp5BKUL+/W+Zjudufc1qD6M/5BCQ==
+	t=1798769890;
+	b=scozKSq3S0grWh5vXKl3R5PkHYx+nm79epj2764mzpJmGaafNNKCAaeyB4zy8/lyRhus
+	 4mw5ZeYnTdVEstTJtzCEhPBtuTt/81YI9qvQ/xCwx62r01lYkh+23VB7iJi5kuGOFadVK
+	 fmACFtMP4LpcxN2Fxbr/+5xFIW7Qk7cDal+GeqlViRUNtnYkN8pbENgyhn72sdfSAU5Ed
+	 FPZKV9gD+bao8CTZyamdlvTaU2JUQn4g6TxFVFIMcAenjXAMAxp1Z4ab7LPN4PW5HfPbI
+	 KpvjECCglsP9IjxWIJQj+arjWywDYY5Aj8GUOVKPNDXqRrEO7nMzA/X3YEPFoXd6uQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798769271;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ijzqg6kw5IJPbLTFj3JSZhUH/yxt+gK2E6RGZDxRwcc=;
-	b=sqs8eunWUT7Ut635DH7mIwgC1OYekIhm4u3KEVmOyXok4V/oUJgo0WKyWdHoVVEGou4D
-	 z5dtXufFPNQ800UeHGu3p6j/nH4HrztvVHHfljwaU2ShFMpqL8FOIk3h4nYoKjtT/VCej
-	 yY1nBwVgf8S1IkTZkK8kWR8wK4OjjpEvXiIqsanl+QPRgjCdW8OzocHcD6+MjdV3RlMEo
-	 eb1ofJAZxqsif4+Bw+zucTdQZLh9f0dnqGphz7bR1+KOEo3MQND7rDNCgS4oiWDuO2OG5
-	 5QGfTs8riTOUaT5sA1GGu0+qxxpZzu9RMEY3aOGwO8s6ZtHktHDmUSnVmo3oPnsSVMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798769890;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=CaSlFV9LO6aM+Onsk6o7j6A4sZbHGhO22iMm7oW4a/E=;
+	b=uFGGm8ARpiHPiqNbCXTo5BwrrNKfcZOGmhScydDgt4vaNQg2ACCUhcgaaFPcXI8kqLf8
+	 vrN7Q91liBRonhxjI67ddNI2RLtrskQ7iRMwHWEhslHjJTBSXA8W1Bph52VSCBVZJ+NX0
+	 kSN7H1Y72qmbaJHzVUbsev8nihj4iIVy0wA5XbITb3O5flslvC9JJqGM54D3XZpV9bSTo
+	 9iagAoV21YUxy/lF41gKEiR7q+ijQbZHDcVsF4qIij0c89fU8+Jy3L2NKngM5XfSDS2CJ
+	 6i19NgMfEcwGoansOs2qQHRhcH1EXQ+umRWqc8B2R2HQ1wN3xSVRComxFOz3rQwxEuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrUL7txt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R5R+h8GQ;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5426606A31F
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 02:07:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A29A606A31F
+	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 02:18:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A29A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lrUL7txt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 401A01F000C4;
-	Fri,  1 Jan 2027 02:07:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798769271;
-	bh=Ijzqg6kw5IJPbLTFj3JSZhUH/yxt+gK2E6RGZDxRwcc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lrUL7txtxqXGTCrv0hWGTWVvWN+oGCzBARmXpYgOPxptvj98oKAedGhnj5BYeDd9F
-	 oqGaDYYF5PsCZW9+MEba2o1Z9gFn62Uc2wNfW7ePT2SZQM2q/Cc1j6qqLHajewkvBs
-	 HVr1yVqvyfeXaC9PYv8SD0RBytuaRKQe9ftWV5USWkkN3x2DPzNsS7+EcgRJDLMWc7
-	 r/mGrhwKxhIEUxzi4pKkTlgM0CYNG2/Kb4kQX4RHg9ClVZBZnq8enJVYcFkt50Syr0
-	 N/fcGs3pag5oYapgl4qcWIkA6NMoaf5gGCWqWXcfBTSldvbCEilN3Leg6s49L24Hz2
-	 IYnF+XcGk/hQg==
-Message-ID: <sashiko-outbox-294453@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] accel/qaic: record BO metadata only after prepare
- succeeds
-Reply-To: sashiko-reviews@lists.linux.dev
-To: 15515732093@163.com
-Cc: dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <179876868887.6329.422235625523487865.prepare.e2622a1b9161740f@163.com>
-References: <179876868887.6329.422235625523487865.prepare.e2622a1b9161740f@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R5R+h8GQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=CaSlFV9LO6aM+Onsk6o7j6A4sZbHGhO22iMm7oW4a/E=;
+	b=R5R+h8GQnuD68NxAqfqXrF7nFZyWMQLdOzVN0tN0hQOSZY344zelyvPiDzv8MQ
+	UKMvWKspOXfKjz+TP9ShLelTHWSzB15OmnL0ZdjLauiySJtEl6aoTEeVWHHEigep
+	kTql5jLg0vBM7ZpTvP7tm3NRZK3mJZ+J+N/D7c6MrwYCY=
+From: Hao Liu <15515732093@163.com>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Cc: Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>,
+ dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org
+Subject: [PATCH v2] accel/qaic: record BO metadata only after prepare succeeds
+Date: Fri, 01 Jan 2027 02:17:44 +0000
+Message-ID: <bdb02c2a79d2411898b6468a02ab6954.v2.15515732093@163.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,44 +57,44 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 02:07:50 +0000
+X-CM-TRANSID:_____wD3v8_JDDdrIiLYSQ--.52394S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKFWxGw1rKr45WF1DGr18Grg_yoWkZwb_Wa
+	9rC3yxW34UW34a9r1agr1Yvr9ayFZ2qFnYvr4jqFySyr95Zr909rykXa9xJas3Xr1xXw13
+	Cay3Zw4ayF18ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1W8BUUUUUU==
+X-CM-SenderInfo: zprvkiavxtjimztbiqqrwthudrp/xtbC5Qze1ms3DMx9cwAA3z
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] accel/qaic: pasted mbox headers in commit body and Author/SoB
-  mismatch
---
+If qaic_prepare_bo() fails, it still records the BO direction, DBC, and
+slice count. The attach ioctl returns before setting bo->sliced, so
+the metadata does not match the BO state. Consumers reject unsliced
+BOs. Record the metadata only after the BO mapping succeeds.
 
-commit 571ce52c2d9c5d83291e5a721f945399fcdfeac6
-Author: 15515732093@163.com <15515732093@163.com>
+Fixes: 76d42aa951ae ("accel/qaic: Update BO metadata in a central location")
+Signed-off-by: Hao Liu <15515732093@163.com>
+---
+v2: Fix mail format only; no code changes.
+ drivers/accel/qaic/qaic_data.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-> accel/qaic: record BO metadata only after prepare succeeds
->
-> From Hao Liu <15515732093@163.com> Fri Jan  1 00:00:00 2027
-> From: Hao Liu <15515732093@163.com>
-> Date: Fri, 1 Jan 2027 00:00:00 +0000
-> Subject: [PATCH] accel/qaic: record BO metadata only after prepare succee=
-ds
->
-> If qaic_prepare_bo() fails, it still records the BO direction, DBC, and
-> slice count. The attach ioctl returns before setting bo->sliced, so
-> the metadata does not match the BO state. Consumers reject unsliced
-> BOs. Record the metadata only after the BO mapping succeeds.
->
-> Fixes: 76d42aa951ae ("accel/qaic: Update BO metadata in a central locatio=
-n")
-> Signed-off-by: Hao Liu <15515732093@163.com>
+diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
+index 9ae0a82..f36af9e 100644
+--- a/drivers/accel/qaic/qaic_data.c
++++ b/drivers/accel/qaic/qaic_data.c
+@@ -927,9 +927,11 @@ static int qaic_prepare_bo(struct qaic_device *qdev, struct qaic_bo *bo,
+ 		ret = qaic_prepare_import_bo(bo, hdr);
+ 	else
+ 		ret = qaic_prepare_export_bo(qdev, bo, hdr);
+-	bo->dir = hdr->dir;
+-	bo->dbc = &qdev->dbc[hdr->dbc_id];
+-	bo->nr_slice = hdr->count;
++	if (!ret) {
++		bo->dir = hdr->dir;
++		bo->dbc = &qdev->dbc[hdr->dbc_id];
++		bo->nr_slice = hdr->count;
++	}
+ 
+ 	return ret;
+ }
+-- 
+2.39.2
 
-[Severity: Low]
-The commit body starts with pasted mbox and email headers, and the commit
-Author is recorded as 15515732093@163.com instead of Hao Liu, mismatching
-the Signed-off-by line.
-
-Because the mbox "From " line precedes the in-body "From:" header, git am
-leaves all four lines in the changelog and keeps the email address as the
-Author name.  Resending without the pasted mbox headers (keeping only an
-in-body "From:" line first if needed) will fix both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179876868887.6329.4=
-22235625523487865.prepare.e2622a1b9161740f@163.com?part=3D1
