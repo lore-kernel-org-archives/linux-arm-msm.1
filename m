@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798831551;
-	b=BTe/66CI7XE9e9osFFh+rHUYG6iXK2kqwuSkMWhzbrRhHayjV9JZRHnhG4GXGVXB6geB
-	 IkyCfXydKIto+thgxKM8SXwR885kSGwQB2sPXyhuFWISSX2Or+dt2vPVdU+YMD5Z9B1rl
-	 0yqjtQoN1pkd/iTXjyS6QjJhnvR+Wok1NHMXfdBvuIsbsfdxEZo0h2TznGznRZq7lDC5q
-	 aaVOg+NtBPtYBDrPrR+/SvUuJJBO8krKuiUHFpMQETGqBVD1OhB81xUJQoBEgvDwJP5gy
-	 sLOLhC2MzyU8EfQOm1Ve8HkNKm0bSsBxToicHR9WEOWKfb9vzJhoW5DZ/WN845PnAvw==
+	t=1798831550;
+	b=PY2PlA7FVE1gCJjj0tm6nx7pt5vgD62n/CI2fCkHx8RHZkDRH/rJdMY/+eu7oxfWesWW
+	 cr83L5p7l8S6ywENRBouY9cEHgZJZ3rvutCcWGYadC24oe7K4PW+pOUdXGigdjQZD2nN0
+	 Sy+lhGLrcpOO2LvzUNJXU8F8di7JdtLQ8xS/WLVHv9ry6OKhWWZxikEyiPev4b3q9faeV
+	 XGFFW/mbm+KfAJvb/38ZDaNlSZ5K/etDAf1FfdmBfOI5GMEFJUsocxniABZoW0QJA/Oe2
+	 5Y9ZjpB7xKrtYbTzicjWot3qUCsVUez++b+viwjtEWO3S+wZE8ChaxILzSnYP/cXsNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798831551;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RxjEDCxOdDBk9rJIe8lQ/lHLN11IiEXLAHcGJGaD764=;
-	b=GkhoNGJDgEGztPZ4Ryhp/jomZ9XdPBaMgZ7y6NGuaZh8j+Oz218OnjOCG5j+6d7Nh2rA
-	 zIiq9IcsP0Ykr/6+/dquxLpH0rOlPC5eSyFirPYbSHVMkv0gg7jX4RbSq9CzJU3Khrf+1
-	 B+8JSvExQt7IU5lkXnl6NUUFVOqBzNIa1rXn0Q5qhCt8WXoeGGb04BjI/vekMbFevjPvB
-	 71ZiiynxVma0GK4l9XfN7LDf8B7OEWvwc4wN4Aw9DE2sSmwd6X6JvC4MqT8ZWCjK65FC3
-	 Gx/jzFeWYxnWhCYRIba+cMLFIx28BSB33WJN75vN1Rg2FkqQ1N88IIwIT24jes9elIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798831550;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=nHchPL7eZItodEuvsekuUUn3xsmoh04/OYPSF5I2VS4=;
+	b=SkJ3nQKtNWVS2jt4RLIcoTQknET+GQH3acQBStaU2UfXR4btjYOoyx5NHmhn/zsI/7UG
+	 KumxCUryoP8bDU9jvyP27OgxICmbUCLEzrvcvYTEFNvc8lTrK5wLHaoxdi3M4Ova6/AHH
+	 0/pZLEJU3Sph9gsiLMCm0Wfnzn/F//hQ+wDOkvvJFmTw40NXs3Km3Bc+mSpoGGGlNZ16T
+	 4yl0yU83V0Dyyb+jd5fB58C1HxBuJMRbF6Vn71L/s6E7iH394ryxPg3z28g5bq306DYNb
+	 VsRCVu+bhVFEB6cgCqdicP1ttxAdfQv7IJdytku4+d62i9gRAVcnyBqGql8kor+8WOQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWasAdkm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrkKdjrn;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF1B606A6A4;
-	Fri,  1 Jan 2027 19:25:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DEF9606A689;
+	Fri,  1 Jan 2027 19:25:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kWasAdkm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrkKdjrn
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798831550;
-	b=SfSLSYlRIL65DEBhb5V+Ns/aDkhTTjkxWW+n++nlmMwmBP63dKOn15mwFOXtXjL9bZH/
-	 VO+S4isNBsf5Olwro81qmcJl1Z3EmD0t33q5tAu+IUoin+hk2tJ2XmrzJsM9YQ7E+Lyv7
-	 cWLcPi3TN0S7RNMd5tY7k2vKkICuI5B5LHt25RLbxhpu5+UP9TipqAESslL8YQ2IsBY7g
-	 5FnoQyJ0tOZGQmjxPr5gC28dEZ8QWiYjf4KQ0ICD098fosSUsdLktXsNkMU5CwCXy1Jw0
-	 sZRUuJlNk5iaTSkLxVn2bHkXevqSSPX75AJVbPORlcCrTUi+qvf0qBLS+uSAds+FMyw==
+	t=1798831549;
+	b=MQ2je2aDR8RI9Cik6ktY6otZPx4+znXJX44NhAqFnyk3qWyIfPVTDP2jcK4ouWGGBQbC
+	 441WrlJA6rLVJ4tqhuYGzGYWFB4by/pKS9V63yJ60b65EZ9d/vQVZtCQR86d8/mmP+50W
+	 cu4Ys6KYMuMxftu3ZnMyOOO/yvBjVrICPemTH1FA/FI/dS8bEc8x9LndLB6+ShTlHT3Z5
+	 o3sY+gsa28lS35BaUPxgSQPoBHggyOgAVky/3YmjvCT/n0K5veUaW19ePMJ/HNMkeFMOm
+	 Q/4ir7ljpR9qjb39cw4uq7St+jQ6Ij7+Pth4QkK4F9zEMgerRMSo8Blx9QyYNwzsiHA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798831550;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RxjEDCxOdDBk9rJIe8lQ/lHLN11IiEXLAHcGJGaD764=;
-	b=DuIgEveCBFWWZOxZ4MQfAt9IToqdWxgtdMX1P6mBo6erFHe0cbCz0mz58rECn8diFma3
-	 FNJVtLgzcNWv76RUGjavIr39uikgMmAamGkcd9a4kbrFDryTJqt98c+7czK9ZG72aXNcw
-	 sFN7J73T+jlmapzCSuePb6o2gyr2+vf8rBrwVI2vBnFWcqsN4kvF9gT8zuFr7s+fLag/i
-	 Tn0ngc0qfkgpjq0Je6VSBf5RbskqUYVxVgzRTACgfafle8cCb8HhsHhcrpIMYfsYrhgit
-	 oDnDxYh+SscxRE/T01ZBHPWZc1ppmnKtcyZJNy1LD+SCG7wtAxM6O3+EMdL3qK62Naw==
+	c=relaxed/relaxed; t=1798831549;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=nHchPL7eZItodEuvsekuUUn3xsmoh04/OYPSF5I2VS4=;
+	b=DiKi7e+kcdu2lfNJbPAlmvm3xLoSLsG7QMyo0s4MRAXcrcLWwZrzS+UWTK7tDo9NsGHo
+	 Ctn0oQQfluBr4+Uf7PeEkbpJ77iOxe3jksDsoBN26Ag3RuB6gYuh5lowPGhduEwRvf9KS
+	 18zD/pSaJVunrc7rHXDyW8jMFLKoWEHMvd4Sm+E9Z3TNSnt0TrVkDOrF+m5qhMLLidspH
+	 AFkET5ZLBSuzv2yAequTbhrLMuhtrZmdyGr39AJkVTUdmsJK/kFCgUmjx0qo05XOfWShC
+	 WDIeoI9Lsw0dtzfQAKyI75Z93K5WxPbtrzIaV67wr1hCC+Z0qJtnhlqIn1X1W3z81Jw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2B94B1F000D8;
-	Fri,  1 Jan 2027 19:25:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798831550;
-	bh=RxjEDCxOdDBk9rJIe8lQ/lHLN11IiEXLAHcGJGaD764=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kWasAdkmt2LxVDb8OcySiN3U46pcEg+ksaOcGgWK5EPWItHwiA9DDOFIUdUctnbo5
-	 fFISIBsMcYdwV+oTs7zQ55/1+h8C9PQCXiFFPpDNuS5iy69EiqQD6D5hMP9hlDhsmi
-	 u6Dhl//h19H+FU2ThLPgwedw2B0GolSJgYGAp1JQ0X5kXNXkK9DzknNTqJTYbEfm1d
-	 kALjtxOyk05qCwyLDWu1Qkgxfe0tmJMql9hDs0uRPMsDQSwXeR7panpUDic85UnOsO
-	 9GK9EvJVrEkb/HcR1nr3FQQ9iQ1AjClWsxR7mmT1PQPFdnofeoTlRmMOTES5gtUgf0
-	 NrgPf+BfjVPsA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AB622551AA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 500BC1F000C4;
 	Fri,  1 Jan 2027 19:25:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798831549;
+	bh=nHchPL7eZItodEuvsekuUUn3xsmoh04/OYPSF5I2VS4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=RrkKdjrnEO1/9NZY+ca2oJbqqdsrDekCqgXhRGwAsE9I+AlwfrhXR/68EMEOjQS64
+	 LudDq7Oo7R1x/2XtlRAScxECIbj0nFHPvtEpuFfGU/n0IPirYHarCZTGxaItG7CUCS
+	 Nf+TBF9TfOPnpRF4Jw7itCF7mubgUVMOfo+++ARkAbrvmt1eSABfOVF9PIR6PT4Cer
+	 yGkJp++OiXxGtAN3EMIgVIsliX0y/kTuBNrwvPmjF/mhj0+qmAfKeSqNdTs7N5Uuo2
+	 ygHyyeycTirMt/sYHLt4Ky2g2Si6v0P8oCfxy8C9i1LMZhjvqI+XHEC2dSGvzlPIRT
+	 crdi9GFFRIPrg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D47E955198;
+	Fri,  1 Jan 2027 19:25:48 +0000 (UTC)
 From: Edward Jessen via B4 Relay <devnull+edwardjessen.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 13:25:50 -0600
-Subject: [PATCH 3/3] media: venus: handle untagged EOS FBD and queue
- V4L2_EVENT_EOS
+Subject: [PATCH 0/3] media: venus: HFI 3xx CP IOVA, encoder buffer, and EOS
+ fixes
+Date: Fri, 01 Jan 2027 13:25:47 -0600
+Message-Id: <20270101-venus-hfi3xx-v1-0-9d1590128219@gmail.com>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-venus-hfi3xx-v1-3-9d1590128219@gmail.com>
-References: <20270101-venus-hfi3xx-v1-0-9d1590128219@gmail.com>
-In-Reply-To: <20270101-venus-hfi3xx-v1-0-9d1590128219@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAxA0asgz0SK0yEqV0EdTDDFDAHFBUWKc
+ nfSdnzD/wWUk7DC0BVIfInKHhuw7yCsFN9sZG4GZ523aNFcHE816yKPnM3TByJCdEgeWnIkXiT
+ /duPrbz2njcPn+4Bab5mHvhlwAAAA
+X-Change-ID: 20270101-venus-hfi3xx-97caaa1121a7
 To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
  Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
  Bryan O'Donoghue <bod@kernel.org>, 
@@ -94,129 +97,70 @@ To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
  Edward Jessen <edwardjessen@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798831547; l=4387;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798831547; l=2349;
  i=edwardjessen@gmail.com; h=from:subject:message-id;
- bh=afsFlgU4tKBvRzv0W01sy3A3skQdt6BAo3l2AffQScQ=;
- b=jQkOFWzBmPxurO0qiiud9InnVvAQc7zWPZ0ol3S/mswf1cV8UHVRNVG5B++EFrNPYL/0wKTak
- SyZhcTCEphCBJd22x+CbYMjZpSb+drMURK2zDs2oTgH4qXwBGLnGrlF
+ bh=V2BrQ33e0fO68EoIyHN3a9s4TSed/n43FkSDCiuav+k=;
+ b=o/aqDL7ezRDSgWD8WHqYfqNpar1l5kR/u5OCjnweoPHi/f9BdLgNj8APC4x+5zwHp9VA+1BMc
+ a8euPdURLZvCv2IUQKLoyXsO/IQTuh91QGYYn1oivaEP+K3hELu3B7q
 X-Developer-Key: i=edwardjessen@gmail.com; a=ed25519;
  pk=i/CaLjB/3M5LmIrYjEEcl4NadtmQXb5CS2fgn8A5PkQ=
 X-Endpoint-Received: by B4 Relay for edwardjessen@gmail.com/default with
  auth_id=2081
 X-Original-From: Edward Jessen <edwardjessen@gmail.com>
 Reply-To: edwardjessen@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Edward Jessen <edwardjessen@gmail.com>
+This series fixes three HFI 3xx (Venus 4.4 / VIDEO.VE.4.4-00060) bugs
+uncovered during bring-up on SDM630 (Motorola Moto X4,
+sdm630-motorola-payton):
 
-When draining on HFI 3xx, firmware can return an EOS FBD packet with
-packet_buffer = 0 and output_tag = -1. venus_helper_find_buf() returns
-NULL for this packet, leaving the drain hanging and never signaling
-V4L2_EVENT_EOS to userspace.
+1. Reserve max(core->res->cp_size, VENUS_NP_RESERVE_IOVA_SIZE) on
+   IS_V3() so non-pixel buffers stay outside the protected IOVA range.
+2. Operate HFI 1xx/3xx encoder sessions in static capture buffer mode
+   and use a no-op venc_m2m_device_run() (matching vdec.c) to avoid
+   double-submitting buffers and asserting VBUF_ReleaseByPtrEx.
+3. Handle untagged EOS FBD packets (packet_buffer = 0, output_tag = -1)
+   in vdec_buf_done() and venc_buf_done() and queue V4L2_EVENT_EOS.
 
-Handle untagged V4L2_BUF_FLAG_LAST FBD packets in vdec_buf_done() and
-venc_buf_done() by popping an available CAPTURE buffer (or setting
-next_buf_last in vdec) and queueing V4L2_EVENT_EOS. Also ensure queued
-CAPTURE buffers in VENUS_ENC_STATE_STOPPED carry V4L2_BUF_FLAG_LAST and
-deliver next_buf_last in VENUS_DEC_STATE_STOPPED.
+Note: These exclude HFI 3xx fixes already circulating separately (e.g.,
+H.264 8x8 transform on V3, V3 stop cmd device_addr = 0, and vdec real
+EOS buffer allocation).
 
-Tested on Motorola Moto X4 (sdm630-motorola-payton, Venus 4.4 /
-VIDEO.VE.4.4-00060).
+Verification:
+- Previously hardware-tested together on Motorola Moto X4 (XT1900-1,
+  Venus 4.4 / VIDEO.VE.4.4-00060).
+- Each split patch compiles cleanly with zero warnings (arm64) and
+  passes scripts/checkpatch.pl --strict with 0 errors, 0 warnings,
+  0 checks.
+- Non-SDM630 Venus generations (HFI 1xx/4xx/6xx) were not
+  hardware-tested.
+
+Tool-Generated Content Disclosure:
+- Tools used: Google Antigravity (patch splitting, commit messages, and
+  cover letter drafting), arm64 kernel build, and scripts/checkpatch.pl
+  --strict.
+- Scope: Patches, commit messages, and cover letter drafted with AI
+  assistance and reviewed, hardware-tested, and signed off by Edward
+  Jessen.
+- Not tested: Non-SDM630 Venus generations (HFI 1xx/4xx/6xx).
 
 Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
 ---
- drivers/media/platform/qcom/venus/vdec.c | 18 +++++++++++++++++-
- drivers/media/platform/qcom/venus/venc.c | 25 +++++++++++++++++++++----
- 2 files changed, 38 insertions(+), 5 deletions(-)
+Edward Jessen (3):
+      media: venus: core: reserve full CP IOVA region on HFI 3xx
+      media: venus: venc: use static capture buffers and fix m2m double-submit
+      media: venus: handle untagged EOS FBD and queue V4L2_EVENT_EOS
 
-diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
-index 6a43ea191da1..3be99c1d15ff 100644
---- a/drivers/media/platform/qcom/venus/vdec.c
-+++ b/drivers/media/platform/qcom/venus/vdec.c
-@@ -1382,7 +1382,8 @@ static void vdec_vb2_buf_queue(struct vb2_buffer *vb)
- 	mutex_lock(&inst->lock);
- 
- 	if (inst->next_buf_last && V4L2_TYPE_IS_CAPTURE(vb->vb2_queue->type) &&
--	    inst->codec_state == VENUS_DEC_STATE_DRC) {
-+	    (inst->codec_state == VENUS_DEC_STATE_DRC ||
-+	     inst->codec_state == VENUS_DEC_STATE_STOPPED)) {
- 		vbuf->flags |= V4L2_BUF_FLAG_LAST;
- 		vbuf->sequence = inst->sequence_cap++;
- 		vbuf->field = V4L2_FIELD_NONE;
-@@ -1425,6 +1426,21 @@ static void vdec_buf_done(struct venus_inst *inst, unsigned int buf_type,
- 		type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
- 
- 	vbuf = venus_helper_find_buf(inst, type, tag);
-+	if (!vbuf && type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
-+	    (flags & V4L2_BUF_FLAG_LAST)) {
-+		vbuf = v4l2_m2m_dst_buf_remove(inst->m2m_ctx);
-+		if (!vbuf) {
-+			const struct v4l2_event ev = { .type = V4L2_EVENT_EOS };
-+
-+			inst->next_buf_last = true;
-+			if (inst->codec_state == VENUS_DEC_STATE_DRAIN) {
-+				inst->drain_active = false;
-+				inst->codec_state = VENUS_DEC_STATE_STOPPED;
-+			}
-+			v4l2_event_queue_fh(&inst->fh, &ev);
-+			return;
-+		}
-+	}
- 	if (!vbuf) {
- 		venus_helper_change_dpb_owner(inst, vbuf, type, buf_type, tag);
- 		return;
-diff --git a/drivers/media/platform/qcom/venus/venc.c b/drivers/media/platform/qcom/venus/venc.c
-index 0ee76204d57e..67ada787b0ee 100644
---- a/drivers/media/platform/qcom/venus/venc.c
-+++ b/drivers/media/platform/qcom/venus/venc.c
-@@ -1345,7 +1345,9 @@ static void venc_vb2_buf_queue(struct vb2_buffer *vb)
- 
- 	mutex_lock(&inst->lock);
- 
--	if (inst->enc_state == VENUS_ENC_STATE_STOPPED) {
-+	if (inst->enc_state == VENUS_ENC_STATE_STOPPED &&
-+	    V4L2_TYPE_IS_CAPTURE(vb->vb2_queue->type)) {
-+		vbuf->flags |= V4L2_BUF_FLAG_LAST;
- 		vbuf->sequence = inst->sequence_cap++;
- 		vbuf->field = V4L2_FIELD_NONE;
- 		vb2_set_plane_payload(vb, 0, 0);
-@@ -1384,6 +1386,18 @@ static void venc_buf_done(struct venus_inst *inst, unsigned int buf_type,
- 		type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
- 
- 	vbuf = venus_helper_find_buf(inst, type, tag);
-+	if (!vbuf && type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
-+	    (flags & V4L2_BUF_FLAG_LAST)) {
-+		vbuf = v4l2_m2m_dst_buf_remove(inst->m2m_ctx);
-+		if (!vbuf) {
-+			const struct v4l2_event ev = { .type = V4L2_EVENT_EOS };
-+
-+			if (inst->enc_state == VENUS_ENC_STATE_DRAIN)
-+				inst->enc_state = VENUS_ENC_STATE_STOPPED;
-+			v4l2_event_queue_fh(&inst->fh, &ev);
-+			return;
-+		}
-+	}
- 	if (!vbuf)
- 		return;
- 
-@@ -1395,9 +1409,12 @@ static void venc_buf_done(struct venus_inst *inst, unsigned int buf_type,
- 		vb->planes[0].data_offset = data_offset;
- 		vb->timestamp = timestamp_us * NSEC_PER_USEC;
- 		vbuf->sequence = inst->sequence_cap++;
--		if ((vbuf->flags & V4L2_BUF_FLAG_LAST) &&
--		    inst->enc_state == VENUS_ENC_STATE_DRAIN) {
--			inst->enc_state = VENUS_ENC_STATE_STOPPED;
-+		if (vbuf->flags & V4L2_BUF_FLAG_LAST) {
-+			const struct v4l2_event ev = { .type = V4L2_EVENT_EOS };
-+
-+			if (inst->enc_state == VENUS_ENC_STATE_DRAIN)
-+				inst->enc_state = VENUS_ENC_STATE_STOPPED;
-+			v4l2_event_queue_fh(&inst->fh, &ev);
- 		}
- 	} else {
- 		vbuf->sequence = inst->sequence_out++;
+ drivers/media/platform/qcom/venus/core.c    |  3 ++
+ drivers/media/platform/qcom/venus/helpers.c |  9 +++++
+ drivers/media/platform/qcom/venus/vdec.c    | 18 +++++++++-
+ drivers/media/platform/qcom/venus/venc.c    | 55 +++++++++++++++++++++++++----
+ 4 files changed, 78 insertions(+), 7 deletions(-)
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20270101-venus-hfi3xx-97caaa1121a7
 
--- 
-2.53.0
+Best regards,
+--  
+Edward Jessen <edwardjessen@gmail.com>
 
 
