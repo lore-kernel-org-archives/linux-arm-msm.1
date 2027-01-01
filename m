@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798829778;
-	b=NUyX4Op+EPebEyUEWFC7wiJ8se8ijlr4yEbKD11iHzR+eMFis9h0SnYsl2I9UqBxhnjZ
-	 2TR9gMpFXbQgoIGyy8zip/zgUzXC+vWbB78tEQ+KP7MmX6OzHO8mgag+qR5xu3GYuIzfr
-	 o2PievJc5jSyXrGlQWlIIXaoQLyDB2IRr96tlcPDcWygf1vxdsBOFz0xKHsKUoDK+09db
-	 bjrI8u8eQX0qvX92wlwWPYvCR0umpxp6ea5khZ4AoIcCVV1kceG4D4hYeBPKXLr4FXnAi
-	 xGdV+L9hdh0Aak2m66fRyV2oRuWEhVwb8VMmpN6QNf8RUB2Iu2uzjw3TJFvXLwCOIOg==
+	t=1798829947;
+	b=a7ya7tj9OzsduFtEG4YNW0CqwGmApv8HsXkRD1NceLVn3rUm901NgbOdWfOJRuHKqyLh
+	 L4oPu4uKOoMlPJE4fZNqq7OlRfOqQ5nsMV35CIQiw6NvrOM3YE7gLviiojndQHYnbq6oS
+	 2Qo+84O2MCREfENHI8k8rHd/t2mpp5DvwVKCFXNoyNVVwRFMBa/3ehQmtEMUKPoQh1sEc
+	 p5iGmTcDeRKMu5LCWs0pf7QBH6TqSOje2oMXDfBDVPkYdL9vjjFxtmY6zoOhet42hCkLN
+	 kvcPlW4xn99QUIV3haYWKt3rlO+CM4+mB851Q0iFt1qihwUOpTUt0lR4cNYNj3kFkNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798829778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829947;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2Xw9uVWlCVXKDzEaA6o2UpjtBeXRssM8CHBKv3+j/JA=;
-	b=I9kI8QRriVdmcKzEeBpL0meTxXeShCCCtQUmwgDN250gaFPSVdbdR4L+Z8nI8xuVUgHu
-	 SYJe0IUjDt9cUYj0mC6St66EeJLUA/cqTMmnikMRZN/lqGaxsrViWBdagPPqxF3AP3/Bb
-	 UCEgMzLjvtt+1ufoKosjeKGJ4UE3pkZP2ltHOhcchkf//PgniK2y8FGbxLUaohTfVh1nE
-	 N9Sg90NdNk94jD5PaSz3BOv8LWVGIE/MO2a/D7uhdSS7qGzqISJPv87GtS04FdQjaERhw
-	 fdbj4w1nh5S5nIRhRVVDiXyL7qH+6QPFCdD6fm34dk6aiPf9Y0SUD8PZaQx0uPghrdQ==
+	bh=oQE4/F0oCJ/zGHwsNo7hXI2OBp44QI+DXtsO1AoMz68=;
+	b=5tR6ofw0T91OHANH8HsbRud8uxP3dSmhvVYYDMZ0S52/UaP4n1lyZvNQWLW4J8BwPMdT
+	 jUDIxh9+bBIdKuEyWJ9Epdwv42aRSx9jdADMC6iYR6lToif5M8o33TqqjqXT0vFNG7sTK
+	 WowtiFeO92nYf/Ao+7HOxqpJ500gfV04BEkRdtXU3MwpJ9kvRUyqhaSyGnG+ditXPf+SK
+	 Ze0Cvp4NbSKIOuldHRBzquSauhjThEIMbav6bT+F1eeFbeNGG5MX5LC7aECYyn8hTAnDN
+	 s6CedVqnr3Dws3rKHJq2/aGlbyCpXO5fQ2ydwWhNEtRVLlqc/RMsgimdvx+GD0nGTLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4U0L+Ag;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j7BO/k6C";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D068606A31F
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 18:56:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1051E606A31F;
+	Fri,  1 Jan 2027 18:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4U0L+Ag
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22B61F000CA;
-	Fri,  1 Jan 2027 18:56:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7BO/k6C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1001F000C4;
+	Fri,  1 Jan 2027 18:59:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798829778;
-	bh=2Xw9uVWlCVXKDzEaA6o2UpjtBeXRssM8CHBKv3+j/JA=;
+	s=k20260515; t=1798829946;
+	bh=oQE4/F0oCJ/zGHwsNo7hXI2OBp44QI+DXtsO1AoMz68=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B4U0L+AgQu9/LU/WKtN4I6g/H/1Vju3qprHTN1sUNRsswqi0CfWPm7kwcHajaEj4c
-	 2eu4j6MNOHV3Ycbr1MGyUscAjL26BdmTX4Kmev1l9qZI4DCvYzAZ6Kj0og0yaOH4qq
-	 IlTpMo2fji11GSlaA7gBg+ZUXok9kJ2SE2zTVYxaVmxtps2bMhq3zlReeRQscI4crz
-	 Zi9Lk9YImdGBVvS0jxiE8JJzzaTQM0utjsE7Dxvd1sboJyyYIyhn+Yn/xaehskCYNl
-	 Zh8Dd1jhKmew5IsmlNTuehbDyEilBvUIWfURbYyoZp/nMV0P9E9kYYfo/vQgtwBTq+
-	 v+WYWFquE7jpw==
-Message-ID: <sashiko-outbox-294937@kernel.org>
+	b=j7BO/k6CNE+4s6RaJWm4YDBjM1cVIly2VWBymJyxb06q2JiOu4svR6Vnvue0IY0Rg
+	 R13jICQgTWiw0uLROZ/lwdnvtMiUBd21Lqg9PZdMeA644SAZFm/XFojgF/+Hy35SRc
+	 6qZjHQCuJ4yYGOrnNWto3cAp9JXtUuptmIkbxqm4Z+2hQUdnuyEuX/zuKrxRc6XkL/
+	 OTafjbtQw7XhyXzjX6PikiO4BacWs5PFxjyG97kFiU/4a/9HgvSjqnUMMGCYMgiM5p
+	 /WCIQbXSbJAWhN5QS2PEZzZAcURlf4FbTSexhNjUC7toMdrtBaqfotIgGVR/wTGAZl
+	 ld+gMRafEMNZQ==
+Message-ID: <sashiko-outbox-294944@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] media: iris: reinit core_init_done and hold runtime
- PM on sys error recovery
+Subject: Re: [PATCH 1/2] soundwire: qcom: quiesce controller IRQs before bus
+ deletion
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nicola Nicodemo" <nicola084@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20270101184306.42173-2-nicola084@gmail.com>
-References: <20270101184306.42173-1-nicola084@gmail.com>
- <20270101184306.42173-2-nicola084@gmail.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
+In-Reply-To: <20270101184239.41819-2-nicola084@gmail.com>
+References: <20270101184239.41819-1-nicola084@gmail.com>
+ <20270101184239.41819-2-nicola084@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,99 +61,104 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 18:56:17 +0000
+Date: Fri, 01 Jan 2027 18:59:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] media: iris: reinit_completion() races with waiter in
-  iris_core_init()
-- [Low] media: iris: missing Fixes trailer for runtime PM commit
-  bb8a95aa038e
+- [Medium] soundwire: qcom: irqd_irq_disabled() guard skips wake_irq
+  sync on teardown
+- [Medium] soundwire: qcom: disabling ctrl IRQ early starves broadcast
+  completions
 --
 
-commit d20918542bfc227d24c2101939c3e8110939c0f0
+commit 5e81b9d3b411b9180e724bf34ae3fe46e2ff01c9
 Author: Nicola Nicodemo <nicola084@gmail.com>
 
-> media: iris: reinit core_init_done and hold runtime PM on sys error recov=
-ery
->
-> When the core is reinitialised after a deinit or system error,
-> core->core_init_done may still be signalled from the previous init,
-> causing iris_wait_for_system_response() to return immediately before
-> the firmware reports ready.
->
-> In addition, iris_sys_error_handler() calls iris_core_init() after
-> iris_core_deinit() has dropped its runtime-PM reference, without
-> acquiring a runtime-PM reference for the reinitialisation.
->
-> Reinitialise core->core_init_done before iris_hfi_core_init() and hold
-> pm_runtime_resume_and_get() across iris_core_init() in
-> iris_sys_error_handler().
->
-> Fixes: fb583a214337 ("media: iris: introduce host firmware interface with=
- necessary hooks")
-> Signed-off-by: Nicola Nicodemo <nicola084@gmail.com>
+soundwire: qcom: quiesce controller IRQs before bus deletion
 
-[Severity: Low]
-Runtime PM support in the iris driver was introduced in bb8a95aa038e
-("media: iris: implement power management"), which wrapped
-iris_core_deinit() but not iris_core_init() in iris_sys_error_handler().
-Should this also include:
+This commit disables ctrl->irq and ctrl->wake_irq before calling
+sdw_bus_master_delete() in qcom_swrm_remove() and in the err_master_add
+error path of qcom_swrm_probe().
 
-  Fixes: bb8a95aa038e ("media: iris: implement power management")
-
-> diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media=
-/platform/qcom/iris/iris_core.c
-> index d558475986ff0..39299a57aa08d 100644
-> --- a/drivers/media/platform/qcom/iris/iris_core.c
-> +++ b/drivers/media/platform/qcom/iris/iris_core.c
-> @@ -92,6 +92,7 @@ int iris_core_init(struct iris_core *core)
->  	core->iris_firmware_data->init_hfi_ops(core);
->  	iris_session_init_caps(core);
+> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+> index e48baf0883f12..4ff7004048ed7 100644
+> --- a/drivers/soundwire/qcom.c
+> +++ b/drivers/soundwire/qcom.c
+> @@ -2130,6 +2130,11 @@ static int qcom_swrm_probe(struct platform_device =
+*pdev)
+>  	return 0;
 > =20
-> +	reinit_completion(&core->core_init_done);
->  	ret =3D iris_hfi_core_init(core);
->  	if (ret)
->  		goto error_unload_fw;
+>  err_master_add:
+> +	if (!irqd_irq_disabled(irq_get_irq_data(ctrl->irq)))
+> +		disable_irq(ctrl->irq);
+> +	if (ctrl->wake_irq > 0 &&
+> +	    !irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
+> +		disable_irq(ctrl->wake_irq);
+>  	sdw_bus_master_delete(&ctrl->bus);
+>  err_clk:
+>  	/* tear down cross-link + mask peer IRQs before devres frees us */
 
 [Severity: Medium]
-Can reinit_completion(&core->core_init_done) race with an earlier waiter
-still blocked in iris_wait_for_system_response()?
+Can the !irqd_irq_disabled() guard skip synchronizing an in-flight
+qcom_swrm_wake_irq_handler() thread during teardown?
 
-iris_core_init() drops core->lock before waiting on core->core_init_done.
-If firmware reports a system error instead of SYS_INIT_DONE, the error
-handler sets core->state =3D IRIS_CORE_ERROR and schedules
-core->sys_error_handler 10 ms later without waking the waiter.  Neither
-does iris_core_deinit(), so recovery can re-enter iris_core_init() while
-the original iris_open() caller is still queued on core->core_init_done:
+Both qcom_swrm_wake_irq_handler() and swrm_runtime_resume() call
+disable_irq_nosync(ctrl->wake_irq), setting IRQD_IRQ_DISABLED without
+waiting for the handler thread to exit.  The new guard in err_master_add
+and qcom_swrm_remove() then skips disable_irq() and synchronize_irq():
 
-CPU0 (iris_open)                CPU1 (kworker)
-iris_core_init()
-  mutex_unlock(&core->lock)
-  wait_for_completion_timeout()
-  [fw sys error schedules work]
-                                iris_sys_error_handler()
-                                  iris_core_deinit()
-                                  iris_core_init()
-                                    reinit_completion()  <-- data race
-                                    mutex_unlock(&core->lock)
-                                    wait_for_completion_timeout()
-[fw init done: complete()]
-  (wakes CPU0 in FIFO order)
-                                    timeout: core->state =3D IRIS_CORE_ERROR
+CPU0                              CPU1
+----                              ----
+                                  qcom_swrm_wake_irq_handler()
+                                    disable_irq_nosync(wake_irq)
+qcom_swrm_remove()
+  pm_runtime_get_sync()
+  !irqd_irq_disabled(wake_irq)
+    /* false: skips disable_irq */
+  sdw_bus_master_delete()
+  pm_runtime_disable()            pm_runtime_mark_last_busy()  <-- race
+                                  pm_runtime_put_autosuspend()
 
-reinit_completion() writes x->done =3D 0 without taking x->wait.lock, so if
-a late complete() wakes CPU0 concurrently, do_wait_for_common() can
-decrement x->done past zero to UINT_MAX and permanently latch the
-completion.
+This leaves qcom_swrm_wake_irq_handler() running runtime PM operations on
+ctrl->dev while teardown disables runtime PM and clocks.  Reading
+irqd_irq_disabled(irq_get_irq_data(...)) also inspects internal IRQ state
+without desc->lock.
 
-Even without the underflow, complete(&core->core_init_done) only wakes
-CPU0 in FIFO order, leaving iris_sys_error_handler() to time out and set
-core->state =3D IRIS_CORE_ERROR on the recovered core.  Waking waiters on
-core->core_init_done when entering error state or during
-iris_core_deinit() (for example via complete_all()) would avoid leaving
-stale waiters queued across reinit.
+Calling devm_free_irq() or running disable_irq() and synchronize_irq()
+unconditionally via a helper would quiesce both IRQs regardless of prior
+disable_irq_nosync() calls.
+
+> @@ -2160,6 +2165,11 @@ static void qcom_swrm_remove(struct platform_devic=
+e *pdev)
+>  	}
+> =20
+>  	pm_runtime_get_sync(&pdev->dev);
+> +	if (!irqd_irq_disabled(irq_get_irq_data(ctrl->irq)))
+> +		disable_irq(ctrl->irq);
+> +	if (ctrl->wake_irq > 0 &&
+> +	    !irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
+> +		disable_irq(ctrl->wake_irq);
+>  	/* delete bus before dropping peer_ctrl; in-flight ops deref it */
+>  	sdw_bus_master_delete(&ctrl->bus);
+
+[Severity: Medium]
+Does disabling ctrl->irq before sdw_bus_master_delete() starve
+ctrl->broadcast completions when a PCM stream is open?
+
+ASoC binds the card to qcom_swrm_dai_component via a stateless device
+link, so the card is still bound when qcom_swrm_remove() runs.
+Unregistering codec slaves inside sdw_bus_master_delete() triggers
+snd_card_disconnect_sync(), whose PCM release runs qcom_snd_sdw_hw_free()
+-> sdw_disable_stream() and sdw_deprepare_stream().
+
+On non-QCOM_SWRM_MM_PRIMARY controllers, those SDW_BROADCAST_DEV_NUM
+bank-switch writes wait on ctrl->broadcast in qcom_swrm_cmd_fifo_wr_cmd().
+Because qcom_swrm_irq_handler() is the only producer of ctrl->broadcast,
+each write times out for 100 ms and returns SDW_CMD_IGNORED (-ENODATA).
+
+Unregistering the ASoC component before disabling ctrl->irq and deleting
+the bus would avoid this starvation.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184306.4217=
-3-1-nicola084@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184239.4181=
+9-1-nicola084@gmail.com?part=3D1
