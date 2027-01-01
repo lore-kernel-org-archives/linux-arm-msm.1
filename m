@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.175.108.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798801869;
-	b=V2Ld9B2l5WfBuPlYa694pg327gqZOcbw4VwR0uDCPgh4KLITW6J7iRIda/pBQdNnq6OJ
-	 xaywH/3xUcz/whC2pEXPEDK8JrnWQlIt2yatyzGgFymnyxcFTd3BZK3Ab0o271Z9gKOFc
-	 Nv+08Xh2je8rKkr4suUl7jHspELuJBrvB/ZothMDgZ01UP7YexRz/LzdB1ea2CWZBl4pb
-	 EFTB5OkrwK1GOELHgqWtgDIZqtef14bjhkHoshv4d4ebm5RObh5LjD9ly10T6WfFpbcrr
-	 SCz4HjhKzZSpoE7dN9UiaUm7X6r+6XBPK20P63vwfuiK7YJ3l2cZrkrHGJaKz6dCm4A==
+	t=1798804512;
+	b=TGXzuOD4LCKWGOrhLGsjSnS+hqpWhXwWI4Ngcvdv/GGZzvnOGmsTfEax7BrHNmenD5Qt
+	 k5z17J7PGW9XL/8TXdMsyV0jh4P0dg9EgVgut17aPzNlGHNWoJgCSzHA+JBArd0Oi7JmG
+	 hOfZcjDrYLIkmyiLpyl0K5EnRtqm7sdzuVDtNmTMsdve8a0ZM4lOPnJBij8wCQCtZZtm+
+	 CLY1cQZuUU4du10zYLXCZSihbwcj12DYzSutsnycNlXGfSsjJgPnm3qXixtNX2fPQ5bAI
+	 oPcxN0eoxx8ySM8dSUL+K8LmvD05GryHG7ShfQA7hnd1LdEJJJLyzpG4Fg5sYZg7X9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798801869;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BJ2UuTIEJr6UVrzTRvDWnL1yMtl4dgoLULIe6jqNbhw=;
-	b=U8PO0Kb6ml3+EpKUWG41dl9tzYj3vqf4/GV5R7KNenm+w+uYW19ZOvsSOytSzXaa6GXy
-	 Lz62EgnFvkoz1fEvNjHs6lUYG/VHggJyjrbNuqv8/8jCvUwx1UNnqhCa96UbYdhmJLbvM
-	 oxyhO24+epP+IwJzb06TlPXaVincDrOCfPb4NCyAJTxbfG38QGFJ4RbcAaTaaSYLkDM80
-	 SuFIMc4Pud62EIfpGJTLBO1sK5Zm6VNde3iI+jn4k7ccInuTKNkwym8m70dCxxCINnFks
-	 Oqgf4kRmLbbPr6zxknoDQvWQcPVc3dG/pjnb8OmKFiqkSm0OkvheVsJiQmm3F+hzEFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798804512;
+	h=DMARC-Filter:Received:X-Zone-Loop:X-Originating-IP:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Authenticated-Id;
+	bh=M3GHBH8Or2ipqwdSHBs+ranrfv8ycaKgnKwFSqTX7iY=;
+	b=v060ALjY+aXG6Zsjq3tG5eje46R64W8PhCav36XgZUHNLyMVtaktTX01WnaO5ACgbf05
+	 iewbdBtYmUWYdbKrlpK4NyMcmvuvmphqVZf0piQoOC+qoeyKjuflas+ZtBn9uZVEJt8nB
+	 50mn9Nl5GAwL6G69dJ2Xp+UoAAf/1xt4AsJcHdJlI8D+OyCSTQLoIxV5P+GLp4Ee8U0xF
+	 wIQGbN9hDIorOIVbbZ8D2p2+qYeuOruEiBKggJNOlJz1MTnuvV6wz84xJ0rAa5m1lFqNB
+	 EWZpqXk1Z6ANxFL7ZLdxejf1Z30Qn6a1TrNfuvt26nVYGUxspih+1wJt5d0V+YGbhvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XgXw0EGr;
-	arc=none smtp.remote-ip=79.135.106.26
-Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
+	dmarc=pass header.from=bydra.dev;
+	spf=pass smtp.mailfrom=bydra.dev;
+	dkim=pass header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=JvXFqmKe;
+	arc=none smtp.remote-ip=136.175.108.67
+Received: from mail-108-mta67.mxroute.com (mail-108-mta67.mxroute.com [136.175.108.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0BB606A685
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 11:11:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F0BB606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D837606A684
+	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 11:55:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D837606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bydra.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bydra.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XgXw0EGr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798801864; x=1799061064;
-	bh=BJ2UuTIEJr6UVrzTRvDWnL1yMtl4dgoLULIe6jqNbhw=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=XgXw0EGr+t23XMmJWDgXCLGinp2p1W4BVtHBnGylH40pKpvaiWaYndikoIbyEPyqh
-	 qggTyh2SFPMN8P3q2B5m1w4nKgA3bZ9dfFBK4VglLvCIk1eFHmZvn4hkmXnu9qH+wX
-	 T049H1N1Hq8rbCKcOKMQgshRigraZSzZ2078Lju73h1pclTmSfFioS2GDJewESFxDY
-	 BigXmq0X4knrqX+FhaPpzRqVbWA2wC5rRiETjCPdZ2AMKkFwZl/9AgAvmOWzO2tQD2
-	 el4vSk7z1DNB/oV5GwunFpH/kllH3uDuU2ATYekKW8j2HTsIdUrOwjQfcf69RMDFdW
-	 LgaMxdP4Ogzkg==
-Date: Fri, 01 Jan 2027 11:10:55 +0000
-To: Sasha Levin <sashal@kernel.org>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: Re: [PATCH 6.12.y v2 0/5] Bluetooth: hci_serdev: fix hang when unbinding during setup
-Message-ID: <zrEfKg5xM-EaG89cs8HCYuZson2up7ytgBb9QO4hz28SPfQ4n9SlcymCnsNEvVWMvSY1Fh4yNj4nKfD99I2rVWklqsmplR7bIflexByFqfo=@a7snv.com>
-In-Reply-To: <2026-12-30-1-daily-reply-0001@kernel.org>
-References: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com> <2026-12-30-1-daily-reply-0001@kernel.org>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 97a9627318b227d134b32b5b83d21da4782be1ec
+	dkim=pass (2048-bit key) header.d=bydra.dev header.i=@bydra.dev header.a=rsa-sha256 header.s=x header.b=JvXFqmKe
+Received: from filter006.mxroute.com ([136.175.111.3] filter006.mxroute.com)
+ (Authenticated sender: mN4UYu2MZsgR)
+ by mail-108-mta67.mxroute.com (ZoneMTA) with ESMTPSA id 1a2d11a7a3c000b42b.00c
+ for <linux-arm-msm@vger.kernel.org>
+ (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+ Fri, 01 Jan 2027 11:55:03 +0000
+X-Zone-Loop: c4b6a3f42a046caa26b440ef3477ff8a849df84a8d3e
+Received: by filter007.mxroute.com (Postfix) id 4k12L913rPzWZgj;
+	Fri, 01 Jan 2027 11:54:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bydra.dev;
+	s=x; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=M3GHBH8Or2ipqwdSHBs+ranrfv8ycaKgnKwFSqTX7iY=; b=JvXFqm
+	KesekEbyTzy526ONzRZigi+QQWaXfQA/haCysUb/SoRdi2Efbb5UIHn9/MQI/ieAWy6winMLx8Adr
+	x5CLuxf009VQCILmcs/nKh0zrEDtUeovG7KeF+OhvJ2DYbwRW4t5Q2IdY4i5FyyDFiOlSQenMpdTR
+	Y4MGMw22262Y7fB131kacFtzskIHqe9UIiRsCnM+Z+APnp9okvpFAZgFG9jm9BjfxHlJqf9ZacfTr
+	FFlYUwf1FyWTJ8gPoSlI0c36KRILSAWdS5L0pNrydzcmPzYBX6MOqiUyLRqCKrWJIB+loam+jjiOO
+	9i4DZxXjV3YyS+2iGox2s8FhKrSg==;
+Received: from submission.mxroute.com
+	by sunfire.mxrouting.net with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.2)
+	(envelope-from <oss@bydra.dev>)
+	id 1xjbDg-0000000EP67-3Jwo;
+	Fri, 01 Jan 2027 12:54:53 +0100
+From: Dra <oss@bydra.dev>
+To: SignKirigami <prcups@krgm.moe>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 4/4] clk: qcom: rpmh: Add Netrani clock resources
+Date: Fri,  1 Jan 2027 22:54:41 +1100
+Message-ID: <20270101115442.37233-1-oss@bydra.dev>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261230-netrani-clock-v3-v4-4-d9c833c70099@krgm.moe>
+References: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe> <20261230-netrani-clock-v3-v4-4-d9c833c70099@krgm.moe>
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,23 +89,25 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: oss@bydra.dev
 
-On Thursday, December 31st, 2026 at 4:45 AM, Sasha Levin <sashal@kernel.org=
-> wrote:
-> Yes please, and a v3 for 6.12 as well.
+Hi SignKirigami,
 
-v3 of all three series will follow later. The 6.12 one matches the 6.6 seri=
-es,
-without ee43bade37c4 and 62fd917f6d2d, and with the fix for the
-HCI_UNREGISTER race.
+> +static struct clk_hw *netrani_rpmh_clocks[] = {
 
-> Could you also report the hang to linux-bluetooth with your reproducer,
-> or send a fix there?
+All 13 populated entries match Motorola's parrot_rpmh_clocks[] [1],
+including the clock IDs, resources, dividers and active-only variants.
+In particular, LN_BB_CLK2 uses lnbclka2 divided by 4 and LN_BB_CLK3
+uses lnbclka3 divided by 2.
 
-I sent a fix to linux-bluetooth:
-https://lore.kernel.org/all/20270101110226.3329362-1-arsenova@a7snv.com/
+The additions to clk-rpmh.c are unchanged from v3. It looks like
+Konrad's Reviewed-by [2] got dropped in the resend.
+
+I compared the sources with help from Claude Code and Codex.
+
+[1] https://github.com/MotorolaMobilityLLC/kernel-msm/blob/b51ed36a9427c98d59eec120854b9c68611fdefe/drivers/clk/qcom/clk-rpmh.c#L876-L895
+[2] https://lore.kernel.org/all/59c63049-8996-4b07-b3b9-928c810f928c@oss.qualcomm.com/
 
 Thanks,
-Yun
+Dra
