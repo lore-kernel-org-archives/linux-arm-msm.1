@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798809010;
-	b=jpuNlfkwG44BfyTNGO5FQqlT35tZyUj+nR2flPq+CFfEMajr5wvYG3WNG4ZHFP9EzK2I
-	 SO5CQ2cVbXBKtVI0EVtZIF+u+ry1u2/KY8urcDAFHNbRedld7t+mJOiUPH7/vCKjm8Fyo
-	 Iufr7AFdpuqbby8is4TKG15u+fPjejtgJ/H+vqLBEw6R6JlsSAwoiYwkZjc/E60WqRTOh
-	 AFZU5YMUqH7B2J0W5CytAwKy/MH14iQhuEh+25l24t7PyMy59xElZEfoclJBKolA1I5TD
-	 pY1pIXPPxNWABbMHK/7swULcDjKF7h8BLMDucJMLQZVw/CByCiMIudwlYL6A2uS7Lpw==
+	t=1798813991;
+	b=orLHkXVrIn9Hqccxx/eKkK4UqKyAZ28kEOYO9VADNVUu+o2ayF0E/CLdLslq/WRSOFMB
+	 nTu0M0XYEWeqekdEBv3qcQmbQJyGPbyagC6jjtEMcGyakEHuSYeDSB4PQt4+XIc8GsMmK
+	 vrjELttPZOT7BhvfdPI3ru3y04y3Z8osmigY4R7d5sKaKd9DHTbC7EB6TkjnBNkVp0ax9
+	 8pDi3iRDdPqdKOJ8wtThtMZmor6tCEKVMgh+QR58kGqs9aiieSzOnP4gCvs5OPeccpGsK
+	 Et1BrJU1QKog7fFH2tptJeCxH11QFB767MfmkfmErVi1R5CqDY/vyGNM272+oliQkFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798809010;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=hMHhM01S3TIj0L4UCacLpjpB8AK05wG2tEvY+BJ/3JE=;
-	b=AbzrodbNP2Rs1sGh8B3a7+uEQI9Y9dtgrRnXRIOyBJPcwnibcy1AOBt4vENIfqLQoE78
-	 ugX6oAxRmNJp2Nn816iBkr59JOgJu73QfdVgI6iVo4jowIhrpPkdELxM9PgskbB93wSat
-	 Ve/fkW8d3bw+cS6hz0lDvd71/CXi7Q9BM/zk76tBlfSBsT/lke//XoUyn8N9508Jsk4Lc
-	 73b+38G1BllwXkva6k+rciEfNz6qfu3UtzsWFoNS5SM5DLUqUGsxyqPlOvN2Cm2ER5Mpp
-	 36CtaetKDgseD6OCQdKgDAC88TjLlIYY8ssNfynx/PPCY3WQdBRMjUMb5w2mH2V4BLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813991;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=uVS67kebgBMn/LD4uGJGEjRNIhCr83q7KXocpot9dKc=;
+	b=cnXnck9mqxMYWNUHBKiFuSrhMhP3FswThbmZsM3xLz4lS/zP4WsyRbQq5uci1b+3fRhw
+	 K22Qh/VOS3KUBDum2u5TS4PDT47CnsYgaJ4SFfW+S9w0gw6tts3wVqI7saaHqTZbAVeYW
+	 6pkclLe4yxZgHuyGXmULB1itiY3Cw5/q+Bmb50+ymQunCdN6HrgmoXHIZK7jpyaKeZFBT
+	 NkGdxn0TZuD+YJ8uTVNtqxrY5G9WDtoYOg7tadLGp3OQmQDiV1DfwZpGJeuOamyic8sJS
+	 Xbsc4H4YMkjEvmiUGKbL15PSAq0hiCFyhrXV/V1AR7HX9+ZPVnRRHfx2sO3iqHMLxqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=K1wbbIAk;
-	arc=none smtp.remote-ip=109.224.244.21
-Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAE7606A684
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 13:10:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDAE7606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=o4V97q6t;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EF210606A68D;
+	Fri,  1 Jan 2027 14:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF210606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=K1wbbIAk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798809007; x=1799068207;
-	bh=hMHhM01S3TIj0L4UCacLpjpB8AK05wG2tEvY+BJ/3JE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=K1wbbIAkpPswghXsYhQFHky5BP/vUa4ywIaoj4970No8Jg0t4/DZPJWrrSPIIS86H
-	 Mjr3fwOaaQoTrIkBVUG07zYUR2vd+hR20wTnTRVNwix2q1p9XlnyYlQHl9vFKMEMjs
-	 +K/YWmpAf/Bil36TDK3kjpt2R78vjT7nSg8JqNK23dGh38adGDaGYLk/y4UA9zleP3
-	 0ds/n4480Esq+OK+GQNl61K94wdf2Khoc/L9TatofdKxpiZpP8Zyc3VQBHl3G9uYH2
-	 ObTRk+y7/pqzgt5DAyxk4TwFzNgkBkuBE9cs9YANSWteGiX7mK6jJMBWP5HEeLSzmj
-	 N1YYHJ6CCuO7w==
-Date: Fri, 01 Jan 2027 13:10:01 +0000
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-Subject: [PATCH 6.1.y v3 3/3] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-Message-ID: <20270101130909.3415159-4-arsenova@a7snv.com>
-In-Reply-To: <20270101130909.3415159-1-arsenova@a7snv.com>
-References: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com> <2026-12-30-1-daily-reply-0001@kernel.org> <20270101130909.3415159-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 75913c42cfcdb21a5f37d24e549da9c1f3be950b
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=o4V97q6t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=uVS67kebgBMn/LD4uGJGEjRNIhCr83q7KXocpot9dKc=;
+	b=o4V97q6tH6pKKBTYDkK2OiHX4/ccqVPuwZbX5JmdsNuX66qvH2in5csVRrE15n
+	Wig4A3/4+zwBznEKZscLZdo40I7nwenHK3yPLxRg1mtwzG/EOWO4sp3x3RcsH3cG
+	DnvK3YydaYNHt4S/P70OKMjDrLDxuxLYL66b3DIwDUPMo=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgB3bRgeuTdrtzaWAA--.56865S2;
+	Fri, 01 Jan 2027 22:33:02 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.181.6.113])
+	by mtasvr (Coremail) with SMTP id _____wDHAN0SuTdrZcwuAQ--.48187S3;
+	Fri, 01 Jan 2027 22:33:00 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
+ Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] backlight: qcom-wled: disable OVP IRQ outside wled->lock
+Date: Fri, 01 Jan 2027 22:32:45 +0800
+Message-ID: <179881396506.30927.16467473423046714002@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -64,124 +62,356 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID:Bw4BCgB3bRgeuTdrtzaWAA--.56865S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWfGr17XFWfGF1rWFyfZFy5Jwb_yoWDZF48pa
+	y2ya4ktrWFqrWv9r1UJw17Xr15Wr409rWUGr4kGa47Zw15Arn3WF1fZa4a9FyxXr9rXa9I
+	9F40qFs5uF4UAr7anT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
+	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcTCGs2djYZ1wAAsN
 
-From: Michael McAllister <me@michaelmcallister.org>
+wled_update_status() and wled_short_irq_handler() hold wled->lock across
+wled_module_enable(wled, false), which calls cancel_delayed_work_sync()
+and synchronous disable_irq(wled->ovp_irq). Meanwhile, the threaded OVP
+handler wled_ovp_irq_handler() acquires wled->lock to run
+wled_auto_string_detection(). This creates an AB-BA deadlock when an OVP
+interrupt fires concurrently with a disable or short-circuit recovery.
 
-commit 0b70f26a31f3ffd2e4fa3f29f23a0da86dcb1bf5 upstream.
+Introduce an outer mutex wled->enable_lock to serialize module enable and
+OVP IRQ lifecycle transitions, enforcing the lock hierarchy:
 
-Unregister frees hu->tx_skb before hci_unregister_dev() waits for an
-in-flight HCI close or reset. That path can still flush the same frame,
-causing a use-after-free or double free.
+  wled->enable_lock -> {wled->ovp_work, wled->ovp_irq} -> wled->lock
 
-Unregister HCI first, before clearing protocol readiness and cancelling
-write_work. Skip the HCI flush and close callbacks during unregister;
-the transport teardown frees the frame and closes the protocol and port
-once setup and HCI close have finished.
+Move wled_ovp_work scheduling and synchronous disable_irq(wled->ovp_irq)
+into a new wled_ovp_irq_enable() helper called under wled->enable_lock
+only after releasing wled->lock. Track wled->enabled (under wled->lock)
+and wled->ovp_irq_enabled (under wled->enable_lock) so IRQ enable and
+disable remain balanced across error paths.
 
-Flush controller TX after stopping UART work, before protocol and port
-close, so previously accepted bytes are discarded rather than drained.
+In wled_ovp_irq_handler(), acquire wled->lock before reading INT_RT_STS
+and FAULT_STATUS, bail out early if !wled->enabled or
+wled->disabled_by_short, and when wled_auto_string_detection() sets
+wled->disabled_by_short (and clears wled->enabled) because no valid sink
+remains, disable the OVP IRQ with disable_irq_nosync(irq) after dropping
+wled->lock so irq_finalize_oneshot() leaves it masked.
 
-Fixes: 21139b3ac62a ("Bluetooth: hci_serdev: Fix use-after-free in hci_uart=
-_unregister_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ ee43bade37c4 and 62fd917f6d2d are not in this tree, they need
-  disable_work(). Split __hci_uart_flush() out of hci_uart_flush(), as
-  62fd917f6d2d does, so that hci_uart_close() checks HCI_UNREGISTER only
-  once and never closes the port without flushing it. ]
-Signed-off-by: Yun Wang <arsenova@a7snv.com>
+In wled_configure_ovp_irq(), request the OVP IRQ with IRQF_NO_AUTOEN
+under wled->enable_lock before publishing wled->ovp_irq and enabling it
+if the module is already lit, avoiding probe-time races with the short
+IRQ handler.
+
+Found by code inspection on v7.4-rc4 and compile-tested only (no
+Qualcomm WLED hardware available).
+
+Fixes: 8663c188beea ("backlight: qcom-wled: Add auto string detection logic")
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 ---
- drivers/bluetooth/hci_serdev.c | 29 ++++++++++++++++++++++-------
- 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.=
-c
-index 57836a3e4ad1..16316d569a5a 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -91,7 +91,7 @@ static void hci_uart_write_work(struct work_struct *work)
- /* ------- Interface to HCI layer ------ */
-=20
- /* Reset device */
--static int hci_uart_flush(struct hci_dev *hdev)
-+static void __hci_uart_flush(struct hci_dev *hdev)
- {
- =09struct hci_uart *hu  =3D hci_get_drvdata(hdev);
-=20
-@@ -102,12 +102,20 @@ static int hci_uart_flush(struct hci_dev *hdev)
- =09}
-=20
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
--=09=09return 0;
-+=09=09return;
-=20
- =09/* Flush any pending characters in the driver and discipline. */
- =09serdev_device_write_flush(hu->serdev);
-=20
- =09hu->proto->flush(hu);
+Changes in v2:
+- Redesign the fix to keep synchronous disable_irq(wled->ovp_irq) outside
+  wled->lock using an outer wled->enable_lock mutex instead of switching
+  wled_module_enable() to disable_irq_nosync(). This avoids letting
+  wled_ovp_work() unmask the IRQF_ONESHOT IRQ while an in-flight OVP
+  handler is still running.
+- Track wled->enabled and wled->ovp_irq_enabled to keep IRQ enable/disable
+  balanced across regmap error paths and short-handler failures.
+- Read INT_RT_STS and FAULT_STATUS under wled->lock after checking
+  wled->enabled && !wled->disabled_by_short, and disable the OVP IRQ when
+  auto-detection locks out the module with no valid sinks.
+- Request the OVP IRQ with IRQF_NO_AUTOEN under wled->enable_lock during
+  probe to avoid racing with the short IRQ handler.
+- Link: https://lore.kernel.org/all/179790943910.243262.4702627617872226981@whu.edu.cn/
+ drivers/video/backlight/qcom-wled.c | 121 +++++++++++++++++++++-------
+ 1 file changed, 90 insertions(+), 31 deletions(-)
+
+diff --git a/drivers/video/backlight/qcom-wled.c b/drivers/video/backlight/qcom-wled.c
+index a95eb6736..19e23f88d 100644
+--- a/drivers/video/backlight/qcom-wled.c
++++ b/drivers/video/backlight/qcom-wled.c
+@@ -183,6 +183,7 @@ struct wled {
+ 	struct device *dev;
+ 	struct regmap *regmap;
+ 	struct mutex lock;	/* Lock to avoid race from thread irq handler */
++	struct mutex enable_lock;	/* Serializes module enable and OVP IRQ */
+ 	ktime_t last_short_event;
+ 	ktime_t start_ovp_fault_time;
+ 	u16 ctrl_addr;
+@@ -194,6 +195,8 @@ struct wled {
+ 	u32 short_count;
+ 	u32 auto_detect_count;
+ 	u32 version;
++	bool enabled;
++	bool ovp_irq_enabled;
+ 	bool disabled_by_short;
+ 	bool has_short_detect;
+ 	bool cabc_disabled;
+@@ -341,6 +344,33 @@ static void wled_ovp_work(struct work_struct *work)
+ 	enable_irq(wled->ovp_irq);
+ }
+ 
++static void wled_ovp_irq_enable(struct wled *wled, bool enable)
++{
++	lockdep_assert_held(&wled->enable_lock);
++
++	if (wled->ovp_irq <= 0)
++		return;
++
++	if (enable) {
++		/*
++		 * The hardware generates a storm of spurious OVP
++		 * interrupts during soft start operations. So defer
++		 * enabling the IRQ for 10ms to ensure that the
++		 * soft start is complete.
++		 */
++		if (!wled->ovp_irq_enabled) {
++			wled->ovp_irq_enabled = true;
++			schedule_delayed_work(&wled->ovp_work, HZ / 100);
++		}
++	} else {
++		if (wled->ovp_irq_enabled) {
++			wled->ovp_irq_enabled = false;
++			if (!cancel_delayed_work_sync(&wled->ovp_work))
++				disable_irq(wled->ovp_irq);
++		}
++	}
 +}
 +
-+static int hci_uart_flush(struct hci_dev *hdev)
-+{
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
-+
-+=09__hci_uart_flush(hdev);
-=20
- =09return 0;
+ static int wled_module_enable(struct wled *wled, int val)
+ {
+ 	int rc;
+@@ -355,20 +385,7 @@ static int wled_module_enable(struct wled *wled, int val)
+ 	if (rc < 0)
+ 		return rc;
+ 
+-	if (wled->ovp_irq > 0) {
+-		if (val) {
+-			/*
+-			 * The hardware generates a storm of spurious OVP
+-			 * interrupts during soft start operations. So defer
+-			 * enabling the IRQ for 10ms to ensure that the
+-			 * soft start is complete.
+-			 */
+-			schedule_delayed_work(&wled->ovp_work, HZ / 100);
+-		} else {
+-			if (!cancel_delayed_work_sync(&wled->ovp_work))
+-				disable_irq(wled->ovp_irq);
+-		}
+-	}
++	wled->enabled = !!val;
+ 
+ 	return 0;
  }
-@@ -144,10 +152,13 @@ static int hci_uart_close(struct hci_dev *hdev)
-=20
- =09BT_DBG("hdev %p", hdev);
-=20
-+=09if (hci_dev_test_flag(hdev, HCI_UNREGISTER))
-+=09=09return 0;
+@@ -477,8 +494,10 @@ static int wled_update_status(struct backlight_device *bl)
+ {
+ 	struct wled *wled = bl_get_data(bl);
+ 	u16 brightness = backlight_get_brightness(bl);
++	bool toggle_enable = false;
+ 	int rc = 0;
+ 
++	mutex_lock(&wled->enable_lock);
+ 	mutex_lock(&wled->lock);
+ 	if (brightness) {
+ 		rc = wled->wled_set_brightness(wled, brightness);
+@@ -514,12 +533,16 @@ static int wled_update_status(struct backlight_device *bl)
+ 			dev_err(wled->dev, "wled enable failed rc:%d\n", rc);
+ 			goto unlock_mutex;
+ 		}
++		toggle_enable = true;
+ 	}
+ 
+ 	wled->brightness = brightness;
+ 
+ unlock_mutex:
+ 	mutex_unlock(&wled->lock);
++	if (toggle_enable)
++		wled_ovp_irq_enable(wled, !!brightness);
++	mutex_unlock(&wled->enable_lock);
+ 
+ 	return rc;
+ }
+@@ -590,13 +613,17 @@ static irqreturn_t wled_short_irq_handler(int irq, void *_wled)
+ 	int rc;
+ 	s64 elapsed_time;
+ 
+-	wled->short_count++;
++	mutex_lock(&wled->enable_lock);
+ 	mutex_lock(&wled->lock);
++	wled->short_count++;
+ 	rc = wled_module_enable(wled, false);
+ 	if (rc < 0) {
+ 		dev_err(wled->dev, "wled disable failed rc:%d\n", rc);
+-		goto unlock_mutex;
++		mutex_unlock(&wled->lock);
++		goto unlock_enable;
+ 	}
++	mutex_unlock(&wled->lock);
++	wled_ovp_irq_enable(wled, false);
+ 
+ 	elapsed_time = ktime_us_delta(ktime_get(),
+ 				      wled->last_short_event);
+@@ -606,19 +633,26 @@ static irqreturn_t wled_short_irq_handler(int irq, void *_wled)
+ 	if (wled->short_count > WLED_SHORT_CNT_MAX) {
+ 		dev_err(wled->dev, "Short triggered %d times, disabling WLED forever!\n",
+ 			wled->short_count);
++		mutex_lock(&wled->lock);
+ 		wled->disabled_by_short = true;
+-		goto unlock_mutex;
++		mutex_unlock(&wled->lock);
++		goto unlock_enable;
+ 	}
+ 
+ 	wled->last_short_event = ktime_get();
+ 
+ 	msleep(WLED_SHORT_DLY_MS);
++	mutex_lock(&wled->lock);
+ 	rc = wled_module_enable(wled, true);
+-	if (rc < 0)
++	mutex_unlock(&wled->lock);
++	if (rc < 0) {
+ 		dev_err(wled->dev, "wled enable failed rc:%d\n", rc);
++		goto unlock_enable;
++	}
++	wled_ovp_irq_enable(wled, true);
+ 
+-unlock_mutex:
+-	mutex_unlock(&wled->lock);
++unlock_enable:
++	mutex_unlock(&wled->enable_lock);
+ 
+ 	return IRQ_HANDLED;
+ }
+@@ -736,6 +770,7 @@ static void wled_auto_string_detection(struct wled *wled)
+ 	if (!sink_valid) {
+ 		dev_err(wled->dev, "No valid WLED sinks found\n");
+ 		wled->disabled_by_short = true;
++		wled->enabled = false;
+ 		goto failed_detect;
+ 	}
+ 
+@@ -891,15 +926,20 @@ static int wled_auto_detection_at_init(struct wled *wled)
+ static irqreturn_t wled_ovp_irq_handler(int irq, void *_wled)
+ {
+ 	struct wled *wled = _wled;
++	bool disable_ovp = false;
+ 	int rc;
+ 	u32 int_sts, fault_sts;
+ 
++	mutex_lock(&wled->lock);
++	if (!wled->enabled || wled->disabled_by_short)
++		goto unlock_mutex;
 +
- =09if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
- =09=09return 0;
-=20
--=09hci_uart_flush(hdev);
-+=09__hci_uart_flush(hdev);
- =09hdev->flush =3D NULL;
-=20
- =09/* When QUIRK HCI_QUIRK_NON_PERSISTENT_SETUP is set by driver,
-@@ -402,6 +413,10 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09/* Wait for init_ready to finish to prevent registration races */
- =09cancel_work_sync(&hu->init_ready);
-=20
-+=09/* Drain HCI setup before clearing protocol readiness. */
-+=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+=09=09hci_unregister_dev(hdev);
+ 	rc = regmap_read(wled->regmap,
+ 			 wled->ctrl_addr + WLED3_CTRL_REG_INT_RT_STS, &int_sts);
+ 	if (rc < 0) {
+ 		dev_err(wled->dev, "Error in reading WLED3_INT_RT_STS rc=%d\n",
+ 			rc);
+-		return IRQ_HANDLED;
++		goto unlock_mutex;
+ 	}
+ 
+ 	rc = regmap_read(wled->regmap, wled->ctrl_addr +
+@@ -907,7 +947,7 @@ static irqreturn_t wled_ovp_irq_handler(int irq, void *_wled)
+ 	if (rc < 0) {
+ 		dev_err(wled->dev, "Error in reading WLED_FAULT_STATUS rc=%d\n",
+ 			rc);
+-		return IRQ_HANDLED;
++		goto unlock_mutex;
+ 	}
+ 
+ 	if (fault_sts & (WLED3_CTRL_REG_OVP_FAULT_BIT |
+@@ -917,12 +957,17 @@ static irqreturn_t wled_ovp_irq_handler(int irq, void *_wled)
+ 
+ 	if (fault_sts & WLED3_CTRL_REG_OVP_FAULT_BIT) {
+ 		if (wled->wled_auto_detection_required(wled)) {
+-			mutex_lock(&wled->lock);
+ 			wled_auto_string_detection(wled);
+-			mutex_unlock(&wled->lock);
++			disable_ovp = wled->disabled_by_short;
+ 		}
+ 	}
+ 
++unlock_mutex:
++	mutex_unlock(&wled->lock);
 +
- =09proto_ready =3D test_bit(HCI_UART_PROTO_READY, &hu->flags);
- =09if (proto_ready) {
- =09=09/* Clear HCI_UART_PROTO_READY under the write lock so a
-@@ -423,16 +438,16 @@ void hci_uart_unregister_device(struct hci_uart *hu)
- =09cancel_work_sync(&hu->write_work);
-=20
- =09/* Free any partially transmitted frame left over by write_work now
--=09 * that the transmit path is fully quiesced. hci_uart_close() would
--=09 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+=09 * that the transmit path is fully quiesced. The HCI close and flush
-+=09 * callbacks leave transport teardown to us during unregister.
- =09 */
- =09if (hu->tx_skb) {
- =09=09kfree_skb(hu->tx_skb);
- =09=09hu->tx_skb =3D NULL;
- =09}
-=20
--=09if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--=09=09hci_unregister_dev(hdev);
-+=09if (proto_ready)
-+=09=09serdev_device_write_flush(hu->serdev);
-=20
- =09/* Close the protocol before freeing hdev (intrinsically purges queues)=
-.
- =09 * Some protocol close handlers (e.g. qca_close) may still access the
---=20
-2.98.0
-
++	if (disable_ovp)
++		disable_irq_nosync(irq);
++
+ 	return IRQ_HANDLED;
+ }
+ 
+@@ -1683,24 +1728,36 @@ static int wled_configure_ovp_irq(struct wled *wled,
+ 				  struct platform_device *pdev)
+ {
+ 	int rc;
++	int irq;
++	bool enable_ovp;
+ 
+-	wled->ovp_irq = platform_get_irq_byname(pdev, "ovp");
+-	if (wled->ovp_irq < 0) {
++	irq = platform_get_irq_byname(pdev, "ovp");
++	if (irq < 0) {
+ 		dev_dbg(&pdev->dev, "OVP IRQ not found - disabling automatic string detection\n");
+ 		return 0;
+ 	}
+ 
+-	rc = devm_request_threaded_irq(wled->dev, wled->ovp_irq, NULL,
+-				       wled_ovp_irq_handler, IRQF_ONESHOT,
++	mutex_lock(&wled->enable_lock);
++	rc = devm_request_threaded_irq(wled->dev, irq, NULL,
++				       wled_ovp_irq_handler,
++				       IRQF_ONESHOT | IRQF_NO_AUTOEN,
+ 				       "wled_ovp_irq", wled);
+ 	if (rc < 0) {
+-		wled->ovp_irq = 0;
++		mutex_unlock(&wled->enable_lock);
+ 		return 0;
+ 	}
+ 
++	mutex_lock(&wled->lock);
++	wled->ovp_irq = irq;
++	enable_ovp = wled->enabled && !wled->disabled_by_short;
++	mutex_unlock(&wled->lock);
++
+ 	/* Keep the OVP irq disabled until the module is enabled */
+-	if (!wled->brightness)
+-		disable_irq(wled->ovp_irq);
++	if (enable_ovp) {
++		wled->ovp_irq_enabled = true;
++		enable_irq(wled->ovp_irq);
++	}
++	mutex_unlock(&wled->enable_lock);
+ 
+ 	return 0;
+ }
+@@ -1740,6 +1797,7 @@ static int wled_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	mutex_init(&wled->lock);
++	mutex_init(&wled->enable_lock);
+ 	rc = wled_configure(wled);
+ 	if (rc)
+ 		return rc;
+@@ -1799,6 +1857,7 @@ static int wled_probe(struct platform_device *pdev)
+ 		return rc;
+ 
+ 	wled->brightness = rc;
++	wled->enabled = !!rc;
+ 
+ 	rc = wled_configure_short_irq(wled, pdev);
+ 	if (rc < 0)
+-- 
+2.43.0
 
