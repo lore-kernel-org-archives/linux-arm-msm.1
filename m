@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798796138;
-	b=OaM5LQR3ClPqwfg0AVktpPzTf9sDgyQSbnbIkF896a1ocPZPA78mtNc1uaHd2XEkbYKF
-	 XjdACHIWAOZvySH7/pcTbZDMlbELvrgFxGmmdOPvQVPc4JP+TWGXuBdJCdfqQoQMQo9WC
-	 3NwJgDVwzFqs+u+Q828VWCOZb3YXs41ZMae0XLoKR49lGxhbutwz9b6oFuwx53fjYWxnD
-	 1PzapYvF+JdreW0RloA5wasBLAkJv8ftWZfsTqHrAG0fpsQlOnDFAMqlpl+nWwEksUYXe
-	 se2NO8zNcJWTi4cQkeJHnv/Z7n/DGMfpurj7Ij1GwFj/sw2SZu66dHkaVkYqwBXwoyw==
+	t=1798801869;
+	b=V2Ld9B2l5WfBuPlYa694pg327gqZOcbw4VwR0uDCPgh4KLITW6J7iRIda/pBQdNnq6OJ
+	 xaywH/3xUcz/whC2pEXPEDK8JrnWQlIt2yatyzGgFymnyxcFTd3BZK3Ab0o271Z9gKOFc
+	 Nv+08Xh2je8rKkr4suUl7jHspELuJBrvB/ZothMDgZ01UP7YexRz/LzdB1ea2CWZBl4pb
+	 EFTB5OkrwK1GOELHgqWtgDIZqtef14bjhkHoshv4d4ebm5RObh5LjD9ly10T6WfFpbcrr
+	 SCz4HjhKzZSpoE7dN9UiaUm7X6r+6XBPK20P63vwfuiK7YJ3l2cZrkrHGJaKz6dCm4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798796138;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+AV1jXXlruhm5EVnWWTMQX6lGjaJCFW4PiECD3CRg7I=;
-	b=Dw2uH+N6RjANLL7Z1pDBllRe/XTf8qhsNZSHXn2xn5o0wXRxhS++iMrvZ+OmJByqCnGz
-	 3WovKJJnCUu9p9lr2c+ImWDMgUAPoPFsVB2qTE1OZZYVHWEpIMtLR+Mu1QjpRqWHIma9i
-	 VJ4jr3P8ubFHEOOWUu+zhtbA+6z/Dyu4jjn9RlrIgqFgM+cRU4DIGHzsfiuLyO2cCoLD6
-	 w05ZtHNfpFFAoiOA79zcaPoEXUdit1bZUPNei8wtp1imzPYniG7i1ECodbNjWlEN3TCbA
-	 hDFnEWyH93E1xqT6WGfglZryeg2PYdGMgPn8Jb7Ud0T8RvSIQ27meeTr8YqLj7YWhRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798801869;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BJ2UuTIEJr6UVrzTRvDWnL1yMtl4dgoLULIe6jqNbhw=;
+	b=U8PO0Kb6ml3+EpKUWG41dl9tzYj3vqf4/GV5R7KNenm+w+uYW19ZOvsSOytSzXaa6GXy
+	 Lz62EgnFvkoz1fEvNjHs6lUYG/VHggJyjrbNuqv8/8jCvUwx1UNnqhCa96UbYdhmJLbvM
+	 oxyhO24+epP+IwJzb06TlPXaVincDrOCfPb4NCyAJTxbfG38QGFJ4RbcAaTaaSYLkDM80
+	 SuFIMc4Pud62EIfpGJTLBO1sK5Zm6VNde3iI+jn4k7ccInuTKNkwym8m70dCxxCINnFks
+	 Oqgf4kRmLbbPr6zxknoDQvWQcPVc3dG/pjnb8OmKFiqkSm0OkvheVsJiQmm3F+hzEFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="qZ2/JwDf";
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7FCB6606A31F;
-	Fri,  1 Jan 2027 09:35:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FCB6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XgXw0EGr;
+	arc=none smtp.remote-ip=79.135.106.26
+Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0BB606A685
+	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 11:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F0BB606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=qZ2/JwDf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=+AV1jXXlruhm5EVnWWTMQ
-	X6lGjaJCFW4PiECD3CRg7I=; b=qZ2/JwDflOmKclTSgwAsWsXp4pkhmNVcIk+dn
-	HlPn3kviMeIry/dqJ540I9XJUlbVuzhRFjLJ3tt3KB3GZHskb942y7Uf3pPhnHQu
-	z728qfA/vOYCymSOQyRgJhXM1tNWAVPZjMv/IzYX67PgrMECOVFWiSv8FBNZh7Wl
-	gFN6/Q=
-Received: from [127.0.1.1] (unknown [114.214.188.54])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXljpZczdrpXC5AQ--.653S2;
-	Fri, 01 Jan 2027 17:35:21 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Thinh.Nguyen@synopsys.com
-Cc: gregkh@linuxfoundation.org, linux-usb@vger.kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, balbi@kernel.org,
- heikki.krogerus@linux.intel.com
-Subject: Re: [PATCH v19 0/3] usb: roles: support two connectors sharing one HS
- data bus
-Date: Fri, 01 Jan 2027 17:35:21 +0800
-Message-ID: <179879612125.2089501.12681367444182852555@mail.ustc.edu.cn>
-In-Reply-To: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=XgXw0EGr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1798801864; x=1799061064;
+	bh=BJ2UuTIEJr6UVrzTRvDWnL1yMtl4dgoLULIe6jqNbhw=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=XgXw0EGr+t23XMmJWDgXCLGinp2p1W4BVtHBnGylH40pKpvaiWaYndikoIbyEPyqh
+	 qggTyh2SFPMN8P3q2B5m1w4nKgA3bZ9dfFBK4VglLvCIk1eFHmZvn4hkmXnu9qH+wX
+	 T049H1N1Hq8rbCKcOKMQgshRigraZSzZ2078Lju73h1pclTmSfFioS2GDJewESFxDY
+	 BigXmq0X4knrqX+FhaPpzRqVbWA2wC5rRiETjCPdZ2AMKkFwZl/9AgAvmOWzO2tQD2
+	 el4vSk7z1DNB/oV5GwunFpH/kllH3uDuU2ATYekKW8j2HTsIdUrOwjQfcf69RMDFdW
+	 LgaMxdP4Ogzkg==
+Date: Fri, 01 Jan 2027 11:10:55 +0000
+To: Sasha Levin <sashal@kernel.org>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: stable@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Marcel Holtmann <marcel@holtmann.org>, Bartosz Golaszewski <brgl@kernel.org>, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, ZhaoJinming <zhaojinming@uniontech.com>, Michael McAllister <me@michaelmcallister.org>, Ibrahim Abdelkader <iabdelka@qti.qualcomm.com>, linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, regressions@lists.linux.dev, Zhao Li <enderaoelyther@gmail.com>, Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Subject: Re: [PATCH 6.12.y v2 0/5] Bluetooth: hci_serdev: fix hang when unbinding during setup
+Message-ID: <zrEfKg5xM-EaG89cs8HCYuZson2up7ytgBb9QO4hz28SPfQ4n9SlcymCnsNEvVWMvSY1Fh4yNj4nKfD99I2rVWklqsmplR7bIflexByFqfo=@a7snv.com>
+In-Reply-To: <2026-12-30-1-daily-reply-0001@kernel.org>
+References: <mjDo960Edrk-ApEpEpPDNxU3JgaJ6m3yYhLQxHYvi-ocfRrny8YvCImbSQCMkspnAcpGh3uTe5udsN76UBmzkQ2jEtJXWkYNHwMtOOFHK70=@a7snv.com> <2026-12-30-1-daily-reply-0001@kernel.org>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 97a9627318b227d134b32b5b83d21da4782be1ec
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -65,32 +64,23 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgAXljpZczdrpXC5AQ--.653S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYH7k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j
-	6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gc
-	CE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxI
-	r21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87
-	Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7Cj
-	xVA2Y2ka0xkIwI1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxAqzxv26xkF7I0En4
-	kS14v26r1q6r43MxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
-	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrw
-	CI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI
-	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z2
-	80aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8xsqJUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARESB2s1lCiQ9gAnsm
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> The NCM gadget enumerated at high speed on both ports. During three
-> port changes in device mode, kprobes showed no gadget reinitialization
-> or DWC3 soft reset. In host mode, the same flash drive enumerated at
-> SuperSpeed on port 0 and high speed on port 1.
+On Thursday, December 31st, 2026 at 4:45 AM, Sasha Levin <sashal@kernel.org=
+> wrote:
+> Yes please, and a v3 for 6.12 as well.
 
-Please hold off on v19. The tests didn't establish that the first
-session ended before a waiting port took over. In patch 3,
-usb-hs-mux.c:126 switches D+/D- before the role check at line 140.
-If both ports request the same role, the controller isn't notified.
+v3 of all three series will follow later. The 6.12 one matches the 6.6 seri=
+es,
+without ee43bade37c4 and 62fd917f6d2d, and with the fix for the
+HCI_UNREGISTER race.
 
-Assisted-by: pi coding agent (LLM) for test review and drafting
+> Could you also report the hang to linux-bluetooth with your reproducer,
+> or send a fix there?
 
+I sent a fix to linux-bluetooth:
+https://lore.kernel.org/all/20270101110226.3329362-1-arsenova@a7snv.com/
+
+Thanks,
+Yun
