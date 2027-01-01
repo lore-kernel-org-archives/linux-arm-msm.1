@@ -1,57 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798829947;
-	b=a7ya7tj9OzsduFtEG4YNW0CqwGmApv8HsXkRD1NceLVn3rUm901NgbOdWfOJRuHKqyLh
-	 L4oPu4uKOoMlPJE4fZNqq7OlRfOqQ5nsMV35CIQiw6NvrOM3YE7gLviiojndQHYnbq6oS
-	 2Qo+84O2MCREfENHI8k8rHd/t2mpp5DvwVKCFXNoyNVVwRFMBa/3ehQmtEMUKPoQh1sEc
-	 p5iGmTcDeRKMu5LCWs0pf7QBH6TqSOje2oMXDfBDVPkYdL9vjjFxtmY6zoOhet42hCkLN
-	 kvcPlW4xn99QUIV3haYWKt3rlO+CM4+mB851Q0iFt1qihwUOpTUt0lR4cNYNj3kFkNg==
+	t=1798830518;
+	b=v4AMY3Wy8wATyjJVaoQ7LpDsMZWA9P//cE3ylan2g2ERlXsVut1KbzEcX+lPJUlPYtyf
+	 pRjXU9hAI0v7IVSL+FwNgJL9d+FYVH9Xvph0FadAcTw3e2KbW6J/syibUnQP71p1Qr269
+	 4Tlc/7LVpfqFe/1JytrWnn36f7iWbITqLyZRW7Jkgsgaj1ygicddMcsfKNSCezxpL9wle
+	 r0A5FrPDdTYuN/3c2VOZTrF/GgZ2JuX6gQB36HUCwT8mPcqcxkfSPc3yG7Vmu0YhQp5Az
+	 Twq4NxNpJHRI2FQo8u46brtSn7FoGCuPtdh3HbABTxF2kUtqLfAWIWfu2P/WKAJdbHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798829947;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oQE4/F0oCJ/zGHwsNo7hXI2OBp44QI+DXtsO1AoMz68=;
-	b=5tR6ofw0T91OHANH8HsbRud8uxP3dSmhvVYYDMZ0S52/UaP4n1lyZvNQWLW4J8BwPMdT
-	 jUDIxh9+bBIdKuEyWJ9Epdwv42aRSx9jdADMC6iYR6lToif5M8o33TqqjqXT0vFNG7sTK
-	 WowtiFeO92nYf/Ao+7HOxqpJ500gfV04BEkRdtXU3MwpJ9kvRUyqhaSyGnG+ditXPf+SK
-	 Ze0Cvp4NbSKIOuldHRBzquSauhjThEIMbav6bT+F1eeFbeNGG5MX5LC7aECYyn8hTAnDN
-	 s6CedVqnr3Dws3rKHJq2/aGlbyCpXO5fQ2ydwWhNEtRVLlqc/RMsgimdvx+GD0nGTLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798830518;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=B42tFYa3xQdR+a5JiTBShbvEYyEIM5Jh3sGfxIV18DY=;
+	b=PCvIvl8+26D8Gv/Ev0qGYc9j4G9v/keBm/eqtRmaJlFJTvpX+MYN4at62K813IJjrnUT
+	 fZR1XkBUxkk6CO/pPwMUN6xXtNfXcqlTThfs+rGIpecYuo+ZXKUJexd6mjjLyGSzB9uPa
+	 eXy20ViN2JR6jeJk2e2+lpUxoH0tG5p+1/42pyUSw5n5vXcM0jVNav1iAfOlKE1Iv7pvP
+	 EdRP7Pk3+0kgqoA+GEl6f1+8BgiXJV2MZmzPq/ziV4jd0qcBNJ0D9IzWNxxRxgBPaBlub
+	 TUFI+S5i2u4qF0rIQ16LQSKXeia73VA6At25uADK0aLx0AUUE5pyGrpzE8Ks+3ctQSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j7BO/k6C";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CEBfxir6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=asCGlVJL;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1051E606A31F;
-	Fri,  1 Jan 2027 18:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0057A606A683
+	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 19:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0057A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7BO/k6C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1001F000C4;
-	Fri,  1 Jan 2027 18:59:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798829946;
-	bh=oQE4/F0oCJ/zGHwsNo7hXI2OBp44QI+DXtsO1AoMz68=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j7BO/k6CNE+4s6RaJWm4YDBjM1cVIly2VWBymJyxb06q2JiOu4svR6Vnvue0IY0Rg
-	 R13jICQgTWiw0uLROZ/lwdnvtMiUBd21Lqg9PZdMeA644SAZFm/XFojgF/+Hy35SRc
-	 6qZjHQCuJ4yYGOrnNWto3cAp9JXtUuptmIkbxqm4Z+2hQUdnuyEuX/zuKrxRc6XkL/
-	 OTafjbtQw7XhyXzjX6PikiO4BacWs5PFxjyG97kFiU/4a/9HgvSjqnUMMGCYMgiM5p
-	 /WCIQbXSbJAWhN5QS2PEZzZAcURlf4FbTSexhNjUC7toMdrtBaqfotIgGVR/wTGAZl
-	 ld+gMRafEMNZQ==
-Message-ID: <sashiko-outbox-294944@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] soundwire: qcom: quiesce controller IRQs before bus
- deletion
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nicola Nicodemo" <nicola084@gmail.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20270101184239.41819-2-nicola084@gmail.com>
-References: <20270101184239.41819-1-nicola084@gmail.com>
- <20270101184239.41819-2-nicola084@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CEBfxir6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=asCGlVJL
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701IkVYB1743363
+	for <linux-arm-msm@vger.kernel.org>; Fri, 1 Jan 2027 19:08:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=B42tFYa3xQdR+a5JiTBShb
+	vEYyEIM5Jh3sGfxIV18DY=; b=CEBfxir6odLosVojzH5hpUOpB4nGpUE9mLVcX6
+	SH49GAby2lEFURdQPx7muWQoEaXwaKYTOii6/+Dekf+paNn45F0QA5e/vCzdVkKc
+	ZA/W1S/Q9DcbOonmIhVjd504apbm3Y2IwCnSrM4XrEgYmgc/+D0/dJqa4E8sN6DS
+	AhNHTwxdekUtGBjag76W0Qs7EcFCi/qf4IlEPpav+E9Z2+i4uM1HvVXIDaOyjNWX
+	2C0ylB2aTsCRS2NQexXS8BEJBrq6BF3mBHaFhbrYDreITNbl4eMuMYiVKP0eiapG
+	CHAdGvOVtJhmT+gFE+42sT1JqpNRyCddp7BYHVUPKEaie3hQ==
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwcbfmen3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-msm@vger.kernel.org>; Fri, 01 Jan 2027 19:08:30 +0000 (GMT)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8baad909b2dso1860987b3.2
+        for <linux-arm-msm@vger.kernel.org>; Fri, 01 Jan 2027 11:08:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798830509; x=1799435309; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=B42tFYa3xQdR+a5JiTBShbvEYyEIM5Jh3sGfxIV18DY=;
+        b=asCGlVJLu60ZFCXoez89ZDPm1VARJYvp2zGhsc8IUM5zUSdaYKaMzdOA87e2xRuFdn
+         dlVpgGkDh0A7qq4OaAeFfwM28dUDvM5HxP9kiwI/Xy3zssByYMTLqvj1XQ4lf4BtnBlz
+         PEyc/nTuRe1d72ZMOkKzVunuiQvG4IfygqFAxSUbHkhl4Y6jgUcNmpg12LZf06JB8Gzn
+         GWKwracN0ixNmsqKsuZmUMFEMbG16iM48J39A1ZbC1YHf1MC3d+Yme5ci3WbvM+JrDNY
+         owyqED15LLrKGmvHNYF9qzHG0T8z+bNGZbl1pfZ1NSLfZs9KqFYinC7/Yy+n3tWFRrKv
+         BAUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798830509; x=1799435309;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=B42tFYa3xQdR+a5JiTBShbvEYyEIM5Jh3sGfxIV18DY=;
+        b=v/ngHHVo+TcCRbhNJwLoVxpDs+E/TpY9cOOWVAZMDquXUlAQe+YhrAuRlVbBZi4wTc
+         tuMjDHBAQeWEOVlyajXxH8qS89TdbND7DPKLP2c3gKHQwCbuHlBXsi3/l86MuGn78AHk
+         XJIW6wyn/QJbKPdFG75ih7kjtuAlLySbE6R+dUVddgtgXJtubK+2bSrU68ccqxUfZwQE
+         t763PA4DfKVxOPXAUlkvRqFgZV7Lf1lXINmuB8oVIhe0mVP72WHXUNGB9sU2y6io4tlK
+         UbO2FeHUzoFQCpiLsmDg3WSJG6xXCzyNLlVOkpMQCP4ZddHMQIZlbEkvU0Z+0AWcglfe
+         0Y0A==
+X-Forwarded-Encrypted: i=1; AL+hErEC+P0bBnkh1APsM4CBa+TyKpdoyIbzuhvyDJxZ81C7gYQLtPH9I01HPgTH/weQehzRpY3hOGKNlQM7Lif8@vger.kernel.org
+X-Gm-Message-State: AB4q+uFENpI1QQxyzYMAvy7bzVofCRn1DE8IM+USyVQrP5JD52MCGdWd
+	MSu14er1VQnfiCUZV8mPItFQEYlcoJEMIioYaX2DrGr8Je1qkMcGJ6OCE94cTw7IjTSlX1R13/E
+	8u1wiSxmUbIYchCb/R907oXk+2g/rvLoFXa9JnZUKY++B/Ah8YidIs51uTDss5x/Co47K
+X-Gm-Gg: AZFdTZdgteIfLE49FmZskU3KcI3fH6XoEwG4z2Z6ZL3X1fiR1oPADcRu0/VTfT03Ece
+	6I2a6nTlBLGvLMY2lrJbDRA7LQ1dUtNY5k3dN0+Xg3u7t+aGHlBdzeVNUYOwElcM7JbIeldgpDi
+	/yrWoRILVVSKc/23twlRT1wj+KOHR+rhXsn9JtzegtNavuDA4fXIrl6GTFtbbVRJqo/nYqoDSP2
+	3dh2Mpa43Iq9N+zseoxLYFr74TQVvWJImY1fD+3xZlmdIara8j6m9tA645wSO1ybAZZHq26rs2i
+	3RuAyHk9prueV98vJYl3a+G4fiDIaZPRtBpDdlFLkb+usuv1LKf8Zj+tRRAsi/ENuIPq+HbzcK2
+	qEXVUXCG5bt0aEil0mdZMHpEpfVWgZaTXv23ldBceAWNFPHu8ggxNr/QwRvS3HidbQt4FCH60m8
+	z4vRZaFsUYUo2kmuMv20amy2NY6Z/nP8ifYF47f/gA1VomTEeboki81iGH7A==
+X-Received: by 2002:a05:690c:ec9:b0:8b9:25e5:250f with SMTP id 00721157ae682-8b925e53681mr84650407b3.21.1798830509036;
+        Fri, 01 Jan 2027 11:08:29 -0800 (PST)
+X-Received: by 2002:a05:690c:ec9:b0:8b9:25e5:250f with SMTP id 00721157ae682-8b925e53681mr84650367b3.21.1798830508558;
+        Fri, 01 Jan 2027 11:08:28 -0800 (PST)
+Received: from [100.117.202.52] (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b92603ade3sm128589887b3.14.2027.01.01.11.08.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 11:08:28 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Date: Fri, 01 Jan 2027 14:08:23 -0500
+Subject: [PATCH] arm64: dts: qcom: monaco: reserve the hypervisor memory
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,104 +113,101 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 18:59:06 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20270101-b4-monaco-hyp-mem-v1-1-ff4b6c16b726@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrDIBBFrxJm3QE1hpZepXShk0m0oAZNSkrI3
+ avt8j3+fwcUzp4L3LsDMr998SlWkJcOyJk4M/qxMiihrkIKiVZjSNFQQvdZMHBATX0/aGFuahq
+ h/pbMk99/zcfzz2WzL6a1hdrCmsJos4nkmoq8r9gcnOcXFNC0x5EAAAA=
+X-Change-ID: 20270101-b4-monaco-hyp-mem-4c33540a82fd
+To: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Jingyi Wang <jingyi.wang@oss.qualcomm.com>
+Cc: Ninad Naik <ninad.naik@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, Tyler Baker <tyler.baker@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-GUID: b5vUHhQFePIGKCbyg8CWeuhnYY_Xeb6s
+X-Authority-Analysis: v=2.4 cv=RrRQvymK c=1 sm=1 tr=0 ts=6b37f9ae cx=c_pps
+ a=g1v0Z557R90hA0UpD/5Yag==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=6jbKIeu7AAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=8w7ypz4DzbthxicYZgkA:9
+ a=QEXdDO2ut3YA:10 a=MFSWADHSvvjO3QEy5MdX:22 a=-0VUF4iAjVmhXKmeMUOz:22
+ a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA3NiBTYWx0ZWRfXyOB8BEkZ1OHC
+ 1vFIx58/4kBIAIOfpTWiRuB6oshoQw0fTHFOXEi8WNCm6sOHo9/1O4d1tcw/8Pe5d+2jX3huTOS
+ 6CX25apDjoIxEop50GNP4NYC/8BX4aI=
+X-Proofpoint-ORIG-GUID: b5vUHhQFePIGKCbyg8CWeuhnYY_Xeb6s
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA3NiBTYWx0ZWRfX3P2i4upSEHc7
+ p8oUwRecwcatAw1OyA8FXURkIfiANCfcDE2VnrXT/cmdY8cZLLgQpsn5VDuwJzTFY83uAF6fkq2
+ pKhWZEroRjqQOBVmSLbH/eMaxiUm5DlotF4nG+9ceEV+B5jkjxhMd//KhYh/YqWxSexAz0GCdnS
+ nAsI+Ri25m+jaLgvmUNt7ZiPJEmpTWeWVicSiPOO95N6kHjHYilox8YC37wn8iIMv1qMMdtfVMV
+ uzsp+CUqNCRvmFiiwL4ICAR+U2OTq5BPzvpF/FjLdqOad9bWsbm4eEpCEPFLAJ+2MmVL8NORiAM
+ 7rykkd/2W/qMN8NY+tjLVkp/YXwMqCybmze+dxv3lmaMerYcDqcPl5WqDRtnPYkE9gIxvPI4Sqg
+ /MDjbL9bpTj11cTsZZzDbBkoESwp33LPiImO4UKgDFDdljCaO1WcofU6U3Hg3EqnHwA71iZiw2t
+ OYueNKzoL1L63uEms8A==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_05,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 bulkscore=0 impostorscore=0
+ lowpriorityscore=0 suspectscore=0 spamscore=0 phishscore=0 malwarescore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2701010076
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] soundwire: qcom: irqd_irq_disabled() guard skips wake_irq
-  sync on teardown
-- [Medium] soundwire: qcom: disabling ctrl IRQ early starves broadcast
-  completions
---
+The stock firmware runs the Gunyah hypervisor in 6 MiB at 0x90000000.
+U-Boot does not mark that memory as reserved, so Linux uses it as RAM
+and the VENTUNO Q goes silent after the EFI stub. Reserve it as no-map.
 
-commit 5e81b9d3b411b9180e724bf34ae3fe46e2ff01c9
-Author: Nicola Nicodemo <nicola084@gmail.com>
+I mostly test with open firmware and found this after recently adding
+checks for the downstream firmware.
 
-soundwire: qcom: quiesce controller IRQs before bus deletion
+Fixes: 7be190e4bdd2 ("arm64: dts: qcom: add QCS8300 platform")
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+---
+On the stock firmware with upstream U-Boot, the VENTUNO Q never gets to
+a login without this patch [1]. With it, the board boots fine every time
+[2]. I also tried it with the stock UEFI and with open firmware (TF-A,
+OP-TEE, U-Boot), and both still boot.
 
-This commit disables ctrl->irq and ctrl->wake_irq before calling
-sdw_bus_master_delete() in qcom_swrm_remove() and in the err_master_add
-error path of qcom_swrm_probe().
+The Monaco GearVM series [3] adds the same region with the same label in
+monaco-gearvm.dtsi. Whichever lands second has to drop its copy.
 
-> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-> index e48baf0883f12..4ff7004048ed7 100644
-> --- a/drivers/soundwire/qcom.c
-> +++ b/drivers/soundwire/qcom.c
-> @@ -2130,6 +2130,11 @@ static int qcom_swrm_probe(struct platform_device =
-*pdev)
->  	return 0;
-> =20
->  err_master_add:
-> +	if (!irqd_irq_disabled(irq_get_irq_data(ctrl->irq)))
-> +		disable_irq(ctrl->irq);
-> +	if (ctrl->wake_irq > 0 &&
-> +	    !irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
-> +		disable_irq(ctrl->wake_irq);
->  	sdw_bus_master_delete(&ctrl->bus);
->  err_clk:
->  	/* tear down cross-link + mask peer IRQs before devres frees us */
+[1] https://lava.infra.foundries.io/scheduler/job/778358#L920
+[2] https://lava.infra.foundries.io/scheduler/job/778359#L3538
+[3] https://lore.kernel.org/all/20261216-monaco-gearvm-dts-v1-6-39a5230075c0@oss.qualcomm.com/
 
-[Severity: Medium]
-Can the !irqd_irq_disabled() guard skip synchronizing an in-flight
-qcom_swrm_wake_irq_handler() thread during teardown?
+This patch was prepared with help from an AI coding assistant (Claude).
+---
+ arch/arm64/boot/dts/qcom/monaco.dtsi | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Both qcom_swrm_wake_irq_handler() and swrm_runtime_resume() call
-disable_irq_nosync(ctrl->wake_irq), setting IRQD_IRQ_DISABLED without
-waiting for the handler thread to exit.  The new guard in err_master_add
-and qcom_swrm_remove() then skips disable_irq() and synchronize_irq():
+diff --git a/arch/arm64/boot/dts/qcom/monaco.dtsi b/arch/arm64/boot/dts/qcom/monaco.dtsi
+index a4943cbcc..ce3c99302 100644
+--- a/arch/arm64/boot/dts/qcom/monaco.dtsi
++++ b/arch/arm64/boot/dts/qcom/monaco.dtsi
+@@ -735,6 +735,11 @@ sail_ss_mem: sail-ss-region@80000000 {
+ 			no-map;
+ 		};
+ 
++		hyp_mem: hyp-region@90000000 {
++			reg = <0x0 0x90000000 0x0 0x600000>;
++			no-map;
++		};
++
+ 		aop_image_mem: aop-image-region@90800000 {
+ 			reg = <0x0 0x90800000 0x0 0x60000>;
+ 			no-map;
 
-CPU0                              CPU1
-----                              ----
-                                  qcom_swrm_wake_irq_handler()
-                                    disable_irq_nosync(wake_irq)
-qcom_swrm_remove()
-  pm_runtime_get_sync()
-  !irqd_irq_disabled(wake_irq)
-    /* false: skips disable_irq */
-  sdw_bus_master_delete()
-  pm_runtime_disable()            pm_runtime_mark_last_busy()  <-- race
-                                  pm_runtime_put_autosuspend()
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20270101-b4-monaco-hyp-mem-4c33540a82fd
 
-This leaves qcom_swrm_wake_irq_handler() running runtime PM operations on
-ctrl->dev while teardown disables runtime PM and clocks.  Reading
-irqd_irq_disabled(irq_get_irq_data(...)) also inspects internal IRQ state
-without desc->lock.
+Best regards,
+--  
+Tyler Baker <tyler.baker@oss.qualcomm.com>
 
-Calling devm_free_irq() or running disable_irq() and synchronize_irq()
-unconditionally via a helper would quiesce both IRQs regardless of prior
-disable_irq_nosync() calls.
-
-> @@ -2160,6 +2165,11 @@ static void qcom_swrm_remove(struct platform_devic=
-e *pdev)
->  	}
-> =20
->  	pm_runtime_get_sync(&pdev->dev);
-> +	if (!irqd_irq_disabled(irq_get_irq_data(ctrl->irq)))
-> +		disable_irq(ctrl->irq);
-> +	if (ctrl->wake_irq > 0 &&
-> +	    !irqd_irq_disabled(irq_get_irq_data(ctrl->wake_irq)))
-> +		disable_irq(ctrl->wake_irq);
->  	/* delete bus before dropping peer_ctrl; in-flight ops deref it */
->  	sdw_bus_master_delete(&ctrl->bus);
-
-[Severity: Medium]
-Does disabling ctrl->irq before sdw_bus_master_delete() starve
-ctrl->broadcast completions when a PCM stream is open?
-
-ASoC binds the card to qcom_swrm_dai_component via a stateless device
-link, so the card is still bound when qcom_swrm_remove() runs.
-Unregistering codec slaves inside sdw_bus_master_delete() triggers
-snd_card_disconnect_sync(), whose PCM release runs qcom_snd_sdw_hw_free()
--> sdw_disable_stream() and sdw_deprepare_stream().
-
-On non-QCOM_SWRM_MM_PRIMARY controllers, those SDW_BROADCAST_DEV_NUM
-bank-switch writes wait on ctrl->broadcast in qcom_swrm_cmd_fifo_wr_cmd().
-Because qcom_swrm_irq_handler() is the only producer of ctrl->broadcast,
-each write times out for 100 ms and returns SDW_CMD_IGNORED (-ENODATA).
-
-Unregistering the ASoC component before disabling ctrl->irq and deleting
-the bus would avoid this starvation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184239.4181=
-9-1-nicola084@gmail.com?part=3D1
