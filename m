@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798830655;
-	b=dq9QY2njB3OeFJ4M77NuVuHlNc8CBS0Lh9i79YBd8colz+kCYYzzc/giWr2byo6uZsdx
-	 hPz2I2I/HVUlMSeYFeHpXnvJSFBE6ybO91jvmjG6HqDPC2pn7wkymvIbZLcrVwVh44Xl1
-	 TstIHuM1dYp9/tbpjtAtx7lC+hcGp2jPxem7XfugeFUR8XQbVbnA0geK/zghUautPtP8h
-	 SPPQVmG7aaAVYPyzkHjK0J29+mkXFJ2Bw3aXCi5VCu67y1RXJCbUvC+pFIQjqHY+rn744
-	 Lo9M+l8HCpXEVfMyiW34mMN/evPECvKKSGtHH0ZtkVb2+hsFVc2KfyhOqLL61GoOZtA==
+	t=1798830686;
+	b=bxm1LUMsC39Rm4DWeq6Rf6tvnDSaJfEuWB1WxOUJUrteAs7LgbBpXb/lVsYjKrPrfTXu
+	 BJp/8/YVYlPUEn3WWESaRNORK8oJ/XpqadK5FMPaGDl59lfeECN0zrxNnY1lao09gDeHe
+	 TJVQ1jon8rNbCFvIanpx83GjiTSaqLXiNMe8cfvDB3IPxwN36CAnfvA4p1FflMRtq9MQV
+	 NyKgL44SSBwGSYQ9nHa89kWZ7kchsOTGswmrjgCfWCkOACDbzzsaSgtlCRE3p8ewsUPmx
+	 Mkj+sWfMuIjNC3CSVNFF8Go0WxptbF3xkk6pfW8u6dhyxAPNE5ZVdy05oh6vgRaLftg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798830655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798830686;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YM4fdqZ5IYzM+R/9T+9rZuUNqhGeXAGihwbOeHUh6Cg=;
-	b=XOhrSmx7RICzkhfLa+JUzOFIC3qwtS+aeHLsUG4lYcwF3dL5eko+0pM5O0KyMp1C9Ztw
-	 /kFcE4u0uDcajAyvaP+JK7CHuYIC4HzhF+joYme3sotkunGqXW8HTDPBV66M1ZsFqsQYk
-	 XnIFOzfizGUUh8l7OpVK9fz9qcXjrlZs32JpWCSSpHTqRW6ucnn6xF+uO0LV9lne6vWm8
-	 Z7dLKsEKX0zLjs4gwjagCvI/0n229rBWaUAlaV+ZOehfmKgT38VaVu5Wonv3nyG8WqgOC
-	 HhHIbBIa3GY1Vuw6eOUCkD5vZ7QW7HWY3uzpJu3uKgTVH8CFjq1pzfPhqtLorPaPozA==
+	bh=5zNnFQpSz5G0cCgKyMGVX6l9XB9CbB0Ux4SQ2TJ7Mco=;
+	b=jmskagBrWGC1UbHTW77ppN3X5Jcj/H8D/1Ok63krpADo2yyQ25gFxmcY+NalkKwa3ed4
+	 6ktBWciHY51s91Z1KBugAr8UdRIaNQOtS2frbB2LDjc5PSNpypv0d5/2Oen06kexC6+AV
+	 kOKxe813Wh0WpwVezP72r5jRBHHEv0mapwti/qPW4tLueNZc/oLUJBHwxZm/FhTUDt9bN
+	 eFPI960wuAUZboGMVvGzlr3HDiYKPuBLw2bba9pGXm2pBUD92L8+x71/lKlN8rsm25XEl
+	 c7YCaIqxSaZni5fwaqUycj7ooo5pQm/jcPigGPZxQrYUvMd91l3+cJnCnkIROnPTTOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai1CYSoS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vzi4QMEk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BAA606A31F;
-	Fri,  1 Jan 2027 19:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0734C606A31F
+	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 19:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai1CYSoS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD60A1F000C4;
-	Fri,  1 Jan 2027 19:10:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vzi4QMEk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84C351F000C4;
+	Fri,  1 Jan 2027 19:11:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798830655;
-	bh=YM4fdqZ5IYzM+R/9T+9rZuUNqhGeXAGihwbOeHUh6Cg=;
+	s=k20260515; t=1798830685;
+	bh=5zNnFQpSz5G0cCgKyMGVX6l9XB9CbB0Ux4SQ2TJ7Mco=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ai1CYSoSaO0gQ+nhO6dI8GVpAG5huZj5oEJJX49NTrmm/a6u1zHHIASp3vjqWtGS9
-	 XYNYC8L5SfsVNIz/YiHqDmi7+PujN+SEQXLQylPP5oFHZjlMEEFt/SKqCGtOXF4RkT
-	 fb21cjZWI3Lw1gB2n79I9zZW/KJXm+iMey9MTEL1xfaogJgQasvsvMIS83kmkb8WwM
-	 cCKx704nNbtRUd1+/gzYYg7+G3cnm3TcsbzajJm26HT4TYqMXpQDapHGmvZj0NK5tK
-	 8GFNAgxZ1XoKbgsdAIhBcwV6xfwtdTAqA3TW6rhoDSZiBgkSTmCmPbDqZfG9S+AWHo
-	 i9BDSPxLvSakA==
-Message-ID: <sashiko-outbox-294960@kernel.org>
+	b=Vzi4QMEkTB6dBmXkNthySmQtpd65qoF87Kf8D3ujV/2TJ43uJXY++yI2tar78SQir
+	 T5YA5XCXfZcW+9a7aVFd2BMVF5jYZ3BuDYhzb4Qs6MIuL3Ev3ycICXi5yzVXZgN4PL
+	 fnPiX/YUZHRbpWReHa0RuJLZgCLHT0wf9k7RBgWR9OZa7ZpCMw6oIAKUkREde76wfN
+	 sx3ghise4whsoToLccwbBx7qGjitTNJf+CMaiHuvZrT4PG9dVIwgItBcdGQR50Fs/A
+	 tKrCMsOk1kZUNpVSrfv21Jk5RhFo0aG1nZHqvc4WDjygirbQ0ryjN5tyifuc1Zop6X
+	 N5e2nhIehHFZQ==
+Message-ID: <sashiko-outbox-294961@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] soundwire: qcom: defer slave status handling to a
- workqueue
+Subject: Re: [PATCH 2/2] media: iris: fix disable_irq deadlock and preserve
+ IRIS_CORE_ERROR in core_init
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nicola Nicodemo" <nicola084@gmail.com>
-Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org
-In-Reply-To: <20270101184239.41819-3-nicola084@gmail.com>
-References: <20270101184239.41819-1-nicola084@gmail.com>
- <20270101184239.41819-3-nicola084@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20270101184306.42173-3-nicola084@gmail.com>
+References: <20270101184306.42173-1-nicola084@gmail.com>
+ <20270101184306.42173-3-nicola084@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
@@ -61,255 +61,278 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 19:10:54 +0000
+Date: Fri, 01 Jan 2027 19:11:25 +0000
 
 Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] soundwire: qcom: qcom_swrm_status_work() drops attach/detach
-  transitions
-- [High] soundwire: qcom: qcom_swrm_update_intr_mask() writes CPU_EN
-  without mmio
-- [Medium] soundwire: qcom: qcom_swrm_read_slave_status() uses
-  uninitialized val
-- [Medium] soundwire: qcom: qcom_swrm_status_work() error leaves
-  SLAVE_PEND_IRQ masked
-- [Medium] soundwire: qcom: qcom_swrm_status_work() late IRQ clear can
-  drop alerts
-- [Medium] soundwire: qcom: qcom_swrm_irq_handler() stale intr_sts can
-  drop alerts
-- [Low] soundwire: qcom: qcom_swrm_status_work() races with
-  SLAVE_PEND_IRQ mask
+- [High] media: iris: core->lock drop around synchronize_irq() causes
+  DMA UAF
+- [Medium] media: iris: UAF on iris_wait_for_system_response() timeout
+  vs iris_remove()
+- [Medium] media: iris: unbounded sys_error_handler loop on SYS_INIT
+  timeout
+- [Medium] media: iris: permanent IRIS_CORE_ERROR wedge on SYS_INIT
+  failure
+- [Medium] media: iris: stale init timeout corrupts recovered
+  core->state
+- [Medium] media: iris: incomplete core->lock serialization of
+  core->state
+- [Low] media: iris: inaccurate Fixes trailer citing abf5bac63f68
 --
 
-commit 5158c08f7111bcf63bc02b7fd8275c7340f61757
+commit 2264437647ae8f57e349a79f99c205e61749a72a
 Author: Nicola Nicodemo <nicola084@gmail.com>
 
-soundwire: qcom: defer slave status handling to a workqueue
-
-This commit moves sdw_handle_slave_status() out of qcom_swrm_irq_handler()
-and swrm_runtime_resume() into a dedicated status_work work item to avoid
-runtime-PM deadlocks when handling slave alerts.  It also masks
-SLAVE_PEND_IRQ in the IRQ handler until status_work handles and clears the
-alert, and disables the work item in probe error and remove paths.
-
-> diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
-> index 4ff7004048ed7..c7045650e5692 100644
-> --- a/drivers/soundwire/qcom.c
-> +++ b/drivers/soundwire/qcom.c
-
-[ ... ]
-
-> @@ -834,6 +836,66 @@ static void qcom_swrm_complete_broadcast(struct qcom=
-_swrm_ctrl *ctrl)
->  	}
->  }
-> =20
-> +static void qcom_swrm_update_intr_mask(struct qcom_swrm_ctrl *ctrl,
-> +				       u32 clear, u32 set)
-> +{
-> +	guard(mutex)(&ctrl->intr_lock);
-> +
-> +	ctrl->intr_mask =3D (ctrl->intr_mask & ~clear) | set;
-> +	if (ctrl->version < SWRM_VERSION_2_0_0)
-> +		ctrl->reg_write(ctrl,
-> +				ctrl->reg_layout[SWRM_REG_INTERRUPT_MASK_ADDR],
-> +				ctrl->intr_mask);
-> +	ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_CPU_EN],
-> +			ctrl->intr_mask);
-> +}
-
-[Severity: High]
-Should the write to SWRM_REG_INTERRUPT_CPU_EN be guarded by ctrl->mmio?
-
-On SLIMbus-attached controllers (such as WCD9340/WCD9341 with WSA8815),
-ctrl->mmio is NULL and writing SWRM_REG_INTERRUPT_CPU_EN over the AHB
-bridge breaks slave enumeration, runtime resume, and playback.  Commit
-ae0f780d10e3 ("soundwire: qcom: enable CPU interrupts only for MMIO
-controllers") restored the ctrl->mmio guard in qcom_swrm_init(), and
-calling qcom_swrm_update_intr_mask() from qcom_swrm_status_work()
-unconditionally reintroduces that regression.
-
-> +
-> +static void qcom_swrm_read_slave_status(struct qcom_swrm_ctrl *ctrl,
-> +					enum sdw_slave_status status[])
-> +{
-> +	u32 val;
-> +	int i;
-> +
-> +	ctrl->reg_read(ctrl, SWRM_MCP_SLV_STATUS, &val);
-> +	status[0] =3D SDW_SLAVE_UNATTACHED;
-> +
-> +	for (i =3D 1; i <=3D SDW_MAX_DEVICES; i++)
-> +		status[i] =3D (val >> (i * SWRM_MCP_SLV_STATUS_SZ)) &
-> +			    SWRM_MCP_SLV_STATUS_MASK;
-> +}
-
-[Severity: Medium]
-Can this unpack uninitialized stack data into status[] if ctrl->reg_read()
-fails?
-
-On SLIMbus-attached controllers, qcom_swrm_ahb_reg_read() returns
-SDW_CMD_FAIL without writing *val when regmap_bulk_write() or
-regmap_bulk_read() fails.  Passing uninitialized status[] entries to
-sdw_handle_slave_status() triggers undefined behavior and spurious slave
-state transitions.  Checking ctrl->reg_read() and aborting status handling
-on failure avoids this.
-
-> +
-> +static void qcom_swrm_status_work(struct work_struct *work)
-> +{
-> +	struct qcom_swrm_ctrl *ctrl =3D
-> +		container_of(work, struct qcom_swrm_ctrl, status_work);
-> +	enum sdw_slave_status status[SDW_MAX_DEVICES + 1];
-> +	int ret;
-> +
-> +	ret =3D pm_runtime_get_sync(ctrl->dev);
-> +	if (ret < 0 && (ret !=3D -EACCES || pm_runtime_status_suspended(ctrl->d=
-ev))) {
-> +		if (ret !=3D -EACCES)
-> +			dev_err_ratelimited(ctrl->dev,
-> +					    "pm_runtime_get_sync failed in %s, ret %d\n",
-> +					    __func__, ret);
-> +		pm_runtime_put_noidle(ctrl->dev);
-> +		return;
-> +	}
-
-[Severity: Medium]
-Does returning early here leave SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ
-permanently masked?
-
-qcom_swrm_irq_handler() clears SLAVE_PEND_IRQ in ctrl->intr_mask and
-hardware and relies on status_work to re-enable it.  If status_work takes
-this early return (for instance when swrm_runtime_resume() fails, or when
-system suspend disables runtime PM while the controller is RPM_SUSPENDED),
-SLAVE_PEND_IRQ is never restored.  On clock-stop-capable controllers,
-swrm_runtime_resume() only restores MASTER_CLASH_DET, leaving all future
-slave alerts silenced.
-
-> +
-> +	qcom_swrm_read_slave_status(ctrl, status);
-> +	sdw_handle_slave_status(&ctrl->bus, status);
-> +
-> +	/*
-> +	 * Clear any slave alert latched while status handling ran, then
-> +	 * unmask SLAVE_PEND_IRQ so subsequent alerts are delivered.
-> +	 */
-> +	ctrl->reg_write(ctrl, ctrl->reg_layout[SWRM_REG_INTERRUPT_CLEAR],
-> +			SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ);
-
-[Severity: Medium]
-Can clearing SLAVE_PEND_IRQ after sdw_handle_slave_status() drop a
-concurrent slave alert?
-
-While sdw_handle_slave_status() services one slave from the initial
-snapshot, another slave on the bus can raise an alert and latch
-SLAVE_PEND_IRQ while CPU delivery is masked.  Because the controller uses
-pulse interrupts (SWRM_COMP_CFG_IRQ_LEVEL_OR_PULSE_MSK), clearing
-SLAVE_PEND_IRQ here without re-checking SWRM_MCP_SLV_STATUS discards that
-alert.  Clearing SLAVE_PEND_IRQ before reading SWRM_MCP_SLV_STATUS (or
-re-checking after) avoids losing it.
-
-> +	qcom_swrm_update_intr_mask(ctrl, 0, SWRM_INTERRUPT_STATUS_SLAVE_PEND_IR=
-Q);
+> media: iris: fix disable_irq deadlock and preserve IRIS_CORE_ERROR in cor=
+e_init
+>
+> iris_vpu_power_off() calls blocking disable_irq(core->irq) while callers
+> hold core->lock, while iris_hfi_isr_handler() acquires core->lock.  If
+> an interrupt thread runs concurrently with power-off (during
+> iris_core_deinit(), iris_core_init() error unwind, or runtime
+> suspend/resume), disable_irq() waits for the IRQ thread while the IRQ
+> thread waits on core->lock, causing an AB-BA deadlock.
+>
+> Track power/IRQ state with core->hw_powered, disable the IRQ with
+> disable_irq_nosync() before powering down the VPU, ignore interrupts in
+> iris_hfi_isr_handler() when !core->hw_powered (re-enabling the IRQ to
+> keep enable/disable depth balanced unless watchdog is set), and call
+> synchronize_irq() outside core->lock in iris_core_deinit(),
+> iris_core_init()'s error_power_off path, iris_pm_suspend(), and
+> iris_pm_resume().
+>
+> Also preserve IRIS_CORE_ERROR on entry to iris_core_init() instead of
+> overwriting it with IRIS_CORE_DEINIT, serialize core->state updates to
+> IRIS_CORE_ERROR under core->lock, and schedule sys_error_handler when
+> iris_wait_for_system_response() times out.
+>
+> Fixes: abf5bac63f68 ("media: iris: implement the boot sequence of the fir=
+mware")
+> Fixes: fb583a214337 ("media: iris: introduce host firmware interface with=
+ necessary hooks")
+> Signed-off-by: Nicola Nicodemo <nicola084@gmail.com>
 
 [Severity: Low]
-Can this unmask SLAVE_PEND_IRQ prematurely while a newly queued alert is
-still pending?
+Commit abf5bac63f68 ("media: iris: implement the boot sequence of the
+firmware") only added firmware boot helpers and did not introduce the
+blocking disable_irq() or the IRIS_CORE_ERROR overwrite.  Should it be
+replaced with:
 
-qcom_swrm_irq_handler() (on enumeration) and swrm_runtime_resume() schedule
-status_work without masking SLAVE_PEND_IRQ, which allows the following
-interleaving:
+  Fixes: b9c2215bdedc ("media: qcom: iris: use disable_irq() during power-o=
+ff")
+  Fixes: d7378f84e94e ("media: iris: introduce iris core state management w=
+ith shared queues")
 
-CPU0 (irq)                        CPU1 (kworker)
-                                  qcom_swrm_status_work()
-                                    qcom_swrm_read_slave_status()
-                                    sdw_handle_slave_status()
-qcom_swrm_irq_handler()
-  SLAVE_PEND_IRQ:
-  qcom_swrm_update_intr_mask()
-    (masks SLAVE_PEND_IRQ)
-  schedule_work(&status_work)
-                                    qcom_swrm_update_intr_mask()
-                                      <-- unmasks SLAVE_PEND_IRQ early
-
-Because ctrl->intr_lock only protects each individual mask write, CPU1
-unmasks SLAVE_PEND_IRQ before the re-queued status_work run services the
-new alert, allowing spurious IRQ re-entry in the meantime.
+> diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media=
+/platform/qcom/iris/iris_core.c
+> index 39299a57aa08d..9907e26aec44c 100644
+> --- a/drivers/media/platform/qcom/iris/iris_core.c
+> +++ b/drivers/media/platform/qcom/iris/iris_core.c
 
 [ ... ]
 
-> @@ -864,7 +926,9 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, voi=
-d *dev_id)
->  					dev_err_ratelimited(ctrl->dev,
->  					    "no slave alert found.spurious interrupt\n");
->  				} else {
-> -					sdw_handle_slave_status(&ctrl->bus, ctrl->status);
-> +					qcom_swrm_update_intr_mask(ctrl,
-> +						SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ, 0);
-> +					schedule_work(&ctrl->status_work);
->  				}
+> @@ -24,10 +26,18 @@ void iris_core_deinit(struct iris_core *core)
+>  		if (!ret)
+>  			iris_vpu_power_off(core);
 > =20
->  				break;
-
-[Severity: Medium]
-Should SWRM_INTERRUPT_STATUS_SLAVE_PEND_IRQ be cleared from the local
-intr_sts variable here, as is done for SPECIAL_CMD_ID_FINISHED?
-
-CPU0 (irq)                        CPU1 (kworker)
-qcom_swrm_irq_handler()
-  SLAVE_PEND_IRQ:
-  qcom_swrm_update_intr_mask()
-  schedule_work(&status_work)
-  ... (handles other IRQ bits)    qcom_swrm_status_work()
-                                    sdw_handle_slave_status()
-                                    clear & unmask SLAVE_PEND_IRQ
-                                  <new alert latches SLAVE_PEND_IRQ>
-  reg_write(INTERRUPT_CLEAR,
-            intr_sts)  <-- clears fresh SLAVE_PEND_IRQ
-
-Because SLAVE_PEND_IRQ remains set in intr_sts, the trailing
-SWRM_REG_INTERRUPT_CLEAR write at the end of the loop can clear a fresh
-alert that latched after status_work already finished and unmasked the
-interrupt, dropping that alert.
-
-> @@ -878,7 +942,7 @@ static irqreturn_t qcom_swrm_irq_handler(int irq, voi=
-d *dev_id)
->  				} else {
->  					qcom_swrm_get_device_status(ctrl);
->  					qcom_swrm_enumerate(&ctrl->bus);
-> -					sdw_handle_slave_status(&ctrl->bus, ctrl->status);
-> +					schedule_work(&ctrl->status_work);
->  				}
->  				break;
+> +		core->state =3D IRIS_CORE_ERROR;
+> +		need_sync =3D true;
+> +	}
+> +	mutex_unlock(&core->lock);
+> +
+> +	if (need_sync) {
+> +		synchronize_irq(core->irq);
+> +		mutex_lock(&core->lock);
+>  		iris_hfi_queues_deinit(core);
+>  		core->state =3D IRIS_CORE_DEINIT;
+> +		mutex_unlock(&core->lock);
+>  	}
+> -	mutex_unlock(&core->lock);
 
 [Severity: High]
-Can deferring to qcom_swrm_status_work() drop attach and detach
-transitions?
+Can dropping core->lock around synchronize_irq() cause a DMA
+use-after-free?
 
-qcom_swrm_enumerate() assigns dev_num while leaving slave->status at
-SDW_SLAVE_UNATTACHED, and the snapshot in ctrl->status is discarded.  When
-status_work later reads the live 2-bit SWRM_MCP_SLV_STATUS register, a
-newly attached slave that raises an alert (such as an initial parity or
-pending codec alert) has already overwritten SDW_SLAVE_ATTACHED with
-SDW_SLAVE_ALERT:
+Setting core->state to IRIS_CORE_ERROR does not block a second caller
+from entering iris_core_deinit() while the first is waiting in
+synchronize_irq().  If iris_sys_error_handler() runs in that window, it
+can complete deinit and re-initialize the core with fresh DMA queues:
 
-drivers/soundwire/bus.c:sdw_handle_slave_status() {
-	...
-		case SDW_SLAVE_ALERT:
-			if (slave->status !=3D SDW_SLAVE_ATTACHED &&
-			    slave->status !=3D SDW_SLAVE_ALERT)
-				continue;
+CPU0                              CPU1
+iris_core_deinit()
+  mutex_lock(&core->lock)
+  iris_vpu_power_off()
+  core->state =3D IRIS_CORE_ERROR
+  mutex_unlock(&core->lock)
+  synchronize_irq(core->irq)
+                                  iris_sys_error_handler()
+                                    iris_core_deinit()
+                                      core->state =3D IRIS_CORE_DEINIT
+                                    iris_core_init()
+                                      iris_hfi_queues_init()
+                                      iris_vpu_power_on()
+                                      core->state =3D IRIS_CORE_INIT
+  mutex_lock(&core->lock)
+  iris_hfi_queues_deinit()        <-- frees live DMA queues
+  core->state =3D IRIS_CORE_DEINIT
+  mutex_unlock(&core->lock)
 
-			ret =3D sdw_handle_slave_alerts(slave);
-	...
-}
+When CPU0 resumes, it frees the newly allocated HFI queue and SFR DMA
+buffers while active firmware is using them and resets core->state to
+IRIS_CORE_DEINIT while the VPU remains powered and the IRQ stays enabled.
 
-Because slave->status is still SDW_SLAVE_UNATTACHED,
-sdw_handle_slave_status() skips both initialization and alert clearing,
-leaving the peripheral permanently uninitialized and causing
-initialization_complete waiters to time out.  A detach/re-attach bounce
-before status_work runs is likewise missed.
+The error_power_off path in iris_core_init() has the same lock-drop
+window.  Using a dedicated transitioning state or flag checked after
+re-acquiring core->lock would serialize teardown and re-init.
+
+> @@ -43,7 +53,11 @@ static int iris_wait_for_system_response(struct iris_c=
+ore *core)
+>  	ret =3D wait_for_completion_timeout(&core->core_init_done,
+>  					  msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
+>  	if (!ret) {
+> +		mutex_lock(&core->lock);
+>  		core->state =3D IRIS_CORE_ERROR;
+> +		mutex_unlock(&core->lock);
+> +		schedule_delayed_work(&core->sys_error_handler,
+> +				      msecs_to_jiffies(10));
+>  		return -ETIMEDOUT;
+>  	}
+
+[Severity: Medium]
+Can this timeout path trigger a use-after-free on core->lock and
+core->sys_error_handler if iris_remove() runs while iris_open() is
+waiting?
+
+iris_remove() cancels sys_error_handler before calling
+iris_core_deinit() and does not wake or wait for an in-flight
+iris_open() blocked in iris_wait_for_system_response():
+
+CPU0                              CPU1
+iris_open()
+  iris_core_init()
+    iris_wait_for_system_response()
+      wait_for_completion_timeout()
+                                  iris_remove()
+                                    cancel_delayed_work_sync(...)
+                                    iris_core_deinit()
+                                    video_unregister_device(...)
+                                    mutex_destroy(&core->lock)
+                                    devres frees core
+      /* timeout expires */
+      mutex_lock(&core->lock)     <-- use-after-free
+      schedule_delayed_work(...)
+
+Because iris_core_deinit() powers off the VPU without completing
+core->core_init_done, the waiter is guaranteed to time out, either
+re-arming sys_error_handler after cancel_delayed_work_sync() or touching
+a destroyed mutex on freed devm memory.
+
+[Severity: Medium]
+Does scheduling sys_error_handler here create an unbounded recovery loop
+when firmware persistently fails to respond to SYS_INIT?
+
+iris_sys_error_handler() unconditionally calls iris_core_deinit()
+followed by iris_core_init(), which re-enters
+iris_wait_for_system_response().  Every 1000 ms timeout reschedules
+sys_error_handler 10 ms later with no retry limit or check for open
+instances.
+
+This stalls a system_percpu_wq worker, repeatedly reloads firmware and
+runs TrustZone PAS authentication calls, and prevents VPU runtime
+autosuspend (1500 ms delay) indefinitely.
+
+[Severity: Medium]
+Can a stale timeout in iris_wait_for_system_response() overwrite a
+recovered IRIS_CORE_INIT state back to IRIS_CORE_ERROR?
+
+If a firmware system error occurs during SYS_INIT,
+iris_sys_error_handler() runs 10 ms later without waking the existing
+waiter, and the recovered SYS_INIT reply only calls complete() rather
+than complete_all():
+
+CPU0                              CPU1 / kworker
+iris_open() -> iris_core_init()
+  reinit_completion(&core_init_done)
+  wait_for_completion_timeout()
+                                  /* FW system error -> 10 ms later */
+                                  iris_sys_error_handler()
+                                    iris_core_deinit()
+                                    iris_core_init()
+                                      reinit_completion(&core_init_done)
+                                      wait_for_completion_timeout()
+                                  /* recovered FW replies */
+                                  complete(&core_init_done)
+                                    -> wakes CPU1 only
+  /* CPU0 times out */
+  mutex_lock(&core->lock)
+  core->state =3D IRIS_CORE_ERROR   <-- corrupts recovered core
+  schedule_delayed_work(...)
+
+When CPU0 times out, it overwrites the healthy core->state without
+checking whether recovery already completed and triggers a spurious
+teardown.  Completing core_init_done with complete_all() during deinit or
+tracking an init generation would avoid stale timeouts.
+
+> @@ -61,7 +75,7 @@ int iris_core_init(struct iris_core *core)
+>  		goto exit;
+>  	} else if (core->state =3D=3D IRIS_CORE_ERROR) {
+>  		ret =3D -EINVAL;
+> -		goto error;
+> +		goto exit;
+>  	}
+
+[Severity: Medium]
+Can preserving IRIS_CORE_ERROR here permanently wedge the device if
+firmware returns a SYS_INIT error?
+
+When firmware replies with a failed SYS_INIT status,
+iris_hfi_gen2_handle_system_init() and iris_hfi_gen1_sys_init_done() set
+core->state =3D IRIS_CORE_ERROR without scheduling sys_error_handler.  If
+that response arrives before iris_wait_for_system_response() checks
+core->state =3D=3D IRIS_CORE_ERROR, it returns -EIO immediately and bypasses
+the new schedule_delayed_work() on the timeout path.
+
+Because iris_pm_suspend() skips power-off when core->state !=3D
+IRIS_CORE_INIT and iris_sys_error_handler() is never scheduled, every
+later open() fails with -EINVAL while VPU power and DMA queues remain
+active until module unload.
+
+[ ... ]
+
+> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c b/=
+drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
+> index 0c4ee6361e403..49c1dd160b6c6 100644
+> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
+> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
+> @@ -280,9 +280,8 @@ static int iris_hfi_gen2_handle_system_error(struct i=
+ris_core *core,
+>  	if (pkt)
+>  		dev_err(core->dev, "received system error of type %#x\n", pkt->type);
+> =20
+> -	core->state =3D IRIS_CORE_ERROR;
+> -
+>  	mutex_lock(&core->lock);
+> +	core->state =3D IRIS_CORE_ERROR;
+>  	list_for_each_entry(instance, &core->instances, list)
+>  		iris_inst_change_state(instance, IRIS_INST_ERROR);
+>  	mutex_unlock(&core->lock);
+
+[Severity: Medium]
+The commit message states that core->state updates to IRIS_CORE_ERROR are
+serialized under core->lock, but several other sites remain unlocked.
+
+iris_hfi_gen2_response_handler() writes core->state =3D IRIS_CORE_ERROR
+without core->lock right before calling
+iris_hfi_gen2_handle_system_error() on the watchdog path.  The same
+unlocked writes remain in iris_hfi_gen1_sys_event_notify(),
+iris_hfi_gen1_sys_init_done(), and iris_hfi_gen2_handle_system_init(),
+and iris_wait_for_system_response() still reads core->state without
+holding core->lock.
+
+Concurrent writes from the threaded IRQ handler can race with core->lock
+holders such as iris_core_init() and iris_core_deinit(), causing lost
+state transitions and KCSAN data races.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184239.4181=
-9-1-nicola084@gmail.com?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184306.4217=
+3-1-nicola084@gmail.com?part=3D2
