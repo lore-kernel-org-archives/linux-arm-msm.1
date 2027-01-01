@@ -1,103 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.198.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835508;
-	b=eFWm8fRE1XNZ0VjPSoDq4Ynz7BYxnYxFF1jAEoXvkPzewFmiEJzxFfgYPKIY+glM1ZAK
-	 KRUlNlXvjnrhnhBZs3PBA/BVh4BajE74OIRqeF7N5P52a+CxS9AZrT5Rq7RVlQrbYIIC9
-	 3v3brbNUQFaD/viG4+HtAMCreUjxE7lFupB801sz4Gr6cGwdFee5ugj7uUg2rPvBmllwG
-	 liEFK/BGOJj9lhBxsS0gkpe7mKLjRIk5ON95UKorU9031O4/WcBfYV4nH3bkrCf7gl5Vf
-	 YMOaW109UrmRAc4OTiZDNHZcfbQJ7AdHFG9cxJhWifI9rUO5qKcfCp3ph9ZRBIujuoQ==
+	t=1798839687;
+	b=AOv6e+zhROe8abiQ4ygVCjjtzHIosiA3ELuB0fjUtb993GxTEtx/ZWMgCzOo7AIaCuW+
+	 qLd+mIGL0uSYRg3VEc2O22SDjnlIcJuPgQ59OGoNakUW5HW1i6KOf5izSuqxxQhidV6p2
+	 ggV5+9irv35+A1YfYspYmny6HFcrtK74oivmwosYykJgcAWIxaKWXtPaAhcaNhYbOR9/N
+	 qAtXrpraNx28m4VKcCxFR1RqiILnDvWlQ4wCu0ZMNH1gOGqZ/pAAXm2i9lq8RdNdSzO2R
+	 YfYKbVYFQZDTvuM39RmraMCnKguUS648kpYUbPXoxJY4cu1H5Qz6aw7gYRxuvyvUrpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835508;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=be6wz/kblydEqi4pyrY9V9orlx1ya50j/L1OQemfQKQ=;
-	b=uAi4cbqpuQQMIfdUP/IZo4H0Qr3oNl8+WNKTigsnJf8uVFm8pvLuaaWus5X74AdHULC8
-	 S6J7IdmVDVoi1BB94EoX/kv+yf0w1dY7ufsvbxjMwIoD8hvFY+ZGYNVPKJWNRC5RNQ1ul
-	 19CgIYrCNeteg5DBEjaV1EOqG2H2Ar0bUgjF1cfHt+yy8eTre//U2Kkgh5anVMxGRpeSw
-	 hU4VGnOCgRH2T6vAAzsnV+lsLoXU+Pop7JLIcyOJLm7KhEfXKuzoVHJt2Cwqac/doBXNY
-	 AzMsl4eOz52ns9MwckXdIcfrUwhd8ZQ8NBD1R7oLh/sun1dTB1G6ppG4wsfRDFlOFNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798839687;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=rc8P4rJXkxcF7eqphuUHCb6IClh2TkBmMvPsGYL6cd0=;
+	b=h3VG0mCfSPC0RvMv1cM8yg/1kAKhUshzljRsKTzkBOXV5MtpSnDSAQA3RrZQ5rdkjbGU
+	 Qi6IKW6F1C1jMZMpgKQy567mJFXh2CK/e84msPXddA9MC6vmnOJYUPXsyR3wE5cuVAAuu
+	 7UNVmcYC+Cgy158MzrcCGlWBKhlRmHlr9rY1GoqKYS1ACj9TAyb4p82H5IGQRVUC8MnKK
+	 cGlEmbFDv1Yolj5+vQ1QJ7QwihoJi92ALh4B7bCrm6jLa8pVfVCWLUQnsyzrLZdFJLjBQ
+	 n0MYEgmE3KhdF2sJ0Z6pYzBQeN/2btC/jqR++C9WcHAIRHUJhTxCWGFuLKymuRERqEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJ0f43Eu;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=minlexx.ru;
+	spf=none smtp.mailfrom=minlexx.ru;
+	dkim=pass header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=sM74Msit;
+	arc=none smtp.remote-ip=31.31.198.150
+Received: from sm24.hosting.reg.ru (sm24.hosting.reg.ru [31.31.198.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DFC606A31F
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 20:31:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01DFC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5947E606A31F;
+	Fri,  1 Jan 2027 21:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5947E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=minlexx.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=minlexx.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJ0f43Eu
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f157907a7dso3630375f8f.2
-        for <linux-arm-msm@vger.kernel.org>; Fri, 01 Jan 2027 12:31:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798835506; x=1799440306; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=be6wz/kblydEqi4pyrY9V9orlx1ya50j/L1OQemfQKQ=;
-        b=aJ0f43Euat/Y3nvTtK1E7mEKXhz4n2YXuyul3MvClKDL3ztijcteiRnY+D5OWOMDca
-         ow1G1TbrtfxykTazU0NPDg8dZLQ6x1XQ9TLFAvt7euDZxa5Q7Uqryh7BmApxECap8Yqo
-         brVzyhis3USQI1SasHFSu44mQHcannA27EQcYF0Gvz1jbPYvLUM1bBbrCFBtBYcfETRF
-         Nda6Ki67T47q2EUWvs3iUbe1E5bnCaEjp3dTxNCdnOWUqjFEEbwZnS3Z9kQLLvc3Q8wu
-         rTYAX0bhk1+1NeXUuVsYDiMPDHOi7cisZssqRiVmlMQu866iaUcb5K1cLdbq04EnylOD
-         bgMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798835506; x=1799440306;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=be6wz/kblydEqi4pyrY9V9orlx1ya50j/L1OQemfQKQ=;
-        b=kiXXwIJve53T37E/CAqfHs6LPlDsFOXQ1NY6E0BdNM9L/kabM461eoDNoHRnxlE1FV
-         Q0dd5tE2X9O3WTUaThzcb0fah110Pv26FvLwB6bh72nzwxtuZ4BHfCsKNWtDaGxuEGs1
-         EMmTt27wkmuXqRyZCidarDkLGcixOrWBGJesJOdlI1vvw+DDoUp8vNYHf22olYbsvuUw
-         0LSYXxlIWXxKnMPpX+kFhDU8Kdoc9b7MPdf5mGGDP9Cdivt6YFl6zBN5jZF0B9tsi/bF
-         GMiPToyvtR3+kbx4k1GcArE4jVE80AOeLO1eep+3ENZ7/DRRlwwOy1ntffQ4lr/ljT1o
-         54yg==
-X-Forwarded-Encrypted: i=1; AL+hErFp2oIuNdp4pWzAUIrHdfylKoAHnKxNZsUAImwTuGqiNwcp6hzmYC+uLPf0pJtuSqsfx9iBFWc1hiBIxnuh@vger.kernel.org
-X-Gm-Message-State: AB4q+uFmg5AkHnsIXXsZPx+Fva2Jhb7YtumMuNKD7dR4D9rD/uKBAeGH
-	Juzm84xLNjliBv37qBNeNg1uMZcs9iaF95K3YOT5/oLXXaPQsjAsNsoh
-X-Gm-Gg: AZFdTZejWpLL8WWRyouWbaF5Dmtd78ypRaNY7sXkRCu7qdqXkUBnQhR0RpIlMLx0g1I
-	Lb5TWtQkWg239TtW3vP6z5q0pc7mftQyfvsd/VOpYDdH8Gv5QDGRPSh01LIXpUuqjSxBYdRA0QF
-	ABQMC8V75C6d1KaWyBv/bMOR6bC+N3px1Sdtq8Dby++0KJUmdy8r6z1HZTTSgx4b/AwwBBHzKU5
-	uX/CY/3bRcSx796bqefmKD0VUkOkCdQ/PupICJp7qSUT/UXRBEmUxPzwdweAKKBS60ZxCvXNr1/
-	DDjzrTNMDn39MVBwRi9hkVmoEqJn2HtAiyogb6wqKalcAjbwi7vml1eox1j9PwX44AGCbD+1xEH
-	b1lYLv7qnaiWMnEsi8fMZdp1e3IBjK9TisTar28QWfMvyzLXMWvJ4wFz/Fcpatf9ya4Dg1mOkY+
-	iANAtD5BCHeOg2XKIZtK0OP4AAU2rw3mmlDwGyXUdsKCsO/E3rOkHsz2kvPgNyRVULnt56cjQBD
-	Vt4OpkQ6Tb+hjYDSlByIv8Sswy1fV9IJWnee5lvducCanUiVoc4QtW9LDLCJVmqQaie+EvhrM4x
-	mNcoYzdgxb7ptM//ma7RsayUiudmdeQpmVpjNYHNyUfWEWXxgxP0IEeMCMYtURomNe7iUnWoeHX
-	2A3gvsyx4bfEC4JAEyD4nAOOxuW+8SLvqsj5ngQqknjoew4AdWF4ToRwdSP6P6Xk24nKXzvv2nk
-	SCkrP27TEQ3Pum0z3w
-X-Received: by 2002:a05:6000:184b:b0:4ef:df90:e8a0 with SMTP id ffacd0b85a97d-4f00dee902emr48531180f8f.26.1798835506401;
-        Fri, 01 Jan 2027 12:31:46 -0800 (PST)
-Received: from rumirand-microsoft-surfacepro.lan (136.red-80-29-143.dynamicip.rima-tde.net. [80.29.143.136])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm75876479f8f.6.2027.01.01.12.31.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 12:31:46 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: tyler.baker@oss.qualcomm.com,
-	srini@kernel.org
-Cc: ekansh.gupta@oss.qualcomm.com,
-	shengchao.guo@oss.qualcomm.com,
-	dmitry.baryshkov@oss.qualcomm.com,
-	arnd@arndb.de,
-	gregkh@linuxfoundation.org,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-Subject: Re: [PATCH] misc: fastrpc: do not use the DMA API after the channel is removed
-Date: Fri,  1 Jan 2027 21:31:30 +0100
-Message-ID: <20270101203130.632944-1-ramonjesusmiranda@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179880782715.805945.1762672129112989336@oss.qualcomm.com>
-References: <20261224220647.289033-1-ramonjesusmiranda@gmail.com> <179880782715.805945.1762672129112989336@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=minlexx.ru header.i=@minlexx.ru header.a=rsa-sha256 header.s=dkim header.b=sM74Msit
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=minlexx.ru;
+	s=dkim; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:
+	Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=rc8P4rJXkxcF7eqphuUHCb6IClh2TkBmMvPsGYL6cd0=; b=sM74MsitC+DxNDXF4Te23Hi8RJ
+	wrK2NjSnHzpmlKE2BWsjsKJj/oS3SrZcDY4ex5Ccvf2Mqrm6t5w3FvqpcDuQrIjicjjq4FTRWAdmX
+	chasAjgDjpRpzICouJ/jP7aHXOmX/OjBZkeGJ5NeyfZMV3IpMeFg6s89KdVuX0Xdd9O4=;
+Received: 
+	by sm24.hosting.reg.ru with esmtpsa (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(envelope-from <alexeymin@minlexx.ru>)
+	id 1xjkN9-00000008uuF-2lFA;
+	Sat, 02 Jan 2027 00:41:16 +0300
+Message-ID: <3067aabf-264c-44a4-a782-084305fa419a@minlexx.ru>
+Date: Sat, 2 Jan 2027 00:41:14 +0300
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -107,25 +58,59 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/4] drm/msm/a5xx: Use the downstream GPU idle timeout
+ on A508, A509 and A512
+To: fabricioakio@gmail.com, Rob Clark <robin.clark@oss.qualcomm.com>,
+ Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
+ Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
+ <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Paul Sajna <sajattack@postmarketos.org>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+References: <20261107-a5xx-gpu-pm-v3-0-e2480408abea@gmail.com>
+ <20261107-a5xx-gpu-pm-v3-4-e2480408abea@gmail.com>
+Content-Language: en-US
+From: Alexey Minnekhanov <alexeymin@minlexx.ru>
+In-Reply-To: <20261107-a5xx-gpu-pm-v3-4-e2480408abea@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Jan 01, 2027 at 07:50:27AM -0500, Tyler Baker wrote:
-> I tried this on a Maili MTP. Crashing the CDSP while fastrpc still holds
-> buffers used to oops in fastrpc_buf_free every time, and with your patch
-> the kernel survives it.
+On 11/7/26 23:26, Fabricio Akio via B4 Relay wrote:
+> From: Fabricio Akio <fabricioakio@gmail.com>
+> 
+> The A508, A509 and A512 took the 250 ms runtime-PM autosuspend delay
+> of the A530, raised there because quickly cycling that GPU's power
+> hung the system. Qualcomm's downstream driver powers these GPUs down
+> after 80 ms idle, qcom,idle-timeout, on SDM630, SDM636 and SDM660
+> alike.
+> 
+> Use 80 ms for these three, so the GPU powers down, and releases its
+> CPU latency request, sooner after its last work.
+> 
+> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Tested-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+> 
+We've received some not very well explained complaints about this change
+(although I didn't see any issues with 80 ms so far) in some AI-assisted
+PR [1]. Only this:
+"Raise the Adreno 508 (A508) GPU idle suspend timeout from 80 ms to 250
+ms to prevent premature GX/CP power-collapse transitions between
+interactive Wayland compositor frames on SDM630."
 
-Thank you for testing it, Tyler.
+Could there be some difference between how compositing works in android
+and linux/wayland?
 
-Shawn had already posted a series that fixes the same problem:
+Waiting for further clarifications for now, but I just wanted to leave a
+note here, maybe do not apply it yet..
 
-  https://lore.kernel.org/all/20261213144138.99522-1-shengchao.guo@oss.qualcomm.com/
+[1] https://github.com/sdm660-mainline/linux/pull/292
 
-I think it is the better fix. It keeps the compute-cb devices, so buffers
-and maps can still be released properly after the channel is removed. My
-patch leaks the buffers, skips the unmap, and still passes the removed
-device to dma_buf_detach(), as the Sashiko review points out.
-
-Srinivas, please ignore my patch and take Shawn's series instead. I have
-not tested that series on my Surface Pro 11.
-
-I checked the review comments with the help of an AI assistant (Claude).
+--
+Regards,
+Alexey Minnekhanov
