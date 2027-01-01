@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798830686;
-	b=bxm1LUMsC39Rm4DWeq6Rf6tvnDSaJfEuWB1WxOUJUrteAs7LgbBpXb/lVsYjKrPrfTXu
-	 BJp/8/YVYlPUEn3WWESaRNORK8oJ/XpqadK5FMPaGDl59lfeECN0zrxNnY1lao09gDeHe
-	 TJVQ1jon8rNbCFvIanpx83GjiTSaqLXiNMe8cfvDB3IPxwN36CAnfvA4p1FflMRtq9MQV
-	 NyKgL44SSBwGSYQ9nHa89kWZ7kchsOTGswmrjgCfWCkOACDbzzsaSgtlCRE3p8ewsUPmx
-	 Mkj+sWfMuIjNC3CSVNFF8Go0WxptbF3xkk6pfW8u6dhyxAPNE5ZVdy05oh6vgRaLftg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798830686;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=5zNnFQpSz5G0cCgKyMGVX6l9XB9CbB0Ux4SQ2TJ7Mco=;
-	b=jmskagBrWGC1UbHTW77ppN3X5Jcj/H8D/1Ok63krpADo2yyQ25gFxmcY+NalkKwa3ed4
-	 6ktBWciHY51s91Z1KBugAr8UdRIaNQOtS2frbB2LDjc5PSNpypv0d5/2Oen06kexC6+AV
-	 kOKxe813Wh0WpwVezP72r5jRBHHEv0mapwti/qPW4tLueNZc/oLUJBHwxZm/FhTUDt9bN
-	 eFPI960wuAUZboGMVvGzlr3HDiYKPuBLw2bba9pGXm2pBUD92L8+x71/lKlN8rsm25XEl
-	 c7YCaIqxSaZni5fwaqUycj7ooo5pQm/jcPigGPZxQrYUvMd91l3+cJnCnkIROnPTTOA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vzi4QMEk;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798831255;
+	b=PEOOm3zkcV3UQF+r9cHYmMAcc76XeB4+dMGkzqVd0UDWm86VjYrssu+CScD3gcbCeOS4
+	 IN2Mvr5IDymkvDV3eVjXNbIW1GlNHhHXZxHkzQ+CJ5slj5Af7eLl+3wGMiEkC+bna8+e/
+	 hr2y9HcR59kZ+e+ZFfeO4bldnyegJ1GNSvCgQn8WAEb+PZyTneOhgxW0omTjyVskQ1EJw
+	 mDxqm2M7/gDM4GD0cPrKBZVgliLKTvrQIX3B3IcOQdgeMjz0pVkoSi4IJbkNl4reXQeMH
+	 Otc5vtY5CEd7PqNfhd4ZEEhgb5UsarJLPiI3k4/04wWQv5F4/kZNIK92f7sdjm/CQWQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798831255;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TIUT9onhs49gC0p1zXTFflAy7MtuwEEQBhv9VAMttE0=;
+	b=Vs2Egzxo8DDlO4v85k/OF+eduF+1tMQwHPSnLnf4IUx7aab97VjZNUViOX7UpHLAo7u6
+	 9eKgrMf2HfdGhL87Q16bTq+dETMqUMNfvfQcCA1BOk7qLcIiobAUZIpZE0BdK8LLroRdd
+	 1sVw96Ya2Ibpy84ntKgU/qHNBnGPnezv3xrmj6+ufIXMkBlhQ1eo0dYHG6/ZWat5ddOAJ
+	 IdO98ZEGQJWM2eUOFtsewhQwI9XXMBTpPPGZwSRxZCJkth4X97/5EB+69Wfc/nMfBu/Rc
+	 8s/a858Yc/+W0Biqa0qQgdFUqTPhrF10KlAaKSyJSLdjCj+iNcKk7kAp+EZwRt/ycjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahd+3+vG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0734C606A31F
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 19:11:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38299606A31F;
+	Fri,  1 Jan 2027 19:20:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vzi4QMEk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84C351F000C4;
-	Fri,  1 Jan 2027 19:11:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahd+3+vG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798831254;
+	b=BYBfUshm1bUoTqk9DNEHI4n6cqPiwwERAm9hYgjpbei1wjDOhnjBMZ6ZNfzHj0UeG7Ad
+	 rAnX6698y6MEWdFpnQQcDXNgE49xLUO8e1nhk8fyxfA3HK9zKBmaPGxsBMRlm5hgTjAvF
+	 VVUqLJgaIAIm/yLUyExOW2HTtKqzyuy/Utrj3MRqiEFSg9N5LTR1IZZpvLz+WyQakfNon
+	 gUIO+lj0ybz1/XGo/OE+wWg+dvffY2I98jIPip0J2sCWB//K7efGP4bvEq6Ld3FusKYGJ
+	 PDS7RWjyO3iUmyuqGxTTpOEML0irvtGs2mULjZfOLvYcydXyjfCPV3EPCkkXVbAWAxg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798831254;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TIUT9onhs49gC0p1zXTFflAy7MtuwEEQBhv9VAMttE0=;
+	b=NCJXqvC1yNAZSXFx9hjFP5BaCotKcKb3Lq4/Gl4GcZGjTt3tk8Rjdx9bLPaMUDdRM9I8
+	 /4UWRzWAdm1PFXGJrg6YKUC4SSAZ+HCwSGZZb35N+MLhusznJa60JlzlGVhGJQk72b14N
+	 7aDkK+UisTnFGSqEK6y14CvdTPPPWNusZ/pHHGRO7pru6igRop47fcAGeE62jaj3jNT1e
+	 eX3smYHV1WvEE2gPj9Hg8DMHXm0Oc96986i39+b5ddLgele8ImKGj/YdrZgtdWcNHyxIr
+	 /LokwL41352cCNIiC4B2E03O7Jt67hZiZ78i3mfACmz0bqTsqPuuMtYhKa8R6QWvxow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3D0D51F000C4;
+	Fri,  1 Jan 2027 19:20:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798830685;
-	bh=5zNnFQpSz5G0cCgKyMGVX6l9XB9CbB0Ux4SQ2TJ7Mco=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vzi4QMEkTB6dBmXkNthySmQtpd65qoF87Kf8D3ujV/2TJ43uJXY++yI2tar78SQir
-	 T5YA5XCXfZcW+9a7aVFd2BMVF5jYZ3BuDYhzb4Qs6MIuL3Ev3ycICXi5yzVXZgN4PL
-	 fnPiX/YUZHRbpWReHa0RuJLZgCLHT0wf9k7RBgWR9OZa7ZpCMw6oIAKUkREde76wfN
-	 sx3ghise4whsoToLccwbBx7qGjitTNJf+CMaiHuvZrT4PG9dVIwgItBcdGQR50Fs/A
-	 tKrCMsOk1kZUNpVSrfv21Jk5RhFo0aG1nZHqvc4WDjygirbQ0ryjN5tyifuc1Zop6X
-	 N5e2nhIehHFZQ==
-Message-ID: <sashiko-outbox-294961@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] media: iris: fix disable_irq deadlock and preserve
- IRIS_CORE_ERROR in core_init
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Nicola Nicodemo" <nicola084@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
-In-Reply-To: <20270101184306.42173-3-nicola084@gmail.com>
-References: <20270101184306.42173-1-nicola084@gmail.com>
- <20270101184306.42173-3-nicola084@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798831254;
+	bh=TIUT9onhs49gC0p1zXTFflAy7MtuwEEQBhv9VAMttE0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ahd+3+vG1IjGeuWh+zLElcqJqjwd5ppWIaCLxCv8nUoOPcCUpZ3JIYTEJY5Ln7D58
+	 HC0qCQHdlYleaUXsNORo97rDdaUKqjVFnxmVugdxKj+0w6kR+0TCQPaNI/rW0y3OeV
+	 SeBE0vEtJflR+177A07YflzbaeFGElP0Vzf26Sn/jQ+FckH0xsvTTNM7bZ16GVgyul
+	 tsWJ/t3pOo6kvOxShWSy8yEselS8afuOYACKf1JDbL+8KxsrNmUNHYT/ce7fTVnZxe
+	 O1Q/VkT0SWAmJGKbOjKdFsuBZmCjGrmAMS8skHKd/Bi3HOrbBHwRera6iDcYwkZj0P
+	 b1N4W0qgOq5UA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C52E45518E;
+	Fri,  1 Jan 2027 19:20:53 +0000 (UTC)
+From: Edward Jessen via B4 Relay <devnull+edwardjessen.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 13:20:54 -0600
+Subject: [PATCH] arm64: dts: qcom: sdm630: fix anoc2_smmu context bank IRQ
+ trigger flags
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -61,278 +83,104 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 19:11:25 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-sdm630-anoc2-smmu-irq-v1-1-c87f86fd5742@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTtJWyK1XsWwoO2gY9KiHSAmh
+ LtbZfkW/28gVJgErs0GhVYWnnKFPjUQHkO+E3KsBqOMVVpplJi6VuGQp2BQUlqQyxvt2V6c835
+ sXYTavgqN/Pl/b/1hWfyTwvybwb5/Ad+W7Ut5AAAA
+X-Change-ID: 20270101-sdm630-anoc2-smmu-irq-757899bbf39d
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Konrad Dybcio <konradybcio@gmail.com>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, Edward Jessen <edwardjessen@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798831253; l=3202;
+ i=edwardjessen@gmail.com; h=from:subject:message-id;
+ bh=cCOIDXKY74AQon45vp5xlIR1RLKwfltIMGF95jA8Jb4=;
+ b=phY38RsafMpjvk2CELq6ANhv2SJrtB0TNgclmNCr2vdn+4+1ocOrEpgAOp311aiol69LlpY7Q
+ ovmp/xuYX+kCSWORlmwTfH4PQyQThU/MyX+UTJ2lyZqzhHiUASccVUW
+X-Developer-Key: i=edwardjessen@gmail.com; a=ed25519;
+ pk=i/CaLjB/3M5LmIrYjEEcl4NadtmQXb5CS2fgn8A5PkQ=
+X-Endpoint-Received: by B4 Relay for edwardjessen@gmail.com/default with
+ auth_id=2081
+X-Original-From: Edward Jessen <edwardjessen@gmail.com>
+Reply-To: edwardjessen@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [High] media: iris: core->lock drop around synchronize_irq() causes
-  DMA UAF
-- [Medium] media: iris: UAF on iris_wait_for_system_response() timeout
-  vs iris_remove()
-- [Medium] media: iris: unbounded sys_error_handler loop on SYS_INIT
-  timeout
-- [Medium] media: iris: permanent IRIS_CORE_ERROR wedge on SYS_INIT
-  failure
-- [Medium] media: iris: stale init timeout corrupts recovered
-  core->state
-- [Medium] media: iris: incomplete core->lock serialization of
-  core->state
-- [Low] media: iris: inaccurate Fixes trailer citing abf5bac63f68
---
+From: Edward Jessen <edwardjessen@gmail.com>
 
-commit 2264437647ae8f57e349a79f99c205e61749a72a
-Author: Nicola Nicodemo <nicola084@gmail.com>
+ARM GICv3 SPIs only support IRQ_TYPE_LEVEL_HIGH or IRQ_TYPE_EDGE_RISING
+trigger modes. Five context bank interrupts on anoc2_smmu (GIC_SPI
+374..378) are currently declared as IRQ_TYPE_LEVEL_LOW, causing
+gic_set_type() to reject the request with -EINVAL when a device (such as
+IPA v2.6L on motorola-payton) attaches to CB 1:
 
-> media: iris: fix disable_irq deadlock and preserve IRIS_CORE_ERROR in cor=
-e_init
->
-> iris_vpu_power_off() calls blocking disable_irq(core->irq) while callers
-> hold core->lock, while iris_hfi_isr_handler() acquires core->lock.  If
-> an interrupt thread runs concurrently with power-off (during
-> iris_core_deinit(), iris_core_init() error unwind, or runtime
-> suspend/resume), disable_irq() waits for the IRQ thread while the IRQ
-> thread waits on core->lock, causing an AB-BA deadlock.
->
-> Track power/IRQ state with core->hw_powered, disable the IRQ with
-> disable_irq_nosync() before powering down the VPU, ignore interrupts in
-> iris_hfi_isr_handler() when !core->hw_powered (re-enabling the IRQ to
-> keep enable/disable depth balanced unless watchdog is set), and call
-> synchronize_irq() outside core->lock in iris_core_deinit(),
-> iris_core_init()'s error_power_off path, iris_pm_suspend(), and
-> iris_pm_resume().
->
-> Also preserve IRIS_CORE_ERROR on entry to iris_core_init() instead of
-> overwriting it with IRIS_CORE_DEINIT, serialize core->state updates to
-> IRIS_CORE_ERROR under core->lock, and schedule sys_error_handler when
-> iris_wait_for_system_response() times out.
->
-> Fixes: abf5bac63f68 ("media: iris: implement the boot sequence of the fir=
-mware")
-> Fixes: fb583a214337 ("media: iris: introduce host firmware interface with=
- necessary hooks")
-> Signed-off-by: Nicola Nicodemo <nicola084@gmail.com>
+  genirq: Setting trigger mode 8 for irq 25 failed (gic_set_type+0x0/0x1d0)
+  arm-smmu 16c0000.iommu: error -EINVAL: request_irq(25)
+  arm_smmu_context_fault
 
-[Severity: Low]
-Commit abf5bac63f68 ("media: iris: implement the boot sequence of the
-firmware") only added firmware boot helpers and did not introduce the
-blocking disable_irq() or the IRIS_CORE_ERROR overwrite.  Should it be
-replaced with:
+Downstream msm-arm-smmu-660.dtsi carried the same IRQ_TYPE_LEVEL_LOW typo
+on GIC_SPI 374..378 (copied into mainline b190fb010664), while all other
+context bank interrupts on anoc2_smmu use IRQ_TYPE_LEVEL_HIGH.
 
-  Fixes: b9c2215bdedc ("media: qcom: iris: use disable_irq() during power-o=
-ff")
-  Fixes: d7378f84e94e ("media: iris: introduce iris core state management w=
-ith shared queues")
+Change GIC_SPI 374..378 to IRQ_TYPE_LEVEL_HIGH. Verified live on
+Motorola Moto X4 (sdm630-motorola-payton, 7.4.0-sdm660+ with IPA v2.6L):
+the -EINVAL warning is gone and /proc/interrupts reports both CB 0 and
+CB 1 registered cleanly as active-high level interrupts (GICv3 405 Level
+and GICv3 406 Level).
 
-> diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media=
-/platform/qcom/iris/iris_core.c
-> index 39299a57aa08d..9907e26aec44c 100644
-> --- a/drivers/media/platform/qcom/iris/iris_core.c
-> +++ b/drivers/media/platform/qcom/iris/iris_core.c
+Fixes: b190fb010664 ("arm64: dts: qcom: sdm630: Add sdm630 dts file")
+Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
+---
+Tool-Generated Content Disclosure:
+- Tools used: Google Antigravity (patch and commit message drafting),
+  scripts/checkpatch.pl --strict, and dtc / CHECK_DTBS=y.
+- Scope: The 5-line DTS fix and commit message were drafted with AI
+  assistance after live hardware root-cause diagnosis on Motorola Moto X4
+  (sdm630-motorola-payton).
+- Verification: Live boot-tested on sdm630-motorola-payton
+  (7.4.0-sdm660+ with IPA v2.6L): the -EINVAL warning is gone and both
+  GICv3 405 Level and GICv3 406 Level register cleanly in
+  /proc/interrupts. Passed scripts/checkpatch.pl --strict (0 errors,
+  0 warnings, 0 checks) and CHECK_DTBS=y on
+  sdm630-sony-xperia-nile-pioneer.dtb (0 errors, 0 warnings).
+- Not tested: Other SDM630/SDM660 boards beyond motorola-payton, and
+  anoc2_smmu context banks 2..5 which currently have no active consumers
+  on motorola-payton.
+---
+ arch/arm64/boot/dts/qcom/sdm630.dtsi | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-[ ... ]
+diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/qcom/sdm630.dtsi
+index 3a1014804fb0..fedbd7f94d2a 100644
+--- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
++++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
+@@ -647,11 +647,11 @@ anoc2_smmu: iommu@16c0000 {
+ 				<GIC_SPI 231 IRQ_TYPE_LEVEL_HIGH>,
+ 
+ 				<GIC_SPI 373 IRQ_TYPE_LEVEL_HIGH>,
+-				<GIC_SPI 374 IRQ_TYPE_LEVEL_LOW>,
+-				<GIC_SPI 375 IRQ_TYPE_LEVEL_LOW>,
+-				<GIC_SPI 376 IRQ_TYPE_LEVEL_LOW>,
+-				<GIC_SPI 377 IRQ_TYPE_LEVEL_LOW>,
+-				<GIC_SPI 378 IRQ_TYPE_LEVEL_LOW>,
++				<GIC_SPI 374 IRQ_TYPE_LEVEL_HIGH>,
++				<GIC_SPI 375 IRQ_TYPE_LEVEL_HIGH>,
++				<GIC_SPI 376 IRQ_TYPE_LEVEL_HIGH>,
++				<GIC_SPI 377 IRQ_TYPE_LEVEL_HIGH>,
++				<GIC_SPI 378 IRQ_TYPE_LEVEL_HIGH>,
+ 				<GIC_SPI 462 IRQ_TYPE_LEVEL_HIGH>,
+ 				<GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH>,
+ 				<GIC_SPI 464 IRQ_TYPE_LEVEL_HIGH>,
 
-> @@ -24,10 +26,18 @@ void iris_core_deinit(struct iris_core *core)
->  		if (!ret)
->  			iris_vpu_power_off(core);
-> =20
-> +		core->state =3D IRIS_CORE_ERROR;
-> +		need_sync =3D true;
-> +	}
-> +	mutex_unlock(&core->lock);
-> +
-> +	if (need_sync) {
-> +		synchronize_irq(core->irq);
-> +		mutex_lock(&core->lock);
->  		iris_hfi_queues_deinit(core);
->  		core->state =3D IRIS_CORE_DEINIT;
-> +		mutex_unlock(&core->lock);
->  	}
-> -	mutex_unlock(&core->lock);
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20270101-sdm630-anoc2-smmu-irq-757899bbf39d
 
-[Severity: High]
-Can dropping core->lock around synchronize_irq() cause a DMA
-use-after-free?
+Best regards,
+--  
+Edward Jessen <edwardjessen@gmail.com>
 
-Setting core->state to IRIS_CORE_ERROR does not block a second caller
-from entering iris_core_deinit() while the first is waiting in
-synchronize_irq().  If iris_sys_error_handler() runs in that window, it
-can complete deinit and re-initialize the core with fresh DMA queues:
 
-CPU0                              CPU1
-iris_core_deinit()
-  mutex_lock(&core->lock)
-  iris_vpu_power_off()
-  core->state =3D IRIS_CORE_ERROR
-  mutex_unlock(&core->lock)
-  synchronize_irq(core->irq)
-                                  iris_sys_error_handler()
-                                    iris_core_deinit()
-                                      core->state =3D IRIS_CORE_DEINIT
-                                    iris_core_init()
-                                      iris_hfi_queues_init()
-                                      iris_vpu_power_on()
-                                      core->state =3D IRIS_CORE_INIT
-  mutex_lock(&core->lock)
-  iris_hfi_queues_deinit()        <-- frees live DMA queues
-  core->state =3D IRIS_CORE_DEINIT
-  mutex_unlock(&core->lock)
-
-When CPU0 resumes, it frees the newly allocated HFI queue and SFR DMA
-buffers while active firmware is using them and resets core->state to
-IRIS_CORE_DEINIT while the VPU remains powered and the IRQ stays enabled.
-
-The error_power_off path in iris_core_init() has the same lock-drop
-window.  Using a dedicated transitioning state or flag checked after
-re-acquiring core->lock would serialize teardown and re-init.
-
-> @@ -43,7 +53,11 @@ static int iris_wait_for_system_response(struct iris_c=
-ore *core)
->  	ret =3D wait_for_completion_timeout(&core->core_init_done,
->  					  msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
->  	if (!ret) {
-> +		mutex_lock(&core->lock);
->  		core->state =3D IRIS_CORE_ERROR;
-> +		mutex_unlock(&core->lock);
-> +		schedule_delayed_work(&core->sys_error_handler,
-> +				      msecs_to_jiffies(10));
->  		return -ETIMEDOUT;
->  	}
-
-[Severity: Medium]
-Can this timeout path trigger a use-after-free on core->lock and
-core->sys_error_handler if iris_remove() runs while iris_open() is
-waiting?
-
-iris_remove() cancels sys_error_handler before calling
-iris_core_deinit() and does not wake or wait for an in-flight
-iris_open() blocked in iris_wait_for_system_response():
-
-CPU0                              CPU1
-iris_open()
-  iris_core_init()
-    iris_wait_for_system_response()
-      wait_for_completion_timeout()
-                                  iris_remove()
-                                    cancel_delayed_work_sync(...)
-                                    iris_core_deinit()
-                                    video_unregister_device(...)
-                                    mutex_destroy(&core->lock)
-                                    devres frees core
-      /* timeout expires */
-      mutex_lock(&core->lock)     <-- use-after-free
-      schedule_delayed_work(...)
-
-Because iris_core_deinit() powers off the VPU without completing
-core->core_init_done, the waiter is guaranteed to time out, either
-re-arming sys_error_handler after cancel_delayed_work_sync() or touching
-a destroyed mutex on freed devm memory.
-
-[Severity: Medium]
-Does scheduling sys_error_handler here create an unbounded recovery loop
-when firmware persistently fails to respond to SYS_INIT?
-
-iris_sys_error_handler() unconditionally calls iris_core_deinit()
-followed by iris_core_init(), which re-enters
-iris_wait_for_system_response().  Every 1000 ms timeout reschedules
-sys_error_handler 10 ms later with no retry limit or check for open
-instances.
-
-This stalls a system_percpu_wq worker, repeatedly reloads firmware and
-runs TrustZone PAS authentication calls, and prevents VPU runtime
-autosuspend (1500 ms delay) indefinitely.
-
-[Severity: Medium]
-Can a stale timeout in iris_wait_for_system_response() overwrite a
-recovered IRIS_CORE_INIT state back to IRIS_CORE_ERROR?
-
-If a firmware system error occurs during SYS_INIT,
-iris_sys_error_handler() runs 10 ms later without waking the existing
-waiter, and the recovered SYS_INIT reply only calls complete() rather
-than complete_all():
-
-CPU0                              CPU1 / kworker
-iris_open() -> iris_core_init()
-  reinit_completion(&core_init_done)
-  wait_for_completion_timeout()
-                                  /* FW system error -> 10 ms later */
-                                  iris_sys_error_handler()
-                                    iris_core_deinit()
-                                    iris_core_init()
-                                      reinit_completion(&core_init_done)
-                                      wait_for_completion_timeout()
-                                  /* recovered FW replies */
-                                  complete(&core_init_done)
-                                    -> wakes CPU1 only
-  /* CPU0 times out */
-  mutex_lock(&core->lock)
-  core->state =3D IRIS_CORE_ERROR   <-- corrupts recovered core
-  schedule_delayed_work(...)
-
-When CPU0 times out, it overwrites the healthy core->state without
-checking whether recovery already completed and triggers a spurious
-teardown.  Completing core_init_done with complete_all() during deinit or
-tracking an init generation would avoid stale timeouts.
-
-> @@ -61,7 +75,7 @@ int iris_core_init(struct iris_core *core)
->  		goto exit;
->  	} else if (core->state =3D=3D IRIS_CORE_ERROR) {
->  		ret =3D -EINVAL;
-> -		goto error;
-> +		goto exit;
->  	}
-
-[Severity: Medium]
-Can preserving IRIS_CORE_ERROR here permanently wedge the device if
-firmware returns a SYS_INIT error?
-
-When firmware replies with a failed SYS_INIT status,
-iris_hfi_gen2_handle_system_init() and iris_hfi_gen1_sys_init_done() set
-core->state =3D IRIS_CORE_ERROR without scheduling sys_error_handler.  If
-that response arrives before iris_wait_for_system_response() checks
-core->state =3D=3D IRIS_CORE_ERROR, it returns -EIO immediately and bypasses
-the new schedule_delayed_work() on the timeout path.
-
-Because iris_pm_suspend() skips power-off when core->state !=3D
-IRIS_CORE_INIT and iris_sys_error_handler() is never scheduled, every
-later open() fails with -EINVAL while VPU power and DMA queues remain
-active until module unload.
-
-[ ... ]
-
-> diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c b/=
-drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-> index 0c4ee6361e403..49c1dd160b6c6 100644
-> --- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-> +++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-> @@ -280,9 +280,8 @@ static int iris_hfi_gen2_handle_system_error(struct i=
-ris_core *core,
->  	if (pkt)
->  		dev_err(core->dev, "received system error of type %#x\n", pkt->type);
-> =20
-> -	core->state =3D IRIS_CORE_ERROR;
-> -
->  	mutex_lock(&core->lock);
-> +	core->state =3D IRIS_CORE_ERROR;
->  	list_for_each_entry(instance, &core->instances, list)
->  		iris_inst_change_state(instance, IRIS_INST_ERROR);
->  	mutex_unlock(&core->lock);
-
-[Severity: Medium]
-The commit message states that core->state updates to IRIS_CORE_ERROR are
-serialized under core->lock, but several other sites remain unlocked.
-
-iris_hfi_gen2_response_handler() writes core->state =3D IRIS_CORE_ERROR
-without core->lock right before calling
-iris_hfi_gen2_handle_system_error() on the watchdog path.  The same
-unlocked writes remain in iris_hfi_gen1_sys_event_notify(),
-iris_hfi_gen1_sys_init_done(), and iris_hfi_gen2_handle_system_init(),
-and iris_wait_for_system_response() still reads core->state without
-holding core->lock.
-
-Concurrent writes from the threaded IRQ handler can race with core->lock
-holders such as iris_core_init() and iris_core_deinit(), causing lost
-state transitions and KCSAN data races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184306.4217=
-3-1-nicola084@gmail.com?part=3D2
