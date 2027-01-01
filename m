@@ -1,93 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790340;
-	b=2PCtn1HzvbIvjS2EUDOGQA2abZ1BhlLk/xfx617FR8TXyprnFzr0/vZ+U+0wdEe+0RG0
-	 MHgxCkMYNKIQ+1RfI+awiXxgiqy5/TJuszQzU/DCREs9Mm2S4jEUT0zECajSBWU8V8UZI
-	 h77Whl3TDIzcGjMYMbwff1RAM0uMSSNwLt/RfU49/tZt27fWTpJATHwLABvb29VdL2IS8
-	 cZq1552FfpYhiRHDjUaURFedzvTV90gYXw9JQUMhIQSeLHR8oTnfHhyPXAH2iynY/YD/W
-	 z1u78pkp0fVtSymqkIUPgiYUehMFcFMPryfK61uEiIxy8V5wR0KyjsxBhBWSvi1/wmA==
+	t=1798791343;
+	b=bP7678ZYBB8+5wlOTn2mndEftnda97qroEsvynBW9nfR5VSjGd20f8/NLMoC55Pyf6qG
+	 tvejLJbJTDfeJQZLyndCGG3ytJSllmW3QqjLd4POkGUaxF7M2Px5cd/V8vo5SuSrqYHIO
+	 9d23HBkEQ00+KXjtfnEu+KiaL/j1KML8uav8wEZnHD2krZb/43q+zrgjDyJWDYoq6TKCI
+	 1yN/wyBYlT5W8NtUNiZnZXXK9GFIHcKTXisd+HUETBQLnkJvtTiyiajNEjnYAsejyU7q8
+	 PMuS/WhYFQbnvsgll0dBWcmipX/Vehp7CnVi9/4BctYnU47/VR+FjdUXraIrwxZBNPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790340;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=c+1q3fvXeYjxRBxSOOUJ7qxeKo7AhX6IWBXWcW/pKz0=;
-	b=aU1wgDuRCaJtIgm90QEXmORpwDA55Dyq5qmuJIuzb+6ZixErPnZYXvXOD6ysp8tfnMMq
-	 EdQh4ryaSOeH+HFN6dXyubqUkiHxbXX2bhROUi/WB/55iFSwkWvrirz0ecBtEuqro8PvF
-	 O1BXw5xyOYUUl94wWdwbKvXjxTTT6xYsQvlkE1m0A5orqHr+bU8JpwP2x8NUrpQwoXZEK
-	 9/qXDsIMBAyaD8yTEow3KBSwP/a4Lkl656AU/wcPQWaxaGBYoJwgd3wWw7vt2gloXS3ZP
-	 VdnOMcOtRix3IsoQYCr05xGzNnfoTcc37jXGZQes89eueEgbphKX+GuWKxinzlvDRYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798791343;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/xoqK3Tyzg60RUIxEoafgdEoTfJbB8BJIXSrkEpf3D8=;
+	b=VlSYHQ0/ixkC6zVYLrThLEUoTjC65UHtveDLBs4CwsDCipNlgbwuOC2tn+rIBASUbQh3
+	 rphC0G+/XRJ+VhG38FmFbmD4BKbB8qO8/FkWGz593GzZEC37r/wMSmbwWJ+gGbOCljo8M
+	 pi7XQelP0hio89FWwNhiTWy9tzZ+drl80N+8EwS6Surv3Ez351n98jubVBhD3y2DLJso/
+	 6B0pX4z2GERJ23kaBvA6vXVMCydboqoFjvJxgw5OCOlIBzgn5mE1C8pozXlmkfHFNrozn
+	 2JEiRoPybQtL7FIMKS7ohIo3DXy/Xl/ockUlDzK9dITLIKjFfMGWs1w6o79LLw33BjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XeaHZmbB;
-	arc=none smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=seznam.cz;
+	spf=pass smtp.mailfrom=seznam.cz;
+	dkim=pass header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=MIGOBkbg;
+	arc=none smtp.remote-ip=77.75.78.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B70606A683
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 07:58:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2B70606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D6B606A31F;
+	Fri,  1 Jan 2027 08:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60D6B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seznam.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seznam.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XeaHZmbB
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3c2e8ed67acso62228081fa.2
-        for <linux-arm-msm@vger.kernel.org>; Thu, 31 Dec 2026 23:58:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790338; x=1799395138; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c+1q3fvXeYjxRBxSOOUJ7qxeKo7AhX6IWBXWcW/pKz0=;
-        b=XeaHZmbBP2F/hg6gLm8lIAgPGJbLwkXXsEPtSzvF+Egxl/puiR0khUMw/wYI4dewX5
-         r2JySGAb45j69yyRW6yYpSGo7i9ZkdpAZvdoJcP+D8R8VpWPRtbJr0dsVWc8xSu4BsaZ
-         SBdN3X7DUzT5ePPzc9WbAZJnDikxL1afpvHMlv86SoQa9DU/HE37KQS7hKuOhefW3yls
-         cCmMyqux8ZR9gvgm8VZBUiDeDXj7ro2xoi2/duEHGGEf8uz5CHkoaX3X82+jLbOsOPOj
-         Z0Xu0OeTJwimIpLWhx2a9vNbFyWrwrqPO54PleitKcjG7EKumqZL1/MazLvXCq+Y3mM7
-         pxmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790338; x=1799395138;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c+1q3fvXeYjxRBxSOOUJ7qxeKo7AhX6IWBXWcW/pKz0=;
-        b=kgU7fjXzvLE5AUIQiHAv960hjYbnAsgdT0UttLeboC8u8qHM3skaYuiKC1qPAvKl9B
-         aVGg/bODdPN5haEqFiG1rOSn31n/dFKd386m8mjpWIWp2fYoZn2+oJ5kSln3ItH5GRKK
-         Jw4XWA27kCxlhk0wdz8JirxEYHrkL+WKq7loKguNUY5WzdjlN3p2wbji7HuXA0Wy3VXG
-         VO8uNds6IsdKKe1zGFeAY0usMvGpmgGVrtrW5jGH8mx/k+5qQf41DFk+1lwQdEAN5FTn
-         W3BwuHDtnVcP90dA0zJ5jEHW5ZEBXTdO+ASQfh517udXbq1oJmyd0Oe4uhrpQXbLlQ+6
-         HGdQ==
-X-Forwarded-Encrypted: i=1; AL+hErHdBmGlQO0nMPaLpuGAJG1WGzAi0O2pcSzFzw45jmYXooOwu3ppg2nbthQVMkmktk0LguP2q0VyA450D73R@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUGRIA9IObtMa9tUIJUzGXAgWzzPT4UZKl4m1uoipWfvq9o6P5
-	8SggLU+LXntUNbSwKpiPAfH730R3DZ5pFuWt0rqJ+7mlZn67wBLfn8dMW2o4sov6RzM2Cg==
-X-Gm-Gg: AZFdTZf+dSW4fRFMqErRdvrGQCFemerduriJZouKr8zYbPVy+CE+WOvrKO66KvqSSHo
-	vSbMRTHvtnKUrCCFaGCsEL9zIOL93L0ant0HwWn6cp3zHdAgzclh9LFws/vuWOK3e5AgkhE8LUv
-	945wWW93rqBP6WABhIVurPN5LgBOJTgosVpSYh1rbbFVEO7VHBSd2UUtyutNrNxPTsS7RzKgCzO
-	ibpz206CIL00r7DzfG4pcTfL2OPVnHEzUESO+qOiPhgi0LjFuW0oKYgNzIDMPCsG89o6w8nbQhh
-	cr+miNimi/rxPX480afd4gtFWpCC01hHVXlShwB5hj8wVoslF/fQ7U8n+cf8eaJMXPG8s77kWmH
-	/WndYE+NpcdmoUIWtiUSNYC1KVDJuKw8eXwLiQYyNjYHyDssHl00p/n5F8sj62RloGreysnrfQt
-	ruk2KLCTthYJvYwEPAQBqQF+dXfz8diCG2FfZfmZF0YNDTjAC8iN3N8J0Lzf5tdBP7bqFrxHHbV
-	w4ozRH5KaLbrxiZdWBP3lFSS9cY5W5V2hw1EvDbVRiDeFITzMjigak2CNjSufxyLCWx0tBgWcdN
-	l4Ql8EHCNViwU7In/WcXsVtLPqxrAHdsBDHJWV86dPwGvY8sfFQ=
-X-Received: by 2002:a05:651c:a1ae:b0:3c0:d19e:a127 with SMTP id 38308e7fff4ca-3c254b1f68bmr67780911fa.27.1798790337755;
-        Thu, 31 Dec 2026 23:58:57 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.58.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:58:56 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>
-Cc: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: [PATCH] cpufreq: qcom-hw: Mark LMh IRQ unavailable if request fails
-Date: Fri,  1 Jan 2027 11:45:56 +0400
-Message-Id: <20270101074556.268-1-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=seznam.cz header.i=@seznam.cz header.a=rsa-sha256 header.s=szn1 header.b=MIGOBkbg
+Received: from email.seznam.cz
+	by smtpc-mxd-559b9bf58c-vq56s
+	(smtpc-mxd-559b9bf58c-vq56s [2a02:598:128:8a00::1000:a13])
+	id 17485acfc71ea1591b94a44d;
+	Fri, 01 Jan 2027 09:15:21 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=seznam.cz; s=szn1;
+	t=1798791321; bh=/xoqK3Tyzg60RUIxEoafgdEoTfJbB8BJIXSrkEpf3D8=;
+	h=From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	b=MIGOBkbgh/cMdFxS9NRUba3PDJCI9RNK/79M42tH5VbXjGHlzBtGNs2OmsPdI9XJU
+	 oW+RW7dPqG3X8hjaMATgB/IFoiGRYLkAoKmWeZXU0VDzZ8Bz8GW2/MitU7qw+lC2oB
+	 qQ4aWOc4LN5kFcHEUOnC689kIexjG0GKl93HyvUas9E96Rdx1LrWj7cy828Ha8Dbcd
+	 CGT/zT4oWYZ7n3W0blOcW5U7bLGThJ4bubCxpSOPulPOTnkCW0a4IyPSYxoPsrwHvy
+	 vlNd971GBu0tHATberqqO0RCaX10EpSdGxPir+l40Alwjg6eHoe2i4S3aWImXeoBlw
+	 Lj7FQTdo9DSRw==
+Received: from [127.0.1.1] (nat-118b.starnet.cz [109.164.49.118])
+	by smtpd-relay-5dfd47847-bx6cb (szn-email-smtpd/2.1.9) with ESMTPSA
+	id 05f58412-8c31-408f-bfc8-7a83e5796c67;
+	Fri, 01 Jan 2027 09:15:00 +0100
+From: Miroslav =?utf-8?q?Mr=C3=A1z?= <mraz.miro@seznam.cz>
+To: Erikas Bitovtas <erikas99876@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, Miroslav =?utf-8?q?Mr=C3=A1z?= <mraz.miro@seznam.cz>
+Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung-a52q: Reserve hypervisor memory
+Date: Fri, 01 Jan 2027 09:06:03 +0100
+Message-ID: <179879076334.1342122.7894853709323411489@seznam.cz>
+In-Reply-To: <91ab3261-d3f7-47c5-ad64-fba09b3e0348@gmail.com>
+References: <20261231014816.267301-1-mraz.miro@seznam.cz> <91ab3261-d3f7-47c5-ad64-fba09b3e0348@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -97,38 +72,28 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-LMh IRQ setup is optional, but a failed request leaves throttle_irq
-holding an unowned IRQ number. Later cpufreq callbacks can enable,
-modify or free that IRQ, and the frequency read takes the LMh branch
-instead of the LUT branch. This case was noted in the linked review.
+On 12/31/26 11:04, Erikas Bitovtas wrote:
+> I can confirm this is happening on Samsung Galaxy A72 as well. I have a
+> patch for it in our sm7125-mainline fork:
+> I was going to submit it after the merge window, but oh well.
 
-Mark the IRQ unavailable on request failure. Cpufreq can continue
-without treating the failed LMh interrupt as installed.
+Thanks for confirming it, and sorry, I did not know you had a patch.
 
-AI helped review and draft the changes. QEMU/KUnit used an already owned
-test virq to make the real IRQ core return -EBUSY, then exercised those
-callbacks. No SDM845 board was tested.
+> Could you move this to sm7125-samsung-common.dtsi instead, and then
+> reserve more memory (0x2000000)? That should fix it on A72.
 
-Fixes: 275157b367f4 ("cpufreq: qcom-cpufreq-hw: Add dcvs interrupt support")
-Link: https://lore.kernel.org/r/ff263bb6-1e0b-4cd8-a1c3-82ee162427bf@oss.qualcomm.com
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
-Validation: ARM64 object and SDM845 MTP DTB; QEMU/KUnit IRQ-core
-conflict and callback checks. No SDM845 board test.
+Yes, I will move it in v2.
 
-diff --git a/drivers/cpufreq/qcom-cpufreq-hw.c b/drivers/cpufreq/qcom-cpufreq-hw.c
-index 2f731ec31774..9d690b9011e2 100644
---- a/drivers/cpufreq/qcom-cpufreq-hw.c
-+++ b/drivers/cpufreq/qcom-cpufreq-hw.c
-@@ -470,6 +470,7 @@ static int qcom_cpufreq_hw_lmh_init(struct cpufreq_policy *policy, int index)
- 				   IRQF_ONESHOT | IRQF_NO_AUTOEN, data->irq_name, data);
- 	if (ret) {
- 		dev_err(&pdev->dev, "Error registering %s: %d\n", data->irq_name, ret);
-+		data->throttle_irq = -ENXIO;
- 		return 0;
- 	}
- 
+About the size: where does 0x2000000 come from? The comment in Samsung's
+atoll-sec-common.dtsi, which both phones use, gives 0xb0200000 to
+0xb1800000. Your patch ends at 0xb1c00000. On my A52, code runs fine from
+the pages above 0xb1800000, up to about 0xb21c0000. Did 0x1600000 still
+hang on your A72? If so, I will use the bigger size for both.
 
+> Also, since you're fixing a bug, you should Cc: stable@vger.kernel.org.
+
+The A52 and A72 files are not in v7.4, they are new in the current merge
+window. So no stable kernel has the bug yet, and I think Fixes: is enough.
+
+Miroslav
