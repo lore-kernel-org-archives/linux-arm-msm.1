@@ -1,108 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798821413;
-	b=Uhw1Z8gcOwplfXXV56C6QwJ28rnuI6nHlo2b/o6UYV4SGiZuqt6joHBeO9prC5nHrUVh
-	 XfTF46bRh00fK/E84TOcdoXnXKSfGTTj9rA25JmpBOqJ0A5soIdR6bt3cIghfx+6skAB7
-	 +QSbndcqfDA2pDyv1hmLOSMP1Vc5qWqBkclpUALjzOJ28qvFXhLTQfnCCndQQVwh4Q2pK
-	 BK+C2VgJLdWO3s/orKtLOXBkVd3zBLM9Ta8BQlHIWU+d2JKiLFCjohrriZb8Ulq09cDMe
-	 dKEe6DQ3pCi++eoa6GI1Rrg6R9TrlP8WLQa4G4l0VFU4uEbOnrcPILE+2Ag2vd39VrA==
+	t=1798823619;
+	b=tovwebRAzNmQvITA9UQSfjXPg9aTdWRidU5Ezb8XnpLKV33LH6DlkAXEBhPz8uD4F5ZN
+	 hpLcuEygr33d16Ypiuxfg9JCNoumWBomQ62l+XhjBQQ17buaH/LcWRiZH+EgEusj/SvZd
+	 zm/7w1LJoYwmwEaLAGVDnmcdUPcQeJCrZxXH+UYvOtsokg3hJw/MzcwJ44GtiWaWbua5V
+	 gD5opDi9dKcbY2q6kLDzOfbXOnqo6ejYH4v2zDMkD8U6qlKAfIekCAHPsqerthfRAS/9n
+	 4RQ0fBYYCOijXvH4fH3gf3XiGxfuc8yNS5RwnnsZPVcY6HT/gwh90d40wz6E9yTYHoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798821413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798823619;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=QGM56Y/AuLWHwX258MAwzJr7P1ICrB2dlbqytIjkLh0=;
-	b=yuoVdjFt6PY7KTQ3TjkpsnAz+jO7r/kaDowq26gdPLaZrLYrQXpimyDgYhSEy/Aj4Dlk
-	 Cp0S2gdBK/9fzrDVsqrofcU2E/co54NmN0RZyzMAl0ul+PaE8QL8AcvyZeleWCk/DhIpZ
-	 AvojvzimAhaitos3mnfoGbskMwOPna2Cy8zXoP2zu4uUyuswvRkxb+4Vn8K3IpGi64fI1
-	 9LMsBoeSQXqPLRdXIyXrz3KicqTGWhVsFwvQ9CZr6CnkCN5O3yb0YUDqTkKe4zadry/8d
-	 MDdOnMx/XJCaZ8+s/Owy3KfR24xZOunc3BUjWHQeNtxbiNP56p/uy5kzUjv6biWHTPA==
+	 Message-ID:From:To:Cc:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0bb5NWGmvIYhC0qMmyIuFfHFlT5KSzaDl55KRKSXN1U=;
+	b=JB+Iq6xSAbkZBv/0HJFLAXDctZLFguSqGQBh4nxkoqacDL6Crsa9tXGIKtfd1DJ+RgYN
+	 pqWkTSnOStymskMdp86dadqLJRWCreAzDxCqrb+liA6oqvZO4f4cMpn+H0SuUtbRcDnWo
+	 igMg31MspenjvAzcEFZeG3MGlJ5iayMk6v0GAT09XBr+CMDfPo2QyqVl0IZUa/AIgqVVS
+	 fqPitmygK7XtZkUPjq+pi+dVyIUGGDMLelG775r/1fHUBQYnW7N09MWK2hlmeSXbCi2rb
+	 oSc16MyG2zG4KeAUdpX6PGjNd3gE5manlkugt2FmkAIz3dq2JREaTqGK+OM4EQ/xziA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqXy2jLI;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sKudZ122;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59549606A684
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 16:36:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59549606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FE3606A683
+	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 17:13:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FE3606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqXy2jLI
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so5784852f8f.0
-        for <linux-arm-msm@vger.kernel.org>; Fri, 01 Jan 2027 08:36:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sKudZ122
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-94c91e29ebaso1211288685a.0
+        for <linux-arm-msm@vger.kernel.org>; Fri, 01 Jan 2027 09:13:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798821412; x=1799426212; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=QGM56Y/AuLWHwX258MAwzJr7P1ICrB2dlbqytIjkLh0=;
-        b=HqXy2jLIjS3kDMsiqnldq8FjdxbQ4q/9xpoowrCoRK3OrMiu9q0NCvKJQddsAaJvyd
-         uNDcR/IIeOFbqX2GhWJEpTddZ+5CvxHcDZAR/maNLO7ivqJRkgaeBKHBBGhPOEbqURKj
-         ARHV5AezFu5OgDyTTvtuDFMq1e0Rn80SK5NgIFCppYo/PuwoJHtmIpsUjV0L30bX1bIc
-         6FVExELCZUWLL3hL+bnZ59LR4/PDdw/d7k2Qo4mV3driuOI2KlnwJO6zjnq74FW7Ls25
-         r1n3w+ybgQLvwzS8k9KgMnoRidhwRYx74wTj2AViDu4DlLPwr9wMNh4tArmwzVHXnCq8
-         eYiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798821412; x=1799426212;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798823618; x=1799428418; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:subject:date:cc
+         :to:from:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QGM56Y/AuLWHwX258MAwzJr7P1ICrB2dlbqytIjkLh0=;
-        b=ePnDOnsoBnE3r3yagihbpI78itg18VwiQW9uqMlrWFOgFVYHINYOz/ic9+6+R8x8D2
-         +1Y2Klyph2H7YwACwhELq+RNjpucZx4Hzd+1mc9ILtl4RXJAikcM3yC+UVorc7Tj3hU/
-         J9J3jYWhw4r9zQ7fZdbf+NbidfUQGAs7bQYFLRep9vTIrGWTREcxOp9dVb5xXbLsquf7
-         LG5yLse9VbDjDOtmVFKM/KbH5Bl1+U9R+PO4783YGGuwNfBSsFHNG2yYV5+OqRkppAym
-         BiokYE4LEmMPdHYbcazSheu6af+f/TAWFnm8BgVpzRwm4q2Vq/cre7KnSz0J+8FGQskV
-         z3nA==
-X-Forwarded-Encrypted: i=1; AL+hErHQFVnA45W/o40q5ANqAJtnjaSJ+3UqeROvpgK3J8uJ/uQipD2k8cz8KrqQsGkAbMvU3Amr5SxTlVz4VJxa@vger.kernel.org
-X-Gm-Message-State: AB4q+uE4K3ligXU5mZkowy8os5KLkM2LK697MfuTVMfH20cIocmx7lQj
-	HdE8SG85/QOUr3E1jgSWvXdvk54urOWd2ilR//u4lnF6CW//GxgKw2SJ
-X-Gm-Gg: AZFdTZfmcTkNfjpH1Io8HB7hQvwRoD29qLBZOdZqb5XZ+ol1a+hSYJ70vi3pXdRSNd2
-	SYxHnDbPXYSMC9FFSMk4LBz5aKSEoJloYwpjIYuzIBiL2YSH4Et2wkArSwEizTe7BWHMbQmsjCc
-	HoE43VSd5CGPhBxWkrB0dF+4WtQk6YNyp812VPtbC6bVOQ2lKwIiOVxR4hwlsmKhIaSa/aIATup
-	K4Uce1oCJqUlx4wIOKxIYePaGl9wP+t5SfB22RNqfvsco9Hz9K4BuPNnnotmO96NnaSgugIAwXE
-	bJoAfws8u6y+QV0WmSXSbXfy3cn7EPNkC6+xDsnqF4zS4Zz8f+ufk8bjGfeLdME1XeqjzifJgKj
-	QbBhxroTAitCYU3YHhnauRaV7U22hABkv0xPpf3fw7oLR4sKLCWP903cNAZUQvAnaVEYaGLjT0N
-	8f4TW97sV0nwSa0OQ6r0ydOqjCCMN+sCiicAep8Ev/aJvDl3l8bbtCEzwjPMU1/xvIO+bKe5Z2/
-	fpxZ3fZ8fShG+cE1XD4ygcj96XzXtQQckMJ8lEQ58ebf/QVTWajRK4i8FkMKKOI0LFdOvabX5cB
-	CgiNKQ7KltAzH/1TUSufLWd1Sc6WXAtwSpVTm+NiO6rVqSkcyS8AiITYuwvEU2fkELycApKl6Ub
-	08NTjB8eDZXMfHnoe0UG6Wlv6De8gioCmXM0vZg==
-X-Received: by 2002:a5d:5887:0:b0:4f1:5df5:4fa9 with SMTP id ffacd0b85a97d-4f15df55293mr35922039f8f.13.1798821411392;
-        Fri, 01 Jan 2027 08:36:51 -0800 (PST)
-Received: from [192.168.1.11] (a109-51-194-97.cpe.netcabo.pt. [109.51.194.97])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ddb8cb2sm58026461f8f.28.2027.01.01.08.36.49
+        bh=0bb5NWGmvIYhC0qMmyIuFfHFlT5KSzaDl55KRKSXN1U=;
+        b=sKudZ122bFkxybz4fFiY1W/glfs3UVOkumUvGdUCjC9WGGTPPbnv9DfFs0VtNTDOhF
+         GR124pf+6i1q124Yxw2SEiL8Qi9frAiAf/4WjTQRuKqywIwm09jtkHPy4szfgSaWInOm
+         Dsjd2jsaOVLJRrS7f67gj8Q11mhUHb9w9vm5OFskaGeABXSjp0qM8xZsjKkXSUM8nUPm
+         1y9UG9lbfuJ2ako6btVhVpschzWq1aRQ8F/wQkTNyi+hVKeLnWFvOK0lbcOs0CVwbH4D
+         0QQgMAT7Q6nkmt8YTDnfkQkx08M+6fHuuGWmsHQ0k3NfadXzYi4IbIxxzpwQPpDQ2zIz
+         FOKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798823618; x=1799428418;
+        h=content-transfer-encoding:content-type:mime-version:subject:date:cc
+         :to:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0bb5NWGmvIYhC0qMmyIuFfHFlT5KSzaDl55KRKSXN1U=;
+        b=i7aX/0Wdb5arn6MULwYKyCAQ6f3V4VFyaDI0me/pqODlD8+foaBE84FoS7LCYr8QcY
+         7ZQ9JkhZbwLkFTU6QOxdAxY1ojTAMpjdMaiWbILC9sZc3VJkFY6mP9fRi2CcJ6x7Gyjw
+         oTvN1zvnLVChi6stUWbsOAmBZqegHI6VcAA/5tu0gXsKvs3gJqPEMqU5KjmXGEqOqAWU
+         4AMxQ2n4yTgXLgqP4HaP930JRq1xHm1pM+Z9u/gmTvNzg8dXychCLLfb/z/Gg9CPIfMQ
+         kdDsH25WpEs7DbuL5W+KcEPnDD3ntp4dwIy7Xj9vzdn5htNwJd7AnSPPI2BCrV6F3O7l
+         gHWw==
+X-Forwarded-Encrypted: i=1; AL+hErGBLoDVvR2h1m5vLGs4yrR1wknbHBa41XLEyzJm0Z2zhUa33ekMM7htOGayE9pJsrJk6fDmljdWtGQlV3ZV@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKVHCA43FLJZecDi1xPX+jDUZxRdm6x8L8olUsaahZlfc72X5u
+	Hni4+JIla226SAeKokhsqcZAhAK4BDewk4vEykJ6NzrDnV1OTSoijbOf
+X-Gm-Gg: AZFdTZdCX/BVkkNDjd4AfGqRUqD2x6m+RcLKcvEMksMOi9JUJ07l/+DyHVoo1XKiAA0
+	+oCetpK0ScXM0mK2yC/30SSevack/WAUY0P9jhbnz+o4a5SAcz6cTZLB+fIiYX8SDfo96JEVLdE
+	ay00Rr1tWe7ZS7DxBm9VnSkRdzY/MC/tGw1seTui/CsNrnZzg5yIaYtU/6CkSuPzUOmmDnPU9Sb
+	zoxRRQ0D0FFGPyyw+RbeB3/Ye+kha4PX5lpD5XJd8Z4MojZT5iMnbDNn7S/r5BGsXCtzJBOwKHC
+	/CvZhLYYogcq5Ev4hWf9yJeN1sS2XDFBOIoW5SL50lDif32klHB4PyAdOkuLT8UVvg531DwGbjB
+	VI5RSjd2qpAtiLGdQMhVNjaI9LmSkyI2p/O1gq9z4HZxgJifLljTwaKWbvqxGP9On8RUF0sxSwC
+	tAN+ANiXVxyXls1U76wYwNSNxTbOV5VS0xuNmJ4Tc3AspsK/qfXOQZxdsb28dFXJYh98P06AyQV
+	K1rqSQ6MS6j5Wvlnnq6wtBhWt7MViS35yxV3fdeVfRQA6H3iflnFQYQaefdexTd6gvPZsYMPnUe
+	YwUmtxVa3Oct4BZP54M/BCph89fZ6Hxg9yNqv3BmbfP8fXB4Iu2+8avvzQARDBqFTn/In++ti9p
+	9cQ==
+X-Received: by 2002:a05:620a:4412:b0:954:517a:57d3 with SMTP id af79cd13be357-9562b5549c2mr6007732985a.15.1798823618317;
+        Fri, 01 Jan 2027 09:13:38 -0800 (PST)
+Received: from localhost ([2607:fea8:101f:bc00:53d5:10f7:36c5:3f3])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9659dc0e2d7sm1066851885a.42.2027.01.01.09.13.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 08:36:50 -0800 (PST)
-Message-ID: <d20d46776a750eb0e5361a7d346bd8a9f9aa980b.camel@gmail.com>
-Subject: Re: [PATCH 1/4] dt-bindings: display: panel: Add Samsung S6E3FA3
- and S6E3FA5
-From: Vladlen Grachev <webholt@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang	
- <jesszhan0024@gmail.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>,  Conor Dooley <conor+dt@kernel.org>, Bjorn
- Andersson <andersson@kernel.org>, Konrad Dybcio	 <konradybcio@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, 	dri-devel@lists.freedesktop.org,
- devicetree@vger.kernel.org, 	linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org
-Date: Fri, 01 Jan 2027 16:36:48 +0000
-In-Reply-To: <20261231-conscious-quail-of-artistry-44f82d@quoll>
-References: <20261230-op3t-panel-v1-0-86800fa5ea80@gmail.com>
-	 <20261230-op3t-panel-v1-1-86800fa5ea80@gmail.com>
-	 <20261231-conscious-quail-of-artistry-44f82d@quoll>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+        Fri, 01 Jan 2027 09:13:37 -0800 (PST)
+Message-ID: <af62689f06ab32d1b21c8b429a7ef6e9.leonardobrs285@gmail.com>
+From: Leonardo Brstilo <leonardobrs285@gmail.com>
+To: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com, pavel@kernel.org, griffin@kroah.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, deller@gmx.de
+Cc: dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-fbdev@vger.kernel.org, andersson@kernel.org, quic_kgunda@quicinc.com
+Date: Fri, 1 Jan 2027 17:10:02 +0000
+Subject: [PATCH v2 0/2] leds: qcom-wled: add support for PM7325B
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -112,32 +94,40 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Thu, 2026-12-31 at 11:36 +0100, Krzysztof Kozlowski wrote:
-> On Wed, Dec 30, 2026 at 07:50:17PM +0000, Vladlen Grachev wrote:
-> > +properties:
-> > +=C2=A0 compatible:
-> > +=C2=A0=C2=A0=C2=A0 enum:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - samsung,s6e3fa3
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - samsung,s6e3fa5
->=20
-> Missing actual panel compatible.
+v2 of "leds: qcom-wled: add support for PM7325B" (first posted 2026-12-27,
+v1: https://lore.kernel.org/linux-leds/c8633a6e18596f5bfa1f2e83e42a4539.leonardobrs285@gmail.com/)
 
-The panel model names are not known. Would names based on the phones
-be fine, like samsung,s6e3fa3-oneplus3 and samsung,s6e3fa5-oneplus3t?
+Changes since v1:
+- Split the DT binding change into its own patch (dt-bindings: prefix)
+  ahead of the driver patch, per Documentation/devicetree/bindings/
+  submitting-patches.rst.
+- Rebased on latest mainline (4282ca8931bb).
+- Ran scripts/checkpatch.pl and scripts/checkpatch.pl --strict on both
+  patches: 0 errors, 0 warnings, 0 checks.
+- Recipients regenerated with scripts/get_maintainer.pl on current
+  mainline; devicetree list and DT binding maintainers added.
+- Patch 1 explains in the commit message why qcom,pm7325b-wled is not
+  a fallback of qcom,pm8150l-wled (different peripheral offsets and
+  interrupt; the pm8150l compatible could not match and operate the
+  block correctly).
 
-> > +required:
-> > +=C2=A0 - compatible
-> > +=C2=A0 - reg
-> > +=C2=A0 - vddio-supply
-> > +=C2=A0 - vdda-supply
-> > +=C2=A0 - enable-gpios
-> > +=C2=A0 - reset-gpios
-> > +=C2=A0 - port
->=20
-> port should not be required, if this is DSI only.
+The PM7325B/PM8350B PMIC (Motorola Edge 2021, "berlna") integrates a
+WLED backlight controller sharing the PM8150L WLED5 programming
+interface. Patch 1 documents the qcom,pm7325b-wled compatible, patch 2
+binds it in the driver. Tested on Motorola Edge 2021 with a downstream
+v7.2.9-based kernel carrying the same driver change.
 
-Will drop it in v2.
+Leonardo Brstilo (2):
+  dt-bindings: backlight: qcom-wled: add qcom,pm7325b-wled compatible
+  leds: qcom-wled: add support for PM7325B
 
-Thanks,
-Vladlen
+ Documentation/devicetree/bindings/leds/backlight/qcom-wled.yaml | 2 ++
+ drivers/video/backlight/qcom-wled.c                             | 1 +
+ 2 files changed, 3 insertions(+)
+
+-- 
+2.47.3
+
