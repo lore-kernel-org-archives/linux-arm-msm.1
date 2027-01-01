@@ -1,97 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798829000;
-	b=bSwtcyxCfGEIJ0Q087jE7odcjD7xtxoVmFtjKIUh0+MkMPxlBHSvD4p0FslUfNnUJzhj
-	 zCeTwQpUOM6PbihhU8TKlCibxAQqvTUzZbgitQDlBDBIgcjA7Ed9mX3K8yxTZC2TCTAIl
-	 ChuFdxfPoP2XH56r/PPkfTThHVW1DLnjfBOc/CfUVu+sTmflQhgcVAH8if0Ni4RcB6EZD
-	 cMgx3m1ikOpvdC+IZieW9sGp8J6kPMdm8GhHupBIdHxiTDWDyDW/fDZdyv5dowDxhrBK9
-	 t03wtxRKWzpaLallpIv6+fKkuCKltGsCoHLi07f9v4NcPbgfnCf/+DIq9g8NbemIlFQ==
+	t=1798829778;
+	b=NUyX4Op+EPebEyUEWFC7wiJ8se8ijlr4yEbKD11iHzR+eMFis9h0SnYsl2I9UqBxhnjZ
+	 2TR9gMpFXbQgoIGyy8zip/zgUzXC+vWbB78tEQ+KP7MmX6OzHO8mgag+qR5xu3GYuIzfr
+	 o2PievJc5jSyXrGlQWlIIXaoQLyDB2IRr96tlcPDcWygf1vxdsBOFz0xKHsKUoDK+09db
+	 bjrI8u8eQX0qvX92wlwWPYvCR0umpxp6ea5khZ4AoIcCVV1kceG4D4hYeBPKXLr4FXnAi
+	 xGdV+L9hdh0Aak2m66fRyV2oRuWEhVwb8VMmpN6QNf8RUB2Iu2uzjw3TJFvXLwCOIOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798829000;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XFFAGUSYhLQSpzyFKUNE/XtvgFEC/FqyKkNWschAdkI=;
-	b=L5ma5J8WmzZrBB9xRRyt4XaYklYdYjTJ6cpsCjqHu+bbZbSEauWEfuHkKNi0UIkuYGoT
-	 of4tq0qqLrT+6XCdvhS+1hW4FNjV1E+9HZHG2MqydSP71qRf5SkSxrdIYPrsM5lXq+ulC
-	 dOl32L1og3ZPTQSBwqgiVe9fEuXwLK6F44AOWPPP7+v3KK4Ia6dEMKyPIZZKF8No49teP
-	 qRr4pcdAe6xWchqACrgDGb6yEKw/DxWdL7r8sneyVKQE0H0U/h4CBlr/OvviqnT7LNcSf
-	 W4mgvcQfUc0XJp8U5svzJM7DXJsWAdk9ZjM7muUYCCkaeeqzoFIcNjHGTXsjz1TOMFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798829778;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2Xw9uVWlCVXKDzEaA6o2UpjtBeXRssM8CHBKv3+j/JA=;
+	b=I9kI8QRriVdmcKzEeBpL0meTxXeShCCCtQUmwgDN250gaFPSVdbdR4L+Z8nI8xuVUgHu
+	 SYJe0IUjDt9cUYj0mC6St66EeJLUA/cqTMmnikMRZN/lqGaxsrViWBdagPPqxF3AP3/Bb
+	 UCEgMzLjvtt+1ufoKosjeKGJ4UE3pkZP2ltHOhcchkf//PgniK2y8FGbxLUaohTfVh1nE
+	 N9Sg90NdNk94jD5PaSz3BOv8LWVGIE/MO2a/D7uhdSS7qGzqISJPv87GtS04FdQjaERhw
+	 fdbj4w1nh5S5nIRhRVVDiXyL7qH+6QPFCdD6fm34dk6aiPf9Y0SUD8PZaQx0uPghrdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9zbqqa6;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4U0L+Ag;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B90606A691
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 18:43:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B90606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D068606A31F
+	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 18:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9zbqqa6
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so63945835e9.2
-        for <linux-arm-msm@vger.kernel.org>; Fri, 01 Jan 2027 10:43:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798828998; x=1799433798; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XFFAGUSYhLQSpzyFKUNE/XtvgFEC/FqyKkNWschAdkI=;
-        b=k9zbqqa65k6AIzqZmotnpqFFsqfa9CVdONbF/tagvnKwaIajJkyOJb9WEAK6uPpZoO
-         2AaOJSVC2AVxuSVhbxCPW00G54ms2/huP394N325foyoQUeT8hWSODVVwm8jDb+ayM1x
-         T3lcSuXCWkmQIXlk2RmMRFvjIJXV+l3nIrje1YmTPLuJtMGf+zmn+FxT+9bUlWxBifTT
-         uModHVoxTcsK6Ivr1d0fhFv1Ds9MbWylIN2/XwJOE263XMg0F5nFj/BhV+Roj5DcjTJe
-         /S+vN8v3O66wUWvv/ajaoTYmYMGVnbkBT/q4cyvZmCS3Wt1xdtjkzPC9EFzBpiuJWbom
-         Kdsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798828998; x=1799433798;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XFFAGUSYhLQSpzyFKUNE/XtvgFEC/FqyKkNWschAdkI=;
-        b=RElB1PGOx3+zKiWMYcSA7xsgd5jmymOzC6EmpdVGLT6P389cMbzeG/aQrjBmrUgiGv
-         3Kn1AI2c+9E/4llY+BHcNO179LRGC4zkmxrannfW3a0ohMG7VLcJmxC63ooo4PjZ8Qbo
-         RdcaXGFLb+7MNRY91k1F10vAcspXV7bx/SQiPLuiYeoFwBgFcCMd6a5FI9I+5MgFWS/P
-         0Sd0MWQ7CgtQrvTnJWh1wFcqQk+BAZOuLpYoI8YvJN4Q/aLpvLdDQbDvnVF87/dJWymM
-         8wqMthRlB1BXYJWc3qXlHgm0kIgYTGBXGt6wGYQkdtQJtza0uj5e/z5v3pIFMHrXnnoQ
-         7Vug==
-X-Forwarded-Encrypted: i=1; AL+hErHdpqIvk2Py0o1rVqcDelcK0G/hPngRwetlIMSjE0xGnZcL60hxmjue+drilN86YMmNYtJ96kPlnMgzmgdI@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9aNv0c5ZSjtSL+xhBSBaik7zLRs2/atVtPt6gW/WHAF0I1tbY
-	I+AOLNwsMOHwio1kmVAZWKrH7WGtCCr8fz0a9+lupf96LPnIuyw91Es=
-X-Gm-Gg: AZFdTZdHpinMde63Mu5SRWmJdFNpAGwt5oS37pY7awN1lkqAswSID5OgRTcqZbCrfy6
-	Z4j5WAddYzqkQTYa5jYsSz6vK6XiA1UuuHrPaYieK+pORCcmzr1h1LCJO9YeDax02I2/4LHtyNf
-	yUQsLONHdGefxWoHSq6UCLhy+KmIdOjSmnEzFyRi2fEkEkEjv8rQkVdJhUv31Iw/8b4RFoV3AIJ
-	r1qx9Vr2hE/EP/u0xDAcfr06OIlOkvl6r3H4R5n1aXkT1+pxAvhHNuuI+4E5Wr+5ai8cDVkg+xg
-	xELbybxDWHpTpWPS8f7Rq+vkvmoYupAaETxVM3xR5abJ8/4KP15w4H2ujMT2zaJHvbcQ3ryS5vx
-	oyQi19BCiD8CJ5X6oQwSEv9J1l+b2RX5VBoE11zs7lcoI89Ocw5xcth2DQctfkrZE+MyVdDSMMA
-	wcROj4Sbg0BZo7XzmFU2R0Le73fF1Tr3KTCzYO6EG4L0DKJhNzB1Ylab3C/wb7Fyeo79bLe/3U7
-	hTTyE0WnzsYjbtOsm9LYMZwAnD7nuI7k79sR3ycRZCyqWVwhlk1cBFv3YRlzPD9ybgrNGDdedke
-	jZxa3t9irHtEg1w/jciJGBvphbCkXBnE6FmiILtfrCpef6wKa7X4tQhnpsHRG/2vODDXa0VcKHp
-	8DHzahHahNTDco7YV8g==
-X-Received: by 2002:a05:600c:4747:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bdcf8c089emr527204435e9.34.1798828998507;
-        Fri, 01 Jan 2027 10:43:18 -0800 (PST)
-Received: from book4-edge.fritz.box ([185.217.229.208])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm1062830215e9.6.2027.01.01.10.43.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:43:18 -0800 (PST)
-From: Nicola Nicodemo <nicola084@gmail.com>
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	linux-media@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	Nicola Nicodemo <nicola084@gmail.com>
-Subject: [PATCH 2/2] media: iris: fix disable_irq deadlock and preserve IRIS_CORE_ERROR in core_init
-Date: Fri,  1 Jan 2027 19:43:06 +0100
-Message-ID: <20270101184306.42173-3-nicola084@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20270101184306.42173-1-nicola084@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4U0L+Ag
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22B61F000CA;
+	Fri,  1 Jan 2027 18:56:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798829778;
+	bh=2Xw9uVWlCVXKDzEaA6o2UpjtBeXRssM8CHBKv3+j/JA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=B4U0L+AgQu9/LU/WKtN4I6g/H/1Vju3qprHTN1sUNRsswqi0CfWPm7kwcHajaEj4c
+	 2eu4j6MNOHV3Ycbr1MGyUscAjL26BdmTX4Kmev1l9qZI4DCvYzAZ6Kj0og0yaOH4qq
+	 IlTpMo2fji11GSlaA7gBg+ZUXok9kJ2SE2zTVYxaVmxtps2bMhq3zlReeRQscI4crz
+	 Zi9Lk9YImdGBVvS0jxiE8JJzzaTQM0utjsE7Dxvd1sboJyyYIyhn+Yn/xaehskCYNl
+	 Zh8Dd1jhKmew5IsmlNTuehbDyEilBvUIWfURbYyoZp/nMV0P9E9kYYfo/vQgtwBTq+
+	 v+WYWFquE7jpw==
+Message-ID: <sashiko-outbox-294937@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] media: iris: reinit core_init_done and hold runtime
+ PM on sys error recovery
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Nicola Nicodemo" <nicola084@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, media-ci@linuxtv.org
+In-Reply-To: <20270101184306.42173-2-nicola084@gmail.com>
 References: <20270101184306.42173-1-nicola084@gmail.com>
+ <20270101184306.42173-2-nicola084@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -101,268 +61,99 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 18:56:17 +0000
 
-iris_vpu_power_off() calls blocking disable_irq(core->irq) while callers
-hold core->lock, while iris_hfi_isr_handler() acquires core->lock.  If
-an interrupt thread runs concurrently with power-off (during
-iris_core_deinit(), iris_core_init() error unwind, or runtime
-suspend/resume), disable_irq() waits for the IRQ thread while the IRQ
-thread waits on core->lock, causing an AB-BA deadlock.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] media: iris: reinit_completion() races with waiter in
+  iris_core_init()
+- [Low] media: iris: missing Fixes trailer for runtime PM commit
+  bb8a95aa038e
+--
 
-Track power/IRQ state with core->hw_powered, disable the IRQ with
-disable_irq_nosync() before powering down the VPU, ignore interrupts in
-iris_hfi_isr_handler() when !core->hw_powered (re-enabling the IRQ to
-keep enable/disable depth balanced unless watchdog is set), and call
-synchronize_irq() outside core->lock in iris_core_deinit(),
-iris_core_init()'s error_power_off path, iris_pm_suspend(), and
-iris_pm_resume().
+commit d20918542bfc227d24c2101939c3e8110939c0f0
+Author: Nicola Nicodemo <nicola084@gmail.com>
 
-Also preserve IRIS_CORE_ERROR on entry to iris_core_init() instead of
-overwriting it with IRIS_CORE_DEINIT, serialize core->state updates to
-IRIS_CORE_ERROR under core->lock, and schedule sys_error_handler when
-iris_wait_for_system_response() times out.
+> media: iris: reinit core_init_done and hold runtime PM on sys error recov=
+ery
+>
+> When the core is reinitialised after a deinit or system error,
+> core->core_init_done may still be signalled from the previous init,
+> causing iris_wait_for_system_response() to return immediately before
+> the firmware reports ready.
+>
+> In addition, iris_sys_error_handler() calls iris_core_init() after
+> iris_core_deinit() has dropped its runtime-PM reference, without
+> acquiring a runtime-PM reference for the reinitialisation.
+>
+> Reinitialise core->core_init_done before iris_hfi_core_init() and hold
+> pm_runtime_resume_and_get() across iris_core_init() in
+> iris_sys_error_handler().
+>
+> Fixes: fb583a214337 ("media: iris: introduce host firmware interface with=
+ necessary hooks")
+> Signed-off-by: Nicola Nicodemo <nicola084@gmail.com>
 
-Fixes: abf5bac63f68 ("media: iris: implement the boot sequence of the firmware")
-Fixes: fb583a214337 ("media: iris: introduce host firmware interface with necessary hooks")
-Signed-off-by: Nicola Nicodemo <nicola084@gmail.com>
----
+[Severity: Low]
+Runtime PM support in the iris driver was introduced in bb8a95aa038e
+("media: iris: implement power management"), which wrapped
+iris_core_deinit() but not iris_core_init() in iris_sys_error_handler().
+Should this also include:
 
-Note: root-cause analysis and patch drafting were assisted by an AI
-coding agent under my direction; I reviewed the changes and tested them
-on Samsung Galaxy Book4 Edge 14" (X1E80100) hardware and compile-tested
-against mainline 4282ca8931bb (W=1).
- drivers/media/platform/qcom/iris/iris_core.c  | 24 ++++++++++++++++---
- drivers/media/platform/qcom/iris/iris_core.h  |  2 ++
- .../platform/qcom/iris/iris_hfi_common.c      |  8 +++++++
- .../qcom/iris/iris_hfi_gen2_response.c        |  3 +--
- drivers/media/platform/qcom/iris/iris_probe.c | 16 ++++++++++++-
- .../platform/qcom/iris/iris_vpu_common.c      | 11 ++++++---
- 6 files changed, 55 insertions(+), 9 deletions(-)
+  Fixes: bb8a95aa038e ("media: iris: implement power management")
 
-diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
-index 39299a5..9907e26 100644
---- a/drivers/media/platform/qcom/iris/iris_core.c
-+++ b/drivers/media/platform/qcom/iris/iris_core.c
-@@ -3,6 +3,7 @@
-  * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
-  */
- 
-+#include <linux/interrupt.h>
- #include <linux/pm_runtime.h>
- 
- #include "iris_core.h"
-@@ -13,6 +14,7 @@
- 
- void iris_core_deinit(struct iris_core *core)
- {
-+	bool need_sync = false;
- 	int ret;
- 
- 	ret = pm_runtime_resume_and_get(core->dev);
-@@ -24,11 +26,19 @@ void iris_core_deinit(struct iris_core *core)
- 		if (!ret)
- 			iris_vpu_power_off(core);
- 
--		iris_hfi_queues_deinit(core);
--		core->state = IRIS_CORE_DEINIT;
-+		core->state = IRIS_CORE_ERROR;
-+		need_sync = true;
- 	}
- 	mutex_unlock(&core->lock);
- 
-+	if (need_sync) {
-+		synchronize_irq(core->irq);
-+		mutex_lock(&core->lock);
-+		iris_hfi_queues_deinit(core);
-+		core->state = IRIS_CORE_DEINIT;
-+		mutex_unlock(&core->lock);
-+	}
-+
- 	if (!ret)
- 		pm_runtime_put_sync(core->dev);
- }
-@@ -43,7 +53,11 @@ static int iris_wait_for_system_response(struct iris_core *core)
- 	ret = wait_for_completion_timeout(&core->core_init_done,
- 					  msecs_to_jiffies(HW_RESPONSE_TIMEOUT_VALUE));
- 	if (!ret) {
-+		mutex_lock(&core->lock);
- 		core->state = IRIS_CORE_ERROR;
-+		mutex_unlock(&core->lock);
-+		schedule_delayed_work(&core->sys_error_handler,
-+				      msecs_to_jiffies(10));
- 		return -ETIMEDOUT;
- 	}
- 
-@@ -61,7 +75,7 @@ int iris_core_init(struct iris_core *core)
- 		goto exit;
- 	} else if (core->state == IRIS_CORE_ERROR) {
- 		ret = -EINVAL;
--		goto error;
-+		goto exit;
- 	}
- 
- 	core->state = IRIS_CORE_INIT;
-@@ -105,6 +119,10 @@ error_unload_fw:
- 	iris_fw_unload(core);
- error_power_off:
- 	iris_vpu_power_off(core);
-+	core->state = IRIS_CORE_ERROR;
-+	mutex_unlock(&core->lock);
-+	synchronize_irq(core->irq);
-+	mutex_lock(&core->lock);
- error_queue_deinit:
- 	iris_hfi_queues_deinit(core);
- error:
-diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
-index 3e4cf65..a668541 100644
---- a/drivers/media/platform/qcom/iris/iris_core.h
-+++ b/drivers/media/platform/qcom/iris/iris_core.h
-@@ -82,6 +82,7 @@ struct qcom_ubwc_cfg_data;
-  * @inst_fw_caps_dec: an array of supported instance capabilities by decoder
-  * @inst_fw_caps_enc: an array of supported instance capabilities by encoder
-  * @iova_state: a pointer to an array of dma_iova_state entries reserved for restricted IOVA region
-+ * @hw_powered: tracks whether VPU power/clocks and IRQ are currently enabled
-  */
- 
- struct iris_core {
-@@ -129,6 +130,7 @@ struct iris_core {
- 	struct platform_inst_fw_cap		inst_fw_caps_dec[INST_FW_CAP_MAX];
- 	struct platform_inst_fw_cap		inst_fw_caps_enc[INST_FW_CAP_MAX];
- 	struct dma_iova_state			*iova_state;
-+	bool					hw_powered;
- };
- 
- int iris_core_init(struct iris_core *core);
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_common.c b/drivers/media/platform/qcom/iris/iris_hfi_common.c
-index dad906d..2a1685e 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_common.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_common.c
-@@ -105,6 +105,14 @@ irqreturn_t iris_hfi_isr_handler(int irq, void *data)
- 		return IRQ_NONE;
- 
- 	mutex_lock(&core->lock);
-+	if (!core->hw_powered) {
-+		bool wd = !!iris_vpu_watchdog(core, core->intr_status);
-+
-+		mutex_unlock(&core->lock);
-+		if (!wd)
-+			enable_irq(irq);
-+		return IRQ_HANDLED;
-+	}
- 	pm_runtime_mark_last_busy(core->dev);
- 	iris_vpu_clear_interrupt(core);
- 	mutex_unlock(&core->lock);
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-index 0c4ee63..49c1dd1 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen2_response.c
-@@ -280,9 +280,8 @@ static int iris_hfi_gen2_handle_system_error(struct iris_core *core,
- 	if (pkt)
- 		dev_err(core->dev, "received system error of type %#x\n", pkt->type);
- 
--	core->state = IRIS_CORE_ERROR;
--
- 	mutex_lock(&core->lock);
-+	core->state = IRIS_CORE_ERROR;
- 	list_for_each_entry(instance, &core->instances, list)
- 		iris_inst_change_state(instance, IRIS_INST_ERROR);
- 	mutex_unlock(&core->lock);
-diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
-index 3c9bee9..0e651eb 100644
---- a/drivers/media/platform/qcom/iris/iris_probe.c
-+++ b/drivers/media/platform/qcom/iris/iris_probe.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/clk.h>
- #include <linux/interconnect.h>
-+#include <linux/interrupt.h>
- #include <linux/module.h>
- #include <linux/pm_domain.h>
- #include <linux/pm_opp.h>
-@@ -381,6 +382,7 @@ err_unresv_iova_region:
- static int __maybe_unused iris_pm_suspend(struct device *dev)
- {
- 	struct iris_core *core;
-+	bool need_sync = false;
- 	int ret = 0;
- 
- 	core = dev_get_drvdata(dev);
-@@ -390,16 +392,22 @@ static int __maybe_unused iris_pm_suspend(struct device *dev)
- 		goto exit;
- 
- 	ret = iris_hfi_pm_suspend(core);
-+	if (!ret)
-+		need_sync = true;
- 
- exit:
- 	mutex_unlock(&core->lock);
- 
-+	if (need_sync)
-+		synchronize_irq(core->irq);
-+
- 	return ret;
- }
- 
- static int __maybe_unused iris_pm_resume(struct device *dev)
- {
- 	struct iris_core *core;
-+	bool need_sync = false;
- 	int ret = 0;
- 
- 	core = dev_get_drvdata(dev);
-@@ -409,11 +417,17 @@ static int __maybe_unused iris_pm_resume(struct device *dev)
- 		goto exit;
- 
- 	ret = iris_hfi_pm_resume(core);
--	pm_runtime_mark_last_busy(core->dev);
-+	if (ret)
-+		need_sync = true;
-+	else
-+		pm_runtime_mark_last_busy(core->dev);
- 
- exit:
- 	mutex_unlock(&core->lock);
- 
-+	if (need_sync)
-+		synchronize_irq(core->irq);
-+
- 	return ret;
- }
- 
-diff --git a/drivers/media/platform/qcom/iris/iris_vpu_common.c b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-index f277120..6ad0806 100644
---- a/drivers/media/platform/qcom/iris/iris_vpu_common.c
-+++ b/drivers/media/platform/qcom/iris/iris_vpu_common.c
-@@ -234,13 +234,17 @@ void iris_vpu_power_off_hw(struct iris_core *core)
- 
- void iris_vpu_power_off(struct iris_core *core)
- {
-+	if (!core->hw_powered)
-+		return;
-+
-+	core->hw_powered = false;
-+	if (!iris_vpu_watchdog(core, core->intr_status))
-+		disable_irq_nosync(core->irq);
-+
- 	iris_opp_set_rate(core->dev, 0);
- 	core->iris_platform_data->vpu_ops->power_off_hw(core);
- 	core->iris_platform_data->vpu_ops->power_off_controller(core);
- 	iris_unset_icc_bw(core);
--
--	if (!iris_vpu_watchdog(core, core->intr_status))
--		disable_irq(core->irq);
- }
- 
- int iris_vpu_power_on_controller(struct iris_core *core)
-@@ -525,6 +529,7 @@ int iris_vpu_power_on(struct iris_core *core)
- 
- 	core->iris_platform_data->vpu_ops->interrupt_init(core);
- 	core->intr_status = 0;
-+	core->hw_powered = true;
- 	enable_irq(core->irq);
- 
- 	return 0;
--- 
-2.56.1
+> diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media=
+/platform/qcom/iris/iris_core.c
+> index d558475986ff0..39299a57aa08d 100644
+> --- a/drivers/media/platform/qcom/iris/iris_core.c
+> +++ b/drivers/media/platform/qcom/iris/iris_core.c
+> @@ -92,6 +92,7 @@ int iris_core_init(struct iris_core *core)
+>  	core->iris_firmware_data->init_hfi_ops(core);
+>  	iris_session_init_caps(core);
+> =20
+> +	reinit_completion(&core->core_init_done);
+>  	ret =3D iris_hfi_core_init(core);
+>  	if (ret)
+>  		goto error_unload_fw;
 
+[Severity: Medium]
+Can reinit_completion(&core->core_init_done) race with an earlier waiter
+still blocked in iris_wait_for_system_response()?
+
+iris_core_init() drops core->lock before waiting on core->core_init_done.
+If firmware reports a system error instead of SYS_INIT_DONE, the error
+handler sets core->state =3D IRIS_CORE_ERROR and schedules
+core->sys_error_handler 10 ms later without waking the waiter.  Neither
+does iris_core_deinit(), so recovery can re-enter iris_core_init() while
+the original iris_open() caller is still queued on core->core_init_done:
+
+CPU0 (iris_open)                CPU1 (kworker)
+iris_core_init()
+  mutex_unlock(&core->lock)
+  wait_for_completion_timeout()
+  [fw sys error schedules work]
+                                iris_sys_error_handler()
+                                  iris_core_deinit()
+                                  iris_core_init()
+                                    reinit_completion()  <-- data race
+                                    mutex_unlock(&core->lock)
+                                    wait_for_completion_timeout()
+[fw init done: complete()]
+  (wakes CPU0 in FIFO order)
+                                    timeout: core->state =3D IRIS_CORE_ERROR
+
+reinit_completion() writes x->done =3D 0 without taking x->wait.lock, so if
+a late complete() wakes CPU0 concurrently, do_wait_for_common() can
+decrement x->done past zero to UINT_MAX and permanently latch the
+completion.
+
+Even without the underflow, complete(&core->core_init_done) only wakes
+CPU0 in FIFO order, leaving iris_sys_error_handler() to time out and set
+core->state =3D IRIS_CORE_ERROR on the recovered core.  Waking waiters on
+core->core_init_done when entering error state or during
+iris_core_deinit() (for example via complete_all()) would avoid leaving
+stale waiters queued across reinit.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101184306.4217=
+3-1-nicola084@gmail.com?part=3D1
