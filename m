@@ -1,109 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798899829;
-	b=OylRsl9gTxgqUjC2G0sQ5PbNzJk4Oy8bP2jNiDpl2cB9l4dATaux4tVXh/4LApeKO9YR
-	 rIrQLE9FE3AcCMRUns9ptcV0Lp0M0dcwpXYD6vUF6RRUyc3ML2WXmOYTamebl1l6aI8gC
-	 VDN5EDp2Hc1NqzMSdB9kk/kkiFPBYZuVpjuW9+08dm0fWyoVectRul+MEqKnTSngYVBJ5
-	 l67fy7G+1JjUgEfoFONtoZ98Ktqa/9wNfh1QTUWYGQCB/Jk24uzugy2dApTAwUW6eq5NF
-	 e9z+l9uS4MHbs5VjYQBJTumLpbCcXAIEEVfL9euSV1+7KLdZi6DM9U2k1d/9jVmS8YQ==
+	t=1798900696;
+	b=uATAE8U9pvscTan7iIUWwsA/Vs1Cmr8QEEY8cjaF4V9nkESEuQ0m6GTLtPwgotQI8ce+
+	 Mts2YjRexRczn0pTNMd/zASQVfjl20lz8T6sjBcbpWIlb5zJ+/r8aJBiz0bKfbS9M2qce
+	 Bj7gcFfLRozoTMHGJOSiTf7jeYkcTA6etTH1UxMe0PvBhxlA3/UZw8TGY3bmKPg4AFx+Y
+	 KcfY9JjjTDkJmH7n22CB0JCnuc0XrmM7+a034q4Tb8pru0peEQcr8gSIgsjMq+wi/Hs9R
+	 j/rb/h89myNmaAgYdXRPR3Yct1sEKZV6FKYXwKzQWXeJYOGi8ydqbO4a/srm7YuFFTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899829;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=rzFhKjO77dEfcVu9jdpiJsrlyLbjBSPgK/BvXE/8xGE=;
-	b=5GDvpQqjk5q16CrA9T0Ln1PTMevHg/TFJ/6UHiHLmrJ8PMvkev5czb3LaQGNhSb8DJmh
-	 bADaJSeVMbe0LDy9Gq+DHx7euZWu8xPcmpRWs7c6tlZnzCpyg6nZ13+FRTvaFHzjhV8LA
-	 2FcdLzuWf1AZ9he1g6puhwobFobrLGZ4CMpJczOGnGhosdldKOkaNKfY1BdMyufcBLUTY
-	 L5PzbzAoOtWswTUaZLIM00oPYAlBHMMxIbmdqJ6OVa41aY2So25F12MqEDW4Nl7eGBSzk
-	 8NY8O2g4Jvg5JRDZ6oKZxE2JcnWdtBkzq4h5Ivl50nJTjZr4cXjR4HFFhzdoGtbl6ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900696;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=KuhHskjrCL9Axhb+6HKv7NhRPVLwWJmCW5GzoJiyDac=;
+	b=qGGIOjysyq2DelSNntI1Fq/GANdi2kJcD1N1L9X+8QAu3tD472Rg4jH7PJLlgS99febu
+	 pjULnUXo7MVxZfXxM8MfqCOpx5dbGWtuDS6eLZu12IDIQVLhyzNh8YfFfuVGi2IeALo82
+	 7mPKf9GVSPy+W/ARROAWRxPXb0PyHiHPpo6B2PEv8g9B893Si7BMj/WTp0aZntmXOgtiI
+	 sWhID0cLkU0qZALknsHsLKMmLhaenb4u9PiIvqDMnYRMLysnX43cefvn4/1m/pkQsrFn1
+	 0q27EzYWwj+Xp385EjQ3wZJh4yIj2taHVqOaVNc6zg4huiyV7Z9gNqSGWq/EEiH6aug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J1h2Maoq;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hbCVcOO7;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAqSrsl5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB56606A31F
-	for <linux-arm-msm@vger.kernel.org>; Sat,  2 Jan 2027 14:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB56606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D44B606A31F;
+	Sat,  2 Jan 2027 14:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J1h2Maoq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hbCVcOO7
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 702Bcspm516306
-	for <linux-arm-msm@vger.kernel.org>; Sat, 2 Jan 2027 14:23:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=rzFhKjO77dEfcVu9jdpiJs
-	rlyLbjBSPgK/BvXE/8xGE=; b=J1h2Maoqho9bvdwF8vPLENVoYsROR7LPbJANoV
-	EB2MXusHCR/MJZtg2A+HQzjfkKjZg6abLo/nElEttwUpkm5YR+6gvXEZCf667dsu
-	nogEECYBgBUAyZ7C5BE7paiGj4kGIZX/tQRAXHAA57Q4vTXotiSl0Pc2ORUo0pDV
-	wGYKqtQAuMaRz96t5Dr10Iop1tI3sq6fEop0JcmSHVBYNYmMQ45fO0ZvmMVODgM0
-	klVJ9uzImYW+m06Rrsl+MCrESqMxh7fsGXnWKvs6c3vEbBalfIRInfsW1yHe2OBu
-	T1lL9Z2ioBff/hGDq+Y2QrnCmYt81i3pyjq7TLodJVipkZ8g==
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jxt0f0sf7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-msm@vger.kernel.org>; Sat, 02 Jan 2027 14:23:47 +0000 (GMT)
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9249c29e094so154132396d6.1
-        for <linux-arm-msm@vger.kernel.org>; Sat, 02 Jan 2027 06:23:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798899827; x=1799504627; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rzFhKjO77dEfcVu9jdpiJsrlyLbjBSPgK/BvXE/8xGE=;
-        b=hbCVcOO7kQ8eFilm9t6bLYOLxKxOwA6UGEEsLR0+j6g19RAmjkt76R6EYNz2EbIy8a
-         jLWz9zEtr0wVF96aLnNCDKrH+vaV+QuARkZIG20XXU8WZE2ir6fBfUL23i2nXugyYVWL
-         kiaezdPpdCo4jQloh6oxSJDL0g/f/Zkuo7DBzVdhpVv4f0CfdSmhUeobV0tgyClAGs/T
-         idZYN599CoPEebOatjcyVEYQJkaxUu+m4xJPGFsv+xFHj+Lzn2EnrWtW0LVPGQUOfkeH
-         8Twwvgi4xxWgfW3u8NHCabZMhcgmXL5rTLnGBSWGsoFKAYnkwS8OG/pRAwFypGrxIJqd
-         vSGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798899827; x=1799504627;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=rzFhKjO77dEfcVu9jdpiJsrlyLbjBSPgK/BvXE/8xGE=;
-        b=sEjgoBD5ByQug3YE2onj/YgHXYdTxbejVgM04MPYwVAgM9k+GDKEiAQFyy7B1NvUyd
-         r0QKtqIf4aDWYbhuGyImPlRGHsXL2ScDPCPAg9f+N4MAucGH3kI7aC0sXnkIafF9Uwab
-         rLEJX3dF96Y8qiuF5R7vwcGl6yyyny9+e+65zs4xti/cKoalmeXNMP882rDT+xsu+ly+
-         Of/+2RUoZqB4Ap5V887jas8IOo4FXIPo+l2lLXelBI+VZqx/YmtVgzej9Bom0Mpl9vJK
-         mEy4EqUOOX2v5dnGZ/ywue9Hkg8n2YESbdxa9trh2Q+uYKqJXKFI+G9LudFsUXGRhDwn
-         xdIA==
-X-Gm-Message-State: AB4q+uGGNU/GlBckNOK8dgpvrYQOMFWe1++KXpGq3U8Cl9YPWHLaIZMB
-	HOaO0loOHsuATta2Z4AsVLYCRZm3ri4AmlBxhvtZO23KotkVBQqZNT5zMo6gALxHySZYZ/hWDsx
-	T7v4m1OH2uQ4v7FrBXzH55TShACJiT7dHRh3KNSkZuYEuPYwTA+DaL/M2+fmOa/ZHpqvIvLdbsc
-	Wd
-X-Gm-Gg: AZFdTZctPgTAsIL45ghVN5ttK9+PPnX/NHGw56TMilcXqRQbj+bxLBvkyHzp3ec3MDi
-	0BzAooSEoNUisutKXS/jwXwgfGypqW844hOU/4cAv9Doe8iMmA3bBAWx6W2XoRs6BjD9IsPkMH9
-	FQB92OyJzqRaQGpIw44lYTKaKDrNtykbBk+aP+W+AZiI2F8IODln8JEBvyAkmLyU295ynLmsC6k
-	W3pXbTP9akwAYBhhuf73Xx3SbUEgpGyJ3rKDK0nq0EGmMOamWwW+Vpy5oMxLFBCo0nT1A16tjth
-	VZSCt/L3KDLNNKBdEA0QFEXITvtpN2uLI/1boVicSN8EbaWC587Oud9OqjTUNYZC6oE6J+GPugD
-	7Eq6K6LvJnTJHs1wODvfIZg1Air/FOQlTv7MkNItMkZGh9JiJOMdeCnDjFbLLRo8+9W2WavqwQ+
-	CNMmfLIxwzf6NemHeTDAzOAkIpY14pOG53IMnZV0AjygvP5wLzLxp5JKnGrwAamyuXSjMt2wD3
-X-Received: by 2002:ad4:5e88:0:b0:923:d42d:b778 with SMTP id 6a1803df08f44-9249fcd943bmr612180426d6.35.1798899826685;
-        Sat, 02 Jan 2027 06:23:46 -0800 (PST)
-X-Received: by 2002:ad4:5e88:0:b0:923:d42d:b778 with SMTP id 6a1803df08f44-9249fcd943bmr612180026d6.35.1798899826214;
-        Sat, 02 Jan 2027 06:23:46 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d9c2bfbcsm4548065e87.73.2027.01.02.06.23.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:23:44 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Sat, 02 Jan 2027 16:23:38 +0200
-Subject: [PATCH] slimbus: qcom-ngd-ctrl: don't miss the QMI service
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAqSrsl5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05D8B1F000C4;
+	Sat,  2 Jan 2027 14:38:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798900696;
+	bh=KuhHskjrCL9Axhb+6HKv7NhRPVLwWJmCW5GzoJiyDac=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=EAqSrsl5zb9IdM8vEc8t5yuU2gqeRUgT3f5jqZSQW/XO1imorkyfwkmm2EroE9xL2
+	 aZj5lagjBiOF9WC77xQ/F9r0WrFcpuOTGN2bmhYS/drxkbOsQd1BzdMUJQ2Q+ylaLx
+	 oWoXASNqqycablj/wAHS091A9iDLUYxTnGTn1sbabaP0ZDE8SLy3Omqu2vwS/Ay3PM
+	 EH2POuszDz3yQgMUwXtgDE5vQlnAi5J0q2gn4m2WCKE5rDqYCqAJxPf4ADEpIBybVO
+	 5QHzye06/hMxkjyWPX2zlgm4DC/CpgstEKx4SxO1bwR9CnifTIKirs6AAWf20pAXgS
+	 NTYCCTTIosElQ==
+Message-ID: <sashiko-outbox-295540@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] slimbus: qcom-ngd-ctrl: don't miss the QMI service
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org
+In-Reply-To: <20270102-slimbus-ngd-qmi-wait-v1-1-6e22c381e8e8@oss.qualcomm.com>
+References: <20270102-slimbus-ngd-qmi-wait-v1-1-6e22c381e8e8@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -113,120 +59,202 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20270102-slimbus-ngd-qmi-wait-v1-1-6e22c381e8e8@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAGkIOWsC/yXMTQqDMBBA4avIrB1ItEboVcSFiaMdqVEz/hTEu
- ze1y2/x3glCgUngmZwQaGfhyUfoNAH3anxPyG00ZCorlVYa5c2j3QR93+IyMh4Nr9gV5mGdUY5
- yAzGdA3X8ubdV/bdsdiC3/l5wXV/8uy7PeAAAAA==
-X-Change-ID: 20270101-slimbus-ngd-qmi-wait-f564bc60ce36
-To: Srinivas Kandagatla <srini@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-sound@vger.kernel.org,
-        stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2259;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=LgD90mhXLDgoPMYPNWoCrd84r27Ld6HKMRCSoyT3p78=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrOQhtxgXbN/a8IdBZMioj/wiefLtv6lOkp+tlb
- kpqe/Zvv5eJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazkIbQAKCRCLPIo+Aiko
- 1ewTB/0QngZ+LJ8gosVsemn7cpxJgB1VS8xkfjBqC8wxJYVQ9WrkUiS3kXG1n7k57WFiI349J6X
- ++fplJ/3YTLWOjgEWu3X6YAYhM97SE6wW8ptt4U2tzzUZyOtqh3QH+UVknjq907IqWpSOLoi/PE
- U06VMKjGDD1HBKLTowcc8wujg9s759823t708ydYnlBhKLzOjr2vV1cy7jtTpyxBZcJuJfT8/Bn
- BfUNv0zxaWP79C72/ds0pXC8eJR4zWsKxejmib9WcApUSwnMcZAD/k+YTHiX/02NoPeHnoxq1d2
- c3tpZdLxDEo0sc+W4I991Sxk/7QzN1ae98lH3oiWu5YJhHqz
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Authority-Analysis: v=2.4 cv=fLOsTpae c=1 sm=1 tr=0 ts=6b390873 cx=c_pps
- a=UgVkIMxJMSkC9lv97toC5g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=l34j8fD4MSSAwuITbyMA:9 a=QEXdDO2ut3YA:10
- a=1HOtulTD9v-eNWfpl4qZ:22 a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAyMDA1NyBTYWx0ZWRfX2cHwk+00Ysl6
- lRobH1ri4x2/jJNZeop+NFImRvFP6xkKaN62vhuLjV2emO4WcQLpX7sYOu7LIclFO384vNa1k+i
- TI6UsKvHRQAwlW/PH2NYC/olWtPy5zI=
-X-Proofpoint-ORIG-GUID: e9dVJKkMvlGp2FBjSo2qAPTa100LZ5oL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAyMDA1NyBTYWx0ZWRfX+wMfyXyeZmHx
- Qsvf5upDXDzlSDIRgAQ8KhVCzNediY2Rozc99HoNmd9RRCDDcD9MekR+8ywY91O9TFrxFVAk77M
- 1epgXutu0q3w7ukUwJuFkIIRp4zx2BB+mE51ZDtW1srfndzrrZBT6s6zs6Ca6KFlFPFRSUIvT+f
- d2/v79lX+fIWAtvewEAl7SUH9hhN5fcdF8p3QIlDo4gav0/wxBqu5mQhFl8fIUd0KYSiUIqK4IM
- FI9761uGslxcJ0LBzrKV4pHInPmkNW1IY8u/zj5+aKVh3lMhK1Iw2F0G72svY/tOwXuzLE+eqEs
- JmX9utIXu/xuLX1dTlTvIBoYE0ju6R5kJ7huNaT2UBShAjrkb9SIxzVi4WwmSEPFzQ8DPhZAzjv
- J1glbiTIgHaIQ9/AW2/xNnKSG/SrnyfUTn8o/CKFWzEfLb/UdccwnuVt0fH7wLcR2o52HNVXIoZ
- uyXsxGPpbSzt5ZGYeQg==
-X-Proofpoint-GUID: e9dVJKkMvlGp2FBjSo2qAPTa100LZ5oL
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-02_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0 priorityscore=1501
- spamscore=0 bulkscore=0 malwarescore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2701020057
+Date: Sat, 02 Jan 2027 14:38:15 +0000
 
-The DragonBoard 820c often boots without a sound card, as the WCD9335 codec
-on the SLIMbus isn't found:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issues to consider:
+- [High] slimbus: NULL deref on ngd->base when ngd_up_work runs during
+  probe
+- [High] slimbus: UAF and unlocked race in qcom_slim_ngd_remove()
+  teardown
+- [High] slimbus: unvalidated local QRTR server in
+  qcom_slim_ngd_qmi_new_server()
+- [Medium] slimbus: sticky qmi_up lets ngd_up_work re-enable during
+  shutdown
+- [Medium] slimbus: !qmi.handle guard wedges recovery after enable
+  failure
+--
 
-  qcom,slim-ngd-ctrl 91c0000.slim-ngd: QMI wait timeout
-  platform sound: deferred probe pending: msm-snd-apq8096: SLIM Playback: codec dai not found
+commit f6e0839f6903a24a4d056c333a30fd48bcecf3b5
+Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The controller is enabled after a notification that the ADSP is up, if its
-QMI service appears within a second. If the service needs longer, or if the
-driver probes when the ADSP is running already, the controller stays
-disabled. Newer firmware also sends a PDR notification, which hides the
-problem.
+slimbus: qcom-ngd-ctrl: don't miss the QMI service
 
-Enable the controller when the QMI service appears, unless it's enabled
-already.
+This commit changes qcom_slim_ngd_qmi_new_server() to use complete_all()
+and schedule ngd_up_work directly, and replaces the timed wait in
+qcom_slim_ngd_up_worker() with a non-blocking check on qmi_up and
+ctrl->qmi.handle so the controller is enabled whenever the QMI service
+appears.
 
-Fixes: a899d324863a ("slimbus: qcom-ngd-ctrl: add Sub System Restart support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/slimbus/qcom-ngd-ctrl.c | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+> diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-c=
+trl.c
+> index 9edeeec146b9c..d5318bbea6297 100644
+> --- a/drivers/slimbus/qcom-ngd-ctrl.c
+> +++ b/drivers/slimbus/qcom-ngd-ctrl.c
+> @@ -1459,7 +1459,8 @@ static int qcom_slim_ngd_qmi_new_server(struct qmi_=
+handle *hdl,
+>  	qmi->svc_info.sq_node =3D service->node;
+>  	qmi->svc_info.sq_port =3D service->port;
+> =20
+> -	complete(&ctrl->qmi_up);
+> +	complete_all(&ctrl->qmi_up);
+> +	schedule_work(&ctrl->ngd_up_work);
+> =20
+>  	return 0;
+>  }
 
-diff --git a/drivers/slimbus/qcom-ngd-ctrl.c b/drivers/slimbus/qcom-ngd-ctrl.c
-index 9edeeec146b9..d5318bbea629 100644
---- a/drivers/slimbus/qcom-ngd-ctrl.c
-+++ b/drivers/slimbus/qcom-ngd-ctrl.c
-@@ -1459,7 +1459,8 @@ static int qcom_slim_ngd_qmi_new_server(struct qmi_handle *hdl,
- 	qmi->svc_info.sq_node = service->node;
- 	qmi->svc_info.sq_port = service->port;
- 
--	complete(&ctrl->qmi_up);
-+	complete_all(&ctrl->qmi_up);
-+	schedule_work(&ctrl->ngd_up_work);
- 
- 	return 0;
- }
-@@ -1539,15 +1540,10 @@ static void qcom_slim_ngd_up_worker(struct work_struct *work)
- 
- 	ctrl = container_of(work, struct qcom_slim_ngd_ctrl, ngd_up_work);
- 
--	/* Make sure qmi service is up before continuing */
--	if (!wait_for_completion_interruptible_timeout(&ctrl->qmi_up,
--						       msecs_to_jiffies(MSEC_PER_SEC))) {
--		dev_err(ctrl->dev, "QMI wait timeout\n");
--		return;
--	}
--
- 	mutex_lock(&ctrl->ssr_lock);
--	qcom_slim_ngd_enable(ctrl, true);
-+	/* Scheduled again once the QMI service is up */
-+	if (completion_done(&ctrl->qmi_up) && !ctrl->qmi.handle)
-+		qcom_slim_ngd_enable(ctrl, true);
- 	mutex_unlock(&ctrl->ssr_lock);
- }
- 
+[Severity: High]
+Can scheduling ngd_up_work here cause a NULL pointer dereference on
+ngd->base during probe?
 
----
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-change-id: 20270101-slimbus-ngd-qmi-wait-f564bc60ce36
+In of_qcom_slim_ngd_register(), platform_device_add() runs before
+ngd->base is assigned:
 
-Best regards,
---  
-With best wishes
-Dmitry
+drivers/slimbus/qcom-ngd-ctrl.c:of_qcom_slim_ngd_register() {
+    ...
+		ret =3D platform_device_add(ngd->pdev);
+		if (ret) {
+			platform_device_put(ngd->pdev);
+			kfree(ngd);
+			return ret;
+		}
+		ngd->base =3D ctrl->base + ngd->id * data->offset +
+					(ngd->id - 1) * data->size;
+    ...
+}
 
+Because qcom_slim_ngd_driver is already registered and driver_override is
+set, platform_device_add() synchronously calls qcom_slim_ngd_probe() ->
+qcom_slim_ngd_qmi_svc_event_init().  When the ADSP QMI service is already
+running, qcom_slim_ngd_qmi_new_server() schedules ngd_up_work immediately,
+which can run qcom_slim_ngd_power_up() -> readl_relaxed(ngd->base +
+NGD_STATUS) while ngd->base is still NULL.
+
+This can also enable the NGD hardware and register child SLIMbus devices
+before enable_irq() runs in qcom_slim_ngd_ctrl_probe().  Initializing
+ngd->base before platform_device_add() avoids the NULL dereference.
+
+[Severity: High]
+Does scheduling ngd_up_work from qcom_slim_ngd_qmi_new_server() expose a
+use-after-free on ctrl->ngd and ctrl->qmi.handle during teardown?
+
+qcom_slim_ngd_remove() calls qcom_slim_ngd_enable(ctrl, false) and
+qcom_slim_ngd_exit_dma() without holding ctrl->ssr_lock, stops QMI service
+events only afterward, and never calls cancel_work_sync(&ctrl->ngd_up_work)
+before freeing ctrl->ngd:
+
+CPU0                              CPU1
+qcom_slim_ngd_remove()
+  qcom_slim_ngd_enable(..., false)
+                                  qcom_slim_ngd_qmi_new_server()
+                                    schedule_work(&ctrl->ngd_up_work)
+  qcom_slim_ngd_exit_dma(ctrl)
+  qcom_slim_ngd_qmi_svc_event_deinit(...)
+  kfree(ctrl->ngd)
+  ctrl->ngd =3D NULL
+                                  qcom_slim_ngd_up_worker()
+                                    qcom_slim_ngd_enable(ctrl, true)
+                                      qcom_slim_ngd_power_up(ctrl)
+                                        readl_relaxed(ngd->base + ...)
+                                          <-- NULL deref / use-after-free
+
+The same uncancelled ngd_up_work can also race with unlocked
+qcom_slim_qmi_exit() on ctrl->qmi.handle, or dereference freed ctrl if
+qcom_slim_ngd_ctrl_probe() fails in pdr_add_lookup() or
+qcom_register_ssr_notifier() after of_qcom_slim_ngd_register() armed the
+QMI lookup.  Teardown needs to stop QMI service events first, call
+cancel_work_sync(&ctrl->ngd_up_work), and serialize
+qcom_slim_ngd_enable(ctrl, false) under ctrl->ssr_lock.
+
+[Severity: High]
+Should qcom_slim_ngd_qmi_new_server() reject local-node registrations?
+
+Any unprivileged local process in init_net can open an AF_QIPCRTR socket
+and send QRTR_TYPE_NEW_SERVER for SLIMBUS_QMI_SVC_ID to QRTR_PORT_CTRL,
+since net/qrtr/ns.c:ctrl_cmd_new_server() performs no capability check.
+
+Because qcom_slim_ngd_qmi_new_server() now schedules ngd_up_work directly
+without SSR or PDR gating, a spoofed local server can hijack
+ctrl->qmi.handle (blocking the real ADSP service) and drive
+qcom_slim_ngd_power_up() to access ctrl->base and ngd->base while the ADSP
+has not clocked the hardware, risking a bus fault.  Ignoring
+SELECT_INSTANCE_REQ also lets the process repeatedly stall ctrl->ssr_lock
+on system_percpu_wq for SLIMBUS_QMI_RESP_TOUT.
+
+Checking service->node =3D=3D hdl->sq.sq_node in qcom_slim_ngd_qmi_new_serv=
+er()
+would prevent local users from spoofing the remote ADSP service.
+
+> @@ -1539,15 +1540,10 @@ static void qcom_slim_ngd_up_worker(struct work_s=
+truct *work)
+> =20
+>  	ctrl =3D container_of(work, struct qcom_slim_ngd_ctrl, ngd_up_work);
+> =20
+> -	/* Make sure qmi service is up before continuing */
+> -	if (!wait_for_completion_interruptible_timeout(&ctrl->qmi_up,
+> -						       msecs_to_jiffies(MSEC_PER_SEC))) {
+> -		dev_err(ctrl->dev, "QMI wait timeout\n");
+> -		return;
+> -	}
+> -
+>  	mutex_lock(&ctrl->ssr_lock);
+> -	qcom_slim_ngd_enable(ctrl, true);
+> +	/* Scheduled again once the QMI service is up */
+> +	if (completion_done(&ctrl->qmi_up) && !ctrl->qmi.handle)
+> +		qcom_slim_ngd_enable(ctrl, true);
+>  	mutex_unlock(&ctrl->ssr_lock);
+>  }
+
+[Severity: Medium]
+Can the sticky qmi_up completion let ngd_up_work re-enable the controller
+during an SSR or PDR shutdown?
+
+complete_all(&ctrl->qmi_up) leaves ctrl->qmi_up permanently signaled until
+qcom_slim_ngd_qmi_del_server() runs asynchronously.  When
+QCOM_SSR_BEFORE_SHUTDOWN arrives before the remoteproc stops,
+qcom_slim_ngd_down() clears ctrl->qmi.handle and drops ctrl->ssr_lock
+while ctrl->qmi_up is still done:
+
+CPU0                              CPU1
+qcom_slim_ngd_ssr_pdr_notify()
+  ctrl->state =3D QCOM_SLIM_NGD_CTRL_DOWN
+  qcom_slim_ngd_down(ctrl)
+    mutex_lock(&ctrl->ssr_lock)
+    qcom_slim_qmi_exit(ctrl)
+      ctrl->qmi.handle =3D NULL
+    mutex_unlock(&ctrl->ssr_lock)
+                                  qcom_slim_ngd_up_worker()
+                                    mutex_lock(&ctrl->ssr_lock)
+                                    completion_done(&ctrl->qmi_up) =3D=3D t=
+rue
+                                    !ctrl->qmi.handle =3D=3D true
+                                    qcom_slim_ngd_enable(ctrl, true)
+  qcom_slim_ngd_exit_dma(ctrl)        qcom_slim_ngd_init_dma(ctrl)
+                                        <-- races with exit_dma
+
+If a queued ngd_up_work runs in that window, it re-registers the
+controller against a shutting-down ADSP and runs qcom_slim_ngd_init_dma()
+concurrently with unlocked qcom_slim_ngd_exit_dma(), risking a DMA buffer
+double free or use-after-free.
+
+[Severity: Medium]
+Does guarding enablement with !ctrl->qmi.handle wedge recovery if
+qcom_slim_ngd_enable() fails partway through?
+
+qcom_slim_qmi_init() assigns ctrl->qmi.handle before hardware resume and
+controller registration.  If qcom_slim_ngd_power_up() fails while
+ctrl->state is QCOM_SLIM_NGD_CTRL_DOWN, qcom_slim_ngd_runtime_resume()
+returns 0 while leaving ctrl->state at QCOM_SLIM_NGD_CTRL_DOWN and
+ctrl->qmi.handle non-NULL.
+
+Subsequent up notifications then skip enablement because !ctrl->qmi.handle
+is false, and even a full SSR or PDR down-up cycle skips
+qcom_slim_ngd_down() because qcom_slim_ngd_ssr_pdr_notify() checks
+ctrl->state !=3D QCOM_SLIM_NGD_CTRL_DOWN, leaving SLIMbus unusable until
+reload or reboot.  Similarly, if slim_register_controller() fails in
+qcom_slim_ngd_enable(), it returns without calling qcom_slim_qmi_exit(),
+leaving ctrl->qmi.handle set and blocking retries.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102-slimbus-ng=
+d-qmi-wait-v1-1-6e22c381e8e8@oss.qualcomm.com?part=3D1
