@@ -1,47 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798890524;
-	b=kHhKbTjO3TQzI76j6mL69v+LvOp2W0fmIIqVivgNIQxfyaCsvO5mXSVpQZZ7sHiVq9Do
-	 t9YF8L9mK5wfv6uDBNb8r09YfynKHPz/VRMg52TfA2kvT/A8jFNl/3/68KujkajXOgNl4
-	 sDFDExxrqVVH5oDHsCqU21NDxAWMOxza+2X4s+27tWHwjosVCLpJOqXAOLKcld2cTTzaa
-	 8AmrG344C9MaWVnVPfHqne+9NQw3HXvksy0G/DX3tyHa++TpYr+3Rszg6bmnISRnkMa9P
-	 inilLSxK4ipJkZWaIhJoc+52sSRmnZjUVkQOuQnaFzw8IkKcwyXliOgurK7jGn8ZqtA==
+	t=1798895851;
+	b=DxcVu7Tm62ja7oKP+NT6G1TLq69c+a/AQeja+jY/RespXMMjUxogk7/g8COLoZV1DAel
+	 310u3ix6/oDcWdthGmSDNS/QBmnHgZcebI+D5jHGs18DXEE04wMYV296A9seygbWoUR3O
+	 hEdgOsyE8493gfPg7qqbREzATBtce3+0L+qAv8YIlN6CJzFVIyvGNozq4NocA1fRH743B
+	 zyA7H/UknlOn9kQnGfRe5G4VTid12mWSSlKvwjKTqJ4oJRU202FJuiGx/7x5ENY+ZmKLs
+	 vGoyNZ477dmeiOdAXE/hnC5F4/X22jvz26WOnK1sSj+8c2W8IP7+UK833gdmK6VE61w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798890524;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Fz91JilBJeN5iAhk8WJ7q0vvzFltJ0xmtCANekBBSQI=;
-	b=fkS4S8B/6MeTCP5eniooSDS8H9IYOqVQlRbDh0+OAmgER3WhioVlRmItfRYzt+Zuy2EP
-	 dMzh9GfsScomjEHgaytXpp1xTn+8xcXxK/+CQhWxgubIM4SW3KmJlIEeU0pavWPTDYTuT
-	 Sfv7NvHJAVvRJ1CS9vna6LQOgViq1+vwcIfcoKO4Ei8dNT2YQnvfOSgxML6bFusqWm9ry
-	 ScgP+a+gR6kKx9Pn+qVkCAI75YAS/s87PwBkuzp1LuXzMvPhL4lpSlQkvOX8BMeYNfpGM
-	 wNUs6SSzGrp81ccNf8RnJ0S/TZwgJJV/d1y6VDHnEnHLlF+HX2Pa5CGK8AotcwprSzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798895851;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=QyZ5+kNAqKWc/um0r7cDepgATWOqfPHJs9u+zg3TST8=;
+	b=ZUoLxjARJFz1YGuxX7433jiOq9l90o4sxQoCi4+PhTa2NOV6xlqyOOnXwW7dJolVBunr
+	 qOoIcMW3cy28JXEyHH1Hcf4dUfa0yWNn0Qv3GB42ryuwxKZVZXrbhgJli3IR/2kNkzWlz
+	 fz5f46siNsrE4oioMKbLjyBrjwblJTEtndGDcfGt+5r3hR4fubF1N9rXnuhFdlnLZ0/tf
+	 4dcCvhnuftjNP0bZ9niaZzGNctxSGK1MR0C5YwL9hVwK8pmJFPr4I/aygm8LOrsoo6FsS
+	 ij4Dv/1olPm/vBc8/XB5rzEsa1bU+xwVhpZEaqP2Dbone4C5ci3Ewr2YAhHJWzZojDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kn67qJZ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJ9cKY0E;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AF3606A31F;
-	Sat,  2 Jan 2027 11:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E79C606A31F
+	for <linux-arm-msm@vger.kernel.org>; Sat,  2 Jan 2027 13:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E79C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kn67qJZ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C7D1F000CA;
-	Sat,  2 Jan 2027 11:48:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798890524;
-	bh=Fz91JilBJeN5iAhk8WJ7q0vvzFltJ0xmtCANekBBSQI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Kn67qJZ5tuKwVdpxE2vFRNLLS2GeN8iapkfqDIUrTdXkyvBLEMwFNsxU3DETeFJwc
-	 bGv0DbJvV190GZAie1RGiY1Z6pdXmFOMOGtT+nJkKToTEUourf1qPhZT9dl+nzEqZ4
-	 vCaUeogDnMg0P69ThnR/kOvneiJBQq6qFRwzZY8f/Lnf97Fq2kHxC09e2aqFmcOujE
-	 PLFHZW/bZBLWMdfRMJyxSFmBP9GlzEuCH2xMwK8fQ2ZVxcsGPIUIbNV1t/YHIA9B56
-	 nY5OzHzC5p2A5i600avOGp2+o7u+rIG2UiquaJ2pR9ImprqR8M1xchmYd9wQFd4O4g
-	 W14Eke7B0yVLg==
-Message-ID: <1ffcb1b6-4e7f-4076-801b-04124d8ed013@kernel.org>
-Date: Sat, 2 Jan 2027 11:48:39 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nJ9cKY0E
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c598e3634b5so221085566b.1
+        for <linux-arm-msm@vger.kernel.org>; Sat, 02 Jan 2027 05:17:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798895850; x=1799500650; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QyZ5+kNAqKWc/um0r7cDepgATWOqfPHJs9u+zg3TST8=;
+        b=nJ9cKY0EIP3XpjFGuX3Kf2RJYdlbmeikjyjUcsN4fCsLYxL7x/Ydqzz+gz3EPO3fHV
+         p1wz7DisomWTh4FehsFHNDbmP/P5pLabo0cTq21uyZKzrjYrWyY2g16qW9R+oUg+QEix
+         1qtsf6FKxNPEwiEfi1PQFrNX31iMA0wFtb4pWFkYrdvJAKtGAqwTyVvEoD8CYDg/SyNw
+         rWF/dmsaTwCFTahBQ8lqaU9Mul1iFfXntSYeShp1ZV3wo/2WaMrGIXagSMLojtcWeEU3
+         cdIpghbu/KcfMPFkggPjnSuubI584XMdTuEv7GNBWSHq4UUQAbrowlU1r939zxXTjlzR
+         idJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798895850; x=1799500650;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QyZ5+kNAqKWc/um0r7cDepgATWOqfPHJs9u+zg3TST8=;
+        b=1TQGsK4nZeKkdwog1tkUZDksoiIa0OK39vw37H15jGzA40nFMU+rAFlnpgZ/23dzii
+         0dWH5i38eBjP+SNqxKX4T4n+EHaNw2FzYrkLf1jkkjFJhxrn7HHPlcrpVXNj2flFlFj5
+         WYtySqRuH5dw4y/yglfH9DjWfzquPxYSpNZTAQBVZbeaCWUfNc1xee7IH+KfG8qroOak
+         uoH0ILnwjHtliK3WBRQIQPGSIkez2W8I9kj9kRmV7YTuyXPmJcKjKir4ypa//Z2SQ3lc
+         riwUrYaGly/j6yXWGtWi8fustiAIJ60ZnSWFYRXEze9YHQo+IvBcN4FiQ62mnFHMMFrX
+         f3FQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqmsULe8mYP27Uj5st7YooexSEQxOUFuLImXeKQ9P2SbMB0U654auUul19JHjpgyBIVxdJ72BvDDJRrOFr@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAMsGN6MSuiWJzZdPdbAOxFUJBSMOySuA3J51BqGzkJeZW8/KK
+	io4CAvH2adCmP9X+V65uXknju39vJunZOpuRE9HECG44GZ7cItozGGjAoMEW1OkF
+X-Gm-Gg: AZFdTZeJjQ6iaxZJOuvBNRJaeBhloQkatHYfUFV59O9nKFlB3GGaVsHmXu+rNDNdSI+
+	aYBzDk0wGnS61UJEzFAFoov6pEYCgjvla7/oYdmCkx2PAoWZXHn87drc6es02a/FVqLslbLsrA4
+	N6yaDaFuNhppmSD1qnPPBjWIEq+h5RjPnVTIiSlf6Dgnp8jpozWNzOrUUv21dQdMByac3sUU22x
+	3aBNlYmxnj1DFwMwLohgwQK4m3Ji69Uk2A5F6sr8T0Y+0uoRnmf3Npj7d5fiUAqXABikDS+qm+f
+	jY/pg85OnkQNYTtM4zNwNMIXLKhBfM127MQ0MxgEiilu6j0Z7Sjsr8PS8iVK3ACt+GDoYs18nW2
+	2ddxzK9AyZNR2N2LoAs9c685mWKjzw6AxEjgZni47eic5v4MvSFfADxvtxfAlmjE0kuWm9Mq+Rn
+	SRv6bVOxp602JpQzwUb6jRDxI6GnME2K7jhfSHIYAtZmMvFqeEbynFiiCi90np4GR+b+9yJHH+s
+	IjPREwLTRxGH74ystVuRLenUdO3nz2p3YriFjbj76BzNJL4b1NqU3KpBfOmIetBVzTfjmhyI5HI
+	7mtCJrMsPGoIhTBGYlzlPwDnZCOPIYsz1DLr33LIf9A7mBgyVzi3YwtuZOA52giW4hIv0HhvAKU
+	=
+X-Received: by 2002:a17:907:3f28:b0:c59:6a25:f94 with SMTP id a640c23a62f3a-c59ea7f8814mr2102807966b.13.1798895849630;
+        Sat, 02 Jan 2027 05:17:29 -0800 (PST)
+Received: from [192.168.0.68] ([79.133.247.80])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ebeasm1263560566b.78.2027.01.02.05.17.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 02 Jan 2027 05:17:29 -0800 (PST)
+Message-ID: <7e2f62b6-108a-4c10-afba-d6f97ce47b5d@gmail.com>
+Date: Sat, 2 Jan 2027 15:17:28 +0200
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -52,115 +92,48 @@ List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] media: venus: keep registeredbufs and re-init
- encoder session on STREAMON
-To: edwardjessen@gmail.com, Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Stanimir Varbanov <stanimir.varbanov@linaro.org>,
- Hans Verkuil <hverkuil@kernel.org>, Tomasz Figa <tfiga@chromium.org>,
- Alexandre Courbot <acourbot@chromium.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- Mauro Carvalho Chehab <mchehab+samsung@kernel.org>
-References: <20270101-venus-hfi3xx-v4-0-b5321827f598@gmail.com>
- <7yrYCEduTQDsbdTTWsgC0lxr9zeDyafySwWTtkbQG2n_WkHXRaeNIcUlWM_jgoYmQMJQD6XEU2enNzUVfLm7lg==@protonmail.internalid>
- <20270101-venus-hfi3xx-v4-3-b5321827f598@gmail.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- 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
-In-Reply-To: <20270101-venus-hfi3xx-v4-3-b5321827f598@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Erikas Bitovtas <erikas99876@gmail.com>
+Subject: Re: [PATCH] arm64: dts: qcom: sm7125-samsung-a52q: Reserve hypervisor
+ memory
+To: =?UTF-8?Q?Miroslav_Mr=C3=A1z?= <mraz.miro@seznam.cz>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20261231014816.267301-1-mraz.miro@seznam.cz>
+ <91ab3261-d3f7-47c5-ad64-fba09b3e0348@gmail.com>
+ <179879076334.1342122.7894853709323411489@seznam.cz>
+Content-Language: en-US
+In-Reply-To: <179879076334.1342122.7894853709323411489@seznam.cz>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 02/01/2027 05:06, Edward Jessen via B4 Relay wrote:
-> From: Edward Jessen<edwardjessen@gmail.com>
+
+>> Could you move this to sm7125-samsung-common.dtsi instead, and then
+>> reserve more memory (0x2000000)? That should fix it on A72.
 > 
-> venus_helper_vb2_buf_init() adds capture buffers to inst->registeredbufs
-> only once when vb2 allocates them. Because venus_helper_unregister_bufs()
-> detaches each entry with list_del_init() and
-> venus_helper_vb2_stop_streaming() resets inst->registeredbufs, a
-> VIDIOC_STREAMON retry after hfi_session_load_res() failure or a
-> STREAMOFF/STREAMON restart without re-running REQBUFS registers zero
-> capture buffers in static buffer mode and submits unregistered buffers
-> to firmware.
+> Yes, I will move it in v2.
 > 
-> In addition, venus_helper_vb2_stop_streaming() calls
-> hfi_session_deinit(), leaving inst->state in INST_UNINIT, while
-> venc_start_streaming() relies on venc_queue_setup() having initialized
-> the session. A subsequent STREAMON without REQBUFS fails in
-> venc_set_properties() with -EINVAL.
+> About the size: where does 0x2000000 come from? The comment in Samsung's
+> atoll-sec-common.dtsi, which both phones use, gives 0xb0200000 to
+> 0xb1800000. 
+
+https://github.com/LineageOS/android_kernel_samsung_sm7125/blob/27e3ac7947d5b00296ae49abcb96ca5238690ad8/arch/arm64/boot/dts/samsung/atoll-sec-common.dtsi#L73
+Samsung maps 0x200000 in its kernel. I guess they did it to keep the
+memory mapped continuously? If I try to reserve either 0x160000 or
+0x200000 and launch Waydroid, it still crashes. Probably needs more
+memory reserved.
+This will probably be easier if you just cherry-pick the patch I sent
+and slap your SoB on it. With it applied I get no crashes.
+
 > 
-> Leave entries on inst->registeredbufs in venus_helper_unregister_bufs(),
-> remove the list reset in venus_helper_vb2_stop_streaming(), call
-> venc_init_session() in venc_start_streaming() before
-> venus_pm_acquire_core() while runtime PM and inst->lock are held (a
-> no-op via -EALREADY when already initialized), and release the acquired
-> core on subsequent venc_start_streaming() errors.
+>> Also, since you're fixing a bug, you should Cc: stable@vger.kernel.org.
 > 
-> Fixes: af2c3834c8ca ("[media] media: venus: adding core part and helper functions")
-> Fixes: bbd770aee018 ("media: venus: init registered list on streamoff")
-> Fixes: 5f2ca73dcca9 ("media: venus: venc: Init the session only once in queue_setup")
-> Signed-off-by: Edward Jessen<edwardjessen@gmail.com>
+> The A52 and A72 files are not in v7.4, they are new in the current merge
+> window. So no stable kernel has the bug yet, and I think Fixes: is enough.
+> 
 
-Check the commit log complexity versus the code.
+Fair enough, apologies for confusion.
 
-Its easier to read the code and try to understand it than the reverse, 
-which is the inversion of what a commit log should do.
-
-git log == "Executive summary"
-
-git show == "Perhaps complex stuff in code"
-
-This is the opposite. Relatively straight forward code, plus a dense 
-dump of the proverbial.
-
-Please God, fix this.
-
----
-bod
-
-
+Erikas
