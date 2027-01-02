@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798842078;
-	b=IcYiXlCPYuuG+C9oHxddP5hsTEJZjaiBonx5MXMMY1IN5rjxWzAcvup7fXXqYVYxqBwD
-	 9GmYqEYq0llHiBLuZzfC1laShrFb2Rws90wycaUKLG384Ci0Z0ITN+6lLGN23gI71CxhG
-	 NbvxmMGp2yDiieL327OvXmBk7PbuCISoLMVOkPALbGbupBI9ujtzDMN/Sx60jiFaJcsjR
-	 xKSSllaige4NKQ86uPlhemOoPxgldRmcSjZlszvahyKVflRaf8IFIp8DsA+Qt/Zp2Oyqh
-	 cxJFgoC1LbuJXnZvPE4wMLoMdk3qre4gJ4h34+TqCard+Ewf0SEx73jmotRZpQUe3zg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798842078;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=etCW1L0dksVl/f/QvuGWmFqBh5lG+TmZvEIZnAW0020=;
-	b=H8Gw5onHBjn3sLW6A6bUo7tcaCxMR/6aDKUM86MNi0EqVqNegw1urjnUq0AAophLkbk9
-	 qJD1vESTZmHhFP4W4dcI2PdGJgXAlevgENEa5ImfChrWWXP5rXy4V+O7wYp7IjPRgsm9b
-	 6/mcNrHPdx04Gj5DZmilpiljWiMQoeOQEsAGjlDSpGCi/16oPvGpDf8HxVByhs4KQe5qA
-	 daDDDiJ5ur2dsgmOkuF1hDMtNh5BxzrMqz26SgaQmn6cQ8BekykANETDZ52BcTX9VK6sz
-	 W/TqBM/DNkJ0kcT2LGipn7QlaSfZtKtUwk2HEB8JTEwfU9JIZ2zQsVJLGQ5imUd42RQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=packett.cool;
-	spf=pass smtp.mailfrom=packett.cool;
-	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=KU0WLLTY;
-	arc=none smtp.remote-ip=95.215.58.50
-Received: from out-50.mta1.migadu.com (out-50.mta1.migadu.com [95.215.58.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798858524;
+	b=Bt9pYydHSBqgWP529mL6+rm7WGxq65/NV/NYbTSksMHAPEgMDp6DaGa1/Pf6v/L9USJi
+	 TXpKydMENcy3RGPT7VpoeuqpL+wBDFF6iB5h3Jzrj9Tc2K9MtS6HRt/300RQHQroeLXb6
+	 CIdHqA66kWOQ/RmBECbtq70Wbqqv6yPrXZDxtd8Am0T66Qgt6Y3D0wyKQcviR8/AEMitU
+	 ObtUmumQDjz95yGKfnauXsG4+MadoTf4ro6st8ZPz9kyLGqe0RYhHWEYg/s7Aqna5V34Q
+	 BrmLritatjwAs11ZjzIfGDY99egieuElnXVdF+jbj/Ccd/QITQXaZFIiqk42dP3mTqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798858524;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Zu9GKdE1zf8W1+DOYFGkHYJN9kmglgJlKQcIggRFEbQ=;
+	b=mFRIiKIfw+L3diRAeGRSpMeesEsr3sq53AuNtFfL+2pfDlxY+s2D1kFc7dbVwTeFZ2qw
+	 yyeD2K4t0g6D5EYnBD73JFIRsumb7hKCAP7GHv2QLPObhBsYUgnwvcwfMgenv0DOqUyNi
+	 B+i1/qNxkqOg2oUuW/K8FA0/7Mb3DEttJIHReO5So8MK2W+2WilhLqBC21DvO8+5WAnYd
+	 ZoAN4xSDSSMymmGGU4s5Rb/dagcce8k1QHPyYGeNsPkrRaunYpAuiN4TudLe1tlNLHCIR
+	 qjup4xOuULVEj7b2AwgEnL1LZxdrLHgW9/u8sXpaLk8Op4+fCiEckiZEGJKBPAoQ7jQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZvy2zmG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86A71606A683
-	for <linux-arm-msm@vger.kernel.org>; Fri,  1 Jan 2027 22:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86A71606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2B5606A31F;
+	Sat,  2 Jan 2027 02:55:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=KU0WLLTY
-X-Envelope-To: linux-arm-msm@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=etCW1L0dksVl/f/QvuGWmFqBh5lG+TmZvEIZnAW0020=;
- c=simple/simple; d=packett.cool;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798842075; v=1; x=1799446875;
- b=KU0WLLTYnjCBlaA1ufMejC2m//WfPvw4oVU+9GkZsbCPQS/j6WywHfV+LEyz586UtkKW20Ov
- NJmpmzC4F62ehYCZluFzEmb/bw242avgvefOUisX57LkXLsrxRPt4YGSpZVZTJ+3jNMQDQoTgdr
- 6h4v86fu6QOZT9uPI9LAtYl5SQR4h8HxJPyaSkilkFrNHqEs4FLF1luOms2kK8nmYueMhSD80qT
- nCQ+yFa0l6U953SSP+Qzje+DozQnBsqVjhXQ7Fm+a9IpKcsIBwIAl97l4Bfu2dded2e5H5m0oud
- dkQBDH0hF0FUEO8V78brtKMpEy+Xi1HuHcQe8VG6Vinyg==
-X-Envelope-To: linux-arm-msm@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 82951ee9167faa88;
-	Fri, 01 Jan 2027 22:21:15 +0000
-X-Mizu-Trace-ID: 82951ee9167faa88
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <30f08421-1998-4918-98fb-64b59c982b2d@packett.cool>
-Date: Fri, 1 Jan 2027 19:21:04 -0300
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZvy2zmG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798858524;
+	b=u4FD1y+QiF/nPghmoeYvxKkcmVvvGmhg4CFqMDaBp/IWo5IpmuRDf6XPyConDdolFkNV
+	 yDvOp9ortVS0T33EBWn2uMymeR6JWHXkwQ4ZwSR58ZKKaLXdx20rJXKBbjhEl4Q7MJcpj
+	 wRKfAuOTTFmRWnqMejuT6ocNRj+FgiEGV6ONTXuUqAHHO6VvApIrAkGpNcO52zPnQpXYx
+	 ow190uGxlWk36b7EQh2zvkljmuXMnZw0jFkHmYXsu9XdJbrLmUg+M4EbE1gt7lpbfbj8e
+	 W1SGh/bTZv6CoDPDO+gprxxbgGLphu6iwarDqY85Cqwy2UEau7GmLRFesLqqQZARaPg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798858524;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Zu9GKdE1zf8W1+DOYFGkHYJN9kmglgJlKQcIggRFEbQ=;
+	b=1VU9QxM7NY2T2iHA55/o5r/mgCiwcw5kF5gSz+0XhY6+Ewcg4EA+Sk9e2forbdZp9O4d
+	 jSLjUrXuXUI1cYZ/xU7HHZG+mH8w6OEPA36pRKoq3SelVbKere+ZNVEpNUYM4Issi4QQd
+	 FJTFWhwN8eB58OF9MVV4n9HrDc+n1AFSeAOidFCxe+mQENRHaxwlOpo847i225HrrGEYs
+	 4mzcdjXdHhn/nl/84HrGjj1HhVtvxI5BrtaYSz1B/Xs3TNePwUSGXPWykEdwl/WHGiD95
+	 rBEHkyeu0+qLkpP7td7xbUQqGD3D/1Xiatk6fKUCneKZqvSPIjS15hMuxIXn8RuHmSQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id F18891F000C4;
+	Sat,  2 Jan 2027 02:55:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798858524;
+	bh=Zu9GKdE1zf8W1+DOYFGkHYJN9kmglgJlKQcIggRFEbQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RZvy2zmGO6cj5aiTrTRbKmoUKW2fbvSGNhytXZgRr6St1I9xWxxb4p2Oj2A8pT7Ze
+	 HOW4cIHzj/GDdW0CWpykz7nluO6ICRwQdL+b6jE88v1Ihk845VfOA0i4ltmAOCeu6l
+	 vIyyscQYF1+OQoFXM17y/+zke9katR2pHUsFw3/gNXxjKMBJONEcP0lqYNx1lkpet8
+	 UW3alKA8dXKwZDWHKtdku15pehMmoKM+/az2IZqYKSuoxFeBJDRErz5vhqtrqgbRvm
+	 o7XZ9+2vTzvhtV22yb8Jx6JZfW3cF1aX/5Kt1IQXhn+fTrJvbL9ovKUQYK0B0FRfwV
+	 ZlL0Zzz8348XA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4DBF8593DB;
+	Sat,  2 Jan 2027 02:55:23 +0000 (UTC)
+From: Edward Jessen via B4 Relay <devnull+edwardjessen.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 20:55:23 -0600
+Subject: [PATCH] iommu/arm-smmu-qcom: Fix A2NOC SMMU context bank count on
+ SDM630
 X-Mailing-List: linux-arm-msm@vger.kernel.org
 List-Id: <linux-arm-msm.vger.kernel.org>
 List-Post: <mailto:linux-arm-msm@vger.kernel.org>
@@ -60,47 +83,89 @@ List-Unsubscribe: <mailto:linux-arm-msm+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-arm-msm+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/dsi: balance the PHY interface clock across
- runtime PM
-To: crimson1984@foxmail.com, Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar
- <abhinav.kumar@linux.dev>, Jessica Zhang <jesszhan0024@gmail.com>,
- Sean Paul <sean@poorly.run>, Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261230-drm-msm-dsi-phy-pm-v1-1-ae44dbc7e50b@foxmail.com>
-Content-Language: en-US
-From: Val Packett <val@packett.cool>
-In-Reply-To: <20261230-drm-msm-dsi-phy-pm-v1-1-ae44dbc7e50b@foxmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-sdm630-a2noc-smmu-cb-v1-1-ef7b412e1618@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrB1IomjxKsVFHMd2CokloyKId
+ ze2y4/H+w9QTsIKXXFA4k1U5phhywLo7eOLUcZscMa1xhqLOoamMuhdnAk1hBVpQKa8uto/pqa
+ FfP0mnmT/ZZ/937oOH6blbsF5XmXOfCV4AAAA
+X-Change-ID: 20270101-sdm630-a2noc-smmu-cb-ec27024a8f67
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, Bjorn Andersson <andersson@kernel.org>
+Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Edward Jessen <edwardjessen@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798858523; l=2566;
+ i=edwardjessen@gmail.com; h=from:subject:message-id;
+ bh=BqWeCQ6EYzL2xn284OVBYJRki6Oq+uk0F3l90pw5LEU=;
+ b=9PEjiT6/NQR1kr8/gV6xRsxfq1gZ0emnz+npjUoU74LVaADKUMHVgEc3YeDnpphLAjrWKKxSE
+ 7ZRACiqb5huDTqghx+jEZZSyHk1sKfuNbn5Xh9KTvHv+QvU2andnpgC
+X-Developer-Key: i=edwardjessen@gmail.com; a=ed25519;
+ pk=i/CaLjB/3M5LmIrYjEEcl4NadtmQXb5CS2fgn8A5PkQ=
+X-Endpoint-Received: by B4 Relay for edwardjessen@gmail.com/default with
+ auth_id=2081
+X-Original-From: Edward Jessen <edwardjessen@gmail.com>
+Reply-To: edwardjessen@gmail.com
 Content-Transfer-Encoding: 7bit
 
+From: Edward Jessen <edwardjessen@gmail.com>
 
-On 12/30/26 9:27 AM, Sirius Crimson via B4 Relay wrote:
-> From: Sirius Crimson <crimson1984@foxmail.com>
->
-> The DSI PHY driver relies on pm_clk_suspend()/pm_clk_resume() to manage
-> its "iface" clock. However, pm_clk gates the clock only with
-> clk_disable() without unpreparing it, which keeps the display clock
-> controller's MMCX power domain pinned even after the DSI PHY is runtime
-> suspended. On Qualcomm SM8650 (tested on Xiaomi MIX Flip), this
-> prevents MMCX from powering down when the displays are off.
->
-> Manage the "iface" clock explicitly through devm_clk_get() and
-> RUNTIME_PM_OPS() callbacks (wired via pm_ptr()) calling
-> clk_prepare_enable() and clk_disable_unprepare(). Also hold a runtime
-> PM reference around phy->cfg->ops.pll_init(phy) during probe so reading
-> bootloader PLL state runs with the interface clock prepared and
-> enabled.
-> [..]
+On actual Qualcomm SDM630 silicon (tested on Motorola Moto X4 / payton),
+the A2NOC SMMU (16c0000.iommu, compatible "qcom,sdm630-smmu-v2") reports
+11 context banks in IDR1.NUMCB rather than the 21 context banks reported
+on SDM660 / SDM636.
 
-This was already fixed by:
+Inspection of the QHEE hypervisor (hyp.mbn) Stage-2 MMIO page tables on
+SDM630 confirms that, just like SDM660, only the first 7 context banks
+(CB 0..6, 0x016e0000..0x016e6fff) are mapped to HLOS, while CB 7..10
+(0x016e7000..0x016eafff) are unmapped/protected.
 
-5d803e181196 ("drm/msm/dsi: fix AHB clock staying enabled across suspend")
+Because qcom_smmu_cfg_probe() previously only checked for
+num_context_banks == 21, SDM630 fell through unclamped and selected
+bypass_cbndx = 10 (11 - 1) for the S2CR bypass quirk, causing an
+immediate CPU hard-lockup on the first write to CB 10's SCTLR register
+during arm_smmu_init.
 
+Clamp num_context_banks to 7 when num_context_banks == 11 as well,
+allowing all four SDM630 SMMUs (A2NOC, KGSL/Adreno 508, LPASS, and MMSS)
+to probe cleanly.
 
-Thanks,
-~val
+Fixes: 19eb465c969f ("iommu/arm-smmu-qcom: apply num_context_bank fixes for SDM630 / SDM660")
+Signed-off-by: Edward Jessen <edwardjessen@gmail.com>
+---
+Tested on Motorola Moto X4 (XT1900-1, SDM630): all four SDM630 SMMUs
+(A2NOC, KGSL, LPASS, MMSS) probe cleanly without hard-locking on
+bypass_cbndx = 10.
+
+Tool-Generated Content Disclosure: Patch analysis and commit message
+drafted with assistance from Google Antigravity and reviewed,
+hardware-tested, and signed off by Edward Jessen.
+---
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 795e8ec7e8fa..714c28e470a1 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -464,7 +464,8 @@ static int qcom_smmu_cfg_probe(struct arm_smmu_device *smmu)
+ 	    smmu->num_context_banks == 13) {
+ 		smmu->num_context_banks = 12;
+ 	} else if (of_device_is_compatible(smmu->dev->of_node, "qcom,sdm630-smmu-v2")) {
+-		if (smmu->num_context_banks == 21) /* SDM630 / SDM660 A2NOC SMMU */
++		if (smmu->num_context_banks == 21 ||
++		    smmu->num_context_banks == 11) /* SDM630 / SDM660 A2NOC SMMU */
+ 			smmu->num_context_banks = 7;
+ 		else if (smmu->num_context_banks == 14) /* SDM630 / SDM660 LPASS SMMU */
+ 			smmu->num_context_banks = 13;
+
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20270101-sdm630-a2noc-smmu-cb-ec27024a8f67
+
+Best regards,
+--  
+Edward Jessen <edwardjessen@gmail.com>
+
 
